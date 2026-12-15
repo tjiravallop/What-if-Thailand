@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What If Thailand · อโศกในคืนฝนตก</title>
+<style>
+@font-face{font-family:Thai;src:url(art/Thai.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#0e1219;color:#ffefd4;font:17px/1.55 Arial,Thai,sans-serif}main{width:min(1100px,93%);margin:auto;padding:24px 0 60px}header{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.12em;font:bold 12px Arial;color:#7cdadc;border-bottom:1px solid #333e48;padding-bottom:16px}section{display:grid;grid-template-columns: minmax(255px,1fr) 1fr;gap:6%;margin:36px 0;align-items:center}h1{font: bold clamp(32px,4vw,58px)/1.15 Arial,Thai;letter-spacing:-.03em;margin:.25em 0}h2{margin:36px 0 12px;font-size:23px}p{color:#b5c0c9;max-width:42ch}b{color:#ff9764}button{background:none;color:inherit;border:1px solid #53606a;padding:11px 21px;font:bold 17px Arial;border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:#ffc05d;border-color:#ffc05d;color:#191b21}nav{display:flex;gap:8px;margin:20px 0}#phone,video{display:block;width:min(100%,39vh);aspect-ratio:9/16;margin:auto;background:url(Asok_Triptych.png) 50% center/auto 100% no-repeat;box-shadow:0 16px 48px #0009}video{background:#070811}img{width:100%;display:block}a{color:#8bdbd5;text-underline-offset:4px}aside{border-left:3px solid #ff9764;padding-left:16px}small{color:#8bdbd5}
+@media(max-width:680px){section{display:flex;flex-direction:column;gap:12px;margin:18px 0}article{width:100%}nav{margin:8px 0}header{font-size:10px}#phone,video{width:min(100%,35vh)}}
+</style>
+<main>
+<header><span>Signal Studio / What If Thailand</span><span>Study 0.5</span></header>
+<section><div id="phone" role="img" aria-label="ชายเสื้อส้มหันไปมองเจ้าหน้าที่ในขบวนรถที่สถานีอโศก"></div>
+<article><small>กรุงเทพฯ &nbsp; / &nbsp; อโศก &nbsp; / &nbsp; หลังเลิกงาน</small>
+<h1>ทั้งขบวนเงียบ<br>จนเขาเอ่ยปาก</h1>
+<nav aria-label="เลือกแนวภาพ"><button>F3</button><button>G</button><button>H</button></nav>
+<aside aria-live="polite"><b id="name"></b><p id="comment"></p></aside>
+<a href="#motion">ดูคลิปทดลอง F3 V3 ↓</a></article></section>
+<h2>01 &nbsp; ฉากเดียวกัน สามแนวภาพ</h2>
+<a href="Asok_Triptych.png"><img src="Asok_Triptych.png" alt="เปรียบเทียบภาพที่สถานีอโศกสามแบบ"></a>
+<h2>02 &nbsp; จากสงสัยไปถึงตกใจ</h2>
+<a href="Character_Study.png"><img src="Character_Study.png" alt="เปรียบเทียบภาพเต็มตัวและสามสีหน้า"></a>
+<section id="motion"><video controls playsinline preload="metadata" src="f3_v3/F3_Asok_v3.mp4"></video><article>
+<small>03 &nbsp; / &nbsp; F3 &nbsp; / &nbsp; 8.5 SEC</small>
+<h1>พี่ครับ…</h1>
+<p>ลองดูรอบแรกแบบปิดเสียง แล้วเปิดเสียงดูอีกครั้ง จังหวะไหนที่รู้ว่าเจ้าหน้าที่มีบางอย่างผิดปกติ?</p>
+<p>V3 ใช้เสียงจาก F2B ร่วมกับตัวละครเวกเตอร์ที่วาดใหม่และฉากสถานีอโศก เป็นการทดลองจังหวะและสีหน้า ภาพต้นแบบ G และ H ยังเป็นภาพนิ่ง</p>
+<a href="f3_v3/F3_Asok_v3.mp4">เปิดคลิปเต็มจอ ↗</a> · <a href="f3_v3/compare.html">เทียบกับ V2</a></article></section>
+</main>
+<script>
+const notes=[['Signal Puppet Premium','รูปทรงเหลี่ยมและขอบฟ้าช่วยแยกตัวละครออกจากฝน แม้ย่อภาพลงก็ยังเห็นทิศทางสายตา'],['Cinematic Graphic Novel','ตา คิ้ว และรอยย่นบนหน้าช่วยสื่อความลังเลก่อนตกใจ เหมาะกับช็อตใกล้ที่มีบทพูด'],['Thai Urban Noir','แสงส้มในรถไฟตัดกับฝนสีม่วง สร้างบรรยากาศได้ดี แต่รายละเอียดบนใบหน้าอาจจมหายเมื่อดูจอเล็ก']];
+const buttons=[...document.querySelectorAll('nav button')];
+function choose(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ document.querySelector('#phone').style.backgroundPosition=[1,50,99][i]+'% center';
+ document.querySelector('#name').textContent=notes[i][0];
+ document.querySelector('#comment').textContent=notes[i][1]
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));choose(0)
+</script></html>

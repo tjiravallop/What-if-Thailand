@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • ทดสอบการแสดง</title>
+<style>
+@font-face{font-family:Thai;src:url(art/Thai.ttf)}
+body{font:16px/1.5 system-ui,Thai,sans-serif;background:#0c111a;color:#ffedc9;margin:16px auto;width:min(95%,870px)}
+header,section,nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header{font:bold 12px system-ui;color:#74dacf;letter-spacing:.12em;padding-bottom:12px;border-bottom:1px solid #335160}
+h1{font-size:clamp(22px,4vw,34px);margin:12px 0}
+section{justify-content:center;gap:8px}
+figure{margin:0;width:min(48%,32vh)}
+video{display:block;width:100%;aspect-ratio:9/16;background:#151d25}
+figcaption{font-size:14px;margin-bottom:4px;color:#96abb6}
+figure+figure figcaption{color:#ffbd67}
+nav{margin-top:12px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;background:#1c2c3b;border:0;border-radius:6px;padding:6px 12px;color:inherit;cursor:pointer}
+button:first-child{background:#ffb052;color:#201b19}
+input{width:100%;accent-color:#57d9cf}
+p{font-size:15px;text-align:center;color:#a9bdc7}
+a{color:#75ddd0}
+</style>
+<header>SIGNAL STUDIO <span>F3 / ASOK • V3</span></header>
+<h1>ใบหน้าเดิมกับใบหน้าที่แก้ใหม่</h1>
+<section>
+<figure><figcaption>V2 · ฉบับเดิม</figcaption><video src="../f3_v2/F3_Asok_v2.mp4" muted playsinline preload="auto"></video></figure>
+<figure><figcaption>V3 · ฉบับแก้ไข</figcaption><video src="F3_Asok_v3.mp4" playsinline preload="auto"></video></figure>
+</section>
+<nav><button id="play">เล่นคู่กัน</button><button id="slow">ความเร็ว 1×</button><button id="audio">เสียง V3</button><output id="clock">0.00 / 8.50</output></nav>
+<input id="seek" type="range" aria-label="เวลา" min="0" max="8.5" value="0" step="0.001">
+<nav><button data-t="0.71">พระเอก</button><button data-t="4.38">เจ้าหน้าที่</button><button data-t="5.21">ตกใจ</button><button data-t="8.0">ผู้โดยสาร</button></nav>
+<p>เลือกช่วงเพื่อเทียบเฟรมเดียวกัน แล้วกดเล่นต่อได้ &nbsp; <a href="F3_Asok_v3.mp4">ดู V3 เต็มจอ</a></p>
+<script>
+const [a,b]=document.querySelectorAll('video'), $=id=>document.getElementById(id)
+const jump=t=>{a.currentTime=b.currentTime=Number(t)}
+const pause=()=>{a.pause();b.pause();$('play').textContent='เล่นคู่กัน'}
+$('play').onclick=async()=>{
+ if(!b.paused)return pause()
+ if(b.ended||b.currentTime>=8.49)jump(0)
+ a.currentTime=b.currentTime
+ try{await Promise.all([a.play(),b.play()]);$('play').textContent='หยุดชั่วคราว'}catch{pause();$('clock').textContent='เปิด MP4 โดยตรง'}
+}
+$('slow').onclick=()=>{
+ a.playbackRate=b.playbackRate=b.playbackRate===1?.5:1
+ $('slow').textContent='ความเร็ว '+b.playbackRate+'×'
+}
+$('audio').onclick=()=>{b.muted=!b.muted;a.muted=!b.muted;$('audio').textContent=b.muted?'เสียง V2':'เสียง V3'}
+$('seek').oninput=e=>{pause();jump(e.target.value)}
+for(const el of document.querySelectorAll('[data-t]'))el.onclick=()=>{pause();jump(el.dataset.t)}
+b.onended=pause
+b.ontimeupdate=()=>{
+ $('seek').value=b.currentTime
+ $('clock').textContent=b.currentTime.toFixed(2)+' / 8.50'
+ if(!b.paused&&!a.seeking&&Math.abs(a.currentTime-b.currentTime)>.095)a.currentTime=b.currentTime
+}
+</script></html>
