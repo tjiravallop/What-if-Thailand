@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="th"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>F3 • อโศก — ทดลองสลับหัว</title>
 <style>
 @font-face{font-family:Thai;src:url(../f3_v3/art/Thai.ttf)}
@@ -32,25 +33,39 @@ canvas{display:block;max-width:100%;height:auto}
 footer{font-size:14px;color:#b1c2bb;margin:20px 0}
 @media(max-width:880px){#cards{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:580px){#cards{grid-template-columns:repeat(2,1fr)}button{font-size:14px;padding:8px 11px}.tools{justify-content:flex-start}article:last-child{grid-column:1/3;width:calc(50% - 5px);justify-self:center}}
+#stage{border-top:1px solid #395254;margin-top:22px;padding-top:12px}
+#crowd{margin:auto;max-height:80vh;width:auto;max-width:100%;object-fit:contain}
+#castlist{font-size:14px;color:#8acbc3;margin:10px auto;text-align:center}
+#exportScene{color:#102426;background:#6be3d3}
 </style>
 <main>
-<header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3 CAST &nbsp; 01 + 02</div>
-<h1>อโศก • 10 ชุด 20 ลุค</h1></div><small>18.00 &nbsp; / &nbsp; BANGKOK</small></header>
+<header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3 CAST &nbsp; 01 – 06</div>
+<h1>อโศก • 30 ชุด 60 ลุค</h1></div><small>18.00 &nbsp; / &nbsp; BANGKOK</small></header>
 <p>แตะตัวละครหรือเลือกหัว A และ B ใต้ภาพเพื่อสลับหน้า ชุดและท่ายืนจะคงเดิม</p>
 <div class="pair" id="sets" aria-label="เลือกชุดตัวละคร"></div>
 <div class="tools"><div class="pair"><button id="allA">ทั้งหมด A</button><button id="allB">ทั้งหมด B</button></div>
-<div class="pair"><button id="allLooks" disabled>บันทึก 20 ลุค ↓ PNG</button><button id="save" disabled>บันทึก 5 คนนี้ ↓ PNG</button></div></div>
+<div class="pair"><button id="allLooks" disabled>บันทึก 60 ลุค ↓ PNG</button><button id="save" disabled>บันทึก 5 คนนี้ ↓ PNG</button></div></div>
 <div id="cards"></div>
-<footer>F3 • 01–10 &nbsp; • &nbsp; หัวสำรองจับคู่ตามขนาดคอของแต่ละคน &nbsp; • &nbsp; เลือก PNG ใต้การ์ดเพื่อเก็บตัวละครพื้นหลังโปร่งใส</footer>
+<footer>F3 • 01–30 &nbsp; • &nbsp; หัวสำรองจับคู่ตามขนาดคอของแต่ละคน &nbsp; • &nbsp; เลือก PNG ใต้การ์ดเพื่อเก็บตัวละครพื้นหลังโปร่งใส</footer>
+<section id="stage">
+<div class="tools"><div><small>ASOK &nbsp; / &nbsp; 18.00</small><h2>ทดสอบฝูงชนบนชานชาลา</h2></div>
+<div class="pair"><button id="portrait" aria-pressed="true">แนวตั้ง 9:16</button>
+<button id="wide" aria-pressed="false">แนวนอน 16:9</button>
+<button id="exportScene">บันทึกฉาก ↓ PNG</button></div></div>
+<p>แตะเปลี่ยนหน้าในการ์ดด้านบน แล้วดูผลกับคนที่อยู่ในฉากตามรหัสใต้ภาพ</p>
+<canvas id="crowd" aria-label="ภาพทดลองจัดตัวละครที่สถานีอโศก"></canvas>
+<div id="castlist"></div>
+</section>
 </main>
 <script src="cast.js"></script>
+<script src="crowd.js"></script>
 <script>
 const art=sets.map(set=>{
   const a=new Image(),b=new Image()
   a.src=set.a;b.src=set.b
   return {a,b}
 })
-let active=1
+let active=2
 const state=Array(cast.length).fill(false)
 const current=()=>cast.map((p,i)=>i).filter(i=>(cast[i].set||0)===active)
 const el=id=>document.getElementById(id)
@@ -61,8 +76,10 @@ function savePNG(canvas,filename){
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
   })
 }
-function show(i,mode){
+function show(i,mode,refresh=true){
+  const changed=state[i]!==mode
   state[i]=mode
+  if(changed && refresh)renderScene()
   const node=el('item'+i)
   node.querySelector('.figure').replaceChildren(character(cast[i],mode))
   node.querySelectorAll('.btns button').forEach((btn,k)=>btn.setAttribute('aria-pressed',k===Number(mode)))
@@ -93,7 +110,18 @@ function renderCards(){
     show(i,state[i])
   })
 }
+let vertical=true
+function renderScene(){
+  el('portrait').setAttribute('aria-pressed',vertical)
+  el('wide').setAttribute('aria-pressed',!vertical)
+  const ids=drawCrowd(el('crowd'),vertical,state)
+  el('castlist').textContent=ids.length+' คน   •   '+ids.map(id=>cast[id-1].id+(state[id-1]?'B':'A')).join('  ·  ')
+}
 function setup(){
+  el('portrait').onclick=()=>{vertical=true;renderScene()}
+  el('wide').onclick=()=>{vertical=false;renderScene()}
+  el('exportScene').onclick=()=>savePNG(el('crowd'),'F3_Asok_'+(vertical?'9x16':'16x9'))
+  renderScene()
   sets.forEach((set,index)=>{
     const button=document.createElement('button')
     button.textContent='0'+(index+1)+'  /  '+set.title
@@ -101,9 +129,11 @@ function setup(){
     el('sets').append(button)
   })
   renderCards()
-  el('allA').onclick=()=>current().forEach(i=>show(i,false))
-  el('allB').onclick=()=>current().forEach(i=>show(i,true))
-  el('allLooks').onclick=()=>savePNG(overview(),'F3_Asok_20')
+  for(const b of [false,true]) el(b?'allB':'allA').onclick=()=>{
+    current().forEach(i=>show(i,b,false))
+    renderScene()
+  }
+  el('allLooks').onclick=()=>savePNG(overview(),'F3_Asok_60')
   el('allLooks').disabled=false
   el('save').onclick=()=>{
     const cv=document.createElement('canvas')
@@ -113,5 +143,5 @@ function setup(){
   el('save').disabled=false
   window.ready=true
 }
-Promise.all([...art.flatMap(({a,b})=>[a.decode(),b.decode()]),document.fonts.load('34px Thai')]).then(setup)
+Promise.all([platform.decode(),...art.flatMap(({a,b})=>[a.decode(),b.decode()]),document.fonts.load('34px Thai')]).then(setup)
 </script></html>
