@@ -1,4 +1,5 @@
 """Local F3 acting study. Start a loopback-only static server for the canvas."""
+import argparse
 import base64
 import os
 import shutil
@@ -60,18 +61,32 @@ def mix(out):
     wavfile.write(out, RATE, (np.clip(bed, -.98, .98)*32767).astype('int16'))
 
 
-def render():
+def render(head_scale, frames):
     chrome = os.environ.get('CHROME') or shutil.which('chromium')
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
     with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         audio = Path(tmp) / 'mix.wav'
-        mix(audio)
         browser = pw.chromium.launch(executable_path=chrome, args=['--disable-gpu'])
         page = browser.new_page()
         page.goto(f'http://127.0.0.1:{server.server_port}/motion.html')
         page.evaluate('ready()')
-        dest = ROOT / 'F3_Asok_v3.mp4'
+        page.evaluate('scale => { window.heroHeadScale = scale }', head_scale)
+
+        def capture(i):
+            return base64.b64decode(page.evaluate('i => frame(i)', i))
+
+        name = 'F3_Asok_v3_1' if head_scale == .93 else f'F3_Asok_scale_{head_scale:g}'
+        if frames:
+            folder = ROOT / 'previews'
+            folder.mkdir(exist_ok=True)
+            for i in frames:
+                (folder / f'{name}_{i:03d}.jpg').write_bytes(capture(i))
+            browser.close()
+            server.shutdown()
+            return
+        mix(audio)
+        dest = ROOT / f'{name}.mp4'
         cmd = ['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),
                '-c:v','mjpeg','-i','pipe:0','-i',str(audio),'-vf',
                'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p',
@@ -80,7 +95,7 @@ def render():
                '-c:a','aac','-b:a','160k','-movflags','+faststart',str(dest)]
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc:
             for i in range(FRAMES):
-                enc.stdin.write(base64.b64decode(page.evaluate('i => frame(i)', i)))
+                enc.stdin.write(capture(i))
             enc.stdin.close()
             if enc.wait():
                 raise RuntimeError('Video encoding failed')
@@ -89,4 +104,12 @@ def render():
 
 
 if __name__ == '__main__':
-    render()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--head-scale', type=float, default=.93, help='V3 = 1.00, V3.1 = 0.93')
+    parser.add_argument('--frames', nargs='+', type=int, help='Only draw selected frames (0–203) to previews/')
+    args = parser.parse_args()
+    if not 0 < args.head_scale <= 2:
+        parser.error('Expected 0 < head scale <= 2')
+    if args.frames and any(i not in range(FRAMES) for i in args.frames):
+        parser.error('Frame out of range (0–203)')
+    render(args.head_scale, args.frames)

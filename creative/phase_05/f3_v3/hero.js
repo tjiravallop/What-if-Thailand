@@ -141,6 +141,11 @@ function lead(t){
  p('#ffae45','M-43 -66L'+(hx-5)+' '+(hy+28)+'L'+(hx+9)+' '+(hy+46)+'L24 -31Z')
  p(black,'M'+(hx+13)+' '+(hy+28)+'L'+(hx+44)+' '+(hy+40)+'L44 -14Z')
  upper(t,fear,lift)
- enter(hx,hy-11,nod-tilt*.8);portrait(t,turn,fear,say);exit()
+ // Scale the entire head around the jaw hinge, leaving the neck anchored.
+ const scale=window.heroHeadScale ?? 1
+ enter(hx,hy-11,nod-tilt*.8)
+ enter(8*(1-scale),42*(1-scale),0,scale)
+ portrait(t,turn,fear,say)
+ exit();exit()
  arm(t,fear,lift);exit()
 }
