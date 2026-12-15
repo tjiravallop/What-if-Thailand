@@ -88,6 +88,7 @@ B เป็นพื้น เล่าเหมือนเล่าเหต�
 | ต้องการทำอะไร | เปิดเฉพาะส่วนนี้ | จุดที่ต้องระวัง |
 | --- | --- | --- |
 | เทียบงานก่อน F3 | [ซอร์ส F2B](baseline/F2B_Source.zip) และ [บันทึกเดิม](creative/phase_05/README.md) | เก็บเป็นต้นฉบับและอ้างอิงทางเทคนิค ยังไม่ได้ตัดสินใจนำช็อต 30 วินาทีเข้า EP001 |
+| เลือกตัวประกอบอโศก | [cast_f3](creative/phase_05/cast_f3/README.md) ใช้ cast.js กับภาพต้นแบบสองไฟล์ | ภาพนิ่ง 01–05 สลับ A/B ในชุดเดียวกัน รอเลือกก่อนสร้างโครงขยับ |
 | แก้หน้าและการแสดง | [f3_v3](creative/phase_05/f3_v3/README.md) ใช้ hero.js, guard.js, scene.js และ art/infected.png | ชุด 8.5 วินาที เทียบขนาดหัวด้วย `--head-scale 1` ไฟล์หน้าใช้ร่วมกับชุดเต็มตัว |
 | ปรับก้าวและท่าทาง | [motion_15](creative/phase_05/motion_15/README.md) ใช้ gait.js, rig.js, shot.js, platform.png | วางข้าง f3_v3 เสมอ เสียงกระทบพื้นใน sound.py ใช้จังหวะเดียวกับเท้า |
 | ตรวจท่าและสร้างคลิป | [render.py](creative/phase_05/motion_15/render.py), [check.js](creative/phase_05/motion_15/check.js), [review.py](creative/phase_05/motion_15/review.py) | ตรวจเท้าลื่น ทะลุพื้น กรอบและความยาวกระดูก แล้วประเมินท่าด้วยตาอีกครั้ง |

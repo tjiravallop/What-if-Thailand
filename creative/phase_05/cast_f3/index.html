@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • อโศก — ทดลองสลับหัว</title>
+<style>
+@font-face{font-family:Thai;src:url(../f3_v3/art/Thai.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#f5eedc;background:#0f2326;font:16px Thai,sans-serif}
+main{margin:0 auto;max-width:1470px;padding:26px clamp(12px,3vw,45px)}
+header,.tools,.pair,.btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.tools{justify-content:space-between}
+.brand,small{font:bold 13px Arial,sans-serif;letter-spacing:.12em;color:#69ddce}
+h1{font-size:clamp(25px,3vw,42px);margin:.3em 0 0}
+h2{font-size:clamp(17px,1.5vw,22px);margin:0}
+p{margin:5px 0 15px;line-height:1.55;color:#d2ddd6}
+.tools{border-top:1px solid #395254;padding:16px 0}
+button{font:inherit;font-weight:bold;color:inherit;background:#21393b;cursor:pointer;border:1px solid #547172;border-radius:5px;padding:9px 14px}
+button:focus-visible{outline:3px solid #fa8;outline-offset:2px}
+button:hover{filter:brightness(1.18)}
+button[aria-pressed=true],#save{background:#6be3d3;color:#102426;border-color:#6be3d3}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+article{min-width:0;text-align:center;background:#1b3235;border-radius:6px;overflow:hidden}
+.info{padding:11px 8px 5px}
+canvas{display:block;max-width:100%;height:auto}
+.figure{width:100%;border:none;border-radius:0;display:block;padding:0;background:linear-gradient(170deg,#f8f0dd,#e8d8b6)}
+.figure:hover{filter:brightness(1.02)}
+.figure:focus-visible{outline-offset:-4px}
+.btns{flex-wrap:nowrap;gap:6px;padding:6px}
+.btns button{flex:1;min-width:0;font:bold 16px Arial,sans-serif;padding:4px;display:flex;align-items:center;justify-content:space-evenly}
+.btns canvas{width:64%;border-radius:2px;background:#ece1cb}
+.png{font-size:14px;border:0;background:transparent;padding:8px;color:#a2e9df}
+footer{font-size:14px;color:#b1c2bb;margin:20px 0}
+@media(max-width:880px){#cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){#cards{grid-template-columns:repeat(2,1fr)}button{font-size:14px;padding:8px 11px}.tools{justify-content:flex-start}article:last-child{grid-column:1/3;width:calc(50% - 5px);justify-self:center}}
+</style>
+<main>
+<header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3 CAST &nbsp; 01</div>
+<h1>อโศก • ผู้คนบนชานชาลา</h1></div><small>18.00 &nbsp; / &nbsp; BANGKOK</small></header>
+<p>แตะตัวละครหรือเลือกหัว A และ B ใต้ภาพเพื่อสลับหน้า ชุดและท่ายืนจะคงเดิม</p>
+<div class="tools"><div class="pair"><button id="allA">ทั้งหมด A</button><button id="allB">ทั้งหมด B</button></div>
+<button id="save" disabled>บันทึกภาพรวม PNG</button></div>
+<div id="cards"></div>
+<footer>แบบร่าง V1 &nbsp; • &nbsp; หัวสำรองจับคู่ตามขนาดคอของแต่ละคน &nbsp; • &nbsp; เลือก PNG ใต้การ์ดเพื่อเก็บตัวละครพื้นหลังโปร่งใส</footer>
+</main>
+<script src="cast.js"></script>
+<script>
+const art={a:new Image(),b:new Image()}
+art.a.src='lineup-a.png';art.b.src='heads-b.png'
+const state=Array(5).fill(false)
+const el=id=>document.getElementById(id)
+function savePNG(canvas,filename){
+  canvas.toBlob(blob=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob);a.download=filename+'.png'
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+  })
+}
+function show(i,mode){
+  state[i]=mode
+  const node=el('item'+i)
+  node.querySelector('.figure').replaceChildren(character(cast[i],mode))
+  node.querySelectorAll('.btns button').forEach((btn,k)=>btn.setAttribute('aria-pressed',k===Number(mode)))
+  node.querySelector('.png').textContent='↓ PNG   /   '+cast[i].id+(mode?'B':'A')
+  for(const k of [0,1]) el(k?'allB':'allA').setAttribute('aria-pressed',state.every(v=>Number(v)===k))
+}
+function renderCards(){
+  cast.forEach((p,i)=>{
+    const node=document.createElement('article')
+    node.id='item'+i
+    node.innerHTML='<button class="figure" aria-label="สลับหัว'+p.label+'"></button><div class="info"><small>F3.'+p.id+'</small><h2>'+p.label+'</h2></div><div class="btns"></div><button class="png"></button>'
+    el('cards').append(node)
+    node.querySelector('.figure').onclick=()=>show(i,!state[i])
+    for(const b of [false,true]){
+      const btn=document.createElement('button')
+      btn.textContent=b?'B':'A'
+      btn.setAttribute('aria-label',p.label+' หัว '+btn.textContent)
+      const thumb=document.createElement('canvas')
+      thumb.width=thumb.height=132
+      faceIcon(thumb.getContext('2d'),p,b,0,0,132)
+      btn.append(thumb);node.querySelector('.btns').append(btn)
+      btn.onclick=()=>show(i,b)
+    }
+    node.querySelector('.png').onclick=()=>savePNG(character(p,state[i]),'F3_'+p.id+(state[i]?'B':'A'))
+    show(i,false)
+  })
+  el('allA').onclick=()=>cast.forEach((_,i)=>show(i,false))
+  el('allB').onclick=()=>cast.forEach((_,i)=>show(i,true))
+  el('save').onclick=()=>{
+    const cv=document.createElement('canvas')
+    drawSheet(cv,state)
+    savePNG(cv,'F3_Asok_'+state.map(v=>v?'B':'A').join(''))
+  }
+  el('save').disabled=false
+  window.ready=true
+}
+Promise.all([art.a.decode(),art.b.decode(),document.fonts.load('34px Thai')]).then(renderCards)
+</script></html>
