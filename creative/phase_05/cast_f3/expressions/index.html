@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>F3 • คลังสีหน้าตัวละคร</title>
+<style>
+@font-face{font-family:Thai;src:url(data:font/ttf;base64,FONT_DATA)}
+*{box-sizing:border-box}
+body{font:17px Thai,sans-serif;margin:auto;background:#0e2326;color:#fff3db;padding:24px clamp(12px,4vw,48px);max-width:1240px}
+header,.tools,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header,.row{justify-content:space-between}
+small,.brand{font:700 14px Arial;letter-spacing:2px;color:#7ddfd5}
+h1,h2,h3,p{margin:.3em 0}h1{font-size:clamp(27px,4vw,42px)}h2{font-size:26px}
+p,summary{color:#c4d8d2}summary{cursor:pointer}
+button{border:1px solid #496364;border-radius:6px;background:#193538;color:inherit;font:700 16px Thai;cursor:pointer;padding:8px 13px}
+button:hover{filter:brightness(1.13)}button:focus-visible{outline:3px solid #ffb772}
+button[aria-pressed=true],#head{background:#71dfd0;color:#122a2c;border-color:#71dfd0}
+#people,#faces{display:grid;gap:7px;margin:18px 0;grid-template-columns:repeat(5,minmax(0,1fr))}
+#people{grid-template-columns:repeat(10,minmax(0,1fr))}
+#people button{font:700 17px Arial;padding:12px 0}
+#faces button{padding:4px 4px 7px;font-size:clamp(12px,1.5vw,17px)}
+#faces canvas{border-radius:3px;background:#f2e5ca;margin-bottom:5px}
+canvas{display:block;max-width:100%;height:auto}
+#work{display:grid;grid-template-columns:minmax(0,27fr) minmax(0,73fr);gap:clamp(10px,3vw,32px)}
+#pose,#portrait{background:#f2e5ca;display:grid;place-items:center;border-radius:7px;overflow:hidden;min-width:0}
+#pose canvas{max-height:680px;object-fit:contain}
+#portrait{background:#e4d3b3}
+#portrait canvas{max-height:305px;object-fit:contain}
+#name,#feeling{color:#ffb970}
+#detail{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:18px}
+input{accent-color:#71dfd0;width:100%;margin:14px 0}
+hr{border:0;border-top:1px solid #365153;margin:20px 0}
+#reset{padding:3px 11px;font-size:14px}
+footer{font-size:14px;margin-top:26px}pre{white-space:pre-wrap}
+@media(max-width:790px){#people{grid-template-columns:repeat(5,minmax(0,1fr))}#detail{grid-template-columns:1fr}#portrait canvas{max-height:220px}#pose{align-self:start}#work{grid-template-columns:minmax(0,26fr) minmax(0,74fr)}#faces{gap:3px}#faces button{padding:2px 1px 4px}h2{font-size:20px}#faces{margin:10px 0}body{font-size:15px}.tools{gap:5px}button{padding:7px;font-size:14px}}
+</style>
+<header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3</div>
+<h1>คลังสีหน้าตัวละคร</h1></div><h2 id="title"></h2></header>
+<p id="loading">กำลังแยกชิ้นส่วนใบหน้า…</p>
+<main id="editor" hidden>
+<div id="people" aria-label="เลือกตัวละคร"></div>
+<div id="work">
+<div id="pose" aria-label="ภาพเต็มตัว"></div>
+<section>
+<div class="row"><h2 id="name"></h2><small>ASOK &nbsp; / &nbsp; 05</small></div>
+<div id="faces" aria-label="เลือกสีหน้า"></div>
+<div id="detail">
+<div id="portrait" aria-label="ภาพเฉพาะหัว"></div>
+<div><h2 id="feeling"></h2>
+<div class="row"><label for="angle">ก้มคางเพิ่ม <output id="degree"></output></label><button id="reset">คืนมุมเดิม</button></div>
+<input type="range" min="0" max="12" value="0" id="angle">
+<div class="tools"><button id="head">↓ เฉพาะหัว</button><button id="full">↓ เต็มตัว</button></div>
+<hr>
+<div class="tools"><button id="layer">↓ เลเยอร์หัว</button><button id="base">↓ ตัวเปล่า</button></div>
+</div></div>
+<hr>
+<div class="tools"><button id="sheet">↓ ตาราง 25 สีหน้า</button></div>
+</section>
+</div>
+<footer>
+<p>ใช้เลเยอร์หัวกับตัวเปล่ารหัสเดียวกัน ขนาด 400×1080 พิกเซล วางชิดมุมซ้ายบนตรงกัน แล้วเปลี่ยนเฉพาะเลเยอร์หัวเมื่อต้องการเปลี่ยนอารมณ์</p>
+<p>ภาพเฉพาะหัวขนาด 400×400 พิกเซล พื้นโปร่งใส ตารางแสดงมุมเดิมของชุด A หรือ B ที่เลือก</p>
+<details><summary>Font license · Noto Sans Thai</summary><pre>FONT_LICENSE</pre></details>
+</footer>
+</main>
+<script>
+/* COMMON */
+const atlas=/* DATA */
+/* APP */
+</script></html>
