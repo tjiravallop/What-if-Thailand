@@ -94,7 +94,10 @@ function testAction(m){
    const r=z.tilt,{mouth,target}=m.contact
    const jaw=world({x:z.ear.x+36*Math.cos(r)-23*Math.sin(r),y:z.ear.y+36*Math.sin(r)+23*Math.cos(r)})
    eq(dist(jaw,mouth),0)
-   if(u>=.46&&u<=.73)assert(dist(mouth,target)<18)
+   if(m.fall!==undefined){
+    if(m.contact.dip>.95)assert(dist(mouth,target)<5)
+    if(m.fall>0&&m.fall<.7)assert(dist(world(z.arm[0].wrist),m.arm[0].shoulder)<47)
+   }else if(u>=.46&&u<=.73)assert(dist(mouth,target)<18)
   }
  }
  if(m.props.box){
@@ -141,3 +144,26 @@ assert.throws(()=>R.sample('bad',0))
 assert.equal(R.atTime('squat',12).u,1)
 assert.equal(R.atTime('ride',1.8).u,0)
 console.log('chair, falls, squat, 723 bike adjustments, limits and timing OK')
+
+// A branch ends on the exact starting pose of the matching loop, even
+// when absolute playback times and the clip IDs differ.
+for(const id of ['rushFront','rushBack']){
+ const {seconds,next}=R.actions[id]
+ const end=R.sample(id,1),first=R.sample(next,0)
+ const geometry=({id,u,t,partner,...pose})=>partner?{...pose,partner:geometry(partner)}:pose
+ assert.deepEqual(geometry(end),geometry(first))
+ assert.deepEqual(geometry(first),geometry(R.sample(next,1)))
+ const sign=end.partner.mirror?-1:1
+ assert(sign*R.sample(id,0).partner.hip.x===(id==='rushFront'?382:-382))
+ assert.equal(end.supine,id==='rushFront')
+ assert.equal(end.closed,1)
+ assert.equal(R.atTime(id,seconds,{follow:true}).id,next)
+ assert.equal(R.atTime(id,seconds).id,id)
+ for(let i=0;i<=66;i++){
+  const t=seconds+i/24,p=R.atTime(id,t,{follow:true})
+  eq(p.t,t)
+  assert.deepEqual(geometry({...p,partner:null,contact:null}),geometry({...end,partner:null,contact:null}))
+  assert.deepEqual(p.partner.leg,end.partner.leg)
+ }
+}
+console.log('Both joins, body holds and loops OK')

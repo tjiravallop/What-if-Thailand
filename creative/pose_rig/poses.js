@@ -251,6 +251,13 @@
  }
  function atTime(id,seconds,options){
   const a=actions[id],t=seconds/a.seconds
+  if(options?.follow && a.next && seconds>=a.seconds){
+   const next=actions[a.next]
+   const pose=sample(a.next,clamp((seconds-a.seconds)/next.seconds),options)
+   pose.t=a.seconds+pose.t
+   pose.partner.t=pose.t
+   return pose
+  }
   return sample(id,a.loop?t-Math.floor(t):clamp(t),options)
  }
  return {bones,actions,bikeDefaults,sample,atTime}

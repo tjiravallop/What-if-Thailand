@@ -14,7 +14,23 @@ with sync_playwright() as pw:
     page.set_content((out/'F3_Rig.html').read_text())
     page.evaluate('document.fonts.ready')
     page.evaluate('R.ready')
-    assert page.evaluate("id==='leap' && u===R.actions.leap.mark")
+    assert page.evaluate("id==='rushFront' && duration()===5.25")
+    for key in ('rushFront','rushBack'):
+        page.click('#'+key)
+        page.locator('#phase').fill('470')
+        page.click('#play')
+        page.wait_for_function('pose.id===R.actions[id].next')
+        page.click('#play')
+        with page.expect_download(timeout=5000) as event:
+            page.click('#track')
+        target=out/'tracks'/(key+'_full.json')
+        event.value.save_as(target)
+        track=json.loads(target.read_text())
+        frames=track['frames']
+        assert track['seconds']==5.25 and len(frames)==127
+        assert frames[59]['id']==key and frames[60]['id']==key.replace('rush','feed')
+        assert all(abs(p['t']-i/24)<1e-6 for i,p in enumerate(frames))
+    page.uncheck('#follow')
     page.get_by_text('ชุดเดิม',exact=True).click()
     page.check('#hands')
     page.check('#flip')
@@ -60,7 +76,7 @@ with sync_playwright() as pw:
             if ext=='json':
                 pose=json.loads(target.read_text())['pose']
                 assert pose['id']==name and pose['u']==action.get('mark',1)
-                assert ('partner' in pose)==(action.get('group')=='ฉากคู่')
+                assert ('partner' in pose)==(action.get('group') in ('ฉากคู่','จู่โจม'))
             else:
                 assert target.read_bytes().startswith(b'\x89PNG')
         with page.expect_download(timeout=5000) as event:
@@ -87,10 +103,10 @@ with sync_playwright() as pw:
       for(const [id,a] of Object.entries(R.actions)){
         if(!a.group)continue
         for(let i=0;i<=100;i++){
-          const m=R.sample(id,i/100),scale=a.scale
+          const m=R.sample(id,i/100),view=m.camera||a,scale=view.scale
           for(const flip of [false,true]){
             g.clearRect(0,0,800,560)
-            R.draw(g,m,{x:400+(flip?1:-1)*scale*a.center,y:524,scale,shadow:false,flip})
+            R.draw(g,m,{x:400+(flip?1:-1)*scale*view.center,y:view.ground??524,scale,shadow:false,flip})
             if(ink(0,0,800,3)||ink(0,0,3,560)||ink(797,0,3,560))
               throw Error('Out of frame '+id+' '+i)
             if(id==='roll'&&!ink(0,520,800,4))throw Error('No roll contact '+i)
@@ -127,7 +143,7 @@ with sync_playwright() as pw:
         }
         return {center:a.center+((left+right)/2-400)/a.scale,w:(right-left)/a.scale,h:(524-top)/a.scale}
       }
-      const catalog=Object.entries(R.actions).filter(([key,a])=>a.group)
+      const catalog=Object.entries(R.actions).filter(([key,a])=>a.group && !('back' in a))
       for(const [i,[id,a]] of catalog.entries()){
         const x=26+i%4*290,y=151+Math.floor(i/4)*325
         if(i%4===0){
@@ -150,5 +166,44 @@ with sync_playwright() as pw:
       return board.toDataURL().split(',')[1]
     }''')
     (out/'F3_Poses.png').write_bytes(base64.b64decode(preview))
+    attacks=page.evaluate('''()=>{
+      const board=document.createElement('canvas')
+      board.width=2640;board.height=1624
+      const g=board.getContext('2d')
+      g.scale(2,2)
+      const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)}
+      const ink='#08252b',orange='#ff6436',teal='#85e4d4',paper='#f7f2e5'
+      function text(s,x,y,n,col=paper){
+        g.fillStyle=col;g.font='bold '+n+'px Thai, Arial, sans-serif';g.fillText(s,x,y)
+      }
+      rect(0,0,1320,812,ink)
+      rect(24,20,65,56,orange);text('F3',35,61,34,ink)
+      text('WHAT IF THAILAND',109,45,25)
+      text('MOTION LIBRARY    /    05',109,70,16,teal)
+      g.textAlign='right';text('ซอมบี้จู่โจม  •  สองทิศทาง',1294,59,33);g.textAlign='left'
+      for(const [row,id] of ['rushFront','rushBack'].entries()){
+        const y=136+337*row
+        text(row?'02':'01',24,y-14,19,orange)
+        text(row?'จากด้านหลัง   /   ล้มคว่ำ':'จากด้านหน้า   /   ล้มหงาย',71,y-14,24,teal)
+        const times=row?[.46,1.61,2.04,3.82]:[.46,1.43,1.99,3.82]
+        for(const [i,t] of times.entries()){
+          const m=R.atTime(id,t,{follow:true})
+          const x=24+i*320,scale=[.43,.51,.49,.54][i]
+          const center=(row?[-146,138,260,274]:[143,9,-69,-108])[i]
+          g.save()
+          g.beginPath();g.rect(x,y,310,276);g.clip()
+          rect(x,y,310,276,paper);rect(x,y+234,310,42,'#e4e6d9')
+          rect(x,y+234,310,1,'#a8b8af')
+          R.draw(g,m,{x:x+155-scale*center,y:y+234,scale})
+          text(['เข้าประชิด','เสียหลัก','ล้มถึงพื้น','ก้มกินศพ'][i],x+14,y+263,20,ink)
+          g.textAlign='right';text(t.toFixed(2)+' s',x+295,y+262,16,'#486360')
+          g.restore()
+        }
+      }
+      text('F3   /   2D  RIG',24,788,17,teal)
+      g.textAlign='right';text('จู่โจม 2.50 วินาที    +    ท่ากินศพ 2.75 วินาที',1293,788,21)
+      return board.toDataURL().split(',')[1]
+    }''')
+    (out/'F3_Attacks.png').write_bytes(base64.b64decode(attacks))
     browser.close()
-    print('Offline controls, 21 PNGs, pose JSONs and 24 fps tracks, 375px viewport, 3232 camera checks and pose sheet OK')
+    print('Offline controls, 25 PNGs, pose JSONs and 27 tracks, 375px viewport, 4040 camera checks and pose sheet OK')

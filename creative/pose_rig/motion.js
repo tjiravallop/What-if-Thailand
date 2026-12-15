@@ -3,7 +3,16 @@
  function action(label,group,seconds,mark,center=0,scale=1,prop=false){
   return {label,group,seconds,mark,center,scale,prop}
  }
+ function attackPair(back){
+  const center=back?50:48,scale=back ? .76 : .84
+  const name=back?'Back':'Front'
+  return {
+   ['rush'+name]:{...action(back?'จู่โจมจากหลัง':'จู่โจมจากหน้า','จู่โจม',2.5,back ? .67 : .61,center,scale),back,next:'feed'+name},
+   ['feed'+name]:{...action(back?'กินศพท่าคว่ำ':'กินศพท่าหงาย','จู่โจม',2.75,.48,center,scale),back,loop:true}
+  }
+ }
  Object.assign(movement,{
+  ...attackPair(false),...attackPair(true),
   roll:action('ม้วนหน้า','เคลื่อนที่',1.86,.334,251,.88),
   dash:action('พุ่งตัวต่ำ','เคลื่อนที่',.98,.5,188,.94),
   duck:action('ย่อหลบ','เคลื่อนที่',1.12,.5,30),
@@ -170,6 +179,7 @@
   return m
  }
  function motion(id,u){
+  if('back' in movement[id])return attack(id,u)
   if(id==='roll')return forwardRoll(u)
   if(['shoulder','upperArm','wrist','grapple'].includes(id))return encounter(id,u)
   if(['batter','guard','knee','kick'].includes(id))return sport(id,u)
@@ -277,3 +287,78 @@
   return hero
  }
  function guardMouth(r){return pt(36*cos(r)-23*sin(r),36*sin(r)+23*cos(r))}
+ // Two approaches share the V3 fall tracks. Coordinates on the guard's
+ // horizontal axis always increase in the direction of the lunge.
+ function attack(id,u){
+  const def=movement[id],back=def.back,feed=def.loop
+  const sign=back?1:-1
+  const v=feed||u===1?1:mix(-.4,1,u)
+  const fall=clamp(v)
+  const C=(...keys)=>curve(v,...keys)
+  const m=sample(back?'faceDown':'faceUp',fall)
+  m.id=id;m.u=u;m.t=def.seconds*u
+  m.fall=fall
+  m.supine=!back
+  m.shock=step(-.27,.08,v)*(1-step(.78,.99,v))
+  m.faceTime=v>=.98 ? .405 : 1.04+min(v,.8)
+  m.closed=step(.78,.98,v)
+  // Smooth camera hints travel with the action. Scene-space joints never
+  // depend on the camera, including the stationary feeding loops.
+  m.camera={
+   center:back?C(-.4,-190,0,-124,.29,-28,.55,168,.8,272,1,274):
+    C(-.4,190,0,118,.32,35,.6,-56,.83,-105,1,-105),
+   scale:C(-.4,.94,0,1,.48,1,.83,1.14,1,1.2),
+   ground:C(-.4,524,.56,524,.84,474,1,442)
+  }
+  const upper=lerpPoint(m.arm[0].shoulder,m.arm[1].shoulder,.5)
+  const shoulder=pt(upper.x*sign,upper.y)
+  // Once both knees settle, only the spine, head, elbows and fingers
+  // of the guard move. The last frame returns to the same kneeling pose.
+  const dip=feed?curve(u,0,0,.17,1,.24,.92,.33,.61,.48,1,.55,.96,.73,.24,.85,.97,.9,.88,1,0):0
+  const jaw=feed?dip*sin(12*PI*u):0
+  const settle=step(.76,1,v)
+  const h=back?C(-.4,229,-.18,218,0,233,.2,222,.43,230,.58,205,.74,147,.82,134,1,134):
+   C(-.4,229,-.18,218,0,233,.18,225,.31,219,.46,191,.61,151,.78,134,1,134)
+  const x=back?C(-.4,-382,-.25,-343,0,-207,.15,-190,.3,-123,.45,-12,.56,83,.7,182,.83,218,1,223):
+   C(-.4,-382,-.25,-343,0,-207,.15,-196,.31,-146,.45,-92,.61,-32,.72,34,.85,58,1,61)
+  const startLean=back?C(-.4,14,-.22,29,0,27,.23,35,.48,43,.6,54,.76,66,1,71):
+   C(-.4,14,-.22,29,0,27,.22,34,.38,47,.58,61,.76,69,1,71)
+  const lean=startLean+dip*(back?23:31)
+  const tilt=C(-.4,18,-.18,12,0,22,.28,26,.65,51,1,55)+dip*17+3*jaw
+  const kneeClearance=134+.45*clamp((back?223:61)-x,0,25)
+  const z=body(id,u,x,max(h,kneeClearance),lean,tilt,true)
+  z.mirror=!back
+  z.kneel=true
+  z.chew=dip*(.55+.45*cos(14*PI*u))
+  m.partner=z
+  const mouth=guardMouth(z.tilt)
+  m.contact={mouth:pt(sign*(z.ear.x+mouth.x),z.ear.y+mouth.y),
+   target:pt(back?402:-238,back?-94:-71),dip}
+  for(let i=0;i<2;i++){
+   const frontLeg=i===0
+   let base,lift,r
+   if(frontLeg){
+    base=back?C(-.4,-418,-.33,-418,-.02,-166,.28,-166,.66,126,1,126):
+     C(-.4,-418,-.33,-418,-.02,-166,.27,-166,.68,-36,1,-36)
+    lift=C(-.4,0,-.33,0,-.18,73,-.02,0,.28,0,.49,back?93:61,.67,0,1,0)
+    r=C(-.4,16,-.19,44,-.02,0,.26,0,.46,33,.68,72,1,72)
+   }else{
+    base=back?C(-.4,-337,-.06,-337,.32,-34,.5,-34,.76,5,1,5):
+     C(-.4,-337,-.06,-337,.29,-120,.47,-120,.75,-157,1,-157)
+    lift=C(-.4,0,-.06,0,.12,97,.3,0,.48,0,.61,48,.75,0,1,0)
+    r=C(-.4,0,-.24,0,.05,63,.3,4,.48,14,.68,75,1,75)
+   }
+   legTo(z,restFoot(base,lift,r))
+   const s=shoulderAt(z,i)
+   const reaching=step(-.34,-.015,v)
+   const rest=along(s,148,i?42:25)
+   const torso=lerpPoint(shoulder,pt(sign*m.hip.x,m.hip.y),i ? .54 : .18)
+   const grip=add(torso,i?-22:-7,-17-24*step(.41,.77,v))
+   const brace=pt((back?434:274)-(i?110:5),back?-92:-67)
+   const hand=lerpPoint(rest,lerpPoint(grip,brace,settle),reaching)
+   const length=hypot(hand.x-s.x,hand.y-s.y)
+   const wrist=lerpPoint(s,hand,min(1,162/length))
+   armTo(z,i,wrist,'hanging',C(-.4,46,-.13,5,.22,43,.62,54,1,38)-dip*5)
+  }
+  return m
+ }

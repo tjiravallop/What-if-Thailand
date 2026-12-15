@@ -210,7 +210,8 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   if(atlas?.naturalWidth){
    c.drawImage(atlas,0,0,atlas.naturalWidth/4,atlas.naturalHeight/2,-39,-51,103,103)
   }
-  p(black,'M24 21L32 19 42 21 31 25 37 31 28 30Z')
+  const bite=m.chew||0
+  p(black,'M24 21L32 19 42 21 31 25 37 '+(31+5*bite)+' 28 30Z')
   p('#fce3a4','M32 20L40 21 36 25 35 22 33 24Z')
   p('#ffdd71','M29 0L36 1 34 4Z')
   exit()
@@ -238,7 +239,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  function torso(){
   if(m.infected)return infectedTorso()
   enter(m.hip.x,m.hip.y,m.lean)
-  if(m.id==='faceUp' && m.lean<-.9)c.scale(1-.12*step(.65,.83,m.u),1)
+  if((m.id==='faceUp'||m.supine) && m.lean<-.9)c.scale(1-.12*step(.65,.83,m.fall??m.u),1)
   p(rim,'M-34 -139L-48 -119 -37 -42 -41 -9 -28 -9Z')
   p(black,'M-32 -141L-9 -157 23 -149 41 -122 33 -48 39 -11 17 8 -39 0 -33 -46 -44 -116Z')
   p(grad(-34,-62,34,-121,'#ad2815','#ff4d11','#ff8a2c'),'M-29 -138L-9 -151 20 -145 37 -121 29 -54 34 -15 12 3 -34 -5 -30 -59 -40 -111Z')
@@ -255,7 +256,12 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    // Only the cheek, jaw and ear show below the shell.
    c.clip(new Path2D('M-45 -24L81 -50 125 -35 128 31 135 113 -43 112Z'))
   }
-  portrait(m.id==='ride'?1+.12*sin(m.u*PI*2):1+m.t,.13,m.shock,0)
+  portrait(m.faceTime??(m.id==='ride'?1+.12*sin(m.u*PI*2):1+m.t),.13,m.shock,0)
+  if(m.closed){
+   c.globalAlpha*=m.closed
+   p('#ffac4c','M56 -4L92 -4 94 11 66 13Z')
+   line(black,4,62,1,79,5,91,3)
+  }
   exit()
   if(m.id==='ride'&&helmet){
    c.translate(-378,-154)
@@ -298,7 +304,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
     const lift=Math.max(0,-Math.max(f.toe.y,f.heel.y))
     ellipse('#12253028',f.ankle.x,1,54/(1+lift/200),4)
    }
-   if(m.hip.y>-140&&m.shock)ellipse('#1225302b',m.hip.x,1,159,6)
+   if(m.hip.y>-140&&(m.shock||m.fall))ellipse('#1225302b',m.hip.x,1,159,6)
   }
  }
  if(props&&m.props.box)platform(m.props.box)
@@ -313,10 +319,10 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   if(props&&m.props.bike)scooter(m.props.bike)
   ellipse(black,m.hip.x,m.hip.y,31,24)
   torso()
-  if(layer==='back'&&m.id!=='grapple')leg(m.leg[0],true)
+  if(layer==='back'&&m.id!=='grapple'&&!m.kneel)leg(m.leg[0],true)
  }
  if(layer!=='back'){
-  if(layer!=='front'||m.id==='grapple')leg(m.leg[0],true)
+  if(layer!=='front'||m.id==='grapple'||m.kneel)leg(m.leg[0],true)
   arm(m.arm[0],true)
  }
  if(z)draw(c,z,{flip:z.mirror,shadow:false,bones,layer:'front'})

@@ -26,7 +26,7 @@ input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;mi
 @media(max-width:640px){main{padding:10px}header{margin:5px 0 13px}header div{font-size:11px}header span{font-size:13px}nav,.row{gap:6px}button{padding:7px 10px;font-size:14px}#stage{margin:9px 0}#settings{grid-template-columns:1fr 1fr}#clock{font-size:12px}footer{font-size:14px}}
 </style>
 <main>
-<header><strong>F3</strong><div>WHAT IF THAILAND</div><span>คลังท่าทาง  /  04</span></header>
+<header><strong>F3</strong><div>WHAT IF THAILAND</div><span>คลังท่าทาง  /  05</span></header>
 <nav id="groups" aria-label="หมวดท่า"></nav>
 <nav id="modes" aria-label="ท่าทาง"></nav>
 <div id="stage"><canvas width="1600" height="1120" id="scene"></canvas></div>
@@ -36,6 +36,7 @@ input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;mi
 <button id="mark">ท่าหลัก</button><button id="last">ท่าจบ</button>
 </div>
 <footer><div class="row">
+<label id="chain"><input type="checkbox" id="follow" checked> ต่อท่ากินศพ</label>
 <label><input type="checkbox" id="hands"> ขยายมือ</label>
 <label><input type="checkbox" id="bones"> ข้อต่อ</label>
 <label><input type="checkbox" id="flip"> กลับด้าน</label>
@@ -48,7 +49,7 @@ input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;mi
 <script src="output/f3-rig.js"></script>
 <script>
 const $=id=>document.getElementById(id), R=F3Rig
-let id='leap', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
+let id='rushFront', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
 const canvas=$('scene'), ctx=canvas.getContext('2d')
 const groups=new Map()
 for(const [key,a] of Object.entries(R.actions)){
@@ -57,6 +58,10 @@ for(const [key,a] of Object.entries(R.actions)){
  groups.get(group).push(key)
 }
 const cue={
+ rushFront:'ซอมบี้เข้าจากด้านหน้า คนเสื้อส้มเสียหลักล้มหงาย',
+ rushBack:'ซอมบี้พุ่งเข้าจากด้านหลัง คนเสื้อส้มยื่นมือยันแล้วล้มคว่ำ',
+ feedFront:'ต่อจากจู่โจมด้านหน้า • ร่างนอนหงาย • เล่นวนได้',
+ feedBack:'ต่อจากจู่โจมด้านหลัง • ร่างนอนคว่ำ • เล่นวนได้',
  roll:'ม้วนหน้า • ดูการถ่ายน้ำหนักจากฝ่ามือไปยังไหล่และหลังที่ความเร็ว 0.25×',
  dash:'พุ่งตัวต่ำ • ส่งตัวไปข้างหน้าแล้วกลับมาทรงตัว',
  duck:'ย่อหลบ • ลดระดับศีรษะแล้วกลับขึ้นมา',
@@ -79,12 +84,22 @@ const cue={
  faceDown:'เสียหลัก • ยื่นแขน • กางนิ้ววางมือราบ • พับศอกลง',
  faceUp:'เสียสมดุล • สะโพกลงก่อน • กางนิ้ว • คว่ำฝ่ามือลงข้างตัว'}
 function stop(){cancelAnimationFrame(raf);live=false;$('play').textContent='เล่น'}
+function continuation(){
+ return $('follow').checked && R.actions[id].next
+}
+function duration(){
+ const next=continuation()
+ return R.actions[id].seconds+(next?R.actions[next].seconds:0)
+}
+function frameAt(t){
+ return R.atTime(id,t,{bike:config,follow:!!continuation()})
+}
 function paint(){
- pose=R.sample(id,u,{bike:config})
+ pose=continuation()?frameAt(u*duration()):R.sample(id,u,{bike:config})
  const flip=$('flip').checked, close=$('hands').checked
- const def=R.actions[id]
- let scale=def.scale||1
- let cx=R.actions[id].center,y=524
+ const view=pose.camera||R.actions[id]
+ let scale=view.scale||1
+ let cx=view.center,y=view.ground??524
  if(close){
   // Track both palm centres so the far fingertips stay in frame.
   const [a,b]=pose.arm
@@ -106,16 +121,18 @@ function paint(){
  ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
  R.draw(ctx,pose,{x,y,scale,flip,bones:$('bones').checked,props:$('props').checked})
  if(close){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(0,0,165,80)}
- ctx.fillStyle='#14343a';ctx.font='bold 18px Thai';ctx.fillText(R.actions[id].label,19,34)
- ctx.font='bold 15px monospace';ctx.fillText(id,19,55)
+ ctx.fillStyle='#14343a';ctx.font='bold 18px Thai';ctx.fillText(R.actions[pose.id].label,19,34)
+ ctx.font='bold 15px monospace';ctx.fillText(pose.id,19,55)
  ctx.fillStyle='#da5429';ctx.fillRect(19,64,38,4)
- $('clock').textContent=pose.t.toFixed(2)+' / '+R.actions[id].seconds.toFixed(2)+' s'
+ $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
  $('phase').value=Math.round(u*1000)
 }
 function select(name){
  stop();id=name
  const def=R.actions[id]
+ $('chain').hidden=!def.next
  u=def.mark??(id==='ride'?0:1)
+ if(continuation())u*=def.seconds/duration()
  selected=true
  $('mark').hidden=def.mark===undefined
  const group=def.group||'ชุดเดิม'
@@ -159,7 +176,7 @@ function settings(){
 }
 function tick(now){
  if(!live)return
- const d=R.actions[id];u+=(now-before)*parseFloat($('rate').value)/(d.seconds*1000);before=now
+ const d=R.actions[id];u+=(now-before)*parseFloat($('rate').value)/(duration()*1000);before=now
  if(u>=1){
   if($('repeat').checked||d.loop)u%=1
   else{stop();u=1}
@@ -175,29 +192,30 @@ $('play').onclick=()=>{
 }
 $('phase').oninput=()=>{stop();selected=false;u=$('phase').value/1000;paint()}
 $('mark').onclick=()=>select(id)
+$('follow').onchange=()=>select(id)
 $('last').onclick=()=>{stop();u=1;paint()}
 for(const key of ['hands','flip','bones','props'])$(key).onchange=paint
 function save(url,ext){
- const link=document.createElement('a');link.href=url;link.download='F3_'+id+'_'+Math.round(u*1000)+'.'+ext;link.click()
+ const link=document.createElement('a');link.href=url;link.download='F3_'+pose.id+'_'+Math.round(pose.u*1000)+'.'+ext;link.click()
 }
 $('png').onclick=()=>{
  const frame=document.createElement('canvas');frame.width=1600;frame.height=1120
  const flip=$('flip').checked
- const scale=2*(R.actions[id].scale||1)
- R.draw(frame.getContext('2d'),pose,{x:800+scale*R.actions[id].center*(flip?1:-1),y:1048,scale,flip,shadow:false,props:$('props').checked})
+ const view=pose.camera||R.actions[id],scale=2*(view.scale||1)
+ R.draw(frame.getContext('2d'),pose,{x:800+scale*view.center*(flip?1:-1),y:2*(view.ground??524),scale,flip,shadow:false,props:$('props').checked})
  save(frame.toDataURL(),'png')
 }
 $('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({pose,options:{bike:config},view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
 $('track').onclick=()=>{
- const fps=24,{seconds,loop=false}=R.actions[id]
+ const fps=24,seconds=duration(),{loop=false}=R.actions[id]
  const frames=[]
- for(let i=0;i<seconds*fps;i++)frames.push(R.atTime(id,i/fps,{bike:config}))
+ for(let i=0;i<seconds*fps;i++)frames.push(frameAt(i/fps))
  // Preserve the exact end contact when the duration falls between samples.
- if(!loop)frames.push(R.sample(id,1,{bike:config}))
+ if(!loop)frames.push(frameAt(seconds))
  const view={flip:$('flip').checked,props:$('props').checked}
  const url=URL.createObjectURL(new Blob([JSON.stringify({id,fps,seconds,loop,view,frames})],{type:'application/json'}))
  const link=document.createElement('a')
- link.href=url;link.download='F3_'+id+'_24fps.json';link.click()
+ link.href=url;link.download='F3_'+id+(continuation()?'_full':'')+'_24fps.json';link.click()
  setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 settings();select(id);Promise.all([document.fonts.ready,R.ready]).then(paint)
