@@ -13,6 +13,17 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.set_content((out/'F3_Rig.html').read_text())
     page.evaluate('document.fonts.ready')
+    assert page.evaluate("id==='squat' && u===1")
+    page.check('#hands')
+    page.check('#flip')
+    for name in ['chair','squat','faceDown','faceUp']:
+        page.click('#'+name)
+        page.locator('#phase').fill('540')
+        page.click('#last')
+        assert page.evaluate("pose.arm[0].palm.digits.length===4")
+    page.uncheck('#flip')
+    page.uncheck('#hands')
+    page.click('#ride')
     for key in ['lean','seatX','pegX','pegY','barX','barY']:
         element=page.locator('#'+key)
         element.fill(str(int(element.input_value())+2))
@@ -59,7 +70,7 @@ with sync_playwright() as pw:
       rect(0,0,1080,990,ink)
       rect(26,21,63,58,orange);text('F3',35,63,34,ink)
       text('WHAT IF THAILAND',111,47,26)
-      text('CHARACTER RIG    /    02',111,72,16,teal)
+      text('CHARACTER RIG    /    03',111,72,16,teal)
       text('คลังท่าทาง   •   มุมด้านข้าง',739,63,25)
       function tile(key,no,x,y,w,h){
         rect(x,y,w,h,'#f6f1e3')
@@ -73,7 +84,7 @@ with sync_playwright() as pw:
       tile('chair','02',561,103,242,416)
       R.draw(g,R.sample('chair',1),{x:648,y:493,scale:.80})
       tile('squat','03',813,103,241,416)
-      R.draw(g,R.sample('squat',1),{x:906,y:493,scale:.88})
+      R.draw(g,R.sample('squat',1),{x:894,y:493,scale:.88})
       for(const [i,key] of ['faceDown','faceUp'].entries()){
         const x=26+i*519
         tile(key,'0'+(4+i),x,529,509,390)

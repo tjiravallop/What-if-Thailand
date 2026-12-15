@@ -115,48 +115,43 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   b(near?paper:'#a99575',-16,13,58,4);exit()
  }
  function fingers(l,near,skin){
-  const {digits,thumb,press,upturn}=l.palm
+  const {digits,thumb,press,upturn=0,drop=0,spread=0}=l.palm
   const shade=near?'#cc5925':'#8b381f',light=near?'#ffda83':'#ed9245'
-  const under=8+press*.8+upturn*4.8
-  // Cuff transition: blend across the joint, keeping the watch exposed.
+  const under=8+press*.8+drop+upturn*4.8
   const axis=atan2(l.wrist.y-l.elbow.y,l.wrist.x-l.elbow.x)
   const a=axis-l.hand-PI/2
   const root=(x,y)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]
-  const top=root(-8,-7),bottom=root(-8,7)
+  const top=root(-9,-7),bottom=root(-9,7)
   c.rotate(PI/2)
   c.lineCap='round'
-  function digit(points,width,tone){
-   const coords=points.flatMap(q=>[q.x,q.y])
-   line(black,width,...coords)
-   line(tone,width-2.15,...coords)
-   const [base,middle,tip]=points.slice(1)
-   line(tone,width-1.45,base.x,base.y,middle.x,middle.y)
-   line(tone,width-1.9,middle.x,middle.y,tip.x,tip.y)
+  function stroke(points,width,tone){
+   line(tone,width,...points.flatMap(q=>[q.x,q.y]))
   }
-  digit(thumb,7.2,shade)
-  const topY=-9+press*5+upturn*1.5
-  const outline='M'+top+' L2 -8 12 '+topY+' 20 '+(topY+1)+' 23 5 Q20 '+under+' 15 '+under+' L9 '+under+' Q5 '+under+' 1 8 L'+bottom+'Z'
-  p(black,outline)
+  stroke(thumb,7.2,black)
+  stroke(thumb,4.6,shade)
+  const topY=-8+press*4+drop*.8
+  const outline='M'+top+' Q0 -8 12 '+topY+' L20 '+(topY+1.8)+' 22 '+(4+drop)+' Q20 '+under+' 15 '+under+' L11 '+under+' Q6 '+under+' 0 7 L'+bottom+'Z'
   c.strokeStyle=black;c.lineWidth=2.4;c.stroke(new Path2D(outline))
-  p(skin,outline)
-  // Index overlaps the shorter fingers when viewed from the side.
-  for(let j=3;j>=0;j--)digit(digits[j],[5.7,5.6,5,4.5][j],j>1?shade:skin)
-  p(skin,'M0 -7L11 '+(topY+.1)+' 19 '+(topY+1.6)+' 23 2 18 '+(under-1)+' 5 7 -3 4Z')
-  p(shade,'M1 5L11 4 18 6 14 '+(under-.3)+' 6 '+(under-1)+'Z')
-  p(light,'M0 -6L12 '+(topY+.4)+' 19 '+(topY+1.5)+' 9 -4Z')
-  c.save()
-  if(upturn>0){
-   c.save()
-   c.globalAlpha*=upturn
-   digit(thumb,7.2,skin)
-   p(skin,'M1 4L1 -4 12 -9 16 -5 12 5Z')
-   c.restore()
+  // One silhouette for resting fingers. Full outlines appear as they fan out.
+  const widths=[5.7,5.6,5,4.5]
+  digits.forEach((path,j)=>stroke(path,widths[j],black))
+  for(let j=3;j>=0;j--){
+   const path=digits[j],width=widths[j]
+   const tone=j===3?shade:j===2?(near?'#e9883d':'#ad5026'):skin
+   stroke(path,width-1,near?'#903b21':'#71321f')
+   stroke(path,width-2.05,tone)
   }
-  c.globalAlpha*=1-press
-  const mid=thumb[2]
-  line(light,2,10,-4,mid.x,mid.y+.75)
-  line(shade,1.35,8,-3,14,0,17,.2)
-  c.restore()
+  p(skin,outline)
+  const index=digits[0]
+  stroke(index.slice(0,3),3.7,skin)
+  p(skin,'M11 '+topY+'L19 '+(topY+1)+' 24 '+(drop-1)+' 21 '+(under-3)+' 12 6Z')
+  p(shade,'M0 5L12 '+(under-4)+' 20 '+(under-2)+' 14 '+under+' 7 '+(under-1)+'Z')
+  p(light,'M-1 -6L12 '+(topY+.5)+' 19 '+(topY+1.5)+' 11 '+(topY+3)+'Z')
+  if(spread>0){
+   c.globalAlpha*=spread
+   line(light,2,6,-4,thumb[2].x,thumb[2].y)
+   line(shade,1.4,9,-3,14,0,18,.4)
+  }
  }
  function arm(l,near){
   from(l.shoulder,l.elbow)

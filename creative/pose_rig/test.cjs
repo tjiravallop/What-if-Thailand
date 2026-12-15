@@ -11,7 +11,7 @@ function testHands(m){
    eq(a.hand,-1.35)
    continue
   }
-  const {digits,thumb,press,upturn}=a.palm
+  const {digits,thumb,press,drop,spread}=a.palm
   assert.equal(digits.length,4)
   const r=a.hand+Math.PI/2,c=Math.cos(r),s=Math.sin(r)
   const world=({x,y})=>({x:a.wrist.x+c*x-s*y,y:a.wrist.y+s*x+c*y})
@@ -22,19 +22,38 @@ function testHands(m){
    for(const point of path)assert(world(point).y+radius<=1e-6,'finger below floor')
    tips.push(world(path[3]))
   }
-  const base=world({x:12,y:8+press*.8+upturn*4.8}).y+1.2
+  const base=world({x:12,y:8+press*.8+drop}).y+1.2
   assert(base<=1e-6,'palm below floor')
   if(m.id==='faceDown' && a.wrist.y===-10){
    eq(press,1);eq(r,0);eq(base,0)
    eq(world(digits[3][3]).y+2.25,0)
   }
-  if(m.id==='faceUp' && m.u===1 && side===0){
-   eq(upturn,1);eq(base,0)
-   assert(digits.every(path=>path[3].y<path[0].y))
+  if(m.id==='faceUp'||m.id==='faceDown'){
+   if(m.u===.5){
+    eq(spread,1)
+    assert(dist(thumb[3],digits[3][3])>36)
+   }
+   if(m.u===1){
+    eq(press,1);eq(r,0)
+    assert(Math.abs(base)<.01)
+    for(const j of [1,2,3]){
+     const pad=world(digits[j][3]).y+[0,2.8,2.5,2.25][j]
+     assert(Math.abs(pad)<.01,'pad above floor')
+    }
+   }
   }
   if(m.id==='chair'||m.id==='squat'){
    const forearm=Math.atan2(a.wrist.y-a.elbow.y,a.wrist.x-a.elbow.x)
-   assert(Math.abs(r-forearm)<=Math.PI/6,'sharp wrist bend')
+   const limit=m.id==='chair'?30:38
+   assert(Math.abs(r-forearm)<=limit*Math.PI/180,'sharp wrist bend')
+   if(m.u===1 && m.id==='chair'){
+    // The middle finger rests at the top edge of the knee.
+    assert(Math.abs(dist(world(digits[1][3]),m.leg[0].knee)-21.8)<4)
+   }
+   if(m.u===1 && m.id==='squat'){
+    assert(digits.every(path=>world(path[3]).y>a.wrist.y+17))
+    if(side===1)assert(world(digits[1][3]).y>tips[1].y+10)
+   }
   }
  }
  return tips

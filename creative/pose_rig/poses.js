@@ -50,62 +50,97 @@
   const dx=r>=0?45:-18
   return footAt(pt(x+dx-dx*cos(r)+19*sin(r),-dx*sin(r)-19*cos(r)),r)
  }
- // Wrist position belongs to the arm solver. Only rotate the palm and
- // articulate the thumb and fingers downstream of that fixed anchor.
+ // Side projections in wrist space. Each row is the knuckle, two bends
+ // and fingertip. The last row describes the thumb behind the palm.
+ const hands={
+  loose:[
+   [19,-5,29,-4,35,-2,39,1],
+   [20,-1,30,0,36,3,39,6],
+   [19,3,28,4,33,8,35,11],
+   [16,6,23,8,27,11,29,14],
+   [5,0,12,-5,19,-8,25,-7]
+  ],
+  thigh:[
+   [19,-5,28,-5,35,-3,40,0],
+   [20,-2,30,-1,37,1,41,4],
+   [18,2,27,2,34,5,37,7],
+   [15,5,23,5,28,7,32,9],
+   [4,0,12,-4,20,-5,26,-3]
+  ],
+  hanging:[
+   [19,-5,29,-4,36,0,39,5],
+   [20,-1,30,0,36,5,38,10],
+   [18,3,27,4,33,9,34,14],
+   [15,6,23,8,28,12,29,16],
+   [4,1,10,2,14,3,18,4]
+  ],
+  tucked:[
+   [18,-5,27,-2,33,4,35,10],
+   [20,-1,28,3,33,10,33,17],
+   [18,3,25,7,29,14,28,19],
+   [15,6,21,10,23,16,22,20],
+   [4,1,9,5,13,12,12,17]
+  ],
+  spread:[
+   [19,-5,28,-9,35,-12,40,-14],
+   [21,-1,31,-2,39,-2,44,-3],
+   [19,3,28,6,35,8,40,9],
+   [16,6,22,11,27,15,30,18],
+   [4,-1,8,-9,13,-16,18,-20]
+  ],
+  braced:[
+   [19,-1,27,-1,33,2,36,7.15],
+   [20,2,28,3,34,5,39,7.2],
+   [18,5,26,6,32,7,35,7.5],
+   [15,7,22,7.5,26,7.75,29,7.75],
+   [4,0,11,-2,18,-2,23,2]
+  ],
+  flat:[
+   [19,-1,29,1,36,4,41,6],
+   [21,2,31,4,38,6,44,7.2],
+   [19,5,28,6,35,7,39,7.5],
+   [15,7,23,7.5,29,7.75,33,7.75],
+   [4,1,12,4,19,6,25,6.4]
+  ]
+ }
  function handPose(id,u,far,wrist,elbow){
   const v=clamp(u+far*.014)
   const axis=atan2(wrist.y-elbow.y,wrist.x-elbow.x)
-  let angle,curl,fan=.08,press=0,upturn=0,turn=0
+  let angle=axis+R*7,grip=hands.loose,rest=0,press=0,spread=0
   if(id==='chair'){
-   const settle=step(.79,.99,v)
-   angle=mix(axis+R*7,R*(13+far),settle)
-   curl=curve(v,0,.46,.55,.17,.84,.31,1,.19)
+   grip=hands.thigh
+   rest=step(.74,.98,v)
+   angle=mix(angle,R*(19-far*5),step(.85,.995,v))
   }else if(id==='squat'){
-   const ease=step(.54,.98,v)
-   turn=far*ease
-   angle=axis+R*(7+22*ease-11*turn)
-   curl=curve(v,0,.46,.5,.15,.83,.47,1,.61-far*.28)
-  }else if(id==='faceDown'){
-   press=step(.55,.699,v)
-   angle=mix(axis+R*6,0,press)
-   curl=.46*(1-step(.23,.52,v))
-   fan=curve(v,0,.08,.51,.95,.7,.53,1,.53)
+   grip=far?hands.tucked:hands.hanging
+   rest=step(.6,.98,v)
+   angle=axis+R*(7+(25+far*5)*rest)
   }else{
-   // Open to balance, then relax palm-up as the arm comes to rest.
-   upturn=step(.63,.95,v)
-   angle=mix(axis+R*8,0,step(.86,.967,u))
-   curl=curve(v,0,.46,.39,.06,.66,.11,.91,.21,1,.51-far*.1)
-   fan=curve(v,0,.08,.44,1,.81,.54,1,.12)
+   const front=id==='faceDown'
+   spread=front?step(.2,.48,v):step(.16,.41,v)
+   press=front?step(.56,.699,v):step(.83,.971,u)
+   angle=mix(angle-R*spread*(front?8:9),0,press)
   }
-  const digits=[]
-  for(let j=0;j<4;j++){
-   // Local knuckle, PIP, DIP and tip coordinates, thumb drawn separately.
-   const x=[20,21,19,16][j],y=[-5,-1,3,6][j]
-   const length=[21,23,21,17][j]
-   const path=[pt(x,y)]
-   const flex=(1-2*upturn)*curl*(.78+j*.17)
-   const spread=fan*(j-1.4)*9-far*(j-1.4)*3*(1-fan)
-   for(let k=0;k<3;k++){
-    const a=R*(spread+[16,54,83][k]*flex)
-    const l=length*[.45,.32,.23][k]
-    path.push(add(path[k],l*cos(a),l*sin(a)))
+  // The supine wrists finish higher above the floor. Lower the heel
+  // and pads to meet it, preserving the arm solver's wrist position.
+  const drop=id==='faceUp'?press*min(-wrist.y-10,far?10:4):0
+  const contact=id==='faceUp'?hands.braced:hands.flat
+  // The far hand turns slightly inwards, shortening its projection.
+  const turn=far*rest*(id==='chair' ? .19 : .12)
+  const paths=hands.loose.map((row,j)=>{
+   const path=[]
+   function at(i){
+    const relaxed=mix(row[i],grip[j][i],rest)
+    return mix(mix(relaxed,hands.spread[j][i],spread),contact[j][i],press)
    }
-   // Compression projects the spread fingers into a low side view.
-   const pad=[1.5,4,6.2,7.75][j]
-   for(let k=0;k<4;k++){
-    const q=path[k],f=k/3
-    q.x-=turn*(q.x-10)*.24
-    q.y=mix(q.y,pad-(1-f)*(3-j*.65),press)
-    q.y+=upturn*(j*.6+1.8)
+   for(let k=0;k<8;k+=2){
+    const x=at(k),y=at(k+1)
+    path.push(pt(x-turn*max(0,x-9),y+drop*min(1,x/16)))
    }
-   digits.push(path)
-  }
-  const thumb=[pt(5,1),pt(12,-6-2*fan),pt(19,-9-6*fan),pt(26-3*curl,-7-10*fan+3*curl)]
-  for(const [k,q] of thumb.entries()){
-   q.y=mix(q.y,2+q.x*.165,press)-upturn*[0,1,3,4.6][k]
-   q.x-=upturn*[0,1,2,1][k]
-  }
-  return {hand:angle-PI/2,palm:{press,upturn,digits,thumb}}
+   return path
+  })
+  const thumb=paths.pop()
+  return {hand:angle-PI/2,palm:{press,drop,spread:spread*(1-press),digits:paths,thumb}}
  }
  function sample(id,phase=1,options={}){
   if(!Object.hasOwn(actions,id))throw Error('Unknown F3 pose: '+id)

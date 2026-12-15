@@ -20,7 +20,7 @@ input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;mi
 @media(max-width:640px){main{padding:10px}header{margin:5px 0 13px}header div{font-size:11px}header span{font-size:13px}nav,.row{gap:6px}button{padding:7px 10px;font-size:14px}#stage{margin:9px 0}#settings{grid-template-columns:1fr 1fr}#clock{font-size:12px}footer{font-size:14px}}
 </style>
 <main>
-<header><strong>F3</strong><div>WHAT IF THAILAND</div><span>คลังท่าทาง  /  02</span></header>
+<header><strong>F3</strong><div>WHAT IF THAILAND</div><span>คลังท่าทาง  /  03</span></header>
 <nav id="modes"></nav>
 <div id="stage"><canvas width="1600" height="1120" id="scene"></canvas></div>
 <div class="row">
@@ -29,6 +29,7 @@ input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;mi
 <button id="last">ท่าจบ</button>
 </div>
 <footer><div class="row">
+<label><input type="checkbox" id="hands"> ขยายมือ</label>
 <label><input type="checkbox" id="bones"> ข้อต่อ</label>
 <label><input type="checkbox" id="flip"> กลับด้าน</label>
 <label><input type="checkbox" id="props" checked> อุปกรณ์</label>
@@ -40,29 +41,43 @@ input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;mi
 <script src="output/f3-rig.js"></script>
 <script>
 const $=id=>document.getElementById(id), R=F3Rig
-let id='ride', u=0, live=false, before=0, config={...R.bikeDefaults}, pose
+let id='squat', u=1, live=false, before=0, config={...R.bikeDefaults}, pose
 const canvas=$('scene'), ctx=canvas.getContext('2d')
 const order=['ride','chair','squat','faceDown','faceUp']
 const cue={
  ride:'เครื่องหมาย + สีชมพูในโหมดข้อต่อแสดงจุดจับแฮนด์ เบาะ และที่วางเท้า',
- chair:'เท้าคงที่ขณะถ่ายน้ำหนักลงเบาะ ลากแถบย้อนกลับเพื่อทดลองลุก',
- squat:'สังเกตการพับสะโพก เข่า และข้อเท้า โดยวางฝ่าเท้าทั้งสองข้างบนพื้น',
- faceDown:'เสียหลัก • ยื่นแขน • มือรับน้ำหนัก • พับศอกลง',
- faceUp:'เสียสมดุล • สะโพกลงก่อน • หลังตาม • ขาและแขนคลายตัว'}
+ chair:'มือวางตามแนวต้นขา ปลายนิ้วโค้งตามเข่า',
+ squat:'มือใกล้กล้องพาดบนอีกมือ ปลายนิ้วห้อยลง ลองเปิดขยายมือแล้วเลื่อนเวลา',
+ faceDown:'เสียหลัก • ยื่นแขน • กางนิ้ววางมือราบ • พับศอกลง',
+ faceUp:'เสียสมดุล • สะโพกลงก่อน • กางนิ้ว • คว่ำฝ่ามือลงข้างตัว'}
 function stop(){live=false;$('play').textContent='เล่น'}
 function paint(){
  pose=R.sample(id,u,{bike:config})
- const flip=$('flip').checked, cx=R.actions[id].center, x=400+(flip?cx:-cx)
+ const flip=$('flip').checked, close=$('hands').checked
+ const scale=close?4.5:1
+ let cx=R.actions[id].center,y=524
+ if(close){
+  // Track both palm centres so the far fingertips stay in frame.
+  cx=0
+  y=280
+  for(const arm of pose.arm){
+   const a=arm.hand+Math.PI/2
+   cx+=(arm.wrist.x+16*Math.cos(a))/2
+   y-=scale*(arm.wrist.y+16*Math.sin(a))/2
+  }
+ }
+ const x=400+scale*(flip?cx:-cx)
  ctx.setTransform(2,0,0,2,0,0)
  ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
  ctx.fillStyle='#dee0d4'
- for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<525;yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
- ctx.fillStyle='#dce1d3';ctx.fillRect(0,525,800,35)
- ctx.fillStyle='#65807a';ctx.fillRect(0,524,800,1)
+ for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<Math.min(560,y);yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+ ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
+ ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+ R.draw(ctx,pose,{x,y,scale,flip,bones:$('bones').checked,props:$('props').checked})
+ if(close){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(0,0,165,80)}
  ctx.fillStyle='#14343a';ctx.font='bold 18px Thai';ctx.fillText(R.actions[id].label,19,34)
  ctx.font='bold 15px monospace';ctx.fillText(id,19,55)
  ctx.fillStyle='#da5429';ctx.fillRect(19,64,38,4)
- R.draw(ctx,pose,{x,y:524,flip,bones:$('bones').checked,props:$('props').checked})
  $('clock').textContent=pose.t.toFixed(2)+' / '+R.actions[id].seconds.toFixed(2)+' s'
  $('phase').value=Math.round(u*1000)
 }
@@ -117,7 +132,7 @@ $('play').onclick=()=>{
 }
 $('phase').oninput=()=>{stop();u=$('phase').value/1000;paint()}
 $('last').onclick=()=>{stop();u=1;paint()}
-for(const key of ['flip','bones','props'])$(key).onchange=paint
+for(const key of ['hands','flip','bones','props'])$(key).onchange=paint
 function save(url,ext){
  const link=document.createElement('a');link.href=url;link.download='F3_'+id+'_'+Math.round(u*1000)+'.'+ext;link.click()
 }
