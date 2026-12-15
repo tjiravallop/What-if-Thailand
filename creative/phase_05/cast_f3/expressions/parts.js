@@ -11,7 +11,7 @@ async function loadImage(src){
 
 // Use connected ink instead of rectangular fifths. Some profiles and hats
 // enter the neighbouring cell, and transparent gutters vary between rows.
-function splitAtlas(image,anchors){
+function splitComponents(image,rows){
   const w=image.width,h=image.height
   const ctx=canvas(w,h).getContext('2d')
   ctx.drawImage(image,0,0)
@@ -36,9 +36,9 @@ function splitAtlas(image,anchors){
     }
     if(n>1500)frames.push({serial,left,top,right,bottom})
   }
-  if(frames.length!==25)throw Error('Expected 25 separate heads, found '+frames.length)
+  if(frames.length!==5*rows)throw Error('Expected '+(5*rows)+' separate sprites, found '+frames.length)
   frames.sort((a,b)=>a.top+a.bottom-b.top-b.bottom)
-  return names.map((_,row)=>frames.slice(row*5,row*5+5).sort((a,b)=>a.left-b.left).map((box,i)=>{
+  return Array.from({length:rows},(_,row)=>frames.slice(row*5,row*5+5).sort((a,b)=>a.left-b.left).map(box=>{
     const {left,right,top,bottom,serial}=box
     const width=right-left+1,height=bottom-top+1
     const img=canvas(width+4,height+4)
@@ -54,9 +54,14 @@ function splitAtlas(image,anchors){
       pixels.data.set(data.subarray(4*k,4*k+4),offset)
     }
     dest.putImageData(pixels,0,0)
-    const [earX,earY,targetWidth,adjustments]=anchors[i]
+    return {img,width,height,left,top}
+  }))
+}
+function splitAtlas(image,anchors){
+  return splitComponents(image,5).map((frames,row)=>frames.map(({img,width},i)=>{
+    const [earX,earY,targetWidth,adjustments,framing=1]=anchors[i]
     const [dx,dy]=adjustments?.[row]||[0,0]
-    return {img,x:earX+2+dx,y:earY+2+dy,scale:targetWidth/width}
+    return {img,x:earX+2+dx,y:earY+2+dy,scale:targetWidth/width,framing}
   }))
 }
 
@@ -85,7 +90,7 @@ function drawExpression(frames,i,row,type,degrees,p,body){
     const h=line[i]
     return Math.min(1.2,156/h.x,217/h.y,215/(h.img.width-h.x),151/(h.img.height-h.y))/h.scale
   })):1
-  const k=f.scale*zoom
+  const k=f.scale*zoom*(crop?f.framing:1)
   c.scale(k,k);c.imageSmoothingQuality='high'
   c.drawImage(f.img,-f.x,-f.y)
   return cv
