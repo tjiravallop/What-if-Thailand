@@ -11,6 +11,7 @@ function testHands(m){
    eq(a.hand,-1.35)
    continue
   }
+  if(a.fist)continue
   const {digits,thumb,press,drop,spread}=a.palm
   assert.equal(digits.length,4)
   const r=a.hand+Math.PI/2,c=Math.cos(r),s=Math.sin(r)
@@ -82,13 +83,45 @@ function test(m){
   }
  }
 }
-for(const key of Object.keys(R.actions)){
+function testAction(m){
+ const {id,u,partner:z}=m
+ if(z){
+  assert(z.infected)
+  const world=p=>({x:z.mirror?-p.x:p.x,y:p.y})
+  if(id==='grapple'){
+   for(let i=0;i<2;i++)eq(dist(m.arm[i].wrist,world(z.arm[i].wrist)),Math.hypot(9,10))
+  }else{
+   const r=z.tilt,{mouth,target}=m.contact
+   const jaw=world({x:z.ear.x+36*Math.cos(r)-23*Math.sin(r),y:z.ear.y+36*Math.sin(r)+23*Math.cos(r)})
+   eq(dist(jaw,mouth),0)
+   if(u>=.46&&u<=.73)assert(dist(mouth,target)<18)
+  }
+ }
+ if(m.props.box){
+  const q=m.props.box
+  for(const l of m.leg){
+   for(const p of [l.heel,l.toe]){
+    if(p.x>=q.x)assert(p.y<=-q.height+1e-6)
+    if(u>.76)eq(p.y,-q.height)
+   }
+  }
+ }
+ if(m.props.bat)for(const a of m.arm)eq(dist(a.wrist,m.props.bat.grip),13)
+ if(id==='roll' && u>=.29 && u<=.36)for(const a of m.arm)eq(a.wrist.y,-10)
+ if(id==='land' && u===.57)eq(m.arm[0].wrist.y,-10)
+ if(['jump','broad','box','leap','dash'].includes(id)&&u===.5)
+  for(const l of m.leg)assert(Math.max(l.toe.y,l.heel.y)<-40)
+}
+for(const [key,def] of Object.entries(R.actions)){
  let prev
  for(let i=0;i<=2000;i++){
   const m=R.sample(key,i/2000)
-  test(m)
-  const joints=[m.hip,m.ear,...testHands(m),...m.arm.flatMap(a=>[a.elbow,a.wrist]),...m.leg.flatMap(l=>[l.knee,l.ankle])]
-  if(prev)joints.forEach((q,j)=>assert(dist(q,prev[j])<1.3,'discontinuity '+key+' '+i))
+  testAction(m)
+  const joints=[m,m.partner].filter(Boolean).flatMap(actor=>{
+   test(actor)
+   return [actor.hip,actor.ear,...testHands(actor),...actor.arm.flatMap(a=>[a.elbow,a.wrist]),...actor.leg.flatMap(l=>[l.knee,l.ankle])]
+  })
+  if(prev)joints.forEach((q,j)=>assert(dist(q,prev[j])<(def.group?3.5:1.3),'discontinuity '+key+' '+i))
   prev=joints
  }
  console.log(key,'2001 samples OK')

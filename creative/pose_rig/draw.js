@@ -1,6 +1,10 @@
 // Build with node build.mjs. The packer inserts the shared F3 portrait here.
 // Drawing is independent of playback. All attachments use the sampled joints.
-function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true}={}){
+// The guard uses the project's transparent F3 head atlas at its original resolution.
+const atlas=typeof Image==='undefined'?null:new Image()
+if(atlas)atlas.src='data:image/png;base64,@atlas'
+const ready=atlas?atlas.decode():Promise.resolve()
+function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all'}={}){
  const black='#111323',paper='#fff0c3',rim='#14b5b2',gold='#ffa33e',warm='#fa571c'
  const {sin,cos,atan2,PI,hypot}=Math
  function enter(x=0,y=0,a=0,k=1,h=k){c.save();c.translate(x,y);c.rotate(a);c.scale(k,h)}
@@ -116,7 +120,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  function fingers(l,near,skin){
   const {digits,thumb,press,upturn=0,drop=0,spread=0}=l.palm
-  const shade=near?'#cc5925':'#8b381f',light=near?'#ffda83':'#ed9245'
+  const shade=m.infected?'#695c39':near?'#cc5925':'#8b381f',light=m.infected?'#ebd889':near?'#ffda83':'#ed9245'
   const under=8+press*.8+drop+upturn*4.8
   const axis=atan2(l.wrist.y-l.elbow.y,l.wrist.x-l.elbow.x)
   const a=axis-l.hand-PI/2
@@ -155,22 +159,22 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  function arm(l,near){
   from(l.shoulder,l.elbow)
-  const sleeve=near?warm:'#ac361b',skin=near?'#ffb153':'#c66b33'
+  const sleeve=m.infected?'#d1aa6a':near?warm:'#ac361b',skin=m.infected?(near?'#aca16d':'#796842'):near?'#ffb153':'#c66b33'
   if(near)p(rim,'M-15 -16L-26 -5 -22 41 -26 65 -14 80Z')
   p(black,'M-22 -6L-7 -19 14 -14 21 9 17 55 22 69 16 82 -17 84 -23 69 -18 48Z')
   p(sleeve,'M-18 -4L-6 -15 11 -11 17 11 13 46 17 55 -15 62Z M-18 66L13 59 17 69 -13 78Z')
-  p('#822521','M13 0L-10 31 12 19 10 41 -9 57 14 48Z')
-  p('#f79040','M-16 1L-8 -11 -13 22Z M-15 70L9 62 -10 71Z')
+  p(m.infected?'#584938':'#822521','M13 0L-10 31 12 19 10 41 -9 57 14 48Z')
+  p(m.infected?'#fff1b0':'#f79040','M-16 1L-8 -11 -13 22Z M-15 70L9 62 -10 71Z')
   exit()
   from(l.elbow,l.wrist)
   ellipse(black,0,0,16)
   p(black,'M-15 -4L12 -8 16 8 10 81 -10 81 -15 14Z')
   p(skin,'M-12 -5L10 -4 11 10 7 77 -7 76 -12 11Z')
-  p('#b54b1e','M-12 2L9 -1 -10 10Z M10 4L3 73 9 67Z')
-  if(near){b(black,-11,56,23,10);b(gold,-9,58,8,5)}
+  p(m.infected?'#544a33':'#b54b1e','M-12 2L9 -1 -10 10Z M10 4L3 73 9 67Z')
+  if(near&&!m.infected){b(black,-11,56,23,10);b(gold,-9,58,8,5)}
   exit()
   enter(l.wrist.x,l.wrist.y,l.hand)
-  if(m.id==='ride'){
+  if(m.id==='ride'||l.fist){
    p(black,'M-11 -7L12 -6 19 1 20 12 8 18 -7 15 -14 8Z')
    p(skin,'M-8 -4L9 -3 15 2 16 10 7 14 -6 12 -11 7Z')
    for(let j=0;j<3;j++)line('#892d16',1.7,-4+j*6,4,-3+j*6,12)
@@ -184,7 +188,55 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
   exit()
  }
+ function infectedTorso(){
+  enter(m.hip.x,m.hip.y,m.lean)
+  p(rim,'M-43 -140L-50 -93 -39 1 -28 1 -28 -136Z')
+  p(black,'M-33 -150L5 -155 39 -124 34 -55 39 -1 -35 4 -45 -92Z')
+  p('#293642','M-30 -145L4 -147 34 -121 30 -55 33 -9 -32 -6 -41 -94Z')
+  p('#536264','M-32 -141L29 -122 13 -97 -19 -112 -34 -53Z')
+  p('#18202c','M-41 -115L21 -77 -23 -36 22 -23 -33 -16Z')
+  for(const y of [-75,-48]){
+   b('#a08358',-35,y,68,10)
+   b('#eee1a5',-35,y,49,6)
+  }
+  p(black,'M-20 -143L-20 -181 17 -186 20 -137 4 -114Z')
+  p('#968451','M-14 -147L-14 -178 11 -184 17 -146 5 -127Z')
+  p('#f7d07c','M-31 -150L-10 -147 1 -119 -25 -132Z M19 -146L31 -132 10 -117Z')
+  b(black,10,-104,22,39);b('#465058',14,-99,14,10)
+  b(black,25,-126,4,25);b('#ff6131',16,-82,7,5)
+  b(black,-36,-19,73,16);b('#ab7747',9,-18,18,11)
+  exit()
+  enter(m.ear.x,m.ear.y,m.tilt)
+  if(atlas?.naturalWidth){
+   c.drawImage(atlas,0,0,atlas.naturalWidth/4,atlas.naturalHeight/2,-39,-51,103,103)
+  }
+  p(black,'M24 21L32 19 42 21 31 25 37 31 28 30Z')
+  p('#fce3a4','M32 20L40 21 36 25 35 22 33 24Z')
+  p('#ffdd71','M29 0L36 1 34 4Z')
+  exit()
+ }
+ function platform(q){
+  const {x,width:w,height:h}=q
+  enter(x,-h)
+  b(black,0,0,w,h)
+  b('#23565a',4,4,w-8,h-8)
+  b('#317c7a',6,7,w-64,h-13)
+  b('#78dbbd',4,4,w-8,5)
+  b('#18373f',8,13,w-17,6)
+  for(let i=0;i<3;i++)p('#f6c068','M'+(16+22*i)+' 82l13 -23h13l-13 23Z')
+  b(black,w-51,24,34,10)
+  exit()
+ }
+ function bat(q){
+  enter(q.grip.x,q.grip.y,q.angle)
+  p(black,'M-9 32L-9 22 -6 21 -7 -51 -14 -151 -13 -183 -6 -190 7 -190 14 -182 14 -146 7 -50 6 21 9 22 9 32Z')
+  p('#cb8049','M-6 29L-3 21 -4 -53 -10 -150 -10 -180 -5 -186 5 -186 10 -180 10 -150 4 -53 3 21 6 29Z')
+  p('#ffe19a','M-7 -148L-7 -179 -3 -183 3 -183 -2 -174 -2 -71Z')
+  b('#b03721',-10,-153,20,7);b('#eead57',-10,-145,20,4)
+  exit()
+ }
  function torso(){
+  if(m.infected)return infectedTorso()
   enter(m.hip.x,m.hip.y,m.lean)
   if(m.id==='faceUp' && m.lean<-.9)c.scale(1-.12*step(.65,.83,m.u),1)
   p(rim,'M-34 -139L-48 -119 -37 -42 -41 -9 -28 -9Z')
@@ -237,21 +289,37 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  enter(x,y,0,flip?-scale:scale,scale)
  c.lineJoin='round'
+ const z=m.partner
+ if(z)draw(c,z,{flip:z.mirror,shadow,layer:'back'})
  if(shadow){
   if(m.props.bike)ellipse('#1225302e',62,2,314,10)
   else {
-   for(const f of m.leg)ellipse('#12253028',f.ankle.x,1,54,4)
+   for(const f of m.leg){
+    const lift=Math.max(0,-Math.max(f.toe.y,f.heel.y))
+    ellipse('#12253028',f.ankle.x,1,54/(1+lift/200),4)
+   }
    if(m.hip.y>-140&&m.shock)ellipse('#1225302b',m.hip.x,1,159,6)
   }
  }
+ if(props&&m.props.box)platform(m.props.box)
  if(props&&m.props.chair)chairArt(m.props.chair)
  enter()
  // Garment edges flatten at the contact plane.
  c.beginPath();c.rect(-2000,-2000,4000,2000);c.clip()
- leg(m.leg[1],false);arm(m.arm[1],false)
- if(props&&m.props.bike)scooter(m.props.bike)
- ellipse(black,m.hip.x,m.hip.y,31,24)
- torso();leg(m.leg[0],true);arm(m.arm[0],true)
+ if(layer!=='front'){
+  leg(m.leg[1],false)
+  if(props&&m.props.bat)bat(m.props.bat)
+  arm(m.arm[1],false)
+  if(props&&m.props.bike)scooter(m.props.bike)
+  ellipse(black,m.hip.x,m.hip.y,31,24)
+  torso()
+  if(layer==='back'&&m.id!=='grapple')leg(m.leg[0],true)
+ }
+ if(layer!=='back'){
+  if(layer!=='front'||m.id==='grapple')leg(m.leg[0],true)
+  arm(m.arm[0],true)
+ }
+ if(z)draw(c,z,{flip:z.mirror,shadow:false,bones,layer:'front'})
  exit()
  if(bones)skeleton()
  exit()

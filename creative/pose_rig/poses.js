@@ -27,7 +27,10 @@
   return a.at(-1)
  }
  const bones=Object.freeze({thigh:124,shin:122,upper:86,fore:78,trunk:137,collar:163,neck:28})
+ const movement={}
+ // @motion
  const actions=Object.freeze({
+  ...movement,
   faceDown:{label:'ล้มคว่ำหน้า',seconds:1.42,center:205},
   faceUp:{label:'ล้มหงายหลัง',seconds:1.55,center:-153},
   chair:{label:'นั่งเก้าอี้',seconds:1.65,center:59},
@@ -146,6 +149,7 @@
   if(!Object.hasOwn(actions,id))throw Error('Unknown F3 pose: '+id)
   if(!Number.isFinite(phase))throw Error('Invalid phase')
   const u=clamp(phase),t=actions[id].seconds*u,w=2*PI*u
+  if(Object.hasOwn(movement,id))return motion(id,u)
   const C=(...a)=>curve(u,...a)
   const leg=[],arm=[],feet=[],props={}
   let hip,lean,tilt,shock=0,knee0
