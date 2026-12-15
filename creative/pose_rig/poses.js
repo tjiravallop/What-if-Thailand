@@ -50,6 +50,63 @@
   const dx=r>=0?45:-18
   return footAt(pt(x+dx-dx*cos(r)+19*sin(r),-dx*sin(r)-19*cos(r)),r)
  }
+ // Wrist position belongs to the arm solver. Only rotate the palm and
+ // articulate the thumb and fingers downstream of that fixed anchor.
+ function handPose(id,u,far,wrist,elbow){
+  const v=clamp(u+far*.014)
+  const axis=atan2(wrist.y-elbow.y,wrist.x-elbow.x)
+  let angle,curl,fan=.08,press=0,upturn=0,turn=0
+  if(id==='chair'){
+   const settle=step(.79,.99,v)
+   angle=mix(axis+R*7,R*(13+far),settle)
+   curl=curve(v,0,.46,.55,.17,.84,.31,1,.19)
+  }else if(id==='squat'){
+   const ease=step(.54,.98,v)
+   turn=far*ease
+   angle=axis+R*(7+22*ease-11*turn)
+   curl=curve(v,0,.46,.5,.15,.83,.47,1,.61-far*.28)
+  }else if(id==='faceDown'){
+   press=step(.55,.699,v)
+   angle=mix(axis+R*6,0,press)
+   curl=.46*(1-step(.23,.52,v))
+   fan=curve(v,0,.08,.51,.95,.7,.53,1,.53)
+  }else{
+   // Open to balance, then relax palm-up as the arm comes to rest.
+   upturn=step(.63,.95,v)
+   angle=mix(axis+R*8,0,step(.86,.967,u))
+   curl=curve(v,0,.46,.39,.06,.66,.11,.91,.21,1,.51-far*.1)
+   fan=curve(v,0,.08,.44,1,.81,.54,1,.12)
+  }
+  const digits=[]
+  for(let j=0;j<4;j++){
+   // Local knuckle, PIP, DIP and tip coordinates, thumb drawn separately.
+   const x=[20,21,19,16][j],y=[-5,-1,3,6][j]
+   const length=[21,23,21,17][j]
+   const path=[pt(x,y)]
+   const flex=(1-2*upturn)*curl*(.78+j*.17)
+   const spread=fan*(j-1.4)*9-far*(j-1.4)*3*(1-fan)
+   for(let k=0;k<3;k++){
+    const a=R*(spread+[16,54,83][k]*flex)
+    const l=length*[.45,.32,.23][k]
+    path.push(add(path[k],l*cos(a),l*sin(a)))
+   }
+   // Compression projects the spread fingers into a low side view.
+   const pad=[1.5,4,6.2,7.75][j]
+   for(let k=0;k<4;k++){
+    const q=path[k],f=k/3
+    q.x-=turn*(q.x-10)*.24
+    q.y=mix(q.y,pad-(1-f)*(3-j*.65),press)
+    q.y+=upturn*(j*.6+1.8)
+   }
+   digits.push(path)
+  }
+  const thumb=[pt(5,1),pt(12,-6-2*fan),pt(19,-9-6*fan),pt(26-3*curl,-7-10*fan+3*curl)]
+  for(const [k,q] of thumb.entries()){
+   q.y=mix(q.y,2+q.x*.165,press)-upturn*[0,1,3,4.6][k]
+   q.x-=upturn*[0,1,2,1][k]
+  }
+  return {hand:angle-PI/2,palm:{press,upturn,digits,thumb}}
+ }
  function sample(id,phase=1,options={}){
   if(!Object.hasOwn(actions,id))throw Error('Unknown F3 pose: '+id)
   if(!Number.isFinite(phase))throw Error('Invalid phase')
@@ -116,11 +173,10 @@
    leg.push({hip,knee,...feet[i]})
    const a=up(hip,bones.trunk,lean)
    const shoulder=add(a,(i?7:-7)*cos(lean),(i?7:-7)*sin(lean))
-   let wrist,hand=0,pole=1
+   let wrist
    const down=(x,y)=>add(shoulder,x,y)
    if(id==='ride'){
     wrist=add(props.bike.grip,-9+i*3,2)
-    hand=-1.35
    }else if(id==='faceDown'){
     const v=u+i*.014
     const handX=curve(v,0,17,.17,35,.39,91,.55,107,.72,86,.85,60,1,60)
@@ -129,14 +185,12 @@
     const x=handX+shoulder.x
     const lock=step(.61,.697,v)
     wrist=pt(mix(x,433-i*17,lock),min(shoulder.y+drop,-10))
-    hand=-step(.32,.69,u)*PI/2
    }else if(id==='faceUp'){
     const v=u+i*.034
     // Reach out in front during the fall. As the back lands the hands settle by the hips.
     const a=curve(v,0,6,.18,19,.42,83,.61,119,.8,130,.95,88,1,80)*R
     const l=curve(v,0,157,.35,133,.59,157,.82,117,1,147-i*22)
     wrist=down(l*sin(a),min(l*cos(a),-13-shoulder.y))
-    hand=-a
    }else{
     const sitting=id==='chair'
     const reach=sitting?C(0,18,.3,63,.57,113,.79,85,1,81):
@@ -144,16 +198,15 @@
     const drop=sitting?C(0,156,.3,132,.57,67,.76,55,1,119):
       C(0,156,.27,124,.55,46,.75,46,1,65)
     wrist=down(reach-i*11,drop+i*3)
-    hand=-R*C(0,8,.55,67,1,sitting?78:21)
    }
-   let elbow=joint(shoulder,wrist,bones.upper,bones.fore,pole)
+   let elbow=joint(shoulder,wrist,bones.upper,bones.fore,1)
    if(id==='faceUp' && elbow.y>-18){
     const ey=-18,wy=min(wrist.y,-14)
     elbow=pt(shoulder.x+sqrt(bones.upper**2-(ey-shoulder.y)**2),ey)
     wrist=pt(elbow.x+sqrt(bones.fore**2-(wy-ey)**2),wy)
-    hand=min(hand,-PI/2)
    }
-   arm.push({shoulder,elbow,wrist,hand})
+   const grip=id==='ride'?{hand:-1.35}:handPose(id,u,i,wrist,elbow)
+   arm.push({shoulder,elbow,wrist,...grip})
   }
   return {id,u,t,hip,lean,tilt,neck,ear,shock,leg,arm,props}
  }

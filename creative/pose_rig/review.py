@@ -59,7 +59,7 @@ with sync_playwright() as pw:
       rect(0,0,1080,990,ink)
       rect(26,21,63,58,orange);text('F3',35,63,34,ink)
       text('WHAT IF THAILAND',111,47,26)
-      text('CHARACTER RIG    /    01',111,72,16,teal)
+      text('CHARACTER RIG    /    02',111,72,16,teal)
       text('คลังท่าทาง   •   มุมด้านข้าง',739,63,25)
       function tile(key,no,x,y,w,h){
         rect(x,y,w,h,'#f6f1e3')

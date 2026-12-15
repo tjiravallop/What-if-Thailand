@@ -2,6 +2,43 @@ const assert=require('node:assert/strict')
 const R=require('./output/f3-rig.js')
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
 function eq(a,b){assert(Math.abs(a-b)<1e-6,a+' != '+b)}
+// Map the projected knuckle paths back to scene space for contact checks.
+function testHands(m){
+ const tips=[]
+ for(const [side,a] of m.arm.entries()){
+  if(m.id==='ride'){
+   assert.equal(a.palm,undefined)
+   eq(a.hand,-1.35)
+   continue
+  }
+  const {digits,thumb,press,upturn}=a.palm
+  assert.equal(digits.length,4)
+  const r=a.hand+Math.PI/2,c=Math.cos(r),s=Math.sin(r)
+  const world=({x,y})=>({x:a.wrist.x+c*x-s*y,y:a.wrist.y+s*x+c*y})
+  const paths=[...digits,thumb]
+  for(const [i,path] of paths.entries()){
+   assert.equal(path.length,4)
+   const radius=[5.7,5.6,5,4.5,7.2][i]/2
+   for(const point of path)assert(world(point).y+radius<=1e-6,'finger below floor')
+   tips.push(world(path[3]))
+  }
+  const base=world({x:12,y:8+press*.8+upturn*4.8}).y+1.2
+  assert(base<=1e-6,'palm below floor')
+  if(m.id==='faceDown' && a.wrist.y===-10){
+   eq(press,1);eq(r,0);eq(base,0)
+   eq(world(digits[3][3]).y+2.25,0)
+  }
+  if(m.id==='faceUp' && m.u===1 && side===0){
+   eq(upturn,1);eq(base,0)
+   assert(digits.every(path=>path[3].y<path[0].y))
+  }
+  if(m.id==='chair'||m.id==='squat'){
+   const forearm=Math.atan2(a.wrist.y-a.elbow.y,a.wrist.x-a.elbow.x)
+   assert(Math.abs(r-forearm)<=Math.PI/6,'sharp wrist bend')
+  }
+ }
+ return tips
+}
 function test(m){
  const L=R.bones
  eq(dist(m.hip,m.neck),L.collar)
@@ -31,7 +68,7 @@ for(const key of Object.keys(R.actions)){
  for(let i=0;i<=2000;i++){
   const m=R.sample(key,i/2000)
   test(m)
-  const joints=[m.hip,m.ear,...m.arm.flatMap(a=>[a.elbow,a.wrist]),...m.leg.flatMap(l=>[l.knee,l.ankle])]
+  const joints=[m.hip,m.ear,...testHands(m),...m.arm.flatMap(a=>[a.elbow,a.wrist]),...m.leg.flatMap(l=>[l.knee,l.ankle])]
   if(prev)joints.forEach((q,j)=>assert(dist(q,prev[j])<1.3,'discontinuity '+key+' '+i))
   prev=joints
  }
