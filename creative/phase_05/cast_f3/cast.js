@@ -156,7 +156,11 @@ const cast = [
    headMask:'M1720 0H2172V724H1733V394H1720Z',alt:[1720,2172,1860,425,0.325],offset:[0,0]}
 ];
 
-function drawActor(ctx,person,b) {
+// User-controlled pitch of the detachable B head, in degrees from its source.
+const pitch=Array(cast.length).fill(0)
+function drawActor(ctx,person,mode) {
+  if(mode==='Z')return drawInfected(ctx,person)
+  const b=mode===true||mode==='B'
   const atlas=art[person.set||0]
   const [x,right]=person.range, w=right-x
   ctx.save()
@@ -175,6 +179,8 @@ function drawActor(ctx,person,b) {
   const [u,v,px,py,k]=person.alt
   ctx.save()
   ctx.translate(person.ear[0]+person.offset[0],person.ear[1]+person.offset[1])
+  const degrees=pitch[Number(person.id)-1]
+  if(degrees)ctx.rotate(degrees*Math.PI/180)
   ctx.scale(k,k)
   if(person.headMask){
     ctx.translate(-px,-py)
@@ -197,7 +203,7 @@ function character(person,b) {
   return cv
 }
 function faceIcon(c,p,b,x,y,size){
-  const [fx,fy,span]=p.face
+  const [fx,fy,span]=b==='Z'?infectedFace(p):p.face
   c.save()
   c.beginPath();c.rect(x,y,size,size);c.clip()
   c.translate(x+size/2,y+size/2)
@@ -226,7 +232,7 @@ function drawSheet(cv,selection,setIndex=0){
     const x=32+i*348,mid=x+172,b=selection[cast.indexOf(p)]
     fill(paper,x,143,344,1078)
     fill('#ebe1cc',x,143,344,63)
-    label('F3.'+p.id,x+18,185,26,p.color)
+    label('F3.'+p.id+b,x+18,185,26,p.color)
     label(p.role,x+326,184,17,ink,'right')
     for(let j=0;j<10;j++){
       fill('#cfc2aa',x,1084-j*91,j%2?10:16,2)
@@ -242,20 +248,20 @@ function drawSheet(cv,selection,setIndex=0){
     drawActor(c,p,b)
     c.restore()
     label(p.label,mid,1190,34,ink,'center',700,'Thai,sans-serif')
-    for(let n=0;n<2;n++){
-      const left=x+174*n,selected=Number(b)===n
-      fill(selected?teal:'#435659',left,1227,170,198)
-      fill('#ebe1cc',left+4,1231,162,151)
-      faceIcon(c,p,Boolean(n),left+11,1233,148)
-      label(n?'B':'A',left+85,1413,23,selected?ink:paper,'center')
+    for(const [n,variant] of variants.entries()){
+      const left=x+116*n,selected=b===variant
+      fill(selected?teal:'#435659',left,1227,112,198)
+      fill('#ebe1cc',left+4,1231,104,151)
+      faceIcon(c,p,variant,left+4,1255,104)
+      label(variant,left+56,1413,23,selected?ink:paper,'center')
     }
   }
-  label('05   COSTUMES      /      10   HEAD OPTIONS',34,1466,19,teal)
-  label('F3     +     CAST STUDY     /     V1',1765,1466,19,paper,'right')
+  label('05   COSTUMES      /      A + B   HUMAN      /      Z   INFECTED',34,1466,19,teal)
+  label('F3     +     CAST STUDY     /     V2',1765,1466,19,paper,'right')
 }
 
 // Overview pairs the two faces for each costume, preserving relative height.
-function overview(){
+function overview(infected=false){
   const cv=document.createElement('canvas')
   cv.width=2080;cv.height=166+687*sets.length
   const c=cv.getContext('2d')
@@ -269,7 +275,7 @@ function overview(){
   title('F3',74,82,'900 47px Arial',paper,'center')
   title('WHAT IF THAILAND',140,74,'900 50px Arial',paper)
   title('SIGNAL STUDIO     /     CHARACTER LIBRARY',143,103,'bold 18px Arial',teal)
-  title('อโศก  •  ' + cast.length + ' ชุด  /  ' + cast.length*2 + ' ลุค',2040,85,'bold 46px Thai',paper,'right')
+  title(infected?'อโศก  •  ก่อนและหลังติดเชื้อ  /  30 คู่':'อโศก  •  ' + cast.length + ' ชุด  /  ' + cast.length*2 + ' ลุค',2040,85,'bold 46px Thai',paper,'right')
   cast.forEach((p,i)=>{
     const x=34+i%5*404,y=134+Math.floor(i/5)*687
     rect(x,y,395,676,paper)
@@ -281,10 +287,10 @@ function overview(){
       c.save()
       c.translate(cx,y+607);c.scale(.521,.521)
       c.translate(-p.cx,-1000)
-      drawActor(c,p,Boolean(mode))
+      drawActor(c,p,mode?(infected?'Z':'B'):'A')
       c.restore()
       rect(cx-52,y+624,104,38,mode?ink:p.color)
-      title(p.id+(mode?'B':'A'),cx,y+651,'bold 23px Arial',paper,'center')
+      title(p.id+(mode?(infected?'Z':'B'):'A'),cx,y+651,'bold 23px Arial',paper,'center')
     }
   })
   title('ASOK     /     BANGKOK      +      18.00',35,cv.height-14,'bold 18px Arial',teal)

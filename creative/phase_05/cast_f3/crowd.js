@@ -14,6 +14,8 @@ const extra=[
  [29,617,693,-1,.37], [18,1512,705,-1,.398], [20,703,748,1,.455],
  [15,1353,758,-1,.465], [22,322,785,1,.505], [24,1578,799,-1,.52]
 ]
+// The forward lean moves the infected heads away from the standing pose.
+const stagger={2:839,12:814,16:941,19:1026,23:1083,27:897,28:971,14:1156}
 function drawCrowd(cv,vertical,selection){
   cv.width=vertical?1080:1920
   cv.height=vertical?1920:1080
@@ -47,7 +49,10 @@ function drawCrowd(cv,vertical,selection){
     ink.fillStyle=y<600?'#73381163':y<665?'#09274b65':y<700?'#02214840':'#05192f22'
     ink.fillRect(0,0,400,1080)
     c.save()
-    c.translate(x,y);c.scale(k*dir,k)
+    const infected=selection[id-1]==='Z'
+    const size=infected&&id===12 ? .435 : k
+    c.translate(infected?(stagger[id]??x):x,y)
+    c.scale(size*dir,size)
     if(y>600){
       c.save();c.scale(1,-.68);c.globalAlpha=.23
       c.drawImage(actor,-200,-1032);c.restore()
