@@ -6,8 +6,8 @@ from functools import partial
 import shutil, threading, base64, subprocess, sys, os
 
 root = Path(__file__).resolve().parent
-out = root/'output'
-out.mkdir(exist_ok=True)
+out = root/'output'/'v2'
+out.mkdir(parents=True,exist_ok=True)
 args = sys.argv[1:]
 subs = []
 for line in Path('captions.txt').read_text().splitlines():
@@ -30,10 +30,23 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root.parent
     page.goto(f'http://127.0.0.1:{srv.server_port}/phase_05/motion_15/motion.html')
     page.evaluate('ready()')
     page.evaluate('async s=>{window.subs=s;window.asok=new Image();asok.src="../f3_v3/art/Asok.png";await asok.decode();await document.fonts.load("bold 30px Thai")}',subs)
-    for name in ['world','story','cut']:
+    # Isolate the sheet's 'cast' array from the original zombie atlas of the same name.
+    atlas=(root.parent/'phase_05/cast_f3/cast.js').read_text()
+    page.add_script_tag(content='(()=>{'+atlas+'''
+    const art=sets.map(s=>{
+        const load=src=>{const i=new Image();i.src='../cast_f3/'+src;return i}
+        return {a:load(s.a),b:load(s.b)}
+    })
+    window.loadLooks=async()=>{
+        await Promise.all(art.flatMap(({a,b})=>[a.decode(),b.decode()]))
+        window.looks=cast.map(p=>({...p,images:[character(p,false),character(p,true)]}))
+    }
+    })()''')
+    page.evaluate("loadLooks()")
+    for name in ['world','story','cut','players']:
         if Path(name+'.js').exists():page.add_script_tag(path=str(root/(name+'.js')))
     import json
-    (out/'contacts.json').write_text(json.dumps(page.evaluate('cues')))
+    (root/'output'/'contacts.json').write_text(json.dumps(page.evaluate('cues')))
     def capture(i):
         return base64.b64decode(page.evaluate('i=>episode(i)',i))
     if args[0]=='test':
@@ -42,7 +55,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root.parent
             (out/f'check{float(t):06.2f}.jpg').write_bytes(capture(round(float(t)*24)))
     else:
         start,end=map(int,args)
-        dest=out/f'part{start:03}.mp4'
+        dest=out/f'part{start:03}-{end:03}.mp4'
         with subprocess.Popen(['ffmpeg','-v','error','-y','-threads','1','-framerate','24','-f','image2pipe','-c:v','mjpeg','-i','pipe:0','-vf','scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-threads','3','-crf','17','-preset','veryfast','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',str(dest)],stdin=subprocess.PIPE) as enc:
             for i in range(start*24,end*24):
                 enc.stdin.write(capture(i))

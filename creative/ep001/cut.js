@@ -36,7 +36,7 @@ function finish(t){
 function episode(i){
  let t=i/24,r=cv.width/540;c.setTransform(r,0,0,r,0,0)
  b(ink,0,0,540,960);enter()
- if(t<27||t>=127)opening(t)
+ if(t===135)audition();else if(t<27||t>=127)opening(t)
  else story(t)
  exit();finish(t)
  return cv.toDataURL('image/jpeg',.941).split(',')[1]

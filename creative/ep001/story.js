@@ -30,7 +30,7 @@ function interior(t){
   line(ink,21,0,95,-33,145,33,145,0,95)
   line('#ffc060',11,0,95,-33,145,33,145,0,95);exit()
  }
- for(let j=0;j<6;j++)person(j,104*j-28,774,1.18,j%2?1:-1,t*.19)
+ for(let j=0;j<6;j++)person(j,104*j-28,774,1.18,j%2?1:-1,t*.19,0,0,0)
  b('#03152b9e',-320,150,1380,830)
 }
 function knock(t){
@@ -83,12 +83,21 @@ function station(t){
   b(ink,-320,-160,640,176);b(sea,-320,14,640,3)
   b(ink,-148,22,296,63);b('#ed5625',-145,25,9,57);txt('อโศก  /  ASOK',0,66,33)
   exit()
-  for(let j=0;j<5;j++)person(j+1,116*j-23+20*sin(j+t),884+j%2*45,1.78+j%2*.3,j<2?1:-1,t*.16)
+  for(let j=0;j<5;j++){
+   const shift=12*e(t,27.3,30.8)
+   if(j===1||j===3){
+    const guest=j===1?'09A':'10A'
+    const x=j===1?106:422,dir=j===1?1:-1
+    // Keep their camera and umbrella attached, and pivot about planted soles.
+    enter(x,846,dir*.024*sin(t*2+j),dir*.63,.63)
+    c.translate(-looks[parseInt(guest)-1].cx,-997);stampLook(guest);exit()
+   }else person(j+1,140*j-23+(j===4?-shift:shift),884,1.78,j<2?1:-1,t*.28,0,0,.08)
+  }
   weather(t,true)
  }else if(t<37){
   let m=t<34?1.1+(t-31)*.73:3.24+(t-34)*.57
   chase(m)
-  for(let j=0;j<3;j++)person(j+2,(-280+122*j)+208*e(t,31,34)-160*e(t,34.4,36),873+j*22,1.6,1,t)
+  for(let j=0;j<3;j++)person(j+2,(-280+122*j)+208*e(t,31,34)-160*e(t,34.4,36),873+j*22,1.6,1,t,0,0,.46)
  }else if(t<44)knock(t)
  else if(t<47)chase(5+(t-44)*.965)
  else if(t<54){
@@ -109,12 +118,9 @@ function station(t){
   radio(t);exit()
   if(t>50){
    let h=e(t,50,52.29)
-   enter(520-90*h,164+73*h-122*up,-.29,2.27)
-   p(ink,'M-53 150L-44 18 -23 -4 36 9 78 60 91 163Z')
-   p('#65767d','M-46 144L-39 26 -21 0 32 15 74 63 78 151Z')
-   enter(0,0,0,-1,1);face(8,t);exit();exit()
+   bust('03A',517-70*h,169+85*h-100*up,.96,-1,-.38*h+.29*up)
    let x=609-306*h
-   line(ink,71,520,291-122*up,x,y-24);line('#bd602d',56,520,291-122*up,x,y-24)
+   line(ink,71,503,361-94*up,x,y-24);line('#bd602d',56,503,361-94*up,x,y-24)
    for(let i=0;i<4;i++)box(x-42+18*i,y-38,21,58-i*3,9,'#ffb051')
   }
   weather(t,true);exit()
@@ -147,15 +153,15 @@ function stairs(t){
  for(let j=0;j<5;j++)line(ink,10,j*129,182+j*93,j*129,333+j*93)
  for(let id=0;id<6;id++){
   let x=((t-65)*150+id*158)%948-220
-  person(id,x,y(x)-9,.92,1,t+id,1)
+  person(id,x,y(x)-9,.92,1,t+id,1,0,.67,.72)
  }
  for(let id=0;id<3;id++){
   let x=740+id*144-94*(t-69)
-  person(id+2,x,y(x)+100,1.22,-1,t)
+  person(id+2,x,y(x)+100,1.22,-1,t,0,0,.49,-.72)
  }
  for(let id=0;id<5;id++){
   let x=((t-65)*221+id*214)%1070-170
-  person(id+3,x,y(x)+166,1.27,1,t,1)
+  person(id+3,x,y(x)+166,1.27,1,t,1,0,.69,.72)
  }
  line(ink,23,-15,326,590,761);line('#f0bc7a',5,-15,315,590,750)
  weather(t,true)
@@ -224,27 +230,21 @@ function recording(t){
  let k=1+.54*e(u,2.58,3.52)-.44*e(u,5.92,6.9)
  zoom(263+88*e(u,2.58,3.52)-47*reach+3*sin(t*7),425+97*e(u,2.58,3.52)-149*reach-213*pan,k,-.036+.027*sin(t*2))
  interior(t)
+ // An off-duty doctor is visible among the passengers in the earlier recording.
+ bust('06B',468+4*sin(t*3),354+4*cos(t*5),.75,-1,.03*sin(t*4))
+ b('#0716245e',0,200,750,950)
+ b(ink,559,90,22,910)
+ b('#92b9ad',562,90,5,910)
  b(ink,-40,41,640,159);b('#304350',-40,50,640,143);b('#101925',37,65,466,115)
  txt('สถานีต่อไป   /   NEXT STATION',269,101,19,sea)
  if(u>14.8){txt('บางจาก',211,156,45,'#ffcc5d');txt('E10',395,153,39,cream)}
  else for(let j=0;j<7;j++)b('#fbb14b',115+j*48+18*sin(3*u),134,22,4)
  enter(196+11*sin(t*4),473+5*sin(5*t),-.09+.025*sin(5*t))
- p(ink,'M-254 569L-205 112 -62 9 39 -32 202 83 268 538Z')
- p('#314656','M-232 563L-195 122 -58 22 54 -11 193 89 237 525Z')
- p('#f4dd9c','M-202 191L210 179 216 241 -214 258Z M-226 354L223 343 229 399 -229 413Z')
- p(ink,'M-37 50L-11 16 53 19 54 87 9 65 -13 109 -63 40Z M-6 77L29 68 57 297 23 330 -9 279Z')
- p('#b66b2e','M-57 21L-57 -95 19 -61 17 24 -14 68Z')
- enter(-24,-103,.13*sin(3*u),1.02)
- portrait(u%3,.38,.71,.55+.46*sin(22*u))
- p(ink,'M-86 -25L-94 -117 -46 -143 101 -147 137 -97 126 -76 191 -47 162 -30 88 -43 19 -64Z')
- p('#244456','M-80 -43L-84 -110 -37 -135 87 -138 122 -98 112 -84 25 -93Z')
- p('#ffb343','M-59 -44L21 -81 120 -72 160 -50 113 -61 24 -68Z M62 -124L96 -121 88 -92 69 -99Z')
- line(sea,4,-88,-71,-92,-120,-42,-141,87,-143)
- exit()
+ bust('05A',-30,-100,1.67,1,.03*sin(3*u))
  let hand=123-146*reach
- line(ink,110,199,112,278,238,184,hand)
- line('#c88641',86,202,130,278,238,184,hand)
- line('#ead59b',80,186,88,240,164)
+ line(ink,110,136,99,245,238,184,hand)
+ line('#c88641',86,136,99,245,238,184,hand)
+ line('#ead59b',80,129,93,197,177)
  enter(169,hand,-.16+.1*sin(t*4),1.14);radio(t)
  for(let j=0;j<4;j++)box(11,18*j-9,61-j*3,17,6,'#ef9850');exit()
  exit();exit()

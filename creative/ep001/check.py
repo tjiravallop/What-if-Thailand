@@ -1,13 +1,13 @@
-"""Inspect both MP4 files and collect every subtitle at its midpoint."""
+"""Inspect all three MP4 files and collect every subtitle at its midpoint."""
 import subprocess,json
 from pathlib import Path
 import numpy as np
 from PIL import Image
-out=Path('output')
+out=Path('output/v2')
 t=[float(s.split()[0]) for s in Path('captions.txt').read_text().splitlines()]+[135]
 assert len(t)==50 and all(b-a>=1 for a,b in zip(t,t[1:]))
 for name,w in [('F3',1080),('Mobile',540)]:
-    f=out/f'EP001_{name}_TH.mp4'
+    f=out/f'EP001_V2_{name}_TH.mp4'
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',f]))
     v,a=info['streams']
     assert v['width']==w and v['height']==w*16//9 and int(v['nb_frames'])==3240 and v['avg_frame_rate']=='24/1'
@@ -27,3 +27,10 @@ for name,w in [('F3',1080),('Mobile',540)]:
                 sheet.paste(im,(j%7*171,j//7*304))
         assert pipe.wait()==0
     sheet.save(out/'review.jpg',quality=94)
+lite=out/'EP001_V2_Lite.mp4'
+info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',lite]))
+v,a=info['streams']
+assert (v['width'],v['height'],int(v['nb_frames']))==(360,640,3240)
+assert abs(float(a['duration'])-135)<.05
+for name in ['EP001_V2_F3_TH.mp4','EP001_V2_Lite.mp4']:
+    subprocess.run(['ffmpeg','-v','error','-xerror','-i',out/name,'-f','null','-'],check=True)
