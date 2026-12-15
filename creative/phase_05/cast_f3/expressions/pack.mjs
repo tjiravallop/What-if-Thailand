@@ -6,7 +6,7 @@ const png=file=>'data:image/png;base64,'+readFileSync(file).toString('base64')
 const thai=readFileSync('../../f3_v3/art/Thai.ttf').toString('base64')
 const license=read('../../f3_v3/art/Noto_font_license.txt').replaceAll('&','&amp;').replaceAll('<','&lt;')
 const template=read('index.html').replace('FONT_DATA',()=>thai).replace('FONT_LICENSE',()=>license)
- .replace('/* COMMON */',()=>read('../cast.js')).replace('/* APP */',()=>read('expressions.js'))
+ .replace('/* COMMON */',()=>read('../cast.js')).replace('/* APP */',()=>read('parts.js')+'\n'+read('expressions.js'))
 mkdirSync('output',{recursive:true})
 const groups=process.argv.length>2?process.argv.slice(2).map(Number):[1,2,3,4,5,6]
 for(const n of groups){
