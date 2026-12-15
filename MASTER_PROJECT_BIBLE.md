@@ -90,6 +90,7 @@ B เป็นพื้น เล่าเหมือนเล่าเหต�
 | เทียบงานก่อน F3 | [ซอร์ส F2B](baseline/F2B_Source.zip) และ [บันทึกเดิม](creative/phase_05/README.md) | เก็บเป็นต้นฉบับและอ้างอิงทางเทคนิค ยังไม่ได้ตัดสินใจนำช็อต 30 วินาทีเข้า EP001 |
 | เลือกตัวประกอบอโศก | [cast_f3](creative/phase_05/cast_f3/README.md) ใช้ cast.js กับภาพต้นแบบสองคู่ | ภาพนิ่ง 01–10 สลับ A/B ภายในชุดเดียวกัน ดูสถานะรายกลุ่มใน PROJECT_STATUS.md |
 | แก้หน้าและการแสดง | [f3_v3](creative/phase_05/f3_v3/README.md) ใช้ hero.js, guard.js, scene.js และ art/infected.png | ชุด 8.5 วินาที เทียบขนาดหัวด้วย `--head-scale 1` ไฟล์หน้าใช้ร่วมกับชุดเต็มตัว |
+| เรียกท่าล้ม นั่ง ยอง ขี่มอเตอร์ไซค์ | [pose_rig](creative/pose_rig/README.md) เรียก sample หรือ atTime แล้ว draw | ตัวอย่างหันข้าง ใช้โมเดลคนเสื้อส้ม ตรวจเบาะ แฮนด์และเท้าก่อนเปลี่ยนรถหรือหุ่น |
 | ปรับก้าวและท่าทาง | [motion_15](creative/phase_05/motion_15/README.md) ใช้ gait.js, rig.js, shot.js, platform.png | วางข้าง f3_v3 เสมอ เสียงกระทบพื้นใน sound.py ใช้จังหวะเดียวกับเท้า |
 | ตรวจท่าและสร้างคลิป | [render.py](creative/phase_05/motion_15/render.py), [check.js](creative/phase_05/motion_15/check.js), [review.py](creative/phase_05/motion_15/review.py) | ตรวจเท้าลื่น ทะลุพื้น กรอบและความยาวกระดูก แล้วประเมินท่าด้วยตาอีกครั้ง |
 | แก้บทหรือเสียง V2 | [voice_bc](creative/phase_05/voice_bc/README.md) ใช้ lines_v2.json และ demo.py | ใส่ `--v2` เพื่อใช้เทคที่เลือก ถ้าไม่มีวิดีโอต้นทางจะได้เพียง WAV |

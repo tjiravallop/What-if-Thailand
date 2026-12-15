@@ -1,0 +1,132 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • คลังท่าทาง</title>
+<style>
+@font-face{font-family:Thai;src:url(../phase_05/f3_v3/art/Thai.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#071f26;color:#fff7e6;font:16px Thai,system-ui}
+main{max-width:1040px;margin:auto;padding:20px}header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{margin-bottom:19px}
+header strong{font:900 25px Arial;background:#fd6032;color:#0c2326;padding:8px}
+header div{font:700 14px Arial;letter-spacing:2px}header span{margin-left:auto;color:#7de6d3}
+button,select{font:inherit;font-weight:600;background:#123740;color:#fff7e6;border:none;padding:9px 14px;border-radius:6px;cursor:pointer}
+button:hover{background:#1b5058}button[aria-pressed=true],#play{background:#86e4d4;color:#062327}
+nav button{flex:1;white-space:nowrap}
+#stage{margin:14px 0;border-radius:9px;overflow:hidden;background:#f6f2e4;position:relative}
+canvas{display:block;width:100%;max-height:57vh;object-fit:contain}
+input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;min-width:82px}#clock{font:14px monospace}
+#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;padding:12px;background:#103039;border-radius:8px;margin-top:16px}
+#settings[hidden]{display:none}#settings label{font-size:14px;color:#b6d2d2}#settings input{display:block;width:100%}
+#settings output{float:right;color:#f9f1c7}footer{margin-top:14px;color:#b7cbcd;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#help{color:#80dfcd;margin:14px 0 0;min-height:24px}code{color:#ffaf70}
+@media(max-width:640px){main{padding:10px}header{margin:5px 0 13px}header div{font-size:11px}header span{font-size:13px}nav,.row{gap:6px}button{padding:7px 10px;font-size:14px}#stage{margin:9px 0}#settings{grid-template-columns:1fr 1fr}#clock{font-size:12px}footer{font-size:14px}}
+</style>
+<main>
+<header><strong>F3</strong><div>WHAT IF THAILAND</div><span>คลังท่าทาง  /  01</span></header>
+<nav id="modes"></nav>
+<div id="stage"><canvas width="1600" height="1120" id="scene"></canvas></div>
+<div class="row">
+<button id="play">เล่น</button><input type="range" id="phase" min="0" max="1000" value="0" aria-label="เวลาของท่า" step="1">
+<span id="clock"></span><select id="rate" aria-label="ความเร็ว"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+<button id="last">ท่าจบ</button>
+</div>
+<footer><div class="row">
+<label><input type="checkbox" id="bones"> ข้อต่อ</label>
+<label><input type="checkbox" id="flip"> กลับด้าน</label>
+<label><input type="checkbox" id="props" checked> อุปกรณ์</label>
+<label><input type="checkbox" id="repeat"> เล่นซ้ำ</label>
+</div><div class="row"><button id="png">บันทึก PNG</button><button id="json">ข้อต่อ JSON</button></div></footer>
+<div id="settings"></div>
+<p id="help"></p>
+</main>
+<script src="output/f3-rig.js"></script>
+<script>
+const $=id=>document.getElementById(id), R=F3Rig
+let id='ride', u=0, live=false, before=0, config={...R.bikeDefaults}, pose
+const canvas=$('scene'), ctx=canvas.getContext('2d')
+const order=['ride','chair','squat','faceDown','faceUp']
+const cue={
+ ride:'เครื่องหมาย + สีชมพูในโหมดข้อต่อแสดงจุดจับแฮนด์ เบาะ และที่วางเท้า',
+ chair:'เท้าคงที่ขณะถ่ายน้ำหนักลงเบาะ ลากแถบย้อนกลับเพื่อทดลองลุก',
+ squat:'สังเกตการพับสะโพก เข่า และข้อเท้า โดยวางฝ่าเท้าทั้งสองข้างบนพื้น',
+ faceDown:'เสียหลัก • ยื่นแขน • มือรับน้ำหนัก • พับศอกลง',
+ faceUp:'เสียสมดุล • สะโพกลงก่อน • หลังตาม • ขาและแขนคลายตัว'}
+function stop(){live=false;$('play').textContent='เล่น'}
+function paint(){
+ pose=R.sample(id,u,{bike:config})
+ const flip=$('flip').checked, cx=R.actions[id].center, x=400+(flip?cx:-cx)
+ ctx.setTransform(2,0,0,2,0,0)
+ ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
+ ctx.fillStyle='#dee0d4'
+ for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<525;yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+ ctx.fillStyle='#dce1d3';ctx.fillRect(0,525,800,35)
+ ctx.fillStyle='#65807a';ctx.fillRect(0,524,800,1)
+ ctx.fillStyle='#14343a';ctx.font='bold 18px Thai';ctx.fillText(R.actions[id].label,19,34)
+ ctx.font='bold 15px monospace';ctx.fillText(id,19,55)
+ ctx.fillStyle='#da5429';ctx.fillRect(19,64,38,4)
+ R.draw(ctx,pose,{x,y:524,flip,bones:$('bones').checked,props:$('props').checked})
+ $('clock').textContent=pose.t.toFixed(2)+' / '+R.actions[id].seconds.toFixed(2)+' s'
+ $('phase').value=Math.round(u*1000)
+}
+function select(name){
+ stop();id=name;u=id==='ride'?0:1
+ for(const bt of $('modes').children)bt.setAttribute('aria-pressed',bt.id===name)
+ $('settings').hidden=id!=='ride';$('help').textContent=cue[id]
+ $('props').disabled=!['chair','ride'].includes(id)
+ paint()
+}
+for(const key of order){
+ const bt=document.createElement('button');bt.textContent=R.actions[key].label;bt.id=key
+ bt.onclick=()=>select(key);$('modes').append(bt)
+}
+const ranges=[
+ ['seatX','ตำแหน่งนั่ง',-12,10],['lean','ก้มตัว (องศา)',9,23],
+ ['barX','ระยะแฮนด์',154,188],['barY','ระดับแฮนด์',-340,-304],
+ ['pegX','ตำแหน่งเท้า',66,102],['pegY','ระดับที่พักเท้า',-85,-68]]
+function settings(){
+ $('settings').replaceChildren()
+ for(const [key,label,lo,hi] of ranges){
+  const el=document.createElement('label')
+  el.innerHTML=label+'<output>'+config[key]+'</output><input id="'+key+'" type="range" min="'+lo+'" max="'+hi+'" value="'+config[key]+'">'
+  $('settings').append(el)
+  $(key).oninput=()=>{
+   const next={...config,[key]:Number($(key).value)}
+   try{
+    for(let i=0;i<=40;i++)R.sample('ride',i/40,{bike:next})
+    config=next;el.querySelector('output').value=config[key];$('help').textContent=cue.ride
+   }catch{$(key).value=config[key];$('help').textContent='ระยะนี้เกินช่วงแขนหรือขา ลองเลื่อนเบาะหรือปรับการก้มตัว'}
+   paint()
+  }
+ }
+ const reset=document.createElement('button');reset.textContent='คืนค่าเดิม';reset.id='reset'
+ reset.onclick=()=>{config={...R.bikeDefaults};settings();paint();$('help').textContent=cue.ride}
+ $('settings').append(reset)
+}
+function tick(now){
+ if(!live)return
+ const d=R.actions[id];u+=(now-before)*parseFloat($('rate').value)/(d.seconds*1000);before=now
+ if(u>=1){
+  if($('repeat').checked||d.loop)u%=1
+  else{stop();u=1}
+ }
+ paint()
+ if(live)requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{
+ if(live)return stop()
+ if(u>=1)u=0
+ before=performance.now();live=true;$('play').textContent='หยุด';requestAnimationFrame(tick)
+}
+$('phase').oninput=()=>{stop();u=$('phase').value/1000;paint()}
+$('last').onclick=()=>{stop();u=1;paint()}
+for(const key of ['flip','bones','props'])$(key).onchange=paint
+function save(url,ext){
+ const link=document.createElement('a');link.href=url;link.download='F3_'+id+'_'+Math.round(u*1000)+'.'+ext;link.click()
+}
+$('png').onclick=()=>{
+ const frame=document.createElement('canvas');frame.width=1600;frame.height=1120
+ const flip=$('flip').checked
+ R.draw(frame.getContext('2d'),pose,{x:800+2*R.actions[id].center*(flip?1:-1),y:1048,scale:2,flip,shadow:false,props:$('props').checked})
+ save(frame.toDataURL(),'png')
+}
+$('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({pose,options:{bike:config},view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
+settings();select(id);document.fonts.ready.then(paint)
+</script></html>
