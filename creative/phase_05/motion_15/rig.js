@@ -44,17 +44,22 @@ function sleeve(m,far){
  const {t,z,phase,walk,moving,back,run,shock,lean,face}=m
  const side=far?-1:1
  const swing=moving*cos(walk-.17)*.48+back*.28*cos((t-8)*Math.PI/.47)
- const startX=-side*(19+18*(1-Math.abs(face)))-swing*14*side
+ // Shoulders counter-rotate against the travelling pelvis. Arms are
+ // already reversing when the opposite shoe touches down.
+ const drive=side*cos(phase+.87)
+ const startX=mix(-side*(19+18*(1-Math.abs(face)))-swing*14*side,-side*13+drive*10,run)
  let a=.11-side*swing,el=.36+.16*side*cos(walk)
  if(z){
   a=mix(far?-.23+.35*sin(5*t):-.05-.32*sin(5*t),far?.65:.24,run)+.53*e(t,6.8,8.17)
-  a+=run*.36*side*cos(phase+.23)
-  el=mix(far?.66:.32,far?.46:.82,e(t,5.82,7.78))+.19*sin(7*t+side)-.11*run
+  const grab=e(t,12.7,13.18)-e(t,13.43,13.87)
+  a=mix(a,(far?.98:.09)+(far?.26:.68)*drive+(far?.46:.25)*grab,run)
+  el=mix(far?.66:.32,far?.46:.82,e(t,5.82,7.78))+.19*sin(7*t+side)
+  el=mix(el,(far?.44:.86)+.2*side*cos(phase+.12),run)
  }else{
   a+=keys(t,3,0,3.32,.45,3.8,-.23,4.35,-.05,7.88,0,8.23,.98,8.79,.53,9.32,.84,9.68,far?1.33:-1.42,10.28,.46,10.83,0)
   el+=keys(t,3,0,3.4,.52,4,.08,7.96,0,8.29,1.31,8.92,.78,9.64,.21,10.31,.77,10.83,.46)
-  a=mix(a*face,-.31+side*.97*cos(phase-.17),run)
-  el=mix(el,1.55+side*.16*cos(phase-.17),run)
+  a=mix(a*face,-.44+1.055*drive,run)
+  el=mix(el,1.53+.21*side*cos(phase+.45)-.08*sin(phase*2),run)
  }
  enter(startX,-130+2*sin(8*t+side),-a-lean)
  const sleeve=z?far?'#a08b66':'#f5d593':far?'#ae3017':'#f65015'
@@ -76,8 +81,8 @@ function sleeve(m,far){
 }
 function satchel(m){
  const {t,walk,run,phase,moving,back,lean}=m
- const sw=sin(walk-.67)*moving*.23+sin(phase-.58)*run*.49+back*sin(6*t)*.26
- const bx=-46-23*run+sw*33,by=-8-8*run-16*Math.abs(sw)+7*sin(phase*2)*run
+ const sw=sin(walk-.67)*moving*.23+sin(phase-.86)*run*.106+back*sin(6*t)*.26
+ const bx=-46-4*run+sw*33,by=-8+10*run-16*Math.abs(sw)+4*sin(phase*2-.5)*run
  p(black,'M24 -157L40 -149 '+(bx+5)+' '+(by+17)+' '+(bx-12)+' '+by+'Z')
  p('#72554a','M30 -98L13 -97 5 -79 19 -75Z')
  p('#edbd78','M14 -98L28 -93 21 -80 8 -85Z')
@@ -119,10 +124,10 @@ function torso(m){
  p(black,'M-30 3L-19 -11 11 12 20 -8 33 5 16 0 11 26 -4 6 -22 16Z')
  p(z?'#ffe3aa':'#ee5016','M-27 3L-18 -7 6 12 -4 2 -21 12Z')
  if(z){
-  enter(13+6*sin(7*t),-7,.25*sin(5*t)+.14*sin(11*t)-lean*.43,1.53)
+  enter(13+6*sin(7*t),-7,(.25*sin(5*t)+.14*sin(11*t))*(1-.69*run)-lean*.54,1.53)
   infectedHead(t<5.58?2:t<6.98?1:0,.51+.45*e(t,5.14,6.28));exit()
  }else{
-  const pitch=-lean*.79+.07*sin(5*t)+.028*run*sin(2*m.phase)+keys(t,3,0,3.24,-.19,3.61,.03,7.91,0,8.14,.25,8.42,0,10.88,.08)
+  const pitch=-lean*.79+.07*sin(5*t)*(1-.75*run)+.014*run*sin(2*m.phase)+keys(t,3,0,3.24,-.19,3.61,.03,7.91,0,8.14,.25,8.42,0,10.88,.08)
   enter(-2*look,-36,pitch)
   if(Math.abs(look)<.43){
    p(rim,'M-42 -10L-30 -35 14 -42 41 -12 19 23 -24 29Z')

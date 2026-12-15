@@ -5,8 +5,8 @@ function camera(t){
  const h=position(t,false),z=position(t,true)
  if(t<5)return {x:h+keys(t,0,32,2.93,30,3.88,-32,4.99,-46),k:1.174-.045*e(t,3,4.99),y:792}
  if(t<7.96)return {x:z+keys(t,5,0,6.9,15,7.96,69),k:1.34-.14*e(t,5.9,7.9),y:815}
- return {x:(h+z)/2+keys(t,8,3,9.20,30,9.66,66,10.18,37,10.9,43,11.51,47,15,46),
-  k:keys(t,7.96,1.095,9.54,.847,10.73,.914,11.44,.823,14.96,.853),y:740+2.3*sin(t*12)}
+ return {x:(h+z)/2+keys(t,8,3,9.20,30,9.66,66,10.18,37,10.9,43,11.51,12,15,11),
+  k:keys(t,7.96,1.095,9.54,.847,10.73,.914,11.44,.762,14.96,.755),y:740+2.3*sin(t*12)}
 }
 function platform(t,cam){
  const w=2290,h=w*bg.naturalHeight/bg.naturalWidth,top=611-.722*h
@@ -23,10 +23,10 @@ function platform(t,cam){
  }
  // Platform canopy, separate from the train.
  enter(cam.x*.04)
- p('#0b1220','M-850 -480H3400V49H-850Z')
- b('#183c47',-850,46,4200,5)
- b('#0c131f',-850,58,4200,14)
- for(let j=-2;j<6;j++){
+ p('#0b1220','M-850 -480H5600V49H-850Z')
+ b('#183c47',-850,46,6500,5)
+ b('#0c131f',-850,58,6500,14)
+ for(let j=-2;j<10;j++){
   const x=j*620-250
   if(Math.abs(x-cam.x)>730)continue
   enter(x,0)
@@ -82,7 +82,7 @@ function wetActor(m){
   exit()
  }
 }
-function frame(i){
+function paint(i){
  const t=i/24,cam=camera(t),r=cv.width/540
  c.setTransform(r,0,0,r,0,0)
  enter(270,cam.y,0,cam.k)
@@ -101,5 +101,27 @@ function frame(i){
  b(grad(0,0,0,960,'#010515ba','#00112800','#08122400','#050c1a00','#0213228a'),0,0,540,960)
  b(grad(0,0,540,0,'#01051555','#00001100','#080b1200','#06071100','#01041453'),0,0,540,960)
  enter();c.globalAlpha=.2;c.globalCompositeOperation='overlay';b(print,0,0,540,960);exit()
+
+}
+
+// Short shutter during the chase to soften the movement of feet and train.
+// Sample the rig and camera together, keeping stationary details sharp.
+const exposure=document.createElement('canvas')
+function frame(i){
+ const width=.34*e(i,260,276)
+ if(width===0)paint(i)
+ else{
+  if(exposure.width!==cv.width){
+   exposure.width=cv.width;exposure.height=cv.height
+  }
+  const ctx=exposure.getContext('2d')
+  for(let j=0;j<3;j++){
+   paint(i+(j-1)*width*.5)
+   ctx.globalAlpha=1/(1+j)
+   ctx.drawImage(cv,0,0)
+  }
+  c.resetTransform()
+  c.drawImage(exposure,0,0)
+ }
  return cv.toDataURL('image/jpeg',.955).split(',')[1]
 }

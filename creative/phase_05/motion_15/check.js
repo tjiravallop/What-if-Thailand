@@ -8,7 +8,7 @@ function checkMotion(){
  const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x)
  for(let z of [false,true]){
   let prev=null,margin=999,marginAt,drift=0,delta=0,checked=0,hipJump=0,kneeJump=0,kneeAt
-  let clips=[]
+  let clips=[],floorError=0,low=Infinity,high=-Infinity
   for(let i=0;i<360;i++){
    if(!(z?i>=120:i<120||i>=191)){prev=null;continue}
    let t=i/24,m=pose(t,z),cam=camera(t)
@@ -26,8 +26,19 @@ function checkMotion(){
    if(v<0)clips.push(i)
    if(prev)hipJump=Math.max(hipJump,Math.abs(m.hip.y-prev.hip.y))
    m.legs.forEach(({start,knee,end,foot,depth},index)=>{
+    if(t>=11.22){
+     const maxY=end.y+Math.max(37*sin(foot.tilt),-19*sin(foot.tilt))+20*cos(foot.tilt)
+     floorError=Math.max(floorError,maxY-(lane-6*index))
+     low=Math.min(low,m.hip.y)
+     high=Math.max(high,m.hip.y)
+    }
     let l=Math.sqrt((122*m.size)**2-depth**2),a=angle(start,knee),d=angle(knee,end)
     const heel={x:start.x+l*(cos(a)+cos(d)),y:start.y+l*(sin(a)+sin(d))+20*m.size}
+    // When the heel rises the support point is the ball of the shoe.
+    if(foot.fixed){
+     heel.x+=m.size*(37*(cos(foot.tilt)-1)-20*sin(foot.tilt))
+     heel.y+=m.size*(37*sin(foot.tilt)+20*(cos(foot.tilt)-1))
+    }
     delta=Math.max(delta,Math.abs(122*m.size-Math.hypot(knee.x-start.x,knee.y-start.y,depth)))
     const old=prev?.legs[index]
     if(old){
@@ -42,7 +53,7 @@ function checkMotion(){
    })
    prev=m
   }
-  result.push({role:z?'guard':'hero',minMargin540:margin,marginAt,clips,checked,drift,delta,hipJump,kneeJump,kneeAt})
+  result.push({role:z?'guard':'hero',minMargin540:margin,marginAt,clips,checked,drift,delta,floorError,runHipRange:high-low,hipJump,kneeJump,kneeAt})
  }
  c=screen
  return result
