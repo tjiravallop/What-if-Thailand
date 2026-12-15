@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>F3 / The last train</title>
+<style>@font-face{font-family:Thai;src:url(../f3_v3/art/Thai.ttf)}body{margin:0;background:#10121b}canvas{display:block;height:100vh;margin:auto}</style>
+<canvas width="1080" height="1920"></canvas>
+<script>
+const cv=document.querySelector("canvas");let c=cv.getContext('2d',{alpha:false});
+const bg=new Image();bg.src='platform.png';
+const cast=new Image();cast.src='../f3_v3/art/infected.png';
+window.ready=()=>Promise.all([cast.decode(),bg.decode(),document.fonts.load('36px Thai')]).then(()=>true)
+const black='#14121b',gold='#ffe5a3',aqua='#32dcce',orange='#ed4c15',tan='#ffa752';
+const enter=(x=0,y=0,r=0,k=1,h=k)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(k,h)}
+const exit=()=>c.restore();
+const p=(color,d)=>{c.fillStyle=color;c.fill(new Path2D(d))}
+const b=(color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+function grad(x,y,u,v,...colors){
+ const g=c.createLinearGradient(x,y,u,v);colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g
+}
+function glow(x,y,w,h,col){
+ enter(x,y,0,w,h);let g=c.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');b(g,-1,-1,2,2);exit()
+}
+const sin=Math.sin, cos=Math.cos;
+function e(t,l,r){let a=Math.min(1,Math.max(0,(t-l)/(r-l)));return a*a*(3-2*a)}
+function keys(t,...q){
+ for(let i=2;i<q.length;i+=2)if(t<=q[i])return q[i-1]+(q[i+1]-q[i-1])*e(t,q[i-2],q[i]);
+ return q.at(-1)
+}
+let state=2519;
+function random(){state=state*16807%2147483647;return state/2147483647}
+let noise=document.createElement('canvas');noise.width=noise.height=512;
+let g=noise.getContext('2d'),grain=g.createImageData(512,512)
+for(let i=0;i<grain.data.length;i+=4){let n=random()*255;grain.data.set([n,n,n,255],i)}
+g.putImageData(grain,0,0);const print=c.createPattern(noise,'repeat')
+const rain=Array.from({length:300},()=>[random(),random(),random()])
+function weather(t,near){
+ for(let [a,d,z] of rain){
+  if((z>.89)!==near)continue;
+  let x=(a*650+650-(90+z*96)*t%650)%650-50,y=(d*1150+t*(542+z*630))%1150-100;
+  let l=near?48+a*80:8+z*42;
+  c.globalAlpha=near?.08+.16*a:.06+.19*d;
+  c.beginPath();c.moveTo(x,y);c.lineTo(x-l*.16,y+l);c.strokeStyle='#e0fbff';c.lineWidth=near?1.5:.72;c.stroke()
+ }
+ c.globalAlpha=1
+}
+</script>
+<script src="../f3_v3/hero.js"></script>
+<script src="../f3_v3/guard.js"></script>
+<script src="gait.js"></script><script src="rig.js"></script><script src="shot.js"></script>
