@@ -1,7 +1,7 @@
-// High-fidelity textured body & head skins for Character Sheet actors (01, 02, 05).
+// High-fidelity textured body & head skins for Character Sheet actors (01, 02, 03, 04, 05).
 // Uses real painted artwork from creative/phase_05/cast_f3/lineup-a.png & expressions/
 // (all 9 expressions + neutral in cast-heads.webp, clean articulated body sprites in cast-bodies.webp)
-// anchored to F3Rig's exact IK joints with unified exterior-only silhouette cyan rim lighting.
+// anchored to F3Rig's exact IK joints & P2 Master Rig profiles (R01-R08) with exterior-only cyan rim lighting.
 const castAtlas=typeof Image==='undefined'?null:new Image()
 if(castAtlas)castAtlas.src='data:image/webp;base64,@castAtlas'
 const castRects=@castRects
@@ -18,7 +18,7 @@ const characters=Object.freeze({
   id:'01',name:'สาวออฟฟิศ',role:'OFFICE WORKER',
   summary:'เชิ้ตครีมพับแขน • สายคล้องบัตรแดง • สแล็คเอวสูงเขียวเข้มเผยข้อเท้า • โลฟเฟอร์ดำ',
   variants:{A:'01A บ๊อบสั้น',B:'01B เกล้ามวย'},
-  build:'slender',
+  build:'slender',nativeProfile:'R02',
   skin:{near:'#fc9e3d',hi:'#ffce7a',sh:'#c65c24',far:'#c76c32',farSh:'#8a3c1f'},
   neckW:9.2,headOff:[0,-1],headRot:-0.02,elbowR:0,
   eye:{x:29,y:-8.5,w:15,h:7.5},
@@ -28,17 +28,37 @@ const characters=Object.freeze({
   id:'02',name:'ชายวัยทำงาน',role:'COMMUTER',
   summary:'โปโลเขียวเข้มขลิบครีม • เข็มขัดดำหัวเงิน • ชิโนกากี • ผ้าใบครีม',
   variants:{A:'02A ผมเสย',B:'02B ผมตั้งมีหนวดเครา'},
-  build:'regular',
+  build:'regular',nativeProfile:'R01',
   skin:{near:'#fb9b38',hi:'#ffcc76',sh:'#c25822',far:'#c46a30',farSh:'#863b1e'},
   neckW:11.0,headOff:[0,-2],headRot:-0.02,elbowR:10.0,
   eye:{x:29,y:-8.5,w:16,h:7.5},
   rimShift:-4.6
  },
+ '03':{
+  id:'03',name:'ชายสูงวัย',role:'SHOPKEEPER',
+  summary:'เชิ้ตลายสก็อตแดงทับเสื้อกล้ามขาว • กางเกงสแล็คเทาเข้ม • รองเท้าแตะหนังน้ำตาล',
+  variants:{A:'03A แว่นตาหนวดขาว',B:'03B ถอดแว่นผมเกรียน'},
+  build:'regular',nativeProfile:'R05',
+  skin:{near:'#f99838',hi:'#ffc672',sh:'#ba5420',far:'#c26830',farSh:'#843a1e'},
+  neckW:10.4,headOff:[0,-2],headRot:-0.02,elbowR:9.5,
+  eye:{x:28,y:-8.5,w:15,h:7.5},
+  rimShift:-4.6
+ },
+ '04':{
+  id:'04',name:'เด็กนักเรียน',role:'SCHOOLBOY',
+  summary:'เชิ้ตขาวนักเรียน • เป้เหลือง • กางเกงขาสั้นเผยหัวเข่า • ถุงเท้าขาว • รองเท้านักเรียนดำ',
+  variants:{A:'04A ผมยุ่ง',B:'04B แว่นกลมผมม้า'},
+  build:'child',nativeProfile:'R04',
+  skin:{near:'#fa9c3a',hi:'#ffcc78',sh:'#bc5620',far:'#c46a30',farSh:'#863c1e'},
+  neckW:8.2,headOff:[0,-2],headRot:-0.02,elbowR:7.4,kneeR:9.2,helmetScale:0.90,
+  eye:{x:27,y:-9.0,w:15,h:7.5},
+  rimShift:-4.0
+ },
  '05':{
   id:'05',name:'เจ้าหน้าที่ รปภ.',role:'TRANSIT SECURITY',
   summary:'เชิ้ตครีมอาร์มโล่ • เนกไท • เสื้อกั๊กสะท้อนแสง • วิทยุ • กางเกงกรมท่า • บู๊ทดำ',
   variants:{A:'05A หน้าเกลี้ยง',B:'05B หนวดเข้ม'},
-  build:'sturdy',
+  build:'sturdy',nativeProfile:'R06',
   skin:{near:'#fc9b37',hi:'#ffc872',sh:'#be5620',far:'#c0662e',farSh:'#82381c'},
   neckW:12.6,headOff:[1,-3],headRot:-0.02,elbowR:11.5,
   eye:{x:29,y:-8.5,w:16,h:7.5},
@@ -48,7 +68,7 @@ const characters=Object.freeze({
   id:'hero',name:'คนเสื้อส้ม (ต้นแบบเดิม)',role:'F3 BASELINE HERO',
   summary:'หุ่นต้นแบบ F3 เดิมสำหรับเทียบสัดส่วนและจังหวะข้อต่อ',
   variants:{A:'ต้นแบบ F3'},
-  build:'regular'
+  build:'regular',nativeProfile:'R01'
  }
 })
 
@@ -89,6 +109,16 @@ function createCastRenderer(ctx,m,opts,helpers){
  const {sin,cos,atan2,hypot,PI}=Math
  const sk=spec.skin
  const slim=spec.build==='slender',sturdy=spec.build==='sturdy'
+ const pMap=typeof profiles!=='undefined'?profiles:null
+ const nativeP=pMap?pMap[spec.nativeProfile||'R01']:null
+ const curP=m.profileSpec||nativeP
+ const wRel=(curP&&nativeP)?curP.limbWidth/nativeP.limbWidth:1
+ const tWRel=(curP&&nativeP)?curP.torsoWidth/nativeP.torsoWidth:1
+ const tHRel=(curP&&nativeP)?curP.bones.collar/nativeP.bones.collar:1
+ const pelvRel=(curP&&nativeP)?curP.hipRadius/nativeP.hipRadius:1
+ const shoeXRel=(curP&&nativeP)?(curP.foot.heel+curP.foot.toe)/(nativeP.foot.heel+nativeP.foot.toe):1
+ const shoeYRel=(curP&&nativeP)?curP.foot.height/nativeP.foot.height:1
+ const headRel=(curP&&nativeP)?curP.headScale/nativeP.headScale:1
 
  function pickExpr(){
   if(expression&&expression!=='auto')return expression
@@ -104,7 +134,7 @@ function createCastRenderer(ctx,m,opts,helpers){
   const r=bodyRects[key]
   if(!bodyAtlas?.naturalWidth||!r)return
   const dist=hypot(d.x-a.x,d.y-a.y)
-  const sy=dist/r.len,sx=r.wScale
+  const sy=dist/r.len,sx=r.wScale*wRel
   const dx=-r.px*sx,dy=-r.py*sy,dw=r.w*sx,dh=r.h*sy
   g.save()
   g.translate(a.x,a.y)
@@ -117,20 +147,36 @@ function createCastRenderer(ctx,m,opts,helpers){
  function drawShoeOn(g,l,near){
   const sr=bodyRects[charId+'_shoe'+(near?'_near':'_far')]
   if(!bodyAtlas?.naturalWidth||!sr)return
+  const sx=sr.scale*shoeXRel,sy=sr.scale*shoeYRel
   g.save()
   g.translate(l.ankle.x,l.ankle.y)
   g.rotate(l.angle)
   g.imageSmoothingQuality='high'
-  g.drawImage(bodyAtlas,sr.x,sr.y,sr.w,sr.h,-sr.ax*sr.scale,-sr.ay*sr.scale,sr.w*sr.scale,sr.h*sr.scale)
+  g.drawImage(bodyAtlas,sr.x,sr.y,sr.w,sr.h,-sr.ax*sx,-sr.ay*sy,sr.w*sx,sr.h*sy)
   g.restore()
  }
 
  // Articulated leg:
- // - 01: thigh -> shin (cropped cuff + articulated bare ankle) -> low-cut penny loafer on top!
- // - 02/05: shoe first -> thigh -> shin (trouser cuff drapes cleanly over sneaker collar / boot shaft!)
+ // - 01 / 03: thigh -> shin -> footwear (cropped ankle cuffs & open leather sandals wrap ankle cleanly)
+ // - 04: bare-knee exterior ink + borderless skin blend + white ribbed sock -> black school shoe on top
+ // - 02 / 05: shoe first -> thigh -> shin (trouser cuff drapes cleanly over sneaker collar / boot shaft!)
  function legOn(g,l,near){
   const suf=near?'_near':'_far'
-  if(charId==='01'){
+  const skin=near?sk.near:sk.far
+  if(charId==='04'){
+   const kr=(spec.kneeR||9.2)*wRel
+   if(kr>0){
+    g.fillStyle=black
+    g.beginPath();g.ellipse(l.knee.x,l.knee.y,kr+2.0,kr+2.0,0,0,PI*2);g.fill()
+   }
+   drawBoneOn(g,charId+'_thigh'+suf,l.hip,l.knee)
+   if(kr>0){
+    g.fillStyle=skin
+    g.beginPath();g.ellipse(l.knee.x,l.knee.y,kr-0.2,kr-0.2,0,0,PI*2);g.fill()
+   }
+   drawBoneOn(g,charId+'_shin'+suf,l.knee,l.ankle)
+   drawShoeOn(g,l,near)
+  }else if(charId==='01'||charId==='03'){
    drawBoneOn(g,charId+'_thigh'+suf,l.hip,l.knee)
    drawBoneOn(g,charId+'_shin'+suf,l.knee,l.ankle)
    drawShoeOn(g,l,near)
@@ -143,46 +189,50 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  function handOn(g,l,near,useRealFingers){
   const skin=near?sk.near:sk.far
-  const hs=slim?0.86:sturdy?1.05:0.98
+  const hs=m.bones?Math.max(0.72,Math.min(1.12,m.bones.fore/78)):(slim?0.86:sturdy?1.05:0.98)
   g.save()
   g.translate(l.wrist.x,l.wrist.y)
   g.rotate(l.hand)
-  if(hs!==1)g.scale(hs,hs)
-  if(m.id==='ride'||l.fist){
-   g.fillStyle=black;g.fill(new Path2D('M-11 -7L12 -6 19 1 20 12 8 18 -7 15 -14 8Z'))
-   g.fillStyle=skin;g.fill(new Path2D('M-8 -4L9 -3 15 2 16 10 7 14 -6 12 -11 7Z'))
-   g.strokeStyle='#892d16';g.lineWidth=1.7
-   for(let j=0;j<3;j++){g.beginPath();g.moveTo(-4+j*6,4);g.lineTo(-3+j*6,12);g.stroke()}
-  }else if(l.palm&&useRealFingers&&g===ctx){
+  if(l.palm&&useRealFingers&&g===ctx){
+   if(!l.palm.scale&&hs!==1)g.scale(hs,hs)
    fingers(l,near,skin)
-  }else if(l.palm){
-   // Simple palm silhouette for offscreen rim pass (fast, exact wrist coverage)
-   g.fillStyle=skin;g.beginPath();g.ellipse(0,12,11,16,0,0,PI*2);g.fill()
   }else{
-   g.fillStyle=black;g.fill(new Path2D('M-8 -6L9 -5 10 11 7 33 2 38 -6 35 -10 14Z'))
-   g.fillStyle=skin;g.fill(new Path2D('M-6 -4L6 -3 7 12 4 32 -4 32 -7 9Z'))
+   if(hs!==1)g.scale(hs,hs)
+   if(m.id==='ride'||l.fist){
+    g.fillStyle=black;g.fill(new Path2D('M-11 -7L12 -6 19 1 20 12 8 18 -7 15 -14 8Z'))
+    g.fillStyle=skin;g.fill(new Path2D('M-8 -4L9 -3 15 2 16 10 7 14 -6 12 -11 7Z'))
+    g.strokeStyle='#892d16';g.lineWidth=1.7
+    for(let j=0;j<3;j++){g.beginPath();g.moveTo(-4+j*6,4);g.lineTo(-3+j*6,12);g.stroke()}
+   }else if(l.palm){
+    // Simple palm silhouette for offscreen rim pass (fast, exact wrist coverage)
+    g.fillStyle=skin;g.beginPath();g.ellipse(0,12,11,16,0,0,PI*2);g.fill()
+   }else{
+    g.fillStyle=black;g.fill(new Path2D('M-8 -6L9 -5 10 11 7 33 2 38 -6 35 -10 14Z'))
+    g.fillStyle=skin;g.fill(new Path2D('M-6 -4L6 -3 7 12 4 32 -4 32 -7 9Z'))
+   }
   }
   g.restore()
  }
 
- // Articulated arm: seamless bare elbow blend for 02/05, rolled cuff covering elbow for 01, borderless wrist join!
+ // Articulated arm: seamless bare elbow blend for 02/03/04/05, rolled cuff covering elbow for 01, borderless wrist join!
  function armOn(g,l,near,useRealFingers){
   const suf=near?'_near':'_far'
   const skin=near?sk.near:sk.far
+  const er=(spec.elbowR||0)*wRel
   if(charId==='01'){
    drawBoneOn(g,charId+'_fore'+suf,l.elbow,l.wrist)
    drawBoneOn(g,charId+'_upper'+suf,l.shoulder,l.elbow)
   }else{
    // Exterior dark ink outline behind bare elbow so 90-150° bends never break the outer silhouette,
    // followed by borderless skin blend cap between upper & forearm so interior stays seamless!
-   if(spec.elbowR>0){
+   if(er>0){
     g.fillStyle=black
-    g.beginPath();g.ellipse(l.elbow.x,l.elbow.y,spec.elbowR+2.1,spec.elbowR+2.1,0,0,PI*2);g.fill()
+    g.beginPath();g.ellipse(l.elbow.x,l.elbow.y,er+2.1,er+2.1,0,0,PI*2);g.fill()
    }
    drawBoneOn(g,charId+'_upper'+suf,l.shoulder,l.elbow)
-   if(spec.elbowR>0){
+   if(er>0){
     g.fillStyle=skin
-    g.beginPath();g.ellipse(l.elbow.x,l.elbow.y,spec.elbowR-0.2,spec.elbowR-0.2,0,0,PI*2);g.fill()
+    g.beginPath();g.ellipse(l.elbow.x,l.elbow.y,er-0.2,er-0.2,0,0,PI*2);g.fill()
    }
    drawBoneOn(g,charId+'_fore'+suf,l.elbow,l.wrist)
   }
@@ -191,10 +241,11 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  // Clean anatomical neck linking collar socket smoothly into jaw without harsh black blotches.
  function neckOn(g){
-  const collarBase={x:m.hip.x+142*sin(m.lean),y:m.hip.y-142*cos(m.lean)}
+  const neckAnchor=(m.bones?m.bones.collar:163)*(142/163)
+  const collarBase={x:m.hip.x+neckAnchor*sin(m.lean),y:m.hip.y-neckAnchor*cos(m.lean)}
   const jawTarget={x:m.ear.x+8*cos(m.tilt)-3*sin(m.tilt),y:m.ear.y+8*sin(m.tilt)+3*cos(m.tilt)}
   const len=hypot(jawTarget.x-collarBase.x,jawTarget.y-collarBase.y)
-  const w=spec.neckW,topW=w-1.8
+  const w=spec.neckW*wRel,topW=w-1.8*wRel
   g.save()
   g.translate(collarBase.x,collarBase.y)
   g.rotate(atan2(collarBase.x-jawTarget.x,jawTarget.y-collarBase.y))
@@ -208,11 +259,12 @@ function createCastRenderer(ctx,m,opts,helpers){
  function pelvisOn(g){
   const r=bodyRects[charId+'_pelvis']
   if(!bodyAtlas?.naturalWidth||!r)return
+  const ps=r.scale*pelvRel
   g.save()
   g.translate(m.hip.x,m.hip.y)
   g.rotate(m.lean*0.55)
   g.imageSmoothingQuality='high'
-  g.drawImage(bodyAtlas,r.x,r.y,r.w,r.h,-r.cx*r.scale,-r.cy*r.scale,r.w*r.scale,r.h*r.scale)
+  g.drawImage(bodyAtlas,r.x,r.y,r.w,r.h,-r.cx*ps,-r.cy*ps,r.w*ps,r.h*ps)
   g.restore()
  }
 
@@ -224,7 +276,8 @@ function createCastRenderer(ctx,m,opts,helpers){
   g.translate(m.hip.x,m.hip.y)
   g.rotate(m.lean)
   if((m.id==='faceUp'||m.supine)&&m.lean<-0.9)g.scale(1-0.12*helpers.step(0.65,0.83,m.fall??m.u),1)
-  const dx=-r.hipX*r.scaleX,dy=-r.hipY*r.scaleY,dw=r.w*r.scaleX,dh=r.h*r.scaleY
+  const sx=r.scaleX*tWRel,sy=r.scaleY*tHRel
+  const dx=-r.hipX*sx,dy=-r.hipY*sy,dw=r.w*sx,dh=r.h*sy
   g.imageSmoothingQuality='high'
   g.drawImage(bodyAtlas,r.x,r.y,r.w,r.h,dx,dy,dw,dh)
   g.restore()
@@ -238,24 +291,28 @@ function createCastRenderer(ctx,m,opts,helpers){
   g.translate(m.ear.x,m.ear.y)
   g.rotate(m.tilt+spec.headRot)
   g.save()
-  g.translate(spec.headOff[0],spec.headOff[1])
+  g.translate(spec.headOff[0]*headRel,spec.headOff[1]*headRel)
   if(m.id==='ride'&&helmet){
-   g.clip(new Path2D('M-18 -9L30 -18 46 -12 48 14 52 44 -18 44Z'))
+   const k=headRel*(spec.helmetScale||1)
+   g.clip(new Path2D(`M${-18*k} ${-9*k}L${30*k} ${-18*k} ${46*k} ${-12*k} ${48*k} ${14*k} ${52*k} ${44*k} ${-18*k} ${44*k}Z`))
   }
   if(castAtlas?.naturalWidth&&meta){
-   const sw=meta.w*meta.scale,sh=meta.h*meta.scale
+   const sc=meta.scale*headRel
+   const sw=meta.w*sc,sh=meta.h*sc
    g.imageSmoothingQuality='high'
-   g.drawImage(castAtlas,meta.x,meta.y,meta.w,meta.h,-meta.earX*meta.scale,-meta.earY*meta.scale,sw,sh)
+   g.drawImage(castAtlas,meta.x,meta.y,meta.w,meta.h,-meta.earX*sc,-meta.earY*sc,sw,sh)
   }
   if(withDecor&&m.closed){
    g.globalAlpha*=m.closed
+   if(headRel!==1)g.scale(headRel,headRel)
    const e=spec.eye
    g.fillStyle=sk.near;g.fill(new Path2D(`M${e.x-e.w/2} ${e.y-e.h/2}H${e.x+e.w/2}V${e.y+e.h/2}H${e.x-e.w/2}Z`))
    g.strokeStyle=black;g.lineWidth=2.4;g.beginPath();g.moveTo(e.x-e.w*0.42,e.y);g.lineTo(e.x,e.y+2.2);g.lineTo(e.x+e.w*0.42,e.y+0.4);g.stroke()
   }
   g.restore()
   if(m.id==='ride'&&helmet){
-   g.save();g.scale(0.358,0.358);g.translate(-378,-154)
+   const hs=0.358*headRel*(spec.helmetScale||1)
+   g.save();g.scale(hs,hs);g.translate(-378,-154)
    g.fillStyle=black;g.fill(new Path2D('M300 200Q234 78 356 27Q473 -18 529 113L512 139 455 110 407 137 414 228 350 238Z'))
    if(withDecor){
     g.fillStyle='#173d50';g.fill(new Path2D('M302 191Q251 76 378 32Q479 18 510 107L452 90 389 123 394 209 346 221Z'))
@@ -287,8 +344,8 @@ function createCastRenderer(ctx,m,opts,helpers){
    if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x
    if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y
   }
-  x0=Math.floor(x0-92);y0=Math.floor(y0-96)
-  x1=Math.ceil(x1+92);y1=Math.ceil(Math.min(10,y1+42))
+  x0=Math.floor(x0-96);y0=Math.floor(y0-110)
+  x1=Math.ceil(x1+96);y1=Math.ceil(Math.min(10,y1+44))
   const bw=Math.max(32,x1-x0),bh=Math.max(32,y1-y0)
   const res=1.5
   const pw=Math.min(1200,Math.ceil(bw*res)),ph=Math.min(1200,Math.ceil(bh*res))

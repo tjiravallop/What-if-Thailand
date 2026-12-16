@@ -1,6 +1,6 @@
 <!doctype html><html lang="th"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F3 • รีวิว Character Sheet × Rig การเคลื่อนไหว (3 คาแรคเตอร์)</title>
+<title>F3 • Master Rig P2 (R01–R08) × Character Sheet (5 คาแรคเตอร์)</title>
 <style>
 @font-face{font-family:Thai;src:url(../phase_05/f3_v3/art/Thai.ttf)}
 *{box-sizing:border-box}
@@ -14,18 +14,18 @@ header .sub{margin-left:auto;color:#7de6d3;font-weight:600;font-size:14px}
 
 /* Character picker strip */
 [hidden]{display:none !important}
-.cast-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin-bottom:12px}
-.cast-card{display:flex;align-items:center;gap:10px;text-align:left;background:#0f2e36;border:2px solid #1b4752;border-radius:10px;padding:8px 10px;color:#fff7e6;cursor:pointer;transition:border-color .15s,background .15s}
+.cast-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cast-card{display:flex;align-items:center;gap:10px;text-align:left;background:#0f2e36;border:2px solid #1b4752;border-radius:10px;padding:7px 10px;color:#fff7e6;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}
 .cast-card:hover{background:#153d47;border-color:#2e6d7a}
 .cast-card[aria-pressed=true]{background:#144650 !important;color:#fff7e6 !important;border-color:#86e4d4;box-shadow:0 0 0 1px #86e4d466}
-.cast-card canvas{width:54px;height:54px;border-radius:7px;background:#f4ecdb;flex-shrink:0}
+.cast-card canvas{width:46px;height:46px;border-radius:7px;background:#f4ecdb;flex-shrink:0}
 .cast-meta{min-width:0;flex:1}
-.cast-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;color:#fff7e6}
-.cast-badge{font:700 11px monospace;background:#fd6032;color:#092026;padding:1px 6px;border-radius:4px}
+.cast-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px;color:#fff7e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cast-badge{font:700 10px monospace;background:#fd6032;color:#092026;padding:1px 5px;border-radius:4px;flex-shrink:0}
 .cast-badge.base{background:#345c63;color:#d2eceb}
-.cast-role{font-size:12px;color:#8ad9cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cast-role{font-size:11px;color:#8ad9cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Sub-controls for variant, expression, compare */
+/* Sub-controls for variant, expression, profile, compare */
 .subbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#0d2a32;border:1px solid #183f49;border-radius:8px;margin-bottom:12px;font-size:14px}
 .subbar .sep{width:1px;height:22px;background:#1e4d57;margin:0 2px}
 .subbar label{color:#b6d2d2;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
@@ -34,7 +34,7 @@ header .sub{margin-left:auto;color:#7de6d3;font-weight:600;font-size:14px}
 .pill-group button[aria-pressed=true]{background:#86e4d4;color:#062327}
 .cast-desc{margin-left:auto;font-size:13px;color:#9fc2c2}
 
-button,select{font:inherit;font-weight:600;background:#123740;color:#fff7e6;border:none;padding:8px 13px;border-radius:6px;cursor:pointer}
+button,select{font:inherit;font-weight:600;background:#123740;color:#fff7e6;border:none;padding:8px 13px;border-radius:6px;cursor:pointer;max-width:100%}
 button:hover{background:#1b5058}
 button[aria-pressed=true],#play{background:#86e4d4;color:#062327}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -95,8 +95,8 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 <main>
 <header>
  <strong>F3</strong>
- <div class="brand">WHAT IF THAILAND • RIG × CHARACTER SHEET</div>
- <span class="sub">พรีวิว 3 คาแรคเตอร์ (01 / 02 / 05) • A/B × 9 สีหน้า • 25 ท่า</span>
+ <div class="brand">WHAT IF THAILAND • MASTER RIG P2 × CHARACTER SHEET</div>
+ <span class="sub">Master Rig P2 (R01–R08) • 5 คาแรคเตอร์ (01–05) + ต้นแบบ • A/B × 9 สีหน้า • 25 ท่า</span>
 </header>
 
 <section class="cast-bar" id="castBar" aria-label="เลือกคาแรคเตอร์"></section>
@@ -108,12 +108,16 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
   <button id="varB" aria-pressed="false">แบบ B</button>
  </div>
  <span class="sep"></span>
+ <label>โครงสัดส่วน:
+  <select id="profileSelect" aria-label="เลือกโครงสัดส่วน R01-R08"></select>
+ </label>
  <label>สีหน้า:
   <select id="exprSelect" aria-label="เลือกสีหน้า"></select>
  </label>
  <span class="sep"></span>
  <label><input type="checkbox" id="idleCompare"> เทียบ Idle 1:1 บนเวที</label>
- <label><input type="checkbox" id="lineupMode"> ดู 3 คาแรคเตอร์พร้อมกัน</label>
+ <label><input type="checkbox" id="lineupMode"> ดู 5 คาแรคเตอร์พร้อมกัน</label>
+ <label><input type="checkbox" id="profilesMode"> เทียบ 8 โครง (R01–R08)</label>
  <label><input type="checkbox" id="showRef" checked> แผงชีตข้างๆ</label>
  <span class="cast-desc" id="castDesc"></span>
 </div>
@@ -163,8 +167,8 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 <script src="output/f3-rig.js"></script>
 <script>
 const $=id=>document.getElementById(id), R=F3Rig
-const previewOrder=['01','02','05','hero']
-let charId='01', variant='A', expr='auto'
+const previewOrder=['01','02','03','04','05','hero']
+let charId='01', variant='A', expr='auto', profileMode='auto', customBike=false
 let id='kick', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
 const canvas=$('scene'), ctx=canvas.getContext('2d')
 const refCanvas=$('refCanvas'), refCtx=refCanvas.getContext('2d')
@@ -203,10 +207,12 @@ const cue={
  faceUp:'ล้มหงายหลัง • ตรวจสะโพกลงก่อนหลัง และฝ่ามือวางข้างตัว'
 }
 const partNotes={
- '01':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 01A/B + ครบ 9 สีหน้า + คอเชื่อมจุดหมุนหู</div><div><b>ลำตัว:</b> เชิ้ตครีม + สายคล้องบัตรแดง + เอวสูงเขียวเข้มสัดส่วน 1:1</div><div><b>แขน–ข้อมือ:</b> แขนพับครีม + ข้อศอก/ข้อมือไร้รอยตัด + นาฬิกาข้อมือคมชัด</div><div><b>ขา–เท้า:</b> สแล็คเขียวเข้มไร้ลายแตก + ข้อเท้าเปลือยขยับตามหน้าแข้ง + โลฟเฟอร์ดำ</div>',
- '02':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 02A/B + ครบ 9 สีหน้า + คอเชื่อมจุดหมุนหู</div><div><b>ลำตัว:</b> โปโลเขียวเข้ม + เข็มขัดดำหัวเงิน + เอวกากีสะอาดไร้รอยแขนบัง</div><div><b>แขน–ข้อมือ:</b> แขนสั้นขลิบครีม + ศอก/ข้อมือเปลือยไร้รอยตัด + นาฬิกาข้อมือ</div><div><b>ขา–เท้า:</b> ชิโนกากี + ชายขากางเกงคลุมขอบผ้าใบครีมพอดีไม่ทะลุพื้น</div>',
- '05':'<div><b>ศีรษะ–คอ:</b> หัวหมวก รปภ. 05A/B + ครบ 9 สีหน้า (ซ่อนใต้หมวกกันน็อกตอนขี่รถ)</div><div><b>ลำตัว:</b> เชิ้ตครีม เนกไท เสื้อกั๊กสะท้อนแสง 2 แถบ + วิทยุชิดเอว</div><div><b>แขน–ข้อมือ:</b> แขนสั้นอาร์มโล่จริง + ศอก/ข้อมือเปลือยไร้รอยตัด</div><div><b>ขา–เท้า:</b> กางเกงกรมท่า + ชายขาคลุมขอบบู๊ทดำผูกเชือกด้านข้าง</div>',
- hero:'<div><b>ต้นแบบเดิม:</b> หุ่นคนเสื้อส้ม F3 สำหรับเทียบสัดส่วน กระดูก และจุดสัมผัส</div>'
+ '01':'<div><b>โครง R02:</b> ผู้ใหญ่หญิง • 96% (433u)</div><div><b>ศีรษะ–คอ:</b> หัว 01A/B + 9 สีหน้าล็อกขนาด</div><div><b>ลำตัว–ชุด:</b> เชิ้ตครีม + สายคล้องแดง + เอวสูงเขียว</div><div><b>ขา–เท้า:</b> สแล็คเขียวเผยข้อเท้า + โลฟเฟอร์ดำ (พื้น y=0)</div>',
+ '02':'<div><b>โครง R01:</b> ผู้ใหญ่ชายฐาน • 100% (450u)</div><div><b>ศีรษะ–คอ:</b> หัว 02A/B + 9 สีหน้าล็อกขนาด</div><div><b>ลำตัว–ชุด:</b> โปโลเขียวเข้มขลิบครีม + เข็มขัด + ชิโนกากี</div><div><b>ขา–เท้า:</b> ชิโนกากี + ผ้าใบครีม (พื้น y=0)</div>',
+ '03':'<div><b>โครง R05:</b> ผู้สูงอายุหลังค่อมเล็กน้อย • 92% (413u)</div><div><b>ศีรษะ–คอ:</b> 03A แว่น+หนวดขาว / 03B ถอดแว่น + 9 สีหน้า</div><div><b>ลำตัว–ชุด:</b> เชิ้ตลายสก็อตแดงทับเสื้อกล้ามขาว</div><div><b>ขา–เท้า:</b> กางเกงเทาเข้มเหนือข้อเท้า + แตะหนังน้ำตาล</div>',
+ '04':'<div><b>โครง R04:</b> เด็กนักเรียน • 72% (323u) + หัวโตขึ้นตามวัย</div><div><b>ศีรษะ–คอ:</b> 04A ผมยุ่ง / 04B แว่นกลม + 9 สีหน้า</div><div><b>ลำตัว–ชุด:</b> เชิ้ตขาวสะอาด + เป้เหลืองหลังต่อเนื่อง</div><div><b>ขา–เท้า:</b> ขาสั้นกรมท่า + เข่าเปลือย + ถุงเท้าขาว + รองเท้านักเรียน</div>',
+ '05':'<div><b>โครง R06:</b> ร่างใหญ่ • 99% (448u) ไหล่กว้างมั่นคง</div><div><b>ศีรษะ–คอ:</b> 05A หน้าเกลี้ยง / 05B หนวดเข้ม + 9 สีหน้า</div><div><b>ลำตัว–ชุด:</b> เชิ้ตครีมอาร์มโล่ + เนกไท + เสื้อกั๊ก + วิทยุ</div><div><b>ขา–เท้า:</b> กางเกงกรมท่า + บู๊ทดำผูกเชือก (พื้น y=0)</div>',
+ hero:'<div><b>ต้นแบบเดิม (R01):</b> หุ่นคนเสื้อส้ม F3 สำหรับเทียบสัดส่วน กระดูก และ 8 โครง Master Rig</div>'
 }
 
 // Build Character Selector Cards
@@ -221,11 +227,22 @@ for(const cid of previewOrder){
  thumbCanvases[cid]=cv
  const meta=document.createElement('div');meta.className='cast-meta'
  const badgeCls=cid==='hero'?'cast-badge base':'cast-badge'
- const badgeTxt=cid==='hero'?'BASE':'F3.'+cid
+ const badgeTxt=cid==='hero'?'BASE':(info.nativeProfile||'R01')+'·'+cid
  meta.innerHTML=`<div class="cast-title"><span class="${badgeCls}">${badgeTxt}</span>${info.name}</div><div class="cast-role">${info.role}</div>`
  btn.append(cv,meta)
  btn.onclick=()=>selectChar(cid)
  $('castBar').append(btn)
+}
+
+// Build R01-R08 Master Rig Profile options
+{
+ const autoOpt=document.createElement('option');autoOpt.value='auto';autoOpt.textContent='อัตโนมัติ (ตามตัวละคร)'
+ $('profileSelect').append(autoOpt)
+ for(const pid of Object.keys(R.profiles)){
+  const p=R.profiles[pid]
+  const opt=document.createElement('option');opt.value=pid;opt.textContent=pid+' '+p.name
+  $('profileSelect').append(opt)
+ }
 }
 
 // Build expression options
@@ -269,6 +286,27 @@ function drawRefPanel(){
  }
 }
 
+function activeProfile(cid=charId){
+ return profileMode==='auto'?(R.characters[cid]?.nativeProfile||'R01'):profileMode
+}
+function profileOpts(cid=charId,overridePid=null){
+ const p=overridePid||activeProfile(cid)
+ const bp=R.characters[cid]?.nativeProfile||'R01'
+ const spec=R.resolveProfile(p,{baseProfile:bp})
+ const bike=customBike?config:{...R.bikeDefaults,seatX:spec.bikeSeatX??R.bikeDefaults.seatX,lean:spec.bikeLean??R.bikeDefaults.lean}
+ return {bike,profile:p,baseProfile:bp,follow:!!continuation()}
+}
+function sampleFor(actionId,phase,cid=charId,overridePid=null){
+ const opts=profileOpts(cid,overridePid)
+ return continuation()?R.atTime(actionId,u*duration(),opts):R.sample(actionId,phase,opts)
+}
+function syncBikeDefaults(){
+ if(customBike)return
+ const p=R.resolveProfile(activeProfile(),{baseProfile:R.characters[charId]?.nativeProfile||'R01'})
+ config={...R.bikeDefaults,seatX:p.bikeSeatX??R.bikeDefaults.seatX,lean:p.bikeLean??R.bikeDefaults.lean}
+ settings()
+}
+
 function selectChar(cid){
  charId=cid
  const info=R.characters[cid]
@@ -282,6 +320,8 @@ function selectChar(cid){
  $('exprSelect').disabled=isHero
  $('castDesc').textContent=info.summary
  if(isHero&&$('lineupMode').checked){$('lineupMode').checked=false}
+ if(isHero&&$('idleCompare').checked){$('idleCompare').checked=false}
+ syncBikeDefaults()
  drawThumbs()
  drawRefPanel()
  paint()
@@ -290,13 +330,14 @@ function selectChar(cid){
 function stop(){cancelAnimationFrame(raf);live=false;$('play').textContent='เล่น'}
 function continuation(){return $('follow').checked&&R.actions[id].next}
 function duration(){const next=continuation();return R.actions[id].seconds+(next?R.actions[next].seconds:0)}
-function frameAt(t){return R.atTime(id,t,{bike:config,follow:!!continuation()})}
+function frameAt(t){return R.atTime(id,t,profileOpts())}
 
  function paint(){
-  pose=continuation()?frameAt(u*duration()):R.sample(id,u,{bike:config})
+  pose=continuation()?frameAt(u*duration()):R.sample(id,u,profileOpts())
   const flip=$('flip').checked,closeHands=$('hands').checked,closeHead=$('headZoom').checked,closeLegs=$('legZoom').checked
   const idleCmp=$('idleCompare').checked&&charId!=='hero'&&!closeHands&&!closeHead&&!closeLegs
   const lineup=$('lineupMode').checked&&!pose.partner&&!closeHands&&!closeHead&&!closeLegs&&!idleCmp
+  const profCmp=$('profilesMode').checked&&!closeHands&&!closeHead&&!closeLegs&&!idleCmp&&!lineup
   const showBones=$('bones').checked,showProps=$('props').checked,useHelmet=$('helmet').checked
   const view=pose.camera||R.actions[id]
   let scale=view.scale||1,cx=view.center,y=view.ground??524
@@ -327,33 +368,58 @@ function frameAt(t){return R.atTime(id,t,{bike:config,follow:!!continuation()})}
   ctx.setTransform(2,0,0,2,0,0)
   ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
   ctx.fillStyle='#dee0d4'
-  for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<Math.min(560,y);yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
-  ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
-  ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+  for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<(profCmp?530:Math.min(560,y));yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+  if(!profCmp){
+   ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
+   ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+  }
 
   if(idleCmp){
-   // Side-by-side 1:1 quality comparison: Original Idle sheet on left, animated Rig on right!
+   // True 1:1 height comparison on shared y=0 floor: Original Idle sheet on left, animated Rig on right!
+   const refScale={'01':0.985,'02':1.0,'03':0.937,'04':0.761,'05':1.015}[charId]||1.0
    const k=Math.min(scale*0.86,0.86)
-   const refH=496*k
+   const refH=496*k*refScale
    R.drawCastRef(ctx,charId,110,y-refH,200,refH)
    ctx.fillStyle='#486360';ctx.font='bold 14px Thai';ctx.textAlign='center'
    ctx.fillText('ต้นฉบับ Idle ('+charId+'A)',210,546)
    ctx.strokeStyle='#c8cfc2';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(320,82);ctx.lineTo(320,y);ctx.stroke()
    const sx=540+k*(flip?cx:-cx)
    R.draw(ctx,pose,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
-   ctx.fillStyle='#14343a';ctx.fillText('Rig ขยับจริง ('+charId+variant+(flip?' • หันซ้าย':'')+')',540,546)
+   ctx.fillStyle='#14343a';ctx.fillText('Rig ('+charId+variant+' • '+pose.profile+')'+(flip?' • ซ้าย':''),540,546)
    ctx.textAlign='left'
   }else if(lineup){
-   // Render all 3 preview Character Sheet actors performing the exact same pose side-by-side with clear spacing
-   const k=Math.min(scale*0.60,0.60)
-   const slots=['01','02','05']
-   const xs=[140,400,660]
-   for(let i=0;i<3;i++){
+   // Render all 5 Cast characters standing/moving side-by-side on shared y=0 baseline
+   const k=Math.min(scale*0.55,0.55)
+   const slots=['01','02','03','04','05']
+   const xs=[96,248,400,552,704]
+   for(let i=0;i<5;i++){
     const cid=slots[i]
+    const lp=sampleFor(id,u,cid)
     const sx=xs[i]+k*(flip?cx:-cx)
-    R.draw(ctx,pose,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
-    ctx.fillStyle='#14343a';ctx.font='bold 14px Thai';ctx.textAlign='center'
-    ctx.fillText(cid+variant+' '+R.characters[cid].name,xs[i],546)
+    R.draw(ctx,lp,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
+    ctx.fillStyle='#14343a';ctx.font='bold 12px Thai';ctx.textAlign='center'
+    ctx.fillText(cid+variant+' '+R.characters[cid].name+' ('+lp.profile+')',xs[i],546)
+   }
+   ctx.textAlign='left'
+  }else if(profCmp){
+   // Render all 8 Master Rig profiles (R01-R08) simultaneously in 2x4 grid
+   const pids=Object.keys(R.profiles)
+   const cols=[104,301,499,696], rowsY=[272,532]
+   const k=pose.partner?Math.min(scale*0.33,0.33):Math.min(scale*0.42,0.42)
+   for(let ri=0;ri<2;ri++){
+    const gy=rowsY[ri]
+    ctx.fillStyle='#dce1d3';ctx.fillRect(0,gy,800,28)
+    ctx.fillStyle='#65807a';ctx.fillRect(0,gy-1,800,1)
+   }
+   for(let pi=0;pi<pids.length;pi++){
+    const pid=pids[pi], r=Math.floor(pi/4), c=pi%4
+    const gx=cols[c], gy=rowsY[r]
+    const mp=sampleFor(id,u,charId,pid)
+    const cxP=view.center
+    const sx=gx+k*(flip?cxP:-cxP)
+    R.draw(ctx,mp,{x:sx,y:gy,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
+    ctx.fillStyle='#14343a';ctx.font='bold 12px Thai';ctx.textAlign='center'
+    ctx.fillText(pid+' '+R.profiles[pid].name,gx,gy+19)
    }
    ctx.textAlign='left'
   }else{
@@ -362,9 +428,9 @@ function frameAt(t){return R.atTime(id,t,{bike:config,follow:!!continuation()})}
   }
 
   // Top-left HUD badge (background fill only in close-up zoom modes)
-  if(closeHead||closeHands||closeLegs){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(10,10,250,64)}
+  if(closeHead||closeHands||closeLegs||profCmp){ctx.fillStyle='#f6f2e4e8';ctx.fillRect(10,10,275,62)}
   ctx.fillStyle='#14343a';ctx.font='bold 18px Thai'
-  const actorTag=lineup?'เทียบ 3 คาแรคเตอร์ (01 / 02 / 05)':idleCmp?'เทียบ Idle 1:1  •  '+charId+variant+' '+R.characters[charId].name:(charId==='hero'?'ต้นแบบ F3':charId+variant+' '+R.characters[charId].name)
+  const actorTag=profCmp?'เทียบ 8 โครง R01–R08 ('+(charId==='hero'?'F3 ต้นแบบ':charId+variant)+')':lineup?'เทียบ 5 คาแรคเตอร์ (01–05)':idleCmp?'เทียบ Idle 1:1 • '+charId+variant+' ('+pose.profile+')':(charId==='hero'?'ต้นแบบ F3 ('+pose.profile+')':charId+variant+' '+R.characters[charId].name+' ('+pose.profile+')')
   ctx.fillText(R.actions[pose.id].label,18,32)
   ctx.font='bold 13px Thai';ctx.fillStyle='#2a5a60'
   ctx.fillText(actorTag+'  •  '+pose.id+(flip?' • ซ้าย':''),18,54)
@@ -403,7 +469,7 @@ for(const key of Object.keys(R.actions)){
 }
 
 const ranges=[
- ['seatX','ตำแหน่งนั่ง',-12,10],['lean','ก้มตัว (องศา)',9,23],
+ ['seatX','ตำแหน่งนั่ง',-12,34],['lean','ก้มตัว (องศา)',9,24],
  ['barX','ระยะแฮนด์',154,188],['barY','ระดับแฮนด์',-340,-304],
  ['pegX','ตำแหน่งเท้า',66,102],['pegY','ระดับที่พักเท้า',-85,-68]]
 function settings(){
@@ -414,15 +480,16 @@ function settings(){
   $('settings').append(el)
   $(key).oninput=()=>{
    const next={...config,[key]:Number($(key).value)}
+   const pOpts={profile:activeProfile(),baseProfile:R.characters[charId]?.nativeProfile||'R01',bike:next}
    try{
-    for(let i=0;i<=40;i++)R.sample('ride',i/40,{bike:next})
-    config=next;el.querySelector('output').value=config[key];$('help').textContent=cue.ride
+    for(let i=0;i<=40;i++)R.sample('ride',i/40,pOpts)
+    customBike=true;config=next;el.querySelector('output').value=config[key];$('help').textContent=cue.ride
    }catch{$(key).value=config[key];$('help').textContent='ระยะนี้เกินช่วงแขนหรือขา ลองเลื่อนเบาะหรือปรับการก้มตัว'}
    paint()
   }
  }
  const reset=document.createElement('button');reset.textContent='คืนค่าเดิม';reset.id='reset'
- reset.onclick=()=>{config={...R.bikeDefaults};settings();paint();$('help').textContent=cue.ride}
+ reset.onclick=()=>{customBike=false;syncBikeDefaults();paint();$('help').textContent=cue.ride}
  $('settings').append(reset)
 }
 
@@ -439,9 +506,10 @@ function tick(now){
 
 $('varA').onclick=()=>{variant='A';$('varA').setAttribute('aria-pressed','true');$('varB').setAttribute('aria-pressed','false');drawThumbs();drawRefPanel();paint()}
 $('varB').onclick=()=>{variant='B';$('varA').setAttribute('aria-pressed','false');$('varB').setAttribute('aria-pressed','true');drawThumbs();drawRefPanel();paint()}
+$('profileSelect').onchange=()=>{profileMode=$('profileSelect').value;customBike=false;syncBikeDefaults();paint()}
 $('exprSelect').onchange=()=>{expr=$('exprSelect').value;drawRefPanel();paint()}
 $('showRef').onchange=()=>{$('stageWrap').classList.toggle('no-ref',!$('showRef').checked)}
-const viewToggles=['idleCompare','lineupMode','headZoom','hands','legZoom']
+const viewToggles=['idleCompare','lineupMode','profilesMode','headZoom','hands','legZoom']
 for(const tid of viewToggles){
  $(tid).onchange=()=>{
   if($(tid).checked)for(const oid of viewToggles)if(oid!==tid)$(oid).checked=false
@@ -462,7 +530,7 @@ $('last').onclick=()=>{stop();u=1;paint()}
 for(const key of ['flip','bones','props','helmet'])$(key).onchange=paint
 
 function save(url,ext){
- const tag=charId==='hero'?'F3':'F3_'+charId+variant
+ const tag=charId==='hero'?'F3_'+pose.profile:'F3_'+charId+variant+'_'+pose.profile
  const link=document.createElement('a');link.href=url;link.download=tag+'_'+pose.id+'_'+Math.round(pose.u*1000)+'.'+ext;link.click()
 }
 $('png').onclick=()=>{
@@ -471,15 +539,15 @@ $('png').onclick=()=>{
  R.draw(frame.getContext('2d'),pose,{x:800+scale*view.center*(flip?1:-1),y:2*(view.ground??524),scale,flip,shadow:false,props:$('props').checked,helmet:$('helmet').checked,character:charId,variant,expression:expr})
  save(frame.toDataURL(),'png')
 }
-$('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({character:charId,variant,expression:expr,pose,options:{bike:config},view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
+$('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({character:charId,variant,expression:expr,profile:pose.profile,baseProfile:pose.baseProfile,pose,options:profileOpts(),view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
 $('track').onclick=()=>{
  const fps=24,seconds=duration(),{loop=false}=R.actions[id],frames=[]
  for(let i=0;i<seconds*fps;i++)frames.push(frameAt(i/fps))
  if(!loop)frames.push(frameAt(seconds))
- const view={flip:$('flip').checked,props:$('props').checked,character:charId,variant,expression:expr}
+ const view={flip:$('flip').checked,props:$('props').checked,character:charId,variant,expression:expr,profile:activeProfile()}
  const url=URL.createObjectURL(new Blob([JSON.stringify({id,fps,seconds,loop,view,frames})],{type:'application/json'}))
  const link=document.createElement('a')
- link.href=url;link.download='F3_'+charId+variant+'_'+id+(continuation()?'_full':'')+'_24fps.json';link.click()
+ link.href=url;link.download='F3_'+charId+variant+'_'+activeProfile()+'_'+id+(continuation()?'_full':'')+'_24fps.json';link.click()
  setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 

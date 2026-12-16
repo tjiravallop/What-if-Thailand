@@ -1,5 +1,5 @@
 """Extract clean isolated head sprites (A/B neutral + all 9 expressions: 5 core + 4 plus)
-and sheet thumbnails for the 3 preview Character Sheet rigs (01, 02, 05) into
+and sheet thumbnails for the 5 Character Sheet rigs (01, 02, 03, 04, 05) into
 creative/pose_rig/cast-heads.webp and cast-heads.json.
 
 Re-run whenever adding characters or updating sheets in ../phase_05/cast_f3/.
@@ -74,6 +74,71 @@ PREVIEW_CHARS = [
         ],
         'alt_b': (432, 854, 565, 426, 0.350),
         'ref_crop': (288, 0, 573, 1012),
+    },
+    {
+        'id': '03',
+        'index': 2,
+        'ear_a': (741, 174),
+        'rig_scale': 0.495,
+        'expr_scale_a': 1.11,
+        'expr_scale_b': 1.00,
+        'alt_b_scale_mul': 1.06,
+        'expr_row_adj_a': {
+            'shock': (0.0, 7.0, 1.00),
+            'cry': (0.0, 7.0, 1.00),
+            'fear': (0.0, 7.0, 1.00),
+            'anger': (0.0, 7.0, 1.00),
+            'worry': (0.0, 7.0, 1.01),
+            'smirk': (0.0, 7.0, 1.00),
+            'happy': (0.0, 7.0, 1.00),
+            'laugh': (0.0, 6.0, 0.99),
+            'strain': (0.0, 7.0, 1.01),
+        },
+        'expr_row_adj_b': {
+            'worry': (0.0, 2.0, 1.04),
+            'strain': (0.0, 2.0, 1.05),
+        },
+        'head_poly_a': [
+            (675, 70), (860, 70), (860, 224),
+            (822, 222), (794, 219), (770, 209), (754, 196),
+            (742, 193), (732, 191), (720, 195), (708, 185), (675, 185),
+        ],
+        'alt_b': (854, 1296, 984, 440, 0.354),
+        'ref_crop': (580, 15, 912, 1012),
+    },
+    {
+        'id': '04',
+        'index': 3,
+        'ear_a': (1036, 357),
+        'rig_scale': 0.494,
+        'expr_scale_a': 1.08,
+        'expr_scale_b': 1.03,
+        'alt_b_scale_mul': 1.07,
+        'expr_row_adj_a': {
+            'shock': (0.0, 3.0, 1.00),
+            'cry': (0.0, 3.0, 1.00),
+            'fear': (0.0, 3.0, 1.00),
+            'anger': (0.0, 3.0, 1.00),
+            'worry': (0.0, 3.0, 1.01),
+            'smirk': (0.0, 3.0, 1.00),
+            'happy': (0.0, 3.0, 1.00),
+            'laugh': (0.0, 3.0, 0.99),
+            'strain': (0.0, 3.0, 1.01),
+        },
+        'expr_row_adj_b': {
+            'worry': (0.0, 1.5, 1.04),
+            'strain': (0.0, 1.5, 1.04),
+            'smirk': (0.0, -3.5, 1.00),
+            'happy': (0.0, -3.5, 1.00),
+            'laugh': (0.0, -3.5, 1.00),
+        },
+        'head_poly_a': [
+            (945, 250), (1140, 250), (1140, 412),
+            (1102, 408), (1086, 405), (1068, 393), (1050, 380),
+            (1041, 372), (1031, 372), (1022, 383), (1000, 386), (945, 386),
+        ],
+        'alt_b': (1296, 1700, 1443, 454, 0.380),
+        'ref_crop': (912, 250, 1183, 1012),
     },
     {
         'id': '05',
@@ -266,9 +331,10 @@ def main():
             'meta': {'earX': round(ex_a, 2), 'earY': round(ey_a, 2), 'scale': round(rig_scale / sf_a, 4)},
         })
 
-        # 2) Variant B neutral from heads-b.png
+        # 2) Variant B neutral from heads-b.png (strip faint alpha speck/glow < 24 so bbox hugs real pixels)
         bu, bv, bpx, bpy, bk = ch['alt_b']
         crop_b = heads_b.crop((bu, 0, bv, heads_b.height))
+        crop_b.putalpha(crop_b.getchannel('A').point(lambda p: p if p >= 24 else 0))
         im_b, ex_b, ey_b, sf_b = trim_with_pivot(crop_b, bpx - bu, bpy, max_dim=210)
         b_mul = ch.get('alt_b_scale_mul', 1.0)
         sprites.append({
@@ -344,11 +410,11 @@ def main():
     out_json.write_text(json.dumps(rects, separators=(',', ':'), sort_keys=True))
     print(f'Saved {out_webp} ({atlas.size}, {out_webp.stat().st_size / 1024:.1f} KB) with {len(rects)} sprites')
 
-    # Save visual verification contact sheet of all 10 looks (neutral + 9 expr) for 01A, 02A, 05A + B check
+    # Save visual verification contact sheet of all 10 looks (neutral + 9 expr) for 01-05 A & B
     cols = ['neutral', 'shock', 'cry', 'fear', 'anger', 'worry', 'smirk', 'happy', 'laugh', 'strain']
-    dbg = Image.new('RGBA', (len(cols) * 140 + 40, 6 * 145 + 20), (246, 242, 228, 255))
+    row_list = [(f'0{i}', v) for i in range(1, 6) for v in ('A', 'B')]
+    dbg = Image.new('RGBA', (len(cols) * 140 + 40, len(row_list) * 145 + 20), (246, 242, 228, 255))
     d = ImageDraw.Draw(dbg)
-    row_list = [('01', 'A'), ('01', 'B'), ('02', 'A'), ('02', 'B'), ('05', 'A'), ('05', 'B')]
     for r_i, (cid, v) in enumerate(row_list):
         d.text((8, 70 + r_i * 145), f'{cid}{v}', fill=(20, 40, 45, 255))
         for c_i, suf in enumerate(cols):
