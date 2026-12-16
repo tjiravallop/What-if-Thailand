@@ -1,6 +1,6 @@
-"""Extract clean isolated head sprites (A/B neutral + 5 expressions) and sheet thumbnails
-for the 3 preview Character Sheet rigs (01, 02, 05) into creative/pose_rig/cast-heads.png
-and cast-heads.json.
+"""Extract clean isolated head sprites (A/B neutral + all 9 expressions: 5 core + 4 plus)
+and sheet thumbnails for the 3 preview Character Sheet rigs (01, 02, 05) into
+creative/pose_rig/cast-heads.webp and cast-heads.json.
 
 Re-run whenever adding characters or updating sheets in ../phase_05/cast_f3/.
 """
@@ -12,9 +12,10 @@ from PIL import Image, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parent
 CAST = ROOT.parent / 'phase_05' / 'cast_f3'
 EXPR = CAST / 'expressions'
+PLUS = EXPR / 'plus'
 
 # Target characters from the approved 01-05 sheet:
-# index in lineup-a.png (0..4), id, ear pivot in lineup-a, scale to match F3Rig design units,
+# index in lineup-a.png (0..4), id, ear pivot in lineup-a, exact 1:1 scale to F3Rig design units,
 # polygon mask in lineup-a coordinates that KEEPS the head+hair and cuts away neck/collar cleanly,
 # and heads-b crop (u, v, earX, earY, scale_in_lineup).
 PREVIEW_CHARS = [
@@ -22,9 +23,7 @@ PREVIEW_CHARS = [
         'id': '01',
         'index': 0,
         'ear_a': (145, 133),
-        # F3Rig ear height ~451 vs lineup-a ear_from_bot ~875 => ~0.515; tuned to match F3 hero head proportion
         'rig_scale': 0.515,
-        # Mask polygon (in lineup-a coords) covering head + full bob hair, cleanly removing neck & blouse collar
         'head_poly_a': [
             (0, 20), (245, 20), (245, 206),
             (210, 206), (178, 180), (160, 158), (156, 152),
@@ -37,8 +36,7 @@ PREVIEW_CHARS = [
         'id': '02',
         'index': 1,
         'ear_a': (441, 96),
-        'rig_scale': 0.496,
-        # Clean nape -> ear lobe -> crisp jaw edge -> chin
+        'rig_scale': 0.502,
         'head_poly_a': [
             (330, 0), (565, 0), (565, 158),
             (504, 150), (476, 141), (455, 129), (448, 114),
@@ -52,8 +50,7 @@ PREVIEW_CHARS = [
         'id': '05',
         'index': 4,
         'ear_a': (1347, 105),
-        'rig_scale': 0.498,
-        # Clean nape -> ear lobe -> crisp jaw -> chin
+        'rig_scale': 0.508,
         'head_poly_a': [
             (1235, 0), (1495, 0), (1495, 160),
             (1414, 155), (1385, 148), (1358, 139), (1350, 122),
@@ -65,6 +62,7 @@ PREVIEW_CHARS = [
 ]
 
 EXPR_KEYS = ['shock', 'cry', 'fear', 'anger', 'worry']
+PLUS_KEYS = ['smirk', 'happy', 'laugh', 'strain']
 
 
 def split_components(image: Image.Image, rows: int = 5):
@@ -121,7 +119,6 @@ def split_components(image: Image.Image, rows: int = 5):
                     if labels[k] != serial:
                         if labels[k]:
                             continue
-                        # Preserve anti-aliased fringe adjacent to component
                         adj = False
                         for nx, ny in ((xx - 1, yy), (xx + 1, yy), (xx, yy - 1), (xx, yy + 1)):
                             if 0 <= nx < w and 0 <= ny < h and labels[ny * w + nx] == serial:
@@ -158,7 +155,7 @@ def trim_with_pivot(img: Image.Image, ear_x: float, ear_y: float, pad: int = 2, 
     return cropped, ex, ey, scale_factor
 
 
-def pack_sprites(items, max_width=1280, gap=4):
+def pack_sprites(items, max_width=1440, gap=4):
     """Simple shelf packer returning atlas image + rect map."""
     ordered = sorted(items, key=lambda it: -it['img'].height)
     x = gap
@@ -193,10 +190,15 @@ def main():
     heads_b = Image.open(CAST / 'heads-b.png').convert('RGBA')
     expr_a = Image.open(EXPR / '01a.png').convert('RGBA')
     expr_b = Image.open(EXPR / '01b.png').convert('RGBA')
+    plus_a = Image.open(PLUS / '01a.png').convert('RGBA')
+    plus_b = Image.open(PLUS / '01b.png').convert('RGBA')
     anchors = json.loads((EXPR / 'anchors.json').read_text())
+    plus_adj = json.loads((PLUS / 'adjustments.json').read_text())
 
     grid_a = split_components(expr_a, 5)
     grid_b = split_components(expr_b, 5)
+    pgrid_a = split_components(plus_a, 4)
+    pgrid_b = split_components(plus_b, 4)
 
     sprites = []
 
@@ -227,16 +229,44 @@ def main():
             'meta': {'earX': round(ex_b, 2), 'earY': round(ey_b, 2), 'scale': round((bk * rig_scale) / sf_b, 4)},
         })
 
-        # 3) Expressions A & B (5 expressions each)
-        for v_label, grid, anc_key, emul in (
-            ('A', grid_a, '01a', ch.get('expr_scale_a', 1.0)),
-            ('B', grid_b, '01b', ch.get('expr_scale_b', 1.0)),
+        # 3) Core 5 + Plus 4 expressions for A & B (matching official parts.js anchoring!)
+        for v_label, grid, pgrid, anc_key, emul in (
+            ('A', grid_a, pgrid_a, '01a', ch.get('expr_scale_a', 1.0)),
+            ('B', grid_b, pgrid_b, '01b', ch.get('expr_scale_b', 1.0)),
         ):
-            ear_x_anc, ear_y_anc, target_w = anchors[anc_key][idx][:3]
+            anc_entry = anchors[anc_key][idx]
+            ear_x_anc, ear_y_anc, target_w = anc_entry[:3]
+            row_adjs = anc_entry[3] if len(anc_entry) > 3 else None
+
+            # Core 5 expressions
             for r, ekey in enumerate(EXPR_KEYS):
                 eimg, bw, bh = grid[r][idx]
+                dx, dy = row_adjs[r] if (row_adjs and r < len(row_adjs)) else (0, 0)
                 lineup_k = (target_w / bw) * emul
-                im_e, ex_e, ey_e, sf_e = trim_with_pivot(eimg, ear_x_anc + 2, ear_y_anc + 2, max_dim=190)
+                im_e, ex_e, ey_e, sf_e = trim_with_pivot(eimg, ear_x_anc + 2 + dx, ear_y_anc + 2 + dy, max_dim=186)
+                sprites.append({
+                    'key': f'{cid}{v_label}_{ekey}',
+                    'img': im_e,
+                    'meta': {'earX': round(ex_e, 2), 'earY': round(ey_e, 2), 'scale': round((lineup_k * rig_scale) / sf_e, 4)},
+                })
+
+            # Plus 4 expressions (smirk, happy, laugh, strain) anchored relative to worry (row 4)
+            ref_img, ref_bw, ref_bh = grid[4][idx]
+            ref_dx, ref_dy = row_adjs[4] if (row_adjs and len(row_adjs) > 4) else (0, 0)
+            ref_x = ear_x_anc + ref_dx
+            ref_y = ear_y_anc + ref_dy
+            padj = plus_adj.get(anc_key, {})
+            p_char = (padj.get('adjust') or [None] * 5)[idx] or [0, 0, 1]
+            pdx, pdy = p_char[0], p_char[1]
+            pscale = p_char[2] if len(p_char) > 2 else 1.0
+            for r, ekey in enumerate(PLUS_KEYS):
+                eimg, bw, bh = pgrid[r][idx]
+                rows_tbl = padj.get('rows') or []
+                rx, ry = (rows_tbl[r][idx] if (r < len(rows_tbl) and rows_tbl[r] and idx < len(rows_tbl[r]) and rows_tbl[r][idx]) else (0, 0))
+                px_ear = 2.0 + bw * (ref_x / ref_bw + pdx + rx)
+                py_ear = 2.0 + bh * (ref_y / ref_bh + pdy + ry)
+                lineup_k = ((target_w * pscale) / bw) * emul
+                im_e, ex_e, ey_e, sf_e = trim_with_pivot(eimg, px_ear, py_ear, max_dim=186)
                 sprites.append({
                     'key': f'{cid}{v_label}_{ekey}',
                     'img': im_e,
@@ -248,7 +278,7 @@ def main():
         ref_im = lineup.crop(rc)
         ref_bbox = ref_im.getbbox()
         ref_im = ref_im.crop(ref_bbox)
-        target_h = 320
+        target_h = 340
         target_w = max(1, round(ref_im.width * (target_h / ref_im.height)))
         ref_im = ref_im.resize((target_w, target_h), Image.Resampling.LANCZOS)
         sprites.append({
@@ -257,34 +287,35 @@ def main():
             'meta': {},
         })
 
-    atlas, rects = pack_sprites(sprites, max_width=1280, gap=4)
+    atlas, rects = pack_sprites(sprites, max_width=1440, gap=4)
     out_webp = ROOT / 'cast-heads.webp'
     out_json = ROOT / 'cast-heads.json'
-    atlas.save(out_webp, format='WEBP', quality=90, method=6)
+    atlas.save(out_webp, format='WEBP', quality=88, method=6)
     out_json.write_text(json.dumps(rects, separators=(',', ':'), sort_keys=True))
     print(f'Saved {out_webp} ({atlas.size}, {out_webp.stat().st_size / 1024:.1f} KB) with {len(rects)} sprites')
 
-    # Save visual verification contact sheet of all extracted neutral + shock heads with red crosshair at ear pivot
-    dbg = Image.new('RGBA', (1100, 560), (246, 242, 228, 255))
+    # Save visual verification contact sheet of all 10 looks (neutral + 9 expr) for 01A, 02A, 05A + B check
+    cols = ['neutral', 'shock', 'cry', 'fear', 'anger', 'worry', 'smirk', 'happy', 'laugh', 'strain']
+    dbg = Image.new('RGBA', (len(cols) * 140 + 40, 6 * 145 + 20), (246, 242, 228, 255))
     d = ImageDraw.Draw(dbg)
-    cols = ['A_neutral', 'B_neutral', 'A_shock', 'B_shock', 'A_anger', 'B_anger']
-    for r_i, ch in enumerate(PREVIEW_CHARS):
-        cid = ch['id']
+    row_list = [('01', 'A'), ('01', 'B'), ('02', 'A'), ('02', 'B'), ('05', 'A'), ('05', 'B')]
+    for r_i, (cid, v) in enumerate(row_list):
+        d.text((8, 70 + r_i * 145), f'{cid}{v}', fill=(20, 40, 45, 255))
         for c_i, suf in enumerate(cols):
-            m = rects[f'{cid}{suf}']
+            m = rects[f'{cid}{v}_{suf}']
             sp = atlas.crop((m['x'], m['y'], m['x'] + m['w'], m['y'] + m['h']))
-            sc = m['scale'] * 2.0
+            sc = m['scale'] * 1.45
             sw, sh = max(1, round(m['w'] * sc)), max(1, round(m['h'] * sc))
             sp_r = sp.resize((sw, sh), Image.Resampling.LANCZOS)
-            cx = 95 + c_i * 178
-            cy = 105 + r_i * 180
+            cx = 92 + c_i * 140
+            cy = 82 + r_i * 145
             ox = round(cx - m['earX'] * sc)
             oy = round(cy - m['earY'] * sc)
             dbg.alpha_composite(sp_r, (ox, oy))
-            d.line((cx - 8, cy, cx + 8, cy), fill=(255, 30, 80, 220), width=2)
-            d.line((cx, cy - 8, cx, cy + 8), fill=(255, 30, 80, 220), width=2)
-    dbg.save('/tmp/extracted_heads_check.png')
-    print('Saved /tmp/extracted_heads_check.png')
+            d.line((cx - 6, cy, cx + 6, cy), fill=(255, 30, 80, 200), width=2)
+            d.line((cx, cy - 6, cx, cy + 6), fill=(255, 30, 80, 200), width=2)
+    dbg.save('/tmp/extracted_heads_9expr.png')
+    print('Saved /tmp/extracted_heads_9expr.png')
 
 
 if __name__ == '__main__':

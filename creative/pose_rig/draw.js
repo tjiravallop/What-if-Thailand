@@ -320,10 +320,17 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  // Garment edges flatten at the contact plane.
  c.beginPath();c.rect(-2000,-2000,4000,2000);c.clip()
  if(layer!=='front'){
+  if(skin&&layer==='all'){
+   if(props&&m.props.bike)skin.drawRim('backOnly')
+   else skin.drawRim('all')
+  }
   drawLeg(m.leg[1],false)
   if(props&&m.props.bat)bat(m.props.bat)
   drawArm(m.arm[1],false)
-  if(props&&m.props.bike)scooter(m.props.bike)
+  if(props&&m.props.bike){
+   scooter(m.props.bike)
+   if(skin&&layer==='all')skin.drawRim('frontOnly')
+  }
   drawPelvis()
   drawTorso()
   if(layer==='back'&&m.id!=='grapple'&&!m.kneel)drawLeg(m.leg[0],true)

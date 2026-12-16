@@ -1,13 +1,16 @@
-"""Extract high-fidelity textured body-part sprites directly from
+"""Extract and sculpt high-fidelity articulated body-part sprites directly from
 creative/phase_05/cast_f3/lineup-a.png for the 3 preview Character Sheet actors (01, 02, 05).
 
-V3 upgrades:
-- True contour-hugging F3 cyan rim light baked strictly onto the exterior back (-X) silhouette
-  of near parts (never floating straight bars!).
-- Faithful 1:1 Idle silhouette volume for torsos, sleeves, and trousers.
-- Crisp natural trouser cuff hems draping cleanly OVER side-profile shoes/boots (02, 05)
-  and cleanly above the real painted bare ankle on 01's loafer.
-- Seamless borderless joint caps at knees, elbows, and hips.
+V5 (P1 Grade-B+ upgrade):
+- ZERO baked cyan rims on individual parts (rim light is rendered cleanly as a single
+  unbroken exterior silhouette pass in cast-skins.js so cyan never cuts across chests/knees!).
+- Exact 1:1 Idle torso-to-head proportions derived from lineup-a.png measurements.
+- Surgically cleaned real painted torsos (zero orange pocket-hand scrap on 02, zero back
+  sleeve strip or collar spike on 05, zero red-folder notch on 01).
+- Pure unobstructed paper/fabric grain swatches (zero dark ink lines inside tiles) combined
+  with crisp graphic-novel F3 cel-shading & minimal authentic drape folds (zero zebra stripes!).
+- True ball-and-socket shoulder caps, borderless elbow & wrist joins, razor-sharp wristwatches,
+  articulated bare ankle on 01 shin, and crisp true side-profile shoes flush on y=0.
 """
 import json
 import pathlib
@@ -16,8 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = pathlib.Path(__file__).resolve().parent
 CAST = ROOT.parent / 'phase_05' / 'cast_f3'
 
-INK = (20, 17, 20, 255)
-RIM = (18, 198, 202, 255)
+INK = (20, 17, 22, 255)
 
 
 def remove_cyan_rim(img: Image.Image) -> Image.Image:
@@ -30,13 +32,13 @@ def remove_cyan_rim(img: Image.Image) -> Image.Image:
             r, g, b, a = px[x, y]
             if a < 10:
                 continue
-            if r < 68 and g > 125 and b > 135 and (g - r) > 80:
+            if r < 72 and g > 125 and b > 135 and (g - r) > 78:
                 px[x, y] = (0, 0, 0, 0)
     return out
 
 
-def darken_far(img: Image.Image, factor: float = 0.74, cool: tuple = (0.96, 0.98, 1.04)) -> Image.Image:
-    """Create a depth-separated far-side sprite preserving crisp ink and paper grain."""
+def darken_far(img: Image.Image, factor: float = 0.74, cool: tuple = (0.95, 0.98, 1.05)) -> Image.Image:
+    """Create a depth-separated far-side sprite preserving crisp dark ink and authentic grain."""
     out = img.copy()
     px = out.load()
     w, h = out.size
@@ -45,7 +47,7 @@ def darken_far(img: Image.Image, factor: float = 0.74, cool: tuple = (0.96, 0.98
             r, g, b, a = px[x, y]
             if a < 10:
                 continue
-            if r < 38 and g < 38 and b < 42:
+            if r < 34 and g < 34 and b < 38:
                 continue
             nr = max(0, min(255, int(r * factor * cool[0])))
             ng = max(0, min(255, int(g * factor * cool[1])))
@@ -54,47 +56,8 @@ def darken_far(img: Image.Image, factor: float = 0.74, cool: tuple = (0.96, 0.98
     return out
 
 
-def add_ink_outline(img: Image.Image, radius: int = 2, skip_top_px: int = 0, skip_bottom_px: int = 0) -> Image.Image:
-    """Add crisp hand-drawn dark ink contour around opaque regions, keeping borderless joint caps clean."""
-    w, h = img.size
-    alpha = img.split()[3]
-    dilated = alpha.filter(ImageFilter.MaxFilter(radius * 2 + 1))
-    if skip_top_px > 0 or skip_bottom_px > 0:
-        d_draw = ImageDraw.Draw(dilated)
-        if skip_top_px > 0:
-            d_draw.rectangle((0, 0, w, skip_top_px), fill=0)
-        if skip_bottom_px > 0:
-            d_draw.rectangle((0, h - skip_bottom_px, w, h), fill=0)
-    outline = Image.new('RGBA', (w, h), INK)
-    outline.putalpha(dilated.point(lambda a: 255 if a > 100 else 0))
-    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-    out.alpha_composite(outline)
-    out.alpha_composite(img)
-    return out
-
-
-def add_contour_rim(img: Image.Image, dx: int = -5, skip_top_px: int = 0, skip_bottom_px: int = 0) -> Image.Image:
-    """Bake a crisp F3 cyan rim strictly conforming to the back (-X) silhouette of a sprite,
-    clipped out of top/bottom joint caps so it never pokes across bends."""
-    w, h = img.size
-    alpha = img.split()[3]
-    rim_alpha = alpha.point(lambda a: 255 if a > 140 else 0)
-    if skip_top_px > 0 or skip_bottom_px > 0:
-        rd = ImageDraw.Draw(rim_alpha)
-        if skip_top_px > 0:
-            rd.rectangle((0, 0, w, skip_top_px), fill=0)
-        if skip_bottom_px > 0:
-            rd.rectangle((0, h - skip_bottom_px, w, h), fill=0)
-    rim_layer = Image.new('RGBA', (w, h), RIM)
-    rim_layer.putalpha(rim_alpha)
-    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-    out.alpha_composite(rim_layer, (dx, 0))
-    out.alpha_composite(img, (0, 0))
-    return out
-
-
 def make_seamless_tile(src: Image.Image, box: tuple) -> Image.Image:
-    """Extract a clean fabric/skin texture patch and mirror-tile it 2x2."""
+    """Extract a verified pure unobstructed fabric/skin swatch and mirror-tile it 2x2."""
     t = src.crop(box).convert('RGBA')
     w, h = t.size
     out = Image.new('RGBA', (w * 2, h * 2), (0, 0, 0, 0))
@@ -105,28 +68,129 @@ def make_seamless_tile(src: Image.Image, box: tuple) -> Image.Image:
     return out
 
 
+def make_tinted_grain_tile(base_tile: Image.Image, target_rgb: tuple) -> Image.Image:
+    """Transfer the authentic risograph/paper luminance grain from base_tile onto a target RGB tone."""
+    px = base_tile.load()
+    w, h = base_tile.size
+    rs, gs, bs = [], [], []
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a > 200:
+                rs.append(r); gs.append(g); bs.append(b)
+    ar = sum(rs) / max(1, len(rs))
+    ag = sum(gs) / max(1, len(gs))
+    ab = sum(bs) / max(1, len(bs))
+    tr, tg, tb = target_rgb
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    opx = out.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            lum_d = ((r - ar) * 0.3 + (g - ag) * 0.59 + (b - ab) * 0.11)
+            opx[x, y] = (
+                max(0, min(255, int(tr + lum_d))),
+                max(0, min(255, int(tg + lum_d))),
+                max(0, min(255, int(tb + lum_d))),
+                a,
+            )
+    return out
+
+
+def fill_with_tile(size: tuple, tile: Image.Image, offset=(0, 0)) -> Image.Image:
+    w, h = size
+    tw, th = tile.size
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ox, oy = offset
+    for y in range((oy % th) - th, h, th):
+        for x in range((ox % tw) - tw, w, tw):
+            out.paste(tile, (x, y))
+    return out
+
+
 def fill_poly_with_texture(canvas: Image.Image, poly: list, tile: Image.Image, offset=(0, 0)):
     mask = Image.new('L', canvas.size, 0)
     ImageDraw.Draw(mask).polygon(poly, fill=255)
-    tw, th = tile.size
-    tiled = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
-    ox, oy = offset
-    for y in range((oy % th) - th, canvas.height, th):
-        for x in range((ox % tw) - tw, canvas.width, tw):
-            tiled.paste(tile, (x, y))
+    tiled = fill_with_tile(canvas.size, tile, offset)
     canvas.paste(tiled, (0, 0), mask)
 
 
-def build_textured_forearm(
-    skin_tile: Image.Image,
+def add_ink_outline(
+    img: Image.Image,
+    radius: int = 3,
+    skip_top_px: int = 0,
+    skip_bottom_px: int = 0,
+    skip_left_px: int = 0,
+    skip_right_px: int = 0,
+) -> Image.Image:
+    """Add crisp hand-drawn dark ink contour around opaque regions, keeping borderless joint caps clean."""
+    w, h = img.size
+    alpha = img.split()[3]
+    dilated = alpha.filter(ImageFilter.MaxFilter(radius * 2 + 1))
+    d_draw = ImageDraw.Draw(dilated)
+    if skip_top_px > 0:
+        d_draw.rectangle((0, 0, w, skip_top_px), fill=0)
+    if skip_bottom_px > 0:
+        d_draw.rectangle((0, h - skip_bottom_px, w, h), fill=0)
+    if skip_left_px > 0:
+        d_draw.rectangle((0, 0, skip_left_px, h), fill=0)
+    if skip_right_px > 0:
+        d_draw.rectangle((w - skip_right_px, 0, w, h), fill=0)
+    outline = Image.new('RGBA', (w, h), INK)
+    outline.putalpha(dilated.point(lambda a: 255 if a > 100 else 0))
+    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    out.alpha_composite(outline)
+    out.alpha_composite(img)
+    return out
+
+
+def build_cel_limb(
+    base_tile: Image.Image,
+    shadow_tile: Image.Image,
+    hi_tile: Image.Image,
+    cw: int,
+    ch: int,
+    top_cy: float,
+    bot_cy: float,
+    mask_fn,
+    shadow_polys: list,
+    hi_polys: list,
+    ink_polys: list,
+    ink_r: int = 3,
+    skip_top_px: int = 0,
+    skip_bottom_px: int = 0,
+):
+    """Build a crisp graphic-novel F3 cel-shaded limb using authentic paper/fabric grain tiles."""
+    mask = Image.new('L', (cw, ch), 0)
+    mask_fn(ImageDraw.Draw(mask))
+
+    layer = fill_with_tile((cw, ch), base_tile)
+    for poly in shadow_polys:
+        fill_poly_with_texture(layer, poly, shadow_tile)
+    for poly in hi_polys:
+        fill_poly_with_texture(layer, poly, hi_tile)
+
+    idraw = ImageDraw.Draw(layer)
+    for poly in ink_polys:
+        idraw.polygon(poly, fill=INK)
+
+    shaped = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    shaped.paste(layer, (0, 0), mask)
+    shaped = add_ink_outline(shaped, radius=ink_r, skip_top_px=skip_top_px, skip_bottom_px=skip_bottom_px)
+    return shaped
+
+
+def build_trouser_thigh(
+    base_tile: Image.Image,
+    shadow_rgb: tuple,
+    hi_rgb: tuple,
     out_w: int,
     out_h: int,
     top_r: float,
     bot_r: float,
-    watch_crop: Image.Image = None,
-    watch_y_ratio: float = 0.78,
-    pad: int = 10,
+    pad: int = 12,
 ):
+    """Tailored side-profile trouser thigh with clean graphic F3 folds (zero zebra stripes!)."""
     cw = out_w + pad * 2
     ch = out_h + pad * 2
     cx = cw / 2.0
@@ -134,478 +198,857 @@ def build_textured_forearm(
     bot_cy = pad + out_h - bot_r
     bone_len = bot_cy - top_cy
 
-    mask = Image.new('L', (cw, ch), 0)
-    md = ImageDraw.Draw(mask)
-    md.ellipse((cx - top_r, top_cy - top_r, cx + top_r, top_cy + top_r), fill=255)
-    md.polygon([
-        (cx - top_r, top_cy), (cx + top_r, top_cy),
-        (cx + bot_r, bot_cy), (cx - bot_r, bot_cy),
-    ], fill=255)
-    md.ellipse((cx - bot_r, bot_cy - bot_r, cx + bot_r, bot_cy + bot_r), fill=255)
+    shadow_tile = make_tinted_grain_tile(base_tile, shadow_rgb)
+    hi_tile = make_tinted_grain_tile(base_tile, hi_rgb)
 
-    layer = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
-    fill_poly_with_texture(layer, [(0, 0), (cw, 0), (cw, ch), (0, ch)], skin_tile)
-
-    sh = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(sh)
-    sd.polygon([
-        (cx + top_r * 0.25, top_cy + 4),
-        (cx + top_r + 2, top_cy),
-        (cx + bot_r + 2, bot_cy),
-        (cx + bot_r * 0.15, bot_cy),
-    ], fill=(162, 72, 24, 130))
-    sd.polygon([
-        (cx - top_r + 2, top_cy + 12),
-        (cx - top_r * 0.35, top_cy + 16),
-        (cx - bot_r * 0.35, bot_cy - 18),
-        (cx - bot_r + 2, bot_cy - 24),
-    ], fill=(255, 214, 130, 80))
-    layer = Image.alpha_composite(layer, sh)
-
-    shaped = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
-    shaped.paste(layer, (0, 0), mask)
-    shaped = add_ink_outline(shaped, radius=3, skip_top_px=int(top_cy))
-
-    if watch_crop is not None:
-        wy = int(top_cy + bone_len * watch_y_ratio)
-        wr_w = int(bot_r * 2.4)
-        wr_h = max(12, round(watch_crop.height * (wr_w / watch_crop.width)))
-        w_im = watch_crop.resize((wr_w, wr_h), Image.Resampling.LANCZOS)
-        shaped.alpha_composite(w_im, (int(cx - wr_w / 2), wy - wr_h // 2))
-
-    return shaped, cx, top_cy, bone_len
-
-
-def build_limb_from_source(
-    src: Image.Image,
-    crop_box: tuple,
-    angle_deg: float,
-    out_w: int,
-    out_h: int,
-    top_r: float,
-    bot_r: float,
-    flat_bottom_cuff: bool = False,
-    borderless_top: bool = False,
-    borderless_bot: bool = False,
-    ink_r: int = 3,
-    extra_crop_poly=None,
-    fallback_tile=None,
-    pad: int = 12,
-):
-    """Extract a real painted limb segment from lineup-a.png, straighten along bone axis,
-    sculpt rounded joint caps OR a crisp tailored flat trouser cuff at the bottom."""
-    raw = remove_cyan_rim(src.crop(crop_box).convert('RGBA'))
-    if extra_crop_poly is not None:
-        m = Image.new('L', raw.size, 0)
-        ImageDraw.Draw(m).polygon(extra_crop_poly, fill=255)
-        tmp = Image.new('RGBA', raw.size, (0, 0, 0, 0))
-        tmp.paste(raw, (0, 0), m)
-        raw = tmp
-    if abs(angle_deg) > 0.05:
-        raw = raw.rotate(angle_deg, resample=Image.Resampling.BICUBIC, expand=True)
-    bb = raw.getbbox()
-    if bb:
-        raw = raw.crop(bb)
-
-    cw = out_w + pad * 2
-    ch = out_h + pad * 2
-    cx = cw / 2.0
-    top_cy = pad + top_r
-    bot_cy = pad + out_h - (8 if flat_bottom_cuff else bot_r)
-    bone_len = bot_cy - top_cy
-
-    mask = Image.new('L', (cw, ch), 0)
-    md = ImageDraw.Draw(mask)
-    md.ellipse((cx - top_r, top_cy - top_r, cx + top_r, top_cy + top_r), fill=255)
-    if flat_bottom_cuff:
-        # Tailored trouser leg with natural slight calf taper down to a crisp flat/slightly curved cuff hem
-        mid_y = top_cy + bone_len * 0.34
-        calf_back = top_r * 1.05
+    def draw_mask(md):
+        md.ellipse((cx - top_r, top_cy - top_r, cx + top_r, top_cy + top_r), fill=255)
+        mid_y = top_cy + bone_len * 0.45
         md.polygon([
             (cx - top_r, top_cy),
             (cx + top_r, top_cy),
             (cx + top_r * 0.94, mid_y),
-            (cx + bot_r, bot_cy + 4),
-            (cx - bot_r, bot_cy + 6),
-            (cx - calf_back, mid_y),
-        ], fill=255)
-    else:
-        md.polygon([
-            (cx - top_r, top_cy), (cx + top_r, top_cy),
-            (cx + bot_r, bot_cy), (cx - bot_r, bot_cy),
+            (cx + bot_r, bot_cy),
+            (cx - bot_r, bot_cy),
+            (cx - top_r * 0.96, mid_y),
         ], fill=255)
         md.ellipse((cx - bot_r, bot_cy - bot_r, cx + bot_r, bot_cy + bot_r), fill=255)
 
-    stretched = raw.resize((out_w + 8, out_h + 8), Image.Resampling.LANCZOS)
-    layer = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
-    if fallback_tile is not None:
-        fill_poly_with_texture(layer, [(0, 0), (cw, 0), (cw, ch), (0, ch)], fallback_tile)
-    layer.alpha_composite(stretched, (pad - 4, pad - 4))
+    # Back-side cel shadow plane (+ subtle angled trouser pleat shadow matching lineup-a!)
+    shadow_polys = [
+        [
+            (cx - top_r - 4, top_cy - top_r),
+            (cx - top_r * 0.10, top_cy - top_r),
+            (cx - top_r * 0.18, top_cy + bone_len * 0.42),
+            (cx - bot_r * 0.04, bot_cy + bot_r),
+            (cx - bot_r - 6, bot_cy + bot_r),
+            (cx - top_r - 6, top_cy + bone_len * 0.5),
+        ],
+    ]
+    # Crisp sunlit front highlight edge (right/+X side faces key light)
+    hi_polys = [
+        [
+            (cx + top_r * 0.48, top_cy + 8),
+            (cx + top_r + 2, top_cy),
+            (cx + bot_r + 2, bot_cy - 6),
+            (cx + bot_r * 0.55, bot_cy - 10),
+            (cx + top_r * 0.62, top_cy + bone_len * 0.45),
+        ],
+    ]
+    # Two sleek subtle graphic ink fold accents (slender diagonal creases matching lineup-a!)
+    ink_polys = [
+        # Slender upper-thigh diagonal pleat crease
+        [
+            (cx - top_r * 0.56, top_cy + bone_len * 0.12),
+            (cx + top_r * 0.18, top_cy + bone_len * 0.29),
+            (cx - top_r * 0.08, top_cy + bone_len * 0.30),
+            (cx - top_r * 0.62, top_cy + bone_len * 0.17),
+        ],
+        # Slender lower-thigh crease leading toward back of knee
+        [
+            (cx + bot_r * 0.52, top_cy + bone_len * 0.62),
+            (cx - bot_r * 0.38, top_cy + bone_len * 0.86),
+            (cx + bot_r * 0.16, top_cy + bone_len * 0.76),
+        ],
+    ]
 
-    shaped = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    im = build_cel_limb(
+        base_tile, shadow_tile, hi_tile, cw, ch, top_cy, bot_cy,
+        draw_mask, shadow_polys, hi_polys, ink_polys,
+        ink_r=3, skip_top_px=int(top_cy), skip_bottom_px=0,
+    )
+    return im, cx, top_cy, bone_len
+
+
+def build_trouser_shin(
+    base_tile: Image.Image,
+    shadow_rgb: tuple,
+    hi_rgb: tuple,
+    out_w: int,
+    out_h: int,
+    top_r: float,
+    bot_r: float,
+    cropped_ankle_skin: tuple = None,  # (skin_tile, skin_sh_rgb, ankle_ext_px, ankle_w_half)
+    pad: int = 12,
+):
+    """Tailored side-profile trouser shin with borderless knee blend cap and crisp flat cuff hem.
+    Optional articulated bare-ankle stem for 01's cropped high-waist trousers!"""
+    extra_bot = cropped_ankle_skin[2] if cropped_ankle_skin else 0
+    cw = out_w + pad * 2
+    ch = out_h + extra_bot + pad * 2
+    cx = cw / 2.0
+    top_cy = pad + top_r
+    cuff_y = pad + out_h - 6
+    ankle_cy = cuff_y + extra_bot
+    bone_len = ankle_cy - top_cy
+
+    shadow_tile = make_tinted_grain_tile(base_tile, shadow_rgb)
+    hi_tile = make_tinted_grain_tile(base_tile, hi_rgb)
+
+    def draw_trouser_mask(md):
+        md.ellipse((cx - top_r, top_cy - top_r, cx + top_r, top_cy + top_r), fill=255)
+        mid_y = top_cy + (cuff_y - top_cy) * 0.36
+        md.polygon([
+            (cx - top_r, top_cy),
+            (cx + top_r, top_cy),
+            (cx + top_r * 0.94, mid_y),
+            (cx + bot_r, cuff_y),
+            (cx - bot_r, cuff_y + 2),
+            (cx - top_r * 1.04, mid_y),
+        ], fill=255)
+
+    shadow_polys = [
+        [
+            (cx - top_r - 6, top_cy - top_r),
+            (cx - top_r * 0.08, top_cy - top_r),
+            (cx - top_r * 0.16, top_cy + (cuff_y - top_cy) * 0.38),
+            (cx - bot_r * 0.05, cuff_y + 6),
+            (cx - bot_r - 6, cuff_y + 6),
+            (cx - top_r - 6, top_cy + (cuff_y - top_cy) * 0.45),
+        ],
+    ]
+    hi_polys = [
+        [
+            (cx + top_r * 0.46, top_cy + 14),
+            (cx + top_r + 2, top_cy + 8),
+            (cx + bot_r + 2, cuff_y - 2),
+            (cx + bot_r * 0.50, cuff_y - 2),
+            (cx + top_r * 0.56, top_cy + (cuff_y - top_cy) * 0.42),
+        ],
+    ]
+    ink_polys = [
+        # Subtle back-of-calf fold
+        [
+            (cx + bot_r * 0.48, top_cy + (cuff_y - top_cy) * 0.34),
+            (cx - bot_r * 0.62, top_cy + (cuff_y - top_cy) * 0.58),
+            (cx - bot_r * 0.08, top_cy + (cuff_y - top_cy) * 0.50),
+        ],
+        # Crisp cuff hem crease just above bottom
+        [
+            (cx - bot_r * 0.72, cuff_y - 12),
+            (cx + bot_r * 0.52, cuff_y - 22),
+            (cx + bot_r * 0.16, cuff_y - 11),
+        ],
+    ]
+
+    trouser_im = build_cel_limb(
+        base_tile, shadow_tile, hi_tile, cw, ch, top_cy, cuff_y,
+        draw_trouser_mask, shadow_polys, hi_polys, ink_polys,
+        ink_r=3, skip_top_px=int(top_cy), skip_bottom_px=0,
+    )
+
+    if cropped_ankle_skin is None:
+        return trouser_im, cx, top_cy, bone_len
+
+    # Articulated slender bare ankle emerging cleanly from beneath 01's cropped cuff!
+    skin_tile, skin_sh_rgb, ext_px, aw = cropped_ankle_skin
+    skin_sh = make_tinted_grain_tile(skin_tile, skin_sh_rgb)
+    amask = Image.new('L', (cw, ch), 0)
+    ad = ImageDraw.Draw(amask)
+    ad.polygon([
+        (cx - aw * 1.12, cuff_y - 10),
+        (cx + aw * 1.12, cuff_y - 10),
+        (cx + aw * 0.96, ankle_cy + 14),
+        (cx - aw * 0.92, ankle_cy + 14),
+    ], fill=255)
+    alayer = fill_with_tile((cw, ch), skin_tile)
+    fill_poly_with_texture(alayer, [
+        (cx - aw * 1.2, cuff_y - 10),
+        (cx + aw * 1.2, cuff_y - 10),
+        (cx + aw * 1.2, cuff_y + 12),
+        (cx - aw * 1.2, cuff_y + 18),
+    ], skin_sh)  # cast shadow under trouser cuff!
+    fill_poly_with_texture(alayer, [
+        (cx - aw * 1.2, cuff_y - 10),
+        (cx - aw * 0.12, cuff_y - 10),
+        (cx - aw * 0.08, ankle_cy + 14),
+        (cx - aw * 1.2, ankle_cy + 14),
+    ], skin_sh)
+    ashaped = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    ashaped.paste(alayer, (0, 0), amask)
+    ashaped = add_ink_outline(ashaped, radius=3, skip_top_px=int(cuff_y - 2), skip_bottom_px=12)
+
+    out = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    out.alpha_composite(ashaped)
+    out.alpha_composite(trouser_im)
+    return out, cx, top_cy, bone_len
+
+
+def build_pelvis_bridge(base_tile: Image.Image, shadow_rgb: tuple, w: int, h: int):
+    """Smooth fabric pelvis socket with exterior back/seat contour ONLY (no circular hip seam!)."""
+    shadow_tile = make_tinted_grain_tile(base_tile, shadow_rgb)
+    mask = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(mask).ellipse((6, 6, w - 6, h - 6), fill=255)
+    layer = fill_with_tile((w, h), base_tile)
+    fill_poly_with_texture(layer, [(0, 0), (w * 0.45, 0), (w * 0.38, h), (0, h)], shadow_tile)
+    shaped = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     shaped.paste(layer, (0, 0), mask)
+    # Outline ONLY outer left/bottom seat arc, borderless on top & front so torso/thigh fuse cleanly
+    shaped = add_ink_outline(shaped, radius=3, skip_top_px=int(h * 0.48), skip_right_px=int(w * 0.44))
+    return shaped, w / 2.0, h / 2.0
 
-    skip_top = int(top_cy) if borderless_top else 0
-    skip_bot = int(ch - bot_cy) if borderless_bot else 0
-    shaped = add_ink_outline(shaped, radius=ink_r, skip_top_px=skip_top, skip_bottom_px=skip_bot)
+
+def build_textured_forearm(
+    skin_tile: Image.Image,
+    shadow_rgb: tuple,
+    hi_rgb: tuple,
+    out_w: int,
+    out_h: int,
+    top_r: float,
+    bot_r: float,
+    watch_style: str = None,  # None | 'slim' (01) | 'sport' (02)
+    pad: int = 10,
+):
+    """Anatomical tapered forearm with borderless elbow AND borderless wrist joins + razor-sharp watch!"""
+    cw = out_w + pad * 2
+    ch = out_h + pad * 2
+    cx = cw / 2.0
+    top_cy = pad + top_r
+    bot_cy = pad + out_h - bot_r
+    bone_len = bot_cy - top_cy
+
+    shadow_tile = make_tinted_grain_tile(skin_tile, shadow_rgb)
+    hi_tile = make_tinted_grain_tile(skin_tile, hi_rgb)
+
+    def draw_mask(md):
+        md.ellipse((cx - top_r, top_cy - top_r, cx + top_r, top_cy + top_r), fill=255)
+        # Anatomical slight forearm muscle swell at 22% below elbow, tapering cleanly to wrist
+        swell_y = top_cy + bone_len * 0.22
+        md.polygon([
+            (cx - top_r, top_cy),
+            (cx + top_r, top_cy),
+            (cx + top_r * 1.04, swell_y),
+            (cx + bot_r, bot_cy + 4),
+            (cx - bot_r, bot_cy + 4),
+            (cx - top_r * 1.02, swell_y),
+        ], fill=255)
+        md.ellipse((cx - bot_r, bot_cy - bot_r, cx + bot_r, bot_cy + bot_r), fill=255)
+
+    shadow_polys = [
+        # Crisp F3 cel-shadow on back/left edge matching fingers() shading
+        [
+            (cx - top_r - 4, top_cy - top_r),
+            (cx - top_r * 0.22, top_cy - top_r),
+            (cx - top_r * 0.30, top_cy + bone_len * 0.35),
+            (cx - bot_r * 0.18, bot_cy + bot_r),
+            (cx - bot_r - 4, bot_cy + bot_r),
+        ],
+    ]
+    hi_polys = [
+        # Sunlit warm highlight strip on front/right edge
+        [
+            (cx + top_r * 0.42, top_cy + 6),
+            (cx + top_r + 2, top_cy + 4),
+            (cx + bot_r + 2, bot_cy - 6),
+            (cx + bot_r * 0.45, bot_cy - 6),
+        ],
+    ]
+
+    shaped = build_cel_limb(
+        skin_tile, shadow_tile, hi_tile, cw, ch, top_cy, bot_cy,
+        draw_mask, shadow_polys, hi_polys, [],
+        ink_r=3, skip_top_px=int(top_cy), skip_bottom_px=int(ch - bot_cy),
+    )
+
+    if watch_style:
+        wd = ImageDraw.Draw(shaped)
+        wy = int(top_cy + bone_len * 0.80)
+        # Local half-width at watch position
+        t = 0.80
+        half_w = top_r * (1 - t) + bot_r * t + 3.5
+        if watch_style == 'slim':
+            # 01 slim dark leather strap + crisp warm-gold/ivory dress watch case
+            wd.rounded_rectangle((cx - half_w, wy - 7, cx + half_w, wy + 7), radius=3, fill=INK)
+            wd.rectangle((cx - half_w + 3, wy - 4, cx + half_w - 3, wy + 4), fill=(52, 42, 44, 255))
+            wd.rounded_rectangle((cx - 4, wy - 8, cx + 10, wy + 8), radius=3, fill=INK)
+            wd.rounded_rectangle((cx - 2, wy - 6, cx + 8, wy + 6), radius=2, fill=(238, 210, 152, 255))
+            wd.rectangle((cx, wy - 4, cx + 6, wy + 4), fill=(36, 46, 52, 255))
+            wd.line((cx + 2, wy - 2, cx + 5, wy - 2), fill=(255, 240, 195, 255), width=1)
+        else:
+            # 02 sturdy dark band + silver-bezel commuter wristwatch
+            wd.rounded_rectangle((cx - half_w, wy - 8, cx + half_w, wy + 8), radius=3, fill=INK)
+            wd.rectangle((cx - half_w + 3, wy - 5, cx + half_w - 3, wy + 5), fill=(46, 48, 54, 255))
+            wd.ellipse((cx - 4, wy - 10, cx + 14, wy + 10), fill=INK)
+            wd.ellipse((cx - 1, wy - 8, cx + 12, wy + 8), fill=(228, 224, 206, 255))
+            wd.ellipse((cx + 1, wy - 5, cx + 10, wy + 5), fill=(32, 48, 56, 255))
+            wd.line((cx + 4, wy - 2, cx + 8, wy - 2), fill=(255, 245, 210, 255), width=2)
 
     return shaped, cx, top_cy, bone_len
 
 
-def extract_shoe_sprite(src: Image.Image, crop_box: tuple, mask_poly=None, target_w: int = 156):
-    raw = remove_cyan_rim(src.crop(crop_box).convert('RGBA'))
-    if mask_poly is not None:
-        m = Image.new('L', raw.size, 0)
-        ImageDraw.Draw(m).polygon(mask_poly, fill=255)
-        tmp = Image.new('RGBA', raw.size, (0, 0, 0, 0))
-        tmp.paste(raw, (0, 0), m)
-        raw = tmp
-    bb = raw.getbbox()
-    if bb:
-        raw = raw.crop(bb)
-    k = target_w / raw.width
-    nh = max(1, round(raw.height * k))
-    im = raw.resize((target_w, nh), Image.Resampling.LANCZOS)
-    rig_scale = 63.0 / target_w
-    ankle_x = 18.0 / rig_scale
-    ankle_y = nh - (19.0 / rig_scale)
-    return im, ankle_x, ankle_y, rig_scale
+def build_01_rolled_sleeve(cream_tile: Image.Image):
+    """01 crisp rolled-up cream blouse sleeve centered on shoulder socket (zero red dot!)."""
+    cw, ch = 104, 200
+    cx = cw / 2.0
+    top_cy = 34.0
+    bot_cy = 164.0
+    bone_len = bot_cy - top_cy
+
+    sh_tile = make_tinted_grain_tile(cream_tile, (212, 168, 118))
+    deep_tile = make_tinted_grain_tile(cream_tile, (170, 126, 86))
+    hi_tile = make_tinted_grain_tile(cream_tile, (255, 232, 188))
+
+    def draw_mask(md):
+        # Smooth rounded deltoid cap centered cleanly on shoulder
+        md.ellipse((cx - 26, top_cy - 24, cx + 26, top_cy + 26), fill=255)
+        # Soft pleated blouse drape + wider rolled cuff near elbow
+        md.polygon([
+            (cx - 26, top_cy + 2),
+            (cx + 26, top_cy + 2),
+            (cx + 28, top_cy + 78),
+            (cx + 30, bot_cy - 18),
+            (cx + 27, bot_cy + 6),
+            (cx - 27, bot_cy + 6),
+            (cx - 30, bot_cy - 18),
+            (cx - 29, top_cy + 76),
+        ], fill=255)
+
+    shadow_polys = [
+        [(cx - 34, top_cy - 10), (cx - 4, top_cy - 10), (cx - 10, bot_cy - 20), (cx - 34, bot_cy - 20)],
+        [(cx - 34, bot_cy - 24), (cx + 34, bot_cy - 20), (cx + 34, bot_cy + 10), (cx - 34, bot_cy + 10)],
+    ]
+    hi_polys = [
+        [(cx + 8, top_cy - 12), (cx + 30, top_cy - 4), (cx + 28, bot_cy - 24), (cx + 10, bot_cy - 26)],
+        # Highlight along rolled cuff top rim
+        [(cx - 24, bot_cy - 20), (cx + 28, bot_cy - 24), (cx + 26, bot_cy - 6), (cx - 20, bot_cy - 6)],
+    ]
+    ink_polys = [
+        # Crisp blouse elbow fold & cuff turn line
+        [(cx - 28, top_cy + 48), (cx + 12, top_cy + 66), (cx - 8, top_cy + 72), (cx - 28, top_cy + 58)],
+        [(cx + 26, top_cy + 88), (cx - 10, top_cy + 104), (cx + 10, top_cy + 108), (cx + 28, top_cy + 96)],
+        # Crisp rolled cuff separation line
+        [(cx - 30, bot_cy - 23), (cx + 30, bot_cy - 25), (cx + 30, bot_cy - 20), (cx - 30, bot_cy - 17)],
+        # Inner cuff opening shadow line
+        [(cx - 26, bot_cy + 1), (cx + 26, bot_cy + 1), (cx + 26, bot_cy + 6), (cx - 26, bot_cy + 6)],
+    ]
+
+    im = build_cel_limb(
+        cream_tile, sh_tile, hi_tile, cw, ch, top_cy, bot_cy,
+        draw_mask, shadow_polys, hi_polys, ink_polys,
+        ink_r=3, skip_top_px=0, skip_bottom_px=0,
+    )
+    # Add deeper underside cuff shadow cleanly inside mask
+    return im, cx, top_cy, bone_len
+
+
+def build_short_sleeve_upper_arm(
+    sleeve_tile: Image.Image,
+    sleeve_sh_rgb: tuple,
+    sleeve_hi_rgb: tuple,
+    skin_tile: Image.Image,
+    skin_sh_rgb: tuple,
+    skin_hi_rgb: tuple,
+    sleeve_w_half: float,
+    bicep_top_r: float,
+    elbow_r: float,
+    cuff_stripe_rgb: tuple = None,
+    badge_crop: Image.Image = None,
+):
+    """True ball-and-socket short sleeve + sculpted anatomical bare bicep with borderless elbow dome!"""
+    cw, ch = 116, 200
+    cx = cw / 2.0
+    top_cy = 34.0
+    hem_y = 114.0
+    bot_cy = 166.0
+    bone_len = bot_cy - top_cy
+
+    # 1) Sculpted anatomical bare upper arm (borderless bottom dome so it merges cleanly into forearm!)
+    skin_sh = make_tinted_grain_tile(skin_tile, skin_sh_rgb)
+    skin_hi = make_tinted_grain_tile(skin_tile, skin_hi_rgb)
+
+    def draw_bicep_mask(md):
+        md.polygon([
+            (cx - bicep_top_r, hem_y - 12),
+            (cx + bicep_top_r, hem_y - 12),
+            (cx + elbow_r, bot_cy),
+            (cx - elbow_r, bot_cy),
+        ], fill=255)
+        md.ellipse((cx - elbow_r, bot_cy - elbow_r, cx + elbow_r, bot_cy + elbow_r), fill=255)
+
+    bicep_sh = [
+        # Cast shadow right under sleeve hem!
+        [(cx - bicep_top_r - 4, hem_y - 14), (cx + bicep_top_r + 4, hem_y - 14), (cx + bicep_top_r + 4, hem_y + 12), (cx - bicep_top_r - 4, hem_y + 18)],
+        # Triceps shadow along back/left side
+        [(cx - bicep_top_r - 4, hem_y - 12), (cx - bicep_top_r * 0.18, hem_y - 12), (cx - elbow_r * 0.16, bot_cy + elbow_r), (cx - elbow_r - 4, bot_cy + elbow_r)],
+    ]
+    bicep_hi = [
+        [(cx + bicep_top_r * 0.42, hem_y + 8), (cx + bicep_top_r + 2, hem_y + 6), (cx + elbow_r + 2, bot_cy - 6), (cx + elbow_r * 0.45, bot_cy - 6)],
+    ]
+    bicep_im = build_cel_limb(
+        skin_tile, skin_sh, skin_hi, cw, ch, hem_y, bot_cy,
+        draw_bicep_mask, bicep_sh, bicep_hi, [],
+        ink_r=3, skip_top_px=int(hem_y - 4), skip_bottom_px=int(ch - bot_cy),
+    )
+
+    # 2) Tailored short sleeve cap centered cleanly on shoulder socket
+    sl_sh = make_tinted_grain_tile(sleeve_tile, sleeve_sh_rgb)
+    sl_hi = make_tinted_grain_tile(sleeve_tile, sleeve_hi_rgb)
+    cap_r = sleeve_w_half * 0.94
+
+    def draw_sleeve_mask(md):
+        md.ellipse((cx - cap_r, top_cy - cap_r * 0.84, cx + cap_r, top_cy + cap_r * 0.90), fill=255)
+        md.polygon([
+            (cx - cap_r, top_cy),
+            (cx + cap_r, top_cy),
+            (cx + sleeve_w_half * 1.06, hem_y),
+            (cx - sleeve_w_half * 1.08, hem_y + 2),
+        ], fill=255)
+
+    sl_shadow_polys = [
+        [(cx - sleeve_w_half - 6, top_cy - cap_r), (cx - sleeve_w_half * 0.16, top_cy - cap_r), (cx - sleeve_w_half * 0.24, hem_y + 6), (cx - sleeve_w_half - 8, hem_y + 6)],
+    ]
+    sl_hi_polys = [
+        [(cx + sleeve_w_half * 0.36, top_cy - cap_r * 0.4), (cx + sleeve_w_half + 4, top_cy), (cx + sleeve_w_half + 4, hem_y - 4), (cx + sleeve_w_half * 0.44, hem_y - 4)],
+    ]
+    sl_ink = [] if badge_crop is not None else [
+        [(cx - sleeve_w_half * 0.85, top_cy + 36), (cx + sleeve_w_half * 0.22, top_cy + 50), (cx - sleeve_w_half * 0.18, top_cy + 56), (cx - sleeve_w_half * 0.92, top_cy + 46)],
+    ]
+
+    sleeve_im = build_cel_limb(
+        sleeve_tile, sl_sh, sl_hi, cw, ch, top_cy, hem_y,
+        draw_sleeve_mask, sl_shadow_polys, sl_hi_polys, sl_ink,
+        ink_r=3, skip_top_px=0, skip_bottom_px=0,
+    )
+
+    # Optional iconic polo double cream cuff trim (02)
+    if cuff_stripe_rgb is not None:
+        stripe_layer = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+        std = ImageDraw.Draw(stripe_layer)
+        std.polygon([
+            (cx - sleeve_w_half * 1.06, hem_y - 16),
+            (cx + sleeve_w_half * 1.04, hem_y - 18),
+            (cx + sleeve_w_half * 1.05, hem_y - 9),
+            (cx - sleeve_w_half * 1.07, hem_y - 7),
+        ], fill=(*cuff_stripe_rgb, 255))
+        std.line((cx - sleeve_w_half * 1.08, hem_y - 16, cx + sleeve_w_half * 1.06, hem_y - 18), fill=INK, width=2)
+        std.line((cx - sleeve_w_half * 1.08, hem_y - 7, cx + sleeve_w_half * 1.06, hem_y - 9), fill=INK, width=2)
+        # Clip stripe inside sleeve interior WITHOUT erasing the dark-teal sleeve pixels!
+        sl_mask = Image.new('L', (cw, ch), 0)
+        draw_sleeve_mask(ImageDraw.Draw(sl_mask))
+        clipped_stripe = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+        clipped_stripe.paste(stripe_layer, (0, 0), sl_mask)
+        sleeve_im.alpha_composite(clipped_stripe)
+
+    # Optional real extracted shield emblem patch (05)
+    if badge_crop is not None:
+        bw = int(sleeve_w_half * 1.12)
+        bh = max(16, round(badge_crop.height * (bw / badge_crop.width)))
+        b_im = badge_crop.resize((bw, bh), Image.Resampling.LANCZOS)
+        sleeve_im.alpha_composite(b_im, (int(cx - bw / 2), int(top_cy + 14)))
+
+    out = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    out.alpha_composite(bicep_im)
+    out.alpha_composite(sleeve_im)
+    return out, cx, top_cy, bone_len
+
+
+def build_side_shoe(style: str, grain_ref: Image.Image):
+    """Build crisp 2.5x supersampled true side-profile shoes aligned to exact F3Rig foot geometry
+    (ankle pivot at (ax, ay), sole flush at y = +19, heel ≈ -18, toe ≈ +45)."""
+    S = 2.5
+    W, H = 200, 120
+    ax, ay = 64.0, 56.0  # ankle pivot; sole at ay + 19*S = 103.5
+
+    def pt(rx, ry):
+        return (ax + rx * S, ay + ry * S)
+
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+
+    if style == 'loafer_01':
+        # 01 sleek feminine black penny loafer (low-cut ankle collar, graceful vamp curve, flush sole +19)
+        d.polygon([
+            pt(-15.5, -1.5), pt(-9.5, -1.5), pt(-4.5, 5.8), pt(6.5, 5.8),
+            pt(15.0, -1.8), pt(25.5, 3.2), pt(38.5, 8.0), pt(42.2, 13.5),
+            pt(41.2, 19.0), pt(8.5, 19.0), pt(5.5, 16.8), pt(-1.5, 16.8),
+            pt(-3.2, 19.0), pt(-16.0, 19.0), pt(-16.8, 9.5),
+        ], fill=INK)
+        d.polygon([
+            pt(-13.0, 1.2), pt(-9.2, 1.2), pt(-3.8, 7.6), pt(7.2, 7.6),
+            pt(15.5, 1.2), pt(24.8, 5.5), pt(37.2, 9.8), pt(39.4, 14.5),
+            pt(-13.8, 14.5),
+        ], fill=(38, 40, 48, 255))
+        # Penny strap band across vamp
+        d.polygon([
+            pt(10.0, 2.5), pt(16.8, 0.2), pt(21.2, 7.5), pt(14.0, 9.4),
+        ], fill=(22, 24, 30, 255))
+        # Crisp warm-ivory leather specular highlights (matching lineup-a loafer sheen!)
+        d.polygon([
+            pt(16.5, 2.8), pt(25.0, 6.2), pt(35.8, 10.2), pt(32.5, 11.6), pt(18.5, 6.0),
+        ], fill=(228, 218, 196, 255))
+        d.line([pt(11.8, 3.4), pt(16.8, 1.8)], fill=(214, 206, 188, 255), width=3)
+        d.line([pt(-11.5, 11.4), pt(38.0, 12.2)], fill=(82, 86, 98, 255), width=2)
+        d.line([pt(-14.5, 15.6), pt(39.5, 15.6)], fill=(120, 118, 112, 255), width=2)
+
+    elif style == 'sneaker_02':
+        # 02 crisp cream low-top sneaker (rounded toe box, heel=-17, toe=+44, sole flush at +19)
+        cream_base = make_tinted_grain_tile(grain_ref, (244, 224, 186))
+        cream_sh = make_tinted_grain_tile(grain_ref, (206, 182, 142))
+        sole_col = (249, 241, 214, 255)
+        smask = Image.new('L', (W, H), 0)
+        sd = ImageDraw.Draw(smask)
+        sd.polygon([
+            pt(-16.0, -5.5), pt(8.0, -5.5), pt(16.5, 2.5), pt(28.5, 6.0),
+            pt(38.5, 8.2), pt(42.5, 11.0), pt(43.8, 14.5), pt(42.5, 18.0),
+            pt(-16.5, 18.0), pt(-17.0, 6.0),
+        ], fill=255)
+        layer = fill_with_tile((W, H), cream_base)
+        fill_poly_with_texture(layer, [
+            pt(-18, -6), pt(4, -6), pt(14, 14), pt(-18, 14),
+        ], cream_sh)
+        ld = ImageDraw.Draw(layer)
+        ld.polygon([pt(-14, -6), pt(9, -6), pt(6, 0), pt(-11, 0)], fill=(175, 134, 92, 255))
+        ld.polygon([pt(-18, 12.6), pt(45, 12.6), pt(44, 18.8), pt(-18, 18.8)], fill=sole_col)
+        ld.line([pt(-17, 12.6), pt(43.5, 12.6)], fill=INK, width=4)
+        ld.line([pt(-16, 15.8), pt(42.0, 15.8)], fill=(182, 168, 140, 255), width=2)
+        ld.line([pt(-16, 6.5), pt(-4, 6.5), pt(4, 12.6)], fill=INK, width=3)
+        ld.line([pt(6, 0.5), pt(18, 12.6)], fill=INK, width=3)
+        ld.line([pt(24, 6.2), pt(31, 12.6)], fill=INK, width=3)
+        for lx, ly in [(11.5, 0.8), (15.5, 3.0), (19.5, 5.2)]:
+            ld.line([pt(lx - 2.2, ly + 1.8), pt(lx + 2.5, ly - 1.2)], fill=INK, width=4)
+            ld.line([pt(lx - 1.8, ly + 1.4), pt(lx + 2.0, ly - 0.9)], fill=(255, 246, 224, 255), width=2)
+        shaped = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        shaped.paste(layer, (0, 0), smask)
+        im = add_ink_outline(shaped, radius=3)
+
+    else:
+        # 05 rugged black lace-up tactical combat boot (rounded toe cap, lugged sole flush at +19)
+        smask = Image.new('L', (W, H), 0)
+        sd = ImageDraw.Draw(smask)
+        sd.polygon([
+            pt(-15.5, -14.0), pt(12.0, -14.0), pt(15.5, 0.0), pt(27.0, 4.5),
+            pt(38.5, 7.2), pt(43.0, 10.2), pt(44.5, 14.0), pt(43.5, 18.2),
+            pt(7.0, 18.2), pt(4.5, 16.5), pt(-1.5, 16.5), pt(-3.5, 18.2),
+            pt(-17.0, 18.2), pt(-17.5, 4.0),
+        ], fill=255)
+        boot_base = make_tinted_grain_tile(grain_ref, (36, 38, 46))
+        boot_hi = make_tinted_grain_tile(grain_ref, (74, 80, 96))
+        layer = fill_with_tile((W, H), boot_base)
+        fill_poly_with_texture(layer, [
+            pt(8, -6), pt(22, 4), pt(42, 9), pt(40, 13.5), pt(10, 12.5),
+        ], boot_hi)
+        ld = ImageDraw.Draw(layer)
+        ld.line([pt(25.5, 4.6), pt(28.5, 13.5)], fill=INK, width=3)
+        ld.polygon([pt(29.0, 6.6), pt(39.5, 9.6), pt(37.5, 11.4), pt(29.5, 8.6)], fill=(148, 156, 174, 255))
+        ld.line([pt(-16, 4.0), pt(-3, 5.0), pt(1, 13.5)], fill=INK, width=3)
+        ld.polygon([pt(-18, 13.2), pt(45, 13.2), pt(44, 19.0), pt(-18, 19.0)], fill=(18, 19, 24, 255))
+        ld.line([pt(-17, 13.4), pt(43.5, 13.4)], fill=(96, 102, 114, 255), width=2)
+        for lx in [12, 20, 28, 36]:
+            ld.line([pt(lx, 15.4), pt(lx, 18.6)], fill=(68, 72, 82, 255), width=2)
+        for ly in [-9.0, -4.5, 0.0, 4.0]:
+            lx = 12.5 + max(0, ly) * 0.75
+            ld.line([pt(lx - 5.5, ly + 1.0), pt(lx + 1.5, ly - 0.6)], fill=(134, 140, 152, 255), width=3)
+        shaped = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        shaped.paste(layer, (0, 0), smask)
+        im = add_ink_outline(shaped, radius=3, skip_top_px=int(ay - 14.0 * S + 4))
+
+    return im, ax, ay, 1.0 / S
 
 
 def extract_01_parts(lineup: Image.Image):
-    """01 Office Worker: fuller faithful Idle blouse + high-waist pleated trousers + loafer + contour cyan rim."""
+    """01 Office Worker: surgically cleaned real torso + true 1:1 proportions + articulated ankle & loafer."""
     parts = {}
-    teal_tile = make_seamless_tile(lineup, (166, 480, 190, 518))
-    cream_tile = make_seamless_tile(lineup, (132, 232, 162, 268))
-    skin_tile = make_seamless_tile(lineup, (70, 395, 88, 445))
+    cream_tile = make_seamless_tile(lineup, (166, 267, 184, 285))
+    teal_tile = make_seamless_tile(lineup, (160, 506, 176, 522))
+    skin_tile = make_seamless_tile(lineup, (72, 422, 86, 436))
 
-    # 1) TORSO (padded 10px left for true contour cyan rim! Trim neck stump above collar y=194)
-    tx0, ty0, tx1, ty1 = 92, 184, 240, 482
+    # 1) TORSO (surgically restored real blouse + red lanyard + ID badge + high-waist teal pleats)
+    tx0, ty0, tx1, ty1 = 104, 180, 246, 474
     torso = remove_cyan_rim(lineup.crop((tx0, ty0, tx1, ty1)))
     t_poly = [
-        (134 - tx0, 191 - ty0), (156 - tx0, 199 - ty0), (195 - tx0, 199 - ty0), (218 - tx0, 230 - ty0),
-        (232 - tx0, 285 - ty0), (224 - tx0, 345 - ty0), (223 - tx0, 390 - ty0),
-        (225 - tx0, 444 - ty0), (206 - tx0, 474 - ty0), (138 - tx0, 474 - ty0),
-        (114 - tx0, 446 - ty0), (118 - tx0, 368 - ty0), (116 - tx0, 280 - ty0),
-        (120 - tx0, 212 - ty0),
+        (134 - tx0, 188 - ty0), (154 - tx0, 196 - ty0), (194 - tx0, 198 - ty0),
+        (216 - tx0, 224 - ty0), (238 - tx0, 284 - ty0), (222 - tx0, 356 - ty0),
+        (225 - tx0, 400 - ty0), (226 - tx0, 456 - ty0), (214 - tx0, 470 - ty0),
+        (132 - tx0, 470 - ty0), (122 - tx0, 446 - ty0), (124 - tx0, 368 - ty0),
+        (120 - tx0, 286 - ty0), (122 - tx0, 212 - ty0),
     ]
     tmask = Image.new('L', torso.size, 0)
     ImageDraw.Draw(tmask).polygon(t_poly, fill=255)
     clean_torso = Image.new('RGBA', torso.size, (0, 0, 0, 0))
     clean_torso.paste(torso, (0, 0), tmask)
-    waist_fill = lineup.crop((168, 388, 222, 474)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    folder_mask = Image.new('L', clean_torso.size, 0)
-    ImageDraw.Draw(folder_mask).polygon([
-        (113 - tx0, 382 - ty0), (168 - tx0, 382 - ty0), (165 - tx0, 474 - ty0),
-        (136 - tx0, 474 - ty0), (113 - tx0, 446 - ty0),
+
+    # Clean tiny dark folder/armhole wedge on lower-left cream blouse (x=120..146, y=336..368)
+    fill_poly_with_texture(clean_torso, [
+        (120 - tx0, 336 - ty0), (144 - tx0, 342 - ty0),
+        (140 - tx0, 368 - ty0), (122 - tx0, 368 - ty0),
+    ], cream_tile)
+    # Restore real teal pleated waistband where red folder overlapped (x=122..172, y=382..470)
+    waist_fill = lineup.crop((170, 382, 222, 470)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    fmask = Image.new('L', clean_torso.size, 0)
+    ImageDraw.Draw(fmask).polygon([
+        (120 - tx0, 382 - ty0), (170 - tx0, 382 - ty0), (168 - tx0, 470 - ty0),
+        (132 - tx0, 470 - ty0), (120 - tx0, 446 - ty0),
     ], fill=255)
     tmp_fill = Image.new('RGBA', clean_torso.size, (0, 0, 0, 0))
-    tmp_fill.paste(waist_fill, (114 - tx0, 386 - ty0))
-    clean_torso.paste(tmp_fill, (0, 0), folder_mask)
-    belt_patch = lineup.crop((168, 364, 214, 392))
-    belt_mask = Image.new('L', clean_torso.size, 0)
-    ImageDraw.Draw(belt_mask).polygon([
-        (116 - tx0, 368 - ty0), (168 - tx0, 366 - ty0), (168 - tx0, 390 - ty0), (114 - tx0, 390 - ty0),
+    tmp_fill.paste(waist_fill, (120 - tx0, 382 - ty0))
+    clean_torso.paste(tmp_fill, (0, 0), fmask)
+    belt_patch = lineup.crop((168, 362, 214, 388))
+    bmask = Image.new('L', clean_torso.size, 0)
+    ImageDraw.Draw(bmask).polygon([
+        (122 - tx0, 364 - ty0), (170 - tx0, 364 - ty0), (170 - tx0, 388 - ty0), (120 - tx0, 388 - ty0),
     ], fill=255)
     tmp_belt = Image.new('RGBA', clean_torso.size, (0, 0, 0, 0))
-    tmp_belt.paste(belt_patch, (120 - tx0, 366 - ty0))
-    clean_torso.paste(tmp_belt, (0, 0), belt_mask)
-    clean_torso = add_ink_outline(clean_torso, radius=2, skip_bottom_px=26)
-    clean_torso = add_contour_rim(clean_torso, dx=-6, skip_top_px=18, skip_bottom_px=34)
+    tmp_belt.paste(belt_patch, (124 - tx0, 364 - ty0))
+    clean_torso.paste(tmp_belt, (0, 0), bmask)
+
+    clean_torso = add_ink_outline(clean_torso, radius=2, skip_bottom_px=24)
     parts['torso'] = (clean_torso, {
-        'hipX': round(170 - tx0, 2), 'hipY': round(452 - ty0, 2),
-        'scaleX': 0.625, 'scaleY': 0.625,
-    })
-
-    # 2) PELVIS BRIDGE (smooth textured teal capsule sized for faithful hip fullness)
-    pelv = Image.new('RGBA', (104, 86), (0, 0, 0, 0))
-    fill_poly_with_texture(pelv, [(0, 0), (104, 0), (104, 86), (0, 86)], teal_tile)
-    pm = Image.new('L', pelv.size, 0)
-    ImageDraw.Draw(pm).ellipse((8, 8, 96, 78), fill=255)
-    pelv_s = Image.new('RGBA', pelv.size, (0, 0, 0, 0))
-    pelv_s.paste(pelv, (0, 0), pm)
-    pelv_s = add_ink_outline(pelv_s, radius=3)
-    parts['pelvis'] = (pelv_s, {'cx': 52, 'cy': 43, 'scale': 0.66})
-
-    # 3) UPPER ARM SLEEVE (01 fuller puffed rolled cream blouse sleeve with contour cyan rim!)
-    sl_poly = [(36, 2), (76, 4), (74, 146), (62, 168), (8, 168), (0, 134), (14, 52)]
-    up_base, ux, uy, ulen = build_limb_from_source(
-        lineup, (50, 206, 126, 378), angle_deg=-5,
-        out_w=78, out_h=178, top_r=28, bot_r=28,
-        borderless_top=False, borderless_bot=False, ink_r=3,
-        extra_crop_poly=sl_poly, fallback_tile=cream_tile, pad=12,
-    )
-    up_near = add_contour_rim(up_base, dx=-5, skip_top_px=12, skip_bottom_px=12)
-    parts['upper_near'] = (up_near, {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.61})
-    parts['upper_far'] = (darken_far(up_base, 0.75), {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.61})
-
-    # 4) FOREARM + REAL WRISTWATCH
-    watch_01 = remove_cyan_rim(lineup.crop((232, 480, 264, 504)))
-    fore_near, fx, fy, flen = build_textured_forearm(
-        skin_tile, out_w=40, out_h=154, top_r=17, bot_r=11.5, watch_crop=watch_01, watch_y_ratio=0.77,
-    )
-    fore_far_base, ffx, ffy, fflen = build_textured_forearm(
-        skin_tile, out_w=40, out_h=154, top_r=17, bot_r=11.5, watch_crop=None,
-    )
-    parts['fore_near'] = (fore_near, {'px': round(fx, 2), 'py': round(fy, 2), 'len': round(flen, 2), 'wScale': 0.54})
-    parts['fore_far'] = (darken_far(fore_far_base, 0.77), {'px': round(ffx, 2), 'py': round(ffy, 2), 'len': round(fflen, 2), 'wScale': 0.54})
-
-    # 5) THIGH (fuller tailored teal trousers with contour back rim!)
-    th_base, thx, thy, thlen = build_limb_from_source(
-        lineup, (156, 462, 224, 695), angle_deg=-3.5,
-        out_w=86, out_h=244, top_r=38, bot_r=30,
-        borderless_top=True, borderless_bot=False, ink_r=3,
-        fallback_tile=teal_tile, pad=12,
-    )
-    th_near = add_contour_rim(th_base, dx=-5, skip_top_px=34, skip_bottom_px=28)
-    parts['thigh_near'] = (th_near, {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.62})
-    parts['thigh_far'] = (darken_far(th_base, 0.72), {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.62})
-
-    # 6) SHIN: Crisp tailored cropped trouser cuff ending cleanly OVER the real painted ankle of 01_shoe!
-    sh_base, shx, shy, shlen = build_limb_from_source(
-        lineup, (144, 688, 208, 918), angle_deg=-4.5,
-        out_w=72, out_h=216, top_r=30, bot_r=24,
-        flat_bottom_cuff=True, borderless_top=True, borderless_bot=False, ink_r=3,
-        fallback_tile=teal_tile, pad=12,
-    )
-    # No back rim on shin (matches draw.js rim grammar so folded knees in squat/chair stay spotless!)
-    parts['shin_near'] = (sh_base, {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 12, 2), 'wScale': 0.61})
-    parts['shin_far'] = (darken_far(sh_base, 0.74), {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 12, 2), 'wScale': 0.61})
-
-    # 7) SIDE-PROFILE SHOE + REAL PAINTED ANKLE (drawn BEHIND shin so cropped cuff overlaps naturally!)
-    shoe_near, sx, sy, sscale = extract_shoe_sprite(lineup, (150, 910, 270, 1002), target_w=154)
-    parts['shoe_near'] = (shoe_near, {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
-    parts['shoe_far'] = (darken_far(shoe_near, 0.72), {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
-
-    return parts
-
-
-def extract_02_parts(lineup: Image.Image):
-    """02 Commuter: faithful fuller polo silhouette + relaxed pleated chinos + crisp cuff over sneakers."""
-    parts = {}
-    shirt_tile = make_seamless_tile(lineup, (434, 240, 466, 278))
-    khaki_tile = make_seamless_tile(lineup, (452, 476, 474, 498))
-    skin_tile = make_seamless_tile(lineup, (342, 336, 368, 364))
-
-    # 1) TORSO (padded 10px left for contour rim)
-    tx0, ty0, tx1, ty1 = 378, 152, 528, 474
-    torso = remove_cyan_rim(lineup.crop((tx0, ty0, tx1, ty1)))
-    t_poly = [
-        (416 - tx0, 154 - ty0), (478 - tx0, 162 - ty0), (510 - tx0, 206 - ty0),
-        (522 - tx0, 278 - ty0), (512 - tx0, 384 - ty0), (518 - tx0, 446 - ty0),
-        (492 - tx0, 472 - ty0), (410 - tx0, 472 - ty0), (392 - tx0, 446 - ty0),
-        (396 - tx0, 390 - ty0), (398 - tx0, 300 - ty0), (396 - tx0, 198 - ty0),
-    ]
-    tmask = Image.new('L', torso.size, 0)
-    ImageDraw.Draw(tmask).polygon(t_poly, fill=255)
-    clean_torso = Image.new('RGBA', torso.size, (0, 0, 0, 0))
-    clean_torso.paste(torso, (0, 0), tmask)
-    armhole_mask = Image.new('L', clean_torso.size, 0)
-    ImageDraw.Draw(armhole_mask).polygon([
-        (394 - tx0, 278 - ty0), (416 - tx0, 278 - ty0), (416 - tx0, 394 - ty0), (394 - tx0, 394 - ty0),
-    ], fill=255)
-    tmp_s = Image.new('RGBA', clean_torso.size, (0, 0, 0, 0))
-    fill_poly_with_texture(tmp_s, [(0, 0), (tmp_s.width, 0), (tmp_s.width, tmp_s.height), (0, tmp_s.height)], shirt_tile)
-    clean_torso.paste(tmp_s, (0, 0), armhole_mask)
-    pocket_fill = lineup.crop((444, 412, 496, 472)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    pmask = Image.new('L', clean_torso.size, 0)
-    ImageDraw.Draw(pmask).polygon([
-        (392 - tx0, 416 - ty0), (434 - tx0, 414 - ty0), (428 - tx0, 472 - ty0), (394 - tx0, 472 - ty0),
-    ], fill=255)
-    tmp_p = Image.new('RGBA', clean_torso.size, (0, 0, 0, 0))
-    tmp_p.paste(pocket_fill, (392 - tx0, 414 - ty0))
-    clean_torso.paste(tmp_p, (0, 0), pmask)
-    clean_torso = add_ink_outline(clean_torso, radius=2, skip_bottom_px=26)
-    clean_torso = add_contour_rim(clean_torso, dx=-6, skip_top_px=18, skip_bottom_px=34)
-    parts['torso'] = (clean_torso, {
-        'hipX': round(456 - tx0, 2), 'hipY': round(450 - ty0, 2),
-        'scaleX': 0.625, 'scaleY': 0.575,
+        'hipX': round(174 - tx0, 2), 'hipY': round(464 - ty0, 2),
+        'scaleX': 0.545, 'scaleY': 0.578,
     })
 
     # 2) PELVIS BRIDGE
-    pelv = Image.new('RGBA', (112, 90), (0, 0, 0, 0))
-    fill_poly_with_texture(pelv, [(0, 0), (112, 0), (112, 90), (0, 90)], khaki_tile)
-    pm = Image.new('L', pelv.size, 0)
-    ImageDraw.Draw(pm).ellipse((8, 8, 104, 82), fill=255)
-    pelv_s = Image.new('RGBA', pelv.size, (0, 0, 0, 0))
-    pelv_s.paste(pelv, (0, 0), pm)
-    pelv_s = add_ink_outline(pelv_s, radius=3)
-    parts['pelvis'] = (pelv_s, {'cx': 56, 'cy': 45, 'scale': 0.68})
+    pelv, pcx, pcy = build_pelvis_bridge(teal_tile, (22, 46, 46), 92, 74)
+    parts['pelvis'] = (pelv, {'cx': pcx, 'cy': pcy, 'scale': 0.58})
 
-    # 3) UPPER ARM: fuller short sleeve + bare bicep + contour rim (seated slightly lower on shoulder socket)
-    sleeve_crop = remove_cyan_rim(lineup.crop((326, 188, 412, 326)))
-    uw, uh = 104, 192
-    up_base = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    bicep = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    fill_poly_with_texture(bicep, [(0, 0), (uw, 0), (uw, uh), (0, uh)], skin_tile)
-    bm = Image.new('L', (uw, uh), 0)
-    bd = ImageDraw.Draw(bm)
-    bd.polygon([(30, 88), (76, 88), (73, 162), (33, 162)], fill=255)
-    bd.ellipse((33, 142, 73, 182), fill=255)
-    bicep_clean = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    bicep_clean.paste(bicep, (0, 0), bm)
-    sh_ov = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    ImageDraw.Draw(sh_ov).polygon([(58, 94), (75, 94), (72, 164), (56, 154)], fill=(158, 68, 24, 125))
-    bicep_clean = Image.alpha_composite(bicep_clean, sh_ov)
-    bicep_clean.putalpha(bm)
-    bicep_clean = add_ink_outline(bicep_clean, radius=3, skip_top_px=96)
-    up_base.alpha_composite(bicep_clean)
-    sl_resized = sleeve_crop.resize((86, 124), Image.Resampling.LANCZOS)
-    sm = Image.new('L', (uw, uh), 0)
-    sd = ImageDraw.Draw(sm)
-    sd.ellipse((14, 8, 90, 74), fill=255)
-    sd.polygon([(14, 38), (90, 38), (88, 122), (16, 122)], fill=255)
-    sl_layer = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    sl_layer.paste(sl_resized, (9, 6))
-    sl_clean = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    sl_clean.paste(sl_layer, (0, 0), sm)
-    sl_clean = add_ink_outline(sl_clean, radius=3)
-    up_base.alpha_composite(sl_clean)
-    up_near = add_contour_rim(up_base, dx=-5, skip_top_px=14, skip_bottom_px=24)
-    parts['upper_near'] = (up_near, {'px': 52.0, 'py': 28.0, 'len': 134.0, 'wScale': 0.62})
-    parts['upper_far'] = (darken_far(up_base, 0.76), {'px': 52.0, 'py': 28.0, 'len': 134.0, 'wScale': 0.62})
+    # 3) UPPER ARM SLEEVE (clean rolled cream blouse sleeve, zero red dot!)
+    up_base, ux, uy, ulen = build_01_rolled_sleeve(cream_tile)
+    parts['upper_near'] = (up_base, {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.56})
+    parts['upper_far'] = (darken_far(up_base, 0.76), {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.56})
 
-    # 4) FOREARM + REAL WRISTWATCH
-    watch_02 = remove_cyan_rim(lineup.crop((516, 496, 554, 526)))
+    # 4) FOREARM + SLIM DRESS WRISTWATCH (borderless elbow & wrist!)
     fore_near, fx, fy, flen = build_textured_forearm(
-        skin_tile, out_w=48, out_h=160, top_r=20, bot_r=13.5, watch_crop=watch_02, watch_y_ratio=0.77,
+        skin_tile, (198, 92, 36), (255, 206, 122),
+        out_w=38, out_h=152, top_r=15.5, bot_r=10.5, watch_style='slim',
     )
     fore_far_base, ffx, ffy, fflen = build_textured_forearm(
-        skin_tile, out_w=48, out_h=160, top_r=20, bot_r=13.5, watch_crop=None,
+        skin_tile, (198, 92, 36), (255, 206, 122),
+        out_w=38, out_h=152, top_r=15.5, bot_r=10.5, watch_style=None,
     )
-    parts['fore_near'] = (fore_near, {'px': round(fx, 2), 'py': round(fy, 2), 'len': round(flen, 2), 'wScale': 0.56})
-    parts['fore_far'] = (darken_far(fore_far_base, 0.78), {'px': round(ffx, 2), 'py': round(ffy, 2), 'len': round(fflen, 2), 'wScale': 0.56})
+    parts['fore_near'] = (fore_near, {'px': round(fx, 2), 'py': round(fy, 2), 'len': round(flen, 2), 'wScale': 0.53})
+    parts['fore_far'] = (darken_far(fore_far_base, 0.77), {'px': round(ffx, 2), 'py': round(ffy, 2), 'len': round(fflen, 2), 'wScale': 0.53})
 
-    # 5) THIGH (fuller relaxed pleated khaki chinos + contour back rim)
-    th_base, thx, thy, thlen = build_limb_from_source(
-        lineup, (420, 455, 525, 705), angle_deg=-5,
-        out_w=96, out_h=246, top_r=42, bot_r=33,
-        borderless_top=True, borderless_bot=False, ink_r=3,
-        fallback_tile=khaki_tile, pad=12,
+    # 5) THIGH (sleek tailored forest-teal trousers, zero zebra stripes!)
+    th_base, thx, thy, thlen = build_trouser_thigh(
+        teal_tile, (20, 44, 44), (56, 102, 98),
+        out_w=72, out_h=236, top_r=31, bot_r=24, pad=12,
     )
-    th_near = add_contour_rim(th_base, dx=-5, skip_top_px=38, skip_bottom_px=30)
-    parts['thigh_near'] = (th_near, {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.64})
-    parts['thigh_far'] = (darken_far(th_base, 0.73), {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.64})
+    parts['thigh_near'] = (th_base, {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.58})
+    parts['thigh_far'] = (darken_far(th_base, 0.72), {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.58})
 
-    # 6) SHIN: Crisp tailored flat trouser cuff draping cleanly OVER cream sneaker collar!
-    sh_base, shx, shy, shlen = build_limb_from_source(
-        lineup, (396, 690, 500, 912), angle_deg=-5.5,
-        out_w=86, out_h=240, top_r=33, bot_r=26,
-        flat_bottom_cuff=True, borderless_top=True, borderless_bot=False, ink_r=3,
-        fallback_tile=khaki_tile, pad=12,
+    # 6) SHIN: Tailored cropped teal cuff + articulated slender bare ankle!
+    sh_base, shx, shy, shlen = build_trouser_shin(
+        teal_tile, (20, 44, 44), (56, 102, 98),
+        out_w=64, out_h=204, top_r=24, bot_r=19.5,
+        cropped_ankle_skin=(skin_tile, (198, 92, 36), 28, 12.0),
+        pad=12,
     )
-    parts['shin_near'] = (sh_base, {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen - 10, 2), 'wScale': 0.63})
-    parts['shin_far'] = (darken_far(sh_base, 0.74), {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen - 10, 2), 'wScale': 0.63})
+    parts['shin_near'] = (sh_base, {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen, 2), 'wScale': 0.58})
+    parts['shin_far'] = (darken_far(sh_base, 0.74), {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen, 2), 'wScale': 0.58})
 
-    # 7) SIDE-PROFILE SNEAKER (drawn BEHIND shin cuff!)
-    shoe_near, sx, sy, sscale = extract_shoe_sprite(lineup, (434, 916, 570, 998), target_w=156)
+    # 7) SLEEK SIDE-PROFILE BLACK PENNY LOAFER (flush y=+19, graceful proportion!)
+    shoe_near, sx, sy, sscale = build_side_shoe('loafer_01', cream_tile)
     parts['shoe_near'] = (shoe_near, {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
     parts['shoe_far'] = (darken_far(shoe_near, 0.74), {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
 
     return parts
 
 
-def extract_05_parts(lineup: Image.Image):
-    """05 Security Guard: broad heroic tactical vest + prominent shield sleeve + sturdy trousers draping over combat boots."""
+def extract_02_parts(lineup: Image.Image):
+    """02 Commuter: surgically cleaned real polo torso (zero orange wrist!) + clean khaki chinos + cream sneaker."""
     parts = {}
-    navy_tile = make_seamless_tile(lineup, (1362, 545, 1396, 582))
-    skin_tile = make_seamless_tile(lineup, (1222, 318, 1250, 346))
+    polo_tile = make_seamless_tile(lineup, (458, 284, 476, 302))
+    khaki_tile = make_seamless_tile(lineup, (441, 512, 459, 530))
+    skin_tile = make_seamless_tile(lineup, (352, 345, 368, 361))
 
-    # 1) TORSO (smooth shoulder slope behind collar + faithful broad vest silhouette!)
-    tx0, ty0, tx1, ty1 = 1278, 155, 1466, 505
+    # 1) TORSO (clean athletic back curve, zero orange pocket-hand scrap, zero hunchback!)
+    tx0, ty0, tx1, ty1 = 388, 148, 540, 468
     torso = remove_cyan_rim(lineup.crop((tx0, ty0, tx1, ty1)))
     t_poly = [
-        (1324 - tx0, 160 - ty0), (1402 - tx0, 174 - ty0), (1446 - tx0, 214 - ty0),
-        (1456 - tx0, 315 - ty0), (1458 - tx0, 456 - ty0), (1444 - tx0, 496 - ty0),
-        (1312 - tx0, 496 - ty0), (1292 - tx0, 466 - ty0), (1292 - tx0, 396 - ty0),
-        (1306 - tx0, 286 - ty0), (1314 - tx0, 194 - ty0),
+        (418 - tx0, 152 - ty0), (474 - tx0, 160 - ty0), (506 - tx0, 192 - ty0),
+        (534 - tx0, 248 - ty0), (534 - tx0, 320 - ty0), (526 - tx0, 382 - ty0),
+        (530 - tx0, 424 - ty0), (528 - tx0, 464 - ty0), (408 - tx0, 464 - ty0),
+        (402 - tx0, 412 - ty0), (402 - tx0, 364 - ty0), (400 - tx0, 276 - ty0),
+        (400 - tx0, 186 - ty0),
     ]
     tmask = Image.new('L', torso.size, 0)
     ImageDraw.Draw(tmask).polygon(t_poly, fill=255)
     clean_torso = Image.new('RGBA', torso.size, (0, 0, 0, 0))
     clean_torso.paste(torso, (0, 0), tmask)
-    clean_torso = add_ink_outline(clean_torso, radius=2, skip_bottom_px=26)
-    clean_torso = add_contour_rim(clean_torso, dx=-6, skip_top_px=24, skip_bottom_px=34)
+
+    # Erase ANY trace of the orange wrist/hand on lower-left waist (x=398..424, y=360..424)
+    # 1a) Dark-teal polo hem at y=354..394
+    polo_sh = make_tinted_grain_tile(polo_tile, (24, 50, 50))
+    fill_poly_with_texture(clean_torso, [
+        (400 - tx0, 350 - ty0), (426 - tx0, 350 - ty0),
+        (424 - tx0, 396 - ty0), (400 - tx0, 396 - ty0),
+    ], polo_sh)
+    # 1b) Real black leather belt continuation at y=394..416
+    belt_src = lineup.crop((432, 392, 460, 416))
+    bmask = Image.new('L', clean_torso.size, 0)
+    ImageDraw.Draw(bmask).polygon([
+        (401 - tx0, 392 - ty0), (432 - tx0, 392 - ty0),
+        (432 - tx0, 416 - ty0), (402 - tx0, 416 - ty0),
+    ], fill=255)
+    tmp_b = Image.new('RGBA', clean_torso.size, (0, 0, 0, 0))
+    tmp_b.paste(belt_src, (402 - tx0, 392 - ty0))
+    clean_torso.paste(tmp_b, (0, 0), bmask)
+    # 1c) Clean pleated khaki hip fill at y=414..466
+    pocket_fill = lineup.crop((444, 414, 492, 466)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    pmask = Image.new('L', clean_torso.size, 0)
+    ImageDraw.Draw(pmask).polygon([
+        (402 - tx0, 414 - ty0), (438 - tx0, 414 - ty0),
+        (434 - tx0, 464 - ty0), (406 - tx0, 464 - ty0),
+    ], fill=255)
+    tmp_p = Image.new('RGBA', clean_torso.size, (0, 0, 0, 0))
+    tmp_p.paste(pocket_fill, (400 - tx0, 414 - ty0))
+    clean_torso.paste(tmp_p, (0, 0), pmask)
+
+    clean_torso = add_ink_outline(clean_torso, radius=2, skip_bottom_px=22)
     parts['torso'] = (clean_torso, {
-        'hipX': round(1374 - tx0, 2), 'hipY': round(482 - ty0, 2),
-        'scaleX': 0.615, 'scaleY': 0.545,
+        'hipX': round(464 - tx0, 2), 'hipY': round(456 - ty0, 2),
+        'scaleX': 0.530, 'scaleY': 0.535,
     })
 
     # 2) PELVIS BRIDGE
-    pelv = Image.new('RGBA', (118, 94), (0, 0, 0, 0))
-    fill_poly_with_texture(pelv, [(0, 0), (118, 0), (118, 94), (0, 94)], navy_tile)
-    pm = Image.new('L', pelv.size, 0)
-    ImageDraw.Draw(pm).ellipse((8, 8, 110, 86), fill=255)
-    pelv_s = Image.new('RGBA', pelv.size, (0, 0, 0, 0))
-    pelv_s.paste(pelv, (0, 0), pm)
-    pelv_s = add_ink_outline(pelv_s, radius=3)
-    parts['pelvis'] = (pelv_s, {'cx': 59, 'cy': 47, 'scale': 0.68})
+    pelv, pcx, pcy = build_pelvis_bridge(khaki_tile, (136, 94, 52), 102, 82)
+    parts['pelvis'] = (pelv, {'cx': pcx, 'cy': pcy, 'scale': 0.62})
 
-    # 3) UPPER ARM: broad cream uniform sleeve with shield emblem (seated cleanly below shoulder epaulette!)
-    sleeve_crop = remove_cyan_rim(lineup.crop((1194, 186, 1304, 340)))
-    uw, uh = 110, 196
-    up_base = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    bicep = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    fill_poly_with_texture(bicep, [(0, 0), (uw, 0), (uw, uh), (0, uh)], skin_tile)
-    bm = Image.new('L', (uw, uh), 0)
-    bd = ImageDraw.Draw(bm)
-    bd.polygon([(30, 90), (82, 90), (78, 166), (34, 166)], fill=255)
-    bd.ellipse((34, 144, 78, 188), fill=255)
-    bicep_clean = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    bicep_clean.paste(bicep, (0, 0), bm)
-    sh_ov = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    ImageDraw.Draw(sh_ov).polygon([(62, 96), (80, 96), (76, 168), (60, 158)], fill=(150, 64, 22, 130))
-    bicep_clean = Image.alpha_composite(bicep_clean, sh_ov)
-    bicep_clean.putalpha(bm)
-    bicep_clean = add_ink_outline(bicep_clean, radius=3, skip_top_px=98)
-    up_base.alpha_composite(bicep_clean)
-    sl_resized = sleeve_crop.resize((92, 130), Image.Resampling.LANCZOS)
-    sm = Image.new('L', (uw, uh), 0)
-    sd = ImageDraw.Draw(sm)
-    sd.ellipse((14, 8, 96, 76), fill=255)
-    sd.polygon([(14, 40), (96, 40), (94, 126), (16, 126)], fill=255)
-    sl_layer = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    sl_layer.paste(sl_resized, (9, 6))
-    sl_clean = Image.new('RGBA', (uw, uh), (0, 0, 0, 0))
-    sl_clean.paste(sl_layer, (0, 0), sm)
-    sl_clean = add_ink_outline(sl_clean, radius=3)
-    up_base.alpha_composite(sl_clean)
-    up_near = add_contour_rim(up_base, dx=-5, skip_top_px=16, skip_bottom_px=24)
-    parts['upper_near'] = (up_near, {'px': 55.0, 'py': 24.0, 'len': 140.0, 'wScale': 0.64})
-    parts['upper_far'] = (darken_far(up_base, 0.76), {'px': 55.0, 'py': 24.0, 'len': 140.0, 'wScale': 0.64})
+    # 3) UPPER ARM: crisp dark-teal polo short sleeve with cream cuff stripe + sculpted bare bicep!
+    up_base, ux, uy, ulen = build_short_sleeve_upper_arm(
+        polo_tile, (20, 44, 46), (56, 102, 98),
+        skin_tile, (194, 88, 34), (255, 204, 118),
+        sleeve_w_half=32.0, bicep_top_r=20.0, elbow_r=17.5,
+        cuff_stripe_rgb=(245, 224, 178), badge_crop=None,
+    )
+    parts['upper_near'] = (up_base, {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.58})
+    parts['upper_far'] = (darken_far(up_base, 0.76), {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.58})
 
-    # 4) FOREARM
+    # 4) FOREARM + COMMUTER WRISTWATCH (borderless elbow & wrist!)
     fore_near, fx, fy, flen = build_textured_forearm(
-        skin_tile, out_w=54, out_h=166, top_r=22.5, bot_r=14.5, watch_crop=None,
+        skin_tile, (194, 88, 34), (255, 204, 118),
+        out_w=46, out_h=158, top_r=18.5, bot_r=12.5, watch_style='sport',
+    )
+    fore_far_base, ffx, ffy, fflen = build_textured_forearm(
+        skin_tile, (194, 88, 34), (255, 204, 118),
+        out_w=46, out_h=158, top_r=18.5, bot_r=12.5, watch_style=None,
+    )
+    parts['fore_near'] = (fore_near, {'px': round(fx, 2), 'py': round(fy, 2), 'len': round(flen, 2), 'wScale': 0.55})
+    parts['fore_far'] = (darken_far(fore_far_base, 0.77), {'px': round(ffx, 2), 'py': round(ffy, 2), 'len': round(fflen, 2), 'wScale': 0.55})
+
+    # 5) THIGH (relaxed pleated khaki chinos — ZERO zebra stripes!)
+    th_base, thx, thy, thlen = build_trouser_thigh(
+        khaki_tile, (138, 96, 54), (222, 178, 120),
+        out_w=82, out_h=240, top_r=36, bot_r=28, pad=12,
+    )
+    parts['thigh_near'] = (th_base, {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.60})
+    parts['thigh_far'] = (darken_far(th_base, 0.73), {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.60})
+
+    # 6) SHIN: Crisp khaki cuff ending cleanly AT sneaker collar (NEVER piercing ground in squat!)
+    sh_base, shx, shy, shlen = build_trouser_shin(
+        khaki_tile, (138, 96, 54), (222, 178, 120),
+        out_w=72, out_h=224, top_r=28, bot_r=22,
+        cropped_ankle_skin=None, pad=12,
+    )
+    # Use shlen + 4 so cuff sits neatly at y = -2..0 right over sneaker collar!
+    parts['shin_near'] = (sh_base, {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 6, 2), 'wScale': 0.59})
+    parts['shin_far'] = (darken_far(sh_base, 0.74), {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 6, 2), 'wScale': 0.59})
+
+    # 7) CRISP SIDE-PROFILE CREAM SNEAKER (fully visible below khaki hem, flush at y=+19!)
+    shoe_near, sx, sy, sscale = build_side_shoe('sneaker_02', khaki_tile)
+    parts['shoe_near'] = (shoe_near, {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
+    parts['shoe_far'] = (darken_far(shoe_near, 0.75), {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
+
+    return parts
+
+
+def extract_05_parts(lineup: Image.Image):
+    """05 Transit Security Guard: surgically cleaned vest torso + real shield sleeve + combat boot."""
+    parts = {}
+    shirt_tile = make_seamless_tile(lineup, (1266, 275, 1280, 289))
+    vest_tile = make_seamless_tile(lineup, (1380, 317, 1398, 335))
+    navy_tile = make_seamless_tile(lineup, (1360, 514, 1378, 532))
+    skin_tile = make_seamless_tile(lineup, (1230, 326, 1246, 342))
+
+    # 1) TORSO (erased back cream sleeve strip, smoothed collar shoulder line, erased right sliver!)
+    tx0, ty0, tx1, ty1 = 1288, 152, 1466, 502
+    torso = remove_cyan_rim(lineup.crop((tx0, ty0, tx1, ty1)))
+    t_poly = [
+        (1322 - tx0, 156 - ty0), (1396 - tx0, 170 - ty0), (1440 - tx0, 206 - ty0),
+        (1454 - tx0, 276 - ty0), (1454 - tx0, 386 - ty0), (1458 - tx0, 444 - ty0),
+        (1446 - tx0, 496 - ty0), (1314 - tx0, 496 - ty0), (1298 - tx0, 456 - ty0),
+        (1302 - tx0, 382 - ty0), (1314 - tx0, 314 - ty0), (1320 - tx0, 250 - ty0),
+        (1312 - tx0, 198 - ty0), (1306 - tx0, 176 - ty0),
+    ]
+    tmask = Image.new('L', torso.size, 0)
+    ImageDraw.Draw(tmask).polygon(t_poly, fill=255)
+    clean_torso = Image.new('RGBA', torso.size, (0, 0, 0, 0))
+    clean_torso.paste(torso, (0, 0), tmask)
+
+    # Clean ANY stray cream sleeve pixels along back vest edge (x=1304..1326, y=184..314) with dark navy vest!
+    vest_sh = make_tinted_grain_tile(vest_tile, (36, 35, 44))
+    px = clean_torso.load()
+    for yy in range(184 - ty0, 326 - ty0):
+        for xx in range(1300 - tx0, 1334 - tx0):
+            r, g, b, a = px[xx, yy]
+            if a > 80 and r > 135 and g > 115 and b > 95:
+                # Replace stray cream sleeve pixel along back armhole with textured navy vest
+                px[xx, yy] = vest_sh.getpixel((xx % vest_sh.width, yy % vest_sh.height))
+    # Clean stray cream/skin sliver on far-right chest edge (x=1444..1458, y=260..420)
+    for yy in range(255 - ty0, 425 - ty0):
+        for xx in range(1442 - tx0, 1459 - tx0):
+            r, g, b, a = px[xx, yy]
+            if a > 80 and (r > 120 and g > 85 and (yy > 350 - ty0 or b < 120)):
+                px[xx, yy] = vest_sh.getpixel((xx % vest_sh.width, yy % vest_sh.height))
+
+    clean_torso = add_ink_outline(clean_torso, radius=2, skip_bottom_px=24)
+    parts['torso'] = (clean_torso, {
+        'hipX': round(1378 - tx0, 2), 'hipY': round(486 - ty0, 2),
+        'scaleX': 0.525, 'scaleY': 0.512,
+    })
+
+    # 2) PELVIS BRIDGE
+    pelv, pcx, pcy = build_pelvis_bridge(navy_tile, (30, 29, 38), 110, 88)
+    parts['pelvis'] = (pelv, {'cx': pcx, 'cy': pcy, 'scale': 0.64})
+
+    # 3) UPPER ARM: crisp cream uniform short sleeve + REAL extracted dark-navy shield emblem + bare bicep!
+    raw_badge = remove_cyan_rim(lineup.crop((1232, 224, 1280, 292)))
+    # Mask shield strictly to the shield contour (zero adjacent dark fold!)
+    bmask = Image.new('L', raw_badge.size, 0)
+    ImageDraw.Draw(bmask).polygon([
+        (20, 2), (45, 14), (40, 44), (17, 65), (2, 50), (3, 18),
+    ], fill=255)
+    shield_badge = Image.new('RGBA', raw_badge.size, (0, 0, 0, 0))
+    shield_badge.paste(raw_badge, (0, 0), bmask)
+
+    up_base, ux, uy, ulen = build_short_sleeve_upper_arm(
+        shirt_tile, (204, 166, 124), (255, 232, 192),
+        skin_tile, (190, 86, 32), (255, 200, 114),
+        sleeve_w_half=36.0, bicep_top_r=22.5, elbow_r=19.5,
+        cuff_stripe_rgb=None, badge_crop=shield_badge,
+    )
+    parts['upper_near'] = (up_base, {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.61})
+    parts['upper_far'] = (darken_far(up_base, 0.76), {'px': round(ux, 2), 'py': round(uy, 2), 'len': round(ulen, 2), 'wScale': 0.61})
+
+    # 4) FOREARM (sturdy bare forearm, borderless elbow & wrist!)
+    fore_near, fx, fy, flen = build_textured_forearm(
+        skin_tile, (190, 86, 32), (255, 200, 114),
+        out_w=52, out_h=164, top_r=21.0, bot_r=14.0, watch_style=None,
     )
     parts['fore_near'] = (fore_near, {'px': round(fx, 2), 'py': round(fy, 2), 'len': round(flen, 2), 'wScale': 0.58})
     parts['fore_far'] = (darken_far(fore_near, 0.76), {'px': round(fx, 2), 'py': round(fy, 2), 'len': round(flen, 2), 'wScale': 0.58})
 
-    # 5) THIGH (broad uniform trousers + contour back rim)
-    th_base, thx, thy, thlen = build_limb_from_source(
-        lineup, (1336, 495, 1450, 735), angle_deg=-5,
-        out_w=102, out_h=246, top_r=44, bot_r=35,
-        borderless_top=True, borderless_bot=False, ink_r=3,
-        fallback_tile=navy_tile, pad=12,
+    # 5) THIGH (sturdy tactical navy uniform trousers — ZERO zebra stripes!)
+    th_base, thx, thy, thlen = build_trouser_thigh(
+        navy_tile, (28, 28, 36), (74, 74, 88),
+        out_w=90, out_h=242, top_r=39, bot_r=31, pad=12,
     )
-    th_near = add_contour_rim(th_base, dx=-5, skip_top_px=40, skip_bottom_px=32)
-    parts['thigh_near'] = (th_near, {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.65})
-    parts['thigh_far'] = (darken_far(th_base, 0.72), {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.65})
+    parts['thigh_near'] = (th_base, {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.62})
+    parts['thigh_far'] = (darken_far(th_base, 0.73), {'px': round(thx, 2), 'py': round(thy, 2), 'len': round(thlen, 2), 'wScale': 0.62})
 
-    # 6) SHIN: Crisp flat uniform trouser cuff draping cleanly OVER top of combat boot shaft!
-    sh_base, shx, shy, shlen = build_limb_from_source(
-        lineup, (1356, 718, 1426, 910), angle_deg=-5,
-        out_w=90, out_h=232, top_r=35, bot_r=29,
-        flat_bottom_cuff=True, borderless_top=True, borderless_bot=False, ink_r=3,
-        fallback_tile=navy_tile, pad=12,
+    # 6) SHIN: Crisp navy uniform cuff draping neatly over combat boot shaft!
+    sh_base, shx, shy, shlen = build_trouser_shin(
+        navy_tile, (28, 28, 36), (74, 74, 88),
+        out_w=80, out_h=222, top_r=31, bot_r=24.5,
+        cropped_ankle_skin=None, pad=12,
     )
-    parts['shin_near'] = (sh_base, {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 6, 2), 'wScale': 0.64})
-    parts['shin_far'] = (darken_far(sh_base, 0.72), {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 6, 2), 'wScale': 0.64})
+    parts['shin_near'] = (sh_base, {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 12, 2), 'wScale': 0.62})
+    parts['shin_far'] = (darken_far(sh_base, 0.73), {'px': round(shx, 2), 'py': round(shy, 2), 'len': round(shlen + 12, 2), 'wScale': 0.62})
 
-    # 7) SIDE-PROFILE BOOT (drawn BEHIND uniform trouser cuff!)
-    shoe_near, sx, sy, sscale = extract_shoe_sprite(lineup, (1338, 905, 1512, 1006), target_w=162)
+    # 7) RUGGED SIDE-PROFILE BLACK COMBAT BOOT (flush at y=+19!)
+    shoe_near, sx, sy, sscale = build_side_shoe('boot_05', navy_tile)
     parts['shoe_near'] = (shoe_near, {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
-    parts['shoe_far'] = (darken_far(shoe_near, 0.72), {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
+    parts['shoe_far'] = (darken_far(shoe_near, 0.74), {'ax': round(sx, 2), 'ay': round(sy, 2), 'scale': round(sscale, 4)})
 
     return parts
 
