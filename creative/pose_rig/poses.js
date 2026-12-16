@@ -29,6 +29,7 @@
  const bones=Object.freeze({thigh:124,shin:122,upper:86,fore:78,trunk:137,collar:163,neck:28})
  const movement={}
  // @motion
+ // @locomotion
  const actions=Object.freeze({
   ...movement,
   faceDown:{label:'ล้มคว่ำหน้า',seconds:1.42,center:205},
@@ -145,10 +146,10 @@
   const thumb=paths.pop()
   return {hand:angle-PI/2,palm:{press,drop,spread:spread*(1-press),digits:paths,thumb}}
  }
- function sample(id,phase=1,options={}){
-  if(!Object.hasOwn(actions,id))throw Error('Unknown F3 pose: '+id)
-  if(!Number.isFinite(phase))throw Error('Invalid phase')
-  const u=clamp(phase),t=actions[id].seconds*u,w=2*PI*u
+ // @profiles
+ function sampleBase(id,u,options={}){
+  const t=actions[id].seconds*u,w=2*PI*u
+  if(isLocomotion(id))return sampleLocomotion(id,u,profiles.R01,options,false)
   if(Object.hasOwn(movement,id))return motion(id,u)
   const C=(...a)=>curve(u,...a)
   const leg=[],arm=[],feet=[],props={}
@@ -249,6 +250,14 @@
   }
   return {id,u,t,hip,lean,tilt,neck,ear,shock,leg,arm,props}
  }
+ function sample(id,phase=1,options={}){
+  if(!Object.hasOwn(actions,id))throw Error('Unknown F3 pose: '+id)
+  if(!Number.isFinite(phase))throw Error('Invalid phase')
+  const u=clamp(phase)
+  if(!options?.profile)return sampleBase(id,u,options)
+  const P=resolveProfile(options.profile,options)
+  return sampleProfile(id,u,P,options)
+ }
  function atTime(id,seconds,options){
   const a=actions[id],t=seconds/a.seconds
   if(options?.follow && a.next && seconds>=a.seconds){
@@ -260,5 +269,5 @@
   }
   return sample(id,a.loop?t-Math.floor(t):clamp(t),options)
  }
- return {bones,actions,bikeDefaults,sample,atTime}
+ return {bones,profiles,resolveProfile,stairPresets,actions,bikeDefaults,sample,atTime}
 })
