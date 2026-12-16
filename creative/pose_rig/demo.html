@@ -1,0 +1,222 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • คลังท่าทาง</title>
+<style>
+@font-face{font-family:Thai;src:url(../phase_05/f3_v3/art/Thai.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#071f26;color:#fff7e6;font:16px Thai,system-ui}
+main{max-width:1040px;margin:auto;padding:20px}header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{margin-bottom:19px}
+header strong{font:900 25px Arial;background:#fd6032;color:#0c2326;padding:8px}
+header div{font:700 14px Arial;letter-spacing:2px}header span{margin-left:auto;color:#7de6d3}
+button,select{font:inherit;font-weight:600;background:#123740;color:#fff7e6;border:none;padding:9px 14px;border-radius:6px;cursor:pointer}
+button:hover{background:#1b5058}button[aria-pressed=true],#play{background:#86e4d4;color:#062327}
+nav button{flex:1;white-space:nowrap}
+#groups{gap:6px;margin:4px 0 10px}
+#groups button{background:none;border-radius:0;color:#a4c4c3;padding:5px 6px;border-bottom:2px solid #23454b}
+#groups button[aria-pressed=true]{color:#ff9d6e;border-color:#ff7541}
+#mark{color:#ffbd90}
+#stage canvas{max-height:53vh}
+@media(max-width:520px){#groups button{font-size:13px;padding:5px 2px}#modes button{flex-basis:42%}}
+#stage{margin:14px 0;border-radius:9px;overflow:hidden;background:#f6f2e4;position:relative}
+canvas{display:block;width:100%;max-height:57vh;object-fit:contain}
+input{accent-color:#e95423;vertical-align:middle;cursor:pointer}#phase{flex:1;min-width:82px}#clock{font:14px monospace}
+#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;padding:12px;background:#103039;border-radius:8px;margin-top:16px}
+#settings[hidden]{display:none}#settings label{font-size:14px;color:#b6d2d2}#settings input{display:block;width:100%}
+#settings output{float:right;color:#f9f1c7}footer{margin-top:14px;color:#b7cbcd;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#help{color:#80dfcd;margin:14px 0 0;min-height:24px}code{color:#ffaf70}
+@media(max-width:640px){main{padding:10px}header{margin:5px 0 13px}header div{font-size:11px}header span{font-size:13px}nav,.row{gap:6px}button{padding:7px 10px;font-size:14px}#stage{margin:9px 0}#settings{grid-template-columns:1fr 1fr}#clock{font-size:12px}footer{font-size:14px}}
+</style>
+<main>
+<header><strong>F3</strong><div>WHAT IF THAILAND</div><span>คลังท่าทาง  /  05</span></header>
+<nav id="groups" aria-label="หมวดท่า"></nav>
+<nav id="modes" aria-label="ท่าทาง"></nav>
+<div id="stage"><canvas width="1600" height="1120" id="scene"></canvas></div>
+<div class="row">
+<button id="play">เล่น</button><input type="range" id="phase" min="0" max="1000" value="0" aria-label="เวลาของท่า" step="1">
+<span id="clock"></span><select id="rate" aria-label="ความเร็ว"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+<button id="mark">ท่าหลัก</button><button id="last">ท่าจบ</button>
+</div>
+<footer><div class="row">
+<label id="chain"><input type="checkbox" id="follow" checked> ต่อท่ากินศพ</label>
+<label><input type="checkbox" id="hands"> ขยายมือ</label>
+<label><input type="checkbox" id="bones"> ข้อต่อ</label>
+<label><input type="checkbox" id="flip"> กลับด้าน</label>
+<label><input type="checkbox" id="props" checked> อุปกรณ์</label>
+<label><input type="checkbox" id="repeat"> เล่นซ้ำ</label>
+</div><div class="row"><button id="png">บันทึก PNG</button><button id="json">ข้อต่อ JSON</button><button id="track">ทั้งท่า 24 fps</button></div></footer>
+<div id="settings"></div>
+<p id="help"></p>
+</main>
+<script src="output/f3-rig.js"></script>
+<script>
+const $=id=>document.getElementById(id), R=F3Rig
+let id='rushFront', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
+const canvas=$('scene'), ctx=canvas.getContext('2d')
+const groups=new Map()
+for(const [key,a] of Object.entries(R.actions)){
+ const group=a.group||'ชุดเดิม'
+ if(!groups.has(group))groups.set(group,[])
+ groups.get(group).push(key)
+}
+const cue={
+ rushFront:'ซอมบี้เข้าจากด้านหน้า คนเสื้อส้มเสียหลักล้มหงาย',
+ rushBack:'ซอมบี้พุ่งเข้าจากด้านหลัง คนเสื้อส้มยื่นมือยันแล้วล้มคว่ำ',
+ feedFront:'ต่อจากจู่โจมด้านหน้า • ร่างนอนหงาย • เล่นวนได้',
+ feedBack:'ต่อจากจู่โจมด้านหลัง • ร่างนอนคว่ำ • เล่นวนได้',
+ roll:'ม้วนหน้า • ดูการถ่ายน้ำหนักจากฝ่ามือไปยังไหล่และหลังที่ความเร็ว 0.25×',
+ dash:'พุ่งตัวต่ำ • ส่งตัวไปข้างหน้าแล้วกลับมาทรงตัว',
+ duck:'ย่อหลบ • ลดระดับศีรษะแล้วกลับขึ้นมา',
+ land:'ลงจากที่สูง • มือข้างหนึ่งแตะพื้นแล้วยกตัวขึ้น',
+ jump:'ย่อ • เหวี่ยงแขนขึ้น • กระโดด • ย่อตัวรับน้ำหนัก',
+ broad:'กระโดดไกล • ดูตำแหน่งเท้าก่อนและหลังลงพื้น',
+ box:'กระโดดขึ้นกล่อง • ปิดอุปกรณ์เพื่อวางกล่องของฉากเอง',
+ leap:'วิ่งกระโดด • แขนสวนขาแล้วลงพื้นข้างเดียว',
+ batter:'เบสบอล • ถ่ายน้ำหนักขณะตั้งท่ารอบอล',
+ guard:'ตั้งการ์ด • ยกแขนทั้งสองข้างแล้วถ่ายน้ำหนัก',
+ knee:'ยกเข่า • ถ่ายน้ำหนักไปขาข้างเดียวแล้วคืนท่า',
+ kick:'เตะสูง • ยกเข่า เหยียดขาแล้วกลับสู่ท่าตั้งการ์ด',
+ shoulder:'ซอมบี้ รปภ. เข้ามาจากด้านหลัง เกาะไหล่คนเสื้อส้ม',
+ upperArm:'ซอมบี้ รปภ. เข้าประชิดต้นแขน คนเสื้อส้มเอนหนี',
+ wrist:'คนเสื้อส้มยกแขนขึ้นขวาง ซอมบี้ รปภ. กัดท่อนแขน',
+ grapple:'คนเสื้อส้มพยายามดันซอมบี้ รปภ. ขณะนอนหงาย',
+ ride:'เครื่องหมาย + สีชมพูในโหมดข้อต่อแสดงจุดจับแฮนด์ เบาะ และที่วางเท้า',
+ chair:'มือวางตามแนวต้นขา ปลายนิ้วโค้งตามเข่า',
+ squat:'มือใกล้กล้องพาดบนอีกมือ ปลายนิ้วห้อยลง ลองเปิดขยายมือแล้วเลื่อนเวลา',
+ faceDown:'เสียหลัก • ยื่นแขน • กางนิ้ววางมือราบ • พับศอกลง',
+ faceUp:'เสียสมดุล • สะโพกลงก่อน • กางนิ้ว • คว่ำฝ่ามือลงข้างตัว'}
+function stop(){cancelAnimationFrame(raf);live=false;$('play').textContent='เล่น'}
+function continuation(){
+ return $('follow').checked && R.actions[id].next
+}
+function duration(){
+ const next=continuation()
+ return R.actions[id].seconds+(next?R.actions[next].seconds:0)
+}
+function frameAt(t){
+ return R.atTime(id,t,{bike:config,follow:!!continuation()})
+}
+function paint(){
+ pose=continuation()?frameAt(u*duration()):R.sample(id,u,{bike:config})
+ const flip=$('flip').checked, close=$('hands').checked
+ const view=pose.camera||R.actions[id]
+ let scale=view.scale||1
+ let cx=view.center,y=view.ground??524
+ if(close){
+  // Track both palm centres so the far fingertips stay in frame.
+  const [a,b]=pose.arm
+  scale=Math.min(4.5,680/(110+Math.abs(a.wrist.x-b.wrist.x)),490/(110+Math.abs(a.wrist.y-b.wrist.y)))
+  cx=0
+  y=280
+  for(const arm of pose.arm){
+   const a=arm.hand+Math.PI/2
+   cx+=(arm.wrist.x+16*Math.cos(a))/2
+   y-=scale*(arm.wrist.y+16*Math.sin(a))/2
+  }
+ }
+ const x=400+scale*(flip?cx:-cx)
+ ctx.setTransform(2,0,0,2,0,0)
+ ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
+ ctx.fillStyle='#dee0d4'
+ for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<Math.min(560,y);yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+ ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
+ ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+ R.draw(ctx,pose,{x,y,scale,flip,bones:$('bones').checked,props:$('props').checked})
+ if(close){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(0,0,165,80)}
+ ctx.fillStyle='#14343a';ctx.font='bold 18px Thai';ctx.fillText(R.actions[pose.id].label,19,34)
+ ctx.font='bold 15px monospace';ctx.fillText(pose.id,19,55)
+ ctx.fillStyle='#da5429';ctx.fillRect(19,64,38,4)
+ $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
+ $('phase').value=Math.round(u*1000)
+}
+function select(name){
+ stop();id=name
+ const def=R.actions[id]
+ $('chain').hidden=!def.next
+ u=def.mark??(id==='ride'?0:1)
+ if(continuation())u*=def.seconds/duration()
+ selected=true
+ $('mark').hidden=def.mark===undefined
+ const group=def.group||'ชุดเดิม'
+ for(const bt of $('groups').children)bt.setAttribute('aria-pressed',bt.textContent===group)
+ for(const bt of $('modes').children)bt.hidden=!groups.get(group).includes(bt.id)
+ for(const bt of $('modes').children)bt.setAttribute('aria-pressed',bt.id===name)
+ $('settings').hidden=id!=='ride';$('help').textContent=cue[id]
+ $('props').disabled=!def.prop&&!['chair','ride'].includes(id)
+ paint()
+}
+for(const [group,ids] of groups){
+ const bt=document.createElement('button');bt.textContent=group
+ bt.onclick=()=>select(ids[0]);$('groups').append(bt)
+}
+for(const key of Object.keys(R.actions)){
+ const bt=document.createElement('button');bt.textContent=R.actions[key].label;bt.id=key
+ bt.onclick=()=>select(key);$('modes').append(bt)
+}
+const ranges=[
+ ['seatX','ตำแหน่งนั่ง',-12,10],['lean','ก้มตัว (องศา)',9,23],
+ ['barX','ระยะแฮนด์',154,188],['barY','ระดับแฮนด์',-340,-304],
+ ['pegX','ตำแหน่งเท้า',66,102],['pegY','ระดับที่พักเท้า',-85,-68]]
+function settings(){
+ $('settings').replaceChildren()
+ for(const [key,label,lo,hi] of ranges){
+  const el=document.createElement('label')
+  el.innerHTML=label+'<output>'+config[key]+'</output><input id="'+key+'" type="range" min="'+lo+'" max="'+hi+'" value="'+config[key]+'">'
+  $('settings').append(el)
+  $(key).oninput=()=>{
+   const next={...config,[key]:Number($(key).value)}
+   try{
+    for(let i=0;i<=40;i++)R.sample('ride',i/40,{bike:next})
+    config=next;el.querySelector('output').value=config[key];$('help').textContent=cue.ride
+   }catch{$(key).value=config[key];$('help').textContent='ระยะนี้เกินช่วงแขนหรือขา ลองเลื่อนเบาะหรือปรับการก้มตัว'}
+   paint()
+  }
+ }
+ const reset=document.createElement('button');reset.textContent='คืนค่าเดิม';reset.id='reset'
+ reset.onclick=()=>{config={...R.bikeDefaults};settings();paint();$('help').textContent=cue.ride}
+ $('settings').append(reset)
+}
+function tick(now){
+ if(!live)return
+ const d=R.actions[id];u+=(now-before)*parseFloat($('rate').value)/(duration()*1000);before=now
+ if(u>=1){
+  if($('repeat').checked||d.loop)u%=1
+  else{stop();u=1}
+ }
+ paint()
+ if(live)raf=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{
+ if(live)return stop()
+ if(selected||u>=1)u=0
+ selected=false
+ before=performance.now();live=true;$('play').textContent='หยุด';raf=requestAnimationFrame(tick)
+}
+$('phase').oninput=()=>{stop();selected=false;u=$('phase').value/1000;paint()}
+$('mark').onclick=()=>select(id)
+$('follow').onchange=()=>select(id)
+$('last').onclick=()=>{stop();u=1;paint()}
+for(const key of ['hands','flip','bones','props'])$(key).onchange=paint
+function save(url,ext){
+ const link=document.createElement('a');link.href=url;link.download='F3_'+pose.id+'_'+Math.round(pose.u*1000)+'.'+ext;link.click()
+}
+$('png').onclick=()=>{
+ const frame=document.createElement('canvas');frame.width=1600;frame.height=1120
+ const flip=$('flip').checked
+ const view=pose.camera||R.actions[id],scale=2*(view.scale||1)
+ R.draw(frame.getContext('2d'),pose,{x:800+scale*view.center*(flip?1:-1),y:2*(view.ground??524),scale,flip,shadow:false,props:$('props').checked})
+ save(frame.toDataURL(),'png')
+}
+$('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({pose,options:{bike:config},view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
+$('track').onclick=()=>{
+ const fps=24,seconds=duration(),{loop=false}=R.actions[id]
+ const frames=[]
+ for(let i=0;i<seconds*fps;i++)frames.push(frameAt(i/fps))
+ // Preserve the exact end contact when the duration falls between samples.
+ if(!loop)frames.push(frameAt(seconds))
+ const view={flip:$('flip').checked,props:$('props').checked}
+ const url=URL.createObjectURL(new Blob([JSON.stringify({id,fps,seconds,loop,view,frames})],{type:'application/json'}))
+ const link=document.createElement('a')
+ link.href=url;link.download='F3_'+id+(continuation()?'_full':'')+'_24fps.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+settings();select(id);Promise.all([document.fonts.ready,R.ready]).then(paint)
+</script></html>
