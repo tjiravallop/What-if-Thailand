@@ -22,20 +22,24 @@ def data(path, mime):
     return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
 
 
-def bundle(city=False):
+def bundle(city=False, transit=False):
     OUT.mkdir(exist_ok=True)
-    base = ROOT/'bangkok' if city else ROOT
+    base = ROOT/'transit' if transit else ROOT/'bangkok' if city else ROOT
     page = (base/'index.html').read_text()
-    font = ('../' if city else '') + '../phase_05/f3_v3/art/Thai.ttf'
+    font = ('../' if city or transit else '') + '../phase_05/f3_v3/art/Thai.ttf'
     page = page.replace(font, data(base/font, 'font/ttf'))
     images = {p.stem: data(p, 'image/png') for p in sorted((base/'art').glob('*.png'))}
-    if city:
-        images['cast'] = data(base/'cast.png', 'image/png')
+    if city or transit:
+        images['cast'] = data(ROOT/'bangkok'/'cast.png', 'image/png')
+    if transit:
+        images['stride'] = data(base/'stride.png', 'image/png')
     page = page.replace('const packed=null', 'const packed='+json.dumps(images))
-    sources = ('catalog.js','../engine.js','props.js') if city else ('scenes.js','engine.js','fixtures.js')
+    sources = ('catalog.js','../engine.js','props.js') if city or transit else ('scenes.js','engine.js','fixtures.js')
+    if transit:
+        sources += ('scale.js',)
     for src in sources:
         page = page.replace(f'<script src="{src}"></script>', '<script>'+(base/src).read_text()+'</script>')
-    dest = OUT/('F3_Bangkok.html' if city else 'F3_Asok.html')
+    dest = OUT/('F3_Transit.html' if transit else 'F3_Bangkok.html' if city else 'F3_Asok.html')
     dest.write_text(page)
     return dest
 
@@ -92,13 +96,17 @@ def movie(page, scenes, destination):
 def main():
     global OUT
     parser = argparse.ArgumentParser()
-    parser.add_argument('--bangkok', action='store_true', help='Render the 2026 Bangkok collection')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--transit',action='store_true',help='Render the EP001–003 transit collection')
+    group.add_argument('--bangkok', action='store_true', help='Render the 2026 Bangkok collection')
     parser.add_argument('--movie', action='store_true')
     parser.add_argument('--layers', action='store_true')
     args = parser.parse_args()
     if args.bangkok:
         OUT = ROOT/'bangkok'/'output'
-    file = bundle(args.bangkok)
+    if args.transit:
+        OUT = ROOT/'transit'/'output'
+    file = bundle(args.bangkok, args.transit)
     handler = partial(SimpleHTTPRequestHandler, directory=str(OUT))
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()

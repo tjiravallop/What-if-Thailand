@@ -2,6 +2,8 @@
 
 งาน Rig ทุกเฟสต้องอ่านและเพิ่มบันทึกส่งต่อใน [RIG_ROADMAP.md](RIG_ROADMAP.md) ก่อนส่งงาน
 
+**ส่งต่องาน BG** [พรอมต์และคิว T09–14](creative/environments/handoff/README.md) เริ่มที่ภายใน BTS ส่วน [Bangkok 02](creative/environments/transit/README.md) มี T01–08 พร้อมตัวเทียบสเกลโดยประมาณ แยกมุมจำลองออกจากสถานที่ที่ยืนยันแล้ว EP002–003 ใช้เค้าโครง series_v2 เป็นข้อเสนอ
+
 **กรุงเทพฯ ชุด 01** [คลัง 8 ฉาก](creative/environments/bangkok/README.md) ใช้ภาพถ่ายปี 2026 ทั้งหมด ทดลองแสง V3 และคงชื่อสถานที่จริงไว้ แยก 3 ชั้น เปิดเทียบคนเสื้อส้มได้ ตรวจภาพและคลิปแพนแล้ว รอเจ้าของประเมินก่อนขยายชุด ตรวจ [เครดิตและสัญญาอนุญาต](creative/environments/bangkok/CREDITS.md) ก่อนใช้จริง
 
 **คลังฉาก F3** [อโศกหลังฝน](creative/environments/README.md) ทดลอง 5 มุม 3 ชั้น เพิ่ม[ภาพเทียบชานชาลา V1–V3](creative/environments/studies/platform.html) กับคนเสื้อส้ม เทียบภาพจาก Wikimedia ครบ 5 จุดแล้ว รอเลือกสไตล์และปรับแบบตามสถานที่ ยังแยกจาก Rig กับ EP001

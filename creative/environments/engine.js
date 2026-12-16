@@ -13,7 +13,7 @@ async function prepare(index, source=asset(locations[index].id)) {
   bitmap.src=source
   await bitmap.decode()
   const img=plate(), c=img.getContext('2d')
-  const shift=scene.id==='platform'?117:0
+  const shift=scene.shift ?? (scene.id==='platform'?117:0)
   const width=H*bitmap.naturalWidth/bitmap.naturalHeight
   if (width<W+2*(scene.travel[0]+Math.abs(shift))) throw Error('Plate too narrow: '+scene.id)
   c.imageSmoothingQuality='high'
