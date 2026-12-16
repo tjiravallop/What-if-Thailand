@@ -60,10 +60,11 @@ nav b,button[aria-pressed=true] b{position:absolute;bottom:2px;left:2px;backgrou
 <label><input id="rain" type="checkbox" checked> ฝน</label>
 </div>
 <details>
-<summary>รอเทียบภาพจริง · ดูแหล่งค้นภาพ</summary>
-<p>ภาพร่างตามสไตล์ F3 ยังไม่ได้ยืนยันผังและป้ายกับสถานที่จริง</p>
+<summary>เทียบภาพจริง · จุดที่ต้องตรวจเพิ่ม</summary>
+<p id="note"></p>
+<a id="reference" target="_blank" rel="noopener noreferrer"></a>
 <a id="map" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-<a id="photos" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a>
+<a id="photos" target="_blank" rel="noopener noreferrer">ค้นภาพเพิ่ม ↗</a>
 <p>เลือกรูปจากเครื่องเพื่อเทียบมุมนี้ รูปจะอยู่ในหน้านี้จนปิดหน้า</p>
 <input type="file" id="local" accept="image/png,image/webp,image/jpeg">
 <img id="photo" alt="">
@@ -86,7 +87,9 @@ async function choose(index){
   current=shot
   const scene=shot.scene
   $('#heading').textContent=scene.title
-  for(const key of ['map','photos'])$('#'+key).href=scene[key]
+  $('#note').textContent=scene.notes
+  $('#reference').textContent='ภาพจริง ปี '+scene.photoYear+' ↗'
+  for(const key of ['map','photos','reference'])$('#'+key).href=scene[key]
   document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
   $('#rain').disabled=!scene.rain
   $('#local').value=''
