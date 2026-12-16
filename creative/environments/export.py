@@ -22,16 +22,20 @@ def data(path, mime):
     return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
 
 
-def bundle():
+def bundle(city=False):
     OUT.mkdir(exist_ok=True)
-    page = (ROOT/'index.html').read_text()
-    font = '../phase_05/f3_v3/art/Thai.ttf'
-    page = page.replace(font, data(ROOT/font, 'font/ttf'))
-    images = {p.stem: data(p, 'image/png') for p in sorted((ROOT/'art').glob('*.png'))}
+    base = ROOT/'bangkok' if city else ROOT
+    page = (base/'index.html').read_text()
+    font = ('../' if city else '') + '../phase_05/f3_v3/art/Thai.ttf'
+    page = page.replace(font, data(base/font, 'font/ttf'))
+    images = {p.stem: data(p, 'image/png') for p in sorted((base/'art').glob('*.png'))}
+    if city:
+        images['cast'] = data(base/'cast.png', 'image/png')
     page = page.replace('const packed=null', 'const packed='+json.dumps(images))
-    for src in ('scenes.js', 'fixtures.js'):
-        page = page.replace(f'<script src="{src}"></script>', '<script>'+(ROOT/src).read_text()+'</script>')
-    dest = OUT/'F3_Asok.html'
+    sources = ('catalog.js','../engine.js','props.js') if city else ('scenes.js','engine.js','fixtures.js')
+    for src in sources:
+        page = page.replace(f'<script src="{src}"></script>', '<script>'+(base/src).read_text()+'</script>')
+    dest = OUT/('F3_Bangkok.html' if city else 'F3_Asok.html')
     dest.write_text(page)
     return dest
 
@@ -66,16 +70,16 @@ def export_layers(page, scene):
     (folder/'scene.json').write_text(json.dumps(scene, ensure_ascii=False, indent=2))
 
 
-def movie(page, scenes):
+def movie(page, scenes, destination):
     command = ['ffmpeg','-loglevel','error','-y','-f','image2pipe','-framerate',str(FPS),
                '-vcodec','mjpeg','-i','-','-an','-c:v','libx264','-crf','16','-preset','veryfast',
-               '-threads','4','-pix_fmt','yuv420p','-movflags','+faststart',str(OUT/'F3_Asok.mp4')]
+               '-threads','4','-pix_fmt','yuv420p','-movflags','+faststart',str(destination)]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as proc:
         for i, scene in enumerate(scenes):
             page.evaluate('i=>choose(i)', i)
             for n in range(FRAMES):
                 frame = page.evaluate('''([u,t,d])=>{
-                    render(ctx,current,-d*Math.cos(Math.PI*u),t)
+                    render(ctx,current,-d*Math.cos(Math.PI*u),t,{rain:document.getElementById('rain').checked})
                     return ctx.canvas.toDataURL("image/jpeg",.96).split(",")[1]
                 }''', [n/(FRAMES-1),n/FPS,(-1)**i])
                 proc.stdin.write(base64.b64decode(frame))
@@ -86,11 +90,15 @@ def movie(page, scenes):
 
 
 def main():
+    global OUT
     parser = argparse.ArgumentParser()
+    parser.add_argument('--bangkok', action='store_true', help='Render the 2026 Bangkok collection')
     parser.add_argument('--movie', action='store_true')
     parser.add_argument('--layers', action='store_true')
     args = parser.parse_args()
-    file = bundle()
+    if args.bangkok:
+        OUT = ROOT/'bangkok'/'output'
+    file = bundle(args.bangkok)
     handler = partial(SimpleHTTPRequestHandler, directory=str(OUT))
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -108,7 +116,7 @@ def main():
                 export_layers(page, scene)
         assert not errors, errors
         if args.movie:
-            movie(page, scenes)
+            movie(page, scenes, file.with_suffix('.mp4'))
         browser.close()
 
 
