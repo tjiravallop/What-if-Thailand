@@ -1,0 +1,137 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 · B01 / ตรวจร่างแก้ 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8eeec;background:#0e161c;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:20px}header,nav,.row,.controls,.strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;padding:0 0 16px;border-bottom:1px solid #35414a}small,label,summary{color:#a7babf}
+strong{color:#fbac6b;letter-spacing:1.5px}mark{background:#593a28;color:#ffcf9d;font-size:13px;padding:4px 9px;border-radius:6px}
+nav{padding:16px 0}button,select{color:inherit;background:#1d2b34;border:1px solid #354a56;padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#ffb369}button[aria-pressed=true],#play{background:#ffc183;border-color:#ffc183;color:#191815}
+article{display:grid;grid-template-columns: minmax(0,1fr) 330px;align-items:start;gap:22px}
+.strip{display:grid;grid-template-columns:1fr 1fr;align-items:start;max-width:min(100%,88vh);margin:auto}
+figure{margin:0;position:relative}canvas{display:block;width:100%;border-radius:6px;background:#253039}
+figcaption{position:absolute;left:9px;top:9px;color:#eee;background:#0e151ce0;padding:4px 9px;border-radius:6px;font-size:14px}
+#after figcaption{color:#81f0d3}aside{padding:0 3px}
+h1{font-size:26px;line-height:1.2;margin:8px 0}p{margin:8px 0 15px;color:#cedcda}
+.controls{border-top:1px solid #32424b;padding:14px 0;gap:12px}
+input[type=range]{width:100%;margin:0;accent-color:#78dfc3}input[type=checkbox]{accent-color:#78dfc3}
+.row{width:100%;justify-content:space-between}output,b{color:#78dfc3}select{max-width:100%}
+[hidden]{display:none!important}a{color:#83d8de}summary{cursor:pointer}details{overflow-wrap:anywhere}
+@media(max-width:840px){main{padding:10px}article{display:block}.strip{max-width:510px}aside{padding:12px 0}nav{padding:10px 0;gap:5px}nav button{flex:1;min-width:0;padding:8px 2px;font-size:0}nav button::first-line{font-size:0}nav button::after{content:attr(data-id);font-size:15px}h1{font-size:21px}header{padding-bottom:8px}figcaption{font-size:12px;top:5px;left:5px;padding:3px 6px}nav button{font-size:0}p{font-size:15px}button,select{padding:7px 9px}}
+</style>
+<main><header><div><strong>F3　/　B01</strong>　ตรวจร่างแก้ 03</div><mark>รอตรวจรับ · ยังไม่เผยแพร่</mark></header>
+<nav></nav>
+<article><section class="strip">
+<figure id="before"><canvas width="1080" height="1920"></canvas><figcaption></figcaption></figure>
+<figure id="after"><canvas width="1080" height="1920"></canvas><figcaption></figcaption></figure>
+</section><aside>
+<small id="tag">กำลังโหลดภาพ</small><h1></h1><p id="desc"></p>
+<div class="controls">
+<div class="row"><label for="pan">แพนกล้อง</label><output id="panOut"></output></div><input id="pan" type="range" min="-100" max="100" value="0">
+<div class="row"><label for="mode">ตัวละคร</label><select id="mode"><option value="none">ฉากเปล่า</option><option value="depth">เทียบแนวเดิน</option><option value="rig">ก้าวเดิน P3</option></select></div>
+<div class="row" id="track"><label for="pos" id="posTitle">ตำแหน่ง</label><output id="posOut"></output><input id="pos" type="range" min="0" max="100" value="63"></div>
+<div class="row"><button id="play">เล่น</button><button id="reset">ค่าเริ่มต้น</button><label><input type="checkbox" checked id="compare"> เทียบคู่</label></div></div>
+<div class="controls">
+<label><input type="checkbox" id="mid" checked>ชั้นกลาง</label><label><input type="checkbox" id="near" checked>ชั้นหน้า</label>
+<label id="boatLabel"><input type="checkbox" checked id="boat">เรือจอด</label><label id="shopLabel"><input type="checkbox" checked id="shop">ป้ายใหม่</label>
+<select id="cars" aria-label="ชุดรถ"><option value="mixed">รถผสม</option><option value="public_transport">ขนส่งสาธารณะ</option><option value="ev_premium">รถผสม A</option><option value="ev_variants">รถผสม B</option><option value="ev_alternate">รถผสม C</option><option value="">ปิดรถ</option></select>
+</div><small id="hint"></small><details><summary>ข้อมูลอ้างอิงและข้อจำกัด</summary><p id="status"></p></details>
+</aside></article></main>
+<script>/*RIG*/</script><script>
+const {scenes,pool,hero}=/*DATA*/
+const $=s=>document.querySelector(s), by=id=>document.getElementById(id)
+let images={},idx=0,ready=false,stamp=0,playing=false,start
+const canvas=[...document.querySelectorAll('canvas')]
+const ctx=canvas.map(c=>c.getContext('2d'))
+let frame
+function stop(){cancelAnimationFrame(frame);playing=false;by('play').textContent='เล่น'}
+function interpolate(points,t){
+ const d=t*(points.length-1),i=Math.min(points.length-2,Math.floor(d))
+ return points[i].map((x,j)=>x+(points[i+1][j]-x)*(d-i))
+}
+function actor(c,s,t,p){
+ const mode=by('mode').value
+ if(mode==='none')return
+ const dx=-p*s.travel[0]
+ if(mode==='rig'){
+  const {y,h,from,to}=scenes[idx].pair[1].strideQA
+  const scale=h/500,dist=(to-from)*t
+  const phase=(dist/scale/F3Rig.sample('walk',0).cycleTravel)%1
+  F3Rig.draw(c,F3Rig.sample('walk',phase),{x:from+dx+dist,y,scale})
+ }else{
+  const [y,x,h]=interpolate(s.walkQA,t),a=h/1003
+  c.drawImage(images[hero],x+dx-a*405,y-a*1620,1080*a,1920*a)
+ }
+}
+function draw(){
+ if(!ready)return
+ const p=+by('pan').value/100,t=+by('pos').value/100,mode=by('mode').value
+ by('panOut').textContent=Math.round(p*100)+'%'
+ by('posOut').textContent=Math.round(t*100)+'%'
+ by('track').hidden=mode==='none'
+ by('posTitle').textContent=mode==='rig'?'ระยะก้าวแนวขวาง':'ตำแหน่งไกล → ใกล้'
+ by('hint').textContent=mode==='depth'?'เทียบแนววางคนด้วยภาพนิ่งตามจุดของแต่ละรุ่น ลองเลื่อนช่วง 63–64% ที่ T09':mode==='rig'?'ทดสอบ Rig P3 บนแนวพื้นเดียวกันทั้งสองภาพ ยึดระยะก้าวตามสเกลตัวละคร':'กดเล่นเพื่อแพนภาพ หรือเลือกตัวละครเพื่อดูระยะและท่าเดิน'
+ by('before').hidden=!by('compare').checked
+ $('.strip').style.gridTemplateColumns=by('compare').checked?'1fr 1fr':'min(100%,44vh)'
+ $('.strip').style.justifyContent='center'
+ scenes[idx].pair.forEach((s,i)=>{
+  if(i===0&&by('before').hidden)return
+  const c=ctx[i],L=(key,n)=>c.drawImage(images[s.pic[key]],-260-p*s.travel[n],0)
+  L('far',0)
+  if(s.facade&&by('shop').checked)L('facade',0)
+  if(s.optionalBoat&&by('boat').checked)L('boat_optional',0)
+  if(s.trafficPresets&&by('cars').value)L('traffic_'+by('cars').value,0)
+  if(by('mid').checked)L('mid',1)
+  const fore=by('near').checked,split=s.depthQA?.nearSplit
+  const y=mode==='rig'?scenes[idx].pair[1].strideQA.y:interpolate(s.walkQA,t)[0]
+  const ahead=s.id==='T09'&&y>s.depthQA.poleBaseY
+  if(fore&&ahead)L(split?'pole_layer':'near',2)
+  actor(c,s,t,p)
+  if(fore&&!ahead)L(split?'pole_layer':'near',2)
+  if(fore&&split)L('rail_layer',2)
+ })
+}
+async function choose(i){
+ stop();ready=false;idx=i;const token=++stamp
+ const {title,pair}=scenes[i],s=pair[1],id=s.id
+ $('h1').textContent=title
+ by('tag').textContent=id+'　/　กำลังโหลด'
+ by('desc').textContent=s.changes
+ by('mode').value=i===0?'depth':'none';by('pos').value=63;by('pan').value=0
+ for(const el of document.querySelectorAll('input[type=checkbox]'))el.checked=true
+ by('boatLabel').hidden=id!=='T11';by('shopLabel').hidden=id!=='T13';by('cars').hidden=id!=='T12'
+ by('cars').value='mixed'
+ by('status').textContent=s.status+' · '+(s.locationStatus||s.anchor)+' · '+s.references.map(r=>r.photoDate+' '+r.license).join(' / ')
+ document.querySelectorAll('nav button').forEach((el,n)=>el.setAttribute('aria-pressed',n===i))
+ document.querySelectorAll('figcaption').forEach((el,n)=>el.textContent=(n?'แก้แล้ว':'ก่อนแก้')+' · v'+String(pair[n].version).padStart(2,'0'))
+ const next={}
+ await Promise.all([F3Rig.ready,...[...new Set([hero,...pair.flatMap(x=>Object.values(x.pic))])].map(async k=>{
+  const img=new Image();img.src=pool[k];await img.decode();next[k]=img
+ })])
+ if(token!==stamp)return
+ images=next;by('tag').textContent=id+'　/　'+(i+1)+' จาก 5';ready=true;draw()
+}
+scenes.forEach(({title,pair},i)=>{
+ const el=document.createElement('button');el.dataset.id=pair[1].id;el.textContent=pair[1].id+'  '+title
+ el.onclick=()=>{el.scrollIntoView({block:'nearest',inline:'nearest'});choose(i)}
+ $('nav').append(el)
+})
+for(const el of document.querySelectorAll('select,input'))el.oninput=()=>{stop();draw()}
+by('reset').onclick=()=>choose(idx)
+function tick(now){
+ if(!playing)return
+ const mode=by('mode').value,track=scenes[idx].pair[1].strideQA
+ const duration=mode==='rig'?1000*(track.to-track.from)*500/track.h/F3Rig.sample('walk',0).rootSpeed:4200
+ const t=Math.max(0,Math.min(1,(now-start)/duration))
+ if(mode==='none')by('pan').value=-100*Math.cos(Math.PI*t)
+ else by('pos').value=100*t
+ draw()
+ if(t===1)stop();else frame=requestAnimationFrame(tick)
+}
+by('play').onclick=()=>{
+ if(!ready)return
+ if(playing){stop();return}
+ playing=true;by('play').textContent='หยุด';start=performance.now();frame=requestAnimationFrame(tick)
+}
+choose(0)
+</script></html>
