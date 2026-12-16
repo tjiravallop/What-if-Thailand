@@ -23,11 +23,28 @@ PREVIEW_CHARS = [
         'id': '01',
         'index': 0,
         'ear_a': (145, 133),
-        'rig_scale': 0.515,
+        # Match 01A neutral (from lineup-a) closely to 01B and 01A expressions so head size NEVER pops mid-action!
+        'rig_scale': 0.482,
+        'expr_scale_a': 1.15,
+        'expr_scale_b': 1.07,
+        'alt_b_scale_mul': 1.06,
+        'expr_row_adj_a': {
+            'worry': (0.0, 0.0, 1.03),
+            'fear': (0.0, 0.0, 1.03),
+            'strain': (0.0, 0.0, 1.03),
+        },
+        'expr_row_adj_b': {
+            'worry': (0.0, -3.5, 1.05),
+            'smirk': (0.0, -4.0, 1.01),
+            'happy': (0.0, -4.0, 1.02),
+            'laugh': (0.0, -5.0, 0.99),
+            'strain': (0.0, -4.0, 1.05),
+        },
+        # Clean head + bob silhouette without jagged hanging tail
         'head_poly_a': [
-            (0, 20), (245, 20), (245, 206),
-            (210, 206), (178, 180), (160, 158), (156, 152),
-            (147, 154), (138, 190), (108, 196), (0, 196),
+            (0, 20), (245, 20), (245, 198),
+            (204, 196), (178, 178), (160, 158), (156, 152),
+            (147, 154), (138, 186), (108, 192), (0, 192),
         ],
         'alt_b': (0, 432, 146, 431, 0.355),
         'ref_crop': (0, 25, 288, 1015),
@@ -36,21 +53,51 @@ PREVIEW_CHARS = [
         'id': '02',
         'index': 1,
         'ear_a': (441, 96),
-        'rig_scale': 0.502,
+        'rig_scale': 0.496,
+        'expr_scale_a': 1.05,
+        'expr_scale_b': 0.93,
+        'expr_row_adj_a': {
+            'worry': (0.0, 0.0, 1.03),
+            'strain': (0.0, 0.0, 1.03),
+        },
+        'expr_row_adj_b': {
+            'worry': (0.0, -2.0, 1.04),
+            'smirk': (0.0, -2.5, 1.02),
+            'happy': (0.0, -3.0, 1.02),
+            'laugh': (0.0, -3.5, 0.99),
+            'strain': (0.0, -2.0, 1.05),
+        },
         'head_poly_a': [
             (330, 0), (565, 0), (565, 158),
             (504, 150), (476, 141), (455, 129), (448, 114),
             (436, 116), (425, 130), (330, 130),
         ],
         'alt_b': (432, 854, 565, 426, 0.350),
-        'expr_scale_b': 0.91,
         'ref_crop': (288, 0, 573, 1012),
     },
     {
         'id': '05',
         'index': 4,
         'ear_a': (1347, 105),
-        'rig_scale': 0.508,
+        'rig_scale': 0.506,
+        'expr_scale_a': 0.99,
+        'expr_scale_b': 1.00,
+        'expr_row_adj_a': {
+            'shock': (0.0, 4.0, 0.99),
+            'cry': (0.0, 4.0, 0.98),
+            'fear': (0.0, 3.5, 0.99),
+            'anger': (0.0, 4.5, 0.96),
+            'worry': (0.0, 4.5, 1.01),
+            'smirk': (0.0, 4.0, 1.00),
+            'happy': (0.0, 4.0, 0.99),
+            'laugh': (0.0, 4.0, 0.98),
+            'strain': (0.0, 3.5, 1.01),
+        },
+        'expr_row_adj_b': {
+            'worry': (0.0, 0.0, 1.04),
+            'strain': (0.0, -1.5, 1.04),
+            'laugh': (0.0, -2.5, 0.97),
+        },
         'head_poly_a': [
             (1235, 0), (1495, 0), (1495, 160),
             (1414, 155), (1385, 148), (1358, 139), (1350, 122),
@@ -223,16 +270,17 @@ def main():
         bu, bv, bpx, bpy, bk = ch['alt_b']
         crop_b = heads_b.crop((bu, 0, bv, heads_b.height))
         im_b, ex_b, ey_b, sf_b = trim_with_pivot(crop_b, bpx - bu, bpy, max_dim=210)
+        b_mul = ch.get('alt_b_scale_mul', 1.0)
         sprites.append({
             'key': f'{cid}B_neutral',
             'img': im_b,
-            'meta': {'earX': round(ex_b, 2), 'earY': round(ey_b, 2), 'scale': round((bk * rig_scale) / sf_b, 4)},
+            'meta': {'earX': round(ex_b, 2), 'earY': round(ey_b, 2), 'scale': round((bk * rig_scale * b_mul) / sf_b, 4)},
         })
 
-        # 3) Core 5 + Plus 4 expressions for A & B (matching official parts.js anchoring!)
-        for v_label, grid, pgrid, anc_key, emul in (
-            ('A', grid_a, pgrid_a, '01a', ch.get('expr_scale_a', 1.0)),
-            ('B', grid_b, pgrid_b, '01b', ch.get('expr_scale_b', 1.0)),
+        # 3) Core 5 + Plus 4 expressions for A & B (matching official parts.js anchoring + normalized sizing!)
+        for v_label, grid, pgrid, anc_key, emul, radj_map in (
+            ('A', grid_a, pgrid_a, '01a', ch.get('expr_scale_a', 1.0), ch.get('expr_row_adj_a', {})),
+            ('B', grid_b, pgrid_b, '01b', ch.get('expr_scale_b', 1.0), ch.get('expr_row_adj_b', {})),
         ):
             anc_entry = anchors[anc_key][idx]
             ear_x_anc, ear_y_anc, target_w = anc_entry[:3]
@@ -242,8 +290,9 @@ def main():
             for r, ekey in enumerate(EXPR_KEYS):
                 eimg, bw, bh = grid[r][idx]
                 dx, dy = row_adjs[r] if (row_adjs and r < len(row_adjs)) else (0, 0)
-                lineup_k = (target_w / bw) * emul
-                im_e, ex_e, ey_e, sf_e = trim_with_pivot(eimg, ear_x_anc + 2 + dx, ear_y_anc + 2 + dy, max_dim=186)
+                edx, edy, esc = radj_map.get(ekey, (0.0, 0.0, 1.0))
+                lineup_k = (target_w / bw) * emul * esc
+                im_e, ex_e, ey_e, sf_e = trim_with_pivot(eimg, ear_x_anc + 2 + dx + edx, ear_y_anc + 2 + dy + edy, max_dim=186)
                 sprites.append({
                     'key': f'{cid}{v_label}_{ekey}',
                     'img': im_e,
@@ -263,9 +312,10 @@ def main():
                 eimg, bw, bh = pgrid[r][idx]
                 rows_tbl = padj.get('rows') or []
                 rx, ry = (rows_tbl[r][idx] if (r < len(rows_tbl) and rows_tbl[r] and idx < len(rows_tbl[r]) and rows_tbl[r][idx]) else (0, 0))
-                px_ear = 2.0 + bw * (ref_x / ref_bw + pdx + rx)
-                py_ear = 2.0 + bh * (ref_y / ref_bh + pdy + ry)
-                lineup_k = ((target_w * pscale) / bw) * emul
+                edx, edy, esc = radj_map.get(ekey, (0.0, 0.0, 1.0))
+                px_ear = 2.0 + bw * (ref_x / ref_bw + pdx + rx) + edx
+                py_ear = 2.0 + bh * (ref_y / ref_bh + pdy + ry) + edy
+                lineup_k = ((target_w * pscale) / bw) * emul * esc
                 im_e, ex_e, ey_e, sf_e = trim_with_pivot(eimg, px_ear, py_ear, max_dim=186)
                 sprites.append({
                     'key': f'{cid}{v_label}_{ekey}',
