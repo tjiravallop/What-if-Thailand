@@ -21,9 +21,9 @@ function plate() {
   a.getContext('2d').translate(pad,0)
   return a
 }
-async function prepare(index) {
+async function prepare(index, source=asset(locations[index].id)) {
   const scene=locations[index], bitmap=new Image()
-  bitmap.src=asset(scene.id)
+  bitmap.src=source
   await bitmap.decode()
   const img=plate(), c=img.getContext('2d')
   const shift=scene.id==='platform'?117:0

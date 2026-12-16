@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>F3 · Asok E4 · ทดสอบแสงกับตัวละคร</title>
+<style>
+@font-face{font-family:Thai;src:url("../../phase_05/f3_v3/art/Thai.ttf")}
+*{box-sizing:border-box}
+body{margin:0;background:#101a24;color:#fff6df;font:18px Thai,sans-serif}
+main{margin:auto;width:min(100%,138vh);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+figure{margin:0;min-width:0}
+figcaption{display:flex;align-items:center;gap:10px;font-size:clamp(13px,1.8vw,24px);padding:4px 0 12px}
+b{font:700 .88em monospace;letter-spacing:1px;padding:.25em .5em;background:#253546;color:#c6d4dc}
+#v3 b{background:#95e2d8;color:#0b3134}
+canvas{width:100%;height:auto;display:block}
+footer{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:10px}
+input{accent-color:#75dfd6;vertical-align:middle}
+iframe{display:none}
+@media(max-width:650px){figcaption{display:block;font-size:12px}b{display:block;width:fit-content;margin-bottom:6px}main{padding:4px;gap:4px}}
+</style>
+<main>
+<figure><figcaption><b>V1</b> หลังฝนยามค่ำ</figcaption><canvas width="1080" height="1920"></canvas></figure>
+<figure id="v2"><figcaption><b>V2</b> ลดเส้น · ยกแสงช่วงเย็น</figcaption><canvas width="1080" height="1920"></canvas></figure>
+<figure id="v3"><figcaption><b>V3</b> โพล้เพล้ · เก็บไฟอุ่น</figcaption><canvas width="1080" height="1920"></canvas></figure>
+</main>
+<footer>
+<label><input id="cast" type="checkbox" checked> คนเสื้อส้ม</label>
+<label>แพน <input id="camera" type="range" min="-100" max="100" value="0"></label>
+</footer>
+<iframe title="F3" src="../../phase_05/motion_15/motion.html"></iframe>
+<script src="../scenes.js"></script>
+<script src="../fixtures.js"></script>
+<script>
+const $=q=>document.querySelector(q)
+const asset=()=> '../art/platform.png'
+const views=Array.from(document.querySelectorAll('canvas'),el=>el.getContext('2d'))
+const hero=document.createElement('canvas')
+hero.width=W;hero.height=H
+const shots=[]
+function paint(){
+  const pan=Number($('#camera').value)/100
+  views.forEach((context,i)=>render(context,shots[i],pan,0,{
+    rain:false,actor(c,dx){
+      if($('#cast').checked)c.drawImage(hero,dx,0)
+    }
+  }))
+}
+async function start(){
+  // Sample the project's existing performance once, without altering the rig.
+  const frame=$('iframe').contentWindow
+  await frame.ready()
+  // Draw to a transparent canvas in the rig's own JS scope.
+  const adapter=frame.document.createElement('script')
+  adapter.textContent=`window.drawStudy=(target)=>{
+    const screen=c
+    const m=pose(3.08,false)
+    c=target.getContext('2d')
+    c.save()
+    try {
+      c.translate(405,1620)
+      c.scale(2.12,2.12)
+      c.translate(-m.x,-m.y)
+      wetActor(m)
+    } finally {
+      c.restore()
+      c=screen
+    }
+  }`
+  frame.document.body.append(adapter)
+  frame.drawStudy(hero)
+  await document.fonts.load('bold 48px Thai','อโศก')
+  shots.push(await prepare(0))
+  shots.push(await prepare(0, 'platform-v2.png'))
+  shots.push(await prepare(0, "platform-v3.png"))
+  paint()
+  document.querySelector('footer').oninput=paint
+}
+window.addEventListener('load',()=>{window.preview=start()})
+</script>
+</html>
