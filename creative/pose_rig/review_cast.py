@@ -1,9 +1,12 @@
-"""Verify the P2 Master Rig (R01-R08) & 5-Character Sheet review page (01-05 + hero x A/B x 9 expr x 25 actions)
-and export all P2 visual audit boards + UI/closed-eye verification sheets."""
+"""Verify Master Rig P2/P3 (R01-R08 x walk, V2 run, brake, turn, 3 stair sizes + 25 prior actions)
+and export all P2/P3 visual audit boards."""
 import base64
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import shutil
+import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -12,7 +15,7 @@ out = root / 'output'
 exe = os.getenv('CHROME') or shutil.which('chromium') or shutil.which('google-chrome')
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=exe, args=['--disable-gpu'])
+    browser = pw.chromium.launch(executable_path=exe, args=['--disable-gpu', '--no-sandbox'])
     page = browser.new_page(viewport={'width': 1280, 'height': 980})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -46,7 +49,25 @@ with sync_playwright() as pw:
         page.check(tid)
         page.uncheck(tid)
 
-    # Capture live desktop UI screenshots
+    # Verify P3 locomotion group, stair presets, and capture P3 desktop UI screenshots
+    page.get_by_text('การก้าว', exact=True).click()
+    page.click('#run')
+    page.click('.cast-card[data-char="02"]')
+    page.evaluate('u = 0.42; paint()')
+    page.screenshot(path='/tmp/ui_p3_desktop.png')
+
+    page.click('#stairUp')
+    page.click('.cast-card[data-char="04"]')
+    assert not page.locator('#stairSettings').is_hidden()
+    for pid in ('shallow', 'steep', 'standard'):
+        page.click(f'#stairPreset_{pid}')
+        assert page.evaluate('stairPresetId') == pid
+    page.click('#stairPreset_steep')
+    page.evaluate('u = 0.48; paint()')
+    page.screenshot(path='/tmp/ui_p3_stairs.png')
+    page.click('#stairPreset_standard')
+
+    # Capture P2 lineup + 8profiles UI check screenshots cleanly as well
     page.get_by_text('ชุดเดิม', exact=True).click()
     page.click('#chair')
     page.evaluate('u = 0; paint()')
@@ -85,19 +106,19 @@ with sync_playwright() as pw:
     exported = json.loads(json_path.read_text())
     assert exported['character'] == '04' and exported['profile'] == 'R04'
 
-    # Check mobile viewport fit (375px wide, zero horizontal overflow)
+    # Check mobile viewport fit (375px wide, zero horizontal overflow across ALL tabs incl. การก้าว)
     page.set_viewport_size({'width': 375, 'height': 810})
+    page.get_by_text('การก้าว', exact=True).click()
+    page.click('#walk')
     page.wait_for_timeout(80)
-    page.check('#lineupMode')
-    page.screenshot(path='/tmp/ui_p2_mobile.png')
-    page.uncheck('#lineupMode')
+    page.screenshot(path='/tmp/ui_p3_mobile.png')
     for tab in page.locator('#groups button').all():
         tab.click()
         sw = page.evaluate('document.body.scrollWidth')
         assert sw <= 375, f'Mobile overflow on tab {tab.inner_text()}: scrollWidth={sw}'
     page.set_viewport_size({'width': 1280, 'height': 980})
 
-    # Verify camera framing across ALL 5 cast characters on native profiles × A/B × 2 dirs × 25 actions
+    # Verify camera framing across ALL 5 cast characters on native profiles x A/B x 2 dirs x ALL actions
     bounds_count = page.evaluate('''() => {
       const test = document.createElement('canvas')
       test.width = 800; test.height = 560
@@ -397,6 +418,213 @@ with sync_playwright() as pw:
     }''')
     Path('/tmp/closed_eyes_01_05.png').write_bytes(base64.b64decode(b_eyes))
 
+    # Capture original motion_15 V2 Chase Run (commit 4fa9c61) across 8 normalized stride phases
+    v2_frames = []
+    handler = partial(SimpleHTTPRequestHandler, directory=str(root.parent / 'phase_05'))
+    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as srv:
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        v2p = browser.new_page()
+        v2p.set_content('') if False else v2p.goto(f'http://127.0.0.1:{srv.server_port}/motion_15/motion.html')
+        v2p.evaluate('ready()')
+        v2_frames = v2p.evaluate('''() => {
+          const out = []
+          const phases = [0, 0.14, 0.28, 0.42, 0.50, 0.64, 0.78, 0.92]
+          const cv0 = document.createElement('canvas'); cv0.width = 220; cv0.height = 240
+          const ctx0 = cv0.getContext('2d')
+          const saved = c
+          c = ctx0
+          for (const u of phases) {
+            const t = 12.67 + u * 0.58
+            const m = pose(t, false)
+            ctx0.setTransform(1, 0, 0, 1, 0, 0)
+            ctx0.clearRect(0, 0, 220, 240)
+            ctx0.setTransform(0.42, 0, 0, 0.42, 110 - m.x * 0.42, 218 - m.y * 0.42)
+            actor(m)
+            out.push(cv0.toDataURL())
+          }
+          c = saved
+          return out
+        }''')
+        v2p.close()
+        srv.shutdown()
+
+    # Board P3-1: Original motion_15 V2 Run (4fa9c61) vs P3 F3Rig Run across hero + 02/04/03/05
+    b_v2 = page.evaluate('''async (v2Urls) => {
+      const imgs = await Promise.all(v2Urls.map(src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = src })))
+      const phases = [0, 0.14, 0.28, 0.42, 0.50, 0.64, 0.78, 0.92]
+      const phaseNames = ['Strike R', 'Absorb', 'PushOff', 'Flight1', 'Strike L', 'Absorb L', 'PushOff L', 'Flight2']
+      const rows = [
+        ['v2', null, 'ต้นฉบับ motion_15 V2 (4fa9c61)'],
+        ['hero', 'R01', 'P3 F3Rig • หุ่นต้นแบบ (R01)'],
+        ['02', 'R01', 'P3 • 02A ชายวัยทำงาน (R01)'],
+        ['04', 'R04', 'P3 • 04A เด็กนักเรียน (R04)'],
+        ['03', 'R05', 'P3 • 03A ชายสูงวัย (R05)'],
+        ['05', 'R06', 'P3 • 05A เจ้าหน้าที่ รปภ. (R06)'],
+      ]
+      const cw = 210, ch = 220, lw = 210, header = 62
+      const cv = document.createElement('canvas')
+      cv.width = lw + cw * phases.length; cv.height = header + ch * rows.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 44, 40)
+      g.fillStyle = '#071f26'; g.font = '900 22px Arial'; g.fillText('P3', 20, 38)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 20px Thai'
+      g.fillText('เทียบวิ่ง V2 ต้นฉบับ (motion_15 / 4fa9c61) กับ P3 Master Rig (hero, 02, 04, 03, 05) ครบ 8 จังหวะ', 70, 38)
+
+      rows.forEach(([cid, pid, title], r) => {
+        const y0 = header + r * ch
+        g.fillStyle = r === 0 ? '#113a43' : '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
+        g.fillStyle = r === 0 ? '#ffb982' : '#86e4d4'; g.font = 'bold 14px Thai'; g.fillText(title, 14, y0 + 44)
+        if (cid !== 'v2') {
+          const smp = R.sample('run', 0, {profile: pid})
+          g.fillStyle = '#a8c9c8'; g.font = '12px monospace'
+          g.fillText(`${Math.round(smp.rootSpeed)} u/s • fly ${(smp.flightRatio*100)|0}%`, 14, y0 + 72)
+          g.fillText(`stride ${Math.round(smp.cycleTravel)}u`, 14, y0 + 92)
+        } else {
+          g.fillStyle = '#d9ebe9'; g.font = '12px monospace'
+          g.fillText('990 u/s • V2 Hermite', 14, y0 + 72)
+          g.fillText('toe push-off + flight', 14, y0 + 92)
+        }
+        phases.forEach((u, c) => {
+          const x0 = lw + c * cw, gy = y0 + ch - 22
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 2, cw - 4, ch - 4); g.clip()
+          g.fillStyle = r === 0 ? '#eef0e6' : '#f6f2e4'; g.fillRect(x0 + 2, y0 + 2, cw - 4, ch - 4)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 20); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          if (cid === 'v2') {
+            g.drawImage(imgs[c], x0 - 5, y0 - 20)
+          } else {
+            const m = R.sample('run', u, {profile: pid})
+            const sc = 0.42
+            R.draw(g, m, {x: x0 + cw/2, y: gy, scale: sc, character: cid, variant: 'A', expression: 'auto'})
+          }
+          g.fillStyle = '#14343a'; g.font = 'bold 11px monospace'; g.fillText(`${c+1}. ${phaseNames[c]} (${u.toFixed(2)})`, x0 + 8, y0 + 18)
+          g.restore()
+        })
+      })
+      return cv.toDataURL().split(',')[1]
+    }''', v2_frames)
+    (out / 'F3_P3_RunV2_Compare.png').write_bytes(base64.b64decode(b_v2))
+
+    # Board P3-2: 8-frame strips of Walk, Run, Brake, Turn (spotlight head-leads-body on Turn!)
+    b_loco = page.evaluate('''() => {
+      const specs = [
+        ['walk', '02', 'R01', 'A', '1. เดินปกติ (Walk • Double-Support & 0-Slide)', [0, .12, .25, .42, .50, .62, .75, .92], 0.42],
+        ['run',  '01', 'R02', 'A', '2. วิ่ง V2 (Run • Push-Off & True Airborne Flight)', [0, .15, .28, .42, .50, .65, .78, .92], 0.42],
+        ['brake','05', 'R06', 'A', '3. เบรกวิ่ง (Brake • Heel Dig 0-Slide & Backward Recoil)', [0, .14, .28, .38, .48, .62, .78, 1.0], 0.36],
+        ['turn', '04', 'R04', 'A', '4. กลับตัว 180° (Turn • หัวหันนำลำตัว look นำ face)', [0, .20, .35, .44, .52, .62, .76, 1.0], 0.50],
+        ['turn', '03', 'R05', 'B', '5. กลับตัว 180° (03B • ตรวจท้ายทอยและจังหวะหันนำ)', [0, .20, .35, .44, .52, .62, .76, 1.0], 0.42],
+      ]
+      const cw = 210, ch = 225, header = 60
+      const cv = document.createElement('canvas')
+      cv.width = cw * 8; cv.height = header + ch * specs.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 44, 38)
+      g.fillStyle = '#071f26'; g.font = '900 22px Arial'; g.fillText('P3', 20, 37)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 20px Thai'
+      g.fillText('P3 การก้าว 8 จังหวะ: เดิน • วิ่ง V2 • เบรกหยุด • กลับตัว 180° (หัวหันนำลำตัว & เท้าไม่ไถล)', 70, 37)
+
+      specs.forEach(([aid, cid, pid, v, label, us, sc], r) => {
+        const y0 = header + r * ch
+        us.forEach((u, c) => {
+          const x0 = c * cw, gy = y0 + ch - 24
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 24, cw - 4, ch - 26); g.clip()
+          g.fillStyle = '#f6f2e4'; g.fillRect(x0 + 2, y0 + 24, cw - 4, ch - 26)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 22); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          const m = R.sample(aid, u, {profile: pid})
+          const cx = m.id === 'brake' ? 40 : 0
+          R.draw(g, m, {x: x0 + cw/2 - cx*sc, y: gy, scale: sc, character: cid, variant: v, expression: 'auto'})
+          g.fillStyle = '#14343a'; g.font = '11px monospace'
+          const note = m.face !== undefined ? `look:${m.look.toFixed(2)} face:${m.face.toFixed(2)}` : `u=${u.toFixed(2)}`
+          g.fillText(note, x0 + 8, gy + 16)
+          g.restore()
+        })
+        g.fillStyle = '#0f2d36'; g.fillRect(2, y0 + 2, cv.width - 4, 22)
+        g.fillStyle = '#86e4d4'; g.font = 'bold 13px Thai'; g.fillText(`${label}  •  ${cid}${v} (${pid})`, 12, y0 + 18)
+      })
+      return cv.toDataURL().split(',')[1]
+    }''')
+    (out / 'F3_P3_Locomotion_Sheet.png').write_bytes(base64.b64decode(b_loco))
+
+    # Board P3-3: Multi-Size Stairs (standard 72x44, shallow 94x30, steep 56x54) Up & Down on R01/R04/R05/R06
+    b_stairs = page.evaluate('''() => {
+      const presets = ['standard', 'shallow', 'steep']
+      const chars = [['02','R01','ผู้ใหญ่ชาย (R01)'], ['04','R04','เด็กนักเรียน (R04)'], ['03','R05','ชายสูงวัย (R05)'], ['05','R06','ร่างใหญ่ (R06)']]
+      const cw = 300, ch = 225, lw = 175, header = 60
+      const cols = [];
+      presets.forEach(p => { cols.push([p, 'stairUp', 0.42]); cols.push([p, 'stairDown', 0.46]) })
+      const cv = document.createElement('canvas')
+      cv.width = lw + cw * cols.length; cv.height = header + ch * chars.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 44, 38)
+      g.fillStyle = '#071f26'; g.font = '900 22px Arial'; g.fillText('P3', 20, 37)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 20px Thai'
+      g.fillText('บันไดต่างขนาด 3 แบบ (มาตรฐาน BTS 72×44 • กว้าง-เตี้ย 94×30 • แคบ-ชัน 56×54) ขึ้น & ลง บน R01 / R04 / R05 / R06', 70, 37)
+
+      chars.forEach(([cid, pid, label], r) => {
+        const y0 = header + r * ch
+        g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
+        g.fillStyle = '#86e4d4'; g.font = 'bold 14px Thai'; g.fillText(label, 14, y0 + 46)
+        g.fillStyle = '#9fc2c2'; g.font = '12px monospace'; g.fillText(`cast ${cid}A • ${pid}`, 14, y0 + 72)
+        cols.forEach(([pr, act, u], c) => {
+          const x0 = lw + c * cw, gy = y0 + ch - 18
+          const st = R.stairPresets[pr]
+          const m = R.sample(act, u, {profile: pid, stairs: pr})
+          const view = m.camera, sc = (view.scale || 0.6) * 0.37
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 2, cw - 4, ch - 4); g.clip()
+          g.fillStyle = '#f6f2e4'; g.fillRect(x0 + 2, y0 + 2, cw - 4, ch - 4)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 16); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          R.draw(g, m, {x: x0 + cw/2 - view.center*sc, y: gy, scale: sc, character: cid, variant: 'A', expression: 'auto'})
+          g.fillStyle = '#14343a'; g.font = 'bold 11px Thai'
+          g.fillText(`${act==='stairUp'?'ขึ้น':'ลง'}: ${st.label} (${st.tread}×${st.rise})`, x0 + 8, y0 + 18)
+          g.restore()
+        })
+      })
+      return cv.toDataURL().split(',')[1]
+    }''')
+    (out / 'F3_P3_Stairs_Sizes.png').write_bytes(base64.b64decode(b_stairs))
+
+    # Board P3-4: All 8 Profiles (R01-R08) across Walk, Run V2, Brake, StairUp, StairDown
+    b_g8 = page.evaluate('''() => {
+      const pids = Object.keys(R.profiles)
+      const cols = [['walk', 0.25, 'เดินปกติ'], ['run', 0.42, 'วิ่ง V2 (ลอย)'], ['brake', 0.46, 'เบรกวิ่ง'], ['stairUp', 0.44, 'ขึ้นบันได'], ['stairDown', 0.48, 'ลงบันได']]
+      const charFor = {R01:'02', R02:'01', R03:'hero', R04:'04', R05:'03', R06:'05', R07:'hero', R08:'03'}
+      const cw = 300, ch = 225, lw = 175, header = 60
+      const cv = document.createElement('canvas')
+      cv.width = lw + cw * cols.length; cv.height = header + ch * pids.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 44, 38)
+      g.fillStyle = '#071f26'; g.font = '900 22px Arial'; g.fillText('P3', 20, 37)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 20px Thai'
+      g.fillText('P3 ครบ 8 โครงสัดส่วน (R01–R08) บนท่าเดิน • วิ่ง V2 • เบรก • ขึ้น–ลงบันได บนพื้น y=0 เดียวกัน', 70, 37)
+
+      pids.forEach((pid, r) => {
+        const y0 = header + r * ch, spec = R.resolveProfile(pid, {baseProfile: 'R01'}), cid = charFor[pid] || 'hero'
+        const smpRun = R.sample('run', 0.42, {profile: pid, baseProfile: R.characters[cid]?.nativeProfile || 'R01'})
+        g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
+        g.fillStyle = '#86e4d4'; g.font = 'bold 16px monospace'; g.fillText(pid, 14, y0 + 36)
+        g.fillStyle = '#fff7e6'; g.font = 'bold 14px Thai'; g.fillText(spec.name, 14, y0 + 62)
+        g.fillStyle = '#9fc2c2'; g.font = '12px monospace'
+        g.fillText(`run: ${Math.round(smpRun.rootSpeed)} u/s`, 14, y0 + 90)
+        g.fillText(`stride: ${Math.round(smpRun.cycleTravel)}u`, 14, y0 + 110)
+        cols.forEach(([aid, u, lbl], c) => {
+          const x0 = lw + c * cw, gy = y0 + ch - 20
+          const m = R.sample(aid, u, {profile: pid, baseProfile: R.characters[cid]?.nativeProfile || 'R01'})
+          const view = m.camera || R.actions[aid], sc = (view.scale || 1) * 0.36
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 2, cw - 4, ch - 4); g.clip()
+          g.fillStyle = '#f6f2e4'; g.fillRect(x0 + 2, y0 + 2, cw - 4, ch - 4)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 18); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          R.draw(g, m, {x: x0 + cw/2 - view.center*sc, y: gy, scale: sc, character: cid, variant: 'A', expression: 'auto'})
+          g.fillStyle = '#14343a'; g.font = 'bold 12px Thai'; g.fillText(`${lbl} (${cid})`, x0 + 8, y0 + 18)
+          g.restore()
+        })
+      })
+      return cv.toDataURL().split(',')[1]
+    }''')
+    (out / 'F3_P3_8Profiles_Gait.png').write_bytes(base64.b64decode(b_g8))
+
     # Verify baseline F3_Rig.html loads cleanly with 0 JS errors
     p2 = browser.new_page(viewport={'width': 1100, 'height': 840})
     p2.on('pageerror', lambda e: errors.append('F3_Rig: ' + str(e)))
@@ -406,5 +634,6 @@ with sync_playwright() as pw:
 
     assert not errors, errors
     browser.close()
-    print(f'Cast Rig Review P2 FULL AUDIT OK (5 cast + hero x 8 profiles R01-R08 x 9 expr x 25 actions, {bounds_count} framed renders, 375px mobile, F3_Rig baseline)')
+    print(f'Cast Rig Review P2+P3 FULL AUDIT OK (5 cast + hero x R01-R08 x 31 actions, {bounds_count} framed renders, 3 stair sizes, V2 run compare, 375px mobile, F3_Rig baseline)')
+
 

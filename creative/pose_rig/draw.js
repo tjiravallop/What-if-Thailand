@@ -245,6 +245,64 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   b(black,w-51,24,34,10)
   exit()
  }
+ function stairElev(x,q){
+  const {tread,rise,steps,dir}=q
+  if(dir>=0)return x<0?0:-Math.min(steps,Math.floor(x/tread)+1)*rise
+  return x<0?-steps*rise:-Math.max(0,steps-(Math.floor(x/tread)+1))*rise
+ }
+ function stairsArt(q){
+  const {tread,rise,steps,dir}=q
+  const totalW=steps*tread,topH=steps*rise
+  // Steel BTS rear handrail behind limbs
+  const rx0=dir>=0?-tread*0.4:totalW+tread*0.4
+  const rx1=dir>=0?totalW-tread*0.4:-tread*0.4
+  const ry0=dir>=0?0:-topH,ry1=dir>=0?-topH:0
+  const postStep=Math.max(1,Math.floor(steps/2))
+  for(let k=0;k<=steps;k+=postStep){
+   const px=dir>=0?(k===0?-tread*0.35:(k-0.5)*tread):(k===steps?totalW-tread*0.35:(k-0.5)*tread)
+   const py=dir>=0?-k*rise:-(steps-k)*rise
+   line('#1c2a35',7,px,py,px,py-96)
+   line('#6b888c',2,px-1,py,px-1,py-94)
+  }
+  const hx0=-tread*0.55,hx1=(steps-0.3)*tread
+  const hy0=(dir>=0?0:-topH)-96,hy1=(dir>=0?-topH:0)-96
+  line('#111323',11,hx0,hy0,hx1,hy1)
+  line('#d99d4a',4,hx0,hy0-2,hx1,hy1-2)
+  // Reinforced concrete stair body & step nosings
+  if(dir>=0){
+   let d=`M${-tread-14} 0L0 0`
+   for(let k=1;k<=steps;k++)d+=` ${(k-1)*tread} ${-k*rise} ${k*tread+(k===steps?20:0)} ${-k*rise}`
+   d+=` ${totalW+20} 0Z`
+   p(black,d)
+   let inner=`M${-tread-10} 0L3 0`
+   for(let k=1;k<=steps;k++)inner+=` ${(k-1)*tread+3} ${-k*rise+4} ${k*tread+(k===steps?16:0)} ${-k*rise+4}`
+   inner+=` ${totalW+16} 0Z`
+   p('#23323e',inner)
+   for(let k=1;k<=steps;k++){
+    const sx=(k-1)*tread,sy=-k*rise,sw=k===steps?tread+20:tread+2
+    b('#637778',sx+2,sy+2,sw-4,10)
+    b('#8ea3a0',sx+2,sy+2,sw-4,3)
+    b('#de9e47',sx+2,sy+2,8,6)
+    b('#324453',sx+2,sy+12,4,Math.max(4,rise-10))
+   }
+  }else{
+   let d=`M${-tread-20} 0L${-tread-20} ${-topH}`
+   for(let k=0;k<steps;k++)d+=` ${k*tread} ${-(steps-k)*rise} ${k*tread} ${-(steps-k-1)*rise}`
+   d+=` ${totalW+14} 0Z`
+   p(black,d)
+   let inner=`M${-tread-16} 0L${-tread-16} ${-topH+4}`
+   for(let k=0;k<steps;k++)inner+=` ${k*tread-3} ${-(steps-k)*rise+4} ${k*tread-3} ${-(steps-k-1)*rise+4}`
+   inner+=` ${totalW+10} 0Z`
+   p('#23323e',inner)
+   for(let k=0;k<steps;k++){
+    const sx=k===0?-tread-20:(k-1)*tread,sw=k===0?tread+20:tread+2,sy=-(steps-k)*rise
+    b('#637778',sx+2,sy+2,sw-4,10)
+    b('#8ea3a0',sx+2,sy+2,sw-4,3)
+    b('#de9e47',sx+sw-10,sy+2,8,6)
+    b('#324453',sx+sw-6,sy+12,4,Math.max(4,rise-10))
+   }
+  }
+ }
  function bat(q){
   enter(q.grip.x,q.grip.y,q.angle)
   p(black,'M-9 32L-9 22 -6 21 -7 -51 -14 -151 -13 -183 -6 -190 7 -190 14 -182 14 -146 7 -50 6 21 9 22 9 32Z')
@@ -268,28 +326,41 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   p('#df6820','M-13 -152L-10 -179 12 -178 17 -145 9 -133Z')
   p(black,'M-29 -149L-10 -154 10 -128 -7 -132Z M13 -130L21 -151 28 -141Z')
   exit()
+  const fSign=m.face!==undefined&&m.face<0?-1:1
+  const fW=m.face!==undefined?(0.44+0.56*Math.abs(m.face)):1
   enter(m.ear.x,m.ear.y,m.tilt,.358*hS)
-  enter()
-  if(m.id==='ride'&&helmet){
-   // Only the cheek, jaw and ear show below the shell.
-   c.clip(new Path2D('M-45 -24L81 -50 125 -35 128 31 135 113 -43 112Z'))
-  }
-  portrait(m.faceTime??(m.id==='ride'?1+.12*sin(m.u*PI*2):1+m.t),.13,m.shock,0)
-  if(m.closed){
-   c.globalAlpha*=m.closed
-   p('#ffac4c','M56 -4L92 -4 94 11 66 13Z')
-   line(black,4,62,1,79,5,91,3)
-  }
-  exit()
-  if(m.id==='ride'&&helmet){
-   c.translate(-378,-154)
-   p(black,'M300 200Q234 78 356 27Q473 -18 529 113L512 139 455 110 407 137 414 228 350 238Z')
-   p('#173d50','M302 191Q251 76 378 32Q479 18 510 107L452 90 389 123 394 209 346 221Z')
-   p(rim,'M291 175Q239 41 398 24Q270 69 291 175Z')
-   p(paper,'M302 105L417 48 493 87 420 70Z')
-   p('#ec4817','M308 119L419 80 496 100 421 92Z')
-   line(black,11,395,203,446,249,465,245)
-   ellipse(black,373,167,33);ellipse('#416879',373,167,24);ellipse(black,373,167,9)
+  if(m.look!==undefined&&Math.abs(m.look)<0.36){
+   enter(0,0,0,0.74/fW,1)
+   p(rim,'M-92 10Q-105 -48 -58 -88Q0 -114 58 -88Q105 -48 92 10Q62 66 0 72Q-62 66 -92 10Z')
+   p(black,'M-84 8Q-96 -46 -54 -82Q0 -106 54 -82Q96 -46 84 8Q58 58 0 64Q-58 58 -84 8Z')
+   p('#1f2638','M-62 -20Q-52 -66 0 -76Q52 -66 62 -20Q44 36 0 42Q-44 36 -62 -20Z')
+   p(paper,'M-44 -48Q0 -74 42 -42Q4 -58 -22 -30Z')
+   exit()
+  }else{
+   const lSign=m.look!==undefined&&m.look<0?-1:1
+   const lW=m.look!==undefined?(0.56+0.44*Math.abs(m.look))/fW:1
+   enter(0,0,0,lSign*fSign*lW,1)
+   if(m.id==='ride'&&helmet){
+    // Only the cheek, jaw and ear show below the shell.
+    c.clip(new Path2D('M-45 -24L81 -50 125 -35 128 31 135 113 -43 112Z'))
+   }
+   portrait(m.faceTime??(m.id==='ride'?1+.12*sin(m.u*PI*2):1+m.t),.13,m.shock,0)
+   if(m.closed){
+    c.globalAlpha*=m.closed
+    p('#ffac4c','M56 -4L92 -4 94 11 66 13Z')
+    line(black,4,62,1,79,5,91,3)
+   }
+   exit()
+   if(m.id==='ride'&&helmet){
+    c.translate(-378,-154)
+    p(black,'M300 200Q234 78 356 27Q473 -18 529 113L512 139 455 110 407 137 414 228 350 238Z')
+    p('#173d50','M302 191Q251 76 378 32Q479 18 510 107L452 90 389 123 394 209 346 221Z')
+    p(rim,'M291 175Q239 41 398 24Q270 69 291 175Z')
+    p(paper,'M302 105L417 48 493 87 420 70Z')
+    p('#ec4817','M308 119L419 80 496 100 421 92Z')
+    line(black,11,395,203,446,249,465,245)
+    ellipse(black,373,167,33);ellipse('#416879',373,167,24);ellipse(black,373,167,9)
+   }
   }
   exit()
  }
@@ -315,18 +386,25 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  c.lineJoin='round'
  const z=m.partner
  if(z)draw(c,z,{flip:z.mirror,shadow,layer:'back'})
+ if(props&&m.props.stairs)stairsArt(m.props.stairs)
+ if(props&&m.props.box)platform(m.props.box)
+ if(props&&m.props.chair)chairArt(m.props.chair)
+ const turning=m.face!==undefined
+ if(turning){
+  const px=m.pivotX??m.hip.x,fW=0.44+0.56*Math.abs(m.face),fS=m.face<0?-1:1
+  enter(px,0,0,fS*fW,1);c.translate(-px,0)
+ }
  if(shadow){
   if(m.props.bike)ellipse('#1225302e',62,2,314,10)
   else {
    for(const f of m.leg){
-    const lift=Math.max(0,-Math.max(f.toe.y,f.heel.y))
-    ellipse('#12253028',f.ankle.x,1,54*fSx/(1+lift/200),4)
+    const groundY=m.props.stairs?stairElev(f.ankle.x,m.props.stairs):0
+    const lift=Math.max(0,groundY-Math.max(f.toe.y,f.heel.y))
+    ellipse('#12253028',f.ankle.x,groundY+1,54*fSx/(1+lift/200),4)
    }
    if(m.hip.y>-140&&(m.shock||m.fall))ellipse('#1225302b',m.hip.x,1,159*(P?P.bones.collar/163:1),6)
   }
  }
- if(props&&m.props.box)platform(m.props.box)
- if(props&&m.props.chair)chairArt(m.props.chair)
  const skin=character&&character!=='hero'&&(!m.infected||P?.id==='R08')
   ?createCastRenderer(c,m,{charId:character,variant,expression,helmet},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
   :null
@@ -360,5 +438,6 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  if(z)draw(c,z,{flip:z.mirror,shadow:false,bones,layer:'front'})
  exit()
  if(bones)skeleton()
+ if(turning)exit()
  exit()
 }

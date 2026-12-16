@@ -124,7 +124,7 @@ function createCastRenderer(ctx,m,opts,helpers){
   if(expression&&expression!=='auto')return expression
   if(m.shock>0.35)return 'shock'
   if(m.partner&&m.fall>0.08&&!m.closed)return 'fear'
-  if(['kick','knee','batter','roll','land'].includes(m.id)&&m.u>0.28&&m.u<0.82)return 'strain'
+  if(['kick','knee','batter','roll','land','brake'].includes(m.id)&&m.u>0.24&&m.u<0.82)return 'strain'
   if(m.id==='guard'&&m.u>0.25&&m.u<0.85)return 'anger'
   return 'neutral'
  }
@@ -287,10 +287,54 @@ function createCastRenderer(ctx,m,opts,helpers){
   const expr=pickExpr()
   const key=charId+variant+'_'+expr
   const meta=castRects[key]||castRects[charId+'A_neutral']
+  const fSign=(m.face!==undefined&&m.face<0)?-1:1
+  const fW=m.face!==undefined?(0.44+0.56*Math.abs(m.face)):1
+  const isNape=m.look!==undefined&&Math.abs(m.look)<0.36
+  const lSign=(m.look!==undefined&&m.look<0)?-1:1
+  const relX=m.look!==undefined?(lSign*fSign*(0.56+0.44*Math.abs(m.look))/fW):1
   g.save()
   g.translate(m.ear.x,m.ear.y)
   g.rotate(m.tilt+spec.headRot)
+  if(isNape){
+   g.save()
+   g.scale((0.88/fW)*headRel,headRel)
+   const hairTone=charId==='03'?(variant==='A'?'#cfd5dc':sk.near):'#151b28'
+   const crownTone=charId==='03'&&variant==='B'?sk.sh:'#263046'
+   if(charId==='05'){
+    g.fillStyle=black;g.fill(new Path2D('M-24 14Q-27 -6 -25 -22Q-12 -38 14 -37Q29 -24 26 -4Q27 12 18 19Q0 23 -24 14Z'))
+    g.fillStyle='#1d2e3d';g.fill(new Path2D('M-22 -12Q-18 -34 0 -34Q18 -34 23 -12L21 -6Q0 -10 -21 -6Z'))
+    g.fillStyle='#fff0c3';g.fill(new Path2D('M-21 -10Q0 -13 21 -10L20 -5Q0 -8 -20 -5Z'))
+    g.fillStyle=hairTone;g.fill(new Path2D('M-20 -4Q0 -7 20 -4Q21 11 14 16Q0 19 -16 14Q-21 8 -20 -4Z'))
+   }else if(charId==='01'&&variant==='A'){
+    g.fillStyle=black;g.fill(new Path2D('M-28 24Q-30 -6 -22 -28Q-8 -40 12 -36Q28 -24 29 6Q30 22 25 27Q0 21 -28 24Z'))
+    g.fillStyle=hairTone;g.fill(new Path2D('M-24 20Q-26 -6 -19 -25Q-6 -36 10 -32Q23 -21 25 6Q25 18 21 22Q0 16 -24 20Z'))
+    g.fillStyle=paper;g.fill(new Path2D('M-15 -22Q-2 -31 12 -20Q0 -25 -10 -15Z'))
+   }else{
+    const skull='M-24 8Q-28 -16 -17 -32Q0 -42 18 -31Q28 -16 24 8Q18 21 0 22Q-18 21 -24 8Z'
+    const inner='M-20 6Q-24 -14 -14 -28Q0 -37 15 -27Q24 -14 20 6Q14 17 0 18Q-15 17 -20 6Z'
+    g.fillStyle=black;g.fill(new Path2D(skull))
+    g.fillStyle=hairTone;g.fill(new Path2D(inner))
+    if(charId==='04'){
+     g.fillStyle=black;g.fill(new Path2D('M-24 -6L-32 -13 -21 -18Z M23 -8L31 -15 20 -20Z M-8 -33L-11 -42 0 -36 9 -42 11 -32Z'))
+     g.fillStyle=hairTone;g.fill(new Path2D('M-22 -8L-28 -13 -19 -17Z M21 -10L27 -15 19 -18Z'))
+    }
+    if(charId==='01'&&variant==='B'){
+     g.fillStyle=black;g.beginPath();g.ellipse(0,-27,13,10,0,0,PI*2);g.fill()
+     g.fillStyle=hairTone;g.beginPath();g.ellipse(0,-27,9.5,7,0,0,PI*2);g.fill()
+    }else if(charId==='03'&&variant==='B'){
+     g.fillStyle='#d4d9de';g.fill(new Path2D('M-21 -1Q-21 12 -12 17Q0 20 12 17Q21 12 21 -1Q13 5 0 6Q-13 5 -21 -1Z'))
+     g.fillStyle=sk.hi;g.fill(new Path2D('M-11 -26Q0 -34 11 -24Q2 -28 -8 -22Z'))
+    }else{
+     g.fillStyle=crownTone;g.fill(new Path2D('M-13 -22Q0 -31 13 -19Q2 -24 -7 -14Z'))
+     if(charId!=='03'){g.fillStyle=paper;g.fill(new Path2D('M-14 -18Q-1 -27 11 -16Q1 -21 -6 -12Z'))}
+    }
+   }
+   g.restore()
+   g.restore()
+   return
+  }
   g.save()
+  if(relX!==1)g.scale(relX,1)
   g.translate(spec.headOff[0]*headRel,spec.headOff[1]*headRel)
   if(m.id==='ride'&&helmet){
    const k=headRel*(spec.helmetScale||1)

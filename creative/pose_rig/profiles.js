@@ -739,6 +739,7 @@ function retargetPaired(m0,P,id,u,options){
 function roundTo(n,stepVal){return Math.round(n/stepVal)*stepVal}
 
 function sampleProfile(id,u,P,options){
+ if(isLocomotion(id))return sampleLocomotion(id,u,P,options,true)
  const m0=sampleBase(id,u,options)
  if(m0.partner)return retargetPaired(m0,P,id,u,options)
  return retargetActor(m0,P,id,u,options)

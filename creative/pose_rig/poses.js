@@ -29,6 +29,7 @@
  const bones=Object.freeze({thigh:124,shin:122,upper:86,fore:78,trunk:137,collar:163,neck:28})
  const movement={}
  // @motion
+ // @locomotion
  const actions=Object.freeze({
   ...movement,
   faceDown:{label:'ล้มคว่ำหน้า',seconds:1.42,center:205},
@@ -148,6 +149,7 @@
  // @profiles
  function sampleBase(id,u,options={}){
   const t=actions[id].seconds*u,w=2*PI*u
+  if(isLocomotion(id))return sampleLocomotion(id,u,profiles.R01,options,false)
   if(Object.hasOwn(movement,id))return motion(id,u)
   const C=(...a)=>curve(u,...a)
   const leg=[],arm=[],feet=[],props={}
@@ -267,5 +269,5 @@
   }
   return sample(id,a.loop?t-Math.floor(t):clamp(t),options)
  }
- return {bones,profiles,resolveProfile,actions,bikeDefaults,sample,atTime}
+ return {bones,profiles,resolveProfile,stairPresets,actions,bikeDefaults,sample,atTime}
 })

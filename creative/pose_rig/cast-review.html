@@ -1,6 +1,6 @@
 <!doctype html><html lang="th"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F3 • Master Rig P2 (R01–R08) × Character Sheet (5 คาแรคเตอร์)</title>
+<title>F3 • Master Rig P3 การก้าวและบันได × Character Sheet (5 คาแรคเตอร์)</title>
 <style>
 @font-face{font-family:Thai;src:url(../phase_05/f3_v3/art/Thai.ttf)}
 *{box-sizing:border-box}
@@ -63,11 +63,12 @@ input[type=range]{accent-color:#e95423;vertical-align:middle;cursor:pointer}
 input[type=checkbox]{accent-color:#86e4d4;cursor:pointer}
 #phase{flex:1;min-width:90px}
 #clock{font:13px monospace;color:#ffe6b5;min-width:96px;text-align:right}
-#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;padding:12px;background:#103039;border-radius:8px;margin-top:12px}
-#settings[hidden]{display:none}
-#settings label{font-size:13px;color:#b6d2d2}
-#settings input{display:block;width:100%}
-#settings output{float:right;color:#f9f1c7}
+#settings,#stairSettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;padding:12px;background:#103039;border-radius:8px;margin-top:12px}
+#settings[hidden],#stairSettings[hidden]{display:none}
+#settings label,#stairSettings label{font-size:13px;color:#b6d2d2}
+#settings input,#stairSettings input{display:block;width:100%}
+#settings output,#stairSettings output{float:right;color:#f9f1c7}
+.stair-presets{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 footer{margin-top:10px;color:#b7cbcd;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
 footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 #help{color:#80dfcd;margin:10px 0 0;min-height:22px;font-size:14px}
@@ -95,8 +96,8 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 <main>
 <header>
  <strong>F3</strong>
- <div class="brand">WHAT IF THAILAND • MASTER RIG P2 × CHARACTER SHEET</div>
- <span class="sub">Master Rig P2 (R01–R08) • 5 คาแรคเตอร์ (01–05) + ต้นแบบ • A/B × 9 สีหน้า • 25 ท่า</span>
+ <div class="brand">WHAT IF THAILAND • MASTER RIG P3 × CHARACTER SHEET</div>
+ <span class="sub">Master Rig P3 • การก้าว + บันได 3 ขนาด • R01–R08 × 5 คาแรคเตอร์ (01–05) • 31 ท่า</span>
 </header>
 
 <section class="cast-bar" id="castBar" aria-label="เลือกคาแรคเตอร์"></section>
@@ -162,6 +163,7 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
  </div>
 </footer>
 <div id="settings" hidden></div>
+<div id="stairSettings" hidden></div>
 <p id="help"></p>
 </main>
 <script src="output/f3-rig.js"></script>
@@ -169,7 +171,8 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 const $=id=>document.getElementById(id), R=F3Rig
 const previewOrder=['01','02','03','04','05','hero']
 let charId='01', variant='A', expr='auto', profileMode='auto', customBike=false
-let id='kick', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
+let stairPresetId='standard', stairConfig={...R.stairPresets.standard}
+let id='run', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
 const canvas=$('scene'), ctx=canvas.getContext('2d')
 const refCanvas=$('refCanvas'), refCtx=refCanvas.getContext('2d')
 
@@ -200,6 +203,12 @@ const cue={
  upperArm:'ซอมบี้ รปภ. เข้าประชิดต้นแขน เหยื่อเอนหนี',
  wrist:'เหยื่อยื่นแขนขวาง ซอมบี้ รปภ. กัดท่อนแขน',
  grapple:'เหยื่อดันซอมบี้ รปภ. ขณะนอนหงาย',
+ walk:'เดินปกติ • ขาเหยียด–ถ่ายน้ำหนักมีช่วงเหยียบสองเท้า • เส้นพื้นเลื่อนตามความเร็วเท้าไม่ไถล (0.00 px)',
+ run:'วิ่งปกติ V2 • ยกย้ายฐานวิ่ง V2 (4fa9c61): ถีบปลายเท้า ระยะลอยกลางอากาศสองเท้า และรอบพับขาจากสะโพก',
+ brake:'เบรกวิ่ง • จิกส้นเท้าหน้าเบรกหยุดโดยไม่ไถล เอนหลังต้านแรงเฉื่อยแล้วกลับมาทรงตัว',
+ turn:'กลับตัว 180° • หัวหันนำลำตัวตามหลักแอนิเมชัน ก่อนหมุนไหล่–เท้าเข้าทิศใหม่',
+ stairUp:'เดินขึ้นบันได • ก้าวสลับขึ้นทีละขั้น ปลายเท้าพ้นขอบบันไดจริง ปรับขนาดบันได 3 แบบด้านล่าง',
+ stairDown:'เดินลงบันได • ยื่นเท้าพ้นขอบขั้นก่อนลงน้ำหนัก ตรวจระยะก้าวเด็ก R04 ถึงผู้สูงอายุ R05',
  ride:'ขี่สกูตเตอร์ • ปรับเบาะ/แฮนด์/พักเท้าได้ด้านล่าง และลองเปิด/ปิดหมวกกันน็อก',
  chair:'นั่งเก้าอี้ • ตรวจสะโพกแนบเบาะ มือวางตามแนวต้นขา และปลายนิ้ว',
  squat:'นั่งยอง ๆ • ทดสอบข้อพับเข่าและสะโพกมุมลึก + มือพาดเข่า',
@@ -294,7 +303,7 @@ function profileOpts(cid=charId,overridePid=null){
  const bp=R.characters[cid]?.nativeProfile||'R01'
  const spec=R.resolveProfile(p,{baseProfile:bp})
  const bike=customBike?config:{...R.bikeDefaults,seatX:spec.bikeSeatX??R.bikeDefaults.seatX,lean:spec.bikeLean??R.bikeDefaults.lean}
- return {bike,profile:p,baseProfile:bp,follow:!!continuation()}
+ return {bike,stairs:stairConfig,profile:p,baseProfile:bp,follow:!!continuation()}
 }
 function sampleFor(actionId,phase,cid=charId,overridePid=null){
  const opts=profileOpts(cid,overridePid)
@@ -372,6 +381,14 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
   if(!profCmp){
    ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
    ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+   if(pose.groundOffset!==undefined&&!idleCmp&&!lineup){
+    const stepPx=100*scale,off=((flip?1:-1)*pose.groundOffset*scale)%stepPx
+    ctx.fillStyle='#78928c'
+    for(let tx=-stepPx;tx<=800+stepPx;tx+=stepPx){
+     const gx=((tx+off)%800+800)%800
+     ctx.fillRect(gx,y,2,10)
+    }
+   }
   }
 
   if(idleCmp){
@@ -395,6 +412,14 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
    for(let i=0;i<5;i++){
     const cid=slots[i]
     const lp=sampleFor(id,u,cid)
+    if(lp.groundOffset!==undefined){
+     const sp=100*k,off=((flip?1:-1)*lp.groundOffset*k)%sp
+     ctx.fillStyle='#78928c'
+     for(let t=-70;t<=70;t+=50){
+      const rx=xs[i]+((t+off)%150+150)%150-75
+      ctx.fillRect(rx,y,2,8)
+     }
+    }
     const sx=xs[i]+k*(flip?cx:-cx)
     R.draw(ctx,lp,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
     ctx.fillStyle='#14343a';ctx.font='bold 12px Thai';ctx.textAlign='center'
@@ -416,6 +441,11 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
     const gx=cols[c], gy=rowsY[r]
     const mp=sampleFor(id,u,charId,pid)
     const cxP=view.center
+    if(mp.groundOffset!==undefined){
+     const sp=90*k,off=((flip?1:-1)*mp.groundOffset*k)%sp
+     ctx.fillStyle='#78928c'
+     for(let t=-80;t<=80;t+=45)ctx.fillRect(gx+((t+off)%160+160)%160-80,gy,2,6)
+    }
     const sx=gx+k*(flip?cxP:-cxP)
     R.draw(ctx,mp,{x:sx,y:gy,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
     ctx.fillStyle='#14343a';ctx.font='bold 12px Thai';ctx.textAlign='center'
@@ -433,7 +463,8 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
   const actorTag=profCmp?'เทียบ 8 โครง R01–R08 ('+(charId==='hero'?'F3 ต้นแบบ':charId+variant)+')':lineup?'เทียบ 5 คาแรคเตอร์ (01–05)':idleCmp?'เทียบ Idle 1:1 • '+charId+variant+' ('+pose.profile+')':(charId==='hero'?'ต้นแบบ F3 ('+pose.profile+')':charId+variant+' '+R.characters[charId].name+' ('+pose.profile+')')
   ctx.fillText(R.actions[pose.id].label,18,32)
   ctx.font='bold 13px Thai';ctx.fillStyle='#2a5a60'
-  ctx.fillText(actorTag+'  •  '+pose.id+(flip?' • ซ้าย':''),18,54)
+  const extra=pose.rootSpeed!==undefined?' • '+Math.round(pose.rootSpeed)+' u/s'+(pose.flightRatio?' • ลอย '+Math.round(pose.flightRatio*100)+'%':''):pose.props?.stairs?' • '+stairConfig.tread+'×'+stairConfig.rise+'u ('+stairConfig.steps+' ขั้น)':''
+  ctx.fillText(actorTag+' • '+pose.id+(flip?' • ซ้าย':'')+extra,18,54)
   ctx.fillStyle='#da5429';ctx.fillRect(18,62,40,4)
 
   $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
@@ -454,8 +485,9 @@ function select(name){
  for(const bt of $('modes').children)bt.hidden=!groups.get(group).includes(bt.id)
  for(const bt of $('modes').children)bt.setAttribute('aria-pressed',String(bt.id===name))
  $('settings').hidden=id!=='ride'
+ $('stairSettings').hidden=!(id==='stairUp'||id==='stairDown')
  $('help').textContent=cue[id]||''
- $('props').disabled=!def.prop&&!['chair','ride'].includes(id)
+ $('props').disabled=!def.prop&&!['chair','ride','stairUp','stairDown'].includes(id)
  paint()
 }
 
@@ -491,6 +523,36 @@ function settings(){
  const reset=document.createElement('button');reset.textContent='คืนค่าเดิม';reset.id='reset'
  reset.onclick=()=>{customBike=false;syncBikeDefaults();paint();$('help').textContent=cue.ride}
  $('settings').append(reset)
+}
+
+const stairRanges=[['tread','ความกว้างลูกนอน (tread)',52,100],['rise','ความสูงลูกตั้ง (rise)',24,58],['steps','จำนวนขั้น',3,6]]
+function stairSettings(){
+ $('stairSettings').replaceChildren()
+ const bar=document.createElement('div');bar.className='stair-presets'
+ for(const [pid,p] of Object.entries(R.stairPresets)){
+  const bt=document.createElement('button');bt.id='stairPreset_'+pid;bt.textContent=p.label
+  bt.setAttribute('aria-pressed',String(stairPresetId===pid))
+  bt.onclick=()=>{stairPresetId=pid;stairConfig={...p};stairSettings();paint()}
+  bar.append(bt)
+ }
+ $('stairSettings').append(bar)
+ for(const [key,label,lo,hi] of stairRanges){
+  const el=document.createElement('label')
+  el.innerHTML=label+'<output>'+stairConfig[key]+'</output><input id="stair_'+key+'" type="range" min="'+lo+'" max="'+hi+'" value="'+stairConfig[key]+'">'
+  $('stairSettings').append(el)
+  $('stair_'+key).oninput=()=>{
+   const next={...stairConfig,id:'custom',[key]:Number($('stair_'+key).value)}
+   const act=id==='stairDown'?'stairDown':'stairUp'
+   const pOpts={profile:activeProfile(),baseProfile:R.characters[charId]?.nativeProfile||'R01',stairs:next}
+   try{
+    for(let i=0;i<=20;i++)R.sample(act,i/20,pOpts)
+    stairPresetId='custom';stairConfig=next;el.querySelector('output').value=stairConfig[key]
+    for(const bt of bar.children)bt.setAttribute('aria-pressed','false')
+    $('help').textContent=cue[act]
+   }catch{$('stair_'+key).value=stairConfig[key];$('help').textContent='ขนาดบันไดนี้เกินระยะก้าวของโครงปัจจุบัน'}
+   paint()
+  }
+ }
 }
 
 function tick(now){
@@ -552,7 +614,8 @@ $('track').onclick=()=>{
 }
 
 settings()
+stairSettings()
 selectChar('01')
-select('kick')
+select('run')
 Promise.all([document.fonts.ready,R.ready]).then(()=>{drawThumbs();drawRefPanel();paint()})
 </script></html>
