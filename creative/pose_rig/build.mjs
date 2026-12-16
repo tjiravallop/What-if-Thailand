@@ -1,4 +1,4 @@
-// Bundle the existing F3 face and extracted Character Sheet cast heads inside the renderer.
+// Bundle the existing F3 face and extracted Character Sheet head + body atlases inside the renderer.
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -8,7 +8,13 @@ const portrait=read('../phase_05/f3_v3/hero.js').split('function upper(')[0]
 const atlas=fs.readFileSync('../phase_05/f3_v3/art/infected.png').toString('base64')
 const castAtlas=fs.readFileSync('cast-heads.webp').toString('base64')
 const castRects=read('cast-heads.json').trim()
-const castSkins=read('cast-skins.js').replace('@castAtlas',()=>castAtlas).replace('@castRects',()=>castRects)
+const bodyAtlas=fs.readFileSync('cast-bodies.webp').toString('base64')
+const bodyRects=read('cast-bodies.json').trim()
+const castSkins=read('cast-skins.js')
+ .replace('@castAtlas',()=>castAtlas)
+ .replace('@castRects',()=>castRects)
+ .replace('@bodyAtlas',()=>bodyAtlas)
+ .replace('@bodyRects',()=>bodyRects)
 const draw=read('draw.js')
  .replace('// @castSkins',()=>castSkins)
  .replace('@atlas',()=>atlas)

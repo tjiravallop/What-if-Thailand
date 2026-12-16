@@ -104,22 +104,23 @@ function showAttack(ctx, seconds) {
 
 ## ทดสอบ Character Sheet × Rig (พรีวิว 3 คาแรคเตอร์)
 
-ต่อยอดจากโครง V5 โดยนำ Character Sheet ที่อนุมัติแล้ว 3 คาแรคเตอร์ (`01` สาวออฟฟิศ, `02` ชายวัยทำงาน, `05` เจ้าหน้าที่ รปภ.) มาแยกชิ้นส่วนตามกายวิภาค (ศีรษะจากชีต A/B + 5 สีหน้า, คอเชื่อมจุดหมุนหู, ลำตัวพร้อมชุด/สายคล้อง/วิทยุ, ต้นแขน–ข้อศอก–ปลายแขน–มือแยกนิ้ว, สะโพก–ต้นขา–ข้อเข่า–หน้าแข้ง–รองเท้า) และผูกเข้ากับข้อต่อ `F3Rig` เดิมครบทั้ง 25 ท่า
+ต่อยอดจากโครง V5 โดยนำ Character Sheet ที่อนุมัติแล้ว 3 คาแรคเตอร์ (`01` สาวออฟฟิศ, `02` ชายวัยทำงาน, `05` เจ้าหน้าที่ รปภ.) มาแยกชิ้นส่วนจากภาพต้นฉบับ `lineup-a.png` โดยตรง (ศีรษะ A/B + 5 สีหน้า, ลำตัวพร้อมชุด/สายคล้อง/เข็มขัด/เสื้อกั๊ก/วิทยุ, แขนเสื้อ/ปลายแขน/นาฬิกา, ต้นขา/หน้าแข้งพร้อมชายขากางเกงจริง, และรองเท้าด้านข้างต้นฉบับ) ผูกเข้ากับข้อต่อ `F3Rig` ครบทั้ง 25 ท่า
 
 - เรียกผ่าน `F3Rig.draw(ctx, pose, { x, y, scale, character: '01', variant: 'A', expression: 'auto' })` (ค่า `character`: `'01'`, `'02'`, `'05'` หรือ `'hero'`)
-- หน้าเว็บรีวิวออฟไลน์อยู่ที่ `output/F3_Cast_Rig_Review.html` (ซอร์สใน `cast-review.html`) เลือกคาแรคเตอร์ สลับหัว A/B เลือกสีหน้า ขยายหัว–คอ/มือ เปิดข้อต่อ เทียบชีตต้นฉบับ และดูทั้ง 3 คาแรคเตอร์ขยับพร้อมกันได้
-- ซอร์สสกินกายวิภาคอยู่ใน `cast-skins.js` ส่วน sprite atlas หัวและภาพอ้างอิง (`cast-heads.webp`, `cast-heads.json`) สร้างซ้ำได้ด้วย `python3 extract_heads.py`
+- หน้าเว็บรีวิวออฟไลน์อยู่ที่ `output/F3_Cast_Rig_Review.html` (ซอร์สใน `cast-review.html`) เลือกคาแรคเตอร์ สลับหัว A/B เลือกสีหน้า **เทียบ Idle 1:1 บนเวที** ขยายหัว–คอ/มือ เปิดข้อต่อ และดูทั้ง 3 คาแรคเตอร์ขยับพร้อมกันได้
+- ซอร์สสกินอยู่ใน `cast-skins.js` ส่วน sprite atlas หัว (`cast-heads.webp`, `cast-heads.json`) และชิ้นส่วนตัวจากภาพจริง (`cast-bodies.webp`, `cast-bodies.json`) สร้างซ้ำได้ด้วย `extract_heads.py` และ `extract_rig_parts.py`
 
 ## แก้และทดสอบจากซอร์ส
 
 รันใน creative/pose_rig ใช้ Node.js สำหรับ build และตรวจโครง ใช้ Python พร้อม Playwright และ Chromium สำหรับตรวจหน้าเดโมและทำภาพนิ่ง
 
 ```sh
-python3 extract_heads.py   # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มคาแรคเตอร์จาก cast_f3
+python3 extract_heads.py       # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มหัวจาก cast_f3
+python3 extract_rig_parts.py   # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มชิ้นส่วนตัวจาก lineup-a.png
 node build.mjs
 node test.cjs
 python3 review_cast.py
 python3 review.py
 ```
 
-ผลอยู่ใน output/ (`F3_Rig.html`, `F3_Cast_Rig_Review.html`, `F3_Cast_Preview_3.png`) แก้ poses.js สำหรับโครงและท่าเดิม แก้ motion.js สำหรับท่าใหม่และจังหวะคู่ แก้ draw.js / cast-skins.js เมื่อต้องปรับเสื้อผ้าและสัดส่วนแขนขา แก้ demo.html / cast-review.html สำหรับเครื่องมือดูท่า แล้ว build ซ้ำ ไฟล์ใน output/ สร้างใหม่ได้ ฟอนต์จาก ../phase_05/f3_v3/art/Thai.ttf มีใบอนุญาต Noto_font_license.txt
+ผลอยู่ใน output/ (`F3_Rig.html`, `F3_Cast_Rig_Review.html`, `F3_Cast_Preview_3.png`, `F3_Cast_Idle_Compare.png`) แก้ poses.js สำหรับโครงและท่าเดิม แก้ motion.js สำหรับท่าใหม่และจังหวะคู่ แก้ draw.js / cast-skins.js / extract_rig_parts.py เมื่อต้องปรับเสื้อผ้าและสัดส่วนแขนขา แก้ demo.html / cast-review.html สำหรับเครื่องมือดูท่า แล้ว build ซ้ำ ไฟล์ใน output/ สร้างใหม่ได้ ฟอนต์จาก ../phase_05/f3_v3/art/Thai.ttf มีใบอนุญาต Noto_font_license.txt

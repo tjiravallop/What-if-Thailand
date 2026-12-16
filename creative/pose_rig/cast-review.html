@@ -112,8 +112,9 @@ footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
   <select id="exprSelect" aria-label="เลือกสีหน้า"></select>
  </label>
  <span class="sep"></span>
+ <label><input type="checkbox" id="idleCompare"> เทียบ Idle 1:1 บนเวที</label>
  <label><input type="checkbox" id="lineupMode"> ดู 3 คาแรคเตอร์พร้อมกัน</label>
- <label><input type="checkbox" id="showRef" checked> เทียบชีตต้นฉบับ</label>
+ <label><input type="checkbox" id="showRef" checked> แผงชีตข้างๆ</label>
  <span class="cast-desc" id="castDesc"></span>
 </div>
 
@@ -201,9 +202,9 @@ const cue={
  faceUp:'ล้มหงายหลัง • ตรวจสะโพกลงก่อนหลัง และฝ่ามือวางข้างตัว'
 }
 const partNotes={
- '01':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 01A/B + คอเชื่อมจุดหมุนหู</div><div><b>แขน:</b> เชิ้ตครีมพับแขน + ข้อศอกผ้า + ปลายแขนเรียว + นาฬิกา</div><div><b>ลำตัว:</b> เชิ้ตเอวสูง + สายคล้องบัตรแกว่งตามแรงโน้มถ่วง</div><div><b>ขา–เท้า:</b> สแล็คเขียวเข้มแยกต้นขา/เข่า/น่อง + โลฟเฟอร์ดำ</div>',
- '02':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 02A/B + คอเชื่อมจุดหมุนหู</div><div><b>แขน:</b> แขนสั้นเขียวเข้มขลิบครีม + ศอก/ปลายแขนเปลือย + นาฬิกา</div><div><b>ลำตัว:</b> โปโลเขียวเข้ม + แถบกระเป๋าครีม + เข็มขัดหัวเงิน</div><div><b>ขา–เท้า:</b> ชิโนกากีแยกต้นขา/เข่า/หน้าแข้ง + ผ้าใบครีม</div>',
- '05':'<div><b>ศีรษะ–คอ:</b> หัวหมวก รปภ. 05A/B (ซ่อนใต้หมวกกันน็อกตอนขี่รถ)</div><div><b>แขน:</b> เชิ้ตครีมอาร์มแขน + ศอก/แขนกำยำ</div><div><b>ลำตัว:</b> เสื้อกั๊กสะท้อนแสง 2 แถบ + เนกไท + วิทยุสื่อสารข้างเอว</div><div><b>ขา–เท้า:</b> กางเกงกรมท่า + ข้อเข่า + บู๊ทดำผูกเชือกสูง</div>',
+ '01':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 01A/B + 5 สีหน้า + คอเชื่อมจุดหมุนหู</div><div><b>ลำตัว:</b> เชิ้ตครีม + สายคล้องบัตรแดง + เอวสูงสีเขียวเข้ม (ตัดจากชีตจริง)</div><div><b>แขน:</b> แขนพับครีมต้นฉบับ + ปลายแขนเท็กซ์เจอร์ผิว + นาฬิกาจริง</div><div><b>ขา–เท้า:</b> สแล็คเขียวเข้มจากชีต + ชายขากางเกงคลุมข้อเท้า + โลฟเฟอร์ดำจริง</div>',
+ '02':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 02A/B + 5 สีหน้า + คอเชื่อมจุดหมุนหู</div><div><b>ลำตัว:</b> โปโลเขียวเข้ม + เข็มขัดหัวเงิน + จีบกางเกงกากี (ตัดจากชีตจริง)</div><div><b>แขน:</b> แขนสั้นขลิบครีมต้นฉบับ + ศอกเปลือยไร้รอยตัด + นาฬิกาจริง</div><div><b>ขา–เท้า:</b> ชิโนกากีจากชีต + ชายกางเกงคลุมผ้าใบครีมต้นฉบับ</div>',
+ '05':'<div><b>ศีรษะ–คอ:</b> หัวหมวก รปภ. 05A/B + 5 สีหน้า (ซ่อนใต้หมวกกันน็อกตอนขี่รถ)</div><div><b>ลำตัว:</b> เชิ้ตครีม เนกไท เสื้อกั๊กสะท้อนแสง 2 แถบ + วิทยุ (ตัดจากชีตจริง)</div><div><b>แขน:</b> แขนสั้นอาร์มโล่ต้นฉบับ + แขนเปลือยเท็กซ์เจอร์ผิวกำยำ</div><div><b>ขา–เท้า:</b> กางเกงกรมท่าจากชีต + ชายกางเกงคลุมบู๊ทดำผูกเชือกต้นฉบับ</div>',
  hero:'<div><b>ต้นแบบเดิม:</b> หุ่นคนเสื้อส้ม F3 สำหรับเทียบสัดส่วน กระดูก และจุดสัมผัส</div>'
 }
 
@@ -290,66 +291,79 @@ function continuation(){return $('follow').checked&&R.actions[id].next}
 function duration(){const next=continuation();return R.actions[id].seconds+(next?R.actions[next].seconds:0)}
 function frameAt(t){return R.atTime(id,t,{bike:config,follow:!!continuation()})}
 
-function paint(){
- pose=continuation()?frameAt(u*duration()):R.sample(id,u,{bike:config})
- const flip=$('flip').checked,closeHands=$('hands').checked,closeHead=$('headZoom').checked
- const lineup=$('lineupMode').checked&&!pose.partner&&!closeHands&&!closeHead
- const showBones=$('bones').checked,showProps=$('props').checked,useHelmet=$('helmet').checked
- const view=pose.camera||R.actions[id]
- let scale=view.scale||1,cx=view.center,y=view.ground??524
+ function paint(){
+  pose=continuation()?frameAt(u*duration()):R.sample(id,u,{bike:config})
+  const flip=$('flip').checked,closeHands=$('hands').checked,closeHead=$('headZoom').checked
+  const idleCmp=$('idleCompare').checked&&charId!=='hero'&&!closeHands&&!closeHead
+  const lineup=$('lineupMode').checked&&!pose.partner&&!closeHands&&!closeHead&&!idleCmp
+  const showBones=$('bones').checked,showProps=$('props').checked,useHelmet=$('helmet').checked
+  const view=pose.camera||R.actions[id]
+  let scale=view.scale||1,cx=view.center,y=view.ground??524
 
- if(closeHead){
-  scale=2.55
-  cx=pose.ear.x
-  y=275-scale*(pose.ear.y+36)
- }else if(closeHands){
-  const [a,b]=pose.arm
-  scale=Math.min(4.5,680/(110+Math.abs(a.wrist.x-b.wrist.x)),490/(110+Math.abs(a.wrist.y-b.wrist.y)))
-  cx=0;y=280
-  for(const arm of pose.arm){
-   const ang=arm.hand+Math.PI/2
-   cx+=(arm.wrist.x+16*Math.cos(ang))/2
-   y-=scale*(arm.wrist.y+16*Math.sin(ang))/2
+  if(closeHead){
+   scale=2.55
+   cx=pose.ear.x
+   y=275-scale*(pose.ear.y+36)
+  }else if(closeHands){
+   const [a,b]=pose.arm
+   scale=Math.min(4.5,680/(110+Math.abs(a.wrist.x-b.wrist.x)),490/(110+Math.abs(a.wrist.y-b.wrist.y)))
+   cx=0;y=280
+   for(const arm of pose.arm){
+    const ang=arm.hand+Math.PI/2
+    cx+=(arm.wrist.x+16*Math.cos(ang))/2
+    y-=scale*(arm.wrist.y+16*Math.sin(ang))/2
+   }
   }
- }
 
- ctx.setTransform(2,0,0,2,0,0)
- ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
- ctx.fillStyle='#dee0d4'
- for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<Math.min(560,y);yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
- ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
- ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+  ctx.setTransform(2,0,0,2,0,0)
+  ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
+  ctx.fillStyle='#dee0d4'
+  for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<Math.min(560,y);yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+  ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
+  ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
 
- if(lineup){
-  // Render all 3 preview Character Sheet actors performing the exact same pose side-by-side with clear spacing
-  const k=Math.min(scale*0.60,0.60)
-  const slots=['01','02','05']
-  const xs=[140,400,660]
-  for(let i=0;i<3;i++){
-   const cid=slots[i]
-   const sx=xs[i]+k*(flip?cx:-cx)
-   R.draw(ctx,pose,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
-   ctx.fillStyle='#14343a';ctx.font='bold 14px Thai';ctx.textAlign='center'
-   ctx.fillText(cid+variant+' '+R.characters[cid].name,xs[i],546)
+  if(idleCmp){
+   // Side-by-side 1:1 quality comparison: Original Idle sheet on left, animated Rig on right!
+   const k=Math.min(scale*0.86,0.86)
+   const refH=496*k
+   R.drawCastRef(ctx,charId,110,y-refH,200,refH)
+   ctx.fillStyle='#486360';ctx.font='bold 14px Thai';ctx.textAlign='center'
+   ctx.fillText('ต้นฉบับ Idle ('+charId+'A)',210,546)
+   ctx.strokeStyle='#c8cfc2';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(320,82);ctx.lineTo(320,y);ctx.stroke()
+   const sx=540+k*(flip?cx:-cx)
+   R.draw(ctx,pose,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
+   ctx.fillStyle='#14343a';ctx.fillText('Rig ขยับจริง ('+charId+variant+')',540,546)
+   ctx.textAlign='left'
+  }else if(lineup){
+   // Render all 3 preview Character Sheet actors performing the exact same pose side-by-side with clear spacing
+   const k=Math.min(scale*0.60,0.60)
+   const slots=['01','02','05']
+   const xs=[140,400,660]
+   for(let i=0;i<3;i++){
+    const cid=slots[i]
+    const sx=xs[i]+k*(flip?cx:-cx)
+    R.draw(ctx,pose,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
+    ctx.fillStyle='#14343a';ctx.font='bold 14px Thai';ctx.textAlign='center'
+    ctx.fillText(cid+variant+' '+R.characters[cid].name,xs[i],546)
+   }
+   ctx.textAlign='left'
+  }else{
+   const x=400+scale*(flip?cx:-cx)
+   R.draw(ctx,pose,{x,y,scale,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
   }
-  ctx.textAlign='left'
- }else{
-  const x=400+scale*(flip?cx:-cx)
-  R.draw(ctx,pose,{x,y,scale,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
+
+  // Top-left HUD badge (background fill only in close-up zoom modes)
+  if(closeHead||closeHands){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(10,10,230,64)}
+  ctx.fillStyle='#14343a';ctx.font='bold 18px Thai'
+  const actorTag=lineup?'เทียบ 3 คาแรคเตอร์ (01 / 02 / 05)':idleCmp?'เทียบ Idle 1:1  •  '+charId+variant+' '+R.characters[charId].name:(charId==='hero'?'ต้นแบบ F3':charId+variant+' '+R.characters[charId].name)
+  ctx.fillText(R.actions[pose.id].label,18,32)
+  ctx.font='bold 13px Thai';ctx.fillStyle='#2a5a60'
+  ctx.fillText(actorTag+'  •  '+pose.id,18,54)
+  ctx.fillStyle='#da5429';ctx.fillRect(18,62,40,4)
+
+  $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
+  $('phase').value=Math.round(u*1000)
  }
-
- // Top-left HUD badge (background fill only in close-up zoom modes)
- if(closeHead||closeHands){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(10,10,230,64)}
- ctx.fillStyle='#14343a';ctx.font='bold 18px Thai'
- const actorTag=lineup?'เทียบ 3 คาแรคเตอร์ (01 / 02 / 05)':(charId==='hero'?'ต้นแบบ F3':charId+variant+' '+R.characters[charId].name)
- ctx.fillText(R.actions[pose.id].label,18,32)
- ctx.font='bold 13px Thai';ctx.fillStyle='#2a5a60'
- ctx.fillText(actorTag+'  •  '+pose.id,18,54)
- ctx.fillStyle='#da5429';ctx.fillRect(18,62,40,4)
-
- $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
- $('phase').value=Math.round(u*1000)
-}
 
 function select(name){
  stop();id=name
@@ -418,9 +432,10 @@ $('varA').onclick=()=>{variant='A';$('varA').setAttribute('aria-pressed','true')
 $('varB').onclick=()=>{variant='B';$('varA').setAttribute('aria-pressed','false');$('varB').setAttribute('aria-pressed','true');drawThumbs();drawRefPanel();paint()}
 $('exprSelect').onchange=()=>{expr=$('exprSelect').value;drawRefPanel();paint()}
 $('showRef').onchange=()=>{$('stageWrap').classList.toggle('no-ref',!$('showRef').checked)}
-$('lineupMode').onchange=()=>{if($('lineupMode').checked){$('hands').checked=false;$('headZoom').checked=false}paint()}
-$('headZoom').onchange=()=>{if($('headZoom').checked){$('hands').checked=false;$('lineupMode').checked=false}paint()}
-$('hands').onchange=()=>{if($('hands').checked){$('headZoom').checked=false;$('lineupMode').checked=false}paint()}
+$('idleCompare').onchange=()=>{if($('idleCompare').checked){$('lineupMode').checked=false;$('hands').checked=false;$('headZoom').checked=false}paint()}
+$('lineupMode').onchange=()=>{if($('lineupMode').checked){$('idleCompare').checked=false;$('hands').checked=false;$('headZoom').checked=false}paint()}
+$('headZoom').onchange=()=>{if($('headZoom').checked){$('idleCompare').checked=false;$('hands').checked=false;$('lineupMode').checked=false}paint()}
+$('hands').onchange=()=>{if($('hands').checked){$('idleCompare').checked=false;$('headZoom').checked=false;$('lineupMode').checked=false}paint()}
 
 $('play').onclick=()=>{
  if(live)return stop()
