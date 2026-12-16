@@ -1,9 +1,11 @@
+import {extraFaces} from '../plus/assets.mjs'
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const read=file=>readFileSync(file,'utf8')
 const data=(file,type='image/png')=>'data:'+type+';base64,'+readFileSync(file).toString('base64')
 const src={
+  plus:['C01-05','C06-10'].map(extraFaces),
   artwork:[data('C01-05.png'),data('C06-10.png')],
   anchors:JSON.parse(read('anchors.json')),
   platform:data('../../../motion_15/platform.png'),

@@ -34,6 +34,11 @@ footer{margin-top:22px;font-size:14px}pre{white-space:pre-wrap}summary{cursor:po
 body{font-size:14px;padding-top:13px}h2{font-size:17px}
 button,select{font-size:14px;padding:6px 8px;max-width:100%}#faces button{font-size:11px;padding:2px}
 .row{gap:5px}#angle{width:100%;flex:auto}}
+#faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#faces button{display:flex;align-items:center;gap:8px;padding:4px;text-align:left;line-height:1.35}
+#faces canvas{width:44%;max-width:96px;margin:0}
+@media(max-width:680px){#faces button{display:block;text-align:center;font-size:12px;padding:3px 1px}
+#faces canvas{width:100%;max-width:100%;margin:0 auto 3px}#faces{gap:4px}}
 </style>
 <small>WHAT IF THAILAND &nbsp; / &nbsp; F3 &nbsp; + &nbsp; ASOK</small>
 <h1>ตัวประกอบบนชานชาลา</h1>
@@ -51,13 +56,14 @@ button,select{font-size:14px;padding:6px 8px;max-width:100%}#faces button{font-s
 <input id="angle" type="range" min="0" max="12" value="0"></div>
 <div class="row"><button id="full" class="primary">↓ เต็มตัว</button><button id="head">↓ หัวล้วน</button>
 <button id="layer">↓ เลเยอร์หัว</button><button id="base">↓ ตัวเปล่า</button></div>
+<div class="row"><button id="more">↓ ตาราง 4 อารมณ์ใหม่</button></div>
 <p>วางเลเยอร์หัวทับตัวเปล่าเลขชุดเดียวกันที่มุมซ้ายบน ขนาด 400 × 1080</p>
 </section>
 </div>
 <hr>
 <h2>ลองจัดฉากฝูงชน</h2>
 <p id="crew"></p>
-<div class="row"><button id="next" hidden>สลับกลุ่ม</button><button id="mix">สุ่มสีหน้า</button><button id="reset">คืนค่าเริ่มต้นทั้งฉาก</button>
+<div class="row"><button id="next" hidden>สลับกลุ่ม</button><button id="mix">สุ่มฉากวุ่นวาย</button><button id="mixMore">สุ่ม 4 อารมณ์ใหม่</button><button id="reset">คืนค่าเริ่มต้นทั้งฉาก</button>
 <label><input type="checkbox" id="vertical"> แนวตั้ง 9∶16</label></div>
 <div id="preview"></div>
 <div class="row"><button id="scene" class="primary">↓ พร้อมฉาก</button><button id="cutout">↓ ฝูงชนพื้นใส</button></div>

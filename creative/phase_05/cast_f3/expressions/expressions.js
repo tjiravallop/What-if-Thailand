@@ -15,7 +15,7 @@ function sheet(v,withBody=false){
   text('WHAT IF THAILAND',44,68,'900 44px Arial','#fff3d8')
   text('F3   /   ASOK     •     EXPRESSION LIBRARY',46,99,'bold 18px Arial','#67d8ca')
   text('0'+(group+1)+v.toUpperCase()+'   /   '+sets[group].title,1555,80,'bold 40px Thai','#fff3d8','right')
-  names.forEach((name,j)=>text(name,303+j*277,171,'bold 33px Thai','#72dfce','center'))
+  names.slice(0,5).forEach((name,j)=>text(name,303+j*277,171,'bold 33px Thai','#72dfce','center'))
   people.forEach((person,i)=>{
     const y=198+i*300
     text(idFor(i,v),88,y+164,'bold 43px Arial','#ffab64','center')
@@ -32,6 +32,11 @@ function sheet(v,withBody=false){
     }
   })
   return cv
+}
+
+function extraCatalog(v){
+  return plusSheet(people.map((_,i)=>idFor(i,v)),(i,r)=>render(i,v,r,'head'),
+    sets[group].title+'   /   '+idFor(0,v)+' – '+idFor(4,v))
 }
 
 let index=0,variant='a',row=0
@@ -64,7 +69,7 @@ function choose(i,v){
 async function start(){
   const [,body,a,b]=await Promise.all([document.fonts.load('bold 36px Thai'),loadImage(atlas.body),loadImage(atlas.a.image),loadImage(atlas.b.image)])
   bodyArt=body
-  heads={a:splitAtlas(a,atlas.a.frames),b:splitAtlas(b,atlas.b.frames)}
+  heads={a:await loadFaces(a,atlas.a.frames,atlas.a.plus),b:await loadFaces(b,atlas.b.frames,atlas.b.plus)}
   for(const v of ['a','b'])people.forEach((p,i)=>{
     const btn=document.createElement('button')
     btn.textContent=idFor(i,v);btn.title=p.label
@@ -80,6 +85,7 @@ async function start(){
       save(picture(type),'F3_'+id+'_'+keys[row]+'_'+type+(angle()?'_'+angle()+'deg':''))
     }
   }
+  el('more').onclick=()=>save(extraCatalog(variant),'F3_0'+(group+1)+variant.toUpperCase()+'_plus')
   el('sheet').onclick=()=>save(sheet(variant),'F3_0'+(group+1)+variant.toUpperCase()+'_faces')
   el('title').textContent='0'+(group+1)+'  /  '+sets[group].title
   choose(0,'a')

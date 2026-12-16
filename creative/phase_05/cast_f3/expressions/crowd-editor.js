@@ -63,7 +63,7 @@ function catalog(start){
   c.textAlign='right';c.font='bold 38px Thai';c.fillStyle='#fff3d8'
   c.fillText((src.title||'ตัวประกอบ')+'   /   '+code(start)+' – '+code(start+4),1550,77)
   c.textAlign='center';c.font='bold 32px Thai';c.fillStyle='#67d8ca'
-  names.forEach((s,j)=>c.fillText(s,303+j*277,171))
+  names.slice(0,5).forEach((s,j)=>c.fillText(s,303+j*277,171))
   for(let i=start;i<start+5;i++){
     const y=198+(i-start)*300
     c.fillStyle='#ffab64';c.font='bold 43px Arial';c.fillText(code(i),85,y+154)
@@ -74,6 +74,12 @@ function catalog(start){
     }
   }
   return cv
+}
+
+function extraCatalog(start){
+  return plusSheet(looks.slice(start,start+5).map((_,i)=>code(i+start)),
+    (i,r)=>actor(i+start,'head',{r,b:i+start,a:0}),
+    (src.title||'ตัวประกอบ')+'   /   '+code(start)+' – '+code(start+4))
 }
 
 function redrawScene(){
@@ -109,7 +115,7 @@ function choose(i){
 async function start(){
   await document.fonts.load('bold 32px Thai')
   const images=await Promise.all(src.artwork.map(loadImage))
-  heads=images.map((img,j)=>splitAtlas(img,src.anchors[j]))
+  heads=await Promise.all(images.map((img,j)=>loadFaces(img,src.anchors[j],src.plus[j])))
   platform=await loadImage(src.platform)
   bases=await buildBases()
   looks.forEach((look,i)=>{
@@ -120,11 +126,16 @@ async function start(){
   el('outfit').onchange=e=>{state[active].b=Number(e.target.value);refresh()}
   el('angle').oninput=e=>{state[active].a=e.target.valueAsNumber;refresh()}
   el('vertical').onchange=redrawScene
-  el('mix').onclick=()=>{
-    const choices=[0,0,0,1,2,2,2,3,4,4]
+  el('more').onclick=()=>{
+    const start=Math.floor(active/5)*5
+    save(extraCatalog(start),'F3_'+code(start)+'-'+code(start+4)+'_plus')
+  }
+  function mix(choices){
     for(const i of groups[groupIndex()])state[i].r=choices.splice(Math.floor(Math.random()*choices.length),1)[0]
     refresh()
   }
+  el('mix').onclick=()=>mix([0,0,0,1,2,2,2,3,4,4])
+  el('mixMore').onclick=()=>mix([5,5,6,6,6,6,7,7,7,8])
   if(groups.length>1){
     el('next').hidden=false
     el('next').onclick=()=>choose(groups[(groupIndex()+1)%groups.length][0])

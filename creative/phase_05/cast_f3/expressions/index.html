@@ -32,6 +32,11 @@ hr{border:0;border-top:1px solid #365153;margin:20px 0}
 #reset{padding:3px 11px;font-size:14px}
 footer{font-size:14px;margin-top:26px}pre{white-space:pre-wrap}
 @media(max-width:790px){#people{grid-template-columns:repeat(5,minmax(0,1fr))}#detail{grid-template-columns:1fr}#portrait canvas{max-height:220px}#pose{align-self:start}#work{grid-template-columns:minmax(0,26fr) minmax(0,74fr)}#faces{gap:3px}#faces button{padding:2px 1px 4px}h2{font-size:20px}#faces{margin:10px 0}body{font-size:15px}.tools{gap:5px}button{padding:7px;font-size:14px}}
+#faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#faces button{display:flex;align-items:center;gap:8px;padding:4px;text-align:left;line-height:1.35}
+#faces canvas{width:44%;max-width:96px;margin:0}
+@media(max-width:680px){#faces button{display:block;text-align:center;font-size:12px;padding:3px 1px}
+#faces canvas{width:100%;max-width:100%;margin:0 auto 3px}#faces{gap:4px}}
 </style>
 <header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3</div>
 <h1>คลังสีหน้าตัวละคร</h1></div><h2 id="title"></h2></header>
@@ -41,7 +46,7 @@ footer{font-size:14px;margin-top:26px}pre{white-space:pre-wrap}
 <div id="work">
 <div id="pose" aria-label="ภาพเต็มตัว"></div>
 <section>
-<div class="row"><h2 id="name"></h2><small>ASOK &nbsp; / &nbsp; 05</small></div>
+<div class="row"><h2 id="name"></h2><small>ASOK &nbsp; / &nbsp; 09</small></div>
 <div id="faces" aria-label="เลือกสีหน้า"></div>
 <div id="detail">
 <div id="portrait" aria-label="ภาพเฉพาะหัว"></div>
@@ -53,7 +58,7 @@ footer{font-size:14px;margin-top:26px}pre{white-space:pre-wrap}
 <div class="tools"><button id="layer">↓ เลเยอร์หัว</button><button id="base">↓ ตัวเปล่า</button></div>
 </div></div>
 <hr>
-<div class="tools"><button id="sheet">↓ ตาราง 25 สีหน้า</button></div>
+<div class="tools"><button id="sheet">↓ 5 อารมณ์เดิม</button><button id="more">↓ 4 อารมณ์ใหม่</button></div>
 </section>
 </div>
 <footer>

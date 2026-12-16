@@ -1,3 +1,4 @@
+import {extraFaces} from './plus/assets.mjs'
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -14,7 +15,7 @@ for(const n of groups){
  const atlas={group:n-1,body:png('../lineup-'+(n===1?'':id+'-')+'a.png')}
  for(const variant of ['a','b']){
   const file=id+variant
-  atlas[variant]={image:png(file+'.png'),frames:JSON.parse(read('anchors.json'))[file]}
+  atlas[variant]={plus:extraFaces(file),image:png(file+'.png'),frames:JSON.parse(read('anchors.json'))[file]}
  }
  writeFileSync('output/F3_Expressions_'+id+'.html',template.replace('/* DATA */',()=>JSON.stringify(atlas)))
 }

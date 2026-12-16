@@ -1,3 +1,4 @@
+import {extraFaces} from '../plus/assets.mjs'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -6,6 +7,7 @@ const data=(file,type='image/png')=>'data:'+type+';base64,'+readFileSync(file).t
 const sheets=[1,2,3,4]
 const src={
   title:'นักท่องเที่ยว',rearX:1190,
+  plus:sheets.map(i=>extraFaces('face'+i)),
   artwork:sheets.map(i=>data('face'+i+'.png')),
   bodies:sheets.map(i=>data('wear'+i+'.png')),
   ...JSON.parse(read('anchors.json')),
