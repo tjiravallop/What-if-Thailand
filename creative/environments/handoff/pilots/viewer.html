@@ -1,0 +1,28 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>อโศก • F3 Motion Study</title>
+<style>
+@font-face{font-family:F3;src:url(data:font/ttf;base64,FONTDATA);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#0d1822;color:#ffedcb;font:16px F3,sans-serif}
+main{display:flex;align-items:center;justify-content:center;gap:4vw;min-height:100svh;padding:18px}
+canvas{height:min(92svh,155vw);max-width:100%;box-shadow:0 16px 56px #040911;background:#1b303f}
+section{max-width:390px}h1{margin:5px 0 16px;line-height:1.2;font-size:36px}
+small{color:#60d5c4;letter-spacing:.12em}p{color:#b4c8cd;font-size:14px;margin:12px 0}
+button{border:1px solid #355165;border-radius:7px;color:#e8eeee;background:#1b3142;cursor:pointer;padding:10px 7px;font:inherit}
+button:hover{border-color:#f6b757}button[aria-pressed=true],#play{color:#132333;background:#ffb045}
+nav,.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.controls{grid-template-columns:1fr 2fr 1fr}
+input{accent-color:#ffad42}#bar{width:100%;margin:8px 0 14px}output{display:block;text-align:center;font:15px monospace;margin-top:17px}
+aside{display:flex;justify-content:space-between;margin:18px 0 0}label{cursor:pointer}
+@media(max-width:730px){main{flex-direction:column;gap:12px;padding:9px}canvas{height:min(48svh,135vw)}
+section{width:100%}h1,p{display:none}small{display:block;text-align:center;margin-bottom:6px}button{padding:5px 3px}aside{margin-top:10px}output{margin-top:10px}}
+</style>
+<main><canvas id="shot" width="1080" height="1920"></canvas><section>
+<small>F3　 /　 ASOK　 •　 MOTION 01</small>
+<h1>อโศกช่วงเย็น</h1>
+<nav><button>T15　วิ่งไปขวา →</button><button>T15　← วิ่งไปซ้าย</button><button>T17　ตามหลัง</button><button>ในตู้ → ชานชาลา</button><button>T15　มุมบันได</button><button>T17　ภาพนิ่ง</button></nav>
+<output id="count"></output><input aria-label="เฟรม" id="bar" type="range" value="0">
+<div class="controls"><button id="prev">−1</button><button id="play">▶ เล่น</button><button id="next">+1</button></div>
+<aside><label><input id="far" type="checkbox" checked>ฉากหลัง</label><label><input id="mid" type="checkbox" checked>ชั้นกลาง</label><label><input id="person" type="checkbox" checked>คน</label><label><input id="near" type="checkbox" checked>ชั้นหน้า</label></aside>
+<p>ภาพร่างสำหรับตรวจการเคลื่อนไหว　·　24 fps<br>เลื่อนแถบหรือกดลูกศรซ้ายและขวาเพื่อดูทีละเฟรม</p>
+</section></main>
+<script>/*SOURCES*/</script></html>
