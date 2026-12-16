@@ -1,0 +1,16 @@
+T12 v05 — Vehicle Library integration — DRAFT ONLY / READY FOR VISUAL REVIEW
+Scope: T12 only. User-approved background and character scales from v04 retained; no new scene generation.
+
+PRODUCTION
+- Imported all 36 individual RGBA PNG masters from F3_Vehicle_Library_v02; includes 24 front-left three-quarter variants and 12 elevated-front variants. Source metadata preserved in props/manifest.json. All 36 are instantiated and at least partly visible in the center crop across five alternative presets, not simultaneously.
+- Mixed default: 17 placements; public transport: 14; EV/premium: 18; EV variants: 18; EV alternate: 18. Larger buses require skipping adjacent slots. Some vehicles intentionally crop off-frame; a single preset is active at any time.
+- Higher frontal views used in center/right lanes, three-quarter views in left lane with modest vertical shear to align direction. Size based on previous road-plane widths plus approximate vehicle-class factors (bus ~1.34–1.38x, tuk-tuk ~0.68x, van ~1.10x). No claim of measured real vehicle dimensions or precise 3D reprojection. Class-dependent heights and separate soft contact shadows on instances. Original PNG masters unchanged; no traffic baked into far/mid/near.
+- Canonical traffic_optional.png and props entries point to mixed default; all alternate instances and source links in manifest. Review HTML embeds five traffic composites and supports selection, toggle and scale QA. Composites for review; production engine should use individual instances for animation.
+
+QC
+- Byte equality of far/mid/near to v04, character marks (81/165/244 px), parallax travel: PASS.
+- 36 library masters have actual alpha=0, each used across presets; instance PNG dimensions match manifest; all 36 intersect center crop with nonzero alpha in at least one preset. This is a file/visibility test, not model accuracy certification.
+- Visually inspected traffic preset board and mixed center composite. Three-quarter cars still have lower camera elevation than the elevated-front sprites; affine alignment cannot recreate missing roof geometry. In particular left-lane cars may look flatter or angled differently. Some vehicles retain generated manufacturer-like badges and plate text; model/year/livery fidelity not verified. Vehicle library is still a partial inventory, not the full concept catalog.
+- Chromium test: see BROWSER_QA.txt. All five presets render distinct frames; pan and three hero scales, toggles, 390px mobile layout and export passed. file:// not tested (environment restriction).
+- Unmodified original validator: FIX — check photo date separately. Historical reference and rights gate remain unchanged; no 2026 reference verification done in this prop-only revision.
+- Visual approval pending; not Production Ready.

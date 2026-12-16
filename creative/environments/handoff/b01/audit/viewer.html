@@ -1,0 +1,64 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>F3 · ตรวจฉากกรุงเทพ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;background:#10191e;color:#edf3f1;max-width:1060px;font:16px/1.6 system-ui,sans-serif}small,a,.tag{color:#79d6cf}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(22px,4vw,32px)}h2{font-size:22px}nav,.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}button,select{background:#243740;border:1px solid #43545c;border-radius:7px;color:white;cursor:pointer;font:inherit;padding:5px 12px}button.on{background:#93ded2;color:#10232d;font-weight:bold}button:hover{border-color:#93ded2}main{display:grid;grid-template-columns:min(40%,40vh) 1fr;gap:24px;align-items:start}aside{position:sticky;top:10px}canvas,img{width:100%;display:block;border-radius:10px}canvas{background:#253139}section,.pad{background:#1a282e;padding:16px;border-radius:12px;margin-top:12px}input{accent-color:#7addce}input[type=range]{width:100%;margin:0;cursor:pointer}label{display:inline-flex;gap:5px;align-items:center}b{color:#ffbf83}details{margin-top:12px}summary{cursor:pointer}a{display:block;font-size:14px}#read{color:#bbd6d6;font-size:14px}#links{overflow-wrap:anywhere}#note{border-left:3px solid #ffbf83;padding-left:14px}#spot{color:#ffcb94}article{min-width:0}.slider{display:grid;grid-template-columns:80px 1fr;align-items:center}.pad{margin:0 0 12px}.pad button{font-size:14px}footer{color:#abc2c5;margin:20px 0;font-size:14px}
+@media(max-width:680px){body{padding:12px;font-size:15px}main{display:block}aside{position:static}canvas{max-width:26vh;margin:auto}button,select{padding:5px 9px}nav{justify-content:center}.pad{margin:10px 0}h2{font-size:19px}.bar{gap:6px}h1{margin-bottom:2px}}
+</style><small>WHAT IF THAILAND　 /　 F3　 +　 B01</small><h1>ตรวจฉากกรุงเทพ · T09–T13</h1>
+<div>5 ฉากสำหรับทดลองตัดต่อ　<b>รอแก้ก่อนใช้จริงทั้ง 5 ฉาก</b></div><nav></nav>
+<main><aside><canvas width="1080" height="1920"></canvas></aside><article>
+<div class="pad"><div id="read"></div>
+<div class="bar"><select id="depth" aria-label="ระยะ"><option value="-1">ซ่อนคน</option><option value="0">ไกล</option><option value="1" selected>กลาง</option><option value="2">ใกล้</option></select><select aria-label="ส่วนเสริม" id="extra"></select><label><input type=checkbox id=mid checked>กลาง</label><label><input type=checkbox id=near checked>หน้า</label></div>
+<div class="slider">แพนกล้อง<input type=range min=-100 max=100 value=0 id=pan aria-label="แพน"></div>
+<div class="slider">ตำแหน่ง X<input type=range min=0 max=1080 id=x aria-label="ตำแหน่งคน"></div>
+<div class=bar><button id=spot>ดูจุดเสี่ยง</button><button id=reset>คืนค่าเดิม</button><label><input type=checkbox id=guide>แสดงแนวเดิน</label></div>
+<small id=hint></small></div>
+<h2 id=title></h2><div class=tag id=tag></div><p id=note></p><p id=fix></p><b>ภาพจริงที่ใช้ตรวจ</b><p id=ref></p><div id=links></div></article></main>
+<section><h3>คลังรถ · 36 ภาพ</h3><p>24 มุมเฉียงและ 12 มุมสูงด้านหน้า รถสาธารณะ 6 คันแถวล่างตรงกับชุดแยกเมื่อเอาขอบใสออก ใช้ v02 เป็นชุดหลัก มีสีและแบบย่อยของรุ่นเดียวกัน</p>
+<details><summary>ดูรถครบ 6 แถว</summary><img id=cars alt="รถจากคลัง v02"></details>
+<details><summary>หลักฐานการประกอบ T12</summary><p>ภาพหลักตรงคลังรถ 36/36 ไฟล์ วางรถรวม 85 ตำแหน่งใน 5 ชุด ประกอบซ้ำได้ตรง PNG รวมทุกพิกเซล ชุดละ 17 / 14 / 18 / 18 / 18 ตำแหน่ง รถหมายเลข 17 อยู่นอกเฟรมกลางทุกชุดเมื่อนับเฉพาะเนื้อรถ alpha มากกว่า 128 ภาพชุด mixed ตรงกับ traffic_optional</p></details></section>
+<footer>ตรวจจาก 9 ZIP รวม T12 ที่แยก 3 ส่วน · 15 เลเยอร์หลัก 1600×1920 · หน้าตรวจใช้ภาพจากไฟล์จริง พิกัดเท้าในกรอบ 1080×1920 สเกลคน 170 ซม. โดยประมาณ การลาก X อาจพ้นแนวเดิน คำสั่งดูจุดเสี่ยงใช้ทดสอบเท่านั้น ไม่มีการแก้ต้นฉบับ · ลิงก์แหล่งอ้างอิงต้องใช้อินเทอร์เน็ต</footer>
+<script>
+const d=/*JSON*/,g=id=>document.getElementById(id),c=document.querySelector('canvas').getContext('2d'),nav=document.querySelector('nav'),load=async src=>{const a=new Image();a.src=src;await a.decode();return a}
+let j,s,frames=[],hero,token=0,boxes=false
+g('cars').src=d.cars
+function draw(){
+ if(!frames.length)return
+ const p=+g('pan').value/100,z=+g('depth').value,q=+g('extra').value,x=+g('x').value,dx=-p*s.travel[0]
+ const layer=(k,t)=>c.drawImage(frames[k],-260-p*t,0)
+ layer(0,s.travel[0]);if(q>=0)layer(3+q,s.travel[0])
+ if(g('mid').checked)layer(1,s.travel[1])
+ let detail='ซ่อนคน'
+ if(z>=0){
+ const [y,orig,h,l,r]=s.marks[z],a=h/1003
+ c.drawImage(hero,x+dx-405*a,y-1620*a,1080*a,1920*a)
+ if(g('guide').checked){c.fillStyle='#69fff3';c.fillRect(l+dx,y,r-l,5)}
+ detail='เท้า '+x+' / '+y+'　สูง '+h+' px　ช่วง X '+l+'–'+r+(x<l||x>r?' • นอกช่วง':'')
+ }
+ if(g('near').checked)layer(2,s.travel[2])
+ if(boxes&&s.boxes&&q>=0){c.lineWidth=4;c.strokeStyle='#ffbf60';for(const [u,v,w,h] of s.boxes[q])c.strokeRect(u-260+dx,v,w,h)}
+ g('read').textContent=detail;g('x').disabled=z<0
+}
+function reset(){boxes=false;g('guide').checked=false;g('pan').value=0;g('depth').value=1;g('x').value=s.marks[1][1];g('mid').checked=g('near').checked=true;g('extra').value=j===3?0:-1;g('hint').textContent='';draw()}
+async function choose(i){
+ const stamp=++token;j=i;s=d.scenes[j];frames=[];c.clearRect(0,0,1080,1920)
+ Array.from(nav.children).forEach((b,k)=>b.className=k===j?'on':'')
+ g('title').textContent=s.id+' v0'+s.version+' · '+s.name
+ for(const [id,k] of [['tag','label'],['note','issue'],['fix','fix'],['ref','ref']])g(id).textContent=s[k]
+ g('links').replaceChildren(...s.sources.map(r=>{let a=document.createElement('a');a.href=r.page;a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.photoDate+' · '+r.author+' · '+r.license+' ↗';return a}))
+ g('extra').hidden=!s.extra.length;g('extra').replaceChildren(new Option('ไม่มี'+(j===2?'เรือ':'รถ'),-1),...s.options.map((n,k)=>new Option(n,k)))
+ g('spot').textContent=['ลองหลบเสา','ดูขอบทางเดิน','ดูใต้โป๊ะ','ชี้รถมุมเฉียง','เทียบฉากเปล่า'][j]
+ g('read').textContent='กำลังอ่านภาพ…';reset()
+ const pics=await Promise.all([...s.layers,...s.extra,d.hero].map(load));if(stamp!==token)return
+ hero=pics.pop();frames=pics;draw()
+}
+g('spot').onclick=()=>{reset()
+ if(j===0)g('x').value=710
+ if(j===1){g('depth').value=0;g('x').value=870;g('guide').checked=true}
+ if(j===2){g('extra').value=0;g('depth').value=-1}
+ if(j===3){boxes=true;g('depth').value=-1}
+ if(j===4){g('mid').checked=false;g('near').checked=false}
+ g('hint').textContent=['ตัวอย่าง X=710 ลองคืนค่าเดิมเพื่อเปรียบเทียบ','ดูปลายแนวเดินด้านรถเขียว ลองเลื่อนไปทางซ้าย','ดูขอบเหลี่ยมใต้พื้นโป๊ะที่บังสีข้างเรือ','กรอบสีส้มคือมุมเฉียง ลองสลับชุดรถ','เปิดชั้นกลางและหน้าเพื่อเทียบกับภาพฐาน'][j];draw()}
+g('reset').onclick=reset
+for(const k of ['x','pan','extra','mid','near','guide'])g(k).oninput=draw
+g('depth').onchange=()=>{const z=+g('depth').value;if(z>=0)g('x').value=s.marks[z][1];draw()}
+d.scenes.forEach((a,i)=>{let b=document.createElement('button');b.textContent=a.id;b.onclick=()=>choose(i);nav.append(b)});choose(0)
+</script></html>
