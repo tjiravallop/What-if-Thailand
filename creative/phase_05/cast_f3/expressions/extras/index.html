@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>F3 • ตัวประกอบอโศก</title>
+<style>
+@font-face{font-family:Thai;src:url(FONT_URL)}
+*{box-sizing:border-box}
+body{margin:auto;padding:24px clamp(12px,4vw,48px);max-width:1240px;font:17px Thai,sans-serif;color:#fff2d5;background:#0d2025}
+p,h1,h2{margin:.25em 0}h1{font-size:clamp(26px,4vw,38px)}h2{font-size:21px}
+p,summary{color:#aac5c6}small{font:700 14px Arial;letter-spacing:2px;color:#77ded3}
+button,select{font:700 16px Thai;padding:7px 12px;color:inherit;border-radius:6px;background:#1a343b;border:1px solid #44646a;cursor:pointer}
+button:hover{border-color:#81f0e4}button[aria-pressed=true],.primary{color:#12282e;background:#7ae2d5;border-color:transparent}
+canvas{display:block;width:100%;height:auto}
+#people,#faces{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:14px 0}
+#people button,#faces button{padding:3px 3px 6px}
+#people button{font:700 15px Arial}
+#people canvas,#faces canvas,#pose{background:#f6e6ca;border-radius:4px}
+#people canvas,#faces canvas{margin-bottom:5px}
+#work{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,79fr);gap:clamp(10px,3vw,32px)}
+#pose{align-self:start}
+#faces{grid-template-columns:repeat(5,minmax(0,1fr))}
+#faces canvas{max-height:150px;object-fit:contain}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#name,output{color:#ffb467}input{accent-color:#7ae2d5}
+#angle{flex:1;min-width:60px}
+hr{margin:20px 0;border:0;border-top:1px solid #335158}
+#preview canvas{max-height:680px;object-fit:contain}
+#preview{background:#09171c}
+footer{margin-top:22px;font-size:14px}pre{white-space:pre-wrap}summary{cursor:pointer}
+@media(max-width:720px){
+#people{grid-template-columns:repeat(5,minmax(0,1fr))}#faces,#people{gap:4px}
+#work{grid-template-columns:minmax(0,26fr) minmax(0,74fr)}
+body{font-size:14px;padding-top:13px}h2{font-size:17px}
+button,select{font-size:14px;padding:6px 8px;max-width:100%}#faces button{font-size:11px;padding:2px}
+.row{gap:5px}#angle{width:100%;flex:auto}}
+#faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#faces button{display:flex;align-items:center;gap:8px;padding:4px;text-align:left;line-height:1.35}
+#faces canvas{width:44%;max-width:96px;margin:0}
+@media(max-width:680px){#faces button{display:block;text-align:center;font-size:12px;padding:3px 1px}
+#faces canvas{width:100%;max-width:100%;margin:0 auto 3px}#faces{gap:4px}}
+</style>
+<small>WHAT IF THAILAND &nbsp; / &nbsp; F3 &nbsp; + &nbsp; ASOK</small>
+<h1>ตัวประกอบบนชานชาลา</h1>
+<p id="loading">กำลังเปิดภาพตัวละคร…</p>
+<main id="editor" hidden>
+<p>เลือกคนเพื่อเปลี่ยนชุดและสีหน้า ภาพฝูงชนด้านล่างจะเปลี่ยนตาม</p>
+<div id="people" aria-label="เลือกตัวละคร"></div>
+<div id="work">
+<div id="pose"></div>
+<section>
+<h2 id="name"></h2>
+<div class="row"><label for="outfit">ชุด</label><select id="outfit"></select></div>
+<div id="faces" aria-label="สีหน้า"></div>
+<div class="row"><label for="angle">ก้มคางเพิ่ม <output id="degree"></output></label>
+<input id="angle" type="range" min="0" max="12" value="0"></div>
+<div class="row"><button id="full" class="primary">↓ เต็มตัว</button><button id="head">↓ หัวล้วน</button>
+<button id="layer">↓ เลเยอร์หัว</button><button id="base">↓ ตัวเปล่า</button></div>
+<div class="row"><button id="more">↓ ตาราง 4 อารมณ์ใหม่</button></div>
+<p>วางเลเยอร์หัวทับตัวเปล่าเลขชุดเดียวกันที่มุมซ้ายบน ขนาด 400 × 1080</p>
+</section>
+</div>
+<hr>
+<h2>ลองจัดฉากฝูงชน</h2>
+<p id="crew"></p>
+<div class="row"><button id="next" hidden>สลับกลุ่ม</button><button id="mix">สุ่มฉากวุ่นวาย</button><button id="mixMore">สุ่ม 4 อารมณ์ใหม่</button><button id="reset">คืนค่าเริ่มต้นทั้งฉาก</button>
+<label><input type="checkbox" id="vertical"> แนวตั้ง 9∶16</label></div>
+<div id="preview"></div>
+<div class="row"><button id="scene" class="primary">↓ พร้อมฉาก</button><button id="cutout">↓ ฝูงชนพื้นใส</button></div>
+<footer>
+<p>ฉากนี้ใช้ภาพนิ่งทั้ง 10 คน แบ่งระยะและสลับทิศทางตามตำแหน่ง รูปตัวละครเดี่ยวหันขวาเสมอ การเลือกจะอยู่จนกว่าจะโหลดหน้าใหม่</p>
+<details><summary>Font license · Noto Sans Thai</summary><pre>FONT_LICENSE</pre></details>
+</footer>
+</main>
+<script>
+const src=/* SOURCE */
+/* SCRIPT */
+</script></html>

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="th"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F3 • อโศก — ทดลองสลับหัว</title>
+<link rel="icon" href="data:,">
+<title>F3 • อโศก — คนและผู้ติดเชื้อ</title>
 <style>
 @font-face{font-family:Thai;src:url(../f3_v3/art/Thai.ttf)}
 *{box-sizing:border-box}
@@ -32,26 +33,51 @@ canvas{display:block;max-width:100%;height:auto}
 footer{font-size:14px;color:#b1c2bb;margin:20px 0}
 @media(max-width:880px){#cards{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:580px){#cards{grid-template-columns:repeat(2,1fr)}button{font-size:14px;padding:8px 11px}.tools{justify-content:flex-start}article:last-child{grid-column:1/3;width:calc(50% - 5px);justify-self:center}}
+#stage{border-top:1px solid #395254;margin-top:22px;padding-top:12px}
+#crowd{margin:auto;max-height:80vh;width:auto;max-width:100%;object-fit:contain}
+#castlist{font-size:14px;color:#8acbc3;margin:10px auto;text-align:center}
+#exportScene{color:#102426;background:#6be3d3}
+#mix{justify-content:center;margin:0 auto 15px}
+#allZ[aria-pressed=true],#outbreak[aria-pressed=true],.btns button:last-child[aria-pressed=true]{background:#ffb762;border-color:#ffb762}
+.btns canvas{min-width:0}
+@media(max-width:580px){.btns{gap:3px;padding:4px}.btns button{padding:3px;font-size:13px}}
+.pitch{font-size:14px;color:#fff1ca;display:grid;padding:3px 12px;gap:4px}
+.pitch[hidden]{display:none}
+.pitch input{width:100%;accent-color:#6be3d3;margin:0}
 </style>
 <main>
-<header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3 CAST &nbsp; 01 + 02</div>
-<h1>อโศก • 10 ชุด 20 ลุค</h1></div><small>18.00 &nbsp; / &nbsp; BANGKOK</small></header>
-<p>แตะตัวละครหรือเลือกหัว A และ B ใต้ภาพเพื่อสลับหน้า ชุดและท่ายืนจะคงเดิม</p>
+<header><div><div class="brand">WHAT IF THAILAND &nbsp; / &nbsp; F3 CAST &nbsp; 01 – 06</div>
+<h1>อโศก • คน 60 ลุคและซอมบี้ 30 แบบ</h1></div><small>18.00 &nbsp; / &nbsp; BANGKOK</small></header>
+<p>แตะภาพเพื่อสลับคนกับซอมบี้ เลือกหัว B เพื่อปรับคางลงได้ 0–12° จากมุมเดิม หรือเลือก Z เพื่อดูท่าติดเชื้อของชุด A</p>
 <div class="pair" id="sets" aria-label="เลือกชุดตัวละคร"></div>
-<div class="tools"><div class="pair"><button id="allA">ทั้งหมด A</button><button id="allB">ทั้งหมด B</button></div>
-<div class="pair"><button id="allLooks" disabled>บันทึก 20 ลุค ↓ PNG</button><button id="save" disabled>บันทึก 5 คนนี้ ↓ PNG</button></div></div>
-<div id="cards"></div>
-<footer>F3 • 01–10 &nbsp; • &nbsp; หัวสำรองจับคู่ตามขนาดคอของแต่ละคน &nbsp; • &nbsp; เลือก PNG ใต้การ์ดเพื่อเก็บตัวละครพื้นหลังโปร่งใส</footer>
+<div class="tools"><div class="pair"><button id="allA">ทั้งหมด A</button><button id="allB">ทั้งหมด B</button><button id="allZ">ทั้งหมด Z</button></div>
+<div class="pair"><button id="allLooks" disabled>คน 60 ลุค ↓ PNG</button><button id="pairs" disabled>เทียบ A กับ Z ↓ PNG</button><button id="save" disabled>บันทึก 5 คนนี้ ↓ PNG</button></div></div>
+<div id="cards"><p>กำลังโหลดภาพตัวละคร…</p></div>
+<footer>F3 • 01–30 &nbsp; • &nbsp; หัว A และ B ใช้ท่าเดียวกัน ส่วน Z เปลี่ยนทั้งตัว &nbsp; • &nbsp; เลือก PNG ใต้การ์ดเพื่อเก็บตัวละครพื้นหลังโปร่งใส</footer>
+<section id="stage">
+<div class="tools"><div><small>ASOK &nbsp; / &nbsp; 18.00</small><h2>ทดสอบฝูงชนบนชานชาลา</h2></div>
+<div class="pair"><button id="portrait" aria-pressed="true">แนวตั้ง 9:16</button>
+<button id="wide" aria-pressed="false">แนวนอน 16:9</button>
+<button id="exportScene">บันทึกฉาก ↓ PNG</button></div></div>
+<p>เลือกสัดส่วนฝูงชนทั้งฉาก หรือเลือกทีละคนจากการ์ดด้านบนตามรหัสใต้ภาพ</p>
+<div id="mix" class="pair"><button id="human">คนล้วน</button><button id="mixed">เริ่มระบาด</button><button id="outbreak">ติดเชื้อทั้งหมด</button></div>
+<canvas id="crowd" aria-label="ภาพทดลองจัดตัวละครที่สถานีอโศก"></canvas>
+<div id="castlist"></div>
+</section>
 </main>
 <script src="cast.js"></script>
+<script src="infected.js"></script>
+<script src="crowd.js"></script>
 <script>
 const art=sets.map(set=>{
   const a=new Image(),b=new Image()
   a.src=set.a;b.src=set.b
   return {a,b}
 })
-let active=1
-const state=Array(cast.length).fill(false)
+let active=0
+const variants=['A','B','Z']
+const state=Array(cast.length).fill('Z')
+const human=Array(cast.length).fill('A')
 const current=()=>cast.map((p,i)=>i).filter(i=>(cast[i].set||0)===active)
 const el=id=>document.getElementById(id)
 function savePNG(canvas,filename){
@@ -61,13 +87,19 @@ function savePNG(canvas,filename){
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
   })
 }
-function show(i,mode){
+const tag=i=>cast[i].id+state[i]+(state[i]==='B'&&pitch[i]?'_'+pitch[i]+'deg':'')
+function show(i,mode,refresh=true){
+  const changed=state[i]!==mode
   state[i]=mode
+  if(mode!=='Z')human[i]=mode
+  if(changed && refresh)renderScene()
   const node=el('item'+i)
   node.querySelector('.figure').replaceChildren(character(cast[i],mode))
-  node.querySelectorAll('.btns button').forEach((btn,k)=>btn.setAttribute('aria-pressed',k===Number(mode)))
-  node.querySelector('.png').textContent='↓ PNG   /   '+cast[i].id+(mode?'B':'A')
-  for(const k of [0,1]) el(k?'allB':'allA').setAttribute('aria-pressed',current().every(n=>Number(state[n])===k))
+  node.querySelectorAll('.btns button').forEach((btn,k)=>btn.setAttribute('aria-pressed',variants[k]===mode))
+  node.querySelector('.pitch').hidden=mode!=='B'
+  node.querySelector('output').textContent=pitch[i]+'°'
+  node.querySelector('.png').textContent='↓ PNG   /   '+tag(i)
+  for(const k of variants) el('all'+k).setAttribute('aria-pressed',current().every(n=>state[n]===k))
 }
 function renderCards(){
   el('cards').replaceChildren()
@@ -76,24 +108,61 @@ function renderCards(){
     const p=cast[i]
     const node=document.createElement('article')
     node.id='item'+i
-    node.innerHTML='<button class="figure" aria-label="สลับหัว'+p.label+'"></button><div class="info"><small>F3.'+p.id+'</small><h2>'+p.label+'</h2></div><div class="btns"></div><button class="png"></button>'
+    node.innerHTML='<button class="figure" aria-label="สลับคนกับซอมบี้ '+p.label+'"></button><div class="info"><small>F3.'+p.id+'</small><h2>'+p.label+'</h2></div><div class="btns"></div><label hidden class="pitch"><span>ก้มคางลง <output></output></span><input type="range" min="0" max="12" step="1"></label><button class="png"></button>'
     el('cards').append(node)
-    node.querySelector('.figure').onclick=()=>show(i,!state[i])
-    for(const b of [false,true]){
+    node.querySelector('.figure').onclick=()=>show(i,state[i]==='Z'?human[i]:'Z')
+    for(const b of variants){
       const btn=document.createElement('button')
-      btn.textContent=b?'B':'A'
-      btn.setAttribute('aria-label',p.label+' หัว '+btn.textContent)
+      btn.textContent=b
+      btn.setAttribute('aria-label',p.label+' แบบ '+btn.textContent)
       const thumb=document.createElement('canvas')
       thumb.width=thumb.height=132
       faceIcon(thumb.getContext('2d'),p,b,0,0,132)
       btn.append(thumb);node.querySelector('.btns').append(btn)
       btn.onclick=()=>show(i,b)
     }
-    node.querySelector('.png').onclick=()=>savePNG(character(p,state[i]),'F3_'+p.id+(state[i]?'B':'A'))
+    const slider=node.querySelector('input')
+    slider.value=pitch[i]
+    slider.oninput=()=>{
+      pitch[i]=slider.valueAsNumber
+      const thumb=node.querySelectorAll('.btns canvas')[1].getContext('2d')
+      thumb.clearRect(0,0,132,132)
+      faceIcon(thumb,p,'B',0,0,132)
+      show(i,'B',false)
+    }
+    slider.onchange=renderScene
+    node.querySelector('.png').onclick=()=>savePNG(character(p,state[i]),'F3_'+tag(i))
     show(i,state[i])
   })
 }
+let vertical=true
+const firstWave=new Set([2,5,8,13,16,19,20,21,23,24,30])
+const presets={
+  human:i=>human[i],
+  mixed:i=>firstWave.has(i+1)?'Z':human[i],
+  outbreak:()=>'Z'
+}
+function renderScene(){
+  el('portrait').setAttribute('aria-pressed',vertical)
+  el('wide').setAttribute('aria-pressed',!vertical)
+  const ids=drawCrowd(el('crowd'),vertical,state)
+  for(const [name,preset] of Object.entries(presets)){
+    el(name).setAttribute('aria-pressed',ids.every(id=>state[id-1]===preset(id-1)))
+  }
+  el('castlist').textContent=ids.length+' คน   •   '+ids.map(id=>tag(id-1)).join('  ·  ')
+}
 function setup(){
+  for(const [name,preset] of Object.entries(presets)){
+    el(name).onclick=()=>{
+      for(const [id] of commuters.concat(extra))state[id-1]=preset(id-1)
+      renderCards()
+      renderScene()
+    }
+  }
+  el('portrait').onclick=()=>{vertical=true;renderScene()}
+  el('wide').onclick=()=>{vertical=false;renderScene()}
+  el('exportScene').onclick=()=>savePNG(el('crowd'),'F3_Asok_'+(el('mix').querySelector('[aria-pressed=true]')?.id||'custom')+'_'+(vertical?'9x16':'16x9'))
+  renderScene()
   sets.forEach((set,index)=>{
     const button=document.createElement('button')
     button.textContent='0'+(index+1)+'  /  '+set.title
@@ -101,17 +170,24 @@ function setup(){
     el('sets').append(button)
   })
   renderCards()
-  el('allA').onclick=()=>current().forEach(i=>show(i,false))
-  el('allB').onclick=()=>current().forEach(i=>show(i,true))
-  el('allLooks').onclick=()=>savePNG(overview(),'F3_Asok_20')
+  for(const b of variants) el('all'+b).onclick=()=>{
+    current().forEach(i=>show(i,b,false))
+    renderScene()
+  }
+  el('allLooks').onclick=()=>savePNG(overview(),'F3_Asok_60')
   el('allLooks').disabled=false
+  el('pairs').onclick=()=>savePNG(overview(true),'F3_Asok_AZ')
+  el('pairs').disabled=false
   el('save').onclick=()=>{
     const cv=document.createElement('canvas')
     drawSheet(cv,state,active)
-    savePNG(cv,'F3_Asok_0'+(active+1)+'_'+current().map(i=>state[i]?'B':'A').join(''))
+    savePNG(cv,'F3_Asok_0'+(active+1)+'_'+current().map(i=>state[i]).join(''))
   }
   el('save').disabled=false
   window.ready=true
 }
-Promise.all([...art.flatMap(({a,b})=>[a.decode(),b.decode()]),document.fonts.load('34px Thai')]).then(setup)
+Promise.all([platform.decode(),...infectedArt.map(im=>im.decode()),...art.flatMap(({a,b})=>[a.decode(),b.decode()]),document.fonts.load('34px Thai')]).then(setup).catch(error=>{
+  el('cards').textContent='เปิดภาพไม่สำเร็จ กรุณาตรวจไฟล์ต้นฉบับหรือใช้ไฟล์ออฟไลน์ที่แพ็กแล้ว'
+  console.error(error)
+})
 </script></html>
