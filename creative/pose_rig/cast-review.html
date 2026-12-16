@@ -1,0 +1,463 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • รีวิว Character Sheet × Rig การเคลื่อนไหว (3 คาแรคเตอร์)</title>
+<style>
+@font-face{font-family:Thai;src:url(../phase_05/f3_v3/art/Thai.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#071f26;color:#fff7e6;font:15px Thai,system-ui,-apple-system,sans-serif;line-height:1.4}
+main{max-width:1180px;margin:auto;padding:18px}
+header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #163d46}
+header strong{font:900 22px Arial,sans-serif;background:#fd6032;color:#0c2326;padding:6px 10px;border-radius:5px}
+header .brand{font:700 13px Arial,sans-serif;letter-spacing:1.8px;color:#fff7e6}
+header .sub{margin-left:auto;color:#7de6d3;font-weight:600;font-size:14px}
+
+/* Character picker strip */
+[hidden]{display:none !important}
+.cast-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin-bottom:12px}
+.cast-card{display:flex;align-items:center;gap:10px;text-align:left;background:#0f2e36;border:2px solid #1b4752;border-radius:10px;padding:8px 10px;color:#fff7e6;cursor:pointer;transition:border-color .15s,background .15s}
+.cast-card:hover{background:#153d47;border-color:#2e6d7a}
+.cast-card[aria-pressed=true]{background:#144650 !important;color:#fff7e6 !important;border-color:#86e4d4;box-shadow:0 0 0 1px #86e4d466}
+.cast-card canvas{width:54px;height:54px;border-radius:7px;background:#f4ecdb;flex-shrink:0}
+.cast-meta{min-width:0;flex:1}
+.cast-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;color:#fff7e6}
+.cast-badge{font:700 11px monospace;background:#fd6032;color:#092026;padding:1px 6px;border-radius:4px}
+.cast-badge.base{background:#345c63;color:#d2eceb}
+.cast-role{font-size:12px;color:#8ad9cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Sub-controls for variant, expression, compare */
+.subbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#0d2a32;border:1px solid #183f49;border-radius:8px;margin-bottom:12px;font-size:14px}
+.subbar .sep{width:1px;height:22px;background:#1e4d57;margin:0 2px}
+.subbar label{color:#b6d2d2;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.pill-group{display:inline-flex;background:#081c22;border-radius:6px;padding:2px;gap:2px}
+.pill-group button{padding:5px 11px;font-size:13px;background:transparent;color:#a4c4c3;border-radius:5px}
+.pill-group button[aria-pressed=true]{background:#86e4d4;color:#062327}
+.cast-desc{margin-left:auto;font-size:13px;color:#9fc2c2}
+
+button,select{font:inherit;font-weight:600;background:#123740;color:#fff7e6;border:none;padding:8px 13px;border-radius:6px;cursor:pointer}
+button:hover{background:#1b5058}
+button[aria-pressed=true],#play{background:#86e4d4;color:#062327}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Action groups and modes */
+nav button{flex:1;white-space:nowrap}
+#groups{gap:6px;margin:2px 0 8px}
+#groups button{background:none;border-radius:0;color:#a4c4c3;padding:5px 6px;border-bottom:2px solid #23454b}
+#groups button[aria-pressed=true]{color:#ff9d6e;border-color:#ff7541}
+#mark{color:#ffbd90}
+
+/* Stage layout with optional side-by-side reference sheet */
+.stage-wrap{display:grid;grid-template-columns:1fr 220px;gap:12px;margin:12px 0;align-items:stretch}
+.stage-wrap.no-ref{grid-template-columns:1fr}
+#stage{border-radius:9px;overflow:hidden;background:#f6f2e4;position:relative;border:1px solid #234a53}
+#scene{display:block;width:100%;max-height:58vh;object-fit:contain}
+.ref-panel{background:#0e2c34;border:1px solid #1b4852;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.stage-wrap.no-ref .ref-panel{display:none}
+.ref-panel h3{margin:0;font-size:13px;color:#86e4d4;display:flex;justify-content:space-between;align-items:center}
+.ref-panel h3 span{font:700 11px monospace;color:#ffaf70}
+#refCanvas{width:100%;height:260px;background:#f6f2e4;border-radius:6px;display:block;object-fit:contain}
+.parts-list{font-size:12px;color:#b8d4d4;display:grid;gap:4px;border-top:1px solid #19424b;padding-top:8px}
+.parts-list b{color:#ffe4a8}
+
+input[type=range]{accent-color:#e95423;vertical-align:middle;cursor:pointer}
+input[type=checkbox]{accent-color:#86e4d4;cursor:pointer}
+#phase{flex:1;min-width:90px}
+#clock{font:13px monospace;color:#ffe6b5;min-width:96px;text-align:right}
+#settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;padding:12px;background:#103039;border-radius:8px;margin-top:12px}
+#settings[hidden]{display:none}
+#settings label{font-size:13px;color:#b6d2d2}
+#settings input{display:block;width:100%}
+#settings output{float:right;color:#f9f1c7}
+footer{margin-top:10px;color:#b7cbcd;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#help{color:#80dfcd;margin:10px 0 0;min-height:22px;font-size:14px}
+
+@media(max-width:860px){
+ .stage-wrap{grid-template-columns:1fr}
+ .ref-panel{flex-direction:row;align-items:center;min-width:0}
+ #refCanvas{width:104px;height:175px;flex-shrink:0}
+ .cast-desc{margin-left:0;width:100%}
+}
+@media(max-width:560px){
+ main{padding:10px}
+ header .sub{margin-left:0;font-size:12px}
+ .cast-bar{grid-template-columns:1fr;gap:6px}
+ .cast-card{padding:6px 8px;min-width:0}
+ .cast-card canvas{width:44px;height:44px}
+ .subbar{padding:8px;gap:6px;font-size:13px}
+ .subbar .sep{display:none}
+ #groups button{font-size:13px;padding:5px 4px;flex:0 1 auto}
+ #modes button{flex-basis:45%}
+ button,select{padding:7px 9px;font-size:13px}
+ #clock{min-width:auto;font-size:12px}
+}
+</style>
+<main>
+<header>
+ <strong>F3</strong>
+ <div class="brand">WHAT IF THAILAND • RIG × CHARACTER SHEET</div>
+ <span class="sub">พรีวิว 3 คาแรคเตอร์ (01 / 02 / 05) • 25 ท่าเคลื่อนไหว</span>
+</header>
+
+<section class="cast-bar" id="castBar" aria-label="เลือกคาแรคเตอร์"></section>
+
+<div class="subbar">
+ <span style="color:#8ad9cc;font-weight:700">หัว/ทรงผม:</span>
+ <div class="pill-group" id="variantBar">
+  <button id="varA" aria-pressed="true">แบบ A</button>
+  <button id="varB" aria-pressed="false">แบบ B</button>
+ </div>
+ <span class="sep"></span>
+ <label>สีหน้า:
+  <select id="exprSelect" aria-label="เลือกสีหน้า"></select>
+ </label>
+ <span class="sep"></span>
+ <label><input type="checkbox" id="lineupMode"> ดู 3 คาแรคเตอร์พร้อมกัน</label>
+ <label><input type="checkbox" id="showRef" checked> เทียบชีตต้นฉบับ</label>
+ <span class="cast-desc" id="castDesc"></span>
+</div>
+
+<nav id="groups" aria-label="หมวดท่า"></nav>
+<nav id="modes" aria-label="ท่าทาง"></nav>
+
+<div class="stage-wrap" id="stageWrap">
+ <div id="stage"><canvas width="1600" height="1120" id="scene"></canvas></div>
+ <aside class="ref-panel" aria-label="เทียบต้นฉบับ Character Sheet">
+  <h3>ต้นฉบับชีต <span id="refTag">01A</span></h3>
+  <canvas width="260" height="480" id="refCanvas"></canvas>
+  <div class="parts-list" id="partsInfo"></div>
+ </aside>
+</div>
+
+<div class="row">
+ <button id="play">เล่น</button>
+ <input type="range" id="phase" min="0" max="1000" value="0" aria-label="เวลาของท่า" step="1">
+ <span id="clock"></span>
+ <select id="rate" aria-label="ความเร็ว"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+ <button id="mark">ท่าหลัก</button>
+ <button id="last">ท่าจบ</button>
+</div>
+
+<footer>
+ <div class="row">
+  <label id="chain"><input type="checkbox" id="follow" checked> ต่อท่ากินศพ</label>
+  <label><input type="checkbox" id="headZoom"> ขยายหัว–คอ</label>
+  <label><input type="checkbox" id="hands"> ขยายมือ</label>
+  <label><input type="checkbox" id="bones"> เส้นข้อต่อ</label>
+  <label><input type="checkbox" id="flip"> กลับด้าน</label>
+  <label><input type="checkbox" id="props" checked> อุปกรณ์</label>
+  <label id="helmetWrap" hidden><input type="checkbox" id="helmet" checked> หมวกกันน็อก</label>
+  <label><input type="checkbox" id="repeat" checked> เล่นซ้ำ</label>
+ </div>
+ <div class="row">
+  <button id="png">บันทึก PNG</button>
+  <button id="json">ข้อต่อ JSON</button>
+  <button id="track">ทั้งท่า 24 fps</button>
+ </div>
+</footer>
+<div id="settings" hidden></div>
+<p id="help"></p>
+</main>
+<script src="output/f3-rig.js"></script>
+<script>
+const $=id=>document.getElementById(id), R=F3Rig
+const previewOrder=['01','02','05','hero']
+let charId='01', variant='A', expr='auto'
+let id='kick', u=0, selected=false, raf, live=false, before=0, config={...R.bikeDefaults}, pose
+const canvas=$('scene'), ctx=canvas.getContext('2d')
+const refCanvas=$('refCanvas'), refCtx=refCanvas.getContext('2d')
+
+const groups=new Map()
+for(const [key,a] of Object.entries(R.actions)){
+ const group=a.group||'ชุดเดิม'
+ if(!groups.has(group))groups.set(group,[])
+ groups.get(group).push(key)
+}
+const cue={
+ rushFront:'ซอมบี้เข้าจากด้านหน้า เหยื่อเสียหลักล้มหงาย • ตรวจรอยต่อคอ แขนยันพื้น และจังหวะล้ม',
+ rushBack:'ซอมบี้พุ่งเข้าจากด้านหลัง เหยื่อยื่นมือยันแล้วล้มคว่ำ • ตรวจแขนและหลัง',
+ feedFront:'ต่อจากจู่โจมด้านหน้า • ร่างนอนหงาย • เล่นวนได้',
+ feedBack:'ต่อจากจู่โจมด้านหลัง • ร่างนอนคว่ำ • เล่นวนได้',
+ roll:'ม้วนหน้า • ตรวจการงอเข่า แขน และคอที่ความเร็ว 0.25×',
+ dash:'พุ่งตัวต่ำ • ตรวจแนวกระดูกสันหลัง แขนเหวี่ยง และสายคล้อง/เสื้อ',
+ duck:'ย่อหลบ • ตรวจจังหวะย่อเข่าและการก้มลำตัว',
+ land:'ลงจากที่สูง • ตรวจมือแตะพื้น ข้อศอก และส้นเท้า',
+ jump:'กระโดดสูง • ตรวจการย่อ เหวี่ยงแขน และลงรับน้ำหนัก',
+ broad:'กระโดดไกล • ตรวจระยะก้าวและปลายเท้า',
+ box:'กระโดดขึ้นกล่อง • ปิดอุปกรณ์เพื่อวางแท่นเองได้',
+ leap:'วิ่งกระโดด • แขนสวนขาและลงพื้นข้างเดียว',
+ batter:'ตีเบสบอล • ตรวจมือจับไม้และการบิดลำตัว',
+ guard:'ตั้งการ์ด • ตรวจข้อศอก ปลายแขน และหมัด',
+ knee:'ยกเข่า • ตรวจข้อพับเข่าและขาหลักรับน้ำหนัก',
+ kick:'เตะสูง • ทดสอบมุมเปิดสะโพก–เข่าและทรงตัวบนเท้าเดียว',
+ shoulder:'ซอมบี้ รปภ. เข้ามาจากด้านหลัง เกาะกัดไหล่',
+ upperArm:'ซอมบี้ รปภ. เข้าประชิดต้นแขน เหยื่อเอนหนี',
+ wrist:'เหยื่อยื่นแขนขวาง ซอมบี้ รปภ. กัดท่อนแขน',
+ grapple:'เหยื่อดันซอมบี้ รปภ. ขณะนอนหงาย',
+ ride:'ขี่สกูตเตอร์ • ปรับเบาะ/แฮนด์/พักเท้าได้ด้านล่าง และลองเปิด/ปิดหมวกกันน็อก',
+ chair:'นั่งเก้าอี้ • ตรวจสะโพกแนบเบาะ มือวางตามแนวต้นขา และปลายนิ้ว',
+ squat:'นั่งยอง ๆ • ทดสอบข้อพับเข่าและสะโพกมุมลึก + มือพาดเข่า',
+ faceDown:'ล้มคว่ำหน้า • ตรวจการหมุนรอบปลายเท้า ฝ่ามือยันพื้น และพับศอก',
+ faceUp:'ล้มหงายหลัง • ตรวจสะโพกลงก่อนหลัง และฝ่ามือวางข้างตัว'
+}
+const partNotes={
+ '01':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 01A/B + คอเชื่อมจุดหมุนหู</div><div><b>แขน:</b> เชิ้ตครีมพับแขน + ข้อศอกผ้า + ปลายแขนเรียว + นาฬิกา</div><div><b>ลำตัว:</b> เชิ้ตเอวสูง + สายคล้องบัตรแกว่งตามแรงโน้มถ่วง</div><div><b>ขา–เท้า:</b> สแล็คเขียวเข้มแยกต้นขา/เข่า/น่อง + โลฟเฟอร์ดำ</div>',
+ '02':'<div><b>ศีรษะ–คอ:</b> หัวจากชีต 02A/B + คอเชื่อมจุดหมุนหู</div><div><b>แขน:</b> แขนสั้นเขียวเข้มขลิบครีม + ศอก/ปลายแขนเปลือย + นาฬิกา</div><div><b>ลำตัว:</b> โปโลเขียวเข้ม + แถบกระเป๋าครีม + เข็มขัดหัวเงิน</div><div><b>ขา–เท้า:</b> ชิโนกากีแยกต้นขา/เข่า/หน้าแข้ง + ผ้าใบครีม</div>',
+ '05':'<div><b>ศีรษะ–คอ:</b> หัวหมวก รปภ. 05A/B (ซ่อนใต้หมวกกันน็อกตอนขี่รถ)</div><div><b>แขน:</b> เชิ้ตครีมอาร์มแขน + ศอก/แขนกำยำ</div><div><b>ลำตัว:</b> เสื้อกั๊กสะท้อนแสง 2 แถบ + เนกไท + วิทยุสื่อสารข้างเอว</div><div><b>ขา–เท้า:</b> กางเกงกรมท่า + ข้อเข่า + บู๊ทดำผูกเชือกสูง</div>',
+ hero:'<div><b>ต้นแบบเดิม:</b> หุ่นคนเสื้อส้ม F3 สำหรับเทียบสัดส่วน กระดูก และจุดสัมผัส</div>'
+}
+
+// Build Character Selector Cards
+const thumbCanvases={}
+for(const cid of previewOrder){
+ const info=R.characters[cid]
+ const btn=document.createElement('button')
+ btn.className='cast-card'
+ btn.dataset.char=cid
+ btn.setAttribute('aria-pressed',String(cid===charId))
+ const cv=document.createElement('canvas');cv.width=108;cv.height=108
+ thumbCanvases[cid]=cv
+ const meta=document.createElement('div');meta.className='cast-meta'
+ const badgeCls=cid==='hero'?'cast-badge base':'cast-badge'
+ const badgeTxt=cid==='hero'?'BASE':'F3.'+cid
+ meta.innerHTML=`<div class="cast-title"><span class="${badgeCls}">${badgeTxt}</span>${info.name}</div><div class="cast-role">${info.role}</div>`
+ btn.append(cv,meta)
+ btn.onclick=()=>selectChar(cid)
+ $('castBar').append(btn)
+}
+
+// Build expression options
+for(const e of R.castExpressions){
+ const opt=document.createElement('option');opt.value=e.id;opt.textContent=e.label
+ $('exprSelect').append(opt)
+}
+
+function drawThumbs(){
+ for(const cid of previewOrder){
+  const cv=thumbCanvases[cid],c=cv.getContext('2d')
+  c.clearRect(0,0,108,108)
+  c.fillStyle='#f4ecdb';c.fillRect(0,0,108,108)
+  if(cid==='hero'){
+   const p0=R.sample('guard',0)
+   c.save();c.beginPath();c.rect(0,0,108,108);c.clip()
+   R.draw(c,p0,{x:48,y:450,scale:0.9,shadow:false})
+   c.restore()
+  }else{
+   R.drawCastHead(c,cid,cid===charId?variant:'A','neutral',0,0,108)
+  }
+ }
+}
+
+function drawRefPanel(){
+ const info=R.characters[charId]
+ $('refTag').textContent=charId==='hero'?'HERO':charId+variant
+ $('partsInfo').innerHTML=partNotes[charId]||''
+ refCtx.clearRect(0,0,260,480)
+ refCtx.fillStyle='#f6f2e4';refCtx.fillRect(0,0,260,480)
+ if(charId==='hero'){
+  const p0=R.sample('chair',0)
+  R.draw(refCtx,p0,{x:130,y:455,scale:0.84,shadow:true,props:false})
+ }else{
+  R.drawCastRef(refCtx,charId,10,12,240,330)
+  // Show selected head variant/expression zoomed neatly below full sheet
+  refCtx.fillStyle='#e8dfc8';refCtx.fillRect(10,352,240,118)
+  const ex=expr==='auto'?'neutral':expr
+  R.drawCastHead(refCtx,charId,variant,ex,70,356,110)
+  refCtx.fillStyle='#14343a';refCtx.font='bold 14px Thai';refCtx.fillText('หัวที่เลือก: '+charId+variant,18,374)
+ }
+}
+
+function selectChar(cid){
+ charId=cid
+ const info=R.characters[cid]
+ const isHero=cid==='hero'
+ for(const btn of $('castBar').children)btn.setAttribute('aria-pressed',String(btn.dataset.char===cid))
+ $('varA').textContent=info.variants.A||'แบบ A'
+ $('varB').textContent=info.variants.B||'แบบ B'
+ $('varB').hidden=isHero
+ $('varA').setAttribute('aria-pressed',String(variant==='A'||isHero))
+ $('varB').setAttribute('aria-pressed',String(variant==='B'&&!isHero))
+ $('exprSelect').disabled=isHero
+ $('castDesc').textContent=info.summary
+ if(isHero&&$('lineupMode').checked){$('lineupMode').checked=false}
+ drawThumbs()
+ drawRefPanel()
+ paint()
+}
+
+function stop(){cancelAnimationFrame(raf);live=false;$('play').textContent='เล่น'}
+function continuation(){return $('follow').checked&&R.actions[id].next}
+function duration(){const next=continuation();return R.actions[id].seconds+(next?R.actions[next].seconds:0)}
+function frameAt(t){return R.atTime(id,t,{bike:config,follow:!!continuation()})}
+
+function paint(){
+ pose=continuation()?frameAt(u*duration()):R.sample(id,u,{bike:config})
+ const flip=$('flip').checked,closeHands=$('hands').checked,closeHead=$('headZoom').checked
+ const lineup=$('lineupMode').checked&&!pose.partner&&!closeHands&&!closeHead
+ const showBones=$('bones').checked,showProps=$('props').checked,useHelmet=$('helmet').checked
+ const view=pose.camera||R.actions[id]
+ let scale=view.scale||1,cx=view.center,y=view.ground??524
+
+ if(closeHead){
+  scale=2.55
+  cx=pose.ear.x
+  y=275-scale*(pose.ear.y+36)
+ }else if(closeHands){
+  const [a,b]=pose.arm
+  scale=Math.min(4.5,680/(110+Math.abs(a.wrist.x-b.wrist.x)),490/(110+Math.abs(a.wrist.y-b.wrist.y)))
+  cx=0;y=280
+  for(const arm of pose.arm){
+   const ang=arm.hand+Math.PI/2
+   cx+=(arm.wrist.x+16*Math.cos(ang))/2
+   y-=scale*(arm.wrist.y+16*Math.sin(ang))/2
+  }
+ }
+
+ ctx.setTransform(2,0,0,2,0,0)
+ ctx.fillStyle='#f6f2e4';ctx.fillRect(0,0,800,560)
+ ctx.fillStyle='#dee0d4'
+ for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<Math.min(560,y);yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+ ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
+ ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
+
+ if(lineup){
+  // Render all 3 preview Character Sheet actors performing the exact same pose side-by-side with clear spacing
+  const k=Math.min(scale*0.60,0.60)
+  const slots=['01','02','05']
+  const xs=[140,400,660]
+  for(let i=0;i<3;i++){
+   const cid=slots[i]
+   const sx=xs[i]+k*(flip?cx:-cx)
+   R.draw(ctx,pose,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
+   ctx.fillStyle='#14343a';ctx.font='bold 14px Thai';ctx.textAlign='center'
+   ctx.fillText(cid+variant+' '+R.characters[cid].name,xs[i],546)
+  }
+  ctx.textAlign='left'
+ }else{
+  const x=400+scale*(flip?cx:-cx)
+  R.draw(ctx,pose,{x,y,scale,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})
+ }
+
+ // Top-left HUD badge (background fill only in close-up zoom modes)
+ if(closeHead||closeHands){ctx.fillStyle='#f6f2e4ec';ctx.fillRect(10,10,230,64)}
+ ctx.fillStyle='#14343a';ctx.font='bold 18px Thai'
+ const actorTag=lineup?'เทียบ 3 คาแรคเตอร์ (01 / 02 / 05)':(charId==='hero'?'ต้นแบบ F3':charId+variant+' '+R.characters[charId].name)
+ ctx.fillText(R.actions[pose.id].label,18,32)
+ ctx.font='bold 13px Thai';ctx.fillStyle='#2a5a60'
+ ctx.fillText(actorTag+'  •  '+pose.id,18,54)
+ ctx.fillStyle='#da5429';ctx.fillRect(18,62,40,4)
+
+ $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
+ $('phase').value=Math.round(u*1000)
+}
+
+function select(name){
+ stop();id=name
+ const def=R.actions[id]
+ $('chain').hidden=!def.next
+ $('helmetWrap').hidden=id!=='ride'
+ u=def.mark??(id==='ride'?0:1)
+ if(continuation())u*=def.seconds/duration()
+ selected=true
+ $('mark').hidden=def.mark===undefined
+ const group=def.group||'ชุดเดิม'
+ for(const bt of $('groups').children)bt.setAttribute('aria-pressed',String(bt.textContent===group))
+ for(const bt of $('modes').children)bt.hidden=!groups.get(group).includes(bt.id)
+ for(const bt of $('modes').children)bt.setAttribute('aria-pressed',String(bt.id===name))
+ $('settings').hidden=id!=='ride'
+ $('help').textContent=cue[id]||''
+ $('props').disabled=!def.prop&&!['chair','ride'].includes(id)
+ paint()
+}
+
+for(const [group,ids] of groups){
+ const bt=document.createElement('button');bt.textContent=group
+ bt.onclick=()=>select(ids[0]);$('groups').append(bt)
+}
+for(const key of Object.keys(R.actions)){
+ const bt=document.createElement('button');bt.textContent=R.actions[key].label;bt.id=key
+ bt.onclick=()=>select(key);$('modes').append(bt)
+}
+
+const ranges=[
+ ['seatX','ตำแหน่งนั่ง',-12,10],['lean','ก้มตัว (องศา)',9,23],
+ ['barX','ระยะแฮนด์',154,188],['barY','ระดับแฮนด์',-340,-304],
+ ['pegX','ตำแหน่งเท้า',66,102],['pegY','ระดับที่พักเท้า',-85,-68]]
+function settings(){
+ $('settings').replaceChildren()
+ for(const [key,label,lo,hi] of ranges){
+  const el=document.createElement('label')
+  el.innerHTML=label+'<output>'+config[key]+'</output><input id="'+key+'" type="range" min="'+lo+'" max="'+hi+'" value="'+config[key]+'">'
+  $('settings').append(el)
+  $(key).oninput=()=>{
+   const next={...config,[key]:Number($(key).value)}
+   try{
+    for(let i=0;i<=40;i++)R.sample('ride',i/40,{bike:next})
+    config=next;el.querySelector('output').value=config[key];$('help').textContent=cue.ride
+   }catch{$(key).value=config[key];$('help').textContent='ระยะนี้เกินช่วงแขนหรือขา ลองเลื่อนเบาะหรือปรับการก้มตัว'}
+   paint()
+  }
+ }
+ const reset=document.createElement('button');reset.textContent='คืนค่าเดิม';reset.id='reset'
+ reset.onclick=()=>{config={...R.bikeDefaults};settings();paint();$('help').textContent=cue.ride}
+ $('settings').append(reset)
+}
+
+function tick(now){
+ if(!live)return
+ const d=R.actions[id];u+=(now-before)*parseFloat($('rate').value)/(duration()*1000);before=now
+ if(u>=1){
+  if($('repeat').checked||d.loop)u%=1
+  else{stop();u=1}
+ }
+ paint()
+ if(live)raf=requestAnimationFrame(tick)
+}
+
+$('varA').onclick=()=>{variant='A';$('varA').setAttribute('aria-pressed','true');$('varB').setAttribute('aria-pressed','false');drawThumbs();drawRefPanel();paint()}
+$('varB').onclick=()=>{variant='B';$('varA').setAttribute('aria-pressed','false');$('varB').setAttribute('aria-pressed','true');drawThumbs();drawRefPanel();paint()}
+$('exprSelect').onchange=()=>{expr=$('exprSelect').value;drawRefPanel();paint()}
+$('showRef').onchange=()=>{$('stageWrap').classList.toggle('no-ref',!$('showRef').checked)}
+$('lineupMode').onchange=()=>{if($('lineupMode').checked){$('hands').checked=false;$('headZoom').checked=false}paint()}
+$('headZoom').onchange=()=>{if($('headZoom').checked){$('hands').checked=false;$('lineupMode').checked=false}paint()}
+$('hands').onchange=()=>{if($('hands').checked){$('headZoom').checked=false;$('lineupMode').checked=false}paint()}
+
+$('play').onclick=()=>{
+ if(live)return stop()
+ if(selected||u>=1)u=0
+ selected=false
+ before=performance.now();live=true;$('play').textContent='หยุด';raf=requestAnimationFrame(tick)
+}
+$('phase').oninput=()=>{stop();selected=false;u=$('phase').value/1000;paint()}
+$('mark').onclick=()=>select(id)
+$('follow').onchange=()=>select(id)
+$('last').onclick=()=>{stop();u=1;paint()}
+for(const key of ['flip','bones','props','helmet'])$(key).onchange=paint
+
+function save(url,ext){
+ const tag=charId==='hero'?'F3':'F3_'+charId+variant
+ const link=document.createElement('a');link.href=url;link.download=tag+'_'+pose.id+'_'+Math.round(pose.u*1000)+'.'+ext;link.click()
+}
+$('png').onclick=()=>{
+ const frame=document.createElement('canvas');frame.width=1600;frame.height=1120
+ const flip=$('flip').checked,view=pose.camera||R.actions[id],scale=2*(view.scale||1)
+ R.draw(frame.getContext('2d'),pose,{x:800+scale*view.center*(flip?1:-1),y:2*(view.ground??524),scale,flip,shadow:false,props:$('props').checked,helmet:$('helmet').checked,character:charId,variant,expression:expr})
+ save(frame.toDataURL(),'png')
+}
+$('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({character:charId,variant,expression:expr,pose,options:{bike:config},view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
+$('track').onclick=()=>{
+ const fps=24,seconds=duration(),{loop=false}=R.actions[id],frames=[]
+ for(let i=0;i<seconds*fps;i++)frames.push(frameAt(i/fps))
+ if(!loop)frames.push(frameAt(seconds))
+ const view={flip:$('flip').checked,props:$('props').checked,character:charId,variant,expression:expr}
+ const url=URL.createObjectURL(new Blob([JSON.stringify({id,fps,seconds,loop,view,frames})],{type:'application/json'}))
+ const link=document.createElement('a')
+ link.href=url;link.download='F3_'+charId+variant+'_'+id+(continuation()?'_full':'')+'_24fps.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+
+settings()
+selectChar('01')
+select('kick')
+Promise.all([document.fonts.ready,R.ready]).then(()=>{drawThumbs();drawRefPanel();paint()})
+</script></html>

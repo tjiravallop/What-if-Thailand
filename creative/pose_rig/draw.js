@@ -1,10 +1,10 @@
 // Build with node build.mjs. The packer inserts the shared F3 portrait here.
 // Drawing is independent of playback. All attachments use the sampled joints.
-// The guard uses the project's transparent F3 head atlas at its original resolution.
+// @castSkins
 const atlas=typeof Image==='undefined'?null:new Image()
 if(atlas)atlas.src='data:image/png;base64,@atlas'
-const ready=atlas?atlas.decode():Promise.resolve()
-function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all'}={}){
+const ready=Promise.all([atlas?atlas.decode():Promise.resolve(),castReady])
+function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all',character='hero',variant='A',expression='auto'}={}){
  const black='#111323',paper='#fff0c3',rim='#14b5b2',gold='#ffa33e',warm='#fa571c'
  const {sin,cos,atan2,PI,hypot}=Math
  function enter(x=0,y=0,a=0,k=1,h=k){c.save();c.translate(x,y);c.rotate(a);c.scale(k,h)}
@@ -309,21 +309,28 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  if(props&&m.props.box)platform(m.props.box)
  if(props&&m.props.chair)chairArt(m.props.chair)
+ const skin=!m.infected&&character&&character!=='hero'
+  ?createCastRenderer(c,m,{charId:character,variant,expression,helmet},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
+  :null
+ const drawLeg=skin?skin.leg:leg
+ const drawArm=skin?skin.arm:arm
+ const drawTorso=skin?skin.torso:torso
+ const drawPelvis=skin?skin.pelvis:()=>ellipse(black,m.hip.x,m.hip.y,31,24)
  enter()
  // Garment edges flatten at the contact plane.
  c.beginPath();c.rect(-2000,-2000,4000,2000);c.clip()
  if(layer!=='front'){
-  leg(m.leg[1],false)
+  drawLeg(m.leg[1],false)
   if(props&&m.props.bat)bat(m.props.bat)
-  arm(m.arm[1],false)
+  drawArm(m.arm[1],false)
   if(props&&m.props.bike)scooter(m.props.bike)
-  ellipse(black,m.hip.x,m.hip.y,31,24)
-  torso()
-  if(layer==='back'&&m.id!=='grapple'&&!m.kneel)leg(m.leg[0],true)
+  drawPelvis()
+  drawTorso()
+  if(layer==='back'&&m.id!=='grapple'&&!m.kneel)drawLeg(m.leg[0],true)
  }
  if(layer!=='back'){
-  if(layer!=='front'||m.id==='grapple'||m.kneel)leg(m.leg[0],true)
-  arm(m.arm[0],true)
+  if(layer!=='front'||m.id==='grapple'||m.kneel)drawLeg(m.leg[0],true)
+  drawArm(m.arm[0],true)
  }
  if(z)draw(c,z,{flip:z.mirror,shadow:false,bones,layer:'front'})
  exit()
