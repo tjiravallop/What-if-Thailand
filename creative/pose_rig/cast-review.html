@@ -382,12 +382,11 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
    ctx.fillStyle='#dce1d3';ctx.fillRect(0,y,800,560)
    ctx.fillStyle='#65807a';ctx.fillRect(0,y-1,800,1)
    if(pose.groundOffset!==undefined&&!idleCmp&&!lineup){
-    const stepPx=100*scale,off=((flip?1:-1)*pose.groundOffset*scale)%stepPx
+    const tickW=pose.cycleTravel?pose.cycleTravel/Math.max(1,Math.round(pose.cycleTravel/100)):100
+    const stepPx=tickW*scale
+    const off=(((flip?1:-1)*pose.groundOffset*scale)%stepPx+stepPx)%stepPx
     ctx.fillStyle='#78928c'
-    for(let tx=-stepPx;tx<=800+stepPx;tx+=stepPx){
-     const gx=((tx+off)%800+800)%800
-     ctx.fillRect(gx,y,2,10)
-    }
+    for(let gx=off-stepPx;gx<=800+stepPx;gx+=stepPx)ctx.fillRect(gx,y,2,10)
    }
   }
 
@@ -413,12 +412,13 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
     const cid=slots[i]
     const lp=sampleFor(id,u,cid)
     if(lp.groundOffset!==undefined){
-     const sp=100*k,off=((flip?1:-1)*lp.groundOffset*k)%sp
+     const tickW=lp.cycleTravel?lp.cycleTravel/Math.max(1,Math.round(lp.cycleTravel/100)):100
+     const sp=tickW*k,off=(((flip?1:-1)*lp.groundOffset*k)%sp+sp)%sp
+     ctx.save();ctx.beginPath();ctx.rect(xs[i]-70,y,140,12);ctx.clip()
      ctx.fillStyle='#78928c'
-     for(let t=-70;t<=70;t+=50){
-      const rx=xs[i]+((t+off)%150+150)%150-75
-      ctx.fillRect(rx,y,2,8)
-     }
+     const m0=Math.floor(-70/sp)-1,m1=Math.ceil(70/sp)+1
+     for(let m=m0;m<=m1;m++)ctx.fillRect(xs[i]+m*sp+off,y,2,8)
+     ctx.restore()
     }
     const sx=xs[i]+k*(flip?cx:-cx)
     R.draw(ctx,lp,{x:sx,y,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:cid,variant,expression:expr})
@@ -442,9 +442,13 @@ function frameAt(t){return R.atTime(id,t,profileOpts())}
     const mp=sampleFor(id,u,charId,pid)
     const cxP=view.center
     if(mp.groundOffset!==undefined){
-     const sp=90*k,off=((flip?1:-1)*mp.groundOffset*k)%sp
+     const tickW=mp.cycleTravel?mp.cycleTravel/Math.max(1,Math.round(mp.cycleTravel/100)):100
+     const sp=tickW*k,off=(((flip?1:-1)*mp.groundOffset*k)%sp+sp)%sp
+     ctx.save();ctx.beginPath();ctx.rect(gx-80,gy,160,10);ctx.clip()
      ctx.fillStyle='#78928c'
-     for(let t=-80;t<=80;t+=45)ctx.fillRect(gx+((t+off)%160+160)%160-80,gy,2,6)
+     const m0=Math.floor(-80/sp)-1,m1=Math.ceil(80/sp)+1
+     for(let m=m0;m<=m1;m++)ctx.fillRect(gx+m*sp+off,gy,2,6)
+     ctx.restore()
     }
     const sx=gx+k*(flip?cxP:-cxP)
     R.draw(ctx,mp,{x:sx,y:gy,scale:k,flip,bones:showBones,props:showProps,helmet:useHelmet,character:charId,variant,expression:expr})

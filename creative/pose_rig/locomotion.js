@@ -20,12 +20,12 @@ function resolveStairs(opt){
 }
 
 Object.assign(movement,{
- walk:{...action('เดินปกติ','การก้าว',1.12,.25,0,.94),loop:true},
- run:{...action('วิ่งปกติ (V2)','การก้าว',.58,.35,0,.90),loop:true},
+ walk:{...action('เดินปกติ','การก้าว',1.06,.25,0,.94),loop:true},
+ run:{...action('วิ่งปกติ (V2)','การก้าว',.62,.35,0,.90),loop:true},
  brake:action('เบรกวิ่ง','การก้าว',1.05,.48,110,.84),
- turn:action('กลับตัว 180°','การก้าว',1.16,.50,0,.94),
- stairUp:action('เดินขึ้นบันได','การก้าว',2.40,.52,180,.66,true),
- stairDown:action('เดินลงบันได','การก้าว',2.30,.52,180,.66,true)
+ turn:action('กลับตัว 180°','การก้าว',1.12,.50,0,.94),
+ stairUp:action('เดินขึ้นบันได','การก้าว',3.20,.50,180,.66,true),
+ stairDown:action('เดินลงบันได','การก้าว',3.00,.50,180,.66,true)
 })
 
 const locomotionIds=new Set(['walk','run','brake','turn','stairUp','stairDown'])
@@ -45,9 +45,9 @@ function arc3(knots,u){
 }
 
 const V2_RUN_KNOTS=[
- [0,-.3,-.76,.54],[.13,-.52,-1.11,.94],[.26,-.48,-1.56,1.25],
- [.41,-.115,-1.90,1.33],[.56,.46,-1.69,.99],[.72,.985,-.98,.45],
- [.83,1.026,-.428,.09],[.92,.85,-.086,-.05],[1,.61,-.155,0]
+ [0,-.44,-.56,.60],[.12,-.56,-1.24,.92],[.24,-.38,-1.86,1.18],
+ [.42,.04,-1.72,.96],[.58,.52,-1.06,.52],[.74,.88,-.34,.20],
+ [.85,.84,.08,.06],[.93,.64,.20,.02],[1,.42,.21,0]
 ]
 
 function locFootAt(ankle,angle,F){
@@ -64,6 +64,9 @@ function locShoulder(hip,lean,i,P){
  const base=add(a,(i?P.shoulderOffset:-P.shoulderOffset)*cos(lean),(i?P.shoulderOffset:-P.shoulderOffset)*sin(lean))
  if(!P.asym?.shoulderDrop)return base
  return add(base,0,P.asym.shoulderDrop[i]*(1-0.45*clamp((Math.abs(lean)-0.55)/0.45)))
+}
+function smax(a,b,k=6){
+ return 0.5*(a+b+hypot(a-b,k))
 }
 
 function solveArmAngleP3(hip,lean,i,upperA,foreA,style,P,u,id,floorY=0,withProfile=true){
@@ -204,31 +207,32 @@ function sampleLocomotion(id,u,P,options={},withProfile=false){
   return out
  }
 
- // 1) WALK (M028) — zero-slide flat/heel/toe stance + double-support overlap
+ // 1) WALK — natural upright gait (image_4.png): wide stride, extended strike/passing knee, symmetric arm swing
  if(id==='walk'){
-  const stepLen=101*xScale,cycleTravel=2*stepLen,groundOffset=u*cycleTravel
-  const hipBase=B.thigh+B.shin+F.height-13*standS-kneeDrop
-  const hipRaw=pt(4*xScale*sin(4*PI*u),-(hipBase-6.5*legS*cos(4*PI*u-0.87)))
-  const lean=(0.084+0.026*sin(4*PI*u)*infQ)+P.leanBias
-  const tilt=lean*0.35+P.tiltBias+uprightHead
+  const stepLen=138*xScale,cycleTravel=2*stepLen,groundOffset=u*cycleTravel
+  const H0=B.thigh+B.shin+F.height
+  const hipDrop=(9.5+7.0*cos(4*PI*u-1.30))*standS+kneeDrop
+  const hipRaw=pt(3.5*xScale*sin(4*PI*u-0.4),-(H0-hipDrop))
+  const lean=(0.055+0.018*sin(4*PI*u-0.6)*infQ)+P.leanBias
+  const tilt=-lean*0.20+0.012*cos(4*PI*u)+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
-  const stanceEnd=0.56,xStart=stepLen*0.48,xEnd=xStart-cycleTravel*stanceEnd
+  const stanceEnd=0.58,xStart=76*xScale,xEnd=xStart-cycleTravel*stanceEnd
   for(let i=0;i<2;i++){
    const s=(u+i*0.5)%1
    if(s<=stanceEnd){
     const xLoc=xStart-cycleTravel*s
-    const heelIn=-0.14*(1-step(0,0.09,s))
-    const toeOut=(P.infected?0.34:0.42)*step(0.41,stanceEnd,s)
+    const heelIn=-0.22*(1-step(0,0.095,s))
+    const toeOut=(P.infected?0.36:0.52)*step(0.405,stanceEnd,s)
     feet.push(locPlanted(xLoc,heelIn+toeOut,F,0))
     plantedFlags.push(true)
    }else{
     const sw=(s-stanceEnd)/(1-stanceEnd)
-    const fTake=locPlanted(xEnd,P.infected?0.34:0.42,F,0)
-    const fLand=locPlanted(xStart,-0.14,F,0)
+    const fTake=locPlanted(xEnd,P.infected?0.36:0.52,F,0)
+    const fLand=locPlanted(xStart,-0.22,F,0)
     const drag=P.asym?.footDrag[i]?P.asym.footDrag[i]*1.4*sin(PI*sw):0
-    const ang=mix(fTake.angle,fLand.angle,step(0.08,0.94,sw))+0.09*sin(PI*sw)+drag
-    const lift=(P.infected?22:36)*legS*Math.pow(sin(PI*sw),1.15)
-    const ank=pt(mix(fTake.ankle.x,fLand.ankle.x,step(0.04,0.96,sw)),mix(fTake.ankle.y,fLand.ankle.y,sw)-lift)
+    const ang=mix(fTake.angle,fLand.angle,step(0.05,0.92,sw))+0.08*sin(PI*sw)*(1-sw)+drag
+    const lift=(P.infected?18:28)*legS*Math.pow(sin(PI*Math.pow(sw,0.85)),1.15)
+    const ank=pt(mix(fTake.ankle.x,fLand.ankle.x,step(0.03,0.97,sw)),mix(fTake.ankle.y,fLand.ankle.y,sw)-lift)
     const f=locFootAt(ank,ang,F)
     const pen=max(f.toe.y,f.heel.y)
     feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),ang,F):f)
@@ -239,31 +243,33 @@ function sampleLocomotion(id,u,P,options={},withProfile=false){
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
    const side=i?1:-1
-   const swing=side*0.44*cos(2*PI*u-0.17)*infQ
+   const armSw=side*0.38*cos(2*PI*u-0.16)*infQ
    const armLag=P.asym?.armLag?P.asym.armLag[i]*0.8:0
-   const upA=0.11+swing+lean*0.3+armLag+(i?0:-P.armClearance*0.008)
-   const foA=upA+0.36+0.18*side*cos(2*PI*u)
+   const upA=-0.02+armSw+armLag+(i?0:-P.armClearance*0.006)
+   const elbowLag=0.5+0.5*side*cos(2*PI*u-0.55)
+   const foA=upA+0.18+0.24*elbowLag
    return solveArmAngleP3(hip,lean,i,upA,foA,'loose',P,u,id,0,withProfile)
   })
-  return wrapPose({hip,lean,tilt,neck,ear,leg:legs,arm},{groundOffset,cycleTravel,rootSpeed:(cycleTravel/1.12)*P.cadence,flightRatio:0})
+  return wrapPose({hip,lean,tilt,neck,ear,leg:legs,arm},{groundOffset,cycleTravel,rootSpeed:(cycleTravel/actions.walk.seconds)*P.cadence,flightRatio:0})
  }
 
- // 2) RUN (M031) — Direct V2 chase port (4fa9c61): zero-slide toe push-off, hip-driven Hermite swing, genuine flight phase
+ // 2) RUN (V2) — Athletic sprint matching image_1/2/3/5 & motion_15: spring bounce, heel tuck, compact elbow drive
  if(id==='run'){
-  const cycleTravel=574.2*xScale,groundOffset=u*cycleTravel
-  const hipBase=B.thigh+B.shin+F.height-6*standS
+  const cycleTravel=576*xScale,groundOffset=u*cycleTravel
+  const H0=B.thigh+B.shin+F.height
   const phase=2*PI*u
-  const bounce=(21+9*cos(2*phase-1.81))*standS+kneeDrop*0.6
-  const hipRaw=pt(-5*xScale*cos(phase+0.6),-(hipBase-bounce))
-  const lean=(0.29+0.018*sin(2*phase-1))*infQ+P.leanBias*0.85
-  const tilt=lean*0.24+0.014*sin(2*phase)+P.tiltBias*0.6+uprightHead*0.7
+  const bounce=(15.5+11.0*cos(2*phase-1.76))*standS+kneeDrop*0.5
+  const hipRaw=pt(-5*xScale*cos(2*phase-2.3),-(H0-bounce))
+  const leanScale=P.infected?0.90:1
+  const lean=(0.255+0.018*sin(2*phase-0.8))*leanScale+P.leanBias*0.85
+  const tilt=0.045+0.016*sin(2*phase)+P.tiltBias*0.6+uprightHead*0.7
   const feet=[],plantedFlags=[]
-  const stanceEnd=0.345,leadX=57*xScale,pushRoll=0.58*infQ
+  const stanceEnd=0.34,leadX=76*xScale,pushRoll=0.60*infQ
   for(let i=0;i<2;i++){
    const s=(u+i*0.5)%1
    if(s<=stanceEnd){
     const xLoc=leadX-cycleTravel*s
-    const roll=pushRoll*step(0.16,stanceEnd,s)
+    const roll=pushRoll*step(0.15,stanceEnd,s)
     feet.push(locPlanted(xLoc,roll,F,0))
     plantedFlags.push(true)
    }else{
@@ -271,14 +277,13 @@ function sampleLocomotion(id,u,P,options={},withProfile=false){
     const [thA,shA,pitchA]=arc3(V2_RUN_KNOTS,sw)
     const fwd=hipRaw.x+B.thigh*sin(thA*infQ)+B.shin*sin(shA*infQ)
     const down=hipRaw.y+B.thigh*cos(thA*infQ)+B.shin*cos(shA*infQ)
-    const w=step(0,0.13,sw)*(1-step(0.89,1,sw))
+    const w=step(0,0.12,sw)*(1-step(0.88,1,sw))
     const takeoff=locPlanted(leadX-cycleTravel*stanceEnd,pushRoll,F,0)
     const strike=locPlanted(leadX,0,F,0)
     const baseTarget=sw<0.5?takeoff:strike
     const pitch=mix(baseTarget.angle,pitchA*infQ,w)
     const clear=max(F.toe*sin(pitch),-F.heel*sin(pitch))+F.height*(cos(pitch)-1)
     let ank=pt(mix(baseTarget.ankle.x,fwd,w),min(-clear-F.height,mix(baseTarget.ankle.y,down,w)))
-    // Preserve exact reach envelope so small R04 / tall R07 stay smooth
     const dx=ank.x-hipRaw.x,dy=ank.y-hipRaw.y,d=hypot(dx,dy),maxLeg=B.thigh+B.shin-0.35
     if(d>maxLeg){ank=pt(hipRaw.x+dx*(maxLeg/d),hipRaw.y+dy*(maxLeg/d))}
     let f=locFootAt(ank,pitch,F)
@@ -292,38 +297,37 @@ function sampleLocomotion(id,u,P,options={},withProfile=false){
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
    const side=i?1:-1
-   const drive=side*cos(phase+0.87)
+   const drive=side*cos(phase+0.28)
    const armLag=P.asym?.armLag?P.asym.armLag[i]*0.7:0
-   const upA=(-0.44+1.055*drive)*infQ+lean+armLag
-   const bend=1.53+0.21*(-side)*cos(phase+0.45)-0.08*sin(2*phase)
+   const upA=(-0.26+0.58*drive)*infQ+armLag
+   const bend=1.48+0.24*drive-0.06*sin(2*phase)
    const foA=upA+bend
    return solveArmAngleP3(hip,lean,i,upA,foA,'fist',P,u,id,0,withProfile)
   })
-  return wrapPose({hip,lean,tilt,neck,ear,leg:legs,arm},{groundOffset,cycleTravel,rootSpeed:(cycleTravel/0.58)*P.cadence,flightRatio:0.31})
+  return wrapPose({hip,lean,tilt,neck,ear,leg:legs,arm},{groundOffset,cycleTravel,rootSpeed:(cycleTravel/actions.run.seconds)*P.cadence,flightRatio:0.32})
  }
 
- // 3) BRAKE (M034) — decelerate from sprint run-in, zero-slide heel-dig plant, backward recoil & recover
+ // 3) BRAKE — decelerate from sprint run-in, zero-slide heel-dig plant, recoil, recover to relaxed stand
  if(id==='brake'){
   const C=(...a)=>curve(u,...a)
   const hipRaw=pt(
    C(0,-132,.26,38,.46,118,.74,132,1,134)*xScale,
-   -(B.thigh+B.shin+F.height-6*standS)*C(0,.91,.24,.84,.48,.74,.76,.88,1,.96)+kneeDrop
+   -(B.thigh+B.shin+F.height-6*standS)*C(0,.91,.24,.84,.48,.74,.76,.89,1,.975)+kneeDrop
   )
-  const lean=C(0,18,.26,-4,.48,-16,.76,-4,1,4)*R+P.leanBias
-  const tilt=C(0,6,.26,4,.48,8,.76,3,1,2)*R+P.tiltBias+uprightHead
+  const lean=C(0,18,.26,-4,.48,-16,.76,-4,1,3)*R+P.leanBias
+  const tilt=C(0,5,.26,4,.48,8,.76,3,1,2)*R+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
   const xLead=210*xScale,xTrail=58*xScale
-  // leg[0] lead braking foot plants at u=0.28 and stays locked at xLead
   if(u>=0.28){
    const r=-0.36*(1-step(0.28,0.48,u))
    feet.push(locPlanted(xLead,r,F,0));plantedFlags.push(true)
   }else{
    const v=u/0.28
-   const ank=pt(mix(-16*xScale,locPlanted(xLead,-0.36,F,0).ankle.x,step(0,1,v)),mix(-48*legS,locPlanted(xLead,-0.36,F,0).ankle.y,v)-26*legS*sin(PI*v))
+   const fEnd=locPlanted(xLead,-0.36,F,0)
+   const ank=pt(mix(-16*xScale,fEnd.ankle.x,step(0,1,v)),mix(-48*legS,fEnd.ankle.y,v)-26*legS*sin(PI*v))
    const f=locFootAt(ank,mix(0.22,-0.36,v),F),pen=max(f.toe.y,f.heel.y)
    feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),f.angle,F):f);plantedFlags.push(false)
   }
-  // leg[1] trailing foot plants at u=0.38 and stays locked at xTrail
   if(u>=0.38){
    const r=0.24*(1-step(0.38,0.58,u))
    feet.push(locPlanted(xTrail,r,F,0));plantedFlags.push(true)
@@ -336,32 +340,37 @@ function sampleLocomotion(id,u,P,options={},withProfile=false){
   }
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const flare=step(0.18,0.48,u)*(1-step(0.72,1.0,u))
+  const flare=step(0.16,0.46,u)*(1-step(0.62,0.92,u))
+  const recover=step(0.62,0.98,u)
   const style={mixW:flare}
   const arm=[0,1].map(i=>{
    const side=i?-1:1
-   const flareArm=i?-0.46:0.48
-   const upA=mix(side*0.55,flareArm,flare)+lean*0.35+(P.asym?.armLag?P.asym.armLag[i]:0)
-   const foA=upA+mix(1.15,i?0.36:0.48,flare)
+   const runUp=-0.22+side*0.48,runFo=runUp+1.40
+   const flareUp=i?-0.52:0.42,flareFo=flareUp+(i?0.30:0.42)
+   const restUp=side*0.06,restFo=restUp+0.20
+   const baseUp=mix(runUp,restUp,recover)
+   const baseFo=mix(runFo,restFo,recover)
+   const upA=mix(baseUp,flareUp,flare)+lean*0.25+(P.asym?.armLag?P.asym.armLag[i]*(1-0.4*recover):0)
+   const foA=mix(baseFo,flareFo,flare)+lean*0.18+(P.asym?.armLag?P.asym.armLag[i]*(1-0.4*recover):0)
    return solveArmAngleP3(hip,lean,i,upA,foA,style,P,u,id,0,withProfile)
   })
   return wrapPose({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 4) TURN (M035) — 180-degree in-place pivot where head look leads body face by ~0.17 phase
+ // 4) TURN — upright 180-degree in-place pivot where head look leads body face by ~0.17 phase
  if(id==='turn'){
   const C=(...a)=>curve(u,...a)
   const dip=sin(PI*clamp((u-0.12)/0.56))
-  const hipBase=B.thigh+B.shin+F.height-12*standS-kneeDrop
-  const hipRaw=pt(C(0,0,.35,4,.65,-2,1,0)*xScale,-(hipBase-22*standS*dip))
-  const lean=C(0,3,.28,11,.52,14,.78,8,1,3)*R+P.leanBias
+  const hipBase=B.thigh+B.shin+F.height-5*standS-kneeDrop
+  const hipRaw=pt(C(0,0,.35,4,.65,-2,1,0)*xScale,-(hipBase-11*standS*dip))
+  const lean=C(0,2,.28,6,.52,8,.78,4,1,2)*R+P.leanBias
   const face=1-2*step(0.32,0.72,u)
   const look=1-2*step(0.18,0.52,u)
-  const tilt=C(0,1,.25,-4,.52,-2,.8,2,1,1)*R+P.tiltBias+uprightHead
+  const tilt=C(0,1,.25,-3,.52,-1,.8,2,1,1)*R+P.tiltBias+uprightHead
   const pivotBall=sin(PI*clamp((u-0.28)/0.48))
   const f0=locPlanted(10*xScale,0.22*pivotBall,F,0)
   const stepPhase=clamp((u-0.30)/0.52)
-  const lift1=24*legS*sin(PI*stepPhase)
+  const lift1=22*legS*sin(PI*stepPhase)
   const x1=mix(-16*xScale,-12*xScale,step(0.30,0.82,u))+18*xScale*sin(PI*stepPhase)
   const f1Base=locPlanted(x1,0.14*sin(PI*stepPhase),F,0)
   const f1=lift1>0.1?locFootAt(add(f1Base.ankle,0,-lift1),f1Base.angle,F):f1Base
@@ -370,89 +379,124 @@ function sampleLocomotion(id,u,P,options={},withProfile=false){
   const gather=sin(PI*clamp((u-0.26)/0.52))
   const arm=[0,1].map(i=>{
    const side=i?1:-1
-   const upA=mix(side*0.14,side*0.05-0.18,gather)+lean*0.3+(P.asym?.armLag?P.asym.armLag[i]*0.7:0)
-   const foA=upA+mix(0.34,0.92,gather)
+   const upA=mix(side*0.08,side*0.04-0.12,gather)+lean*0.25+(P.asym?.armLag?P.asym.armLag[i]*0.7:0)
+   const foA=upA+mix(0.22,0.56,gather)
    return solveArmAngleP3(hip,lean,i,upA,foA,'loose',P,u,id,0,withProfile)
   })
   return wrapPose({hip,lean,tilt,neck,ear,leg:legs,arm},{face,look,pivotX:0})
  }
 
- // 5) STAIR UP (M067) & 6) STAIR DOWN (M068) — Real-world multi-size stairs (standard / shallow / steep)
+ // 5) STAIR UP & 6) STAIR DOWN — Continuous C1 climbing/descending matching image_6.png & clip 32191981
  const upDir=id==='stairUp'
  const st=resolveStairs(options.stairs)
  const {tread,rise,steps}=st
  const dir=upDir?1:-1
  const stairSpec={...st,startX:0,dir}
  const stepY=k=>upDir?-k*rise:-(steps-k)*rise
- const stepX=(k,sideOffset=0)=>k<=0?-tread*0.48+sideOffset:(k-1)*tread+tread*0.46+sideOffset
+ const footBias=upDir?(F.toe-F.heel)*0.50:(F.toe-F.heel)*0.25
+ const stepX=(k,sideOffset=0)=>(k<=0?-tread*(upDir?0.58:0.52):(k-0.5)*tread)-footBias+sideOffset
  const nMoves=steps+1
- // Alternating step tracks: leg0 lands 0 -> 1 -> 3 -> ..., leg1 lands 0 -> 2 -> 4 -> ..., gathering side-by-side at end
  const track=[[],[]]
- track[0].push({x:stepX(0,8*xScale),y:stepY(0)})
- track[1].push({x:stepX(0,-10*xScale),y:stepY(0)})
+ track[0].push({x:stepX(0,3*xScale),y:stepY(0),k:0})
+ track[1].push({x:stepX(0,-6*xScale),y:stepY(0),k:0})
  for(let mIdx=0;mIdx<nMoves;mIdx++){
   const mover=mIdx%2
   const targetK=min(steps,mIdx+1)
-  const off=targetK===steps?(mover?-10*xScale:8*xScale):0
-  track[mover].push({x:stepX(targetK,off),y:stepY(targetK)})
+  const off=targetK===steps?(mover?-6*xScale:6*xScale):0
+  track[mover].push({x:stepX(targetK,off),y:stepY(targetK),k:targetK})
   track[1-mover].push({...track[1-mover].at(-1)})
  }
- // Map normalized time u cleanly across nMoves with brief stand-in / stand-out holds
- const mSpan=0.84/nMoves,t0=0.06
+ const t0=0.05,activeSpan=0.90,mSpan=activeSpan/nMoves
+ const sN=clamp((u-t0)/activeSpan),easeE=0.10
+ const smoothFrac=(sN<easeE?sN*sN/(2*easeE):sN>1-easeE?(1-easeE)-(1-sN)*(1-sN)/(2*easeE):sN-easeE/2)/(1-easeE)
+ const rawP=sN*nMoves
  const feet=[],plantedFlags=[],floorYs=[]
- let sumFloorY=0,hipAnchorX=0
  for(let i=0;i<2;i++){
-  let done=true
+  let handled=false
+  const seq=[]
   for(let mIdx=0;mIdx<nMoves;mIdx++){
-   const aT=t0+mIdx*mSpan,bT=aT+mSpan*0.86
    const from=track[i][mIdx],to=track[i][mIdx+1]
-   if(from.x===to.x&&from.y===to.y)continue
+   if(from.x!==to.x||from.y!==to.y)seq.push({mIdx,from,to})
+  }
+  for(let si=0;si<seq.length;si++){
+   const {mIdx,from,to}=seq[si]
+   const aT=t0+mIdx*mSpan,bT=aT+mSpan*0.88
    if(u<aT){
-    feet.push(locPlanted(from.x,0,F,from.y));plantedFlags.push(true);floorYs.push(from.y)
-    sumFloorY+=from.y;hipAnchorX+=from.x*0.5;done=false;break
+    let ang=0
+    if(si>0){
+     const prevBT=t0+seq[si-1].mIdx*mSpan+mSpan*0.88
+     const landRoll=(upDir?0.06:0.16)*infQ
+     const setEnd=min(aT,prevBT+0.18*mSpan)
+     if(u<=setEnd)ang=landRoll*(1-step(prevBT,setEnd,u))
+    }
+    if(upDir){
+     const preStart=max(0.01,aT-0.32*mSpan)
+     const rollUp=0.34*infQ
+     if(u>=preStart)ang=max(ang,rollUp*step(preStart,aT,u))
+    }
+    feet.push(locPlanted(from.x,ang,F,from.y));plantedFlags.push(true);floorYs.push(from.y)
+    handled=true;break
    }
    if(u<=bT){
     const sw=clamp((u-aT)/(bT-aT))
-    const fFrom=locPlanted(from.x,0,F,from.y),fTo=locPlanted(to.x,0,F,to.y)
-    const vx=upDir?step(0.18,0.96,sw):step(0.02,0.72,sw)
-    const vy=upDir?step(0.0,0.52,sw):step(0.36,1.0,sw)
-    const arcLift=(upDir?(30+rise*0.48):(22+rise*0.36))*Math.pow(sin(PI*sw),1.05)
-    const pitch=upDir?(0.18*sin(PI*sw)):(0.24*sin(PI*sw))
+    const fromRoll=upDir?0.34*infQ:0
+    const toRoll=(upDir?0.06:0.16)*infQ*(mIdx===nMoves-1?0:1)
+    const fFrom=locPlanted(from.x,fromRoll,F,from.y)
+    const fTo=locPlanted(to.x,toRoll,F,to.y)
+    const vx=upDir?step(0.22,0.96,sw):step(0.04,0.78,sw)
+    const vy=upDir?step(0.0,0.48,sw):step(0.26,0.96,sw)
+    const arcLift=(upDir?(24+rise*0.42):(18+rise*0.30))*legS*Math.pow(sin(PI*Math.pow(sw,upDir?0.82:1)),1.05)
+    const pitch=mix(fFrom.angle,fTo.angle,step(0.06,0.90,sw))+(upDir?0.10:0.14)*sin(PI*sw)
     const ax=mix(fFrom.ankle.x,fTo.ankle.x,vx)
     const ay=mix(fFrom.ankle.y,fTo.ankle.y,vy)-arcLift
     const f=locFootAt(pt(ax,ay),pitch,F)
     const safeY=mix(from.y,to.y,vy)
     feet.push(f);plantedFlags.push(false);floorYs.push(safeY)
-    sumFloorY+=mix(from.y,to.y,sw);hipAnchorX+=mix(from.x,to.x,vx)*0.5;done=false;break
+    handled=true;break
    }
   }
-  if(done){
-   const end=track[i].at(-1)
-   feet.push(locPlanted(end.x,0,F,end.y));plantedFlags.push(true);floorYs.push(end.y)
-   sumFloorY+=end.y;hipAnchorX+=end.x*0.5
+  if(!handled){
+   const end=track[i].at(-1),last=seq.at(-1)
+   let ang=0
+   if(last&&last.mIdx<nMoves-1){
+    const prevBT=t0+last.mIdx*mSpan+mSpan*0.88
+    const setEnd=min(0.98,prevBT+0.18*mSpan)
+    if(u<setEnd){
+     const landRoll=(upDir?0.06:0.16)*infQ
+     ang=landRoll*(1-step(prevBT,setEnd,u))
+    }
+   }
+   feet.push(locPlanted(end.x,ang,F,end.y));plantedFlags.push(true);floorYs.push(end.y)
   }
  }
- const avgSurface=sumFloorY*0.5
+ const startX=stepX(0,-1*xScale),endX=stepX(steps,-1*xScale)
+ const moveEnv=step(0.02,0.12,u)*(1-step(0.88,0.98,u))
+ const hipX=mix(startX,endX,smoothFrac)+(upDir?5:-3)*xScale*moveEnv
+ const surfaceY=mix(stepY(0),stepY(steps),smoothFrac)
  const stairSlope=atan2(rise,tread)
- const moveEnv=step(0.03,0.14,u)*(1-step(0.88,0.98,u))
- const climbDrop=(upDir?(18+rise*0.26):(14+rise*0.18))*standS*moveEnv
- const strideBob=5*legS*Math.abs(sin(PI*clamp((u-t0)/max(1e-4,nMoves*mSpan))*nMoves))*moveEnv
- const hipStand=B.thigh+B.shin+F.height-11*standS-kneeDrop
- // Anchor hip below max-step reach so smaller profiles (R04) stay strictly within leg reach on steep stairs!
- const maxFootY=max(feet[0].ankle.y,feet[1].ankle.y)
- const rawHipY=avgSurface-hipStand+climbDrop-strideBob
- const clampedHipY=max(rawHipY,maxFootY-(B.thigh+B.shin-8))
- const hipRaw=pt(hipAnchorX-(upDir?-6:4)*xScale*moveEnv,min(min(floorYs[0],floorYs[1])-P.hipRadius,clampedHipY))
- const lean=(upDir?(0.24+stairSlope*0.22)*moveEnv+0.05:(0.10+stairSlope*0.08)*moveEnv+0.04)*infQ+P.leanBias
- const tilt=(upDir?-lean*0.32:lean*0.36)+P.tiltBias+uprightHead
+ const hipStand=B.thigh+B.shin+F.height-9*standS-kneeDrop
+ const stepDrop=(upDir?(10+rise*0.14):(10+rise*0.14))*standS*(0.5+0.5*cos(2*PI*rawP-0.3))*moveEnv
+ const rawHipY=surfaceY-hipStand+stepDrop
+ const reachNeed=i=>{
+  const dx=hipX-feet[i].ankle.x
+  const maxR=B.thigh+B.shin-5
+  return feet[i].ankle.y-sqrt(max(400,maxR*maxR-dx*dx))
+ }
+ const clampedHipY=smax(rawHipY,smax(reachNeed(0),reachNeed(1),4),6)
+ const hipRaw=pt(hipX,min(min(floorYs[0],floorYs[1])-P.hipRadius,clampedHipY))
+ const lean=upDir
+  ?(0.11+stairSlope*0.14)*moveEnv*infQ+0.03+P.leanBias
+  :(0.02+stairSlope*0.04)*moveEnv*infQ+0.02+P.leanBias
+ const tilt=(upDir?0.06:0.14)*moveEnv+P.tiltBias+uprightHead
  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,floorYs,B,F,P.hipRadius)
  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
- const armPhase=nMoves*PI*clamp((u-t0)/max(1e-4,nMoves*mSpan))
+ const armPhase=PI*rawP
  const arm=[0,1].map(i=>{
   const side=i?1:-1
-  const sw=side*(upDir?0.42:0.28)*cos(armPhase)*moveEnv*infQ
-  const upA=(upDir?0.16:0.08)+sw+lean*0.2+(P.asym?.armLag?P.asym.armLag[i]*0.7:0)
-  const foA=upA+(upDir?0.68:0.42)+0.16*side*cos(armPhase)*moveEnv
+  const sw=-side*(upDir?0.30:0.20)*cos(armPhase)*moveEnv*infQ
+  const upA=(upDir?-0.02:-0.04)+sw+(P.asym?.armLag?P.asym.armLag[i]*0.7:0)
+  const elbowLag=0.5+0.5*(-side*cos(armPhase-0.35))
+  const foA=upA+(upDir?0.22:0.20)+(upDir?0.28:0.18)*elbowLag*moveEnv
   return solveArmAngleP3(hip,lean,i,upA,foA,'loose',P,u,id,min(floorYs[0],floorYs[1]),withProfile)
  })
  const totalW=steps*tread,totalH=steps*rise

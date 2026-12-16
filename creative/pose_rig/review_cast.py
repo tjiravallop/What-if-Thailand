@@ -625,6 +625,49 @@ with sync_playwright() as pw:
     }''')
     (out / 'F3_P3_8Profiles_Gait.png').write_bytes(base64.b64decode(b_g8))
 
+    # Board P3-5: 8-frame Stairs Sequence (stairUp & stairDown) matching image_6.png & clip 32191981
+    b_stseq = page.evaluate('''() => {
+      const us = [0.08, 0.20, 0.32, 0.44, 0.56, 0.68, 0.80, 0.92]
+      const rows = [
+        ['stairUp',   '02', 'R01', '1. ขึ้นบันได • 02A ชายวัยทำงาน (R01)'],
+        ['stairUp',   '04', 'R04', '2. ขึ้นบันได • 04A เด็กนักเรียน (R04)'],
+        ['stairUp',   '03', 'R05', '3. ขึ้นบันได • 03A ชายสูงวัย (R05)'],
+        ['stairDown', '02', 'R01', '4. ลงบันได • 02A ชายวัยทำงาน (R01)'],
+        ['stairDown', '01', 'R02', '5. ลงบันได • 01A หญิงออฟฟิศ (R02)'],
+      ]
+      const cw = 230, ch = 235, lw = 210, header = 60
+      const cv = document.createElement('canvas')
+      cv.width = lw + cw * us.length; cv.height = header + ch * rows.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 44, 38)
+      g.fillStyle = '#071f26'; g.font = '900 22px Arial'; g.fillText('P3', 20, 37)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 20px Thai'
+      g.fillText('P3 ลำดับก้าวขึ้น–ลงบันได 8 จังหวะ (แขนสลับขา Contraposto • ส้นเปิดรับก้าว • ปลายเท้าพ้นสันขั้น)', 70, 37)
+
+      rows.forEach(([act, cid, pid, label], r) => {
+        const y0 = header + r * ch
+        g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
+        g.fillStyle = '#86e4d4'; g.font = 'bold 14px Thai'; g.fillText(label, 12, y0 + 48)
+        g.fillStyle = '#a8c9c8'; g.font = '12px monospace'
+        g.fillText(`${act} • standard 72×44`, 12, y0 + 74)
+        g.fillText(`cast ${cid}A (${pid})`, 12, y0 + 94)
+        us.forEach((u, c) => {
+          const x0 = lw + c * cw, gy = y0 + ch - 18
+          const m = R.sample(act, u, {profile: pid, stairs: 'standard'})
+          const view = m.camera, sc = (view.scale || 0.6) * 0.40
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 2, cw - 4, ch - 4); g.clip()
+          g.fillStyle = '#f6f2e4'; g.fillRect(x0 + 2, y0 + 2, cw - 4, ch - 4)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 16); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          R.draw(g, m, {x: x0 + cw/2 - view.center*sc, y: gy, scale: sc, character: cid, variant: 'A', expression: 'auto'})
+          g.fillStyle = '#14343a'; g.font = 'bold 11px monospace'; g.fillText(`u=${u.toFixed(2)}`, x0 + 8, y0 + 18)
+          g.restore()
+        })
+      })
+      return cv.toDataURL().split(',')[1]
+    }''')
+    (out / 'F3_P3_Stairs_Sequence.png').write_bytes(base64.b64decode(b_stseq))
+
     # Verify baseline F3_Rig.html loads cleanly with 0 JS errors
     p2 = browser.new_page(viewport={'width': 1100, 'height': 840})
     p2.on('pageerror', lambda e: errors.append('F3_Rig: ' + str(e)))
@@ -634,6 +677,6 @@ with sync_playwright() as pw:
 
     assert not errors, errors
     browser.close()
-    print(f'Cast Rig Review P2+P3 FULL AUDIT OK (5 cast + hero x R01-R08 x 31 actions, {bounds_count} framed renders, 3 stair sizes, V2 run compare, 375px mobile, F3_Rig baseline)')
+    print(f'Cast Rig Review P2+P3 FULL AUDIT OK (5 cast + hero x R01-R08 x 31 actions, {bounds_count} framed renders, 3 stair sizes, 8-frame stair sequence, V2 run compare, 375px mobile, F3_Rig baseline)')
 
 
