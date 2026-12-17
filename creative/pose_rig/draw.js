@@ -612,6 +612,12 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
     c.clip(new Path2D('M-45 -24L81 -50 125 -35 128 31 135 113 -43 112Z'))
    }
    portrait(m.faceTime??(m.id==='ride'?1+.12*sin(m.u*PI*2):1+m.t),.13,m.shock,0)
+   if(m.expression==='cry')p('#9ddfea','M72 14 Q68 29 70 40 L76 44 78 21Z')
+   if(['smirk','happy','laugh'].includes(m.expression)){
+    p('#ffb451','M64 44L96 44 95 69 71 64Z')
+    if(m.expression==='laugh')p(black,'M66 45Q80 56 96 52Q89 83 66 45Z')
+    else p(black,m.expression==='happy'?'M65 46Q78 57 96 52Q79 64 65 46Z':'M73 48L97 53 79 55Z')
+   }
    if(m.closed){
     c.globalAlpha*=m.closed
     p('#ffac4c','M56 -4L92 -4 94 11 66 13Z')
@@ -660,6 +666,14 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  if(props&&m.props.vault)vaultArt(m.props.vault)
  if(props&&m.props.chair)chairArt(m.props.chair)
  const turning=m.face!==undefined
+ if(m.projection!==undefined){
+  // Preserve the physical skeleton, only foreshorten the projected pose.
+  const project=v=>({...v,x:v.x*m.projection})
+  const limb=(v,keys)=>({...v,...Object.fromEntries(keys.map(k=>[k,project(v[k])]))})
+  m={...m,hip:project(m.hip),neck:project(m.neck),ear:project(m.ear),
+   lean:m.lean*m.projection,arm:m.arm.map(v=>limb(v,['shoulder','elbow','wrist'])),
+   leg:m.leg.map(v=>limb(v,['hip','knee','ankle','toe','heel']))}
+ }
  if(turning){
   const px=m.pivotX??m.hip.x,fW=0.44+0.56*Math.abs(m.face),fS=m.face<0?-1:1
   enter(px,0,0,fS*fW,1);c.translate(-px,0)
@@ -702,6 +716,14 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
   drawPelvis()
   drawTorso()
+  if(!skin&&m.swing!==undefined){
+   enter(m.hip.x,m.hip.y,m.lean,tX,tY)
+   enter(-26,-17,m.swing*1.6)
+   p(black,'M-10 -12 L17 -10 13 19 -19 23 Z')
+   p('#aa311b','M-7 -9 L11 -7 8 15 -13 18 Z')
+   p('#ff621e','M-6 -8 L11 -7 -12 14 Z')
+   exit();exit()
+  }
   if(layer==='back'&&m.id!=='grapple'&&!m.kneel)drawLeg(m.leg[0],true)
  }
  if(layer!=='back'){

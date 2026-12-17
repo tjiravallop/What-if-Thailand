@@ -1,0 +1,98 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • Asok / P4</title>
+<style>
+@font-face{font-family:Thai;src:url('../phase_05/f3_v3/art/Thai.ttf')}
+*{box-sizing:border-box}body{background:#08161b;color:#f4eddc;margin:0;font:16px/1.5 Thai,system-ui}main{display:grid;grid-template-columns:min(50vw,52vh) minmax(0,440px);gap:28px;justify-content:center;align-items:center;min-height:100vh;padding:16px}canvas{width:100%;display:block;border-radius:10px}small,#readout{color:#80d9c8;letter-spacing:1px}h1{font-size:28px;line-height:1.25;margin:8px 0 16px}select,button,textarea{font:inherit;padding:8px 11px;background:#183039;color:inherit;border:1px solid #37515b;border-radius:7px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#92decc}#play{background:#ff7b43;color:#102125;font-weight:bold;min-width:86px}div{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}label{display:flex;gap:6px;align-items:center}input{accent-color:#fd8344}input[type=range],textarea,#preset{width:100%}textarea{font:13px/1.4 monospace;height:165px}details{margin-top:15px}summary{cursor:pointer}#beats button{font-size:13px;padding:4px 8px}button.active{background:#83dbcc;color:#07191e}#error{color:#ffa78c}#clock{margin-left:auto}#readout{font-size:14px} @media(max-width:760px){main{display:block;padding:12px}canvas{max-width:27vh;margin:auto}small{display:none}h1{font-size:19px;margin:8px 0}section{max-width:480px;margin:auto}div{margin:6px 0}select,button{padding:5px 9px;font-size:14px}}
+</style>
+<main><canvas id="shot" width="1080" height="1920"></canvas><section>
+<small>WHAT IF THAILAND　 /　 SIGNAL STUDIO</small>
+<h1>อโศก　·　ท่าต่อเนื่อง P4</h1>
+<select id="preset" aria-label="เหตุการณ์"><option value="escape">01　ชานชาลา · มือถือหลุดมือ</option><option value="fall">02　ชะงัก ถอย วิ่ง ล้ม แล้วลุก</option><option value="carry">03　โบกมือแล้ววิ่งถือของ</option></select>
+<div><button id="play">เล่น</button><button id="back">−1 เฟรม</button><button id="next">+1 เฟรม</button><span id="clock"></span></div>
+<input type="range" min="0" max="12" value="0" step=".001" id="seek" aria-label="เวลา">
+<div id="beats"></div>
+<div><select id="who" aria-label="ตัวละคร"><option value="hero">เสื้อส้ม</option></select><select id="profile" aria-label="สัดส่วน"></select><select id="rate" aria-label="ความเร็ว"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></div>
+<div><label><input type="checkbox" id="mirror">กลับด้าน</label><label><input type="checkbox" id="bones">โครง</label><label><input type="checkbox" id="plain">พื้นเรียบ</label><label><input type="checkbox" checked id="lag">แรงเฉื่อย</label></div>
+<div id="readout"></div>
+<details><summary>แก้ลำดับท่าและบันทึก JSON</summary><textarea id="edit" aria-label="ข้อมูลท่า"></textarea>
+<button id="apply">ทดลองเล่น</button> <button id="save">บันทึกไฟล์</button> <button id="reset">คืนค่าตัวอย่าง</button></details><div id="error"></div>
+</section></main>
+<script src="output/f3-rig.js"></script>
+<script>
+const CONFIG=/*CONFIG*/,presets=/*PRESETS*/
+const stage=(()=>{
+/*PLATFORM*/
+const canvas=document.querySelector('canvas')
+begin(canvas)
+return {platform,c}
+})()
+const $=id=>document.getElementById(id),R=F3Rig,g=stage.c
+const labels={walk:'เดิน',stop:'หยุด',startle:'ชะงัก',retreat:'ถอย',turn:'หัน',brace:'ตั้งหลัก',run:'วิ่ง',trip:'สะดุด',catch:'ยันเท้า',balance:'ทรงตัว',koCollapse:'ล้ม',getUp:'ลุก'}
+for(let i=1;i<=5;i++)for(const v of ['A','B'])$('who').add(new Option('ตัวละคร 0'+i+v,'0'+i+v))
+for(const id of Object.keys(R.profiles))$('profile').add(new Option(id,id))
+let seq,spec,t=0,running=false,last
+function load(data){
+ const test=R.sequence(data,{profile:$('profile').value})
+ for(let i=0;i<=120;i++)test.sample(i*test.duration/120)
+ spec=data;seq=test;$('seek').max=seq.duration;$('edit').value=JSON.stringify(data,null,2)
+ $('beats').replaceChildren(...seq.clips.map(v=>{
+  const b=document.createElement('button');b.textContent=labels[v.id]||v.id;b.onclick=()=>seek(v.start);return b
+ }))
+ $('error').textContent='';seek(0)
+}
+function prop(q,x,y,s){
+ g.save();g.translate(x,y);g.rotate(Math.sign(s)*q.angle);g.scale(q.direction*s,Math.abs(s))
+ g.lineJoin='round';g.strokeStyle='#0b1324';g.lineWidth=4
+ function block(x,y,w,h,color,r=3){g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();g.stroke()}
+ const dark='#202538'
+ if(q.kind==='phone'){
+  block(-10,-40,23,49,dark);g.fillStyle='#4cbfbf';g.fillRect(-7,-34,16,33);g.fillStyle='#baf9de';g.fillRect(-5,-29,12,4);g.fillRect(-5,-21,8,3)
+ }else if(q.kind==='bag'){
+  block(-18,0,36,31,'#733924');block(-47,19,94,65,'#ac5832');block(-47,19,94,28,'#da8542');block(-6,40,12,14,'#ffcc72')
+ }else if(q.kind==='umbrella'){
+  block(-3,-160,6,182,'#dbdbca');block(-103,-173,206,35,'#dd5525',17)
+ }else if(q.kind==='box'){block(-56,-63,112,84,'#cb8941');block(-8,-63,16,83,'#f5c87a')}
+ else if(q.kind==='bottle'){block(-13,-36,26,65,'#75b4ba');block(-8,-44,16,9,'#d9efe1')}
+ else if(q.kind==='flashlight'){block(-15,-8,46,16,dark);block(24,-12,17,24,'#ffde98')}
+ else if(q.kind==='rail'){block(-4,-150,8,150,'#bacace');block(-23,-19,46,23,'#e97e27')}
+ else if(q.kind==='door'){block(-8,-11,55,18,'#de9245')}
+ else if(q.kind==='weapon'){block(-6,-12,45,11,dark);block(-6,0,12,18,dark)}
+ g.restore()
+}
+function render(time){
+ t=Math.min(seq.duration,Math.max(0,time))
+ const f=seq.sample(t),m=f.m,mirror=$('mirror').checked?-1:1
+ const s=CONFIG.T15.actorScale,y=CONFIG.T15.feet
+ const id=$('who').value,hero=id==='hero',who=hero?'hero':id.slice(0,2)
+
+ const d=mirror*f.sign
+ const recline=v=>Math.min(1,Math.max(0,(v.m.hip.y+165)/108))
+ const center=v=>v.root*s+(v.m.face??1)*v.sign*((95+v.m.hip.x*.67*s)*(1-recline(v))+(v.m.hip.x+24)*s*recline(v))
+ const cam=mirror*[-.16,-.08,0,.08,.16].reduce((sum,dt,i)=>sum+(3-Math.abs(i-2))*center(dt?seq.sample(t+dt):f),0)/9
+ const x=540+mirror*f.root*s-cam
+ if(!$('lag').checked)m.swing=0
+ if($('plain').checked){g.fillStyle='#b6c3be';g.fillRect(0,0,1080,1920);g.fillStyle='#71878b';g.fillRect(0,y,1080,410)}
+ else stage.platform(cam,{far:true,mid:true},0)
+ const opt={scale:s,flip:d<0,character:who,variant:hero?'A':id[2],expression:m.expression}
+
+ g.save();g.translate(x,y);g.scale(1,-.53);g.globalAlpha=.13;R.draw(g,m,{...opt,shadow:false});g.restore()
+ R.draw(g,m,{...opt,x,y,bones:$('bones').checked})
+ if(f.prop)prop(f.prop,540+mirror*f.prop.x*s-cam,y+s*f.prop.y,mirror*s*m.bones.fore/78)
+ if(!$('plain').checked)stage.platform(cam,{near:true},0)
+ $('seek').value=t;$('clock').textContent=t.toFixed(2)+' / '+seq.duration+' s'
+ $('readout').textContent=f.motion+'   ·   '+m.expression+'   ·   '+(f.prop?.held?f.prop.kind:'–')
+ seq.clips.forEach((v,i)=>$('beats').children[i].classList.toggle('active',t>=v.start&&t<v.end))
+}
+function play(on){running=on;last=performance.now();$('play').textContent=on?'หยุด':'เล่น'}
+function seek(v){play(false);render(v)}
+function tick(now){if(running){render(t+Math.min(.1,Math.max(0,now-last)/1000)*Number($('rate').value));if(t>=seq.duration)play(false)}last=now;requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(t>=seq.duration)render(0);play(!running)}
+$('back').onclick=()=>seek(t-1/24);$('next').onclick=()=>seek(t+1/24);$('seek').oninput=e=>seek(+e.target.value)
+$('preset').onchange=$('reset').onclick=()=>load(presets[$('preset').value])
+$('profile').onchange=()=>{const now=t;load(spec);seek(now)}
+$('who').onchange=()=>{const id=$('who').value.slice(0,2);$('profile').value=R.characters[id]?.nativeProfile||'R01';$('profile').onchange()}
+for(const k of ['plain','mirror','bones','lag'])$(k).onchange=()=>render(t)
+$('apply').onclick=()=>{try{load(JSON.parse($('edit').value))}catch(e){$('error').textContent=e.message}}
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(spec,null,2)],{type:'application/json'}));link.download='F3_sequence.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+window.ready=Promise.all([R.ready,document.fonts.ready]).then(()=>{load(presets.escape);requestAnimationFrame(tick)})
+</script></html>

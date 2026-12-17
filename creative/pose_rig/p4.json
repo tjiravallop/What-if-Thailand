@@ -1,0 +1,36 @@
+{
+ "escape":{"duration":12,"timeline":[
+  {"time":0,"motion":"walk","cycles":2,"look":"down","item":"phone"},
+  {"time":1.95,"motion":"stop","blend":0.38,"look":"up","emotion":"worry"},
+  {"time":2.78,"motion":"startle","look":"back","emotion":"shock","blend":0.34},
+  {"time":3.74,"motion":"retreat","advance":-84,"emotion":"fear","look":"forward","blend":0.55},
+  {"time":4.38,"motion":"stop","advance":-72,"free":0,"blend":0.52},
+  {"time":4.95,"item":"drop"},
+  {"time":5.36,"motion":"turn","blend":0.26},
+  {"time":6.32,"motion":"brace","blend":0.28},
+  {"time":6.7,"motion":"run","cycles":4,"blend":0.3},
+  {"time":8.06,"look":"back"},
+  {"time":9.06,"look":"forward"},
+  {"time":9.92,"motion":"trip","advance":85,"blend":0.32,"emotion":"shock"},
+  {"time":10.3,"motion":"catch","advance":104,"free":0,"blend":0.38},
+  {"time":10.77,"motion":"balance","advance":49,"blend":0.36,"emotion":"strain"},
+  {"time":11.32,"motion":"stop","blend":0.46}
+ ]},
+ "fall":{"duration":10,"timeline":[
+  {"time":0,"motion":"walk"},{"time":1.15,"motion":"startle","emotion":"shock"},
+  {"time":1.87,"motion":"retreat","blend":0.52,"advance":-82},
+  {"time":2.55,"motion":"run","cycles":2,"blend":0.4,"emotion":"fear"},
+  {"time":3.36,"look":"back"},{"time":4.15,"look":"forward"},
+  {"time":4.52,"motion":"koCollapse","blend":0.41,"advance":69},
+  {"time":6.36,"motion":"sit","blend":0.78,"advance":-139,"emotion":"strain"},
+  {"time":7.24,"motion":"getUp","blend":0.72,"advance":139},
+  {"time":9.18,"motion":"stop","emotion":"worry"}
+ ]},
+ "carry":{"duration":6,"timeline":[
+  {"time":0,"motion":"stop","item":"bag"},
+  {"time":0.52,"motion":"walk","upper":"waveCall","side":1,"torso":0,"blend":0.4},
+  {"time":1.92,"motion":"run","cycles":3,"upper":"none","blend":0.44},
+  {"time":4.55,"motion":"catch","blend":0.46,"advance":80},
+  {"time":5.18,"motion":"stop","blend":0.52}
+ ]}
+}
