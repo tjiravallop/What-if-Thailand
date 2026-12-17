@@ -1,5 +1,7 @@
 # What If Thailand · EP001 Draft Animatic พร้อมตรวจ Checkpoint 2 · Minimal P8 Hybrid + P7 Crowd ผ่าน AT01–AT12 (12/12) · Rig P1–P2, P4–P6 ผ่านแล้ว
 
+**Story Bible / EP001 ทดลอง** เก็บไฟล์ทั้งห้าที่เจ้าของส่งไว้ใน [ชุดทดสอบ](episodes/EP001/story_bible_test/README.md) เพื่อทบทวน ยังไม่ถือเป็นฉบับอนุมัติหรือแทนแผนเดิม
+
 **สกิลผลิต** เพิ่มสกิล AIhubSkill ห้าชุดและสกิลเสริม Live Code Cozy กับ Torn Paper พร้อมเครดิตและ [แนวทางใช้กับ F3](.agents/skills/README.md) ยังไม่ได้ทดสอบ pipeline หรือเปลี่ยนเสียงที่เจ้าของเลือก
 
 **P8 Hybrid & EP001 Trial · 17 ธ.ค. 2026** ติดตั้ง [Minimal P8 Hybrid Master Timeline Assembler](production/p8.py) (`f3_rig` + `custom_html` + `media_asset`) แบบ Additive โดย **ไม่แตะ Core Engine** (`core_engine_touched: false` จากฐาน `2763fd1`) ผ่าน Acceptance Tests **AT01–AT12 ครบ 12/12** (ล็อกแคชเริ่มต้นเป็น `ffv1` lossless หลังเทียบ `AT10` กับ `h264_444_crf12`/`h264_420_crf14`, ตรวจ `AT12` ฝูงชน P7 21 ตัวละครผ่าน) จัดทำ [ผังจับคู่ 29 ช็อต EP001](episodes/EP001/mapping/EP001_asset_mapping.csv), [ทะเบียน Asset/สิทธิ์ที่ขาด](episodes/EP001/mapping/EP001_missing_register.md), [ผัง Blocking ในขบวน](episodes/EP001/mapping/BTS_Train_Blocking.md), เสียงไกด์ออฟไลน์ 30 คิว (`espeak-ng`, ไม่ใช้ Paid API) พร้อม [Manifest แบบ Retime](episodes/EP001/manifest/episode_draft.json) (`4,308` เฟรม / `179.50` วินาที) และเรนเดอร์ **EP001 Draft Animatic** (`1080×1920`, `24 fps`, BT.709, `qc_passed: true`, 0 defects) เสร็จสมบูรณ์ — **หยุดรอ Owner ตรวจอนุมัติ Checkpoint 2 ก่อนเข้าสู่ Full Production / จัดซื้อสิทธิ์**
