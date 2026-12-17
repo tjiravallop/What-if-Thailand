@@ -8,9 +8,16 @@ const castRects=@castRects
 const bodyAtlas=typeof Image==='undefined'?null:new Image()
 if(bodyAtlas)bodyAtlas.src='data:image/webp;base64,@bodyAtlas'
 const bodyRects=@bodyRects
+const zombieAtlas=typeof Image==='undefined'?null:new Image()
+if(zombieAtlas)zombieAtlas.src='data:image/webp;base64,@zombieHeads'
+const zombieRects=@zombieRects
+const zombieBodyAtlas=typeof Image==='undefined'?null:new Image()
+if(zombieBodyAtlas)zombieBodyAtlas.src='data:image/webp;base64,@zombieBodies'
 const castReady=Promise.all([
  castAtlas?castAtlas.decode():Promise.resolve(),
- bodyAtlas?bodyAtlas.decode():Promise.resolve()
+ bodyAtlas?bodyAtlas.decode():Promise.resolve(),
+ zombieAtlas?zombieAtlas.decode():Promise.resolve(),
+ zombieBodyAtlas?zombieBodyAtlas.decode():Promise.resolve()
 ])
 
 const characters=Object.freeze({
@@ -72,6 +79,39 @@ const characters=Object.freeze({
  }
 })
 
+const zombieCharacters=Object.freeze({
+ Z01:{
+  id:'Z01',baseChar:'01',name:'สาวออฟฟิศซอมบี้',role:'INFECTED OFFICE',
+  summary:'เชิ้ตครีมเปื้อนขาด • สายคล้องบัตร • สแล็คฉีก • ผิวเขียวมะกอกซีด (จาก infected-01)',
+  nativeProfile:'R08',baseProfile:'R02'
+ },
+ Z02:{
+  id:'Z02',baseChar:'02',name:'ชายวัยทำงานซอมบี้',role:'INFECTED COMMUTER',
+  summary:'โปโลเขียวเข้มขาดชาย • ชิโนกากี • ผิวเขียวมะกอกซีด (จาก infected-01)',
+  nativeProfile:'R08',baseProfile:'R01'
+ },
+ Z03:{
+  id:'Z03',baseChar:'03',name:'ชายสูงวัยซอมบี้',role:'INFECTED SHOPKEEPER',
+  summary:'เชิ้ตสก็อตแดงขาด • สแล็คเทาขาด • แตะหนังน้ำตาล (จาก infected-01)',
+  nativeProfile:'R08',baseProfile:'R05'
+ },
+ Z04:{
+  id:'Z04',baseChar:'04',name:'เด็กนักเรียนซอมบี้',role:'INFECTED SCHOOLBOY',
+  summary:'เชิ้ตขาวขาดเปื้อนเลือด • เป้เหลือง • ขาสั้นกรมท่า (จาก infected-01)',
+  nativeProfile:'R08',baseProfile:'R04'
+ },
+ Z05:{
+  id:'Z05',baseChar:'05',name:'รปภ. ซอมบี้',role:'INFECTED SECURITY',
+  summary:'หมวกแก๊ป รปภ. • เสื้อกั๊กสะท้อนแสงขาด • บู๊ทดำ (จาก infected-01)',
+  nativeProfile:'R08',baseProfile:'R06'
+ },
+ zbase:{
+  id:'zbase',baseChar:'hero',name:'ซอมบี้ต้นแบบ F3',role:'F3 INFECTED BASELINE',
+  summary:'ซอมบี้ต้นแบบ F3 จาก infected.png (เทียบสัดส่วนโครง R08)',
+  nativeProfile:'R08',baseProfile:'R01'
+ }
+})
+
 const castExpressions=Object.freeze([
  {id:'auto',label:'อัตโนมัติตามท่า'},
  {id:'neutral',label:'ปกติ (จากชีต)'},
@@ -102,12 +142,13 @@ function getRimBuffers(w,h){
 }
 
 function createCastRenderer(ctx,m,opts,helpers){
- const {charId,variant='A',expression='auto',helmet=true}=opts
+ const {charId,variant='A',expression='auto',helmet=true,infectedCast=false}=opts
  const spec=characters[charId]
  if(!spec||charId==='hero')return null
  const {black,paper,rim,enter,exit,p,ellipse,line,from,fingers}=helpers
  const {sin,cos,atan2,hypot,PI}=Math
- const sk=spec.skin
+ const sk=infectedCast?{near:'#c2a556',hi:'#d2b768',sh:'#7d6d3b',far:'#8c7d48',farSh:'#544a2b'}:spec.skin
+ const bAtlas=infectedCast?zombieBodyAtlas:bodyAtlas
  const slim=spec.build==='slender',sturdy=spec.build==='sturdy'
  const pMap=typeof profiles!=='undefined'?profiles:null
  const nativeP=pMap?pMap[spec.nativeProfile||'R01']:null
@@ -135,7 +176,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  // Draw a painted sprite aligned cleanly from joint A to joint D along the bone axis on target context g.
  function drawBoneOn(g,key,a,d){
   const r=bodyRects[key]
-  if(!bodyAtlas?.naturalWidth||!r)return
+  if(!bAtlas?.naturalWidth||!r)return
   const dist=hypot(d.x-a.x,d.y-a.y)
   const sy=dist/r.len,sx=r.wScale*wRel
   const dx=-r.px*sx,dy=-r.py*sy,dw=r.w*sx,dh=r.h*sy
@@ -143,19 +184,19 @@ function createCastRenderer(ctx,m,opts,helpers){
   g.translate(a.x,a.y)
   g.rotate(atan2(a.x-d.x,d.y-a.y))
   g.imageSmoothingQuality='high'
-  g.drawImage(bodyAtlas,r.x,r.y,r.w,r.h,dx,dy,dw,dh)
+  g.drawImage(bAtlas,r.x,r.y,r.w,r.h,dx,dy,dw,dh)
   g.restore()
  }
 
  function drawShoeOn(g,l,near){
   const sr=bodyRects[charId+'_shoe'+(near?'_near':'_far')]
-  if(!bodyAtlas?.naturalWidth||!sr)return
+  if(!bAtlas?.naturalWidth||!sr)return
   const sx=sr.scale*shoeXRel,sy=sr.scale*shoeYRel
   g.save()
   g.translate(l.ankle.x,l.ankle.y)
   g.rotate(l.angle)
   g.imageSmoothingQuality='high'
-  g.drawImage(bodyAtlas,sr.x,sr.y,sr.w,sr.h,-sr.ax*sx,-sr.ay*sy,sr.w*sx,sr.h*sy)
+  g.drawImage(bAtlas,sr.x,sr.y,sr.w,sr.h,-sr.ax*sx,-sr.ay*sy,sr.w*sx,sr.h*sy)
   g.restore()
  }
 
@@ -261,20 +302,20 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  function pelvisOn(g){
   const r=bodyRects[charId+'_pelvis']
-  if(!bodyAtlas?.naturalWidth||!r)return
+  if(!bAtlas?.naturalWidth||!r)return
   const ps=r.scale*pelvRel
   g.save()
   g.translate(m.hip.x,m.hip.y)
   g.rotate(m.lean*0.55)
   g.imageSmoothingQuality='high'
-  g.drawImage(bodyAtlas,r.x,r.y,r.w,r.h,-r.cx*ps,-r.cy*ps,r.w*ps,r.h*ps)
+  g.drawImage(bAtlas,r.x,r.y,r.w,r.h,-r.cx*ps,-r.cy*ps,r.w*ps,r.h*ps)
   g.restore()
  }
 
  function torsoBodyOn(g){
   neckOn(g)
   const r=bodyRects[charId+'_torso']
-  if(!bodyAtlas?.naturalWidth||!r)return
+  if(!bAtlas?.naturalWidth||!r)return
   g.save()
   g.translate(m.hip.x,m.hip.y)
   g.rotate(m.lean)
@@ -282,14 +323,15 @@ function createCastRenderer(ctx,m,opts,helpers){
   const sx=r.scaleX*tWRel,sy=r.scaleY*tHRel
   const dx=-r.hipX*sx,dy=-r.hipY*sy,dw=r.w*sx,dh=r.h*sy
   g.imageSmoothingQuality='high'
-  g.drawImage(bodyAtlas,r.x,r.y,r.w,r.h,dx,dy,dw,dh)
+  g.drawImage(bAtlas,r.x,r.y,r.w,r.h,dx,dy,dw,dh)
   g.restore()
  }
 
  function headOn(g,withDecor){
   const expr=pickExpr()
   const key=charId+variant+'_'+expr
-  const meta=castRects[key]||castRects[charId+'A_neutral']
+  const hAtlas=infectedCast?zombieAtlas:castAtlas
+  const meta=infectedCast?zombieRects['Z'+charId+'_head']:(castRects[key]||castRects[charId+'A_neutral'])
   const fSign=(m.face!==undefined&&m.face<0)?-1:1
   const fW=m.face!==undefined?(0.44+0.56*Math.abs(m.face)):1
   const isNape=m.look!==undefined&&Math.abs(m.look)<0.36
@@ -343,13 +385,13 @@ function createCastRenderer(ctx,m,opts,helpers){
    const k=headRel*(spec.helmetScale||1)
    g.clip(new Path2D(`M${-18*k} ${-9*k}L${30*k} ${-18*k} ${46*k} ${-12*k} ${48*k} ${14*k} ${52*k} ${44*k} ${-18*k} ${44*k}Z`))
   }
-  if(castAtlas?.naturalWidth&&meta){
+  if(hAtlas?.naturalWidth&&meta){
    const sc=meta.scale*headRel
    const sw=meta.w*sc,sh=meta.h*sc
    g.imageSmoothingQuality='high'
-   g.drawImage(castAtlas,meta.x,meta.y,meta.w,meta.h,-meta.earX*sc,-meta.earY*sc,sw,sh)
+   g.drawImage(hAtlas,meta.x,meta.y,meta.w,meta.h,-meta.earX*sc,-meta.earY*sc,sw,sh)
   }
-  if(withDecor&&m.closed){
+  if(withDecor&&!infectedCast&&m.closed){
    g.globalAlpha*=m.closed
    if(headRel!==1)g.scale(headRel,headRel)
    const e=spec.eye
@@ -380,7 +422,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  // Renders strictly outside the whole assembled character's back (-X) silhouette,
  // leaving ZERO cyan lines slicing across chests, shoulders, sleeves, or folded knees!
  function drawRim(subset='all'){
-  if(!bodyAtlas?.naturalWidth)return
+  if(!bAtlas?.naturalWidth)return
   const pts=[m.hip,m.neck,m.ear]
   for(const i of [0,1]){
    const l=m.leg[i],a=m.arm[i]
@@ -463,5 +505,25 @@ function drawCastHead(ctx,charId,variant='A',expr='neutral',x=0,y=0,size=80){
  const w=meta.w*k,h=meta.h*k
  ctx.imageSmoothingQuality='high'
  ctx.drawImage(castAtlas,meta.x,meta.y,meta.w,meta.h,x+(size-w)/2,y+(size-h)/2,w,h)
+ return true
+}
+
+function drawZombieRef(ctx,zid,x,y,maxW,maxH){
+ const meta=zombieRects[zid+'_ref']
+ if(!zombieAtlas?.naturalWidth||!meta)return false
+ const k=Math.min(maxW/meta.w,maxH/meta.h)
+ const w=meta.w*k,h=meta.h*k
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(zombieAtlas,meta.x,meta.y,meta.w,meta.h,x+(maxW-w)/2,y+(maxH-h)/2,w,h)
+ return true
+}
+
+function drawZombieHead(ctx,zid,x=0,y=0,size=80){
+ const meta=zombieRects[zid+'_head']
+ if(!zombieAtlas?.naturalWidth||!meta)return false
+ const k=Math.min((size-8)/meta.w,(size-8)/meta.h)
+ const w=meta.w*k,h=meta.h*k
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(zombieAtlas,meta.x,meta.y,meta.w,meta.h,x+(size-w)/2,y+(size-h)/2,w,h)
  return true
 }

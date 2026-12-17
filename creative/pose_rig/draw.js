@@ -480,6 +480,29 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    exit()
   }
  }
+ function clawArt(q){
+  const s=q.scale||1,rad=q.radius||84,al=q.alpha??1
+  if(al<=0.02)return
+  c.save();c.globalAlpha*=al
+  enter(q.x,q.y,q.angle||0.35,s)
+  const strokes=[-15,0,15]
+  for(const sy of strokes){
+   const len=rad*(sy===0?1.08:0.92)
+   p(black,`M${-len*0.28} ${sy-22}Q${len*0.26} ${sy-8} ${len*0.58} ${sy+24}Q${len*0.22} ${sy} ${-len*0.28} ${sy-14}Z`)
+   p('#b82924',`M${-len*0.24} ${sy-20}Q${len*0.24} ${sy-7} ${len*0.54} ${sy+21}Q${len*0.20} ${sy-1} ${-len*0.24} ${sy-15}Z`)
+   p('#efe2b6',`M${-len*0.16} ${sy-18}Q${len*0.18} ${sy-8} ${len*0.42} ${sy+11}Q${len*0.14} ${sy-4} ${-len*0.16} ${sy-15}Z`)
+  }
+  if(q.dbl){
+   enter(-12,18,-0.16,0.92)
+   for(const sy of [-12,4]){
+    const len=rad*0.85
+    p('#b82924',`M${-len*0.22} ${sy-16}Q${len*0.22} ${sy-6} ${len*0.48} ${sy+18}Q${len*0.18} ${sy-2} ${-len*0.22} ${sy-12}Z`)
+   }
+   exit()
+  }
+  exit()
+  c.restore()
+ }
  function torso(){
   if(m.infected)return infectedTorso()
   enter(m.hip.x,m.hip.y,m.lean)
@@ -577,9 +600,12 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    if(m.hip.y>-140&&(m.shock||m.fall))ellipse('#1225302b',m.hip.x,1,159*(P?P.bones.collar/163:1),6)
   }
  }
- const skin=character&&character!=='hero'&&(!m.infected||P?.id==='R08')
-  ?createCastRenderer(c,m,{charId:character,variant,expression,helmet},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
-  :null
+ const isZCast=typeof character==='string'&&/^Z0[1-5]$/.test(character)
+ const skin=isZCast
+  ?createCastRenderer(c,m,{charId:character.slice(1),variant:'A',expression:'neutral',helmet:false,infectedCast:true},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
+  :(character&&character!=='hero'&&character!=='zbase'&&(!m.infected||P?.id==='R08')
+   ?createCastRenderer(c,m,{charId:character,variant,expression,helmet},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
+   :null)
  const drawLeg=skin?skin.leg:leg
  const drawArm=skin?skin.arm:arm
  const drawTorso=skin?skin.torso:torso
@@ -608,6 +634,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   if(props&&m.props.pole)poleArt(m.props.pole)
   if(props&&m.props.weapon)weaponArt(m.props.weapon)
   drawArm(m.arm[0],true)
+  if(props&&m.props.claw)clawArt(m.props.claw)
   if(props&&m.props.weapon)weaponFx(m.props.weapon)
  }
  if(z)draw(c,z,{flip:z.mirror,shadow:false,bones,layer:'front'})

@@ -174,14 +174,17 @@ function showAttack(ctx, seconds) {
 รันใน creative/pose_rig ใช้ Node.js สำหรับ build และตรวจโครง ใช้ Python พร้อม Playwright และ Chromium สำหรับตรวจหน้าเดโมและทำภาพนิ่ง
 
 ```sh
-python3 extract_heads.py       # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มหัว/สีหน้าจาก cast_f3 (01–05 × A/B × 9 สีหน้า = 105 หัว)
-python3 extract_rig_parts.py   # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มชิ้นส่วนตัวจาก lineup-a.png (01–05 = 60 ชิ้น)
+python3 extract_heads.py         # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มหัว/สีหน้าจาก cast_f3 (01–05 × A/B × 9 สีหน้า = 105 หัว)
+python3 extract_rig_parts.py     # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มชิ้นส่วนตัวจาก lineup-a.png (01–05 = 60 ชิ้น)
+python3 extract_zombie_assets.py # รันใหม่เฉพาะเมื่ออัปเดตหัวซอมบี้ Z01–Z05 (infected-01.png) หรือทำสีตัวซอมบี้ (zombie-bodies.webp)
 node build.mjs
-node test.cjs                  # ตรวจโครงฐาน 78 ท่า × 2,001 ตัวอย่าง/ท่า (ไม่ถดถอย)
-node test_p2.cjs               # ตรวจ Master Rig ครบ 10 คอนฟิกโปรไฟล์ × 78 ท่า × 401 ตัวอย่าง
-node test_p3.cjs               # ตรวจ P3 (เท้าไม่ไถล, วิ่ง V2 ลอยกลางอากาศ/ถีบปลายเท้า, เบรก, หันหัวหันนำ, บันได 3 ขนาด + contraposto)
-node test_extra.cjs            # ตรวจชุดท่าเสริม Pre-P6 ครบ 10 คอนฟิก × 47 ท่าเสริม (รวม 78 ท่า: 16 ลูป, slopeWalk, เท้า/ฝ่ามือไม่จมพื้น, ไหล่/IK/มุมอาวุธ/วิถีกระสุน)
-python3 review_cast.py         # ตรวจครบ P2+P3+Pre-P6 (01–05 + hero × R01–R08 × 78 ท่า = 4,380 เฟรม, มือถือ 375px) + ออกแผ่นตรวจทั้งหมด
+node test.cjs                    # ตรวจโครงฐานคน 78 ท่า × 2,001 ตัวอย่าง/ท่า (ไม่ถดถอย)
+node test_p2.cjs                 # ตรวจ Master Rig ครบ 10 คอนฟิกโปรไฟล์ × 78 ท่า × 401 ตัวอย่าง
+node test_p3.cjs                 # ตรวจ P3 (เท้าไม่ไถล, วิ่ง V2 ลอยกลางอากาศ/ถีบปลายเท้า, เบรก, หันหัวหันนำ, บันได 3 ขนาด + contraposto)
+node test_extra.cjs              # ตรวจชุดท่าเสริม Pre-P6 ครบ 10 คอนฟิก × 47 ท่าเสริม (รวม 78 ท่า: 16 ลูป, slopeWalk, เท้า/ฝ่ามือไม่จมพื้น, ไหล่/IK/มุมอาวุธ/วิถีกระสุน)
+node test_zombie.cjs             # ตรวจชุดท่าเฉพาะซอมบี้ 18 ท่า × 4 หมวด (แยกขาดจาก 78 ท่าคน + ตรวจ R08 และจุดสัมผัสพื้น/ความต่อเนื่อง)
+python3 review_cast.py           # ตรวจครบ P2+P3+Pre-P6 คน (01–05 + hero × R01–R08 × 78 ท่า = 4,380 เฟรม, มือถือ 375px) + ออกแผ่นตรวจทั้งหมด
+python3 review_zombie.py         # ตรวจเฉพาะซอมบี้ (Z01–Z05 + zbase × R01–R08 × 18 ท่า = 648 เฟรม, มือถือ 375px) + ออกแผ่นตรวจซอมบี้ 3 แผ่น + F3_Zombie_Rig_Review.html
 python3 review.py
 ```
 
@@ -195,4 +198,13 @@ python3 review.py
 - **อาวุธ-แอคชัน (14):** `heavyCleave`, `spearThrust`, `spearThrow`, `swordSlash`, `knifeStab`, `pushForce`, `hurtStagger`, `shotKnockback`, `koCollapse`, `getUp`, `slideDash`, `pickupLow`, `pantExhaust`, `waveCall`
 - **ปืน-ระยะไกล (8):** `pistolAim`, `pistolCrouch`, `pistolWalk`, `rifleFire`, `proneSnipe`, `rpgFire`, `bowShoot`, `grenadeThrow`
 
-ผลอยู่ใน output/ (`F3_Rig.html`, `F3_Cast_Rig_Review.html`, `F3_Extra_Locomotion_Jump.png`, `F3_Extra_Combat_Action.png`, `F3_Extra_Firearms_Ranged.png`, ชุดแผ่น `F3_P3_*.png` และชุดแผ่น P2) แก้ `poses.js` สำหรับโครงและท่าเดิม แก้ `motion.js` สำหรับท่า V4/V5 แก้ `locomotion.js` สำหรับท่าก้าว–วิ่ง V2–บันได แก้ `extra-motions.js` สำหรับชุดท่าเสริม Pre-P6 แก้ `profiles.js` สำหรับสัดส่วน `R01–R08` แก้ `draw.js` / `cast-skins.js` / `extract_rig_parts.py` สำหรับเสื้อผ้า–ฉากบันได–ทางลาด–พร็อพ `ramp`/`ladder`/`vault`/`pole`/`weapon` แก้ `demo.html` / `cast-review.html` สำหรับเครื่องมือดูท่า แล้ว build ซ้ำ ไฟล์ใน output/ สร้างใหม่ได้ ฟอนต์จาก ../phase_05/f3_v3/art/Thai.ttf มีใบอนุญาต Noto_font_license.txt
+### ชุดท่าเฉพาะซอมบี้ (`zombie-motions.js` — 18 ท่าเฉพาะซอมบี้ แยกขาดจากท่าคน)
+
+แยกคลังท่า API (`R.zombieActions`, `R.sampleZombie`, `R.atTimeZombie`, `R.zombieCharacters`, `R.drawZombieRef`, `R.drawZombieHead`), ผิวตัวละคร (`Z01–Z05` จาก `infected-01.png` + `zombie-bodies.webp` + ฐาน `zbase` จาก `infected.png`) และหน้ารีวิว (`zombie-review.html` -> `F3_Zombie_Rig_Review.html`) ออกจากชุดคน 78 ท่าโดยสมบูรณ์ (`R.sample` ปฏิเสธไอดีท่าซอมบี้และ `F3_Cast_Rig_Review.html` แสดงเฉพาะท่าคน 78 ท่า):
+
+- **ซอมบี้นิ่ง-กระตุก (4):** `zIdleHunch`, `zIdleTwitch`, `zAlertTurn`, `zIdleStop`
+- **ซอมบี้เดิน-วิ่ง (6):** `zWalkDrag`, `zWalkReach`, `zWalkLurch`, `zRunChase`, `zRunStagger`, `zCrawlDrag`
+- **ซอมบี้โจมตี (4):** `zAttackClaw`, `zAttackDouble`, `zBiteLunge`, `zCrowdPush`
+- **ซอมบี้เจ็บ-ล้ม-ลุก (4):** `zHurtRecoil`, `zDeathBack`, `zDeathForward`, `zRiseUnnatural`
+
+ผลอยู่ใน `output/` (`F3_Rig.html`, `F3_Cast_Rig_Review.html`, `F3_Zombie_Rig_Review.html`, `F3_Extra_Locomotion_Jump.png`, `F3_Extra_Combat_Action.png`, `F3_Extra_Firearms_Ranged.png`, `F3_Zombie_5Cast_Compare.png`, `F3_Zombie_Idle_Loco_Sheet.png`, `F3_Zombie_Combat_Death_Sheet.png`, ชุดแผ่น `F3_P3_*.png` และชุดแผ่น P2) แก้ `poses.js` สำหรับโครงและท่าเดิม แก้ `motion.js` สำหรับท่า V4/V5 แก้ `locomotion.js` สำหรับท่าก้าว–วิ่ง V2–บันได แก้ `extra-motions.js` สำหรับชุดท่าเสริม Pre-P6 แก้ `zombie-motions.js` สำหรับชุดท่าเฉพาะซอมบี้ แก้ `profiles.js` สำหรับสัดส่วน `R01–R08` แก้ `draw.js` / `cast-skins.js` / `extract_rig_parts.py` / `extract_zombie_assets.py` สำหรับเสื้อผ้า–ฉากบันได–ทางลาด–พร็อพ–กรงเล็บซอมบี้ (`clawArt`) แก้ `demo.html` / `cast-review.html` / `zombie-review.html` สำหรับเครื่องมือดูท่า แล้ว build ซ้ำ ไฟล์ใน `output/` สร้างใหม่ได้ ฟอนต์จาก `../phase_05/f3_v3/art/Thai.ttf` มีใบอนุญาต `Noto_font_license.txt`

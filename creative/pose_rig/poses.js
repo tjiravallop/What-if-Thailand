@@ -31,6 +31,7 @@
  // @motion
  // @locomotion
  // @extraMotions
+ // @zombieMotions
  const actions=Object.freeze({
   ...movement,
   faceDown:{label:'ล้มคว่ำหน้า',seconds:1.42,center:205},
@@ -271,5 +272,17 @@
   }
   return sample(id,a.loop?t-Math.floor(t):clamp(t),options)
  }
- return {bones,profiles,resolveProfile,stairPresets,actions,bikeDefaults,sample,atTime}
+ function sampleZombie(id,phase=1,options={}){
+  if(!Object.hasOwn(zombieActions,id))throw Error('Unknown F3 zombie pose: '+id)
+  if(!Number.isFinite(phase))throw Error('Invalid phase')
+  const u=clamp(phase)
+  if(!options?.profile)return sampleZombieMotion(id,u,profiles.R01,options,false)
+  const P=resolveProfile(options.profile,options)
+  return sampleZombieMotion(id,u,P,options,true)
+ }
+ function atTimeZombie(id,seconds,options){
+  const a=zombieActions[id],t=seconds/a.seconds
+  return sampleZombie(id,a.loop?t-Math.floor(t):clamp(t),options)
+ }
+ return {bones,profiles,resolveProfile,stairPresets,actions,zombieActions,bikeDefaults,sample,atTime,sampleZombie,atTimeZombie}
 })
