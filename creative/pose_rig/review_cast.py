@@ -739,11 +739,11 @@ with sync_playwright() as pw:
         ['flyKick',      '04','R04',[0.16,0.36,0.48,0.80],0.35],
         ['flyKnee',      '05','R06',[0.16,0.34,0.46,0.80],0.30],
         ['axeKick',      '01','R02',[0.12,0.38,0.58,0.84],0.32],
-        ['heavyCleave',  '05','R06',[0.00,0.26,0.48,0.84],0.29],
-        ['spearThrust',  '02','R01',[0.00,0.22,0.44,0.84],0.31],
-        ['spearThrow',   '04','R04',[0.00,0.28,0.50,0.86],0.29],
-        ['swordSlash',   'hero','R01',[0.00,0.34,0.68,0.94],0.33],
-        ['knifeStab',    '02','R01',[0.00,0.22,0.44,0.84],0.38],
+        ['heavyCleave',  '05','R06',[0.00,0.26,0.45,0.84],0.26],
+        ['spearThrust',  '02','R01',[0.00,0.22,0.44,0.84],0.30],
+        ['spearThrow',   '04','R04',[0.28,0.40,0.50,0.84],0.28],
+        ['swordSlash',   'hero','R01',[0.16,0.34,0.68,0.94],0.28],
+        ['knifeStab',    '02','R01',[0.00,0.22,0.44,0.84],0.36],
         ['pushForce',    '01','R02',[0.00,0.26,0.48,0.86],0.40],
         ['hurtStagger',  '03','R05',[0.00,0.22,0.52,0.88],0.38],
         ['shotKnockback','05','R06',[0.00,0.36,0.64,0.95],0.30],
@@ -829,6 +829,48 @@ with sync_playwright() as pw:
       return cv.toDataURL().split(',')[1]
     }''')
     (out / 'F3_Extra_Firearms_Ranged.png').write_bytes(base64.b64decode(b_ex3))
+
+    # Board Melee-Fix: High-res 5x6 phase strip for the 5 melee weapon motions
+    b_melee = page.evaluate('''() => {
+      const specs = [
+        ['heavyCleave', '05',   'R06', [0.00, 0.26, 0.42, 0.48, 0.62, 0.86], ['เตรียม', 'เงื้อข้ามหัว', 'ฟาดลง + Arc', 'กระแทกเต็มแรง', 'ค้างแรงส่ง', 'คืนท่า'], 0.26],
+        ['spearThrust', '02',   'R01', [0.00, 0.22, 0.36, 0.44, 0.60, 0.88], ['คุมหอกสองมือ', 'ดึงอัดพลัง', 'ก้าวส่งตัว', 'แทงพุ่งสุด + FX', 'ค้างปลาย', 'ดึงกลับ'], 0.29],
+        ['spearThrow',  '04',   'R04', [0.00, 0.28, 0.40, 0.50, 0.68, 0.88], ['ถือเตรียมพุ่ง', 'ง้างหลังเล็ง', 'เหวี่ยงข้ามหัว', 'ปล่อยพุ่งสูง', 'ตามส่ง + หอกพุ่ง', 'ทรงตัว'], 0.28],
+        ['swordSlash',  'hero', 'R01', [0.16, 0.33, 0.50, 0.62, 0.68, 0.90], ['เงื้อบน 1', 'ฟันเฉียงลง', 'ขดต่ำเก็บแรง', 'ก้าวเสริมส่ง', 'งัดเสยขึ้น 2', 'คืนท่า'], 0.28],
+        ['knifeStab',   '01',   'R02', [0.00, 0.22, 0.36, 0.44, 0.58, 0.86], ['การ์ดประชิด', 'มือซ้ายเปิด+ง้าง', 'พุ่งเท้าเหยียบ', 'กระทุ้งมีด + FX', 'ค้างระยะ', 'ดึงกลับการ์ด'], 0.38],
+      ]
+      const cw = 228, ch = 205, lw = 250, header = 60
+      const cv = document.createElement('canvas')
+      cv.width = lw + cw * 6; cv.height = header + ch * specs.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 104, 40)
+      g.fillStyle = '#071f26'; g.font = '900 17px Arial'; g.fillText('MELEE FIX', 18, 36)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 18px Thai'
+      g.fillText('ตรวจแก้ 5 ท่าอาวุธระยะประชิด (6 จังหวะครบช่วง • ฟาดสองมือ / แทงพุ่ง / ขว้างข้ามหัว / ฟันดาบ 2 จังหวะ / แทงมีด CQC)', 132, 36)
+      specs.forEach(([aid, cid, pid, us, tags, sc], r) => {
+        const y0 = header + r * ch, a = R.actions[aid]
+        g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
+        g.fillStyle = '#86e4d4'; g.font = 'bold 14px Thai'; g.fillText(a.label, 12, y0 + 48)
+        g.fillStyle = '#a8c9c8'; g.font = '12px monospace'
+        g.fillText(`${aid} • ${cid==='hero'?'hero':cid+'A'} (${pid})`, 12, y0 + 76)
+        g.fillText(`${a.group} • ${a.seconds.toFixed(2)}s`, 12, y0 + 98)
+        us.forEach((u, c) => {
+          const x0 = lw + c * cw, gy = y0 + ch - 20
+          const m = R.sample(aid, u, {profile: pid})
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 2, cw - 4, ch - 4); g.clip()
+          g.fillStyle = '#f6f2e4'; g.fillRect(x0 + 2, y0 + 2, cw - 4, ch - 4)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 18); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          const cx = a.center * sc
+          R.draw(g, m, {x: x0 + cw/2 - cx, y: gy, scale: sc, character: cid, variant: 'A', expression: 'auto'})
+          g.fillStyle = '#14343a'; g.font = 'bold 11px monospace'; g.fillText(`u=${u.toFixed(2)}`, x0 + 8, y0 + 17)
+          g.fillStyle = '#b03721'; g.font = 'bold 11px Thai'; g.fillText(tags[c] || '', x0 + 68, y0 + 17)
+          g.restore()
+        })
+      })
+      return cv.toDataURL().split(',')[1]
+    }''')
+    (out / 'F3_Melee_Weapons_Fix.png').write_bytes(base64.b64decode(b_melee))
 
     # Verify baseline F3_Rig.html loads cleanly with 0 JS errors
     p2 = browser.new_page(viewport={'width': 1100, 'height': 840})

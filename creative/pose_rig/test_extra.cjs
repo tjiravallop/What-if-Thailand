@@ -140,15 +140,49 @@ for(const cfg of configs){
   assert(dist(m.hip,m.leg[0].ankle)>=0.88*maxLeg,`${cfg.label} ${lid} lead leg not extended cleanly`)
  }
 
- // 6c. heavyCleave: blade chops forward-downward (> 1.2 rad), NOT backward!
- const hcPeak=R.sample('heavyCleave',0.48,cfg.opts)
- assert(hcPeak.props.pole.tip==='blade'&&hcPeak.props.pole.angle>1.2,
-  `${cfg.label} heavyCleave pole angle wrong: ${hcPeak.props.pole.angle}`)
+ // 6c. heavyCleave: overhead windup, deep chop (> 1.85 rad), 2-hand grip aligned on pole axis, slash arc & zero foot slide
+ const hcWup=R.sample('heavyCleave',0.26,cfg.opts),hcPeak=R.sample('heavyCleave',0.48,cfg.opts),hcArc=R.sample('heavyCleave',0.42,cfg.opts)
+ assert(hcWup.props.pole.angle<-0.8,`${cfg.label} heavyCleave missing overhead windup: ${hcWup.props.pole.angle}`)
+ assert(hcPeak.props.pole.tip==='blade'&&hcPeak.props.pole.angle>1.85&&hcArc.props.pole.arc>0.3,
+  `${cfg.label} heavyCleave peak/arc wrong: ang=${hcPeak.props.pole.angle} arc=${hcArc.props.pole.arc}`)
+ for(const chkU of [0.26,0.45,0.60]){
+  const hm=R.sample('heavyCleave',chkU,cfg.opts),pol=hm.props.pole
+  const ax=Math.sin(pol.angle),ay=-Math.cos(pol.angle),nx=Math.cos(pol.angle),ny=Math.sin(pol.angle)
+  const wScale=Math.min(1.12,Math.max(0.72,B.fore/78))
+  const fg=a=>({x:a.wrist.x+3*wScale*Math.cos(a.hand)-5*wScale*Math.sin(a.hand),y:a.wrist.y+3*wScale*Math.sin(a.hand)+5*wScale*Math.cos(a.hand)})
+  const g0=fg(hm.arm[0]),g1=fg(hm.arm[1])
+  const perp=Math.abs((g1.x-pol.grip.x)*nx+(g1.y-pol.grip.y)*ny),along=(g1.x-pol.grip.x)*ax+(g1.y-pol.grip.y)*ay
+  assert(Math.hypot(g0.x-pol.grip.x,g0.y-pol.grip.y)<1.5&&perp<2&&along<0&&along>-pol.tail,
+   `${cfg.label} heavyCleave hands off pole at u=${chkU}: perp=${perp} along=${along}`)
+ }
+ {
+  const lx=R.sample('heavyCleave',0.40,cfg.opts).leg[0].heel.x
+  for(const cu of [0.48,0.56,0.68])near(R.sample('heavyCleave',cu,cfg.opts).leg[0].heel.x,lx,0.5)
+ }
 
- // 6d. spearThrust horizontal & spearThrow flies forward after u=0.50!
- assert(R.sample('spearThrust',0.44,cfg.opts).props.pole.tip==='spear')
+ // 6d. spearThrust: wide 2-hand shaft lock below neck, long thrust + zero slide; spearThrow: true OVERHEAD whip + forward ballistic flight
+ const stStart=R.sample('spearThrust',0.22,cfg.opts),stEnd=R.sample('spearThrust',0.44,cfg.opts)
+ assert(stEnd.props.pole.tip==='spear'&&stEnd.props.pole.thrust>0.3,`${cfg.label} spearThrust missing thrust FX`)
+ assert(stEnd.props.pole.grip.y>stEnd.neck.y+12*standS,`${cfg.label} spearThrust shaft too high near neck`)
+ assert(stEnd.props.pole.grip.x-stStart.props.pole.grip.x>90*(B.upper+B.fore)/164,
+  `${cfg.label} spearThrust stroke short: ${stEnd.props.pole.grip.x-stStart.props.pole.grip.x}`)
+ {
+  const wScale=Math.min(1.12,Math.max(0.72,B.fore/78)),armS=(B.upper+B.fore)/164
+  const fg=a=>({x:a.wrist.x+3*wScale*Math.cos(a.hand)-5*wScale*Math.sin(a.hand),y:a.wrist.y+3*wScale*Math.sin(a.hand)+5*wScale*Math.cos(a.hand)})
+  const pol=stEnd.props.pole,nx=Math.cos(pol.angle),ny=Math.sin(pol.angle)
+  const g0=fg(stEnd.arm[0]),g1=fg(stEnd.arm[1])
+  assert(dist(stEnd.arm[0].wrist,stEnd.arm[1].wrist)>=60*armS,`${cfg.label} spearThrust hands too close`)
+  assert(Math.abs((g1.x-pol.grip.x)*nx+(g1.y-pol.grip.y)*ny)<2&&dist(g0,pol.grip)<1.5,`${cfg.label} spearThrust 2-hand axis drift`)
+  const lx=R.sample('spearThrust',0.40,cfg.opts).leg[0].heel.x
+  for(const cu of [0.48,0.56,0.64])near(R.sample('spearThrust',cu,cfg.opts).leg[0].heel.x,lx,0.5)
+ }
+ const thWup=R.sample('spearThrow',0.28,cfg.opts),thWhip=R.sample('spearThrow',0.40,cfg.opts)
  const stRel=R.sample('spearThrow',0.50,cfg.opts),stFly=R.sample('spearThrow',0.86,cfg.opts)
- assert(stFly.props.pole.tip==='spear'&&stFly.props.pole.grip.x>stRel.props.pole.grip.x+120*xScale,
+ assert(thWup.arm[0].wrist.y<thWup.arm[0].shoulder.y-18*standS,`${cfg.label} spearThrow windup not high`)
+ assert(thWhip.arm[0].wrist.y<thWhip.arm[0].shoulder.y-55*standS,`${cfg.label} spearThrow whip dropped underhand: wrY=${thWhip.arm[0].wrist.y} shY=${thWhip.arm[0].shoulder.y}`)
+ assert(stRel.arm[0].wrist.y<stRel.arm[0].shoulder.y-18*standS,`${cfg.label} spearThrow release not overhead`)
+ assert(thWup.arm[1].wrist.x>thWup.arm[1].shoulder.x+60*(B.upper+B.fore)/164,`${cfg.label} spearThrow off-hand not aiming`)
+ assert(stFly.props.pole.tip==='spear'&&stFly.props.pole.grip.x>stRel.props.pole.grip.x+120*xScale&&stFly.props.pole.thrust>0.2,
   `${cfg.label} spearThrow spear did not fly forward: rel=${stRel.props.pole.grip.x} vs fly=${stFly.props.pole.grip.x}`)
 
  // 6e. jumpHop, jumpArc, leapVault arms swing FORWARD-UP (not backward behind torso!)
@@ -158,10 +192,22 @@ for(const cfg of configs){
    `${cfg.label} ${jid} arm[0] swung backward at u=${tu}: wr=${m.arm[0].wrist.x} vs sh=${m.arm[0].shoulder.x}`)
  }
 
- // 6f. New weapons, ladder, bow arrow & grenade projectile flight + knockback/KO supine
+ // 6f. Sword 2-hit cleave+uppercut, Knife tactical CQC lunge, Ladder, Ranged weapons & projectiles
  assert(R.sample('ladderClimb',0.50,cfg.opts).props.ladder.rungStep>0)
- assert.equal(R.sample('swordSlash',0.34,cfg.opts).props.weapon.kind,'sword')
- assert.equal(R.sample('knifeStab',0.44,cfg.opts).props.weapon.kind,'knife')
+ const swWup=R.sample('swordSlash',0.16,cfg.opts),swH1=R.sample('swordSlash',0.33,cfg.opts),swLo=R.sample('swordSlash',0.50,cfg.opts),swH2=R.sample('swordSlash',0.70,cfg.opts)
+ assert(swWup.props.weapon.kind==='sword'&&swWup.props.weapon.angle<-0.7&&swH1.props.weapon.arc>0.5,
+  `${cfg.label} swordSlash hit1 windup/arc wrong: ang=${swWup.props.weapon.angle} arc=${swH1.props.weapon.arc}`)
+ assert(R.sample('swordSlash',0.36,cfg.opts).props.weapon.angle>2.0&&swLo.props.weapon.angle>2.2,`${cfg.label} swordSlash hit1 follow-through shallow`)
+ assert(swH2.props.weapon.angle<0.2&&R.sample('swordSlash',0.67,cfg.opts).props.weapon.arc<-0.5,`${cfg.label} swordSlash hit2 reverse arc wrong`)
+ assert(swH2.arm[0].wrist.y<R.sample('swordSlash',0.36,cfg.opts).arm[0].wrist.y-70*(B.upper+B.fore)/164,`${cfg.label} swordSlash hit2 failed to rise`)
+ const knWup=R.sample('knifeStab',0.22,cfg.opts),knHit=R.sample('knifeStab',0.44,cfg.opts)
+ assert(knHit.props.weapon.kind==='knife'&&knHit.props.weapon.thrust>0.3,`${cfg.label} knifeStab missing thrust FX`)
+ assert(knHit.arm[0].wrist.x-knWup.arm[0].wrist.x>125*(B.upper+B.fore)/164,`${cfg.label} knifeStab thrust stroke short`)
+ assert((knWup.arm[1].wrist.x-knWup.arm[1].shoulder.x)-(knHit.arm[1].wrist.x-knHit.arm[1].shoulder.x)>70*(B.upper+B.fore)/164,`${cfg.label} knifeStab off-hand check failed`)
+ {
+  const lx=R.sample('knifeStab',0.38,cfg.opts).leg[0].heel.x
+  for(const cu of [0.46,0.54,0.64])near(R.sample('knifeStab',cu,cfg.opts).leg[0].heel.x,lx,0.5)
+ }
  assert.equal(R.sample('pistolAim',0.34,cfg.opts).props.weapon.kind,'pistol')
  assert.equal(R.sample('pistolCrouch',0.45,cfg.opts).props.weapon.kind,'pistol')
  assert.equal(R.sample('rifleFire',0.45,cfg.opts).props.weapon.kind,'rifle')

@@ -38,11 +38,11 @@ Object.assign(movement,{
  axeKick:action('เตะสับลงสูง (Axe Kick)','ต่อสู้เสริม',1.08,.38,30,.76),
 
  // Group 4: อาวุธ-แอคชัน (Pole/Sword/Knife, Push, Hurt/Knockback/KO, Get Up, Slide, Utility)
- heavyCleave:action('ฟาดอาวุธสองมือ (Cleave)','อาวุธ-แอคชัน',1.16,.48,40,.72,true),
- spearThrust:action('แทงพุ่งตัว (Thrust Lunge)','อาวุธ-แอคชัน',1.04,.44,45,.72,true),
- spearThrow:action('ขว้างสุดแรง (Throw)','อาวุธ-แอคชัน',1.12,.50,115,.64,true),
- swordSlash:action('ฟันดาบ 2 จังหวะ (Sword Slash)','อาวุธ-แอคชัน',1.12,.34,40,.76,true),
- knifeStab:action('แทงมีดระยะประชิด (Knife Stab)','อาวุธ-แอคชัน',.86,.44,30,.86,true),
+ heavyCleave:action('ฟาดอาวุธสองมือ (Cleave)','อาวุธ-แอคชัน',1.20,.46,60,.66,true),
+ spearThrust:action('แทงพุ่งตัว (Thrust Lunge)','อาวุธ-แอคชัน',1.04,.44,80,.64,true),
+ spearThrow:action('ขว้างสุดแรง (Throw)','อาวุธ-แอคชัน',1.12,.50,135,.60,true),
+ swordSlash:action('ฟันดาบ 2 จังหวะ (Sword Slash)','อาวุธ-แอคชัน',1.16,.34,65,.68,true),
+ knifeStab:action('แทงมีดระยะประชิด (Knife Stab)','อาวุธ-แอคชัน',.88,.44,45,.78,true),
  pushForce:action('ผลักสุดแรง/ดันประตู (Push • M079)','อาวุธ-แอคชัน',1.08,.48,25,.88),
  hurtStagger:action('โดนกระแทก/เซถอย (Hurt • M043)','อาวุธ-แอคชัน',1.08,.24,-45,.82),
  shotKnockback:action('โดนยิง/ระเบิดกระเด็น (Knockback)','อาวุธ-แอคชัน',1.32,.36,-70,.72),
@@ -163,6 +163,19 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
  const standS=(B.thigh+B.shin+F.height)/265
  const xScale=min(P.stride,legS*1.03)
  const wScale=clamp(B.fore/78,0.72,1.12)
+ const hs=withProfile?wScale:1
+ const armS=(B.upper+B.fore)/164
+ const fistGrip=a=>{const ch=cos(a.hand),sh=sin(a.hand);return pt(a.wrist.x+3*hs*ch-5*hs*sh,a.wrist.y+3*hs*sh+5*hs*ch)}
+ const stepTrack=(tu,segs,rollFn)=>{
+  const s=segs.find((seg,idx)=>idx===segs.length-1||tu<=seg.t1)
+  if(s.x!==undefined)return {foot:locPlanted(s.x,rollFn?rollFn(tu):0,F,0),planted:true}
+  const sw=clamp((tu-s.t0)/max(1e-5,s.t1-s.t0)),e=step(0,1,sw)
+  const fa=locPlanted(s.x0,s.roll0||0,F,0),fb=locPlanted(s.x1,s.roll1||0,F,0)
+  const ang=mix(s.roll0||0,s.roll1||0,e)-0.16*sin(PI*sw)
+  const ank=pt(mix(fa.ankle.x,fb.ankle.x,e),mix(fa.ankle.y,fb.ankle.y,e)-(s.lift||28)*legS*Math.pow(sin(PI*sw),1.15))
+  const f=locFootAt(ank,ang,F),pen=max(f.toe.y,f.heel.y)
+  return {foot:pen>0?locFootAt(pt(ank.x,ank.y-pen),ang,F):f,planted:false}
+ }
  const infQ=P.infected?0.84:1
  const kneeDrop=(P.kneeBias||0)*52
  const uprightHead=P.asym?P.asym.headCock*sin(u*PI*2+0.7)*0.45:0
@@ -809,81 +822,129 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
  }
 
  // ==================== GROUP 4: อาวุธ-แอคชัน ====================
- // 25) HEAVY CLEAVE & 26) SPEAR THRUST (Locked weapon axis!)
- if(id==='heavyCleave'||id==='spearThrust'){
-  const isCleave=id==='heavyCleave'
-  const hipRaw=pt(C(0,0,.22,-14,.46,isCleave?42:68,1,12)*xScale,-(H0-C(0,16,.24,isCleave?22:28,.46,isCleave?46:56,1,16)*standS+kneeDrop))
-  const lean=C(0,6,.24,isCleave?-16:-10,.46,isCleave?30:32,1,6)*R+P.leanBias,tilt=C(0,2,.24,-6,.46,6,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(C(0,26,.46,isCleave?68:94,1,28)*xScale,0,F,0),f1=locPlanted(-42*xScale,C(0,0,.46,.24,1,0)*infQ,F,0)
-  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+ // 25) HEAVY CLEAVE (Two-handed overhead bearded axe cleave — true 2-hand grip lock & zero foot slide)
+ if(id==='heavyCleave'){
+  const t0=stepTrack(u,[
+   {t0:0,t1:.18,x:36*xScale},{t0:.18,t1:.38,x0:36*xScale,x1:86*xScale,lift:32},
+   {t0:.38,t1:.72,x:86*xScale},{t0:.72,t1:.92,x0:86*xScale,x1:36*xScale,lift:26},{t0:.92,t1:1,x:36*xScale}
+  ])
+  const f1=locPlanted(-52*xScale,C(0,0,.28,0,.48,0.34,.64,0.32,.86,0,1,0)*infQ,F,0)
+  const hipRaw=pt(C(0,0,.26,-22,.46,58,.60,62,.82,22,1,0)*xScale,-(H0-C(0,22,.26,30,.46,66,.60,68,1,22)*standS+kneeDrop))
+  const lean=C(0,8,.26,-16,.46,36,.60,38,1,8)*R+P.leanBias,tilt=C(0,2,.26,-10,.46,10,.60,10,1,2)*R+P.tiltBias+uprightHead
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[t0.foot,f1],[t0.planted,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const sh0=locShoulder(hip,lean,0,P)
-  const ang=isCleave?C(0,0.48,.13,-0.12,.26,-0.78,.37,0.58,.48,2.08,.76,1.28,1,0.48):C(0,1.48,.22,1.46,.44,1.56,.76,1.50,1,1.48)
-  const grip=isCleave
-   ?pt(sh0.x+C(0,68,.13,72,.26,-24,.37,88,.48,112,.76,78,1,68)*(B.upper/86),sh0.y+C(0,22,.13,-34,.26,-112,.37,-42,.48,38,.76,34,1,22)*(B.fore/78))
-   :pt(sh0.x+C(0,56,.22,18,.44,132,.76,68,1,56)*(B.upper/86),sh0.y+C(0,32,.22,36,.44,10,.76,30,1,32)*(B.fore/78))
-  const spreadHand=isCleave?13*wScale:18*wScale
-  const arm=[0,1].map(i=>{
-   const sign=i===0?1:-1
-   const tgt=add(grip,sign*spreadHand*sin(ang),-sign*spreadHand*cos(ang))
-   return solveExtraArmIK(hip,lean,i,tgt,'fist',P,0,withProfile)
-  })
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{pole:{grip,angle:ang,length:(isCleave?196:208)*(B.collar/163),tip:isCleave?'blade':'spear'}}})
+  const angDes=C(0,0.48,.14,-0.22,.26,-0.96,.33,-0.90,.41,0.92,.48,2.24,.60,2.30,.80,1.25,1,0.48)
+  const tgt0=pt(
+   sh0.x+C(0,66,.14,58,.26,-16,.33,-10,.41,112,.48,114,.60,110,.80,78,1,66)*armS,
+   sh0.y+C(0,12,.14,-48,.26,-92,.33,-96,.41,-52,.48,54,.60,62,.80,32,1,12)*armS
+  )
+  const tgt1=add(tgt0,-30*wScale*sin(angDes),30*wScale*cos(angDes))
+  const arm=[solveExtraArmIK(hip,lean,0,tgt0,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,tgt1,'fist',P,0,withProfile)]
+  const g0=fistGrip(arm[0]),g1=fistGrip(arm[1])
+  const poleAng=atan2(g0.x-g1.x,-(g0.y-g1.y))
+  const arc=step(0.35,0.43,u)*(1-step(0.47,0.56,u))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{pole:{grip:g0,angle:poleAng,tail:52*(B.collar/163),head:140*(B.collar/163),scale:wScale,tip:'blade',arc}}})
  }
 
- // 27) SPEAR THROW (Deterministic release anchor so spear flies far forward cleanly!)
+ // 26) SPEAR THRUST (Wide 2-hand spearman lunge at chest level — true shaft lock & thrust streaks)
+ if(id==='spearThrust'){
+  const t0=stepTrack(u,[
+   {t0:0,t1:.18,x:38*xScale},{t0:.18,t1:.38,x0:38*xScale,x1:108*xScale,lift:30},
+   {t0:.38,t1:.68,x:108*xScale},{t0:.68,t1:.90,x0:108*xScale,x1:38*xScale,lift:26},{t0:.90,t1:1,x:38*xScale}
+  ])
+  const f1=locPlanted(-56*xScale,C(0,0,.24,0,.44,0.42,.62,0.40,.86,0,1,0)*infQ,F,0)
+  const hipRaw=pt(C(0,0,.22,-26,.44,72,.58,76,1,0)*xScale,-(H0-C(0,24,.22,34,.44,68,.58,68,1,24)*standS+kneeDrop))
+  const lean=C(0,8,.22,-8,.44,34,.58,34,1,8)*R+P.leanBias,tilt=C(0,2,.22,-6,.44,8,1,2)*R+P.tiltBias+uprightHead
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[t0.foot,f1],[t0.planted,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P),sh1=locShoulder(hip,lean,1,P)
+  const tgtRear=pt(sh0.x+C(0,-14,.22,-58,.44,54,.58,58,.84,-4,1,-14)*armS,sh0.y+C(0,56,.22,54,.44,34,.58,34,.84,52,1,56)*armS)
+  const tgtFront=pt(sh1.x+C(0,78,.22,38,.44,148,.58,150,.84,86,1,78)*armS,sh1.y+C(0,34,.22,44,.44,26,.58,26,.84,34,1,34)*armS)
+  const arm=[solveExtraArmIK(hip,lean,0,tgtRear,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,tgtFront,'fist',P,0,withProfile)]
+  const gRear=fistGrip(arm[0]),gFront=fistGrip(arm[1])
+  const poleAng=atan2(gFront.x-gRear.x,-(gFront.y-gRear.y))
+  const thrust=step(0.34,0.42,u)*(1-step(0.47,0.56,u))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{pole:{grip:gRear,angle:poleAng,tail:58*(B.collar/163),head:232*(B.collar/163),scale:wScale,tip:'spear',thrust}}})
+ }
+
+ // 27) SPEAR THROW (True overhead javelin whip + block-step plant + center-of-balance spear flight)
  if(id==='spearThrow'){
   const poseAt=tu=>{
-   const hR=pt(Cu(tu,0,0,.28,-18,.50,26,1,8)*xScale,-(H0-Cu(tu,0,16,.28,28,.50,36,1,14)*standS+kneeDrop))
-   const ln=Cu(tu,0,6,.28,-18,.50,24,.78,10,1,4)*R+P.leanBias,tl=Cu(tu,0,2,.28,-8,.50,8,1,2)*R+P.tiltBias+uprightHead
-   const f0=locPlanted(Cu(tu,0,28,.50,68,1,30)*xScale,0,F,0),f1=locPlanted(-46*xScale,Cu(tu,0,0,.50,.32,1,0)*infQ,F,0)
-   const {hip,legs}=finalizeLocomotionLegs(hR,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+   const t0=stepTrack(tu,[
+    {t0:0,t1:.22,x:34*xScale},{t0:.22,t1:.42,x0:34*xScale,x1:92*xScale,lift:34},
+    {t0:.42,t1:.76,x:92*xScale},{t0:.76,t1:.94,x0:92*xScale,x1:34*xScale,lift:26},{t0:.94,t1:1,x:34*xScale}
+   ])
+   const f1=locPlanted(-52*xScale,Cu(tu,0,0,.28,0,.48,0.48,.72,0.40,.92,0,1,0)*infQ,F,0)
+   const hR=pt(Cu(tu,0,-6,.28,-22,.42,16,.50,36,.68,28,1,6)*xScale,-(H0-Cu(tu,0,20,.28,32,.50,48,.70,38,1,20)*standS+kneeDrop))
+   const ln=Cu(tu,0,8,.28,-20,.40,4,.50,28,.66,34,1,12)*R+P.leanBias,tl=Cu(tu,0,2,.28,-10,.40,2,.50,6,.66,8,1,2)*R+P.tiltBias+uprightHead
+   const {hip,legs}=finalizeLocomotionLegs(hR,[t0.foot,f1],[t0.planted,true],[0,0],B,F,P.hipRadius)
    const neck=up(hip,B.collar,ln),ear=up(neck,B.neck,tl)
-   const rel=step(0.50,0.58,tu)
+   const rel=step(0.49,0.56,tu)
    const arm=[0,1].map(i=>{
-    const upA=i===0?Cu(tu,0,0.6,.28,-2.15,.50,1.08,.76,0.45,1,0.18):Cu(tu,0,0.45,.28,1.15,.50,-0.45,1,0.12)
-    const foA=i===0?upA+Cu(tu,0,0.9,.28,0.65,.50,0.16,1,0.28):upA+Cu(tu,0,0.5,.28,0.18,.50,0.75,1,0.25)
-    return solveExtraArm(hip,ln,i,upA,foA,{mixW:i===0?rel:0},P,0,withProfile)
+    const upA=i===0?Cu(tu,0,3.82,.28,4.55,.40,3.05,.50,2.02,.68,0.72,.88,0.45,1,0.45):Cu(tu,0,1.35,.28,1.72,.40,0.45,.50,-0.55,.68,-0.78,1,0.28)
+    const foA=i===0?Cu(tu,0,1.62,.28,3.95,.40,3.95,.50,1.85,.68,0.95,.88,0.70,1,0.70):Cu(tu,0,1.65,.28,1.78,.40,0.95,.50,0.35,.68,-0.15,1,0.65)
+    return solveExtraArm(hip,ln,i,upA,foA,i===0?{mixW:rel}:'fist',P,0,withProfile)
    })
    return {hip,lean:ln,tilt:tl,neck,ear,legs,arm}
   }
-  const cur=poseAt(u),relPose=poseAt(0.50),relOrigin=relPose.arm[0].wrist
+  const cur=poseAt(u),relPose=poseAt(0.50),relOrigin=fistGrip(relPose.arm[0])
   const fly=clamp((u-0.50)/0.50)
-  const thrown=pt(relOrigin.x+260*xScale*fly,min(-24,relOrigin.y-42*fly+66*fly*fly))
-  const grip=u<=0.50?cur.arm[0].wrist:thrown
-  const pitch=u<=0.50?C(0,1.45,.28,1.25,.50,1.52):1.52+0.26*fly
-  return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{props:{pole:{grip,angle:pitch,length:184*(B.collar/163),tip:'spear'}}})
+  const thrown=pt(relOrigin.x+280*xScale*fly,min(-24,relOrigin.y-46*fly+62*fly*fly))
+  const grip=u<=0.50?fistGrip(cur.arm[0]):thrown
+  const pitch=u<=0.50?C(0,1.20,.28,1.26,.40,1.36,.50,1.44):1.44+0.28*fly
+  const thrust=u>0.50?clamp(fly*3.5)*(1-0.4*fly):0
+  return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{props:{pole:{grip,angle:pitch,tail:92*(B.collar/163),head:114*(B.collar/163),scale:wScale,tip:'spear',thrust}}})
  }
 
- // 28) SWORD SLASH (2-hit diagonal down + reverse combo with blade arc smear!)
+ // 28) SWORD SLASH (2-hit diagonal cleave + rising reverse uppercut combo with bold crescent FX)
  if(id==='swordSlash'){
-  const hipRaw=pt(C(0,0,.18,-10,.34,36,.52,18,.68,48,1,6)*xScale,-(H0-C(0,16,.34,34,.52,24,.68,38,1,16)*standS+kneeDrop))
-  const lean=C(0,6,.18,-12,.34,26,.52,8,.68,28,1,6)*R+P.leanBias,tilt=C(0,2,.34,6,.68,-4,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(C(0,32,.34,64,.68,78,1,32)*xScale,0,F,0),f1=locPlanted(-44*xScale,C(0,0,.34,.22,.68,.30,1,0)*infQ,F,0)
-  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const t0=stepTrack(u,[
+   {t0:0,t1:.14,x:38*xScale},{t0:.14,t1:.30,x0:38*xScale,x1:76*xScale,lift:28},
+   {t0:.30,t1:.50,x:76*xScale},{t0:.50,t1:.64,x0:76*xScale,x1:104*xScale,lift:26},
+   {t0:.64,t1:.80,x:104*xScale},{t0:.80,t1:.96,x0:104*xScale,x1:38*xScale,lift:28},{t0:.96,t1:1,x:38*xScale}
+  ])
+  const t1=stepTrack(u,[
+   {t0:0,t1:.48,x:-48*xScale},{t0:.48,t1:.64,x0:-48*xScale,x1:-24*xScale,lift:22},
+   {t0:.64,t1:.82,x:-24*xScale},{t0:.82,t1:.96,x0:-24*xScale,x1:-48*xScale,lift:20},{t0:.96,t1:1,x:-48*xScale}
+  ])
+  const hipRaw=pt(C(0,0,.16,-16,.32,38,.50,24,.64,56,.74,58,1,0)*xScale,-(H0-C(0,22,.16,28,.32,54,.50,60,.62,46,.70,26,1,22)*standS+kneeDrop))
+  const lean=C(0,8,.16,-14,.32,32,.50,24,.62,18,.70,8,1,8)*R+P.leanBias,tilt=C(0,2,.16,-8,.32,8,.50,10,.70,-6,1,2)*R+P.tiltBias+uprightHead
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[t0.foot,t1.foot],[t0.planted,t1.planted],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const sh0=locShoulder(hip,lean,0,P)
-  const ang=C(0,0.45,.18,-0.82,.34,2.15,.52,2.55,.68,0.78,1,0.45)
-  const grip=pt(sh0.x+C(0,62,.18,-18,.34,116,.52,32,.68,124,1,62)*(B.upper/86),sh0.y+C(0,18,.18,-102,.34,24,.52,64,.68,-12,1,18)*(B.fore/78))
-  const arm=[0,1].map(i=>i===0
-   ?solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile)
-   :solveExtraArm(hip,lean,1,C(0,0.2,.34,-0.55,.68,-0.75,1,0.2),C(0,1.4,.34,1.0,.68,1.1,1,1.4),'fist',P,0,withProfile))
-  const arc=step(0.24,0.33,u)*(1-step(0.35,0.44,u))-step(0.58,0.67,u)*(1-step(0.69,0.78,u))
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'sword',grip:arm[0].wrist,angle:ang,length:118,scale:wScale,arc}}})
+  const ang=C(0,0.52,.16,-0.98,.28,1.18,.36,2.42,.50,2.68,.62,1.22,.68,0.14,.78,0.08,1,0.52)
+  const tgt=pt(
+   sh0.x+C(0,66,.16,-20,.28,138,.36,104,.50,28,.62,138,.68,114,.78,96,1,66)*armS,
+   sh0.y+C(0,14,.16,-88,.28,-28,.36,72,.50,86,.62,-10,.68,-52,.78,-62,1,14)*armS
+  )
+  const arm=[
+   solveExtraArmIK(hip,lean,0,tgt,'fist',P,0,withProfile),
+   solveExtraArm(hip,lean,1,C(0,0.2,.16,0.6,.32,-0.72,.50,0.45,.70,-0.88,1,0.2),C(0,1.4,.16,1.6,.32,0.5,.50,1.5,.70,0.2,1,1.4),'fist',P,0,withProfile)
+  ]
+  const arc=step(0.22,0.31,u)*(1-step(0.35,0.44,u))-step(0.56,0.65,u)*(1-step(0.69,0.78,u))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'sword',grip:fistGrip(arm[0]),angle:ang,length:138,scale:wScale,arc}}})
  }
 
- // 29) KNIFE STAB (Fast tactical lunge stab!)
+ // 29) KNIFE STAB (Explosive CQC off-hand check + piston lunge stab + bold tactical knife & thrust FX)
  if(id==='knifeStab'){
-  const hipRaw=pt(C(0,0,.22,-8,.44,44,1,0)*xScale,-(H0-C(0,18,.22,28,.44,42,1,18)*standS+kneeDrop))
-  const lean=C(0,8,.22,12,.44,28,1,8)*R+P.leanBias,tilt=C(0,2,.44,-6,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(C(0,38,.44,74,1,38)*xScale,0,F,0),f1=locPlanted(-46*xScale,C(0,0,.44,.28,1,0)*infQ,F,0)
-  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const t0=stepTrack(u,[
+   {t0:0,t1:.16,x:38*xScale},{t0:.16,t1:.36,x0:38*xScale,x1:92*xScale,lift:28},
+   {t0:.36,t1:.68,x:92*xScale},{t0:.68,t1:.90,x0:92*xScale,x1:38*xScale,lift:24},{t0:.90,t1:1,x:38*xScale}
+  ])
+  const f1=locPlanted(-50*xScale,C(0,0,.22,0,.44,0.40,.58,0.38,.84,0,1,0)*infQ,F,0)
+  const hipRaw=pt(C(0,0,.22,-18,.44,50,.58,52,1,0)*xScale,-(H0-C(0,26,.22,36,.44,62,.58,60,1,26)*standS+kneeDrop))
+  const lean=C(0,12,.22,4,.44,34,.58,32,1,12)*R+P.leanBias,tilt=C(0,2,.22,-4,.44,8,1,2)*R+P.tiltBias+uprightHead
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[t0.foot,f1],[t0.planted,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const sh0=locShoulder(hip,lean,0,P)
-  const tgt=pt(sh0.x+C(0,54,.22,36,.44,148,.76,68,1,54)*(B.upper/86),sh0.y+C(0,34,.22,48,.44,12,.76,34,1,34)*(B.fore/78))
-  const arm=[solveExtraArmIK(hip,lean,0,tgt,'fist',P,0,withProfile),solveExtraArm(hip,lean,1,C(0,0.4,.44,-0.65,1,0.4),C(0,2.1,.44,0.8,1,2.1),'fist',P,0,withProfile)]
-  const ang=C(0,1.30,.22,1.36,.44,1.54,1,1.30)
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'knife',grip:arm[0].wrist,angle:ang,length:52,scale:wScale}}})
+  const sh0=locShoulder(hip,lean,0,P),sh1=locShoulder(hip,lean,1,P)
+  const tgt=pt(sh0.x+C(0,32,.22,-44,.44,154,.54,152,.68,54,1,32)*armS,sh0.y+C(0,52,.22,58,.44,6,.54,10,.68,62,1,52)*armS)
+  const checkW=step(0.10,0.22,u)*(1-step(0.42,0.56,u))
+  const chkTgt=pt(sh1.x+C(0,72,.22,124,.44,26,.68,48,1,72)*armS,sh1.y+C(0,10,.22,-14,.44,34,.68,24,1,10)*armS)
+  const arm=[solveExtraArmIK(hip,lean,0,tgt,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,chkTgt,{mixW:checkW},P,0,withProfile)]
+  const ang=C(0,1.28,.22,1.42,.44,1.58,.54,1.62,.68,1.88,1,1.28)
+  const thrust=step(0.34,0.42,u)*(1-step(0.47,0.56,u))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'knife',grip:fistGrip(arm[0]),angle:ang,length:80,scale:wScale,thrust}}})
  }
 
  // 30) PUSH FORCE (M079: deep lean, both palms flat pressing horizontally forward!)

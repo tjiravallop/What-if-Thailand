@@ -350,21 +350,87 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   b('#b03721',-10,-153,20,7);b('#eead57',-10,-145,20,4)
   exit()
  }
+ function slashCrescent(cx,cy,tipAng,rOut,rIn,sweep,dir,alpha){
+  if(alpha<=0.03)return
+  const mx=(a,b,t)=>a+(b-a)*t,N=18
+  const traceArc=(outerScale,inRad,fill,aMul)=>{
+   c.save();c.globalAlpha*=alpha*aMul;c.fillStyle=fill
+   c.beginPath()
+   for(let j=0;j<=N;j++){
+    const t=j/N,a=tipAng-dir*sweep*t,ro=rOut*outerScale*(1-0.06*t*t)
+    const x=cx+ro*sin(a),y=cy-ro*cos(a)
+    if(j===0)c.moveTo(x,y);else c.lineTo(x,y)
+   }
+   for(let j=N;j>=0;j--){
+    const t=j/N,a=tipAng-dir*sweep*t,ro=rOut*outerScale*(1-0.06*t*t)
+    const ri=mx(inRad,ro,Math.pow(t,0.72))
+    c.lineTo(cx+ri*sin(a),cy-ri*cos(a))
+   }
+   c.closePath();c.fill();c.restore()
+  }
+  traceArc(1.04,rIn,'#e94624',0.72)
+  traceArc(1.00,mx(rIn,rOut,0.45),'#fff3cf',0.88)
+  c.save();c.globalAlpha*=alpha*0.85;c.strokeStyle='#ffffff';c.lineWidth=2.6;c.lineCap='round'
+  c.beginPath()
+  for(let j=0;j<=10;j++){
+   const t=j/10,a=tipAng-dir*(sweep*0.58)*t,r=(rOut+2)*(1-0.03*t)
+   const x=cx+r*sin(a),y=cy-r*cos(a)
+   if(j===0)c.moveTo(x,y);else c.lineTo(x,y)
+  }
+  c.stroke();c.restore()
+ }
+ function thrustStreaks(gx,gy,ang,tipDist,scale,intensity){
+  if(intensity<=0.05)return
+  const fx=sin(ang),fy=-cos(ang),nx=cos(ang),ny=sin(ang)
+  const tx=gx+tipDist*fx,ty=gy+tipDist*fy
+  const streaks=[
+   [0,88,5.2,'#fff3cf',0.88],
+   [-11,132,3.4,'#e94624',0.76],
+   [11,116,3.4,'#e94624',0.72],
+   [-18,74,1.8,black,0.42]
+  ]
+  for(const [off,len,lw,col,al] of streaks){
+   const dLen=len*scale*(0.55+0.45*intensity)
+   const sx=tx+off*scale*nx-10*scale*fx,sy=ty+off*scale*ny-10*scale*fy
+   c.save();c.globalAlpha*=intensity*al;c.lineCap='round'
+   line(col,lw*scale,sx,sy,sx-dLen*fx,sy-dLen*fy)
+   c.restore()
+  }
+  enter(tx+6*scale*fx,ty+6*scale*fy,ang,scale*(0.7+0.35*intensity))
+  c.save();c.globalAlpha*=intensity*0.92
+  p('#fff3cf','M0 -18L4 -4 14 0 4 4 0 12 -4 4 -14 0 -4 -4Z')
+  c.restore();exit()
+ }
  function poleArt(q){
-  const L=q.length||190,tail=44,head=L-tail
+  const s=q.scale||1,tail=q.tail??44*s,head=q.head??((q.length||190)-tail)
   enter(q.grip.x,q.grip.y,q.angle)
-  p(black,`M-6 ${tail}L-6 ${-head} 6 ${-head} 6 ${tail}Z`)
-  p('#8c5f3b',`M-3 ${tail-2}L-3 ${-head+2} 3 ${-head+2} 3 ${tail-2}Z`)
+  p(black,`M${-5.5*s} ${tail}L${-5*s} ${-head} ${5*s} ${-head} ${5.5*s} ${tail}Z`)
+  p('#7c4f2e',`M${-3*s} ${tail-2*s}L${-2.8*s} ${-head+2*s} ${2.8*s} ${-head+2*s} ${3*s} ${tail-2*s}Z`)
+  p('#c88a55',`M${-2.6*s} ${tail-4*s}L${-2.5*s} ${-head+6*s} ${-0.6*s} ${-head+6*s} ${-0.6*s} ${tail-4*s}Z`)
+  b('#1d2530',-6*s,tail-7*s,12*s,7*s)
+  b('#2a3642',-5*s,-10*s,10*s,22*s)
   if(q.tip==='spear'){
-   p(black,`M-8 ${-head+8}L0 ${-head-30} 8 ${-head+8}Z`)
-   p('#d8e6ea',`M-5 ${-head+6}L0 ${-head-24} 5 ${-head+6}Z`)
-   p('#ffffff',`M-2 ${-head+4}L0 ${-head-20} 1 ${-head+4}Z`)
+   b('#26323a',-7*s,-head-2*s,14*s,10*s)
+   p(black,`M${-11*s} ${-head+4*s}L${-4*s} ${-head-16*s} 0 ${-head-42*s} ${4*s} ${-head-16*s} ${11*s} ${-head+4*s} 0 ${-head+10*s}Z`)
+   p('#667b87',`M${-8*s} ${-head+3*s}L0 ${-head-36*s} 0 ${-head+7*s}Z`)
+   p('#e4eff3',`M0 ${-head+7*s}L0 ${-head-36*s} ${8*s} ${-head+3*s}Z`)
+   p('#ffffff',`M${2*s} ${-head+2*s}L0 ${-head-34*s} ${5*s} ${-head+2*s}Z`)
   }else{
-   p(black,`M-9 ${-head+24}L-6 ${-head-22} 14 ${-head-16} 9 ${-head+24}Z`)
-   p('#cfdbe0',`M-6 ${-head+21}L-3 ${-head-17} 10 ${-head-13} 6 ${-head+21}Z`)
-   p('#ffffff',`M2 ${-head+19}L7 ${-head-12} 10 ${-head-13} 6 ${-head+21}Z`)
+   b('#26323a',-8*s,-head-6*s,16*s,20*s)
+   p(black,`M${-18*s} ${-head+2*s}L${-6*s} ${-head-16*s} ${6*s} ${-head-18*s} ${38*s} ${-head-26*s}Q${41*s} ${-head+2*s} ${32*s} ${-head+30*s}L${8*s} ${-head+18*s} ${-6*s} ${-head+14*s} ${-16*s} ${-head+10*s}Z`)
+   p('#4e626e',`M${-13*s} ${-head+2*s}L${-4*s} ${-head-12*s} ${6*s} ${-head-14*s} ${33*s} ${-head-21*s}Q${35*s} ${-head+2*s} ${27*s} ${-head+24*s}L${8*s} ${-head+14*s} ${-4*s} ${-head+11*s}Z`)
+   p('#d9e7ec',`M${12*s} ${-head-16*s}L${33*s} ${-head-21*s}Q${35*s} ${-head+2*s} ${27*s} ${-head+24*s}L${12*s} ${-head+16*s}Q${22*s} ${-head+3*s} ${12*s} ${-head-16*s}Z`)
+   p('#ffffff',`M${25*s} ${-head-18*s}L${33*s} ${-head-20*s}Q${36*s} ${-head+2*s} ${28*s} ${-head+22*s}L${21*s} ${-head+18*s}Q${29*s} ${-head+2*s} ${25*s} ${-head-18*s}Z`)
   }
   exit()
+ }
+ function poleFx(q){
+  const s=q.scale||1,head=q.head??((q.length||190)-(q.tail??44*s))
+  if(Math.abs(q.arc||0)>0.04){
+   const mag=Math.min(1,Math.abs(q.arc))
+   slashCrescent(q.grip.x,q.grip.y,q.angle,head+28*s,head*0.36,1.88*mag,q.arc>0?1:-1,mag)
+  }
+  if((q.thrust||0)>0.05)thrustStreaks(q.grip.x,q.grip.y,q.angle,head+36*s,s,q.thrust)
  }
  function weaponArt(q){
   const s=q.scale||1,ang=q.angle||0,gx=q.grip.x,gy=q.grip.y
@@ -398,23 +464,19 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
   enter(gx,gy,ang,s)
   if(q.kind==='sword'){
-   const L=q.length||118,av=q.arc||0
-   if(Math.abs(av)>0.06){
-    c.save();c.globalAlpha*=0.48
-    const dir=av>0?-1:1
-    p('#e94624',`M0 ${-L}Q${dir*38} ${-L*0.65} ${dir*56} ${-L*0.18}Q${dir*28} ${-L*0.60} -2 ${-L*0.92}Z`)
-    p('#fff1c7',`M0 ${-L}Q${dir*26} ${-L*0.72} ${dir*36} ${-L*0.34}Q${dir*16} ${-L*0.68} -1 ${-L*0.95}Z`)
-    c.restore()
-   }
-   p(black,`M-4 26L-4 -8 -11 -8 -11 -14 -4 -14 -3 ${-L+18} 3 ${-L} 6 ${-L+12} 4 -14 11 -14 11 -8 4 -8 4 26Z`)
-   p('#8a3826','M-2 23H2V-8H-2Z')
-   p('#e4a84d','M-9 -10H9V-13H-9Z')
-   p('#dce8ed',`M-2 -14L-1 ${-L+16} 3 ${-L+2} 4 -14Z`)
-   p('#ffffff',`M1 -14L2 ${-L+4} 3 ${-L+2} 2 -14Z`)
+   const L=q.length||138
+   p(black,`M-5 28L-4 -8 -14 -8 -14 -16 -5 -16 -5 ${-L+20} -1 ${-L} 8 ${-L+14} 6 -16 14 -16 14 -8 4 -8 5 28Z`)
+   p('#8a3826','M-2.5 23H2.5V-8H-2.5Z');b('#e4a84d',-11,-14,22,4);b('#f7d07c',-4,23,8,4)
+   p('#586d7a',`M-3 -16L-2 ${-L+18} 0 ${-L+2} 1 -16Z`)
+   p('#e4f0f4',`M0 -16L0 ${-L+2} 6 ${-L+14} 4 -16Z`)
+   p('#ffffff',`M2 -16L3 ${-L+13} 5 ${-L+14} 4 -16Z`)
   }else if(q.kind==='knife'){
-   const L=q.length||52
-   p(black,`M-4 15L-4 -4 -8 -4 -8 -9 -3 -9 -3 ${-L+14} 0 ${-L} 4 ${-L+12} 4 -9 8 -9 8 -4 4 -4 4 15Z`)
-   p('#343c44','M-2 13H2V-4H-2Z');p('#d8e6ea',`M-2 -9L0 ${-L+2} 3 -9Z`);p('#ffffff',`M0 -9L0 ${-L+4} 2 -9Z`)
+   const L=q.length||68
+   p(black,`M-5 19L-5 -3 -10 -3 -10 -10 -5 -10 -5 ${-L+18} -2 ${-L} 7 ${-L+16} 5 -10 10 -10 10 -3 5 -3 5 19Z`)
+   p('#2a323a','M-3 15H3V-3H-3Z');b('#d0a04f',-8,-8,16,3.5);b('#8b9ba6',-3.5,15,7,3)
+   p('#526571',`M-3 -10L-2 ${-L+16} 0 ${-L+3} 1 -10Z`)
+   p('#edf6f8',`M0 -10L0 ${-L+3} 5 ${-L+15} 3.5 -10Z`)
+   p('#ffffff',`M1.5 -10L2 ${-L+13} 4.5 ${-L+15} 3 -10Z`)
   }else if(q.kind==='pistol'){
    p(black,'M-15 11L-15 -34 -3 -34 -3 -6 19 -1 19 10 11 11 9 2 -2 2 -2 11Z')
    p('#374752','M-13 8V-32H-5V8Z')
@@ -448,6 +510,14 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  function weaponFx(q){
   const s=q.scale||1,ang=q.angle||0,sa=sin(ang),ca=cos(ang)
+  if(q.kind==='sword'&&Math.abs(q.arc||0)>0.04){
+   const L=(q.length||138)*s,mag=Math.min(1,Math.abs(q.arc))
+   slashCrescent(q.grip.x,q.grip.y,ang,L+14*s,L*0.26,1.90*mag,q.arc>0?1:-1,mag)
+  }
+  if(q.kind==='knife'&&(q.thrust||0)>0.05){
+   const L=(q.length||68)*s
+   thrustStreaks(q.grip.x,q.grip.y,ang,L+8*s,s,q.thrust)
+  }
   if(q.flash>0.05){
    const d=(q.flashDist||86)*s,fx=q.grip.x+d*sa,fy=q.grip.y-d*ca
    enter(fx,fy,ang,s*(0.65+0.55*q.flash))
@@ -634,6 +704,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   if(props&&m.props.pole)poleArt(m.props.pole)
   if(props&&m.props.weapon)weaponArt(m.props.weapon)
   drawArm(m.arm[0],true)
+  if(props&&m.props.pole)poleFx(m.props.pole)
   if(props&&m.props.claw)clawArt(m.props.claw)
   if(props&&m.props.weapon)weaponFx(m.props.weapon)
  }
