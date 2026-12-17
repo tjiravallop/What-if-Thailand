@@ -1,5 +1,7 @@
 # What If Thailand · พักงานวิดีโอ EP001 · Rig P1–P2 ผ่านแล้ว · P3 & Pre-P6 Extra คน (78 ท่า · Remark: ปืน-ระยะไกลยังไม่ผ่านทั้งหมด) + Zombie Pack แยกขาด (18 ท่า) · คลังตัวละคร 90 ลุค × 9 สีหน้า
 
+**Rig · 17 ธ.ค. 2026 · รอเจ้าของรีวิว** Codex ปรับท่าระยะไกล 8 ท่าต่อจาก `52223ef` แล้ว ดูแถวล่าสุดใน [RIG_ROADMAP.md](RIG_ROADMAP.md) สร้างด้วย `node build.mjs` และ `python3 review_cast.py` จาก creative/pose_rig แล้วเปิด output/F3_Cast_Rig_Review.html หมวดปืน-ระยะไกลและ F3_Extra_Firearms_Ranged.png ยังไม่ปิด Pre-P6 หรือเริ่ม P4
+
 งาน Rig ทุกเฟสต้องอ่านและเพิ่มบันทึกส่งต่อใน [RIG_ROADMAP.md](RIG_ROADMAP.md) ก่อนส่งงาน
 
 **BG Library · 16 ธ.ค. 2026** [คลัง T09–T24 และวิธีสร้าง](creative/environments/handoff/library/README.md) รวมภาพนิ่ง 16 มุมในหน้าเดียว ตรวจ 183 รูปแบบทั้งภาพเปล่าและคนเทียบระยะ ยังคง DRAFT_ONLY รอตรวจหลักฐานสถานที่ ปีถ่ายและสิทธิ์ เจ้าของให้ผ่านแบบมีคอมเมนต์ 9 มุม B01 (T16, T14) และ B02 (T18–T24) ยังไม่ได้ระบุคอมเมนต์รายฉาก คิวถัดไป B03 T25–T32

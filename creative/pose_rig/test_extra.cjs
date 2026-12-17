@@ -208,6 +208,29 @@ for(const cfg of configs){
   const lx=R.sample('knifeStab',0.38,cfg.opts).leg[0].heel.x
   for(const cu of [0.46,0.54,0.64])near(R.sample('knifeStab',cu,cfg.opts).leg[0].heel.x,lx,0.5)
  }
+ // Ranged review: test the motion, not only the presence of the prop.
+ const ranged=(id,t)=>R.sample(id,t,cfg.opts)
+ for(const t of [.35,.45,.60,.70]){
+  near(ranged('pistolCrouch',t).leg[1].knee.y,-19*B.shin/122,.2)
+ }
+ for(const [key,count] of [['pistolAim',2],['pistolCrouch',1],['rifleFire',3],['proneSnipe',1],['rpgFire',1]]){
+  let flashes=0,lit=false
+  for(let j=0;j<=100;j++){
+   const m=ranged(key,j/100),w=m.props.weapon
+   near(dist(m.arm[0].wrist,w.grip),0)
+   if(w.flash>.05&&!lit)flashes++
+   lit=w.flash>.05
+  }
+  assert.equal(flashes,count,key)
+ }
+ const walkY=Array.from({length:41},(_,j)=>ranged('pistolWalk',j/40).props.weapon.grip.y)
+ assert(Math.max(...walkY)-Math.min(...walkY)<5)
+ const wind=ranged('grenadeThrow',.455)
+ assert(wind.arm[0].wrist.y<wind.ear.y)
+ near(dist(ranged('grenadeThrow',.52).props.weapon.grip,ranged('grenadeThrow',.520001).props.weapon.proj),0,.01)
+ near(ranged('bowShoot',.66).props.weapon.stringReturn,1)
+ const rocketAt=t=>ranged('rpgFire',t).props.weapon.proj
+ near(dist(rocketAt(.45),rocketAt(.55)),dist(rocketAt(.55),rocketAt(.65)))
  assert.equal(R.sample('pistolAim',0.34,cfg.opts).props.weapon.kind,'pistol')
  assert.equal(R.sample('pistolCrouch',0.45,cfg.opts).props.weapon.kind,'pistol')
  assert.equal(R.sample('rifleFire',0.45,cfg.opts).props.weapon.kind,'rifle')

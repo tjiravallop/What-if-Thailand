@@ -59,8 +59,8 @@ Object.assign(movement,{
  pistolWalk:{...action('เดินเล็งปืนพก (Tactical Walk)','ปืน-ระยะไกล',1.16,.25,15,.88,true),loop:true},
  rifleFire:action('ยิงปืนไรเฟิล/ลูกซอง (Rifle Burst)','ปืน-ระยะไกล',1.08,.45,30,.84,true),
  proneSnipe:action('หมอบซุ่มยิงสไนเปอร์ (Prone Sniper)','ปืน-ระยะไกล',1.28,.48,0,.84,true),
- rpgFire:action('ยิงจรวดประทับบ่า (RPG Launcher)','ปืน-ระยะไกล',1.24,.46,45,.76,true),
- bowShoot:action('ง้างธนูยิง (Bow & Arrow)','ปืน-ระยะไกล',1.36,.48,45,.76,true),
+ rpgFire:action('ยิงจรวดประทับบ่า (RPG Launcher)','ปืน-ระยะไกล',1.24,.46,155,.69,true),
+ bowShoot:action('ง้างธนูยิง (Bow & Arrow)','ปืน-ระยะไกล',1.36,.48,125,.69,true),
  grenadeThrow:action('ขว้างระเบิด/ขวดเพลิง (Grenade Lob)','ปืน-ระยะไกล',1.18,.52,40,.72,true)
 })
 
@@ -1128,50 +1128,66 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
  }
 
  // ==================== GROUP 5: ปืน-ระยะไกล ====================
- // 39) PISTOL AIM & 40) PISTOL CROUCH
+ // A short impulse followed by a slower recovery. Keep the light on the same beat.
+ const beat=(times,decay=.17)=>{
+  let rec=0,flash=0
+  for(const t of times){
+   const dt=u-t
+   rec+=step(0,.035,dt)*(1-step(.035,decay,dt))
+   flash+=step(0,.012,dt)*(1-step(.012,.065,dt))
+  }
+  return {rec,flash}
+ }
+ const pistolArms=(hip,lean,grip)=>[0,1].map(i=>solveExtraArmIK(hip,lean,i,
+  add(grip,-i*8*armS,i*6*armS),'fist',P,0,withProfile))
  if(id==='pistolAim'||id==='pistolCrouch'){
-  const isKneel=id==='pistolCrouch'
-  const rec=isKneel?sin(PI*clamp((u-0.38)/0.16)):(sin(PI*clamp((u-0.28)/0.15))+sin(PI*clamp((u-0.56)/0.15)))
-  const flash=isKneel?sin(PI*clamp((u-0.39)/0.10)):(sin(PI*clamp((u-0.29)/0.10))+sin(PI*clamp((u-0.57)/0.10)))
-  const hipRaw=isKneel
-   ?pt(C(0,-14,.20,-18,.45,-20-4*rec,1,-14)*xScale,-(H0-C(0,22,.20,86,.78,86,1,22)*standS+kneeDrop*0.4))
-   :pt(-5*xScale*rec,-(H0-(18+2*rec)*standS+kneeDrop))
-  const lean=(isKneel?0.24-0.06*rec:0.14-0.07*rec)+P.leanBias,tilt=(isKneel?-0.04:0.02-0.04*rec)+P.tiltBias+uprightHead
-  const f0=locPlanted((isKneel?58:42)*xScale,0,F,0),f1=locPlanted((isKneel?-66:-44)*xScale,(isKneel?C(0,0,.20,.58,.78,.58,1,0):0.12)*infQ,F,0)
+  const kneel=id==='pistolCrouch'
+  const {rec,flash}=beat(kneel?[.42]:[.31,.59],.215)
+  const down=kneel?step(.02,.33,u)*(1-step(.72,.99,u)):0
+  const ready=step(0,.24,u)*(1-step(.82,1,u))
+  const f0=locPlanted((kneel?90:48)*legS,0,F)
+  const f1=locPlanted((kneel?-174:-56)*legS,.12+1.10*down,F)
+  // At full descent solve the pelvis from the rear toe pivot and knee contact.
+  const ky=-19*B.shin/122
+  const kx=f1.ankle.x+sqrt(max(0,B.shin**2-(ky-f1.ankle.y)**2))
+  const hipRaw=pt(mix((kneel?-37:0)*legS,kx,down)-4*rec*legS,
+   mix(-H0+(kneel?62:21)*standS,ky-B.thigh,down))
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const lean=.12+.08*ready+.04*down-.055*rec+P.leanBias
+  const tilt=.025-.055*ready-.025*rec+P.tiltBias+uprightHead
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const sh0=locShoulder(hip,lean,0,P)
-  const ang=PI/2-0.24*rec
-  const grip=pt(sh0.x+(116-9*rec)*(B.upper/86),sh0.y+(-6-14*rec)*(B.fore/78))
-  const arm=[0,1].map(i=>solveExtraArmIK(hip,lean,i,pt(grip.x-i*4*wScale,grip.y+i*3*wScale),'fist',P,0,withProfile))
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'pistol',grip:arm[0].wrist,angle:ang,flash,flashDist:38,scale:wScale}}})
+  const grip=add(locShoulder(hip,lean,0,P),(113+42*ready-10*rec)*armS,(28-56*ready-11*rec)*armS)
+  const arm=pistolArms(hip,lean,grip)
+  const angle=PI/2+.32*(1-ready)-.20*rec
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'pistol',grip:arm[0].wrist,angle,flash,flashDist:36,scale:wScale}}})
  }
 
  // 41) PISTOL WALK (Tactical zero-slide loop walk + aimed handgun!)
  if(id==='pistolWalk'){
   const w=buildLoopWalk({stepLen:108,dropBase:14,dropAmp:3.5,dropPhase:1.2,hipX:2.5,hipBias:2,leanBase:0.14,leanAmp:0.012,tiltBase:-0.02,tiltAmp:0.01,stanceEnd:0.60,xStart:60,heelIn:-0.14,toeOut:0.34,rollStart:0.44,lift:20,armBase:0,armSw:0,elbowMin:0.2,elbowAmp:0})
   const sh0=locShoulder(w.hip,w.lean,0,P)
-  const grip=pt(sh0.x+114*(B.upper/86),sh0.y+3*(B.fore/78))
-  const aimArms=[0,1].map(i=>solveExtraArmIK(w.hip,w.lean,i,pt(grip.x-i*4*wScale,grip.y+i*3*wScale),'fist',P,0,withProfile))
+  const sway=sin(4*PI*u)
+  const grip=pt(sh0.x+(146+2*sin(2*PI*u))*armS, -H0+16*standS-B.trunk-24*armS+1.8*sway)
+  const aimArms=pistolArms(w.hip,w.lean,grip)
   return wrap({hip:w.hip,lean:w.lean,tilt:w.tilt,neck:w.neck,ear:w.ear,leg:w.legs,arm:aimArms},{
    groundOffset:w.groundOffset,cycleTravel:w.cycleTravel,rootSpeed:(w.cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0,
-   props:{weapon:{kind:'pistol',grip:aimArms[0].wrist,angle:PI/2,flash:0,scale:wScale}}
+   props:{weapon:{kind:'pistol',grip:aimArms[0].wrist,angle:PI/2+.018*sway,flash:0,scale:wScale}}
   })
  }
 
  // 42) RIFLE FIRE (3-round burst recoil + shoulder-braced carbine!)
  if(id==='rifleFire'){
-  const rec=sin(PI*clamp((u-0.22)/0.14))+sin(PI*clamp((u-0.39)/0.14))+sin(PI*clamp((u-0.56)/0.14))
-  const flash=sin(PI*clamp((u-0.23)/0.09))+sin(PI*clamp((u-0.40)/0.09))+sin(PI*clamp((u-0.57)/0.09))
+  const {rec,flash}=beat([.25,.42,.59],.165)
+  const settle=step(0,.2,u)*(1-step(.78,1,u))
   const hipRaw=pt(-7*xScale*rec,-(H0-(24+3*rec)*standS+kneeDrop))
-  const lean=0.26-0.08*rec+P.leanBias,tilt=-0.02-0.04*rec+P.tiltBias+uprightHead
+  const lean=0.17+.09*settle-.045*rec+P.leanBias,tilt=-0.02-0.04*rec+P.tiltBias+uprightHead
   const f0=locPlanted(46*xScale,0,F,0),f1=locPlanted(-48*xScale,0.18*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const sh0=locShoulder(hip,lean,0,P)
-  const ang=PI/2-0.18*rec
-  const grip=pt(sh0.x+(54-6*rec)*(B.upper/86),sh0.y+(18-6*rec)*(B.fore/78))
-  const foreTgt=add(grip,42*wScale*sin(ang),-42*wScale*cos(ang))
+  const ang=PI/2+.21*(1-settle)-.086*rec
+  const grip=add(sh0,(55-4*rec)*wScale*sin(ang),-55*wScale*cos(ang)-6*wScale)
+  const foreTgt=add(grip,72*armS*sin(ang),-72*armS*cos(ang))
   const arm=[solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,foreTgt,'fist',P,0,withProfile)]
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'rifle',grip:arm[0].wrist,angle:ang,length:102,flash,flashDist:106,scale:wScale}}})
  }
@@ -1179,9 +1195,10 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
  // 43) PRONE SNIPE (Flat sniper on bipod & scope firing clean shot!)
  if(id==='proneSnipe'){
   const maxLeg=B.thigh+B.shin
-  const rec=sin(PI*clamp((u-0.42)/0.16)),flash=sin(PI*clamp((u-0.43)/0.10))
-  const hipRaw=pt(-48*xScale-4*xScale*rec,-max(P.hipRadius+14,48*standS))
-  const lean=1.38-0.04*rec+P.leanBias*0.2,tilt=0.28-0.05*rec+P.tiltBias*0.2+uprightHead
+  const {rec,flash}=beat([.45],.26)
+  const breath=sin(2*PI*u)*(1-step(.24,.4,u)+step(.71,1,u))
+  const hipRaw=pt(-48*xScale,-max(P.hipRadius+14,48*standS))
+  const lean=1.36-.022*rec+.016*breath+P.leanBias*.2,tilt=.28-.05*rec+P.tiltBias*.2+uprightHead
   const feet=[0,1].map(i=>{
    const ax=hipRaw.x-(0.988-i*0.008)*maxLeg,ay=-F.height-24*legS,ang=0.88+i*0.06
    const f=locFootAt(pt(ax,ay),ang,F),pen=max(f.toe.y,f.heel.y)
@@ -1190,33 +1207,36 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,[false,false],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const sh0=locShoulder(hip,lean,0,P)
-  const ang=PI/2-0.14*rec
+  const ang=PI/2-.035*rec+.009*breath
   const grip=pt(sh0.x+(62-5*rec)*(B.upper/86),sh0.y+(12-4*rec)*(B.fore/78))
-  const foreTgt=add(grip,44*wScale*sin(ang),-44*wScale*cos(ang))
+  const foreTgt=add(grip,56*armS*sin(ang),-56*armS*cos(ang))
   const arm=[solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,foreTgt,'fist',P,0,withProfile)]
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'rifle',scope:true,bipod:true,grip:arm[0].wrist,angle:ang,length:120,flash,flashDist:124,scale:wScale}}})
  }
 
  // 44) RPG FIRE (Shoulder-mounted launcher with backblast & flying rocket!)
  if(id==='rpgFire'){
-  const rec=sin(PI*clamp((u-0.40)/0.22)),flash=sin(PI*clamp((u-0.40)/0.14))
-  const hipRaw=pt(-12*xScale*rec,-(H0-(52+8*rec)*standS+kneeDrop))
-  const lean=0.18-0.14*rec+P.leanBias,tilt=0.04-0.08*rec+P.tiltBias+uprightHead
+  const {rec,flash}=beat([.40],.28)
+  const ready=step(0,.28,u)*(1-step(.72,1,u))
+  const hipRaw=pt(-8*xScale*rec,-(H0-(35+14*ready+5*rec)*standS+kneeDrop))
+  const lean=.10+.10*ready-.09*rec+P.leanBias,tilt=.04-.055*rec+P.tiltBias+uprightHead
   const f0=locPlanted(54*xScale,0,F,0),f1=locPlanted(-58*xScale,0.34*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const sh0=locShoulder(hip,lean,0,P)
-  const ang=1.46-0.16*rec
-  const grip=pt(sh0.x+(26-5*rec)*(B.upper/86),sh0.y+(-24-5*rec)*(B.fore/78))
-  const foreTgt=add(grip,32*wScale*sin(ang),-32*wScale*cos(ang))
+  const ang=1.49+.24*(1-ready)-.09*rec
+  const grip=add(sh0,54*armS*sin(ang),-54*armS*cos(ang)-5*wScale)
+  const foreTgt=add(grip,44*armS*sin(ang),-44*armS*cos(ang))
   const arm=[solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,foreTgt,'fist',P,0,withProfile)]
   const fired=u>0.40
   let proj=null
   if(fired){
    const fly=clamp((u-0.40)/0.60)
-   const muzX=arm[0].wrist.x+86*wScale*sin(1.46)+320*xScale*fly
-   const muzY=arm[0].wrist.y-86*wScale*cos(1.46)-16*fly
-   proj={kind:'rocket',x:muzX,y:muzY,angle:1.46,scale:wScale}
+   // Follow the release frame, not the moving hand.
+   const origin=sampleExtraMotion(id,.40,P,options,withProfile).props.weapon
+   const d=98*wScale+410*xScale*fly
+   proj={kind:'rocket',x:origin.grip.x+d*sin(origin.angle)-5*wScale*cos(origin.angle),
+    y:origin.grip.y-d*cos(origin.angle)-5*wScale*sin(origin.angle),angle:origin.angle,scale:.48*wScale}
   }
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'rpg',fired,grip:arm[0].wrist,angle:ang,flash,flashDist:86,proj,scale:wScale}}})
  }
@@ -1231,9 +1251,9 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
    const {hip,legs}=finalizeLocomotionLegs(hR,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
    const neck=up(hip,B.collar,ln),ear=up(neck,B.neck,tl)
    const sh1=locShoulder(hip,ln,1,P)
-   const bowGrip=pt(sh1.x+126*(B.upper/86),sh1.y-6*(B.fore/78))
-   const pullDist=Cu(tu,0,22,.15,24,.48,92,.56,92,.64,114,.90,46,1,22)*(B.fore/78)
-   const drawTgt=pt(bowGrip.x-pullDist,bowGrip.y)
+   const bowGrip=add(sh1,(114+42*holdW)*armS,(26-56*holdW+6*step(.58,.68,tu))*armS)
+   const pullDist=Cu(tu,0,24,.15,25,.48,131,.58,131,.65,149,.90,62,1,26)*armS
+   const drawTgt=add(bowGrip,-pullDist,16*armS*step(.65,.95,tu))
    const arm=[solveExtraArmIK(hip,ln,0,drawTgt,'fist',P,0,withProfile),solveExtraArmIK(hip,ln,1,bowGrip,'fist',P,0,withProfile)]
    return {hip,lean:ln,tilt:tl,neck,ear,legs,arm,bowGrip}
   }
@@ -1241,11 +1261,11 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   let proj=null
   if(fired){
    const fly=clamp((u-0.58)/0.42)
-   const startX=relPose.bowGrip.x+32*wScale,startY=relPose.bowGrip.y
-   proj={kind:'arrow',x:startX+300*xScale*fly,y:min(-12,startY-18*fly+32*fly*fly),angle:PI/2+0.12*fly,scale:wScale}
+   const tail=relPose.arm[0].wrist
+   proj={kind:'arrow',x:tail.x+70*armS+470*xScale*fly,y:tail.y-12*fly+32*fly*fly,angle:PI/2+.11*fly,scale:armS}
   }
   return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{
-   props:{weapon:{kind:'bow',fired,grip:cur.arm[1].wrist,drawPt:cur.arm[0].wrist,angle:PI/2,proj,scale:wScale}}
+   props:{weapon:{kind:'bow',fired,stringReturn:step(.58,.65,u),arrowScale:armS,grip:cur.arm[1].wrist,drawPt:cur.arm[0].wrist,angle:PI/2,proj,scale:wScale}}
   })
  }
 
@@ -1254,25 +1274,30 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const poseAt=tu=>{
    const hR=pt(Cu(tu,0,0,.32,-22,.52,28,1,6)*xScale,-(H0-Cu(tu,0,16,.32,32,.52,36,1,16)*standS+kneeDrop))
    const ln=Cu(tu,0,6,.32,-18,.52,26,.80,10,1,4)*R+P.leanBias,tl=Cu(tu,0,2,.32,-8,.52,8,1,2)*R+P.tiltBias+uprightHead
-   const f0=locPlanted(Cu(tu,0,28,.52,66,1,28)*xScale,0,F,0),f1=locPlanted(-46*xScale,Cu(tu,0,0,.52,.30,1,0)*infQ,F,0)
-   const {hip,legs}=finalizeLocomotionLegs(hR,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+   const foot=stepTrack(tu,[{t1:.23,x:28*xScale},{t0:.23,t1:.43,x0:28*xScale,x1:66*xScale,lift:20},{t1:1,x:66*xScale}])
+   const f1=locPlanted(-46*xScale,Cu(tu,0,0,.32,0,.56,.55,.86,.12,1,0)*infQ,F,0)
+   const {hip,legs}=finalizeLocomotionLegs(hR,[foot.foot,f1],[foot.planted,true],[0,0],B,F,P.hipRadius)
    const neck=up(hip,B.collar,ln),ear=up(neck,B.neck,tl)
-   const rel=step(0.52,0.60,tu)
+   const rel=step(.52,.59,tu)
+   // Unwrapped angles keep the wrist above the head throughout the throw.
    const arm=[0,1].map(i=>{
-    const upA=i===0?Cu(tu,0,0.65,.18,0.85,.34,-2.05,.52,1.18,.78,0.45,1,0.18):Cu(tu,0,0.55,.18,0.85,.34,1.25,.52,-0.55,1,0.12)
-    const foA=i===0?upA+Cu(tu,0,1.2,.18,1.55,.34,0.65,.52,0.25,1,0.28):upA+Cu(tu,0,1.1,.18,1.55,.34,0.18,.52,0.75,1,0.25)
-    return solveExtraArm(hip,ln,i,upA,foA,{mixW:i===0?rel:0},P,0,withProfile)
+    const upper=i===0?Cu(tu,0,.55,.17,.78,.32,-1.45,.39,-2.08,.455,-3.44,.52,-4.15,.68,-5.90,.85,-6.20,1,-5.98)
+     :Cu(tu,0,.55,.17,.78,.34,1.38,.52,-.48,.72,-.86,1,.16)
+    const fore=i===0?Cu(tu,0,1.94,.17,2.32,.32,-.52,.39,-1.25,.45,-2.61,.52,-4.34,.68,-5.68,.85,-5.86,1,-5.48)
+     :upper+Cu(tu,0,1.22,.17,1.54,.34,.18,.52,.75,1,.35)
+    return solveExtraArm(hip,ln,i,upper,fore,{mixW:i===0?rel:0},P,0,withProfile)
    })
    return {hip,lean:ln,tilt:tl,neck,ear,legs,arm}
   }
-  const cur=poseAt(u),relPose=poseAt(0.52),relOrigin=relPose.arm[0].wrist,fired=u>0.52
+  const throwPoint=pose=>{const a=pose.arm[0];return add(a.wrist,-26*hs*sin(a.hand),26*hs*cos(a.hand))}
+  const cur=poseAt(u),relPose=poseAt(0.52),relOrigin=throwPoint(relPose),fired=u>0.52
   let proj=null
   if(fired){
    const fly=clamp((u-0.52)/0.48)
    proj={kind:'grenade',x:relOrigin.x+250*xScale*fly,y:min(-14,relOrigin.y-155*fly+235*fly*fly),angle:fly*11,scale:wScale}
   }
   return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{
-   props:{weapon:{kind:'grenade',fired,grip:cur.arm[0].wrist,angle:0,proj,scale:wScale}}
+   props:{weapon:{kind:'grenade',fired,grip:throwPoint(cur),angle:0,proj,scale:wScale}}
   })
  }
 

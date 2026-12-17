@@ -437,7 +437,8 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   if(q.kind==='bow'){
    const sa=sin(ang),ca=cos(ang)
    const toW=(lx,ly)=>({x:gx+(lx*ca-ly*sa)*s,y:gy+(lx*sa+ly*ca)*s})
-   const topT=toW(-60,21),botT=toW(60,21),dp=q.drawPt||toW(0,18)
+   const topT=toW(-60,21),botT=toW(60,21),rest=toW(0,21),pull=q.drawPt||rest
+   const dp=q.fired?{x:pull.x+(rest.x-pull.x)*q.stringReturn,y:pull.y+(rest.y-pull.y)*q.stringReturn}:pull
    line('#f4ebd0',2.2*s,topT.x,topT.y,dp.x,dp.y,botT.x,botT.y)
    enter(gx,gy,ang,s)
    p(black,'M-63 23Q-14 -16 0 -10Q14 -16 63 23L56 26Q10 -7 0 2Q-10 -7 -56 26Z')
@@ -446,7 +447,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    b('#26323a',-9,-6,18,12)
    exit()
    if(!q.fired){
-    const al=96*s,tx=dp.x+al*sa,ty=dp.y-al*ca
+    const al=140*(q.arrowScale||s),tx=dp.x+al*sa,ty=dp.y-al*ca
     line(black,5*s,dp.x,dp.y,tx,ty)
     line('#e3c088',2.2*s,dp.x,dp.y,tx,ty)
     enter(tx,ty,ang,s);p(black,'M-6 9L0 -8 6 9Z');p('#dce8ed','M-3 7L0 -5 3 7Z');exit()
@@ -485,8 +486,10 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }else if(q.kind==='rifle'){
    const L=q.length||102
    if(q.bipod){
-    line(black,4.5,-3,-62,21,-70);line('#5a6d77',2,-3,-62,21,-70)
-    line(black,4.5,-3,-58,21,-52);line('#5a6d77',2,-3,-58,21,-52)
+    for(const tip of [-76,-46]){
+     const ground=(-gy/s-tip*cos(ang))/sin(ang)-2
+     line(black,5,-6,-60,ground,tip);line('#5a6d77',2,-6,-60,ground,tip)
+    }
    }
    p(black,`M-11 54L-11 14 -14 -46 -13 ${-L} -5 ${-L} -4 -46 -1 -28 24 -22 23 -12 3 -12 20 -3 20 8 -2 8 -1 54Z`)
    p('#30414d',`M-9 50V15L-11 -44H-6V15H-3V50Z`)
@@ -519,7 +522,8 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    thrustStreaks(q.grip.x,q.grip.y,ang,L+8*s,s,q.thrust)
   }
   if(q.flash>0.05){
-   const d=(q.flashDist||86)*s,fx=q.grip.x+d*sa,fy=q.grip.y-d*ca
+   const offset=(q.kind==='rpg'?5:9)*s
+   const d=(q.flashDist||86)*s,fx=q.grip.x+d*sa-offset*ca,fy=q.grip.y-d*ca-offset*sa
    enter(fx,fy,ang,s*(0.65+0.55*q.flash))
    p('#ff6b2b','M0 -34L9 -12 28 -22 14 -2 30 12 8 6 0 18 -8 6 -30 12 -14 -2 -28 -22 -9 -12Z')
    p('#fff4b8','M0 -24L6 -9 18 -14 9 -1 16 7 4 3 0 11 -4 3 -16 7 -9 -1 -18 -14 -6 -9Z')
@@ -536,6 +540,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    const pr=q.proj,ps=pr.scale||s
    enter(pr.x,pr.y,pr.angle||ang,ps)
    if(pr.kind==='arrow'){
+    c.scale(1,1.48)
     p(black,'M-3 46H3V-36L7 -34 0 -52 -7 -34 -3 -36Z')
     p('#e3c088','M-1.5 44H1.5V-36H-1.5Z')
     p('#dce8ed','M-4 -36L0 -48 4 -36Z')

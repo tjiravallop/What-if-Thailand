@@ -796,9 +796,9 @@ with sync_playwright() as pw:
         ['proneSnipe',   '02', 'R01', [0.00, 0.35, 0.48, 0.80], 0.36],
         ['rpgFire',      '05', 'R06', [0.00, 0.42, 0.58, 0.85], 0.31],
         ['bowShoot',     '01', 'R02', [0.00, 0.48, 0.65, 0.90], 0.31],
-        ['grenadeThrow', '04', 'R04', [0.18, 0.34, 0.52, 0.84], 0.33],
+        ['grenadeThrow', '02', 'R01', [0.32, 0.47, 0.52, 0.72], 0.33],
       ]
-      const cw = 215, ch = 178, lw = 240, header = 58
+      const cw = 380, ch = 248, lw = 240, header = 58
       const cv = document.createElement('canvas')
       cv.width = lw + cw * 4; cv.height = header + ch * specs.length
       const g = cv.getContext('2d')
