@@ -159,8 +159,16 @@ function foreground(id,f,t){
 }
 function frame(id,f,t,mirror,bones){
  ctx(mirror?1080:0,0,mirror?-1:1,1)
+ if(id==='B2'&&t>=5.67){
+  // Cut in on the bite, then follow the glasses and eyes on the recoil.
+  const reaction=smooth((t-5.83)/.52)
+  const zoom=1.86+reaction*1.03
+  ctx(540,960,zoom)
+  c.translate(-mix(448,f.focus.x+68,reaction),-mix(925,f.focus.y+34,reaction))
+ }
  background(id,f,t)
- for(const [i,a] of f.cast.entries()){
+ const cast=id==='B2'&&t>=5.55?[...f.cast].reverse():f.cast
+ for(const [i,a] of cast.entries()){
   if(id==='C'&&i===1)stepsArt(f,f.origin,670)
   const options={x:a.x,y:a.y,scale:a.scale,flip:a.dir<0,props:!!a.bike,bones}
   if(id==='A'||id==='B2'||id==='D1'){
@@ -181,5 +189,6 @@ function frame(id,f,t,mirror,bones){
   }
  }
  foreground(id,f,t)
+ if(id==='B2'&&t>=5.67)end()
  end()
 }

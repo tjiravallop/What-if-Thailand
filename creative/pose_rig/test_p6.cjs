@@ -47,8 +47,8 @@ for(const [id,spec] of Object.entries(P.scenes)){
   for(let i=0;i<n;i++){
    const f=scene.sample(i/fps)
    assert.equal(f.cast.length,spec.actors.length)
-   function check(a,target){
-    const err=dist(P.contact(a),target)
+   function check(a,target,measured=P.contact(a)){
+    const err=dist(measured,target)
     ct++
     if(err>maxContact){maxContact=err;cf=i}
     assert(err<.01*500*a.scale,[id,pair,i,err].join(' '))
@@ -60,7 +60,27 @@ for(const [id,spec] of Object.entries(P.scenes)){
     owners.add(f.radio.owner)
     if(f.radio.owner==='hand')check(f.cast[1],f.radio)
     if(i===66)check(f.cast[1],f.floor)
-    if(f.radio.owner==='floor')assert(dist(f.radio,f.floor)<.01)
+    if(['floor','ground'].includes(f.radio.owner))assert(Math.abs(f.radio.y-f.floor.y)<.01)
+    if(i/fps>=spec.radio.bite&&i/fps<=spec.radio.release){
+     check(f.cast[0],f.forearm,f.mouth)
+     assert.equal(f.radio.owner==='hand',false)
+    }
+    if(i>=138&&i<=176)assert.equal(f.cast[1].emotion,'shock')
+   }
+   if(f.fall){
+    const {support,pivot,brace}=f.fall,front=f.cast[1]
+    const toe=front.m.leg[support].toe
+    assert(dist(toe,{x:pivot,y:0})<.001)
+    assert(front.m.leg.every(l=>l.knee.y<0))
+    if(i>=98&&i<119)check(front,P.world(front,brace))
+    if(i===100)assert(front.m.leg[support].knee.y>-29)
+    if(i===166)assert(front.m.lean<.32)
+   }
+   if(f.fall||f.radio){
+    for(const {m} of f.cast)for(const l of m.leg){
+     assert(Math.abs(dist(m.hip,l.knee)-m.bones.thigh)<.01)
+     assert(Math.abs(dist(l.knee,l.ankle)-m.bones.shin)<.01)
+    }
    }
    for(const [index,a] of f.cast.entries()){
     const m=a.m
@@ -84,7 +104,12 @@ for(const [id,spec] of Object.entries(P.scenes)){
     }
    }
   }
-  if(id==='B2')assert.deepEqual([...owners],['belt','air','floor','hand'])
+  if(id==='B2')assert.deepEqual([...owners],['belt','air','floor','hand','fall','ground'])
+  if(id==='C'){
+   const x=t=>scene.sample(t).cast[1].m.hip.x
+   for(let t=3.35;t<4.06;t+=1/24)assert(x(t+1/24)>x(t),'pause before stumble')
+   assert.equal(ct,21)
+  }
   if(id==='B1')assert(ct>=5)
   if(id==='D3'||id==='D4')assert(ct>=44)
   if(id==='A')assert.equal(scene.sample(5.7).cast[1].dir,-1)
