@@ -1,6 +1,6 @@
-# What If Thailand · พักงานวิดีโอ EP001 · Rig P1–P2, P4–P5 ผ่านแล้ว · P3 & Pre-P6 Extra คน (78 ท่า · ระยะไกลผ่าน 8 ท่า) + Zombie Pack แยกขาด (18 ท่า) · คลังตัวละคร 90 ลุค × 9 สีหน้า
+# What If Thailand · พักงานวิดีโอ EP001 · Rig P1–P2, P4–P6 ผ่านแล้ว · P3 & Pre-P6 Extra คน (78 ท่า · ระยะไกลผ่าน 8 ท่า) + Zombie Pack แยกขาด (18 ท่า) · คลังตัวละคร 90 ลุค × 9 สีหน้า
 
-**Rig · 17 ธ.ค. 2026** เจ้าของให้ผ่าน [P4 ผสมและต่อท่า](creative/pose_rig/P4.md) (`3d55b93`) และ [P5 คลังตัวละคร V3](creative/pose_rig/P5.md) (`2082e7f`, ผูกครบ 50 ชุด × 90 หัว × 9 สีหน้า + `Z01–Z30` และตำแหน่งหัว T13) แล้ว ใช้ฐานนี้สำหรับเดินหน้า P8 Hybrid Master Timeline / P7 Crowd ดู [บันทึกส่งต่อ](RIG_ROADMAP.md)
+**Rig · 17 ธ.ค. 2026** เจ้าของให้ผ่าน [P4 ผสมและต่อท่า](creative/pose_rig/P4.md) (`3d55b93`) และ [P5 คลังตัวละคร V3](creative/pose_rig/P5.md) (`2082e7f`, ผูกครบ 50 ชุด × 90 หัว × 9 สีหน้า + `Z01–Z30` และตำแหน่งหัว T13) แล้ว และรับ [P6 V2](creative/pose_rig/P6.md) ที่ `7a93465` แล้ว ใช้รุ่นนี้เป็นฐานสำหรับ P7 Crowd และ P8 Hybrid Master Timeline ตรวจงานของ Agy ก่อนเริ่มเพิ่ม ดู [บันทึกส่งต่อ](RIG_ROADMAP.md) ยังพัก EP001
 
 งาน Rig ทุกเฟสต้องอ่านและเพิ่มบันทึกส่งต่อใน [RIG_ROADMAP.md](RIG_ROADMAP.md) ก่อนส่งงาน
 
