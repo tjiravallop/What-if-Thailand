@@ -1,0 +1,103 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 · P6 Motion review</title>
+<style>
+@font-face{font-family:F3;src:url(../phase_05/f3_v3/art/Thai.ttf)}
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1050px;background:#101a24;color:#faf0ce;font:17px F3,system-ui}
+main{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}canvas{display:block;width:100%;height:auto;max-height:93vh;object-fit:contain}
+h1{font-size:30px;margin:5px 0}small,output{color:#6de1ce;letter-spacing:1px}label{display:inline-block;margin:8px 10px 5px 0}
+button,select{color:inherit;background:#203345;border:1px solid #415361;border-radius:8px;font:inherit;padding:7px 12px;cursor:pointer;max-width:100%}
+select{width:100%;margin-bottom:10px}button:hover,button:first-of-type{background:#fcb051;color:#112335}summary{cursor:pointer;color:#6de1ce}#note{font-size:15px;line-height:1.45}input{accent-color:#e9953f}input[type=range]{width:100%;margin:16px 0}output{display:block;margin:10px 0}
+@media(max-width:740px){main{display:block}canvas{max-height:54vh}body{padding:10px}h1{font-size:21px}small{display:none}label{margin-top:1px}}
+</style><main><canvas width="1080" height="1920"></canvas><section>
+<small>SIGNAL STUDIO　/　F3　+　P6</small><h1>คลังการเคลื่อนไหว</h1>
+<select id="scene" aria-label="ฉาก"></select>
+<output id="clock"></output>
+<input type="range" aria-label="เฟรม" id="bar" min="0" step="1" value="0">
+<button id="play">เล่น</button> <button id="prev">−1 เฟรม</button> <button id="next">+1 เฟรม</button><br>
+<label><input id="slow" type="checkbox"> 0.25×</label><label><input type="checkbox" id="mirror"> กลับภาพ</label><label><input type="checkbox" id="bones"> โครง</label>
+<br><label for="cast">เปลี่ยนคนแรก</label><select id="cast"></select>
+<select id="stairs" aria-label="บันได"><option>standard</option><option>shallow</option><option>steep</option></select>
+<details><summary>รหัส M026–M100 · สถานะ 75 รายการ</summary>
+<select id="catalog" aria-label="รหัสท่า"></select><div id="note"></div><button id="cue">ไปที่คิว</button></details>
+<details><summary>ท่าเดี่ยว · คนและซอมบี้</summary><select id="motion"></select><select id="infected" aria-label="ซอมบี้"></select><button id="solo">ดูท่าเดี่ยว</button> <button id="back">กลับเข้าฉาก</button></details>
+</section></main>
+<script>/*RIG*/</script><script>/*WARDROBE*/</script>
+<script>
+const CATALOG=/*CATALOG*/,SCENES=/*SCENES*/,CONFIG=/*CONFIG*/
+</script><script>/*P6*/</script>
+<script>
+const canvas=document.querySelector('canvas'),stage=(()=>{
+/*P6_STAGE*/
+begin(canvas)
+return {frame}
+})()
+const $=id=>document.getElementById(id),W=F3Wardrobe,R=F3Rig
+let raf,scene,id,time=0,playing=false,last=0,solo=false,person,duration
+for(const [k,s] of Object.entries(SCENES))$('scene').add(new Option('6'+k+'   /   '+s.title,k))
+$('cast').add(new Option('ตามคิวเดิม',''))
+for(const row of CATALOG){
+ const status={preview:'ฉากตรวจ',library:'ท่าเดิม',deferred:'พัก'}[row.status]
+ $('catalog').add(new Option(row.code+'  '+row.label+' · '+status,row.code))
+}
+function cue(){
+ const r=CATALOG[$('catalog').selectedIndex]
+ $('note').textContent=r.recipe.replaceAll('`','')+(r.scene?' · 6'+r.scene+'  '+r.range.join('–')+' s':'')
+ $('cue').disabled=r.status==='deferred'
+}
+$('catalog').onchange=cue
+cue()
+$('cue').onclick=()=>{
+ const r=CATALOG[$('catalog').selectedIndex]
+ if(r.scene){$('scene').value=r.scene;refresh(false);render(r.range[0])}
+ else if(r.status==='library'){$('motion').value=r.src[0];refresh(true)}
+}
+for(const a of W.undead){const key=a.outfit+'/'+a.head;$('infected').add(new Option(key,key))}
+$('infected').value='05/Z05'
+$('infected').onchange=()=>refresh(true)
+for(const a of W.pairs){const key=a.outfit+'/'+a.head;$('cast').add(new Option(key,key))}
+for(const k of [...Object.keys(R.actions),...Object.keys(R.zombieActions)])$('motion').add(new Option(k,k))
+function render(t){
+ time=Math.max(0,Math.min(duration,t))
+ const mirror=$('mirror').checked,bones=$('bones').checked
+ if(solo){
+  const g=canvas.getContext('2d'),m=person.sample($('motion').value,time/duration)
+  g.fillStyle='#394c5b';g.fillRect(0,0,1080,1920);g.fillStyle='#243647';g.fillRect(0,1420,1080,500)
+  const scale=Math.min(1.20,490/Math.max(1,Math.abs(m.hip.x)))
+  person.draw(g,m,person.zombie?'infected':'worry',{x:540-(mirror?-1:1)*scale*m.hip.x,y:1420,scale,flip:mirror,bones})
+ }else stage.frame(id,scene.sample(time),time,mirror,bones)
+ $('bar').value=Math.round(time*24)
+ $('clock').value=(solo?$('motion').value:'6'+id)+'   /   '+time.toFixed(2)+' s   ·   '+Math.round(time*24)+' / '+Math.round(duration*24)
+}
+function pause(){cancelAnimationFrame(raf);playing=false;$('play').textContent='เล่น'}
+function load(key,pair='',stairs='standard',single=false){
+ pause();solo=single;id=key
+ $('stairs').hidden=solo||id!=='C'
+ const motion=$('motion').value,z=Object.hasOwn(R.zombieActions,motion)
+ $('infected').hidden=!z
+ person=W.bind(...(z?$('infected').value.split('/'):(pair||'02/02A').split('/')))
+ scene=P6.build(id,{pair,stairs})
+ duration=solo?(R.actions[motion]||R.zombieActions[motion]).seconds||2:scene.duration
+ $('bar').max=Math.round(24*duration)
+ render(0)
+}
+function refresh(single){load($('scene').value,$('cast').value,$('stairs').value,single)}
+$('scene').onchange=()=>refresh(false)
+$('stairs').onchange=$('cast').onchange=()=>refresh(solo)
+$('motion').onchange=$('solo').onclick=()=>refresh(true)
+$('back').onclick=()=>refresh(false)
+$('mirror').onchange=$('bones').onchange=()=>render(time)
+$('bar').oninput=()=>{pause();render(+$('bar').value/24)}
+$('prev').onclick=()=>{pause();render((Math.round(time*24)-1)/24)}
+$('next').onclick=()=>{pause();render((Math.round(time*24)+1)/24)}
+$('play').onclick=()=>{
+ if(playing)return pause()
+ playing=true;last=performance.now();$('play').textContent='หยุด'
+ function tick(now){
+  if(!playing)return
+  render((time+(now-last)/($('slow').checked?4000:1000))%duration)
+  last=now;raf=requestAnimationFrame(tick)
+ }
+ raf=requestAnimationFrame(tick)
+}
+window.ready=Promise.all([W.ready,document.fonts.load('700 32px F3')]).then(()=>load('A'))
+</script></html>
