@@ -1,4 +1,10 @@
-# What If Thailand · EP001 Draft Animatic พร้อมตรวจ Checkpoint 2 · Minimal P8 Hybrid + P7 Crowd ผ่าน AT01–AT12 (12/12) · Rig P1–P2, P4–P6 ผ่านแล้ว
+# What If Thailand · EP001 v1.4 ผ่าน G1 · P8 Full R02 ผ่านชุดทดลอง
+
+**EP001 · 17 ธ.ค. 2026 · work ฐาน e961ab8** เจ้าของเลือกให้ตัดคำหยาบชัดเจน ใช้เสียงเซนเซอร์กับซับ [ติ๊ด!] เพิ่มใน [Bible หลัก](MASTER_PROJECT_BIBLE.md) แล้ว [บท v1.4](episodes/EP001/v1.4/WIT_S01_EP001_STORYBOARD_v1.4.md) 12 ฉาก 38 ช็อต เป้า 02:25 พร้อม [แผนผลิต](episodes/EP001/v1.4/README.md) และ [คิวภาพ เสียง ซับ](episodes/EP001/v1.4/EP001_shot_plan_v1.4.csv) เจ้าของอนุมัติบท G1 แล้ว ขั้นต่อไปเตรียมภาพนำร่อง G2 พร้อมอ่านจับเวลา 35 คิวและทดสอบเสียงเซนเซอร์ 4 จุด เสนอเจ้าของตรวจภาพและจังหวะ ยังไม่อัดหรือเรนเดอร์ v1.4
+
+**การใช้สกิล** นำทั้ง 7 ชุดมาวางช็อตและเกณฑ์ตรวจ ลองตัวตรวจภาพกะพริบร่วมบน P8 Full R02 พบ 74 เฟรมที่ภาพเปลี่ยนเร็วใน S05–06 ต้องแยกผลของกล้องออกจากแสงด้วยตา ยังไม่ได้รันทุก pipeline
+
+## ชุดอ้างอิงและสถานะงานก่อนหน้า
 
 **Post-production** เพิ่ม [FFmpeg Skill และการตรวจ Reels](.agents/skills/README.md) หลัง CLI build บนฐาน work e961ab8 ทดสอบกับไฟล์ storyboard แล้ว รอทดสอบกับมาสเตอร์ P8 Full เมื่อเข้าถึงได้
 
@@ -6,7 +12,9 @@
 
 **สกิลผลิต** เพิ่มสกิล AIhubSkill ห้าชุดและสกิลเสริม Live Code Cozy กับ Torn Paper พร้อมเครดิตและ [แนวทางใช้กับ F3](.agents/skills/README.md) ยังไม่ได้ทดสอบ pipeline หรือเปลี่ยนเสียงที่เจ้าของเลือก
 
-**P8 Hybrid & EP001 Trial · 17 ธ.ค. 2026** ติดตั้ง [Minimal P8 Hybrid Master Timeline Assembler](production/p8.py) (`f3_rig` + `custom_html` + `media_asset`) แบบ Additive โดย **ไม่แตะ Core Engine** (`core_engine_touched: false` จากฐาน `2763fd1`) ผ่าน Acceptance Tests **AT01–AT12 ครบ 12/12** (ล็อกแคชเริ่มต้นเป็น `ffv1` lossless หลังเทียบ `AT10` กับ `h264_444_crf12`/`h264_420_crf14`, ตรวจ `AT12` ฝูงชน P7 21 ตัวละครผ่าน) จัดทำ [ผังจับคู่ 29 ช็อต EP001](episodes/EP001/mapping/EP001_asset_mapping.csv), [ทะเบียน Asset/สิทธิ์ที่ขาด](episodes/EP001/mapping/EP001_missing_register.md), [ผัง Blocking ในขบวน](episodes/EP001/mapping/BTS_Train_Blocking.md), เสียงไกด์ออฟไลน์ 30 คิว (`espeak-ng`, ไม่ใช้ Paid API) พร้อม [Manifest แบบ Retime](episodes/EP001/manifest/episode_draft.json) (`4,308` เฟรม / `179.50` วินาที) และเรนเดอร์ **EP001 Draft Animatic** (`1080×1920`, `24 fps`, BT.709, `qc_passed: true`, 0 defects) เสร็จสมบูรณ์ — **หยุดรอ Owner ตรวจอนุมัติ Checkpoint 2 ก่อนเข้าสู่ Full Production / จัดซื้อสิทธิ์**
+**P8 Full · 17 ธ.ค. 2026 · ผ่านทั้งสอง Checkpoint** เจ้าของให้ผ่าน [R01 การจัดฉาก](production/full/README.md) และ [R02 ภาพและเสียง](production/full/CP2.md) ของชุดทดลอง `P8_FULL_TEST_01` บน work ฐาน `429c3eb` แล้ว รวม 8 ช็อต 48 วินาที 1,152 เฟรม มีเสียงไกด์ไทย ซับฝังภาพ SRT และหน้ารีวิวออฟไลน์ ผ่าน AT01–AT12 และ QC มาสเตอร์ ใช้ R02 เป็นฐานอ้างอิงของระบบ ยังคง DRAFT_ONLY และแยกการอนุมัติ EP001 ของ AGY
+
+**P8 Hybrid & EP001 Trial ของ AGY · 29 ช็อตเดิม · 17 ธ.ค. 2026** ติดตั้ง [Minimal P8 Hybrid Master Timeline Assembler](production/p8.py) (`f3_rig` + `custom_html` + `media_asset`) แบบ Additive โดย **ไม่แตะ Core Engine** (`core_engine_touched: false` จากฐาน `2763fd1`) ผ่าน Acceptance Tests **AT01–AT12 ครบ 12/12** (ล็อกแคชเริ่มต้นเป็น `ffv1` lossless หลังเทียบ `AT10` กับ `h264_444_crf12`/`h264_420_crf14`, ตรวจ `AT12` ฝูงชน P7 21 ตัวละครผ่าน) จัดทำ [ผังจับคู่ 29 ช็อต EP001](episodes/EP001/mapping/EP001_asset_mapping.csv), [ทะเบียน Asset/สิทธิ์ที่ขาด](episodes/EP001/mapping/EP001_missing_register.md), [ผัง Blocking ในขบวน](episodes/EP001/mapping/BTS_Train_Blocking.md), เสียงไกด์ออฟไลน์ 30 คิว (`espeak-ng`, ไม่ใช้ Paid API) พร้อม [Manifest แบบ Retime](episodes/EP001/manifest/episode_draft.json) (`4,308` เฟรม / `179.50` วินาที) และเรนเดอร์ **EP001 Draft Animatic** (`1080×1920`, `24 fps`, BT.709, `qc_passed: true`, 0 defects) เสร็จสมบูรณ์ — **หยุดรอ Owner ตรวจอนุมัติ Checkpoint 2 ก่อนเข้าสู่ Full Production / จัดซื้อสิทธิ์**
 
 **Rig · 17 ธ.ค. 2026** เจ้าของให้ผ่าน [P4 ผสมและต่อท่า](creative/pose_rig/P4.md) (`3d55b93`) และ [P5 คลังตัวละคร V3](creative/pose_rig/P5.md) (`2082e7f`, ผูกครบ 50 ชุด × 90 หัว × 9 สีหน้า + `Z01–Z30` และตำแหน่งหัว T13) แล้ว และรับ [P6 V2](creative/pose_rig/P6.md) ที่ `7a93465` แล้ว ใช้รุ่นนี้เป็นฐานสำหรับ P7 Crowd และ P8 Hybrid Master Timeline ตรวจงานของ Agy ก่อนเริ่มเพิ่ม ดู [บันทึกส่งต่อ](RIG_ROADMAP.md) ยังพัก EP001
 
