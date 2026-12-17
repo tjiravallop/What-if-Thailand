@@ -1,8 +1,8 @@
-# What If Thailand · EP001 Draft Animatic พร้อมตรวจ Checkpoint 2 · Minimal P8 Hybrid + P7 Crowd ผ่าน AT01–AT12 (12/12) · Rig P1–P5 ผ่านแล้ว
+# What If Thailand · EP001 Draft Animatic พร้อมตรวจ Checkpoint 2 · Minimal P8 Hybrid + P7 Crowd ผ่าน AT01–AT12 (12/12) · Rig P1–P2, P4–P6 ผ่านแล้ว
 
 **P8 Hybrid & EP001 Trial · 17 ธ.ค. 2026** ติดตั้ง [Minimal P8 Hybrid Master Timeline Assembler](production/p8.py) (`f3_rig` + `custom_html` + `media_asset`) แบบ Additive โดย **ไม่แตะ Core Engine** (`core_engine_touched: false` จากฐาน `2763fd1`) ผ่าน Acceptance Tests **AT01–AT12 ครบ 12/12** (ล็อกแคชเริ่มต้นเป็น `ffv1` lossless หลังเทียบ `AT10` กับ `h264_444_crf12`/`h264_420_crf14`, ตรวจ `AT12` ฝูงชน P7 21 ตัวละครผ่าน) จัดทำ [ผังจับคู่ 29 ช็อต EP001](episodes/EP001/mapping/EP001_asset_mapping.csv), [ทะเบียน Asset/สิทธิ์ที่ขาด](episodes/EP001/mapping/EP001_missing_register.md), [ผัง Blocking ในขบวน](episodes/EP001/mapping/BTS_Train_Blocking.md), เสียงไกด์ออฟไลน์ 30 คิว (`espeak-ng`, ไม่ใช้ Paid API) พร้อม [Manifest แบบ Retime](episodes/EP001/manifest/episode_draft.json) (`4,308` เฟรม / `179.50` วินาที) และเรนเดอร์ **EP001 Draft Animatic** (`1080×1920`, `24 fps`, BT.709, `qc_passed: true`, 0 defects) เสร็จสมบูรณ์ — **หยุดรอ Owner ตรวจอนุมัติ Checkpoint 2 ก่อนเข้าสู่ Full Production / จัดซื้อสิทธิ์**
 
-**Rig · 17 ธ.ค. 2026** เจ้าของให้ผ่าน [P4 ผสมและต่อท่า](creative/pose_rig/P4.md) (`3d55b93`) และ [P5 คลังตัวละคร V3](creative/pose_rig/P5.md) (`2082e7f`, ผูกครบ 50 ชุด × 90 หัว × 9 สีหน้า + `Z01–Z30` และตำแหน่งหัว T13) แล้ว ใช้ฐานนี้สำหรับเดินหน้า P8 Hybrid Master Timeline / P7 Crowd ดู [บันทึกส่งต่อ](RIG_ROADMAP.md)
+**Rig · 17 ธ.ค. 2026** เจ้าของให้ผ่าน [P4 ผสมและต่อท่า](creative/pose_rig/P4.md) (`3d55b93`) และ [P5 คลังตัวละคร V3](creative/pose_rig/P5.md) (`2082e7f`, ผูกครบ 50 ชุด × 90 หัว × 9 สีหน้า + `Z01–Z30` และตำแหน่งหัว T13) แล้ว และรับ [P6 V2](creative/pose_rig/P6.md) ที่ `7a93465` แล้ว ใช้รุ่นนี้เป็นฐานสำหรับ P7 Crowd และ P8 Hybrid Master Timeline ตรวจงานของ Agy ก่อนเริ่มเพิ่ม ดู [บันทึกส่งต่อ](RIG_ROADMAP.md) ยังพัก EP001
 
 งาน Rig ทุกเฟสต้องอ่านและเพิ่มบันทึกส่งต่อใน [RIG_ROADMAP.md](RIG_ROADMAP.md) ก่อนส่งงาน
 
