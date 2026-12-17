@@ -668,14 +668,14 @@ with sync_playwright() as pw:
     }''')
     (out / 'F3_P3_Stairs_Sequence.png').write_bytes(base64.b64decode(b_stseq))
 
-    # Capture Extra Motion Pack UI check screenshot on desktop
-    page.get_by_text('กระโดด-ผาดโผน', exact=True).click()
-    page.click('#vaultOver')
+    # Capture Extra Motion Pack UI check screenshot on desktop (spotlight Vault Over & Firearms)
+    page.get_by_text('ปืน-ระยะไกล', exact=True).click()
+    page.click('#rifleFire')
     page.click('.cast-card[data-char="02"]')
-    page.evaluate('u = 0.48; paint()')
+    page.evaluate('u = 0.45; paint()')
     page.screenshot(path='/tmp/ui_extra_desktop.png')
 
-    # Board Extra-1: 12 Locomotion Variants & Jump/Vault/Stealth/Crawl (4 key frames each)
+    # Board Extra-1: 17 Locomotion Variants & Jump/Vault/Stealth/Crawl/Ladder/Dive (4 key frames each)
     b_ex1 = page.evaluate('''() => {
       const specs = [
         ['idleBreath',  '01', 'R02', [0.00, 0.25, 0.50, 0.75], 0.44],
@@ -684,22 +684,27 @@ with sync_playwright() as pw:
         ['walkHeavy',   '05', 'R06', [0.00, 0.25, 0.50, 0.75], 0.40],
         ['jogLight',    '04', 'R04', [0.00, 0.28, 0.50, 0.78], 0.46],
         ['runPanic',    '02', 'R01', [0.00, 0.26, 0.46, 0.72], 0.40],
-        ['jumpHop',     '01', 'R02', [0.16, 0.34, 0.46, 0.78], 0.27],
-        ['jumpArc',     'hero','R01', [0.18, 0.38, 0.64, 0.78], 0.26],
-        ['leapVault',   '02', 'R01', [0.18, 0.38, 0.48, 0.78], 0.27],
-        ['vaultOver',   '05', 'R06', [0.20, 0.36, 0.48, 0.74], 0.30],
+        ['runClassic',  'hero','R01',[0.00, 0.28, 0.50, 0.78], 0.40],
+        ['slopeWalk',   '03', 'R05', [0.00, 0.25, 0.50, 0.75], 0.34],
+        ['jumpHop',     '01', 'R02', [0.16, 0.34, 0.48, 0.78], 0.30],
+        ['jumpArc',     'hero','R01',[0.18, 0.34, 0.52, 0.78], 0.27],
+        ['leapVault',   '02', 'R01', [0.18, 0.38, 0.48, 0.78], 0.28],
+        ['vaultOver',   '05', 'R06', [0.22, 0.40, 0.48, 0.74], 0.30],
         ['stealthWalk', '04', 'R04', [0.00, 0.25, 0.50, 0.75], 0.44],
         ['crawlLow',    '03', 'R05', [0.00, 0.25, 0.50, 0.75], 0.39],
+        ['ladderClimb', '02', 'R01', [0.00, 0.25, 0.50, 0.75], 0.33],
+        ['bellyCrawl',  '05', 'R06', [0.00, 0.25, 0.50, 0.75], 0.37],
+        ['diveDodge',   'hero','R01',[0.14, 0.38, 0.58, 0.85], 0.34],
       ]
-      const cw = 215, ch = 178, lw = 230, header = 58
+      const cw = 215, ch = 178, lw = 235, header = 58
       const cv = document.createElement('canvas')
       cv.width = lw + cw * 4; cv.height = header + ch * specs.length
       const g = cv.getContext('2d')
       g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
       g.fillStyle = '#fd6032'; g.fillRect(14, 10, 82, 38)
       g.fillStyle = '#071f26'; g.font = '900 18px Arial'; g.fillText('PRE-P6', 18, 36)
-      g.fillStyle = '#fff7e6'; g.font = 'bold 19px Thai'
-      g.fillText('Extra Motion Pack (1/2) • เดิน-วิ่งเสริม (V1–V4) + กระโดด-ปีนข้าม-ย่อง-คลาน (12 ท่า)', 110, 36)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 18px Thai'
+      g.fillText('Extra Motion Pack (1/3) • เดิน-วิ่ง-ทางลาด + กระโดด-ปีนข้าม-บันได-คลาน (17 ท่า)', 110, 36)
       specs.forEach(([aid, cid, pid, us, sc], r) => {
         const y0 = header + r * ch, a = R.actions[aid]
         g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
@@ -723,24 +728,28 @@ with sync_playwright() as pw:
     }''')
     (out / 'F3_Extra_Locomotion_Jump.png').write_bytes(base64.b64decode(b_ex1))
 
-    # Board Extra-2: 18 Combat, Weapon, Impact/KO, GetUp, Slide, PickUp, Pant, Wave (4 frames each)
+    # Board Extra-2: 22 Combat, Melee Weapon, Knockback/KO, GetUp, Slide, PickUp, Pant, Wave (4 frames each)
     b_ex2 = page.evaluate('''() => {
       const specs = [
         ['martialStance','02','R01',[0.00,0.25,0.50,0.75],0.40],
         ['punchCombo',   'hero','R01',[0.00,0.28,0.60,0.92],0.40],
         ['uppercut',     '05','R06',[0.00,0.22,0.48,0.85],0.38],
-        ['roundKick',    '01','R02',[0.16,0.34,0.45,0.82],0.37],
-        ['lowSweep',     '02','R01',[0.10,0.32,0.46,0.86],0.37],
-        ['flyKick',      '04','R04',[0.16,0.36,0.48,0.80],0.36],
+        ['roundKick',    '01','R02',[0.16,0.34,0.45,0.82],0.36],
+        ['lowSweep',     '02','R01',[0.10,0.32,0.46,0.86],0.36],
+        ['flyKick',      '04','R04',[0.16,0.36,0.48,0.80],0.35],
         ['flyKnee',      '05','R06',[0.16,0.34,0.46,0.80],0.30],
-        ['heavyCleave',  '05','R06',[0.00,0.26,0.48,0.84],0.30],
-        ['spearThrust',  '02','R01',[0.00,0.22,0.44,0.84],0.33],
-        ['spearThrow',   '04','R04',[0.00,0.28,0.50,0.86],0.34],
+        ['axeKick',      '01','R02',[0.12,0.38,0.58,0.84],0.32],
+        ['heavyCleave',  '05','R06',[0.00,0.26,0.48,0.84],0.29],
+        ['spearThrust',  '02','R01',[0.00,0.22,0.44,0.84],0.31],
+        ['spearThrow',   '04','R04',[0.00,0.28,0.50,0.86],0.29],
+        ['swordSlash',   'hero','R01',[0.00,0.34,0.68,0.94],0.33],
+        ['knifeStab',    '02','R01',[0.00,0.22,0.44,0.84],0.38],
         ['pushForce',    '01','R02',[0.00,0.26,0.48,0.86],0.40],
         ['hurtStagger',  '03','R05',[0.00,0.22,0.52,0.88],0.38],
+        ['shotKnockback','05','R06',[0.00,0.36,0.64,0.95],0.30],
         ['koCollapse',   '02','R01',[0.00,0.34,0.64,0.95],0.32],
-        ['getUp',        '01','R02',[0.00,0.34,0.64,1.00],0.40],
-        ['slideDash',    'hero','R01',[0.12,0.36,0.50,0.88],0.35],
+        ['getUp',        '01','R02',[0.00,0.26,0.62,1.00],0.40],
+        ['slideDash',    'hero','R01',[0.12,0.36,0.48,0.88],0.35],
         ['pickupLow',    '03','R05',[0.00,0.30,0.48,0.90],0.40],
         ['pantExhaust',  '02','R01',[0.00,0.25,0.50,0.75],0.40],
         ['waveCall',     '04','R04',[0.00,0.25,0.50,0.75],0.32],
@@ -752,8 +761,8 @@ with sync_playwright() as pw:
       g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
       g.fillStyle = '#fd6032'; g.fillRect(14, 10, 82, 38)
       g.fillStyle = '#071f26'; g.font = '900 18px Arial'; g.fillText('PRE-P6', 18, 36)
-      g.fillStyle = '#fff7e6'; g.font = 'bold 19px Thai'
-      g.fillText('Extra Motion Pack (2/2) • ต่อสู้เสริม + อาวุธ-แอคชัน (18 ท่า • ครบชุด 61 ท่า F3Rig)', 110, 36)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 18px Thai'
+      g.fillText('Extra Motion Pack (2/3) • ต่อสู้เสริม + อาวุธระยะประชิด-แอคชัน (22 ท่า)', 110, 36)
       specs.forEach(([aid, cid, pid, us, sc], r) => {
         const y0 = header + r * ch, a = R.actions[aid]
         g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
@@ -777,6 +786,50 @@ with sync_playwright() as pw:
     }''')
     (out / 'F3_Extra_Combat_Action.png').write_bytes(base64.b64decode(b_ex2))
 
+    # Board Extra-3: 8 Firearms & Ranged Weapons (Pistol, Crouch, Walk, Rifle, Prone Sniper, RPG, Bow, Grenade)
+    b_ex3 = page.evaluate('''() => {
+      const specs = [
+        ['pistolAim',    '02', 'R01', [0.00, 0.34, 0.62, 0.90], 0.38],
+        ['pistolCrouch', '01', 'R02', [0.00, 0.25, 0.45, 0.85], 0.38],
+        ['pistolWalk',   '05', 'R06', [0.00, 0.25, 0.50, 0.75], 0.37],
+        ['rifleFire',    'hero','R01',[0.00, 0.28, 0.45, 0.62], 0.37],
+        ['proneSnipe',   '02', 'R01', [0.00, 0.35, 0.48, 0.80], 0.36],
+        ['rpgFire',      '05', 'R06', [0.00, 0.42, 0.58, 0.85], 0.31],
+        ['bowShoot',     '01', 'R02', [0.00, 0.48, 0.65, 0.90], 0.31],
+        ['grenadeThrow', '04', 'R04', [0.18, 0.34, 0.52, 0.84], 0.33],
+      ]
+      const cw = 215, ch = 178, lw = 240, header = 58
+      const cv = document.createElement('canvas')
+      cv.width = lw + cw * 4; cv.height = header + ch * specs.length
+      const g = cv.getContext('2d')
+      g.fillStyle = '#071f26'; g.fillRect(0, 0, cv.width, cv.height)
+      g.fillStyle = '#fd6032'; g.fillRect(14, 10, 82, 38)
+      g.fillStyle = '#071f26'; g.font = '900 18px Arial'; g.fillText('PRE-P6', 18, 36)
+      g.fillStyle = '#fff7e6'; g.font = 'bold 18px Thai'
+      g.fillText('Extra Motion Pack (3/3) • ปืนพก-ไรเฟิล-สไนเปอร์-RPG-ธนู-ระเบิด (8 ท่า • รวม 78 ท่า F3Rig)', 110, 36)
+      specs.forEach(([aid, cid, pid, us, sc], r) => {
+        const y0 = header + r * ch, a = R.actions[aid]
+        g.fillStyle = '#0c2932'; g.fillRect(4, y0 + 2, lw - 8, ch - 4)
+        g.fillStyle = '#86e4d4'; g.font = 'bold 13px Thai'; g.fillText(a.label, 12, y0 + 44)
+        g.fillStyle = '#a8c9c8'; g.font = '11px monospace'
+        g.fillText(`${aid} • ${cid}A (${pid})`, 12, y0 + 68)
+        g.fillText(`${a.group} • ${a.seconds.toFixed(2)}s`, 12, y0 + 88)
+        us.forEach((u, c) => {
+          const x0 = lw + c * cw, gy = y0 + ch - 18
+          const m = R.sample(aid, u, {profile: pid})
+          g.save(); g.beginPath(); g.rect(x0 + 2, y0 + 2, cw - 4, ch - 4); g.clip()
+          g.fillStyle = '#f6f2e4'; g.fillRect(x0 + 2, y0 + 2, cw - 4, ch - 4)
+          g.fillStyle = '#dce1d3'; g.fillRect(x0 + 2, gy, cw - 4, 16); g.fillStyle = '#65807a'; g.fillRect(x0 + 2, gy - 1, cw - 4, 1)
+          const cx = a.center * sc
+          R.draw(g, m, {x: x0 + cw/2 - cx, y: gy, scale: sc, character: cid, variant: 'A', expression: 'auto'})
+          g.fillStyle = '#14343a'; g.font = 'bold 10px monospace'; g.fillText(`u=${u.toFixed(2)}`, x0 + 6, y0 + 15)
+          g.restore()
+        })
+      })
+      return cv.toDataURL().split(',')[1]
+    }''')
+    (out / 'F3_Extra_Firearms_Ranged.png').write_bytes(base64.b64decode(b_ex3))
+
     # Verify baseline F3_Rig.html loads cleanly with 0 JS errors
     p2 = browser.new_page(viewport={'width': 1100, 'height': 840})
     p2.on('pageerror', lambda e: errors.append('F3_Rig: ' + str(e)))
@@ -786,6 +839,6 @@ with sync_playwright() as pw:
 
     assert not errors, errors
     browser.close()
-    print(f'Cast Rig Review P2+P3+Pre-P6 FULL AUDIT OK (5 cast + hero x R01-R08 x 61 actions, {bounds_count} framed renders, 30 Extra Motions, 375px mobile, F3_Rig baseline)')
+    print(f'Cast Rig Review P2+P3+Pre-P6 FULL AUDIT OK (5 cast + hero x R01-R08 x 78 actions, {bounds_count} framed renders, 47 Extra Motions, 375px mobile, F3_Rig baseline)')
 
 

@@ -1,55 +1,76 @@
 // Pre-P6 Extra Motion Pack (bundled into F3Rig via // @extraMotions).
-// Adds 30 diverse reference-matched actions across 4 groups:
-// 1) เดิน-วิ่งเสริม (6 loops: idleBreath, walkSlow, walkBrisk, walkHeavy, jogLight, runPanic)
-// 2) กระโดด-ผาดโผน (6 actions: jumpHop, jumpArc, leapVault, vaultOver, stealthWalk, crawlLow)
-// 3) ต่อสู้เสริม (7 actions: martialStance, punchCombo, uppercut, roundKick, lowSweep, flyKick, flyKnee)
-// 4) อาวุธ-แอคชัน (11 actions: heavyCleave, spearThrust, spearThrow, pushForce, hurtStagger, koCollapse, getUp, slideDash, pickupLow, pantExhaust, waveCall)
+// Adds 47 diverse reference-matched actions across 5 groups (78 total in F3Rig):
+// 1) เดิน-วิ่งเสริม (8 loops: idleBreath, walkSlow, walkBrisk, walkHeavy, jogLight, runPanic, runClassic, slopeWalk)
+// 2) กระโดด-ผาดโผน (9 actions: jumpHop, jumpArc, leapVault, vaultOver, stealthWalk, crawlLow, ladderClimb, bellyCrawl, diveDodge)
+// 3) ต่อสู้เสริม (8 actions: martialStance, punchCombo, uppercut, roundKick, lowSweep, flyKick, flyKnee, axeKick)
+// 4) อาวุธ-แอคชัน (14 actions: heavyCleave, spearThrust, spearThrow, swordSlash, knifeStab, pushForce, hurtStagger, shotKnockback, koCollapse, getUp, slideDash, pickupLow, pantExhaust, waveCall)
+// 5) ปืน-ระยะไกล (8 actions: pistolAim, pistolCrouch, pistolWalk, rifleFire, proneSnipe, rpgFire, bowShoot, grenadeThrow)
 Object.assign(movement,{
- // Group 1: เดิน-วิ่งเสริม (Multi-variant walk & run loops + idle breathing)
+ // Group 1: เดิน-วิ่งเสริม (Multi-variant walk/run/slope loops + idle breathing)
  idleBreath:{...action('ยืนหายใจ (Idle • M026)','เดิน-วิ่งเสริม',2.40,.50,0,.94),loop:true},
  walkSlow:{...action('เดินช้า V2 (Slow • M029)','เดิน-วิ่งเสริม',1.48,.25,0,.94),loop:true},
  walkBrisk:{...action('เดินรีบ V3 (Brisk • M030)','เดิน-วิ่งเสริม',.82,.25,0,.94),loop:true},
  walkHeavy:{...action('เดินหนัก V4 (Heavy)','เดิน-วิ่งเสริม',1.36,.25,0,.92),loop:true},
  jogLight:{...action('วิ่งเหยาะ V1 (Jog)','เดิน-วิ่งเสริม',.74,.35,0,.90),loop:true},
  runPanic:{...action('วิ่งหนีตาย V3 (Sprint • M032)','เดิน-วิ่งเสริม',.50,.35,0,.88),loop:true},
+ runClassic:{...action('วิ่งมาตรฐาน V4 (8-Frame)','เดิน-วิ่งเสริม',.66,.35,0,.88),loop:true},
+ slopeWalk:{...action('เดินขึ้นทางลาด (Slope Ramp)','เดิน-วิ่งเสริม',1.14,.25,0,.82,true),loop:true},
 
- // Group 2: กระโดด-ผาดโผน (Multi-variant jumps, barrier vault, stealth & crawl)
- jumpHop:action('กระโดดอยู่กับที่ V1 (Hop)','กระโดด-ผาดโผน',.84,.46,0,.72),
- jumpArc:action('กระโดดพุ่งโค้ง V2 (Arc)','กระโดด-ผาดโผน',1.32,.38,50,.64),
- leapVault:action('กระโดดไกล V3 (Hero Leap)','กระโดด-ผาดโผน',1.12,.48,45,.68),
- vaultOver:action('ปีนข้าม (Vault • M069)','กระโดด-ผาดโผน',1.42,.48,25,.68,true),
+ // Group 2: กระโดด-ผาดโผน (Multi-variant jumps, barrier vault, stealth, crawl, ladder, dive)
+ jumpHop:action('กระโดดอยู่กับที่ V1 (Hop)','กระโดด-ผาดโผน',.84,.46,0,.76),
+ jumpArc:action('กระโดดพุ่งโค้ง V2 (Arc)','กระโดด-ผาดโผน',1.32,.38,40,.66),
+ leapVault:action('กระโดดไกล V3 (Hero Leap)','กระโดด-ผาดโผน',1.12,.48,35,.68),
+ vaultOver:action('ปีนข้าม (Vault • M069)','กระโดด-ผาดโผน',1.42,.44,40,.72,true),
  stealthWalk:{...action('ย่อตัวย่อง (Stealth • M063)','กระโดด-ผาดโผน',1.34,.25,0,.90),loop:true},
- crawlLow:{...action('หมอบคลาน (Crawl • M061)','กระโดด-ผาดโผน',1.44,.25,0,.86),loop:true},
+ crawlLow:{...action('หมอบคลาน (Crawl • M061)','กระโดด-ผาดโผน',1.44,.25,20,.88),loop:true},
+ ladderClimb:{...action('ปีนบันไดลิง (Ladder Climb)','กระโดด-ผาดโผน',1.36,.25,20,.82,true),loop:true},
+ bellyCrawl:{...action('คลานราบคอมมานโด (Belly Crawl)','กระโดด-ผาดโผน',1.56,.25,0,.84),loop:true},
+ diveDodge:action('พุ่งหลบลงพื้น (Dive Dodge)','กระโดด-ผาดโผน',1.34,.38,45,.74),
 
- // Group 3: ต่อสู้เสริม (Combat guard, boxing combos, roundhouse, low sweep, flying attacks)
+ // Group 3: ต่อสู้เสริม (Combat guard, boxing combos, kicks, sweep, flying strikes)
  martialStance:{...action('ตั้งท่าพร้อมสู้ (Combat)','ต่อสู้เสริม',1.40,.50,0,.90),loop:true},
  punchCombo:action('ชกหมัดชุด 1-2 (Jab-Cross)','ต่อสู้เสริม',.96,.60,20,.88),
- uppercut:action('หมัดเสยอัปเปอร์คัต (Uppercut)','ต่อสู้เสริม',.98,.48,10,.84),
- roundKick:action('เตะตวัดสูง (Roundhouse)','ต่อสู้เสริม',1.04,.45,20,.82),
+ uppercut:action('หมัดเสยอัปเปอร์คัต (Uppercut)','ต่อสู้เสริม',.98,.48,10,.86),
+ roundKick:action('เตะตวัดสูง (Roundhouse)','ต่อสู้เสริม',1.04,.45,25,.82),
  lowSweep:action('เตะกวาดพื้น (Low Sweep)','ต่อสู้เสริม',1.12,.46,30,.82),
- flyKick:action('กระโดดถีบกลางอากาศ (Fly Kick)','ต่อสู้เสริม',1.14,.48,35,.76),
- flyKnee:action('เข่าลอยกลางอากาศ (Fly Knee)','ต่อสู้เสริม',1.06,.46,25,.76),
+ flyKick:action('กระโดดถีบกลางอากาศ (Fly Kick)','ต่อสู้เสริม',1.14,.48,35,.74),
+ flyKnee:action('เข่าลอยกลางอากาศ (Fly Knee)','ต่อสู้เสริม',1.06,.46,20,.76),
+ axeKick:action('เตะสับลงสูง (Axe Kick)','ต่อสู้เสริม',1.08,.38,30,.76),
 
- // Group 4: อาวุธ-แอคชัน (Weapons cleave/thrust/throw, push, hurt/KO, get up, slide, pickup, pant, wave)
- heavyCleave:action('ฟาดอาวุธสองมือ (Cleave)','อาวุธ-แอคชัน',1.16,.48,30,.72,true),
- spearThrust:action('แทงพุ่งตัว (Thrust Lunge)','อาวุธ-แอคชัน',1.04,.44,40,.74,true),
- spearThrow:action('ขว้างสุดแรง (Throw)','อาวุธ-แอคชัน',1.12,.50,30,.72,true),
- pushForce:action('ผลักสุดแรง/ดันประตู (Push • M079)','อาวุธ-แอคชัน',1.08,.48,20,.88),
+ // Group 4: อาวุธ-แอคชัน (Pole/Sword/Knife, Push, Hurt/Knockback/KO, Get Up, Slide, Utility)
+ heavyCleave:action('ฟาดอาวุธสองมือ (Cleave)','อาวุธ-แอคชัน',1.16,.48,40,.72,true),
+ spearThrust:action('แทงพุ่งตัว (Thrust Lunge)','อาวุธ-แอคชัน',1.04,.44,45,.72,true),
+ spearThrow:action('ขว้างสุดแรง (Throw)','อาวุธ-แอคชัน',1.12,.50,115,.64,true),
+ swordSlash:action('ฟันดาบ 2 จังหวะ (Sword Slash)','อาวุธ-แอคชัน',1.12,.34,40,.76,true),
+ knifeStab:action('แทงมีดระยะประชิด (Knife Stab)','อาวุธ-แอคชัน',.86,.44,30,.86,true),
+ pushForce:action('ผลักสุดแรง/ดันประตู (Push • M079)','อาวุธ-แอคชัน',1.08,.48,25,.88),
  hurtStagger:action('โดนกระแทก/เซถอย (Hurt • M043)','อาวุธ-แอคชัน',1.08,.24,-45,.82),
+ shotKnockback:action('โดนยิง/ระเบิดกระเด็น (Knockback)','อาวุธ-แอคชัน',1.32,.36,-70,.72),
  koCollapse:action('ล้มสลบ/น็อคเอาท์ (KO)','อาวุธ-แอคชัน',1.38,.85,-75,.74),
- getUp:action('ลุกจากพื้น (Get Up • M058)','อาวุธ-แอคชัน',1.46,.48,5,.84),
- slideDash:action('สไลด์ตัวต่ำ (Low Slide)','อาวุธ-แอคชัน',1.18,.46,25,.78),
+ getUp:action('ลุกจากพื้น (Get Up • M058)','อาวุธ-แอคชัน',1.46,.48,5,.86),
+ slideDash:action('สไลด์ตัวต่ำ (Low Slide)','อาวุธ-แอคชัน',1.18,.46,30,.78),
  pickupLow:action('ก้มเก็บของ (Pick Up • M074)','อาวุธ-แอคชัน',1.26,.48,10,.90),
  pantExhaust:{...action('หอบเหนื่อย (Pant • M053)','อาวุธ-แอคชัน',1.36,.50,0,.90),loop:true},
- waveCall:{...action('โบกมือเรียก/เฮ (Wave • M072)','อาวุธ-แอคชัน',1.30,.35,0,.84),loop:true}
+ waveCall:{...action('โบกมือเรียก/เฮ (Wave • M072)','อาวุธ-แอคชัน',1.30,.35,0,.84),loop:true},
+
+ // Group 5: ปืน-ระยะไกล (Firearms, Prone Sniper, RPG, Bow & Arrow, Grenade)
+ pistolAim:action('ยิงปืนพกยืนเล็ง (Pistol Aim)','ปืน-ระยะไกล',1.04,.34,30,.88,true),
+ pistolCrouch:action('ยิงปืนพกนั่งคุกเข่า (Pistol Kneel)','ปืน-ระยะไกล',1.10,.45,35,.88,true),
+ pistolWalk:{...action('เดินเล็งปืนพก (Tactical Walk)','ปืน-ระยะไกล',1.16,.25,15,.88,true),loop:true},
+ rifleFire:action('ยิงปืนไรเฟิล/ลูกซอง (Rifle Burst)','ปืน-ระยะไกล',1.08,.45,30,.84,true),
+ proneSnipe:action('หมอบซุ่มยิงสไนเปอร์ (Prone Sniper)','ปืน-ระยะไกล',1.28,.48,0,.84,true),
+ rpgFire:action('ยิงจรวดประทับบ่า (RPG Launcher)','ปืน-ระยะไกล',1.24,.46,45,.76,true),
+ bowShoot:action('ง้างธนูยิง (Bow & Arrow)','ปืน-ระยะไกล',1.36,.48,45,.76,true),
+ grenadeThrow:action('ขว้างระเบิด/ขวดเพลิง (Grenade Lob)','ปืน-ระยะไกล',1.18,.52,40,.72,true)
 })
 
 const extraMotionIds=new Set([
- 'idleBreath','walkSlow','walkBrisk','walkHeavy','jogLight','runPanic',
- 'jumpHop','jumpArc','leapVault','vaultOver','stealthWalk','crawlLow',
- 'martialStance','punchCombo','uppercut','roundKick','lowSweep','flyKick','flyKnee',
- 'heavyCleave','spearThrust','spearThrow','pushForce','hurtStagger','koCollapse',
- 'getUp','slideDash','pickupLow','pantExhaust','waveCall'
+ 'idleBreath','walkSlow','walkBrisk','walkHeavy','jogLight','runPanic','runClassic','slopeWalk',
+ 'jumpHop','jumpArc','leapVault','vaultOver','stealthWalk','crawlLow','ladderClimb','bellyCrawl','diveDodge',
+ 'martialStance','punchCombo','uppercut','roundKick','lowSweep','flyKick','flyKnee','axeKick',
+ 'heavyCleave','spearThrust','spearThrow','swordSlash','knifeStab','pushForce','hurtStagger','shotKnockback','koCollapse',
+ 'getUp','slideDash','pickupLow','pantExhaust','waveCall',
+ 'pistolAim','pistolCrouch','pistolWalk','rifleFire','proneSnipe','rpgFire','bowShoot','grenadeThrow'
 ])
 function isExtraMotion(id){return extraMotionIds.has(id)}
 
@@ -141,11 +162,13 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
  const legS=(B.thigh+B.shin)/246
  const standS=(B.thigh+B.shin+F.height)/265
  const xScale=min(P.stride,legS*1.03)
+ const wScale=clamp(B.fore/78,0.72,1.12)
  const infQ=P.infected?0.84:1
  const kneeDrop=(P.kneeBias||0)*52
  const uprightHead=P.asym?P.asym.headCock*sin(u*PI*2+0.7)*0.45:0
  const H0=B.thigh+B.shin+F.height
  const C=(...a)=>curve(u,...a)
+ const Cu=(t,...a)=>curve(t,...a)
  const wrap=(core,meta={})=>{
   const out={
    id,u,t:actions[id].seconds*u,...core,
@@ -204,9 +227,7 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
    const foA=upA+cfg.elbowMin+cfg.elbowAmp*elbowLag
    return solveExtraArm(hip,lean,i,upA,foA,cfg.style||'loose',P,0,withProfile)
   })
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{
-   groundOffset,cycleTravel,rootSpeed:(cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0
-  })
+  return {hip,lean,tilt,neck,ear,legs,arm,groundOffset,cycleTravel,flightRatio:0}
  }
 
  const buildLoopRun=cfg=>{
@@ -258,6 +279,7 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   })
  }
 
+ // ==================== GROUP 1: เดิน-วิ่งเสริม ====================
  // 1) IDLE BREATH
  if(id==='idleBreath'){
   const w=2*PI*u
@@ -277,20 +299,18 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
  }
 
  // 2) WALK SLOW / 3) WALK BRISK / 4) WALK HEAVY / 11) STEALTH WALK
- if(id==='walkSlow'){
-  return buildLoopWalk({stepLen:98,dropBase:7.5,dropAmp:4.5,dropPhase:1.2,hipX:2.5,hipBias:0,leanBase:0.035,leanAmp:0.012,tiltBase:0.01,tiltAmp:0.01,stanceEnd:0.64,xStart:54,heelIn:-0.14,toeOut:0.34,rollStart:0.46,lift:18,armBase:-0.01,armSw:0.24,elbowMin:0.14,elbowAmp:0.12})
- }
- if(id==='walkBrisk'){
-  return buildLoopWalk({stepLen:154,dropBase:11.5,dropAmp:8.0,dropPhase:1.35,hipX:4.2,hipBias:4,leanBase:0.105,leanAmp:0.024,tiltBase:-0.01,tiltAmp:0.015,stanceEnd:0.54,xStart:85,heelIn:-0.26,toeOut:0.58,rollStart:0.38,lift:32,armBase:-0.04,armSw:0.50,elbowMin:0.36,elbowAmp:0.42})
- }
- if(id==='walkHeavy'){
-  return buildLoopWalk({stepLen:112,dropBase:18,dropAmp:9.0,dropPhase:0.85,hipX:5.5,hipBias:-4,leanBase:0.115,leanAmp:0.038,tiltBase:0.06,tiltAmp:0.025,stanceEnd:0.62,xStart:62,heelIn:-0.10,toeOut:0.30,rollStart:0.44,lift:15,armBase:0.04,armSw:0.28,elbowMin:0.16,elbowAmp:0.22})
- }
- if(id==='stealthWalk'){
-  return buildLoopWalk({stepLen:98,dropBase:66,dropAmp:8.0,dropPhase:1.1,hipX:3.0,hipBias:-4,leanBase:0.46,leanAmp:0.025,tiltBase:-0.14,tiltAmp:0.02,stanceEnd:0.60,xStart:56,heelIn:0.02,toeOut:0.34,rollStart:0.42,lift:24,armBase:0.10,armSw:0.26,elbowMin:0.55,elbowAmp:0.26})
+ if(id==='walkSlow'||id==='walkBrisk'||id==='walkHeavy'||id==='stealthWalk'){
+  const cfg=id==='walkSlow'?{stepLen:98,dropBase:7.5,dropAmp:4.5,dropPhase:1.2,hipX:2.5,hipBias:0,leanBase:0.035,leanAmp:0.012,tiltBase:0.01,tiltAmp:0.01,stanceEnd:0.64,xStart:54,heelIn:-0.14,toeOut:0.34,rollStart:0.46,lift:18,armBase:-0.01,armSw:0.24,elbowMin:0.14,elbowAmp:0.12}
+   :id==='walkBrisk'?{stepLen:154,dropBase:11.5,dropAmp:8.0,dropPhase:1.35,hipX:4.2,hipBias:4,leanBase:0.105,leanAmp:0.024,tiltBase:-0.01,tiltAmp:0.015,stanceEnd:0.54,xStart:85,heelIn:-0.26,toeOut:0.58,rollStart:0.38,lift:32,armBase:-0.04,armSw:0.50,elbowMin:0.36,elbowAmp:0.42}
+   :id==='walkHeavy'?{stepLen:112,dropBase:18,dropAmp:9.0,dropPhase:0.85,hipX:5.5,hipBias:-4,leanBase:0.115,leanAmp:0.038,tiltBase:0.06,tiltAmp:0.025,stanceEnd:0.62,xStart:62,heelIn:-0.10,toeOut:0.30,rollStart:0.44,lift:15,armBase:0.04,armSw:0.28,elbowMin:0.16,elbowAmp:0.22}
+   :{stepLen:96,dropBase:76,dropAmp:8.5,dropPhase:1.1,hipX:3.5,hipBias:-6,leanBase:0.52,leanAmp:0.025,tiltBase:-0.18,tiltAmp:0.02,stanceEnd:0.60,xStart:54,heelIn:0.02,toeOut:0.32,rollStart:0.42,lift:24,armBase:0.18,armSw:0.28,elbowMin:0.95,elbowAmp:0.22}
+  const w=buildLoopWalk(cfg)
+  return wrap({hip:w.hip,lean:w.lean,tilt:w.tilt,neck:w.neck,ear:w.ear,leg:w.legs,arm:w.arm},{
+   groundOffset:w.groundOffset,cycleTravel:w.cycleTravel,rootSpeed:(w.cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0
+  })
  }
 
- // 5) JOG LIGHT (V1) & 6) RUN PANIC (V3)
+ // 5) JOG LIGHT (V1) / 6) RUN PANIC (V3) / 7) RUN CLASSIC (V4 8-Frame)
  if(id==='jogLight'){
   const JOG_KNOTS=V2_RUN_KNOTS.map(([t,a,b,p])=>[t,a*0.86,b*0.94,p*0.84])
   return buildLoopRun({cycle:410,bBase:14.0,bAmp:9.5,leanBase:0.15,leanAmp:0.014,tiltBase:0.03,stanceEnd:0.39,leadX:60,pushRoll:0.50,rollStart:0.18,knots:JOG_KNOTS,armBase:-0.16,armAmp:0.42,bendBase:1.28,bendAmp:0.18,flight:0.22,style:'fist'})
@@ -299,24 +319,77 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const SPRINT_KNOTS=[[0,-.52,-.56,.66],[.12,-.64,-1.36,.98],[.24,-.44,-2.02,1.24],[.42,.08,-1.84,1.00],[.58,.62,-1.10,.54],[.74,1.02,-.32,.20],[.85,.95,.12,.06],[.93,.70,.24,.02],[1,.46,.24,0]]
   return buildLoopRun({cycle:636,bBase:17.0,bAmp:12.0,leanBase:0.365,leanAmp:0.026,tiltBase:0.08,stanceEnd:0.30,leadX:84,pushRoll:0.68,rollStart:0.12,knots:SPRINT_KNOTS,armBase:-0.32,armAmp:0.72,bendBase:1.58,bendAmp:0.28,flight:0.38,style:'fist'})
  }
+ if(id==='runClassic'){
+  const CLASSIC_KNOTS=V2_RUN_KNOTS.map(([t,a,b,p])=>[t,a*0.96,b*1.02,p*0.92])
+  return buildLoopRun({cycle:496,bBase:15.5,bAmp:10.5,leanBase:0.08,leanAmp:0.015,tiltBase:-0.01,stanceEnd:0.35,leadX:68,pushRoll:0.56,rollStart:0.15,knots:CLASSIC_KNOTS,armBase:-0.18,armAmp:0.58,bendBase:1.54,bendAmp:0.20,flight:0.28,style:'fist'})
+ }
 
- // 7) JUMP HOP (V1: vertical spring hop in place)
+ // 8) SLOPE WALK (uphill concrete incline, zero slope-slide!)
+ if(id==='slopeWalk'){
+  const slope=0.268,slopeA=-Math.atan(slope),y0=-80*standS
+  const rampY=x=>y0-slope*x
+  const rampAnk=(x,ang)=>{
+   const sole=pt(x,rampY(x))
+   const f=locFootAt(add(sole,F.height*sin(slopeA),-F.height*cos(slopeA)),ang,F)
+   const pen=max(f.toe.y-rampY(f.toe.x),f.heel.y-rampY(f.heel.x),f.toe.y,f.heel.y)
+   return pen>0?locFootAt(pt(f.ankle.x,f.ankle.y-pen),ang,F):f
+  }
+  const stepLen=112*xScale,cycleTravel=2*stepLen,groundOffset=u*cycleTravel
+  const stanceEnd=0.58,xStart=56*xScale,xEnd=xStart-cycleTravel*stanceEnd
+  const hipDrop=(42+5*cos(4*PI*u))*standS+kneeDrop
+  const hipRaw=pt(4*xScale*sin(4*PI*u-0.3)+4*xScale,-(H0-hipDrop-y0))
+  const lean=(0.20+0.022*sin(4*PI*u))+P.leanBias,tilt=(-0.03+0.012*cos(4*PI*u))+P.tiltBias+uprightHead
+  const feet=[],plantedFlags=[]
+  for(let i=0;i<2;i++){
+   const s=(u+i*0.5)%1
+   if(s<=stanceEnd){
+    const xLoc=xStart-cycleTravel*s
+    const roll=slopeA+0.22*step(0.40,stanceEnd,s)
+    feet.push(rampAnk(xLoc,roll))
+    plantedFlags.push(true)
+   }else{
+    const sw=(s-stanceEnd)/(1-stanceEnd)
+    const fTake=rampAnk(xEnd,slopeA+0.22),fLand=rampAnk(xStart,slopeA)
+    const drag=P.asym?.footDrag[i]?P.asym.footDrag[i]*1.2*sin(PI*sw):0
+    const ang=mix(fTake.angle,fLand.angle,step(0.08,0.92,sw))+0.10*sin(PI*sw)+drag
+    const lift=34*legS*sin(PI*sw)
+    const ank=pt(mix(fTake.ankle.x,fLand.ankle.x,step(0.04,0.96,sw)),mix(fTake.ankle.y,fLand.ankle.y,sw)-lift)
+    const f=locFootAt(ank,ang,F)
+    const pen=max(f.toe.y-rampY(f.toe.x),f.heel.y-rampY(f.heel.x),f.toe.y,f.heel.y)
+    feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),ang,F):f)
+    plantedFlags.push(false)
+   }
+  }
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const arm=[0,1].map(i=>{
+   const side=i?1:-1
+   const upA=0.05+side*0.40*cos(2*PI*u-0.16)*infQ+(P.asym?.armLag?P.asym.armLag[i]*0.7:0)
+   const foA=upA+0.36+0.26*(0.5+0.5*side*cos(2*PI*u-0.5))
+   return solveExtraArm(hip,lean,i,upA,foA,'loose',P,0,withProfile)
+  })
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{
+   groundOffset,cycleTravel,rootSpeed:(cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0,
+   props:{ramp:{slope,y0,offset:groundOffset}}
+  })
+ }
+
+ // ==================== GROUP 2: กระโดด-ผาดโผน ====================
+ // 9) JUMP HOP (V1: vertical spring hop with FORWARD-UP arms!)
  if(id==='jumpHop'){
-  const liftY=C(0,0,.18,0,.28,36,.46,88,.64,36,.74,0,1,0)*legS
-  const crouch=C(0,6,.16,46,.28,12,.46,24,.64,14,.78,44,1,6)*standS
+  const liftY=C(0,0,.18,0,.28,38,.46,84,.64,38,.74,0,1,0)*legS
+  const crouch=C(0,6,.16,48,.28,10,.46,20,.64,14,.78,46,1,6)*standS
   const hipRaw=pt(C(0,0,.16,-6,.46,4,.78,4,1,0)*xScale,-(H0-crouch+liftY)+kneeDrop*0.5)
   const lean=C(0,3,.16,18,.32,4,.48,2,.78,16,1,3)*R+P.leanBias
-  const tilt=C(0,2,.16,-4,.48,-12,.78,2,1,2)*R+P.tiltBias+uprightHead
+  const tilt=C(0,2,.16,-4,.48,-10,.78,2,1,2)*R+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
-  const inAir=u>0.18&&u<0.74
-  const sw=clamp((u-0.18)/0.56)
+  const inAir=u>0.18&&u<0.74,sw=clamp((u-0.18)/0.56)
   for(let i=0;i<2;i++){
    const sx=(i?-12:12)*xScale
    if(inAir){
-    const airTuck=C(0,0,.18,0,.46,32,.74,0,1,0)*legS
+    const airTuck=C(0,0,.18,0,.46,46,.74,0,1,0)*legS
     const roll=C(0,0,.18,0,.24,.28,.46,.12,.68,-.18,.74,0,1,0)
-    const xOff=i*-4*xScale*sin(PI*sw)
-    const ank=add(locPlanted(sx,roll,F,0).ankle,xOff,-liftY-airTuck)
+    const ank=add(locPlanted(sx,roll,F,0).ankle,i*-4*xScale*sin(PI*sw),-liftY-airTuck)
     const f=locFootAt(ank,roll,F),pen=max(f.toe.y,f.heel.y)
     feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),roll,F):f);plantedFlags.push(false)
    }else{
@@ -327,39 +400,34 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
    const side=i?1:-1
-   const upA=C(0,side*0.08,.16,-0.78,.34,-2.45,.50,-2.32,.78,-0.65,1,side*0.08)+(P.asym?.armLag?P.asym.armLag[i]*0.6:0)
-   const foA=upA+C(0,0.22,.16,0.65,.34,0.18,.50,0.22,.78,0.62,1,0.22)
+   const upA=C(0,side*0.08,.16,-0.82,.34,2.18,.50,1.95,.78,0.62,1,side*0.08)+(P.asym?.armLag?P.asym.armLag[i]*0.5:0)
+   const foA=upA+C(0,0.22,.16,0.58,.34,0.35,.50,0.35,.78,0.58,1,0.22)
    return solveExtraArm(hip,lean,i,upA,foA,'loose',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 8) JUMP ARC (V2: 15-frame leaping arc matching image.png!)
+ // 10) JUMP ARC (V2: 15-frame leaping arc matching image.png with forward-up swing!)
  if(id==='jumpArc'){
   const ground0=-108*xScale,ground1=148*xScale
-  const airX=step(0.24,0.68,u)
-  const airY=sin(PI*clamp((u-0.24)/0.44))*108*legS
+  const airX=step(0.24,0.68,u),airY=sin(PI*clamp((u-0.24)/0.44))*104*legS
   const hipX=mix(ground0,ground1,airX)+C(0,0,.18,-10,.30,10,.68,14,.80,4,1,0)*xScale
-  const hipStandY=H0-C(0,8,.18,74,.28,12,.48,18,.68,46,.78,76,1,8)*standS+kneeDrop*0.4
+  const hipStandY=H0-C(0,8,.18,72,.28,12,.48,18,.68,44,.78,74,1,8)*standS+kneeDrop*0.4
   const hipRaw=pt(hipX,-(hipStandY+airY))
   const lean=C(0,4,.18,44,.28,18,.48,8,.68,26,.78,34,1,4)*R+P.leanBias
-  const tilt=C(0,2,.18,14,.30,-12,.50,2,.78,10,1,2)*R+P.tiltBias+uprightHead
+  const tilt=C(0,2,.18,14,.30,-10,.50,2,.78,10,1,2)*R+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
   for(let i=0;i<2;i++){
    const off=(i?-12:12)*xScale
    if(u<=0.24){
-    const r=C(0,0,.14,0,.24,.42)*infQ
-    feet.push(locPlanted(ground0+off,r,F,0));plantedFlags.push(true)
+    feet.push(locPlanted(ground0+off,C(0,0,.14,0,.24,.42)*infQ,F,0));plantedFlags.push(true)
    }else if(u>=0.68){
-    const r=C(.68,-.28,.78,0,1,0)
-    feet.push(locPlanted(ground1+off,r,F,0));plantedFlags.push(true)
+    feet.push(locPlanted(ground1+off,C(.68,-.28,.78,0,1,0),F,0));plantedFlags.push(true)
    }else{
-    const fStart=locPlanted(ground0+off,0.42*infQ,F,0)
-    const fEnd=locPlanted(ground1+off,-0.28,F,0)
+    const fStart=locPlanted(ground0+off,0.42*infQ,F,0),fEnd=locPlanted(ground1+off,-0.28,F,0)
     const sw=(u-0.24)/0.44
     const pitch=mix(0.42*infQ,-0.28,step(0.2,0.92,sw))+(i?-0.18:0.08)*sin(PI*sw)
-    const fold=(i?34:18)*legS*sin(PI*sw)
-    const lead=(i?-18:24)*xScale*sin(PI*sw)
+    const fold=(i?36:20)*legS*sin(PI*sw),lead=(i?-18:24)*xScale*sin(PI*sw)
     const ank=pt(mix(fStart.ankle.x,fEnd.ankle.x,sw)+lead,mix(fStart.ankle.y,fEnd.ankle.y,sw)-airY-fold)
     const f=locFootAt(ank,pitch,F),pen=max(f.toe.y,f.heel.y)
     feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),pitch,F):f);plantedFlags.push(false)
@@ -369,14 +437,14 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
    const side=i?1:-1
-   const upA=C(0,side*0.12,.18,-1.18,.34,-2.52,.48,-2.15,.68,-1.28,.78,-1.08,1,side*0.12)+(P.asym?.armLag?P.asym.armLag[i]*0.6:0)
-   const foA=upA+C(0,0.22,.18,0.25,.34,0.14,.48,0.22,.68,0.18,.78,0.34,1,0.22)
+   const upA=C(0,side*0.12,.16,-0.95,.38,2.22,.52,1.85,.70,1.05,.80,0.75,1,side*0.12)+(P.asym?.armLag?P.asym.armLag[i]*0.5:0)
+   const foA=upA+C(0,0.22,.16,0.32,.38,0.24,.52,0.26,.70,0.32,.80,0.38,1,0.22)
    return solveExtraArm(hip,lean,i,upA,foA,'loose',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 9) LEAP VAULT (V3: Heroic horizontal split-leg leap matching image_3.png J-04..J-08!)
+ // 11) LEAP VAULT (V3: Heroic horizontal split-leg leap matching image_3.png J-04..J-08!)
  if(id==='leapVault'){
   const hipX=C(0,-125,.24,-60,.48,45,.74,145,1,155)*xScale
   const airY=sin(PI*clamp((u-0.24)/0.50))*118*legS
@@ -385,26 +453,18 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const lean=C(0,18,.24,26,.48,16,.74,22,1,4)*R+P.leanBias
   const tilt=C(0,4,.48,-8,.74,6,1,2)*R+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
-  if(u<=0.24){
-   feet.push(locPlanted(-130*xScale,0.25*step(0.10,0.24,u),F,0));plantedFlags.push(true)
-  }else if(u>=0.74){
-   feet.push(locPlanted(170*xScale,-0.25*(1-step(0.74,0.86,u)),F,0));plantedFlags.push(true)
-  }else{
-   const sw=(u-0.24)/0.50
-   const f0=locPlanted(-130*xScale,0.25,F,0),f1=locPlanted(170*xScale,-0.25,F,0)
+  if(u<=0.24){feet.push(locPlanted(-130*xScale,0.25*step(0.10,0.24,u),F,0));plantedFlags.push(true)}
+  else if(u>=0.74){feet.push(locPlanted(170*xScale,-0.25*(1-step(0.74,0.86,u)),F,0));plantedFlags.push(true)}
+  else{
+   const sw=(u-0.24)/0.50,f0=locPlanted(-130*xScale,0.25,F,0),f1=locPlanted(170*xScale,-0.25,F,0)
    const ank=pt(mix(f0.ankle.x,f1.ankle.x,step(0,0.85,sw))+42*xScale*sin(PI*sw),mix(f0.ankle.y,f1.ankle.y,sw)-airY-56*legS*sin(PI*sw))
    const f=locFootAt(ank,mix(0.25,-0.25,sw)+0.25*sin(PI*sw),F),pen=max(f.toe.y,f.heel.y)
    feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),f.angle,F):f);plantedFlags.push(false)
   }
-  if(u<=0.24){
-   const r=0.62*step(0.10,0.24,u)*infQ
-   feet.push(locPlanted(-72*xScale,r,F,0));plantedFlags.push(true)
-  }else if(u>=0.74){
-   const r=-0.18*(1-step(0.74,0.86,u))
-   feet.push(locPlanted(135*xScale,r,F,0));plantedFlags.push(true)
-  }else{
-   const sw=(u-0.24)/0.50
-   const f0=locPlanted(-72*xScale,0.62*infQ,F,0),f1=locPlanted(135*xScale,-0.18,F,0)
+  if(u<=0.24){feet.push(locPlanted(-72*xScale,0.62*step(0.10,0.24,u)*infQ,F,0));plantedFlags.push(true)}
+  else if(u>=0.74){feet.push(locPlanted(135*xScale,-0.18*(1-step(0.74,0.86,u)),F,0));plantedFlags.push(true)}
+  else{
+   const sw=(u-0.24)/0.50,f0=locPlanted(-72*xScale,0.62*infQ,F,0),f1=locPlanted(135*xScale,-0.18,F,0)
    const ank=pt(mix(f0.ankle.x,f1.ankle.x,step(0.28,1,sw))-48*xScale*sin(PI*sw),mix(f0.ankle.y,f1.ankle.y,sw)-airY-24*legS*sin(PI*sw))
    const f=locFootAt(ank,mix(0.62,-0.18,sw)+0.45*sin(PI*sw),F),pen=max(f.toe.y,f.heel.y)
    feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),f.angle,F):f);plantedFlags.push(false)
@@ -412,38 +472,35 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
-   const upA=i===0
-    ?C(0,-0.45,.24,-0.85,.48,-2.35,.74,-0.75,1,0.12)
-    :C(0,0.48,.24,0.85,.48,1.35,.74,0.55,1,-0.10)
-   const foA=upA+(i===0?C(0,0.9,.48,0.22,1,0.22):C(0,1.1,.48,0.45,1,0.22))
+   const upA=i===0?C(0,-0.25,.24,-0.75,.48,2.05,.74,0.85,1,0.12):C(0,0.25,.24,0.55,.48,-0.92,.74,-0.35,1,-0.10)
+   const foA=upA+(i===0?C(0,0.75,.48,0.26,1,0.22):C(0,0.85,.48,0.45,1,0.22))
    return solveExtraArm(hip,lean,i,upA,foA,'loose',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 10) VAULT OVER (M069: Two-handed palm plant over props.vault concrete barrier!)
+ // 12) VAULT OVER (M069: Two-handed physical palm plant ON top of waist-high concrete barrier!)
  if(id==='vaultOver'){
-  const vx=10*xScale,vw=54*xScale,vh=106*standS
+  const vx=72*xScale,vw=68*xScale,vh=148*standS
   const vaultProp={x:vx,width:vw,height:vh}
-  const hipX=C(0,-125,.24,-62,.48,10,.70,115,1,132)*xScale
-  const airBoost=sin(PI*clamp((u-0.24)/0.46))*(vh*0.86+36*legS)
-  const hipStandY=H0-C(0,12,.22,42,.48,54,.72,44,1,10)*standS+kneeDrop*0.3
-  const hipRaw=pt(hipX,-(hipStandY+airBoost))
-  const lean=C(0,16,.24,38,.48,46,.72,22,1,4)*R+P.leanBias
-  const tilt=C(0,2,.24,-10,.48,-16,.72,4,1,2)*R+P.tiltBias+uprightHead
+  const hipX=C(0,-160,.22,-115,.36,-76,.48,-18,.70,136,1,164)*xScale
+  const airH=C(0,H0-10*standS,.22,H0-44*standS,.36,vh+56*standS,.48,vh+62*standS,.70,H0-44*standS,1,H0-10*standS)+kneeDrop*0.3
+  const hipRaw=pt(hipX,-airH)
+  const lean=C(0,14,.22,36,.42,58,.54,48,.72,24,1,6)*R+P.leanBias
+  const tilt=C(0,2,.22,-6,.44,-14,.72,4,1,2)*R+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
   for(let i=0;i<2;i++){
    const off=(i?-14:12)*xScale
-   if(u<=0.24){
-    feet.push(locPlanted(-118*xScale+off,0.2*step(0.14,0.24,u),F,0));plantedFlags.push(true)
+   if(u<=0.22){
+    feet.push(locPlanted(-156*xScale+off,0.2*step(0.12,0.22,u),F,0));plantedFlags.push(true)
    }else if(u>=0.70){
-    feet.push(locPlanted(132*xScale+off,-0.22*(1-step(0.70,0.82,u)),F,0));plantedFlags.push(true)
+    feet.push(locPlanted(160*xScale+off,-0.22*(1-step(0.70,0.82,u)),F,0));plantedFlags.push(true)
    }else{
-    const sw=(u-0.24)/0.46
-    const f0=locPlanted(-118*xScale+off,0.2,F,0),f1=locPlanted(132*xScale+off,-0.22,F,0)
-    const baseY=mix(f0.ankle.y,f1.ankle.y,sw)-(vh+34*legS+(i?16:0)*legS)*sin(PI*sw)
-    const needY=-vh-20*legS
-    const safeY=mix(baseY,min(baseY,needY),sin(PI*sw)**2)
+    const sw=(u-0.22)/0.48
+    const f0=locPlanted(-156*xScale+off,0.2,F,0),f1=locPlanted(160*xScale+off,-0.22,F,0)
+    const needY=-vh-18*legS-(i?14:0)*legS
+    const arcY=mix(f0.ankle.y,f1.ankle.y,sw)-vh*1.12*sin(PI*sw)
+    const safeY=mix(arcY,min(arcY,needY),sin(PI*sw)**1.4)
     const ank=pt(mix(f0.ankle.x,f1.ankle.x,step(0.05,0.95,sw)),safeY)
     const f=locFootAt(ank,mix(0.2,-0.22,sw)+0.42*sin(PI*sw),F),pen=max(f.toe.y,f.heel.y)
     feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),f.angle,F):f);plantedFlags.push(false)
@@ -451,56 +508,159 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   }
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const plantW=step(0.18,0.32,u)*(1-step(0.56,0.70,u))
-  const handS=clamp(B.fore/78,0.72,1.12)
+  const plantW=step(0.22,0.34,u)*(1-step(0.50,0.66,u))
   const arm=[0,1].map(i=>{
-   const side=i?1:-1
-   const freeTgt=pt(hip.x+(i?-8:26)*xScale,hip.y+(u<0.3?90:105)*standS)
-   const barTgt=pt(vx+(i?-10:12)*xScale,-vh-12*handS)
+   const freeTgt=pt(hip.x+(i?-8:28)*xScale,hip.y+88*standS)
+   const barTgt=pt(vx+(i?-10:12)*xScale,-vh-12*wScale)
    const tgt=pt(mix(freeTgt.x,barTgt.x,plantW),mix(freeTgt.y,barTgt.y,plantW))
    return solveExtraArmIK(hip,lean,i,tgt,{mixW:plantW,press:plantW},P,0,withProfile,{angle:0,weight:plantW})
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{vault:vaultProp}})
  }
 
- // 12) CRAWL LOW (M061: low half-crouch alligator crawl loop)
+ // 13) CRAWL LOW (M061: true stretched 4-limbed quadruped crawl loop!)
  if(id==='crawlLow'){
-  const cycleTravel=156*xScale,groundOffset=u*cycleTravel,stanceEnd=0.58,xStart=16*xScale,xEnd=xStart-cycleTravel*stanceEnd
-  const hipRaw=pt(-38*xScale+4*xScale*sin(4*PI*u),-(118*standS+6*sin(4*PI*u)))
-  const lean=1.08+0.04*sin(4*PI*u)+P.leanBias*0.5
-  const tilt=-0.04+0.03*cos(4*PI*u)+P.tiltBias*0.5+uprightHead
+  const cycleTravel=188*xScale,groundOffset=u*cycleTravel,stanceEnd=0.58,xStart=-18*xScale,xEnd=xStart-cycleTravel*stanceEnd
+  const hipRaw=pt(-12*xScale+5*xScale*sin(4*PI*u),-(86*standS+4*sin(4*PI*u)))
+  const lean=1.38+0.04*sin(4*PI*u)+P.leanBias*0.4
+  const tilt=0.06+0.03*cos(4*PI*u)+P.tiltBias*0.4+uprightHead
   const feet=[],plantedFlags=[]
   for(let i=0;i<2;i++){
    const s=(u+i*0.5)%1
    if(s<=stanceEnd){
     const xLoc=xStart-cycleTravel*s
-    feet.push(locPlanted(xLoc,0.22+0.25*step(0.4,stanceEnd,s),F,0));plantedFlags.push(true)
+    feet.push(locPlanted(xLoc,0.28+0.26*step(0.35,stanceEnd,s),F,0));plantedFlags.push(true)
    }else{
     const sw=(s-stanceEnd)/(1-stanceEnd)
-    const fTake=locPlanted(xEnd,0.47,F,0),fLand=locPlanted(xStart,0.22,F,0)
-    const ank=pt(mix(fTake.ankle.x,fLand.ankle.x,step(0.05,0.95,sw)),mix(fTake.ankle.y,fLand.ankle.y,sw)-24*legS*sin(PI*sw))
-    const f=locFootAt(ank,mix(0.47,0.22,sw),F),pen=max(f.toe.y,f.heel.y)
+    const fTake=locPlanted(xEnd,0.54,F,0),fLand=locPlanted(xStart,0.28,F,0)
+    const ank=pt(mix(fTake.ankle.x,fLand.ankle.x,step(0.05,0.95,sw)),mix(fTake.ankle.y,fLand.ankle.y,sw)-26*legS*sin(PI*sw))
+    const f=locFootAt(ank,mix(0.54,0.28,sw),F),pen=max(f.toe.y,f.heel.y)
     feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),f.angle,F):f);plantedFlags.push(false)
    }
   }
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const handS=clamp(B.fore/78,0.72,1.12)
   const shTest=locShoulder(hip,lean,0,P)
   const arm=[0,1].map(i=>{
-   const s=(u+i*0.5+0.5)%1
-   const plant=s<=0.58
-   const handX0=shTest.x+56*xScale,handX1=shTest.x-18*xScale
+   const s=(u+i*0.5+0.5)%1,plant=s<=0.58
+   const handX0=shTest.x+64*xScale,handX1=shTest.x-16*xScale
    const wx=plant?mix(handX0,handX1,s/0.58):mix(handX1,handX0,step(0.05,0.95,(s-0.58)/0.42))
-   const lift=plant?0:24*legS*sin(PI*(s-0.58)/0.42)
-   const plantW=1-step(0,4,lift)
-   const wy=-(12.5*handS+lift)
-   return solveExtraArmIK(hip,lean,i,pt(wx,wy),{mixW:0.4*plantW,press:plantW},P,0,withProfile,0)
+   const lift=plant?0:26*legS*sin(PI*(s-0.58)/0.42),plantW=1-step(0,4,lift)
+   return solveExtraArmIK(hip,lean,i,pt(wx,-(12.5*wScale+lift)),{mixW:0.4*plantW,press:plantW},P,0,withProfile,0)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{groundOffset,cycleTravel,rootSpeed:(cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0})
  }
 
- // 13) MARTIAL STANCE
+ // 14) LADDER CLIMB (Contralateral vertical climb loop with exact loop closure!)
+ if(id==='ladderClimb'){
+  const rStep=56*min(legS,B.upper/86),cycleTravel=2*rStep,lx=48*xScale
+  const hipRaw=pt(-10*xScale+3*xScale*sin(4*PI*u),-(H0-26*standS+6*standS*cos(4*PI*u))+kneeDrop*0.3)
+  const lean=0.14+0.025*sin(4*PI*u)+P.leanBias*0.5,tilt=-0.10+0.02*cos(4*PI*u)+P.tiltBias*0.5+uprightHead
+  const feet=[],plantedFlags=[]
+  const fBaseY=-124*standS
+  for(let i=0;i<2;i++){
+   const s=(u+i*0.5)%1
+   let yRung,xOut=0
+   if(s<=0.55){
+    yRung=fBaseY+cycleTravel*s
+   }else{
+    const sw=(s-0.55)/0.45
+    yRung=mix(fBaseY+cycleTravel*0.55,fBaseY,step(0.06,0.94,sw))
+    xOut=-22*xScale*sin(PI*sw)
+   }
+   const ank=pt(lx-14*xScale+xOut,min(-F.height-6,yRung-F.height*0.6))
+   const f=locFootAt(ank,0.08,F),pen=max(f.toe.y,f.heel.y)
+   feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),0.08,F):f);plantedFlags.push(false)
+  }
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const shBase=locShoulder(hip,lean,0,P)
+  const arm=[0,1].map(i=>{
+   const s=(u+i*0.5+0.5)%1
+   const hTopY=shBase.y-92*(B.upper/86)
+   let wy,wx=lx+(i?-4:4)*xScale
+   if(s<=0.55){
+    wy=hTopY+cycleTravel*s
+   }else{
+    const sw=(s-0.55)/0.45
+    wy=mix(hTopY+cycleTravel*0.55,hTopY,step(0.06,0.94,sw))
+    wx-=18*xScale*sin(PI*sw)
+   }
+   return solveExtraArmIK(hip,lean,i,pt(wx,wy),'fist',P,0,withProfile)
+  })
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{
+   groundOffset:u*cycleTravel,cycleTravel,rootSpeed:(cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0,
+   props:{ladder:{x:lx,rungStep:rStep,offset:u*cycleTravel,height:540*standS}}
+  })
+ }
+
+ // 15) BELLY CRAWL (Flat commando crawl on y=0 — pure periodic analytical arms, zero IK flips!)
+ if(id==='bellyCrawl'){
+  const maxLeg=B.thigh+B.shin
+  const hipBase=max(P.hipRadius+16,52*standS)
+  const hipRaw=pt(-36*xScale+5*xScale*sin(4*PI*u),-(hipBase+3*sin(4*PI*u)))
+  const lean=1.34+0.025*sin(4*PI*u)+P.leanBias*0.15,tilt=0.24+0.02*cos(4*PI*u)+P.tiltBias*0.2+uprightHead
+  const feet=[],plantedFlags=[]
+  const cycleTravel=92*xScale
+  for(let i=0;i<2;i++){
+   const s=(u+i*0.5)%1,kick=sin(2*PI*s)
+   const ax=hipRaw.x-(0.986-0.008*kick)*maxLeg
+   const ay=-F.height-22*legS-(s>0.55?16*legS*sin(PI*(s-0.55)/0.45):0)
+   const ang=0.88+0.08*kick
+   const f=locFootAt(pt(ax,ay),ang,F),pen=max(f.toe.y,f.heel.y)
+   feet.push(pen>0?locFootAt(pt(ax,ay-pen),ang,F):f);plantedFlags.push(false)
+  }
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const arm=[0,1].map(i=>{
+   const ph=2*PI*((u+i*0.5+0.5)%1)
+   const upA=1.16+0.24*cos(ph)
+   const foA=1.66-0.14*sin(ph)
+   const press=0.5+0.5*sin(ph)
+   return solveExtraArm(hip,lean,i,upA,foA,{mixW:0.45*press,press},P,0,withProfile,0)
+  })
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{groundOffset:u*cycleTravel,cycleTravel,rootSpeed:(cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0})
+ }
+
+ // 16) DIVE DODGE (Athletic horizontal leap into flat belly landing!)
+ if(id==='diveDodge'){
+  const maxLeg=B.thigh+B.shin
+  const hipFloor=max(P.hipRadius+14,48*standS)
+  const hipX=C(0,-145,.18,-105,.44,24,.72,62,1,66)*xScale
+  const airY=sin(PI*clamp((u-0.18)/0.48))*74*legS
+  const standY=C(0,H0-16*standS,.18,H0-48*standS,.45,112*standS,.70,hipFloor,1,hipFloor)
+  const hipRaw=pt(hipX,-max(hipFloor,standY+airY))
+  const lean=C(0,.16,.18,.48,.42,1.34,.70,1.42,1,1.44)+P.leanBias*0.2
+  const tilt=C(0,.04,.18,-.08,.42,.22,.70,.24,1,.22)+P.tiltBias*0.2+uprightHead
+  const feet=[],plantedFlags=[]
+  for(let i=0;i<2;i++){
+   const off=(i?-12:10)*xScale
+   const fStart=locPlanted(-145*xScale+off,0.22*step(0.08,0.18,u),F,0)
+   if(u<=0.18){feet.push(fStart);plantedFlags.push(true)}
+   else{
+    const tr=step(0.18,0.68,u),airA=sin(PI*clamp((u-0.18)/0.50))
+    const f0=locPlanted(-145*xScale+off,0.22,F,0)
+    const ax=mix(f0.ankle.x,hipRaw.x-(0.988-i*0.008)*maxLeg,tr)
+    const ay=mix(f0.ankle.y,-F.height-24*legS,tr)-72*legS*airA
+    const pitch=mix(0.22,0.88,tr)+0.22*airA
+    const f=locFootAt(pt(ax,ay),pitch,F),pen=max(f.toe.y,f.heel.y)
+    feet.push(pen>0?locFootAt(pt(ax,ay-pen),pitch,F):f);plantedFlags.push(false)
+   }
+  }
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const pressW=step(0.56,0.72,u)
+  const arm=[0,1].map(i=>{
+   const sh=locShoulder(hip,lean,i,P)
+   const reachX=sh.x+C(0,22,.18,-28,.42,135,.72,102,1,96)*(B.upper/86)
+   const reachY=C(0,sh.y+110*standS,.18,sh.y+95*standS,.42,sh.y-14*standS,.70,-12.5*wScale,1,-12.5*wScale)
+   return solveExtraArmIK(hip,lean,i,pt(reachX,reachY),{mixW:pressW,press:pressW},P,0,withProfile,{angle:0,weight:pressW})
+  })
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
+ }
+
+ // ==================== GROUP 3: ต่อสู้เสริม ====================
+ // 17) MARTIAL STANCE
  if(id==='martialStance'){
   const w=2*PI*u,bob=7*standS*(0.5-0.5*cos(w))
   const hipRaw=pt(8*xScale*sin(w),-(H0-26*standS-bob+kneeDrop))
@@ -508,117 +668,129 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const f0=locPlanted(54*xScale,0,F,0),f1=locPlanted(-48*xScale,0.12,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const arm=[0,1].map(i=>{
-   const upA=i===0?0.36+0.05*sin(w):0.56-0.05*sin(w)
-   const foA=i===0?2.08+0.06*cos(w):2.45-0.06*cos(w)
-   return solveExtraArm(hip,lean,i,upA,foA,'fist',P,0,withProfile)
-  })
+  const arm=[0,1].map(i=>solveExtraArm(hip,lean,i,i===0?0.36+0.05*sin(w):0.56-0.05*sin(w),i===0?2.08+0.06*cos(w):2.45-0.06*cos(w),'fist',P,0,withProfile))
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 14) PUNCH COMBO (Jab u=0.28 + Lunge Cross u=0.60)
+ // 18) PUNCH COMBO (Crisp Jab u=0.28 + Power Cross u=0.60 with opposite hand tucked at cheek)
  if(id==='punchCombo'){
-  const hipRaw=pt(C(0,0,.22,12,.38,8,.60,34,.82,12,1,0)*xScale,-(H0-C(0,22,.24,28,.60,32,1,20)*standS+kneeDrop))
-  const lean=C(0,8,.28,18,.44,12,.60,26,.85,12,1,6)*R+P.leanBias
+  const hipRaw=pt(C(0,0,.22,14,.38,8,.60,36,.82,12,1,0)*xScale,-(H0-C(0,22,.24,28,.60,34,1,20)*standS+kneeDrop))
+  const lean=C(0,8,.28,18,.44,12,.60,28,.85,12,1,6)*R+P.leanBias
   const tilt=C(0,4,.60,-6,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(52*xScale+C(0,0,.60,26,1,0)*xScale,0,F,0)
-  const f1=locPlanted(-50*xScale,C(0,0,.28,.18,.60,.36,1,0)*infQ,F,0)
+  const f0=locPlanted(52*xScale+C(0,0,.60,26,1,0)*xScale,0,F,0),f1=locPlanted(-50*xScale,C(0,0,.28,.18,.60,.38,1,0)*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const jab=sin(PI*clamp((u-0.12)/0.28)),cross=sin(PI*clamp((u-0.42)/0.34))
   const arm=[0,1].map(i=>{
-   const upA=i===0?mix(0.45,1.42,jab):mix(0.32,1.46,cross)
-   const foA=i===0?mix(2.20,1.58,jab):mix(2.38,1.58,cross)
+   const atk=i===0?jab:cross,idleAtk=i===0?cross:jab
+   const upA=mix(mix(0.32,0.14,idleAtk),1.48,atk)
+   const foA=mix(mix(2.26,2.58,idleAtk),1.56,atk)
    return solveExtraArm(hip,lean,i,upA,foA,'fist',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 15) UPPERCUT
+ // 19) UPPERCUT (Deep dip -> clean chin-level rising punch without cell-top clipping)
  if(id==='uppercut'){
-  const hipRaw=pt(C(0,0,.22,8,.48,24,1,0)*xScale,-(H0-C(0,20,.22,52,.48,14,1,16)*standS+kneeDrop))
-  const lean=C(0,8,.22,26,.48,-10,.78,6,1,6)*R+P.leanBias
-  const tilt=C(0,2,.22,8,.48,-12,1,2)*R+P.tiltBias+uprightHead
+  const hipRaw=pt(C(0,0,.22,8,.48,26,1,0)*xScale,-(H0-C(0,20,.22,58,.48,14,1,16)*standS+kneeDrop))
+  const lean=C(0,8,.22,28,.48,-8,.78,6,1,6)*R+P.leanBias,tilt=C(0,2,.22,8,.48,-10,1,2)*R+P.tiltBias+uprightHead
   const f0=locPlanted(44*xScale,0,F,0),f1=locPlanted(-42*xScale,C(0,0,.48,.28,1,0)*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
-   const upA=i===0?C(0,.42,.22,-.08,.48,1.48,.78,.42,1,.38):C(0,.55,.22,.28,.48,-.35,.78,.50,1,.48)
-   const foA=i===0?C(0,2.2,.22,.85,.48,2.95,.78,2.25,1,2.2):C(0,2.35,.22,1.9,.48,1.65,1,2.35)
+   const upA=i===0?C(0,.42,.22,-.12,.48,1.12,.78,.42,1,.38):C(0,.55,.22,.28,.48,-.28,.78,.50,1,.48)
+   const foA=i===0?C(0,2.2,.22,.78,.48,2.52,.78,2.25,1,2.2):C(0,2.35,.22,1.9,.48,1.85,1,2.35)
    return solveExtraArm(hip,lean,i,upA,foA,'fist',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 16) ROUNDHOUSE KICK
+ // 20) ROUNDHOUSE KICK (Sharp high kick with extended snap)
  if(id==='roundKick'){
   const kickEnv=step(0.18,0.44,u)*(1-step(0.56,0.84,u))
-  const hipRaw=pt(C(0,0,.44,-14,1,0)*xScale,-(H0-C(0,12,.22,22,.46,16,1,10)*standS+kneeDrop))
-  const lean=C(0,6,.22,-10,.46,-28,.76,-4,1,4)*R+P.leanBias
-  const tilt=C(0,2,.46,12,1,2)*R+P.tiltBias+uprightHead
-  const fSupport=locPlanted(-18*xScale,0,F,0)
-  const feet=[],plantedFlags=[]
-  if(u<=0.12||u>=0.88){
-   feet.push(locPlanted(32*xScale,0,F,0),fSupport);plantedFlags.push(true,true)
-  }else{
-   const ank=pt(mix(32*xScale,hipRaw.x+B.thigh*0.86+B.shin*0.82,kickEnv),mix(-F.height,hipRaw.y-42*legS,kickEnv))
-   const f=locFootAt(ank,-1.18*kickEnv,F),pen=max(f.toe.y,f.heel.y)
+  const hipRaw=pt(C(0,0,.44,-16,1,0)*xScale,-(H0-C(0,12,.22,22,.46,14,1,10)*standS+kneeDrop))
+  const lean=C(0,6,.22,-10,.46,-30,.76,-4,1,4)*R+P.leanBias,tilt=C(0,2,.46,12,1,2)*R+P.tiltBias+uprightHead
+  const fSupport=locPlanted(-18*xScale,0,F,0),feet=[],plantedFlags=[]
+  if(u<=0.12||u>=0.88){feet.push(locPlanted(32*xScale,0,F,0),fSupport);plantedFlags.push(true,true)}
+  else{
+   const snap=step(0.28,0.44,u)*(1-step(0.56,0.74,u))
+   const reach=mix(0.68,0.95,snap)*(B.thigh+B.shin)
+   const ank=pt(mix(32*xScale,hipRaw.x+reach*0.95,kickEnv),mix(-F.height,hipRaw.y-reach*0.32,kickEnv))
+   const f=locFootAt(ank,-1.24*kickEnv,F),pen=max(f.toe.y,f.heel.y)
    feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),f.angle,F):f,fSupport);plantedFlags.push(false,true)
   }
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const arm=[0,1].map(i=>solveExtraArm(hip,lean,i,mix(0.4,i?0.5:-0.42,kickEnv),mix(2.2,i?2.4:1.75,kickEnv),'fist',P,0,withProfile))
+  const arm=[0,1].map(i=>solveExtraArm(hip,lean,i,mix(0.4,i?0.55:-0.45,kickEnv),mix(2.2,i?2.45:1.75,kickEnv),'fist',P,0,withProfile))
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 17) LOW SWEEP (rear palm brace on floor, lead leg extends straight low!)
- if(id==='lowSweep'){
-  const swEnv=step(0.14,0.42,u)*(1-step(0.62,0.92,u))
-  const hipRaw=pt(mix(0,-48*xScale,swEnv),-(H0-C(0,12,.38,168,.56,166,1,12)*standS))
-  const lean=C(0,5,.44,24,1,5)*R+P.leanBias,tilt=C(0,2,.44,8,1,2)*R+P.tiltBias+uprightHead
-  const fRear=locPlanted(-58*xScale,0.28*swEnv*infQ,F,0)
-  const feet=[],plantedFlags=[]
-  const sweepAnk=pt(hipRaw.x+216*legS*swEnv+24*xScale*(1-swEnv),-F.height-4*swEnv)
-  const fSweepRaw=locFootAt(sweepAnk,-0.32*swEnv,F)
-  const swPen=max(fSweepRaw.toe.y,fSweepRaw.heel.y)
-  const fSweep=swPen>0?locFootAt(pt(sweepAnk.x,sweepAnk.y-swPen),-0.32*swEnv,F):fSweepRaw
-  feet.push(u<0.12||u>0.92?locPlanted(24*xScale,0,F,0):fSweep,fRear)
-  plantedFlags.push(u<0.12||u>0.92,true)
+ // 21) AXE KICK (High overhead kick crashing straight down!)
+ if(id==='axeKick'){
+  const liftEnv=step(0.14,0.38,u)*(1-step(0.48,0.72,u)),chopEnv=step(0.38,0.58,u)*(1-step(0.58,0.82,u))
+  const hipRaw=pt(C(0,0,.38,-14,.58,10,1,0)*xScale,-(H0-C(0,12,.18,22,.38,8,.62,24,1,12)*standS+kneeDrop))
+  const lean=C(0,6,.18,4,.38,-24,.60,12,1,5)*R+P.leanBias,tilt=C(0,2,.38,10,.60,-4,1,2)*R+P.tiltBias+uprightHead
+  const fSupport=locPlanted(-18*xScale,0,F,0),feet=[],plantedFlags=[]
+  if(u<=0.12||u>=0.84){feet.push(locPlanted(30*xScale,0,F,0),fSupport);plantedFlags.push(true,true)}
+  else{
+   const ank=pt(C(.12,30*xScale,.38,hipRaw.x+124*legS,.58,74*xScale,.84,30*xScale),min(-F.height,C(.12,-F.height,.38,hipRaw.y-168*legS,.58,-F.height-14*legS,.84,-F.height)))
+   const ang=C(.12,0,.38,-1.38,.58,0.22,.84,0)
+   const f=locFootAt(ank,ang,F),pen=max(f.toe.y,f.heel.y)
+   feet.push(pen>0?locFootAt(pt(ank.x,ank.y-pen),ang,F):f,fSupport);plantedFlags.push(false,true)
+  }
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const handS=clamp(B.fore/78,0.72,1.12)
+  const atk=max(liftEnv,chopEnv)
+  const arm=[0,1].map(i=>solveExtraArm(hip,lean,i,mix(0.4,i?0.75:-0.45,atk),mix(2.2,i?2.35:1.65,atk),'fist',P,0,withProfile))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
+ }
+
+ // 22) LOW SWEEP (Rear palm physically ON floor y=0, rear crouched knee up, straight leg sweep!)
+ if(id==='lowSweep'){
+  const swEnv=step(0.14,0.42,u)*(1-step(0.62,0.92,u))
+  const hipLow=max(P.hipRadius+12,50*standS)
+  const hipRaw=pt(mix(0,-48*xScale,swEnv),-(mix(H0-12*standS,hipLow,swEnv)))
+  const lean=C(0,5,.44,-52,1,5)*R+P.leanBias,tilt=C(0,2,.44,20,1,2)*R+P.tiltBias+uprightHead
+  const fRear=locPlanted(mix(-16,-14,swEnv)*xScale,0.25*swEnv*infQ,F,0)
+  const maxExt=(B.thigh+B.shin-9)*0.96
+  const sweepAnk=pt(hipRaw.x+maxExt*swEnv+24*xScale*(1-swEnv),-F.height-6*swEnv)
+  const fSweepRaw=locFootAt(sweepAnk,-0.32*swEnv,F),swPen=max(fSweepRaw.toe.y,fSweepRaw.heel.y)
+  const fSweep=swPen>0?locFootAt(pt(sweepAnk.x,sweepAnk.y-swPen),-0.32*swEnv,F):fSweepRaw
+  const feet=[u<0.12||u>0.92?locPlanted(24*xScale,0,F,0):fSweep,fRear]
+  const plantedFlags=[u<0.12||u>0.92,true]
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
-   const braceTgt=i===1?pt(hip.x-54*xScale,-12.5*handS):pt(hip.x+64*xScale,hip.y-10*standS)
-   const restTgt=pt(hip.x+(i?-10:22)*xScale,hip.y+120*standS)
+   const sh=locShoulder(hip,lean,i,P)
+   const braceTgt=i===1?pt(hip.x-42*xScale,-12.5*wScale):pt(hip.x+64*xScale,hip.y-12*standS)
+   const restTgt=pt(sh.x+(i?-8:18)*xScale,sh.y+122*(B.fore/78))
    const tgt=pt(mix(restTgt.x,braceTgt.x,swEnv),mix(restTgt.y,braceTgt.y,swEnv))
    return solveExtraArmIK(hip,lean,i,tgt,{mixW:swEnv,press:i===1?swEnv:0},P,0,withProfile,{angle:0,weight:i===1?swEnv:0})
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 18) FLY KICK & 19) FLY KNEE
+ // 23) FLY KICK & 24) FLY KNEE
  if(id==='flyKick'||id==='flyKnee'){
   const isKnee=id==='flyKnee'
-  const airEnv=sin(PI*clamp((u-0.20)/0.58))
+  const swAir=clamp((u-0.20)/0.58),airEnv=sin(PI*swAir)
   const airY=airEnv*(isKnee?118:106)*legS
   const hipX=C(0,-95,.46,35,.80,105,1,115)*xScale
-  const hipRaw=pt(hipX,-(H0-C(0,14,.20,46,.48,26,.78,44,1,10)*standS+airY)+kneeDrop*0.3)
-  const lean=C(0,10,.20,22,.46,isKnee?10:-26,.78,14,1,4)*R+P.leanBias
-  const tilt=C(0,2,.46,isKnee?-6:16,1,2)*R+P.tiltBias+uprightHead
+  const hipRaw=pt(hipX,-(H0-C(0,14,.20,44,.48,26,.78,44,1,10)*standS+airY)+kneeDrop*0.3)
+  const lean=C(0,10,.20,22,.46,isKnee?12:-34,.78,14,1,4)*R+P.leanBias
+  const tilt=C(0,2,.46,isKnee?-6:20,1,2)*R+P.tiltBias+uprightHead
   const feet=[],plantedFlags=[]
-  if(u<=0.20){
-   feet.push(locPlanted(-85*xScale,0,F,0),locPlanted(-110*xScale,0,F,0));plantedFlags.push(true,true)
-  }else if(u>=0.78){
-   feet.push(locPlanted(128*xScale,0,F,0),locPlanted(100*xScale,0,F,0));plantedFlags.push(true,true)
-  }else{
-   const sw=(u-0.20)/0.58,atk=sin(PI*sw)
+  if(u<=0.20){feet.push(locPlanted(-85*xScale,0,F,0),locPlanted(-110*xScale,0,F,0));plantedFlags.push(true,true)}
+  else if(u>=0.78){feet.push(locPlanted(128*xScale,0,F,0),locPlanted(100*xScale,0,F,0));plantedFlags.push(true,true)}
+  else{
+   const atk=step(0,0.28,swAir)*(1-step(0.72,1,swAir))
    const s0=locPlanted(-85*xScale,0,F,0),e0=locPlanted(128*xScale,0,F,0)
    const s1=locPlanted(-110*xScale,0,F,0),e1=locPlanted(100*xScale,0,F,0)
-   const p0x=hipRaw.x+(isKnee?24*xScale:B.thigh+B.shin-10)
-   const p0y=hipRaw.y+(isKnee?112:8)*legS
-   const f0=locFootAt(pt(mix(mix(s0.ankle.x,e0.ankle.x,step(0,1,sw)),p0x,atk),mix(mix(s0.ankle.y,e0.ankle.y,sw)-airY,p0y,atk)),(isKnee?-0.45:-1.05)*atk,F)
-   const p1x=hipRaw.x-42*xScale,p1y=hipRaw.y+152*legS
-   const f1=locFootAt(pt(mix(mix(s1.ankle.x,e1.ankle.x,step(0,1,sw)),p1x,atk),mix(mix(s1.ankle.y,e1.ankle.y,sw)-airY,p1y,atk)),0.45*atk,F)
+   const p0x=hipRaw.x+(isKnee?8*xScale:0.97*(B.thigh+B.shin))
+   const p0y=hipRaw.y+(isKnee?86:-16)*legS
+   const f0=locFootAt(pt(mix(mix(s0.ankle.x,e0.ankle.x,swAir),p0x,atk),mix(mix(s0.ankle.y,e0.ankle.y,swAir)-airY,p0y,atk)),(isKnee?-0.45:-1.18)*atk,F)
+   const p1x=hipRaw.x+(isKnee?-62:-50)*xScale,p1y=hipRaw.y+(isKnee?182:128)*legS
+   const f1=locFootAt(pt(mix(mix(s1.ankle.x,e1.ankle.x,swAir),p1x,atk),mix(mix(s1.ankle.y,e1.ankle.y,swAir)-airY,p1y,atk)),0.52*atk,F)
    for(const f of [f0,f1]){
     const pen=max(f.toe.y,f.heel.y)
     feet.push(pen>0?locFootAt(pt(f.ankle.x,f.ankle.y-pen),f.angle,F):f)
@@ -628,82 +800,110 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
-   const atk=sin(PI*clamp((u-0.20)/0.58))
-   const upA=isKnee?mix(0.2,-0.55,atk)+i*0.18:mix(0.3,i?0.95:-0.75,atk)
-   const foA=isKnee?upA+1.65:upA+(i?0.25:0.95)
+   const atk=step(0,0.28,swAir)*(1-step(0.72,1,swAir))
+   const upA=isKnee?mix(0.2,-0.65,atk)+i*0.18:mix(0.3,i?0.25:-0.85,atk)
+   const foA=isKnee?upA+1.55:upA+(i?1.85:0.45)
    return solveExtraArm(hip,lean,i,upA,foA,'fist',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 20) HEAVY CLEAVE & 21) SPEAR THRUST
+ // ==================== GROUP 4: อาวุธ-แอคชัน ====================
+ // 25) HEAVY CLEAVE & 26) SPEAR THRUST (Locked weapon axis!)
  if(id==='heavyCleave'||id==='spearThrust'){
   const isCleave=id==='heavyCleave'
-  const hipRaw=pt(C(0,0,.22,-12,.48,isCleave?36:64,1,12)*xScale,-(H0-C(0,16,.24,isCleave?18:28,.48,isCleave?42:56,1,16)*standS+kneeDrop))
-  const lean=C(0,6,.24,isCleave?-16:-10,.48,isCleave?28:32,1,6)*R+P.leanBias
-  const tilt=C(0,2,.24,-6,.48,6,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(C(0,26,.48,isCleave?64:92,1,28)*xScale,0,F,0)
-  const f1=locPlanted(-42*xScale,C(0,0,.48,.22,1,0)*infQ,F,0)
+  const hipRaw=pt(C(0,0,.22,-14,.46,isCleave?42:68,1,12)*xScale,-(H0-C(0,16,.24,isCleave?22:28,.46,isCleave?46:56,1,16)*standS+kneeDrop))
+  const lean=C(0,6,.24,isCleave?-16:-10,.46,isCleave?30:32,1,6)*R+P.leanBias,tilt=C(0,2,.24,-6,.46,6,1,2)*R+P.tiltBias+uprightHead
+  const f0=locPlanted(C(0,26,.46,isCleave?68:94,1,28)*xScale,0,F,0),f1=locPlanted(-42*xScale,C(0,0,.46,.24,1,0)*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const ang=isCleave?C(0,0.48,.13,-0.12,.26,-0.78,.37,0.58,.48,2.08,.76,1.28,1,0.48):C(0,1.48,.22,1.46,.44,1.56,.76,1.50,1,1.48)
+  const grip=isCleave
+   ?pt(sh0.x+C(0,68,.13,72,.26,-24,.37,88,.48,112,.76,78,1,68)*(B.upper/86),sh0.y+C(0,22,.13,-34,.26,-112,.37,-42,.48,38,.76,34,1,22)*(B.fore/78))
+   :pt(sh0.x+C(0,56,.22,18,.44,132,.76,68,1,56)*(B.upper/86),sh0.y+C(0,32,.22,36,.44,10,.76,30,1,32)*(B.fore/78))
+  const spreadHand=isCleave?13*wScale:18*wScale
   const arm=[0,1].map(i=>{
-   const sh=locShoulder(hip,lean,i,P)
-   const reach=isCleave
-    ?pt(sh.x+C(0,46,.13,58,.26,-24,.37,92,.48,118,.78,66,1,46)*(B.upper/86),sh.y+C(0,36,.13,-32,.26,-118,.37,-48,.48,54,.78,46,1,36)*(B.fore/78))
-    :pt(sh.x+C(0,48,.22,8,.44,145,.76,72,1,46)*(B.upper/86),sh.y+C(0,36,.22,38,.44,8,.76,34,1,34)*(B.fore/78))
-   const adj=i===1?pt(reach.x-(isCleave?18:28)*(B.fore/78),reach.y-(isCleave?10:2)):reach
-   return solveExtraArmIK(hip,lean,i,adj,'fist',P,0,withProfile)
+   const sign=i===0?1:-1
+   const tgt=add(grip,sign*spreadHand*sin(ang),-sign*spreadHand*cos(ang))
+   return solveExtraArmIK(hip,lean,i,tgt,'fist',P,0,withProfile)
   })
-  const w0=arm[0].wrist,w1=arm[1].wrist
-  const dx=w0.x-w1.x,dy=w0.y-w1.y,d=max(1,hypot(dx,dy))
-  const poleLen=(isCleave?188:205)*(B.collar/163)
-  const pole={grip:pt(w1.x+dx*0.55,w1.y+dy*0.55),angle:atan2(dx,-dy),length:poleLen,tip:isCleave?'blade':'spear'}
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{pole}})
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{pole:{grip,angle:ang,length:(isCleave?196:208)*(B.collar/163),tip:isCleave?'blade':'spear'}}})
  }
 
- // 22) SPEAR THROW
+ // 27) SPEAR THROW (Deterministic release anchor so spear flies far forward cleanly!)
  if(id==='spearThrow'){
-  const hipRaw=pt(C(0,0,.28,-18,.50,24,1,8)*xScale,-(H0-C(0,16,.28,28,.50,36,1,14)*standS+kneeDrop))
-  const lean=C(0,6,.28,-18,.50,24,.78,10,1,4)*R+P.leanBias
-  const tilt=C(0,2,.28,-8,.50,8,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(C(0,28,.50,68,1,30)*xScale,0,F,0)
-  const f1=locPlanted(-46*xScale,C(0,0,.50,.32,1,0)*infQ,F,0)
-  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
-  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const release=step(0.50,0.58,u)
-  const arm=[0,1].map(i=>{
-   const upA=i===0?C(0,0.6,.28,-2.15,.50,0.88,.76,0.45,1,0.18):C(0,0.45,.28,1.15,.50,-0.45,1,0.12)
-   const foA=i===0?upA+C(0,0.9,.28,0.65,.50,0.12,1,0.28):upA+C(0,0.5,.28,0.18,.50,0.75,1,0.25)
-   return solveExtraArm(hip,lean,i,upA,foA,{mixW:i===0?release:0},P,0,withProfile)
-  })
-  const fly=(u-0.50)/0.50
-  const relOrigin=add(arm[0].wrist,0,0)
-  const thrown=pt(relOrigin.x+175*xScale*clamp(fly),min(-24,relOrigin.y-42*fly+58*fly*fly))
-  const grip=u<=0.50?arm[0].wrist:thrown
-  const pitch=u<=0.50?C(0,1.45,.28,1.25,.50,1.52):1.52+0.26*clamp(fly)
-  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{pole:{grip,angle:pitch,length:180*(B.collar/163),tip:'spear'}}})
+  const poseAt=tu=>{
+   const hR=pt(Cu(tu,0,0,.28,-18,.50,26,1,8)*xScale,-(H0-Cu(tu,0,16,.28,28,.50,36,1,14)*standS+kneeDrop))
+   const ln=Cu(tu,0,6,.28,-18,.50,24,.78,10,1,4)*R+P.leanBias,tl=Cu(tu,0,2,.28,-8,.50,8,1,2)*R+P.tiltBias+uprightHead
+   const f0=locPlanted(Cu(tu,0,28,.50,68,1,30)*xScale,0,F,0),f1=locPlanted(-46*xScale,Cu(tu,0,0,.50,.32,1,0)*infQ,F,0)
+   const {hip,legs}=finalizeLocomotionLegs(hR,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+   const neck=up(hip,B.collar,ln),ear=up(neck,B.neck,tl)
+   const rel=step(0.50,0.58,tu)
+   const arm=[0,1].map(i=>{
+    const upA=i===0?Cu(tu,0,0.6,.28,-2.15,.50,1.08,.76,0.45,1,0.18):Cu(tu,0,0.45,.28,1.15,.50,-0.45,1,0.12)
+    const foA=i===0?upA+Cu(tu,0,0.9,.28,0.65,.50,0.16,1,0.28):upA+Cu(tu,0,0.5,.28,0.18,.50,0.75,1,0.25)
+    return solveExtraArm(hip,ln,i,upA,foA,{mixW:i===0?rel:0},P,0,withProfile)
+   })
+   return {hip,lean:ln,tilt:tl,neck,ear,legs,arm}
+  }
+  const cur=poseAt(u),relPose=poseAt(0.50),relOrigin=relPose.arm[0].wrist
+  const fly=clamp((u-0.50)/0.50)
+  const thrown=pt(relOrigin.x+260*xScale*fly,min(-24,relOrigin.y-42*fly+66*fly*fly))
+  const grip=u<=0.50?cur.arm[0].wrist:thrown
+  const pitch=u<=0.50?C(0,1.45,.28,1.25,.50,1.52):1.52+0.26*fly
+  return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{props:{pole:{grip,angle:pitch,length:184*(B.collar/163),tip:'spear'}}})
  }
 
- // 23) PUSH FORCE (M079)
+ // 28) SWORD SLASH (2-hit diagonal down + reverse combo with blade arc smear!)
+ if(id==='swordSlash'){
+  const hipRaw=pt(C(0,0,.18,-10,.34,36,.52,18,.68,48,1,6)*xScale,-(H0-C(0,16,.34,34,.52,24,.68,38,1,16)*standS+kneeDrop))
+  const lean=C(0,6,.18,-12,.34,26,.52,8,.68,28,1,6)*R+P.leanBias,tilt=C(0,2,.34,6,.68,-4,1,2)*R+P.tiltBias+uprightHead
+  const f0=locPlanted(C(0,32,.34,64,.68,78,1,32)*xScale,0,F,0),f1=locPlanted(-44*xScale,C(0,0,.34,.22,.68,.30,1,0)*infQ,F,0)
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const ang=C(0,0.45,.18,-0.82,.34,2.15,.52,2.55,.68,0.78,1,0.45)
+  const grip=pt(sh0.x+C(0,62,.18,-18,.34,116,.52,32,.68,124,1,62)*(B.upper/86),sh0.y+C(0,18,.18,-102,.34,24,.52,64,.68,-12,1,18)*(B.fore/78))
+  const arm=[0,1].map(i=>i===0
+   ?solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile)
+   :solveExtraArm(hip,lean,1,C(0,0.2,.34,-0.55,.68,-0.75,1,0.2),C(0,1.4,.34,1.0,.68,1.1,1,1.4),'fist',P,0,withProfile))
+  const arc=step(0.24,0.33,u)*(1-step(0.35,0.44,u))-step(0.58,0.67,u)*(1-step(0.69,0.78,u))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'sword',grip:arm[0].wrist,angle:ang,length:118,scale:wScale,arc}}})
+ }
+
+ // 29) KNIFE STAB (Fast tactical lunge stab!)
+ if(id==='knifeStab'){
+  const hipRaw=pt(C(0,0,.22,-8,.44,44,1,0)*xScale,-(H0-C(0,18,.22,28,.44,42,1,18)*standS+kneeDrop))
+  const lean=C(0,8,.22,12,.44,28,1,8)*R+P.leanBias,tilt=C(0,2,.44,-6,1,2)*R+P.tiltBias+uprightHead
+  const f0=locPlanted(C(0,38,.44,74,1,38)*xScale,0,F,0),f1=locPlanted(-46*xScale,C(0,0,.44,.28,1,0)*infQ,F,0)
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const tgt=pt(sh0.x+C(0,54,.22,36,.44,148,.76,68,1,54)*(B.upper/86),sh0.y+C(0,34,.22,48,.44,12,.76,34,1,34)*(B.fore/78))
+  const arm=[solveExtraArmIK(hip,lean,0,tgt,'fist',P,0,withProfile),solveExtraArm(hip,lean,1,C(0,0.4,.44,-0.65,1,0.4),C(0,2.1,.44,0.8,1,2.1),'fist',P,0,withProfile)]
+  const ang=C(0,1.30,.22,1.36,.44,1.54,1,1.30)
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'knife',grip:arm[0].wrist,angle:ang,length:52,scale:wScale}}})
+ }
+
+ // 30) PUSH FORCE (M079: deep lean, both palms flat pressing horizontally forward!)
  if(id==='pushForce'){
-  const pushW=step(0.28,0.50,u)*(1-step(0.72,0.98,u))
-  const gatherW=step(0.05,0.28,u)*(1-step(0.28,0.50,u))
-  const hipRaw=pt(C(0,0,.26,-10,.50,36,1,0)*xScale,-(H0-C(0,14,.26,38,.50,32,1,12)*standS+kneeDrop))
-  const lean=C(0,6,.26,4,.50,30,1,6)*R+P.leanBias
-  const tilt=C(0,2,.50,-6,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(C(0,24,.50,58,1,24)*xScale,0,F,0),f1=locPlanted(-46*xScale,C(0,0,.50,.32,1,0)*infQ,F,0)
+  const pushW=step(0.26,0.48,u)*(1-step(0.72,0.98,u)),gatherW=step(0.05,0.26,u)*(1-step(0.26,0.48,u))
+  const hipRaw=pt(C(0,0,.26,-10,.50,42,1,0)*xScale,-(H0-C(0,14,.26,38,.50,36,1,12)*standS+kneeDrop))
+  const lean=C(0,6,.26,8,.50,34,1,6)*R+P.leanBias,tilt=C(0,2,.50,-8,1,2)*R+P.tiltBias+uprightHead
+  const f0=locPlanted(C(0,24,.50,64,1,24)*xScale,0,F,0),f1=locPlanted(-48*xScale,C(0,0,.50,.34,1,0)*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
    const sh=locShoulder(hip,lean,i,P)
-   const tx=sh.x+(18+125*pushW-8*gatherW-i*10)*(B.upper/86)
-   const ty=sh.y+(82-84*(gatherW+pushW)+i*8)*(B.fore/78)
-   return solveExtraArmIK(hip,lean,i,pt(tx,ty),{mixW:pushW},P,0,withProfile,{angle:0,weight:pushW})
+   const tx=sh.x+(18+126*pushW-8*gatherW-i*10)*(B.upper/86)
+   const ty=sh.y+(84-82*(gatherW+pushW)+i*6)*(B.fore/78)
+   return solveExtraArmIK(hip,lean,i,pt(tx,ty),{mixW:pushW,press:pushW},P,0,withProfile,{angle:0,weight:pushW})
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 24) HURT STAGGER (M043)
+ // 31) HURT STAGGER (M043)
  if(id==='hurtStagger'){
   const shock=sin(PI*clamp(u/0.46))
   const hipRaw=pt(C(0,0,.22,-42,.56,-98,.85,-72,1,-68)*xScale,-(H0-C(0,12,.22,26,.54,40,1,12)*standS+kneeDrop))
@@ -731,98 +931,114 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{shock})
  }
 
- // 25) KO COLLAPSE
+ // 32) SHOT KNOCKBACK (Airborne blast blowback flying off feet into supine crash!)
+ if(id==='shotKnockback'){
+  const pelvFloor=P.hipRadius+12,airArc=sin(PI*clamp((u-0.14)/0.50))
+  const hipRaw=pt(C(0,0,.16,-36,.44,-118,.72,-155,1,-160)*xScale,-max(pelvFloor,H0-C(0,12,.16,28,.44,96,.72,228,1,232)*standS+airArc*54*legS))
+  const lean=C(0,4,.16,-32,.44,-72,.72,-92,1,-92)*R+P.leanBias*0.2,tilt=C(0,2,.16,-24,.44,-54,.72,-84,1,-86)*R+P.tiltBias*0.2
+  const feet=[],plantedFlags=[]
+  for(let i=0;i<2;i++){
+   const off=(i?-12:12)*xScale
+   if(u<=0.14){feet.push(locPlanted(off,0,F,0));plantedFlags.push(true)}
+   else{
+    const tr=step(0.14,0.72,u),bnc=sin(PI*clamp((u-0.72)/0.22))*14*legS
+    const x=mix(off,(i?58:112)*xScale,tr),r=-C(.14,0,.44,38,.72,72,1,i?44:74)*R
+    const lift=48*legS*airArc+bnc
+    const f=locPlanted(x,r,F,0)
+    feet.push(lift>0.1?locFootAt(add(f.ankle,0,-lift),r,F):f);plantedFlags.push(false)
+   }
+  }
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const arm=[0,1].map(i=>{
+   const a=C(0,10,.18,110,.44,142,.72,112,1,82)*R
+   const sh=locShoulder(hip,lean,i,P),l=(146-i*14)*(B.fore/78)
+   const tgt=add(sh,l*sin(a),min(l*cos(a),-12*wScale-sh.y))
+   return solveExtraArmIK(hip,lean,i,tgt,{mixW:C(0,0,.44,1,1,0.5),press:step(0.75,1,u)},P,0,withProfile,0)
+  })
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{shock:sin(PI*clamp(u/0.42)),supine:u>0.72,closed:step(0.65,0.92,u)})
+ }
+
+ // 33) KO COLLAPSE
  if(id==='koCollapse'){
   const pelvFloor=P.hipRadius+12
   const hipRaw=pt(C(0,0,.28,-48,.58,-112,.85,-140,1,-142)*xScale,-max(pelvFloor,H0-C(0,12,.30,52,.58,158,.76,225,1,232)*standS))
-  const lean=C(0,4,.26,-24,.58,-48,.78,-84,1,-92)*R+P.leanBias*0.3
-  const tilt=C(0,2,.26,-18,.58,-34,.78,-62,1,-86)*R+P.tiltBias*0.3
+  const lean=C(0,4,.26,-24,.58,-48,.78,-84,1,-92)*R+P.leanBias*0.3,tilt=C(0,2,.26,-18,.58,-34,.78,-62,1,-86)*R+P.tiltBias*0.3
   const feet=[],plantedFlags=[]
   for(let i=0;i<2;i++){
    const x=C(0,i?-12:12,.36,i?-10:18,.62,i?18:62,.85,i?48:118,1,i?64:138)*xScale
-   const r=-C(0,0,.24,0,.52,24,.76,66,1,i?38:76)*R
-   const lift=C(0,0,.30,0,.56,i?4:24,.78,i?18:10,1,0)*legS
+   const r=-C(0,0,.24,0,.52,24,.76,66,1,i?38:76)*R,lift=C(0,0,.30,0,.56,i?4:24,.78,i?18:10,1,0)*legS
    const f=locPlanted(x,r,F,0)
    feet.push(lift>0.1?locFootAt(add(f.ankle,0,-lift),r,F):f);plantedFlags.push(lift<0.1)
   }
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const handS=clamp(B.fore/78,0.72,1.12)
   const arm=[0,1].map(i=>{
-   const a=C(0,10,.26,55,.58,118,.82,126,1,82)*R
-   const sh=locShoulder(hip,lean,i,P)
-   const l=(148-i*16)*(B.fore/78)
-   const tgt=add(sh,l*sin(a),min(l*cos(a),-12*handS-sh.y))
+   const a=C(0,10,.26,55,.58,118,.82,126,1,82)*R,sh=locShoulder(hip,lean,i,P),l=(148-i*16)*(B.fore/78)
+   const tgt=add(sh,l*sin(a),min(l*cos(a),-12*wScale-sh.y))
    return solveExtraArmIK(hip,lean,i,tgt,{mixW:C(0,0,.5,.9,1,0.5),press:step(0.75,1,u)},P,0,withProfile,0)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{shock:sin(PI*clamp(u/0.4)),supine:u>0.75,closed:step(0.55,0.85,u)})
  }
 
- // 26) GET UP (M058: from crouch-palm push-up to clean upright stand)
+ // 34) GET UP (M058: firm palms press on floor u=0..0.22 then smooth stand)
  if(id==='getUp'){
-  const hipRaw=pt(C(0,-14,.42,-6,.75,0,1,0)*xScale,-(H0-C(0,132,.36,92,.68,38,1,8)*standS+kneeDrop*0.4))
-  const lean=C(0,56,.36,42,.68,18,1,4)*R+P.leanBias
-  const tilt=C(0,-8,.36,-10,.68,2,1,2)*R+P.tiltBias+uprightHead
+  const hipRaw=pt(C(0,-14,.42,-6,.75,0,1,0)*xScale,-(H0-C(0,148,.22,128,.42,88,.70,36,1,8)*standS+kneeDrop*0.4))
+  const lean=C(0,62,.22,56,.42,38,.70,18,1,4)*R+P.leanBias,tilt=C(0,-8,.36,-10,.70,2,1,2)*R+P.tiltBias+uprightHead
   const f0=locPlanted(28*xScale,0,F,0),f1=locPlanted(-26*xScale,C(0,0.45,.45,0.22,1,0)*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const handS=clamp(B.fore/78,0.72,1.12)
-  const brace=1-step(0.28,0.52,u)
+  const brace=1-step(0.24,0.50,u)
   const arm=[0,1].map(i=>{
    const sh=locShoulder(hip,lean,i,P)
-   const floorTgt=pt(sh.x+(i?18:36)*xScale,-12.5*handS)
+   const floorTgt=pt(sh.x+(i?14:32)*xScale,-12.5*wScale)
    const standTgt=pt(sh.x+(i?-8:10)*xScale,sh.y+142*(B.fore/78))
-   const tgt=pt(mix(standTgt.x,floorTgt.x,brace),mix(standTgt.y,floorTgt.y,brace))
-   return solveExtraArmIK(hip,lean,i,tgt,{mixW:brace,press:brace},P,0,withProfile,{angle:0,weight:brace})
+   return solveExtraArmIK(hip,lean,i,pt(mix(standTgt.x,floorTgt.x,brace),mix(standTgt.y,floorTgt.y,brace)),{mixW:brace,press:brace},P,0,withProfile,{angle:0,weight:brace})
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 27) SLIDE DASH (baseball/action low slide onto rear folded leg -> spring upright)
+ // 35) SLIDE DASH (Rear palm physically on floor y=0, straight lead leg!)
  if(id==='slideDash'){
   const slEnv=step(0.18,0.38,u)*(1-step(0.62,0.86,u))
-  const hipRaw=pt(C(0,-110,.36,-36,.62,28,1,115)*xScale,-(H0-C(0,22,.18,58,.46,162,.72,62,1,10)*standS))
-  const lean=C(0,20,.22,-14,.46,-36,.74,18,1,4)*R+P.leanBias
-  const tilt=C(0,4,.46,18,1,2)*R+P.tiltBias+uprightHead
-  const feet=[],plantedFlags=[]
+  const hipLow=max(P.hipRadius+12,56*standS)
+  const hipRaw=pt(C(0,-110,.36,-36,.62,28,1,115)*xScale,-mix(H0-C(0,22,.18,58,.72,62,1,10)*standS,hipLow,slEnv))
+  const lean=C(0,20,.22,-14,.46,-52,.74,18,1,4)*R+P.leanBias,tilt=C(0,4,.46,24,1,2)*R+P.tiltBias+uprightHead
   const s0=locPlanted(-110*xScale,0,F,0),e0=locPlanted(135*xScale,0,F,0)
   const s1=locPlanted(-95*xScale,0,F,0),e1=locPlanted(110*xScale,0,F,0)
-  const tr=step(0.18,0.86,u),arc=sin(PI*clamp((u-0.18)/0.68))
-  const f0=u<=0.18?s0:u>=0.86?e0:locFootAt(pt(mix(mix(s0.ankle.x,e0.ankle.x,tr),hipRaw.x+214*legS,slEnv),mix(-F.height-14*arc,-F.height-6,slEnv)),-0.55*slEnv,F)
-  const f1=u<=0.18?s1:u>=0.86?e1:locFootAt(pt(mix(mix(s1.ankle.x,e1.ankle.x,tr),hipRaw.x-16*xScale,slEnv),mix(-F.height-8*arc,-F.height-2,slEnv)),0.28*slEnv,F)
+  const tr=step(0.18,0.86,u),arc=sin(PI*clamp((u-0.18)/0.68)),maxExt=(B.thigh+B.shin-9)*0.96
+  const f0=u<=0.18?s0:u>=0.86?e0:locFootAt(pt(mix(mix(s0.ankle.x,e0.ankle.x,tr),hipRaw.x+maxExt,slEnv),mix(-F.height-14*arc,-F.height-6,slEnv)),-0.55*slEnv,F)
+  const f1=u<=0.18?s1:u>=0.86?e1:locFootAt(pt(mix(mix(s1.ankle.x,e1.ankle.x,tr),hipRaw.x+24*xScale,slEnv),mix(-F.height-8*arc,-F.height-2,slEnv)),0.28*slEnv,F)
   const pen0=max(f0.toe.y,f0.heel.y),pen1=max(f1.toe.y,f1.heel.y)
-  feet.push(pen0>0?locFootAt(add(f0.ankle,0,-pen0),f0.angle,F):f0,pen1>0?locFootAt(add(f1.ankle,0,-pen1),f1.angle,F):f1)
-  plantedFlags.push(u<=0.18||u>=0.86,u<=0.18||u>=0.86)
-  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,plantedFlags,[0,0],B,F,P.hipRadius)
+  const feet=[pen0>0?locFootAt(add(f0.ankle,0,-pen0),f0.angle,F):f0,pen1>0?locFootAt(add(f1.ankle,0,-pen1),f1.angle,F):f1]
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,[u<=0.18||u>=0.86,u<=0.18||u>=0.86],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
-  const handS=clamp(B.fore/78,0.72,1.12)
   const arm=[0,1].map(i=>{
    const sh=locShoulder(hip,lean,i,P)
-   const slideTgt=i===1?pt(hip.x-48*xScale,-13*handS):pt(hip.x+62*xScale,hip.y-18*standS)
+   const slideTgt=i===1?pt(hip.x-42*xScale,-12.5*wScale):pt(hip.x+62*xScale,hip.y-18*standS)
    const restTgt=pt(sh.x+(i?-8:10)*xScale,sh.y+142*(B.fore/78))
    return solveExtraArmIK(hip,lean,i,pt(mix(restTgt.x,slideTgt.x,slEnv),mix(restTgt.y,slideTgt.y,slEnv)),{mixW:slEnv,press:i===1?slEnv:0},P,0,withProfile,{angle:0,weight:i===1?slEnv:0})
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 28) PICKUP LOW (M074)
+ // 36) PICKUP LOW (M074)
  if(id==='pickupLow'){
   const bendEnv=step(0.08,0.45,u)*(1-step(0.58,0.94,u))
-  const hipRaw=pt(C(0,0,.48,-12,1,0)*xScale,-(H0-C(0,10,.48,108,1,10)*standS+kneeDrop))
-  const lean=C(0,4,.48,46,1,4)*R+P.leanBias,tilt=C(0,2,.48,-6,1,2)*R+P.tiltBias+uprightHead
-  const f0=locPlanted(18*xScale,0,F,0),f1=locPlanted(-18*xScale,0.18*bendEnv*infQ,F,0)
+  const hipRaw=pt(C(0,0,.48,-12,1,0)*xScale,-(H0-C(0,10,.48,122,1,10)*standS+kneeDrop))
+  const lean=C(0,4,.48,48,1,4)*R+P.leanBias,tilt=C(0,2,.48,-6,1,2)*R+P.tiltBias+uprightHead
+  const f0=locPlanted(24*xScale,0,F,0),f1=locPlanted(-22*xScale,0.22*bendEnv*infQ,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
-   const sh=locShoulder(hip,lean,i,P)
-   const rest=pt(sh.x+(i?-8:10)*xScale,sh.y+142*(B.fore/78))
-   const grab=i===0?pt(f0.toe.x+16*xScale,-18):pt(hip.x-24*xScale,hip.y+28*standS)
+   const sh=locShoulder(hip,lean,i,P),rest=pt(sh.x+(i?-8:10)*xScale,sh.y+142*(B.fore/78))
+   const grab=i===0?pt(f0.toe.x+12*xScale,-16*wScale):pt(hip.x-24*xScale,hip.y+28*standS)
    return solveExtraArmIK(hip,lean,i,pt(mix(rest.x,grab.x,bendEnv),mix(rest.y,grab.y,bendEnv)),'loose',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 29) PANT EXHAUST (M053)
+ // 37) PANT EXHAUST (M053)
  if(id==='pantExhaust'){
   const w=2*PI*u,heave=sin(2*w)
   const hipRaw=pt(3*xScale*sin(w),-(H0-(44+4*heave)*standS+kneeDrop))
@@ -830,25 +1046,174 @@ function sampleExtraMotion(id,u,P,options={},withProfile=false){
   const f0=locPlanted(18*xScale,0,F,0),f1=locPlanted(-18*xScale,0,F,0)
   const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
   const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const arm=[0,1].map(i=>solveExtraArmIK(hip,lean,i,add(legs[i].knee,6*xScale,-6*standS+2*heave),'loose',P,0,withProfile))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
+ }
+
+ // 38) WAVE CALL (M072) — waving cheerfully forward-and-up (+X)
+ if(id==='waveCall'){
+  const w=2*PI*u
+  const hipRaw=pt(4*xScale*sin(w),-(H0-(6+2.5*Math.abs(sin(w)))*standS+kneeDrop))
+  const lean=(0.02-0.05*sin(w)*infQ)+P.leanBias,tilt=(-0.03+0.04*cos(2*w))+P.tiltBias+uprightHead
+  const f0=locPlanted(13*xScale,0,F,0),f1=locPlanted(-15*xScale,0,F,0)
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
   const arm=[0,1].map(i=>{
-   const brace=add(legs[i].knee,6*xScale,-6*standS+2*heave)
-   return solveExtraArmIK(hip,lean,i,brace,'loose',P,0,withProfile)
+   if(i===1)return solveExtraArm(hip,lean,i,-0.08+0.03*sin(w),0.12+0.03*sin(w),'loose',P,0,withProfile)
+   const upA=2.36+0.12*sin(2*w)-(P.asym?.armLag?P.asym.armLag[0]*0.4:0)
+   return solveExtraArm(hip,lean,i,upA,upA+0.32+0.32*cos(2*w),'spread',P,0,withProfile)
   })
   return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
  }
 
- // 30) WAVE CALL (M072) — waving cheerfully forward-and-up (+X)
- const w=2*PI*u
- const hipRaw=pt(4*xScale*sin(w),-(H0-(6+2.5*Math.abs(sin(w)))*standS+kneeDrop))
- const lean=(0.02-0.05*sin(w)*infQ)+P.leanBias,tilt=(-0.03+0.04*cos(2*w))+P.tiltBias+uprightHead
- const f0=locPlanted(13*xScale,0,F,0),f1=locPlanted(-15*xScale,0,F,0)
- const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
- const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
- const arm=[0,1].map(i=>{
-  if(i===1)return solveExtraArm(hip,lean,i,-0.08+0.03*sin(w),0.12+0.03*sin(w),'loose',P,0,withProfile)
-  const upA=2.42+0.12*sin(2*w)-(P.asym?.armLag?P.asym.armLag[0]*0.4:0)
-  const foA=upA+0.28+0.34*cos(2*w)
-  return solveExtraArm(hip,lean,i,upA,foA,'spread',P,0,withProfile)
- })
- return wrap({hip,lean,tilt,neck,ear,leg:legs,arm})
+ // ==================== GROUP 5: ปืน-ระยะไกล ====================
+ // 39) PISTOL AIM & 40) PISTOL CROUCH
+ if(id==='pistolAim'||id==='pistolCrouch'){
+  const isKneel=id==='pistolCrouch'
+  const rec=isKneel?sin(PI*clamp((u-0.38)/0.16)):(sin(PI*clamp((u-0.28)/0.15))+sin(PI*clamp((u-0.56)/0.15)))
+  const flash=isKneel?sin(PI*clamp((u-0.39)/0.10)):(sin(PI*clamp((u-0.29)/0.10))+sin(PI*clamp((u-0.57)/0.10)))
+  const hipRaw=isKneel
+   ?pt(C(0,-14,.20,-18,.45,-20-4*rec,1,-14)*xScale,-(H0-C(0,22,.20,86,.78,86,1,22)*standS+kneeDrop*0.4))
+   :pt(-5*xScale*rec,-(H0-(18+2*rec)*standS+kneeDrop))
+  const lean=(isKneel?0.24-0.06*rec:0.14-0.07*rec)+P.leanBias,tilt=(isKneel?-0.04:0.02-0.04*rec)+P.tiltBias+uprightHead
+  const f0=locPlanted((isKneel?58:42)*xScale,0,F,0),f1=locPlanted((isKneel?-66:-44)*xScale,(isKneel?C(0,0,.20,.58,.78,.58,1,0):0.12)*infQ,F,0)
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const ang=PI/2-0.24*rec
+  const grip=pt(sh0.x+(116-9*rec)*(B.upper/86),sh0.y+(-6-14*rec)*(B.fore/78))
+  const arm=[0,1].map(i=>solveExtraArmIK(hip,lean,i,pt(grip.x-i*4*wScale,grip.y+i*3*wScale),'fist',P,0,withProfile))
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'pistol',grip:arm[0].wrist,angle:ang,flash,flashDist:38,scale:wScale}}})
+ }
+
+ // 41) PISTOL WALK (Tactical zero-slide loop walk + aimed handgun!)
+ if(id==='pistolWalk'){
+  const w=buildLoopWalk({stepLen:108,dropBase:14,dropAmp:3.5,dropPhase:1.2,hipX:2.5,hipBias:2,leanBase:0.14,leanAmp:0.012,tiltBase:-0.02,tiltAmp:0.01,stanceEnd:0.60,xStart:60,heelIn:-0.14,toeOut:0.34,rollStart:0.44,lift:20,armBase:0,armSw:0,elbowMin:0.2,elbowAmp:0})
+  const sh0=locShoulder(w.hip,w.lean,0,P)
+  const grip=pt(sh0.x+114*(B.upper/86),sh0.y+3*(B.fore/78))
+  const aimArms=[0,1].map(i=>solveExtraArmIK(w.hip,w.lean,i,pt(grip.x-i*4*wScale,grip.y+i*3*wScale),'fist',P,0,withProfile))
+  return wrap({hip:w.hip,lean:w.lean,tilt:w.tilt,neck:w.neck,ear:w.ear,leg:w.legs,arm:aimArms},{
+   groundOffset:w.groundOffset,cycleTravel:w.cycleTravel,rootSpeed:(w.cycleTravel/actions[id].seconds)*P.cadence,flightRatio:0,
+   props:{weapon:{kind:'pistol',grip:aimArms[0].wrist,angle:PI/2,flash:0,scale:wScale}}
+  })
+ }
+
+ // 42) RIFLE FIRE (3-round burst recoil + shoulder-braced carbine!)
+ if(id==='rifleFire'){
+  const rec=sin(PI*clamp((u-0.22)/0.14))+sin(PI*clamp((u-0.39)/0.14))+sin(PI*clamp((u-0.56)/0.14))
+  const flash=sin(PI*clamp((u-0.23)/0.09))+sin(PI*clamp((u-0.40)/0.09))+sin(PI*clamp((u-0.57)/0.09))
+  const hipRaw=pt(-7*xScale*rec,-(H0-(24+3*rec)*standS+kneeDrop))
+  const lean=0.26-0.08*rec+P.leanBias,tilt=-0.02-0.04*rec+P.tiltBias+uprightHead
+  const f0=locPlanted(46*xScale,0,F,0),f1=locPlanted(-48*xScale,0.18*infQ,F,0)
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const ang=PI/2-0.18*rec
+  const grip=pt(sh0.x+(54-6*rec)*(B.upper/86),sh0.y+(18-6*rec)*(B.fore/78))
+  const foreTgt=add(grip,42*wScale*sin(ang),-42*wScale*cos(ang))
+  const arm=[solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,foreTgt,'fist',P,0,withProfile)]
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'rifle',grip:arm[0].wrist,angle:ang,length:102,flash,flashDist:106,scale:wScale}}})
+ }
+
+ // 43) PRONE SNIPE (Flat sniper on bipod & scope firing clean shot!)
+ if(id==='proneSnipe'){
+  const maxLeg=B.thigh+B.shin
+  const rec=sin(PI*clamp((u-0.42)/0.16)),flash=sin(PI*clamp((u-0.43)/0.10))
+  const hipRaw=pt(-48*xScale-4*xScale*rec,-max(P.hipRadius+14,48*standS))
+  const lean=1.38-0.04*rec+P.leanBias*0.2,tilt=0.28-0.05*rec+P.tiltBias*0.2+uprightHead
+  const feet=[0,1].map(i=>{
+   const ax=hipRaw.x-(0.988-i*0.008)*maxLeg,ay=-F.height-24*legS,ang=0.88+i*0.06
+   const f=locFootAt(pt(ax,ay),ang,F),pen=max(f.toe.y,f.heel.y)
+   return pen>0?locFootAt(pt(ax,ay-pen),ang,F):f
+  })
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,feet,[false,false],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const ang=PI/2-0.14*rec
+  const grip=pt(sh0.x+(62-5*rec)*(B.upper/86),sh0.y+(12-4*rec)*(B.fore/78))
+  const foreTgt=add(grip,44*wScale*sin(ang),-44*wScale*cos(ang))
+  const arm=[solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,foreTgt,'fist',P,0,withProfile)]
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'rifle',scope:true,bipod:true,grip:arm[0].wrist,angle:ang,length:120,flash,flashDist:124,scale:wScale}}})
+ }
+
+ // 44) RPG FIRE (Shoulder-mounted launcher with backblast & flying rocket!)
+ if(id==='rpgFire'){
+  const rec=sin(PI*clamp((u-0.40)/0.22)),flash=sin(PI*clamp((u-0.40)/0.14))
+  const hipRaw=pt(-12*xScale*rec,-(H0-(52+8*rec)*standS+kneeDrop))
+  const lean=0.18-0.14*rec+P.leanBias,tilt=0.04-0.08*rec+P.tiltBias+uprightHead
+  const f0=locPlanted(54*xScale,0,F,0),f1=locPlanted(-58*xScale,0.34*infQ,F,0)
+  const {hip,legs}=finalizeLocomotionLegs(hipRaw,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+  const neck=up(hip,B.collar,lean),ear=up(neck,B.neck,tilt)
+  const sh0=locShoulder(hip,lean,0,P)
+  const ang=1.46-0.16*rec
+  const grip=pt(sh0.x+(26-5*rec)*(B.upper/86),sh0.y+(-24-5*rec)*(B.fore/78))
+  const foreTgt=add(grip,32*wScale*sin(ang),-32*wScale*cos(ang))
+  const arm=[solveExtraArmIK(hip,lean,0,grip,'fist',P,0,withProfile),solveExtraArmIK(hip,lean,1,foreTgt,'fist',P,0,withProfile)]
+  const fired=u>0.40
+  let proj=null
+  if(fired){
+   const fly=clamp((u-0.40)/0.60)
+   const muzX=arm[0].wrist.x+86*wScale*sin(1.46)+320*xScale*fly
+   const muzY=arm[0].wrist.y-86*wScale*cos(1.46)-16*fly
+   proj={kind:'rocket',x:muzX,y:muzY,angle:1.46,scale:wScale}
+  }
+  return wrap({hip,lean,tilt,neck,ear,leg:legs,arm},{props:{weapon:{kind:'rpg',fired,grip:arm[0].wrist,angle:ang,flash,flashDist:86,proj,scale:wScale}}})
+ }
+
+ // 45) BOW SHOOT (Draw bowstring smoothly -> release flying arrow!)
+ if(id==='bowShoot'){
+  const poseAt=tu=>{
+   const holdW=step(0.15,0.48,tu)*(1-step(0.58,0.88,tu))
+   const hR=pt(-8*xScale*holdW,-(H0-22*standS+kneeDrop))
+   const ln=0.06-0.10*holdW+P.leanBias,tl=-0.02-0.04*holdW+P.tiltBias+uprightHead
+   const f0=locPlanted(46*xScale,0,F,0),f1=locPlanted(-44*xScale,0,F,0)
+   const {hip,legs}=finalizeLocomotionLegs(hR,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+   const neck=up(hip,B.collar,ln),ear=up(neck,B.neck,tl)
+   const sh1=locShoulder(hip,ln,1,P)
+   const bowGrip=pt(sh1.x+126*(B.upper/86),sh1.y-6*(B.fore/78))
+   const pullDist=Cu(tu,0,22,.15,24,.48,92,.56,92,.64,114,.90,46,1,22)*(B.fore/78)
+   const drawTgt=pt(bowGrip.x-pullDist,bowGrip.y)
+   const arm=[solveExtraArmIK(hip,ln,0,drawTgt,'fist',P,0,withProfile),solveExtraArmIK(hip,ln,1,bowGrip,'fist',P,0,withProfile)]
+   return {hip,lean:ln,tilt:tl,neck,ear,legs,arm,bowGrip}
+  }
+  const cur=poseAt(u),relPose=poseAt(0.58),fired=u>0.58
+  let proj=null
+  if(fired){
+   const fly=clamp((u-0.58)/0.42)
+   const startX=relPose.bowGrip.x+32*wScale,startY=relPose.bowGrip.y
+   proj={kind:'arrow',x:startX+300*xScale*fly,y:min(-12,startY-18*fly+32*fly*fly),angle:PI/2+0.12*fly,scale:wScale}
+  }
+  return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{
+   props:{weapon:{kind:'bow',fired,grip:cur.arm[1].wrist,drawPt:cur.arm[0].wrist,angle:PI/2,proj,scale:wScale}}
+  })
+ }
+
+ // 46) GRENADE THROW (Pull pin -> overhand windup -> launch parabolic grenade!)
+ if(id==='grenadeThrow'){
+  const poseAt=tu=>{
+   const hR=pt(Cu(tu,0,0,.32,-22,.52,28,1,6)*xScale,-(H0-Cu(tu,0,16,.32,32,.52,36,1,16)*standS+kneeDrop))
+   const ln=Cu(tu,0,6,.32,-18,.52,26,.80,10,1,4)*R+P.leanBias,tl=Cu(tu,0,2,.32,-8,.52,8,1,2)*R+P.tiltBias+uprightHead
+   const f0=locPlanted(Cu(tu,0,28,.52,66,1,28)*xScale,0,F,0),f1=locPlanted(-46*xScale,Cu(tu,0,0,.52,.30,1,0)*infQ,F,0)
+   const {hip,legs}=finalizeLocomotionLegs(hR,[f0,f1],[true,true],[0,0],B,F,P.hipRadius)
+   const neck=up(hip,B.collar,ln),ear=up(neck,B.neck,tl)
+   const rel=step(0.52,0.60,tu)
+   const arm=[0,1].map(i=>{
+    const upA=i===0?Cu(tu,0,0.65,.18,0.85,.34,-2.05,.52,1.18,.78,0.45,1,0.18):Cu(tu,0,0.55,.18,0.85,.34,1.25,.52,-0.55,1,0.12)
+    const foA=i===0?upA+Cu(tu,0,1.2,.18,1.55,.34,0.65,.52,0.25,1,0.28):upA+Cu(tu,0,1.1,.18,1.55,.34,0.18,.52,0.75,1,0.25)
+    return solveExtraArm(hip,ln,i,upA,foA,{mixW:i===0?rel:0},P,0,withProfile)
+   })
+   return {hip,lean:ln,tilt:tl,neck,ear,legs,arm}
+  }
+  const cur=poseAt(u),relPose=poseAt(0.52),relOrigin=relPose.arm[0].wrist,fired=u>0.52
+  let proj=null
+  if(fired){
+   const fly=clamp((u-0.52)/0.48)
+   proj={kind:'grenade',x:relOrigin.x+250*xScale*fly,y:min(-14,relOrigin.y-155*fly+235*fly*fly),angle:fly*11,scale:wScale}
+  }
+  return wrap({hip:cur.hip,lean:cur.lean,tilt:cur.tilt,neck:cur.neck,ear:cur.ear,leg:cur.legs,arm:cur.arm},{
+   props:{weapon:{kind:'grenade',fired,grip:cur.arm[0].wrist,angle:0,proj,scale:wScale}}
+  })
+ }
+
+ throw Error('Unknown Extra Motion: '+id)
 }

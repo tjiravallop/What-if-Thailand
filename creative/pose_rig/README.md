@@ -177,21 +177,22 @@ function showAttack(ctx, seconds) {
 python3 extract_heads.py       # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มหัว/สีหน้าจาก cast_f3 (01–05 × A/B × 9 สีหน้า = 105 หัว)
 python3 extract_rig_parts.py   # รันใหม่เฉพาะเมื่ออัปเดตหรือเพิ่มชิ้นส่วนตัวจาก lineup-a.png (01–05 = 60 ชิ้น)
 node build.mjs
-node test.cjs                  # ตรวจโครงฐาน 61 ท่า × 2,001 ตัวอย่าง/ท่า (ไม่ถดถอย)
-node test_p2.cjs               # ตรวจ Master Rig ครบ 10 คอนฟิกโปรไฟล์ × 61 ท่า × 401 ตัวอย่าง
+node test.cjs                  # ตรวจโครงฐาน 78 ท่า × 2,001 ตัวอย่าง/ท่า (ไม่ถดถอย)
+node test_p2.cjs               # ตรวจ Master Rig ครบ 10 คอนฟิกโปรไฟล์ × 78 ท่า × 401 ตัวอย่าง
 node test_p3.cjs               # ตรวจ P3 (เท้าไม่ไถล, วิ่ง V2 ลอยกลางอากาศ/ถีบปลายเท้า, เบรก, หันหัวหันนำ, บันได 3 ขนาด + contraposto)
-node test_extra.cjs            # ตรวจชุดท่าเสริม Pre-P6 ครบ 10 คอนฟิก × 30 ท่า (รวม 61 ท่า: เท้า/ฝ่ามือไม่จมพื้น, ไหล่/IK ต่อเนื่อง)
-python3 review_cast.py         # ตรวจครบ P2+P3+Pre-P6 (01–05 + hero × R01–R08 × 61 ท่า = 3,360 เฟรม, มือถือ 375px) + ออกแผ่นตรวจทั้งหมด
+node test_extra.cjs            # ตรวจชุดท่าเสริม Pre-P6 ครบ 10 คอนฟิก × 47 ท่าเสริม (รวม 78 ท่า: 16 ลูป, slopeWalk, เท้า/ฝ่ามือไม่จมพื้น, ไหล่/IK/มุมอาวุธ/วิถีกระสุน)
+python3 review_cast.py         # ตรวจครบ P2+P3+Pre-P6 (01–05 + hero × R01–R08 × 78 ท่า = 4,380 เฟรม, มือถือ 375px) + ออกแผ่นตรวจทั้งหมด
 python3 review.py
 ```
 
-### ชุดท่าเสริม Pre-P6 (`extra-motions.js` — 30 ท่า รวมเป็น `61 ท่า`)
+### ชุดท่าเสริม Pre-P6 (`extra-motions.js` — 47 ท่าเสริม รวมเป็น `78 ท่า`)
 
-ต่อยอดจากชุด P3 โดยถอดแผ่นอ้างอิงทั้ง 11 แผ่นเพิ่มเข้า 4 หมวดใหม่ใน `F3Rig` (รองรับทั้ง Baseline และ `R01–R08 × 01–05 + hero` พร้อม `vaultArt` สำหรับแบริเออร์ปูน `props.vault` และ `poleArt` สำหรับอาวุธด้าม `props.pole` ใน `draw.js`):
+ต่อยอดจากชุด P3 โดยถอดแผ่นอ้างอิงรวมทุกชุดเพิ่มเข้า 5 หมวดเสริมใน `F3Rig` (รวมเป็น 11 หมวดแอคชัน + 1 แท็บ `ชุดเดิม` = 12 แท็บ UI รองรับทั้ง Baseline และ `R01–R08 × 01–05 + hero` พร้อม `rampArt`, `ladderArt`, `vaultArt`, `poleArt`, `weaponArt`, `weaponFx` ใน `draw.js`):
 
-- **เดิน-วิ่งเสริม (6):** `idleBreath`, `walkSlow`, `walkBrisk`, `walkHeavy`, `jogLight`, `runPanic`
-- **กระโดด-ผาดโผน (6):** `jumpHop`, `jumpArc`, `leapVault`, `vaultOver`, `stealthWalk`, `crawlLow`
-- **ต่อสู้เสริม (7):** `martialStance`, `punchCombo`, `uppercut`, `roundKick`, `lowSweep`, `flyKick`, `flyKnee`
-- **อาวุธ-แอคชัน (11):** `heavyCleave`, `spearThrust`, `spearThrow`, `pushForce`, `hurtStagger`, `koCollapse`, `getUp`, `slideDash`, `pickupLow`, `pantExhaust`, `waveCall`
+- **เดิน-วิ่งเสริม (8):** `idleBreath`, `walkSlow`, `walkBrisk`, `walkHeavy`, `jogLight`, `runPanic`, `runClassic`, `slopeWalk`
+- **กระโดด-ผาดโผน (9):** `jumpHop`, `jumpArc`, `leapVault`, `vaultOver`, `stealthWalk`, `crawlLow`, `ladderClimb`, `bellyCrawl`, `diveDodge`
+- **ต่อสู้เสริม (8):** `martialStance`, `punchCombo`, `uppercut`, `roundKick`, `lowSweep`, `flyKick`, `flyKnee`, `axeKick`
+- **อาวุธ-แอคชัน (14):** `heavyCleave`, `spearThrust`, `spearThrow`, `swordSlash`, `knifeStab`, `pushForce`, `hurtStagger`, `shotKnockback`, `koCollapse`, `getUp`, `slideDash`, `pickupLow`, `pantExhaust`, `waveCall`
+- **ปืน-ระยะไกล (8):** `pistolAim`, `pistolCrouch`, `pistolWalk`, `rifleFire`, `proneSnipe`, `rpgFire`, `bowShoot`, `grenadeThrow`
 
-ผลอยู่ใน output/ (`F3_Rig.html`, `F3_Cast_Rig_Review.html`, `F3_Extra_Locomotion_Jump.png`, `F3_Extra_Combat_Action.png`, ชุดแผ่น `F3_P3_*.png` และชุดแผ่น P2) แก้ `poses.js` สำหรับโครงและท่าเดิม แก้ `motion.js` สำหรับท่า V4/V5 แก้ `locomotion.js` สำหรับท่าก้าว–วิ่ง V2–บันได แก้ `extra-motions.js` สำหรับชุดท่าเสริม Pre-P6 แก้ `profiles.js` สำหรับสัดส่วน `R01–R08` แก้ `draw.js` / `cast-skins.js` / `extract_rig_parts.py` สำหรับเสื้อผ้า–ฉากบันได–พร็อพ `vault`/`pole` แก้ `demo.html` / `cast-review.html` สำหรับเครื่องมือดูท่า แล้ว build ซ้ำ ไฟล์ใน output/ สร้างใหม่ได้ ฟอนต์จาก ../phase_05/f3_v3/art/Thai.ttf มีใบอนุญาต Noto_font_license.txt
+ผลอยู่ใน output/ (`F3_Rig.html`, `F3_Cast_Rig_Review.html`, `F3_Extra_Locomotion_Jump.png`, `F3_Extra_Combat_Action.png`, `F3_Extra_Firearms_Ranged.png`, ชุดแผ่น `F3_P3_*.png` และชุดแผ่น P2) แก้ `poses.js` สำหรับโครงและท่าเดิม แก้ `motion.js` สำหรับท่า V4/V5 แก้ `locomotion.js` สำหรับท่าก้าว–วิ่ง V2–บันได แก้ `extra-motions.js` สำหรับชุดท่าเสริม Pre-P6 แก้ `profiles.js` สำหรับสัดส่วน `R01–R08` แก้ `draw.js` / `cast-skins.js` / `extract_rig_parts.py` สำหรับเสื้อผ้า–ฉากบันได–ทางลาด–พร็อพ `ramp`/`ladder`/`vault`/`pole`/`weapon` แก้ `demo.html` / `cast-review.html` สำหรับเครื่องมือดูท่า แล้ว build ซ้ำ ไฟล์ใน output/ สร้างใหม่ได้ ฟอนต์จาก ../phase_05/f3_v3/art/Thai.ttf มีใบอนุญาต Noto_font_license.txt

@@ -255,6 +255,35 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   b('#28363d',8,23,w-16,Math.max(4,h-27))
   exit()
  }
+ function rampArt(q){
+  const {slope=0.268,y0=-80,offset=0}=q
+  const x0=-280,x1=280
+  const ty0=Math.min(0,y0-slope*x0),ty1=Math.min(0,y0-slope*x1)
+  p(black,`M${x0} 0L${x0} ${ty0-4} ${x1} ${ty1-4} ${x1} 0Z`)
+  p('#23323e',`M${x0+4} 0L${x0+4} ${ty0+1} ${x1-4} ${ty1+1} ${x1-4} 0Z`)
+  p('#637778',`M${x0+4} ${ty0+1}L${x1-4} ${ty1+1} ${x1-4} ${ty1+11} ${x0+4} ${ty0+11}Z`)
+  line('#8ea3a0',2.5,x0+4,ty0+2,x1-4,ty1+2)
+  const sp=64,shift=((offset%sp)+sp)%sp
+  for(let gx=-240-shift;gx<270;gx+=sp){
+   if(gx<x0+8||gx>x1-8)continue
+   const sy=y0-slope*gx
+   if(sy<-6)b('#de9e47',gx-3,sy+2,6,4)
+  }
+ }
+ function ladderArt(q){
+  const lx=q.x||0,hw=28,H=q.height||520,stepY=q.rungStep||56
+  const off=((q.offset||0)%stepY+stepY)%stepY
+  for(const sx of [lx-hw,lx+hw]){
+   line(black,11,sx,0,sx,-H)
+   line('#435b66',5,sx,0,sx,-H+2)
+   line('#8ea3a0',1.6,sx-1.5,0,sx-1.5,-H+2)
+  }
+  for(let ry=-off-12;ry>-H+14;ry-=stepY){
+   line(black,10,lx-hw,ry,lx+hw,ry)
+   line('#de9e47',4.2,lx-hw+3,ry,lx+hw-3,ry)
+   line('#ffe4a8',1.5,lx-hw+4,ry-1,lx+hw-4,ry-1)
+  }
+ }
  function stairElev(x,q){
   const {tread,rise,steps,dir}=q
   if(dir>=0)return x<0?0:-Math.min(steps,Math.floor(x/tread)+1)*rise
@@ -337,6 +366,120 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
   exit()
  }
+ function weaponArt(q){
+  const s=q.scale||1,ang=q.angle||0,gx=q.grip.x,gy=q.grip.y
+  if(q.kind==='bow'){
+   const sa=sin(ang),ca=cos(ang)
+   const toW=(lx,ly)=>({x:gx+(lx*ca-ly*sa)*s,y:gy+(lx*sa+ly*ca)*s})
+   const topT=toW(-60,21),botT=toW(60,21),dp=q.drawPt||toW(0,18)
+   line('#f4ebd0',2.2*s,topT.x,topT.y,dp.x,dp.y,botT.x,botT.y)
+   enter(gx,gy,ang,s)
+   p(black,'M-63 23Q-14 -16 0 -10Q14 -16 63 23L56 26Q10 -7 0 2Q-10 -7 -56 26Z')
+   p('#b56e39','M-59 22Q-13 -12 0 -6Q13 -12 59 22L56 24Q10 -9 0 -1Q-10 -9 -56 24Z')
+   p('#ffd89b','M-52 16Q-11 -9 0 -5Q-10 -12 -52 16Z')
+   b('#26323a',-9,-6,18,12)
+   exit()
+   if(!q.fired){
+    const al=96*s,tx=dp.x+al*sa,ty=dp.y-al*ca
+    line(black,5*s,dp.x,dp.y,tx,ty)
+    line('#e3c088',2.2*s,dp.x,dp.y,tx,ty)
+    enter(tx,ty,ang,s);p(black,'M-6 9L0 -8 6 9Z');p('#dce8ed','M-3 7L0 -5 3 7Z');exit()
+   }
+   return
+  }
+  if(q.kind==='grenade'){
+   if(!q.fired){
+    enter(gx,gy,ang,s)
+    ellipse(black,0,0,12,14);ellipse('#3f5b3c',0,0,9,11);ellipse('#769668',-3,-4,3,5)
+    p(black,'M-4 -17H6V-11H-4Z');line('#ffd269',2.4,-4,-14,-9,-8)
+    exit()
+   }
+   return
+  }
+  enter(gx,gy,ang,s)
+  if(q.kind==='sword'){
+   const L=q.length||118,av=q.arc||0
+   if(Math.abs(av)>0.06){
+    c.save();c.globalAlpha*=0.48
+    const dir=av>0?-1:1
+    p('#e94624',`M0 ${-L}Q${dir*38} ${-L*0.65} ${dir*56} ${-L*0.18}Q${dir*28} ${-L*0.60} -2 ${-L*0.92}Z`)
+    p('#fff1c7',`M0 ${-L}Q${dir*26} ${-L*0.72} ${dir*36} ${-L*0.34}Q${dir*16} ${-L*0.68} -1 ${-L*0.95}Z`)
+    c.restore()
+   }
+   p(black,`M-4 26L-4 -8 -11 -8 -11 -14 -4 -14 -3 ${-L+18} 3 ${-L} 6 ${-L+12} 4 -14 11 -14 11 -8 4 -8 4 26Z`)
+   p('#8a3826','M-2 23H2V-8H-2Z')
+   p('#e4a84d','M-9 -10H9V-13H-9Z')
+   p('#dce8ed',`M-2 -14L-1 ${-L+16} 3 ${-L+2} 4 -14Z`)
+   p('#ffffff',`M1 -14L2 ${-L+4} 3 ${-L+2} 2 -14Z`)
+  }else if(q.kind==='knife'){
+   const L=q.length||52
+   p(black,`M-4 15L-4 -4 -8 -4 -8 -9 -3 -9 -3 ${-L+14} 0 ${-L} 4 ${-L+12} 4 -9 8 -9 8 -4 4 -4 4 15Z`)
+   p('#343c44','M-2 13H2V-4H-2Z');p('#d8e6ea',`M-2 -9L0 ${-L+2} 3 -9Z`);p('#ffffff',`M0 -9L0 ${-L+4} 2 -9Z`)
+  }else if(q.kind==='pistol'){
+   p(black,'M-15 11L-15 -34 -3 -34 -3 -6 19 -1 19 10 11 11 9 2 -2 2 -2 11Z')
+   p('#374752','M-13 8V-32H-5V8Z')
+   p('#8ea3ad','M-13 8V-32H-10V8Z')
+   p('#1c252c','M-3 1H16V8H-3Z')
+  }else if(q.kind==='rifle'){
+   const L=q.length||102
+   if(q.bipod){
+    line(black,4.5,-3,-62,21,-70);line('#5a6d77',2,-3,-62,21,-70)
+    line(black,4.5,-3,-58,21,-52);line('#5a6d77',2,-3,-58,21,-52)
+   }
+   p(black,`M-11 54L-11 14 -14 -46 -13 ${-L} -5 ${-L} -4 -46 -1 -28 24 -22 23 -12 3 -12 20 -3 20 8 -2 8 -1 54Z`)
+   p('#30414d',`M-9 50V15L-11 -44H-6V15H-3V50Z`)
+   p('#566d78',`M-10 ${-L+4}H-7V-42H-10Z`)
+   p('#232e36','M-2 0H17V6H-2Z M-2 -25L21 -21 20 -14 -2 -16Z')
+   if(q.scope){
+    p(black,'M-24 6V-44H-12V6Z');p('#455a66','M-22 4V-42H-15V4Z')
+    p('#78dbbd','M-21 -42H-16V-38H-21Z')
+   }
+  }else if(q.kind==='rpg'){
+   p(black,'M-12 68L-15 58 -11 50 -11 -66 -15 -74 -15 -80 5 -80 5 -74 1 -66 1 -36 18 -34 18 -26 1 -26 1 -10 18 -8 18 0 1 0 1 50 5 58 2 68Z')
+   p('#465e40','M-9 63L-9 -76 -1 -76 -1 63Z')
+   p('#8ca282','M-9 63L-9 -76 -6 -76 -6 63Z')
+   p('#d99d4a','M-10 48H0V54H-10Z M-10 -68H0V-62H-10Z')
+   if(!q.fired){
+    p(black,'M-11 -80L-11 -96 -5 -116 1 -96 1 -80Z')
+    p('#384d35','M-9 -82L-9 -95 -5 -111 -1 -95 -1 -82Z')
+   }
+  }
+  exit()
+ }
+ function weaponFx(q){
+  const s=q.scale||1,ang=q.angle||0,sa=sin(ang),ca=cos(ang)
+  if(q.flash>0.05){
+   const d=(q.flashDist||86)*s,fx=q.grip.x+d*sa,fy=q.grip.y-d*ca
+   enter(fx,fy,ang,s*(0.65+0.55*q.flash))
+   p('#ff6b2b','M0 -34L9 -12 28 -22 14 -2 30 12 8 6 0 18 -8 6 -30 12 -14 -2 -28 -22 -9 -12Z')
+   p('#fff4b8','M0 -24L6 -9 18 -14 9 -1 16 7 4 3 0 11 -4 3 -16 7 -9 -1 -18 -14 -6 -9Z')
+   exit()
+   if(q.kind==='rpg'){
+    const bd=72*s,bx=q.grip.x-bd*sa,by=q.grip.y+bd*ca
+    enter(bx,by,ang,s*(0.6+0.6*q.flash))
+    c.save();c.globalAlpha*=0.65
+    ellipse('#d6ded8',-6,18,16,22);ellipse('#ff9e44',-4,8,9,13)
+    c.restore();exit()
+   }
+  }
+  if(q.proj){
+   const pr=q.proj,ps=pr.scale||s
+   enter(pr.x,pr.y,pr.angle||ang,ps)
+   if(pr.kind==='arrow'){
+    p(black,'M-3 46H3V-36L7 -34 0 -52 -7 -34 -3 -36Z')
+    p('#e3c088','M-1.5 44H1.5V-36H-1.5Z')
+    p('#dce8ed','M-4 -36L0 -48 4 -36Z')
+    p('#de9e47','M-4 45L-1 34 1 34 4 45Z')
+   }else if(pr.kind==='grenade'){
+    ellipse(black,0,0,11,13);ellipse('#3f5b3c',0,0,8,10);ellipse('#e94624',0,-9,4,2)
+   }else if(pr.kind==='rocket'){
+    p(black,'M-7 36L-7 6 -10 2 -6 -24 0 -44 6 -24 10 2 7 6 7 36Z')
+    p('#384d35','M-5 6L-4 -23 0 -38 4 -23 5 6Z')
+    p('#ff7a2b','M-5 8H5L2 34 -2 34Z');p('#fff4b8','M-2 8H2L0 26Z')
+   }
+   exit()
+  }
+ }
  function torso(){
   if(m.infected)return infectedTorso()
   enter(m.hip.x,m.hip.y,m.lean)
@@ -413,6 +556,8 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  const z=m.partner
  if(z)draw(c,z,{flip:z.mirror,shadow,layer:'back'})
  if(props&&m.props.stairs)stairsArt(m.props.stairs)
+ if(props&&m.props.ramp)rampArt(m.props.ramp)
+ if(props&&m.props.ladder)ladderArt(m.props.ladder)
  if(props&&m.props.box)platform(m.props.box)
  if(props&&m.props.vault)vaultArt(m.props.vault)
  if(props&&m.props.chair)chairArt(m.props.chair)
@@ -425,7 +570,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   if(m.props.bike)ellipse('#1225302e',62,2,314,10)
   else {
    for(const f of m.leg){
-    const groundY=m.props.stairs?stairElev(f.ankle.x,m.props.stairs):0
+    const groundY=m.props.stairs?stairElev(f.ankle.x,m.props.stairs):(m.props.ramp?m.props.ramp.y0-m.props.ramp.slope*f.ankle.x:0)
     const lift=Math.max(0,groundY-Math.max(f.toe.y,f.heel.y))
     ellipse('#12253028',f.ankle.x,groundY+1,54*fSx/(1+lift/200),4)
    }
@@ -449,7 +594,6 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
   drawLeg(m.leg[1],false)
   if(props&&m.props.bat)bat(m.props.bat)
-  if(props&&m.props.pole)poleArt(m.props.pole)
   drawArm(m.arm[1],false)
   if(props&&m.props.bike){
    scooter(m.props.bike)
@@ -461,7 +605,10 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  if(layer!=='back'){
   if(layer!=='front'||m.id==='grapple'||m.kneel)drawLeg(m.leg[0],true)
+  if(props&&m.props.pole)poleArt(m.props.pole)
+  if(props&&m.props.weapon)weaponArt(m.props.weapon)
   drawArm(m.arm[0],true)
+  if(props&&m.props.weapon)weaponFx(m.props.weapon)
  }
  if(z)draw(c,z,{flip:z.mirror,shadow:false,bones,layer:'front'})
  exit()
