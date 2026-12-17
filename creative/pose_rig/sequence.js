@@ -85,8 +85,52 @@ function sequence(spec,options={}){
   return {...at('idleBreath',u),hip,lean,leg:legs,tilt:mix(A.tilt,D.tilt,w),
    arm:A.arm.map((v,i)=>armMix(hip,lean,i,v,D.arm[i],w))}
  }
+ // Enter the sprint late in stance. A cycle starting at heel strike already
+ // has the other heel up behind the body, which cannot be reached from rest.
+ function launch(A,D,dx,travel,phase,rate,incoming){
+  const walking=incoming>0
+  const support=bearing(A.leg[0]),rear=bearing(A.leg[1])
+  const distance=dx+bearing(D.leg[1])-rear
+  const before=key('run',phase-.001)
+  const swingRate=rate*(travel+(bearing(D.leg[1])-bearing(before.leg[1]))/.001)
+  // Match exit velocity with a monotone curve. A walk carries momentum in.
+  function advance(u,length,v0,v1){
+   const start=min(v0,length*.8),power=max(1.1,(v1-start)/max(1,length-start))
+   return start*u+(length-start)*u**power
+  }
+  return u=>{
+   const move=advance(u,dx,incoming,rate*travel)
+   const run=key('run',max(.15,phase-(dx-move)/travel))
+   const settle=step(0,.22,u),push=step(.22,.95,u),drive=step(.02,.67,u)
+   const lead=locPlanted(support-move,mix(A.leg[0].angle,run.leg[0].angle,settle),F)
+   const release=walking?.14:.30
+   const swing=clamp((u-release)/(1-release))
+   const reach=advance(swing,distance,0,swingRate*(1-release))
+   const roll=mix(A.leg[1].angle,.62,step(.06,release+.23,u))
+   const pitch=mix(roll,run.leg[1].angle,step(.55,.98,u))
+   const free=locPlanted(rear+reach-move,pitch,F)
+   const lift=mix(elevated(A.leg[1]),elevated(run.leg[1]),step(0,.87,swing))
+   const feet=[locFootAt(add(lead.ankle,0,-elevated(A.leg[0])*(1-settle)),lead.angle,F),
+    locFootAt(add(free.ankle,0,-lift),pitch,F)]
+   const dip=sin(PI*step(0,.88,u))**2
+   const base=pt(mix(A.hip.x,run.hip.x,push),mix(A.hip.y,run.hip.y,push)+(walking?9:18)*k*dip)
+   const {hip,legs}=finalizeLocomotionLegs(base,feet,[true,true],[0,0],B,F,P.hipRadius)
+   const lean=mix(A.lean,run.lean,step(0,.74,u))+.11*dip
+   // Load the opposite arm as the rear heel releases, then drive it back.
+   const arm=A.arm.map((v,i)=>{
+    const pump=(i?1:-1)*.25*sin(PI*step(.1,.78,u))**2
+    const target=run.arm[i]
+    const upper=arc(angle(v.shoulder,v.elbow),angle(target.shoulder,target.elbow)+pump,drive)
+    const fore=arc(angle(v.elbow,v.wrist),angle(target.elbow,target.wrist)+pump,drive)
+    return solveArmAngleP3(hip,lean,i,upper,fore,u>.53?'fist':'loose',P,u,'run',0,true)
+   })
+   return {move,m:{...run,hip,lean,leg:legs,arm,tilt:mix(A.tilt,run.tilt,drive)}}
+  }
+ }
  const clips=[]
- let x=0,dir=1,prior=null
+ const wantsLaunch=e=>e?.motion==='run'&&(e.blend??.32)>0&&e.from===undefined&&
+  e.to===undefined&&e.advance===undefined&&e.free===undefined
+ let x=0,dir=1,prior=null,exitSpeed=0
  motions.forEach((e,i)=>{
   const start=e.time,end=motions[i+1]?.time??duration
   const span=end-start,blend=i?min(e.blend??.32,span):0
@@ -95,22 +139,36 @@ function sequence(spec,options={}){
   if(!Object.hasOwn(poses,id)&&!Object.hasOwn(actions,id))throw Error('Unknown motion '+id)
   if((e.from!==undefined||e.to!==undefined)&&(cycles!==1||id==='turn'))throw Error('Use a complete cycle')
   const source=q=>key(id,mix(e.from??0,e.to??1,q))
-  const first=source(0),last=source(1),travel=first.cycleTravel||0
+  const walking=motions[i-1]?.motion==='walk'
+  const autoStart=prior&&wantsLaunch(e)&&(walking||prior.leg.every(l=>elevated(l)<.01))&&
+   bearing(prior.leg[0])>=bearing(prior.leg[1])&&bearing(prior.leg[0])>-80*k
+  const entry=autoStart?.31:0
+  const first=source(entry),last=source(1),travel=first.cycleTravel||0
   if(!Number.isFinite(blend)||blend>=span)throw Error('Leave time for the motion after its blend')
   if(cycles!==1&&(!Number.isInteger(cycles)||!actions[id]?.loop&& !travel))throw Error('Repeat loops only')
-  const free=e.free??(prior&&elevated(prior.leg[0])>1?0:1)
+  const free=autoStart?1:e.free??(prior&&elevated(prior.leg[0])>1?0:1)
   const dx=prior?(e.advance!==undefined?e.advance*k:bearing(prior.leg[1-free])-bearing(first.leg[1-free])):0
   const origin=x,sign=dir,prev=prior
+  const ramp=.12
+  const rampIn=autoStart?0:ramp
+  const rampOut=id==='walk'&&wantsLaunch(motions[i+1])?0:ramp
+  const area=1-(rampIn+rampOut)/2
+  const rate=(cycles-entry)/((span-blend)*area)
+  const startRun=autoStart&&launch(prev,first,dx,travel,entry,blend*rate,blend*exitSpeed)
+  exitSpeed=rampOut?0:travel*rate
   const sampleClip=t=>{
    if(prev&&t<start+blend){
     const f=clamp((t-start)/blend)
+    if(startRun){
+     const {m,move}=startRun(f)
+     return {m,root:origin+sign*move,sign}
+    }
     return {m:bridge(prev,first,f,dx,free),root:origin+sign*dx*step(0,1,f),sign}
    }
    const f=clamp((t-start-blend)/max(.00001,span-blend))
    // Integral of a trapezoidal speed curve, continuous through repeated cycles.
-   const ramp=.12
-   const progress=(f<ramp?f*f/(2*ramp):f>1-ramp?1-ramp-(1-f)**2/(2*ramp):f-ramp/2)/(1-ramp)
-   const q=progress*cycles,n=min(cycles-1,Math.floor(q)),m=source(q-n)
+   const progress=(f<rampIn?f*f/(2*rampIn):f>1-rampOut?area-(1-f)**2/(2*rampOut):f-rampIn/2)/area
+   const q=entry+progress*(cycles-entry),n=min(cycles-1,Math.floor(q)),m=source(q-n)
    // Keep the ball of the supporting shoe at the same world X while turning.
    const pivot=id==='turn'?(1-m.face)*first.leg[0].toe.x:0
    return {m,root:origin+sign*(dx+pivot+n*travel+(m.groundOffset||0)-(first.groundOffset||0)),sign}

@@ -44,6 +44,27 @@ for(const [name,spec] of Object.entries(demos)){
    const before=points(seq.sample(e.time-1e-7)),after=points(seq.sample(e.time))
    after.forEach((v,i)=>check('cut',dist(v,before[i]),.01,[name,profile,e.time,i].join(' ')))
   }
+  // Ground contact alone missed the old kick backwards into a frozen sprint.
+  // Measure in the facing direction, independently of camera and mirroring.
+  const {time,blend}=spec.timeline.find(e=>e.motion==='run')
+  const begin=seq.sample(time)
+  const forward=(frame,point)=>frame.sign*(frame.root-begin.root)+point.x
+  const backFoot=begin.m.leg[1]
+  for(let i=0;i<=100;i++){
+   const frame=seq.sample(time+blend*i/100),{m}=frame
+   const context=name+' '+profile+' launch '+i
+   assert.ok(forward(frame,m.hip)>=begin.m.hip.x-.001,context+' hips reversed')
+   for(const joint of ['ankle','toe'])
+    assert.ok(forward(frame,m.leg[1][joint])>=backFoot[joint].x-.001,context+' rear foot kicked back')
+   // Allow the walking heel to settle, then keep the front toe anchored.
+   if(i>=22)assert.ok(Math.abs(m.leg[0].toe.y)<.001,context+' support lost')
+  }
+  const finish=seq.sample(time+blend),{leg,hip,bones}=finish.m
+  assert.ok(leg[1].knee.x-hip.x> .5*bones.thigh,'missing knee drive')
+  assert.ok(forward(finish,hip)-begin.m.hip.x> .6*bones.thigh,'no forward push')
+  const edge=time+blend
+  const left=points(seq.sample(edge-1e-7)),right=points(finish)
+  left.forEach((v,i)=>check('cut',dist(v,right[i]),.01,name+' '+profile+' launch end'))
   const first=seq.sample(.85)
   seq.sample(spec.duration)
   assert.deepEqual(seq.sample(.85),first)
