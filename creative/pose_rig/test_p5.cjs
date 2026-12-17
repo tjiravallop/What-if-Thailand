@@ -61,10 +61,24 @@ try{
    assert.deepEqual(m.ear,originalEar)
    if(!offsets[head])assert.equal(displayed,m)
    else{
-    const distance=Math.hypot(displayed.ear.x-m.neck.x,displayed.ear.y-m.neck.y)
+    const dx=displayed.ear.x-m.neck.x,dy=displayed.ear.y-m.neck.y
+    const distance=dx*Math.sin(m.tilt)-dy*Math.cos(m.tilt)
+    const back=-dx*Math.cos(m.tilt)-dy*Math.sin(m.tilt)
+    assert.ok(head==='T13'?back>=8-1e-6&&back<=12+1e-6:Math.abs(back)<1e-6)
     assert.ok(Math.abs(distance-(m.bones.neck-offsets[head]))<1e-6,head+' / '+outfit)
     assert.equal(displayed.leg,m.leg)
     assert.equal(displayed.arm,m.arm)
+   }
+  }
+ }
+ for(const {outfit} of W.pairs.filter(p=>p.head==='T13')){
+  const actor=W.bind(outfit,'T13')
+  const pose=actor.sample('idleBreath',0)
+  for(const [lean,shift] of [[0,12],[.06,12],[.15,10],[.24,8],[.4,8]]){
+   for(const look of [-1,0,1]){
+    actor.draw(null,{...pose,lean,look},'worry')
+    const dx=pose.ear.x-displayed.ear.x,dy=pose.ear.y-displayed.ear.y
+    assert.ok(Math.abs(dx*Math.cos(pose.tilt)+dy*Math.sin(pose.tilt)-shift*look)<1e-6)
    }
   }
  }

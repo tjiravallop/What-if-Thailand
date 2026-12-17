@@ -32,7 +32,17 @@
   const drop=neckFit[head]
   if(!drop)return m
   const amount=drop/m.profileSpec.bones.neck
-  return {...m,ear:{x:m.ear.x+(m.neck.x-m.ear.x)*amount,y:m.ear.y+(m.neck.y-m.ear.y)*amount}}
+  const ear={x:m.ear.x+(m.neck.x-m.ear.x)*amount,y:m.ear.y+(m.neck.y-m.ear.y)*amount}
+  if(head==='T13'){
+   // Shift along the portrait's local horizontal before projection and mirroring.
+   // Ease the correction from 12 to 8 as the torso pitches into a sprint.
+   const lean=Math.max(0,Math.min(1,(m.lean-.06)/.18))
+   const back=12-4*lean*lean*(3-2*lean)
+   const direction=(m.look??1)*(m.face<0?-1:1)
+   ear.x-=back*direction*Math.cos(m.tilt)
+   ear.y-=back*direction*Math.sin(m.tilt)
+  }
+  return {...m,ear}
  }
  const skin={near:'#ffa74c',sh:'#c8632e',far:'#c47435'}
  const skins={
