@@ -4,7 +4,7 @@
 const atlas=typeof Image==='undefined'?null:new Image()
 if(atlas)atlas.src='data:image/png;base64,@atlas'
 const ready=Promise.all([atlas?atlas.decode():Promise.resolve(),castReady])
-function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all',character='hero',variant='A',expression='auto'}={}){
+function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all',character='hero',variant='A',expression='auto',wardrobe=null}={}){
  const black='#111323',paper='#fff0c3',rim='#14b5b2',gold='#ffa33e',warm='#fa571c'
  const {sin,cos,atan2,PI,hypot}=Math
  function enter(x=0,y=0,a=0,k=1,h=k){c.save();c.translate(x,y);c.rotate(a);c.scale(k,h)}
@@ -690,7 +690,9 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
  }
  const isZCast=typeof character==='string'&&/^Z0[1-5]$/.test(character)
- const skin=isZCast
+ const skin=wardrobe
+  ?createCastRenderer(c,m,{charId:wardrobe.id,wardrobe,infectedCast:wardrobe.zombie,helmet:false},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
+  :isZCast
   ?createCastRenderer(c,m,{charId:character.slice(1),variant:'A',expression:'neutral',helmet:false,infectedCast:true},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})
   :(character&&character!=='hero'&&character!=='zbase'&&(!m.infected||P?.id==='R08')
    ?createCastRenderer(c,m,{charId:character,variant,expression,helmet},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step})

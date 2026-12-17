@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 · คลังตัวละคร P5</title>
+<style>
+@font-face{font-family:thai;src:url('../phase_05/f3_v3/art/Thai.ttf')}
+*{box-sizing:border-box}body{font:16px/1.45 thai,system-ui;background:#0a171d;color:#faefd6;margin:0}
+main{max-width:1190px;padding:18px;margin:auto}header,nav,.line,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #294049}b,small{color:#74dcca}small{letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:22px}p{color:#afc4c5;font-size:14px}
+select,button{border-radius:7px;padding:8px 12px;border:1px solid #324851;color:inherit;background:#15282f;cursor:pointer;font:inherit;max-width:100%}
+button:hover,select:focus{border-color:#76dfca}button.on{border-color:#86e3ce;background:#204940;color:#a6ffea}
+#toggle,#png{background:#ff9355;color:#111a21;font-weight:bold}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.stage{position:relative;background:radial-gradient(ellipse at 48% 40%,#b2c0bc,#718889);border-radius:13px;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(#27353d1a 1px,transparent 1px),linear-gradient(90deg,#27353d1a 1px,transparent 1px);background-size:9.09% 9.09%}
+.stage canvas{width:100%;display:block;position:relative}
+#stamp{position:absolute;left:12px;top:12px;color:#fcf1d9;background:#0b2029;padding:4px 10px;border-radius:6px;font:14px monospace}
+#time{margin-left:auto;font:14px monospace;color:#84e6d3}
+input{accent-color:#79dfc7}input[type=range]{width:100%;margin:14px 0 8px}
+.line{margin:12px 0}.row{margin:10px 0;display:grid;grid-template-columns:1.5fr 1fr}
+label{font-size:14px;color:#b7cfd0}select{display:block;width:100%;color:#fff5da;font-size:16px}
+#faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 12px}
+#faces button{font-size:13px;padding:4px 1px}
+#faces canvas{display:block;width:100%;max-width:81px;margin:auto}
+#faces[hidden]{display:none}footer{margin-top:14px;padding:12px 0;border-top:1px solid #25424c}
+#library{display:grid;grid-template-columns:repeat(auto-fit,minmax(79px,1fr));gap:6px;margin:10px 0}
+#library canvas{width:100%;display:block}#library button{padding:3px;background:#829699;color:#0e202b;font-weight:bold}
+#library button.on{box-shadow:inset 0 0 0 3px #ff9355;background:#dec59d}
+#note{margin:7px 0;color:#f4c486}
+@media(max-width:740px){article{display:block}main{padding:10px}header{padding-bottom:9px}header small{display:none}h1{font-size:20px}.stage{max-width:40vh;margin:auto}button,select{font-size:14px;padding:6px}article{margin-top:10px}#faces button{font-size:11px}h2{font-size:18px}#library{grid-template-columns:repeat(5,1fr)}.line{gap:6px;margin:7px 0}}
+</style>
+<main>
+<header><div><small>WHAT IF THAILAND　 /　 F3 STUDIO</small><h1>คลังตัวละคร　P5</h1></div><nav><button id="city">คนเมือง · 30</button><button id="trip">เดินทาง · 20</button><button id="infected">ซอมบี้ · 30</button></nav></header>
+<article>
+<section>
+<div class="stage"><canvas width="1220" height="1220" id="actor"></canvas><span id="stamp">กำลังโหลด…</span></div>
+<input id="scrub" type="range" min="0" max="1" step=".0001" value="0" aria-label="ตำแหน่งในท่า">
+<div class="line"><button id="toggle">เล่น</button><button id="prev">−1 เฟรม</button><button id="next">+1 เฟรม</button><span id="time"></span></div>
+</section>
+<section>
+<h2 id="name"></h2><p id="meta"></p>
+<div class="row"><label>ชุด<select id="suit"></select></label><label>หัวที่ใช้ร่วมกันได้<select id="head"></select></label></div>
+<div class="row"><label>การเคลื่อนไหว<select id="action"></select></label><label>ความเร็ว<select id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></label></div>
+<div class="line"><label><input type="checkbox" id="flip"> กลับด้าน</label><label><input type="checkbox" id="bones"> โครง</label><label><input type="checkbox" id="zoom"> ระยะใกล้</label></div>
+<div id="faces"></div><p id="note"></p>
+<div class="line"><button id="png">บันทึก PNG โปร่งใส</button><button id="recipe">บันทึก JSON</button></div>
+<p>ไฟล์ภาพไม่มีเส้นกริด ข้อมูล JSON เก็บรหัสชุด หัว สีหน้า ท่า และจังหวะปัจจุบัน</p>
+</section>
+</article>
+<footer><b>เลือกชุดจากภาพ</b><div id="library"></div></footer>
+</main>
+<script src="output/f3-rig.js"></script>
+<script src="output/f3-wardrobe.js"></script>
+<script>
+const R=F3Rig,W=F3Wardrobe,$=id=>document.getElementById(id)
+const fall=/*TIMELINE*/.fall
+const faceName=id=>R.castExpressions.find(e=>e.id===id).label
+let group,actor,face='worry',phase=0,playing=false,last,sequence
+function options(el,rows){el.replaceChildren(...rows.map(([id,label])=>new Option(label,id)))}
+function sec(){
+ const id=$('action').value
+ return id==='fall'?fall.duration:(actor.zombie?R.zombieActions:R.actions)[id].seconds
+}
+function sample(){
+ if($('action').value==='fall')return sequence.sample(phase*fall.duration).m
+ return actor.sample($('action').value,phase)
+}
+function paint(clean=false){
+ const cv=$('actor'),g=cv.getContext('2d'),m=sample(),flip=$('flip').checked
+ g.clearRect(0,0,cv.width,cv.height)
+ const detail=$('zoom').checked,d=flip?-1:1
+ const scale=detail?4.6:1.96
+ const x=610-d*scale*(detail?m.ear.x:m.hip.x*.68)*(m.face??1)
+ const y=detail?344-m.ear.y*scale:1110
+ actor.draw(g,m,face,{x,y,scale,flip,shadow:!clean,bones:!clean&&$('bones').checked})
+ $('scrub').value=phase
+ $('time').textContent=(phase*sec()).toFixed(2)+' / '+sec().toFixed(2)+' s'
+ $('stamp').textContent=actor.outfit+'  /  '+actor.head+'  ·  '+actor.options.profile
+}
+function refresh(){
+ actor=W.bind($('suit').value,$('head').value)
+ const o=W.outfits.find(v=>v.id===actor.outfit)
+ sequence=actor.zombie?null:R.sequence(fall,actor.options)
+ $('name').textContent=o.id+'　'+o.label
+ $('meta').textContent=actor.zombie?'ติดเชื้อ · สัดส่วนต้นแบบ '+o.profile+' · 18 ท่า':R.profiles[o.profile].name+' · '+$('head').length+' หัว · 9 สีหน้า'
+ $('note').textContent=actor.zombie?'ใช้ใบหน้าติดเชื้อประจำชุดเท่านั้น':$('action').value==='fall'?'ลำดับ P4 แสดงในตำแหน่งคงที่ ใช้สีหน้าที่เลือกตลอดคลิป':'เลือกสีหน้าเพื่อทดสอบกับท่าเดิมได้ทันที'
+ $('faces').hidden=actor.zombie
+ $('faces').replaceChildren()
+ if(!actor.zombie)for(const id of W.expressions){
+  const b=document.createElement('button'),cv=document.createElement('canvas')
+  cv.width=cv.height=142
+  const m=actor.sample('idleBreath',0)
+  actor.draw(cv.getContext('2d'),m,id,{x:60-1.27*m.ear.x,y:82-1.27*m.ear.y,scale:1.27,shadow:false})
+  b.append(cv,faceName(id));b.classList.toggle('on',face===id)
+  b.onclick=()=>{face=id;for(const q of $('faces').children)q.classList.toggle('on',b===q);paint()}
+  $('faces').append(b)
+ }
+ for(const b of $('library').children)b.classList.toggle('on',b.value===o.id)
+ paint()
+}
+function choose(){
+ const id=$('suit').value
+ const choices=(group==='infected'?W.undead:W.pairs).filter(v=>v.outfit===id)
+ options($('head'),choices.map(v=>[v.head,v.head]))
+ if(group==='trip')$('head').value='T'+id.slice(1)
+ refresh()
+}
+function setGroup(next){
+ group=next;phase=0;play(false)
+ const z=group==='infected'
+ face=z?'infected':'worry'
+ for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.id===group)
+ const suits=W.outfits.filter(o=>o.id.startsWith('W')===(group==='trip'))
+ options($('suit'),suits.map(o=>[o.id,o.id+' · '+o.label]))
+ const list=z?Object.keys(R.zombieActions):['idleBreath','walk','run','turn','waveCall','getUp','fall']
+ options($('action'),list.map(id=>[id,id==='fall'?'P4 · ถอย วิ่ง ล้ม ลุก':(z?R.zombieActions:R.actions)[id].label.split(' (')[0]]))
+ $('action').value=z?'zWalkDrag':'walk'
+ $('library').replaceChildren()
+ for(const o of suits){
+  const b=document.createElement('button'),cv=document.createElement('canvas')
+  b.value=o.id;b.onclick=()=>{$('suit').value=o.id;choose()}
+  cv.width=122;cv.height=268
+  const a=W.bind(o.id,z?'Z'+o.id:group==='trip'?'T'+o.id.slice(1):o.id+'A')
+  a.draw(cv.getContext('2d'),a.sample(z?'zIdleHunch':'idleBreath',0),face,{x:z?34:58,y:258,scale:z?.44:.5})
+  b.append(cv,z?a.head:o.id);$('library').append(b)
+ }
+ choose()
+}
+function play(on){playing=on;last=performance.now();$('toggle').textContent=on?'พัก':'เล่น'}
+function tick(now){
+ if(playing){
+  phase=(phase+Math.min(.1,Math.max(0,now-last)/1000)*Number($('speed').value)/sec())%1
+  paint()
+ }
+ last=now;requestAnimationFrame(tick)
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>setGroup(b.id)
+$('suit').onchange=choose;$('head').onchange=refresh
+$('action').onchange=()=>{phase=0;refresh()}
+$('toggle').onclick=()=>play(!playing)
+$('scrub').oninput=e=>{play(false);phase=+e.target.value;paint()}
+for(const id of ['flip','zoom','bones'])$(id).onchange=()=>paint()
+for(const id of ['prev','next'])$(id).onclick=()=>{play(false);phase=Math.min(1,Math.max(0,phase+(id==='prev'?-1:1)/(24*sec())));paint()}
+function save(data,ext){
+ const a=document.createElement('a');a.href=URL.createObjectURL(data)
+ a.download='F3_'+actor.outfit+'_'+actor.head+'_'+face+'_'+$('action').value+'.'+ext;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('png').onclick=()=>{paint(true);$('actor').toBlob(b=>save(b,'png'));paint()}
+$('recipe').onclick=()=>save(new Blob([JSON.stringify({outfit:actor.outfit,head:actor.head,expression:face,motion:$('action').value,phase,flip:$('flip').checked,zoom:$('zoom').checked},null,2)],{type:'application/json'}),'json')
+window.ready=W.ready.then(()=>{setGroup('city');requestAnimationFrame(tick);return true})
+</script></html>

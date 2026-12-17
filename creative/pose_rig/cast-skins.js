@@ -143,7 +143,8 @@ function getRimBuffers(w,h){
 
 function createCastRenderer(ctx,m,opts,helpers){
  const {charId,variant='A',expression='auto',helmet=true,infectedCast=false}=opts
- const spec=characters[charId]
+ const wardrobe=opts.wardrobe
+ const spec=wardrobe?.spec||characters[charId]
  if(!spec||charId==='hero')return null
  const {black,paper,rim,enter,exit,p,ellipse,line,from,fingers}=helpers
  const {sin,cos,atan2,hypot,PI}=Math
@@ -205,6 +206,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  // - 04: bare-knee exterior ink + borderless skin blend + white ribbed sock -> black school shoe on top
  // - 02 / 05: shoe first -> thigh -> shin (trouser cuff drapes cleanly over sneaker collar / boot shaft!)
  function legOn(g,l,near){
+  if(wardrobe?.custom)return wardrobe.leg(g,m,l,near,sk)
   const suf=near?'_near':'_far'
   const skin=near?sk.near:sk.far
   if(charId==='04'){
@@ -260,6 +262,7 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  // Articulated arm: seamless bare elbow blend for 02/03/04/05, rolled cuff covering elbow for 01, borderless wrist join!
  function armOn(g,l,near,useRealFingers){
+  if(wardrobe?.custom){wardrobe.arm(g,m,l,near,sk);handOn(g,l,near,useRealFingers);return}
   const suf=near?'_near':'_far'
   const skin=near?sk.near:sk.far
   const er=(spec.elbowR||0)*wRel
@@ -301,6 +304,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  }
 
  function pelvisOn(g){
+  if(wardrobe?.custom)return wardrobe.pelvis(g,m)
   const r=bodyRects[charId+'_pelvis']
   if(!bAtlas?.naturalWidth||!r)return
   const ps=r.scale*pelvRel
@@ -314,6 +318,7 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  function torsoBodyOn(g){
   neckOn(g)
+  if(wardrobe?.custom)return wardrobe.torso(g,m)
   const r=bodyRects[charId+'_torso']
   if(!bAtlas?.naturalWidth||!r)return
   g.save()
@@ -328,6 +333,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  }
 
  function headOn(g,withDecor){
+  if(wardrobe?.head)return wardrobe.head(g,m)
   const expr=pickExpr()
   const key=charId+variant+'_'+expr
   const hAtlas=infectedCast?zombieAtlas:castAtlas
