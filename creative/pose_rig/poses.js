@@ -30,6 +30,7 @@
  const movement={}
  // @motion
  // @locomotion
+ // @extraMotions
  const actions=Object.freeze({
   ...movement,
   faceDown:{label:'ล้มคว่ำหน้า',seconds:1.42,center:205},
@@ -150,6 +151,7 @@
  function sampleBase(id,u,options={}){
   const t=actions[id].seconds*u,w=2*PI*u
   if(isLocomotion(id))return sampleLocomotion(id,u,profiles.R01,options,false)
+  if(isExtraMotion(id))return sampleExtraMotion(id,u,profiles.R01,options,false)
   if(Object.hasOwn(movement,id))return motion(id,u)
   const C=(...a)=>curve(u,...a)
   const leg=[],arm=[],feet=[],props={}

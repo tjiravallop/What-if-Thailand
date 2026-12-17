@@ -245,6 +245,16 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   b(black,w-51,24,34,10)
   exit()
  }
+ function vaultArt(q){
+  const {x,width:w,height:h}=q
+  enter(x-w*0.5,-h)
+  b(black,0,0,w,h)
+  b('#41535a',4,4,w-8,h-8)
+  b('#5f757c',6,6,w-12,8)
+  b('#e49b39',6,14,w-12,7)
+  b('#28363d',8,23,w-16,Math.max(4,h-27))
+  exit()
+ }
  function stairElev(x,q){
   const {tread,rise,steps,dir}=q
   if(dir>=0)return x<0?0:-Math.min(steps,Math.floor(x/tread)+1)*rise
@@ -309,6 +319,22 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   p('#cb8049','M-6 29L-3 21 -4 -53 -10 -150 -10 -180 -5 -186 5 -186 10 -180 10 -150 4 -53 3 21 6 29Z')
   p('#ffe19a','M-7 -148L-7 -179 -3 -183 3 -183 -2 -174 -2 -71Z')
   b('#b03721',-10,-153,20,7);b('#eead57',-10,-145,20,4)
+  exit()
+ }
+ function poleArt(q){
+  const L=q.length||190,tail=44,head=L-tail
+  enter(q.grip.x,q.grip.y,q.angle)
+  p(black,`M-6 ${tail}L-6 ${-head} 6 ${-head} 6 ${tail}Z`)
+  p('#8c5f3b',`M-3 ${tail-2}L-3 ${-head+2} 3 ${-head+2} 3 ${tail-2}Z`)
+  if(q.tip==='spear'){
+   p(black,`M-8 ${-head+8}L0 ${-head-30} 8 ${-head+8}Z`)
+   p('#d8e6ea',`M-5 ${-head+6}L0 ${-head-24} 5 ${-head+6}Z`)
+   p('#ffffff',`M-2 ${-head+4}L0 ${-head-20} 1 ${-head+4}Z`)
+  }else{
+   p(black,`M-9 ${-head+24}L-6 ${-head-22} 14 ${-head-16} 9 ${-head+24}Z`)
+   p('#cfdbe0',`M-6 ${-head+21}L-3 ${-head-17} 10 ${-head-13} 6 ${-head+21}Z`)
+   p('#ffffff',`M2 ${-head+19}L7 ${-head-12} 10 ${-head-13} 6 ${-head+21}Z`)
+  }
   exit()
  }
  function torso(){
@@ -388,6 +414,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  if(z)draw(c,z,{flip:z.mirror,shadow,layer:'back'})
  if(props&&m.props.stairs)stairsArt(m.props.stairs)
  if(props&&m.props.box)platform(m.props.box)
+ if(props&&m.props.vault)vaultArt(m.props.vault)
  if(props&&m.props.chair)chairArt(m.props.chair)
  const turning=m.face!==undefined
  if(turning){
@@ -422,6 +449,7 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
   }
   drawLeg(m.leg[1],false)
   if(props&&m.props.bat)bat(m.props.bat)
+  if(props&&m.props.pole)poleArt(m.props.pole)
   drawArm(m.arm[1],false)
   if(props&&m.props.bike){
    scooter(m.props.bike)

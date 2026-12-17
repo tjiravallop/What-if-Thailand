@@ -122,10 +122,13 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  function pickExpr(){
   if(expression&&expression!=='auto')return expression
-  if(m.shock>0.35)return 'shock'
-  if(m.partner&&m.fall>0.08&&!m.closed)return 'fear'
+  if(m.shock>0.35||(m.id==='hurtStagger'&&m.u<0.55))return 'shock'
+  if((m.partner&&m.fall>0.08&&!m.closed)||m.id==='runPanic')return 'fear'
   if(['kick','knee','batter','roll','land','brake'].includes(m.id)&&m.u>0.24&&m.u<0.82)return 'strain'
-  if(m.id==='guard'&&m.u>0.25&&m.u<0.85)return 'anger'
+  if(['pushForce','pantExhaust','walkHeavy','vaultOver','getUp','slideDash'].includes(m.id)&&(m.id==='pantExhaust'||(m.u>0.12&&m.u<0.85)))return 'strain'
+  if(['guard','martialStance','punchCombo','uppercut','roundKick','lowSweep','flyKick','flyKnee','heavyCleave','spearThrust','spearThrow'].includes(m.id)&&(m.id==='martialStance'||(m.u>0.18&&m.u<0.85)))return 'anger'
+  if(['stealthWalk','crawlLow','walkSlow'].includes(m.id))return 'worry'
+  if(m.id==='waveCall')return 'happy'
   return 'neutral'
  }
 
