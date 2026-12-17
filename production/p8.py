@@ -32,7 +32,7 @@ from production.lib.manifest import load_and_validate_manifest
 from production.lib.overlay import render_overlay_segments, write_srt
 from production.lib.qc import run_master_qc
 from production.post_qc import review
-from production.lib.utils import EXPORTS_DIR, RENDER_CACHE_DIR, REPO_ROOT, git_info, sha256_file
+from production.lib.utils import EXPORTS_DIR, RENDER_CACHE_DIR, REPO_ROOT, find_chromium, git_info, sha256_file
 from production.producers.custom_html import render_custom_html_shot
 from production.producers.f3_rig import render_f3_rig_shot
 from production.producers.media_asset import render_media_asset_shot
@@ -143,7 +143,7 @@ def _assemble_master_video(
     if codec == "ffv1":
         filter_lines.append("[0:v]format=gbrp[v0]")
     else:
-        filter_lines.append("[0:v]scale=in_color_matrix=bt709:out_color_matrix=rgb:in_range=tv:out_range=full,format=gbrp[v0]")
+        filter_lines.append("[0:v]scale=in_color_matrix=bt709:in_range=tv:out_range=full,format=gbrp[v0]")
 
     seg_labels: list[str] = []
     for idx, seg in enumerate(overlay_segments):
@@ -190,7 +190,7 @@ def _assemble_master_video(
 
     # Final single RGB -> actual BT.709 TV range YUV420P conversion
     filter_lines.append(
-        f"[{cur}]scale=in_color_matrix=rgb:out_color_matrix=bt709:in_range=full:out_range=tv,format=yuv420p[vout]"
+        f"[{cur}]scale=out_color_matrix=bt709:in_range=full:out_range=tv,format=yuv420p[vout]"
     )
 
     fc_script = work_dir / "master_filter.txt"
@@ -379,7 +379,7 @@ def build_episode(
                 from playwright.sync_api import sync_playwright
 
                 pw = sync_playwright().start()
-                browser = pw.chromium.launch(headless=True)
+                browser = pw.chromium.launch(headless=True, executable_path=find_chromium(), args=['--disable-gpu'])
 
             # 1. Produce / reuse shots
             for item in plan:

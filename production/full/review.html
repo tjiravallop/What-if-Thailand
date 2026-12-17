@@ -1,0 +1,52 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • P8 / ตรวจฉาก</title><!--FONT-->
+<style>
+*{box-sizing:border-box}body{background:#101619;color:#e6e7df;font:15px F3,sans-serif;margin:0;line-height:1.5}
+main{margin:auto;max-width:1370px;min-height:100svh;display:grid;grid-template-columns:240px minmax(280px,1fr) 355px;gap:30px;align-items:center;padding:24px}
+small,.num{font:600 12px monospace;letter-spacing:.08em;color:#77d8ca}h1{font-size:28px;letter-spacing:-.5px;margin:9px 0}h2{font-size:22px;margin:8px 0}
+p{margin:8px 0;color:#b4bfc1}button,select,textarea,input{font:inherit;color:inherit;accent-color:#f7b64e}
+button,select,textarea{background:#1c282d;border:1px solid #36464c;border-radius:7px;padding:8px 11px;cursor:pointer}button:hover,button:focus-visible{border-color:#f7b64e}
+button[aria-pressed=true],#play,.primary{background:#ffc264;color:#101619;border-color:transparent}button[aria-pressed=true] span{color:#26363d}
+nav{display:grid;gap:6px;margin:18px 0}nav button{display:flex;align-items:center;text-align:left;gap:10px;min-height:53px;font-size:14px}
+nav i{margin-left:auto;font:600 14px monospace}
+section{min-width:0}.line{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
+.stage{position:relative;width:min(100%,39svh);margin:auto;box-shadow:0 16px 40px #04070b}
+canvas{display:block;width:100%;cursor:crosshair;touch-action:manipulation}
+#pin{pointer-events:none;display:none;position:absolute;width:21px;height:21px;border:3px solid #fff;border-radius:50%;transform:translate(-50%,-50%);background:#eb6326;box-shadow:0 0 0 2px #122}
+#caption{position:absolute;bottom:15%;width:88%;left:6%;pointer-events:none;text-align:center;font-size:clamp(14px,2.1vh,21px);text-shadow:0 1px 3px black;background:#081420c9;padding:6px}
+#scrub{width:100%;margin:10px 0}article{margin-top:14px;border-top:1px solid #314045;padding-top:14px}
+#play{min-width:88px}textarea{display:block;resize:vertical;width:100%;margin:9px 0;cursor:text}
+#notes{max-height:125px;overflow:auto}#notes button{display:block;text-align:left;max-width:100%;overflow-wrap:anywhere;margin:4px 0}
+#status,#warn{color:#ffc264;font-size:13px}#output button{font-size:13px;padding:8px}#meta{font:13px monospace;color:#71d6ca}
+#info{font-size:13px}.ticks{display:flex;gap:4px} .ticks button{flex:1;padding:5px 2px;font-size:13px}
+@media(max-width:1040px){main{grid-template-columns:1fr 1fr;padding:16px;gap:16px}main>section:first-child{grid-column:1/-1}nav{grid-template-columns:repeat(8,1fr);margin:5px 0}nav button{min-height:32px;justify-content:center;padding:6px 0}nav i{margin:0}
+nav b,.desktop{display:none}h1{font-size:20px;margin:4px 0}}
+@media(max-width:700px){main{display:block;padding:12px}.stage{width:min(77vw,26svh);margin:12px auto}button,select{padding:7px}nav{gap:3px;grid-template-columns:repeat(8,minmax(0,1fr))}nav button{gap:1px;min-width:0}nav i{font-size:11px}.num{font-size:11px}section:last-child{margin:14px 0}#caption{font-size:13px}}
+#caption.accessible{height:1px;width:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.stage{container-type:inline-size}
+#caption:not(.accessible){bottom:12%;font-size:4.1cqw;padding:1.2cqw}
+</style>
+<main>
+<section><small>F3　 /　 P8 FULL　 ·　 01</small><h1>ตรวจการจัดฉาก</h1>
+<p class="desktop">ชุดทดลอง • 8 ช็อต / 48 วินาที</p><nav></nav>
+<p class="desktop">แตะภาพเพื่อปักจุดที่ต้องแก้<br>ใช้ ← → เพื่อเลื่อนทีละเฟรม</p>
+<div class="line"><button id="all">ผ่านทั้งชุด</button><span id="count"></span></div></section>
+<section>
+<div class="stage"><!--STAGE--><span id="pin"></span><div id="caption"></div></div>
+<div class="line" style="margin-top:14px"><small id="clock"></small><label><input type="checkbox" id="cc"> ซับทดลอง</label></div>
+<input id="scrub" aria-label="เฟรม" type="range" min="0" max="143" value="0">
+<div class="line"><button id="prev">−1</button><button id="play">▶ เล่น</button><button id="next">+1</button>
+<select id="rate" aria-label="ความเร็ว"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select></div></section>
+<section>
+<small id="meta"></small><h2 id="title"></h2><p id="line"></p><p id="info"></p><p id="warn"></p>
+<article><div class="line"><b>ผลตรวจช็อตนี้</b><span id="mark"></span></div>
+<div class="ticks"><button>ผ่าน</button><button>ผ่านติดคอมเมนต์</button><button>แก้ไข</button></div>
+<textarea id="note" rows="2" placeholder="ระบุจุดแก้ที่เฟรมนี้"></textarea>
+<div class="line"><button id="add">บันทึกคอมเมนต์</button><button id="clear">ล้างหมุด</button></div>
+<div id="notes"></div></article>
+<article id="output"><div class="line"><button id="save" class="primary">ส่งออก JSON</button><button id="copy">คัดลอก</button><button id="load">นำเข้า JSON</button></div>
+<input type="file" id="file" accept=".json" hidden><p id="status" role="status">ร่างภาพ • ไม่มีเสียงในรอบนี้</p></article>
+</section></main>
+<!--ENGINE-->
+<script src="review.js"></script>
+</html>

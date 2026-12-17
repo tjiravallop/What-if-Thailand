@@ -41,7 +41,9 @@ def sha256_json(obj: Any) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def git_info(baseline_ref: str = "2763fd1") -> dict[str, Any]:
+# The merged work tree includes the approved P6 V2. Keep the earlier P5
+# comparison visible in reports so the baseline change is auditable.
+def git_info(baseline_ref: str = "429c3ebaf00658ede7ed9a25655ba7568cdc7071") -> dict[str, Any]:
     def _run(*args: str) -> str:
         try:
             return subprocess.check_output(["git", *args], cwd=REPO_ROOT, stderr=subprocess.DEVNULL).decode().strip()
@@ -52,6 +54,7 @@ def git_info(baseline_ref: str = "2763fd1") -> dict[str, Any]:
     branch = _run("branch", "--show-current")
     dirty = [ln for ln in _run("status", "--short").splitlines() if ln.strip()]
     core_paths = ["creative/pose_rig/", "creative/phase_05/", "creative/environments/"]
+    valid_ref = bool(_run("rev-parse", "--verify", baseline_ref + "^{commit}"))
     diff_core = [
         ln for ln in _run("diff", "--name-only", baseline_ref, "--", *core_paths).splitlines() if ln.strip()
     ]
@@ -60,7 +63,9 @@ def git_info(baseline_ref: str = "2763fd1") -> dict[str, Any]:
         "branch": branch or "unknown",
         "dirty_count": len(dirty),
         "baseline_ref": baseline_ref,
-        "core_engine_touched": bool(diff_core),
+        "core_engine_touched": not valid_ref or bool(diff_core),
+        "baseline_available": valid_ref,
+        "changes_since_2763fd1": _run("diff","--name-only","2763fd1","--",*core_paths).splitlines(),
         "core_engine_diff_files": diff_core,
     }
 
@@ -119,7 +124,7 @@ def intermediate_ffmpeg_args(codec: str, fps: int, width: int, height: int) -> l
         return [
             "-an",
             "-vf",
-            f"scale={width}:{height}:flags=lanczos:in_color_matrix=rgb:out_color_matrix=bt709:in_range=full:out_range=tv,fps={fps},format=yuv444p",
+            f"scale={width}:{height}:flags=lanczos:out_color_matrix=bt709:in_range=full:out_range=tv,fps={fps},format=yuv444p",
             "-c:v", "libx264",
             "-profile:v", "high444",
             "-crf", "12",
@@ -135,7 +140,7 @@ def intermediate_ffmpeg_args(codec: str, fps: int, width: int, height: int) -> l
         return [
             "-an",
             "-vf",
-            f"scale={width}:{height}:flags=lanczos:in_color_matrix=rgb:out_color_matrix=bt709:in_range=full:out_range=tv,fps={fps},format=yuv420p",
+            f"scale={width}:{height}:flags=lanczos:out_color_matrix=bt709:in_range=full:out_range=tv,fps={fps},format=yuv420p",
             "-c:v", "libx264",
             "-profile:v", "high",
             "-crf", "14",

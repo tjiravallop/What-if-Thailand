@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -52,7 +53,9 @@ def collect_shot_dependencies(shot: dict[str, Any], manifest: dict[str, Any]) ->
             deps[f"engine:{fname}"] = sha256_file(fp) if fp.exists() else "MISSING"
         scene = params.get("scene", {})
         if isinstance(scene, dict):
-            for layer_key in ("far", "mid", "near", "image"):
+            if scene.get("library"):
+                deps["camera"] = sha256_file(REPO_ROOT / "production/full/camera.js")
+            for layer_key in ("far", "mid", "near", "image", "extra", "pole"):
                 if scene.get(layer_key):
                     lp = resolve_path(scene[layer_key], base_dir)
                     deps[f"scene:{layer_key}"] = sha256_file(lp) if lp.exists() else "MISSING"
@@ -147,7 +150,9 @@ def check_cache_hit(
         return False, media_path, meta_path, None
     try:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        if meta.get("cache_key") != cache_key:
+        if (meta.get("cache_key") != cache_key or meta.get("codec") != codec
+                or meta.get("shot_id") != shot["shot_id"]
+                or meta.get("size_bytes") != media_path.stat().st_size):
             return False, media_path, meta_path, None
         if meta.get("sha256") != sha256_file(media_path):
             return False, media_path, meta_path, None
@@ -159,6 +164,8 @@ def check_cache_hit(
         if len(vstreams) != 1 or len(astreams) != 0:
             return False, media_path, meta_path, None
         vs = vstreams[0]
+        if Fraction(vs["avg_frame_rate"]) != fps or Fraction(vs["r_frame_rate"]) != fps:
+            return False, media_path, meta_path, None
         if int(vs.get("width", 0)) != resolution[0] or int(vs.get("height", 0)) != resolution[1]:
             return False, media_path, meta_path, None
         return True, media_path, meta_path, meta

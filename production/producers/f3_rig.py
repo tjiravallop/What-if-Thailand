@@ -447,7 +447,7 @@ function drawActorAttachments(ctx, m, drawSettings, cfg, tSec) {
   for (const prop of props) {
     if (prop === 'phone_right' || prop === 'phone_left' || prop === 'phone') {
       const side = prop === 'phone_left' ? 'left' : 'right';
-      const a = getArmForAnatomical(side);
+      const a = cfg.phoneArm === undefined ? getArmForAnatomical(side) : m.arm[cfg.phoneArm];
       ctx.save();
       ctx.translate(a.wrist.x + 8, a.wrist.y - 12);
       ctx.rotate(-0.35);
@@ -501,7 +501,7 @@ window.initShot = async function(cfg) {
   // Preload optional scene image layers
   const scene = cfg.params.scene || {};
   const imgs = {};
-  for (const k of ['far', 'mid', 'near', 'image']) {
+  for (const k of ['far', 'mid', 'near', 'image', 'extra', 'pole']) {
     if (scene[k + '_url']) imgs[k] = await loadImage(scene[k + '_url']);
   }
 
@@ -564,11 +564,17 @@ window.initShot = async function(cfg) {
     }
   }
 
+  // Optional authored staging retains the same seeded P7 cast and motion logic.
+  if (crowdCfg?.slots) {
+    if(crowdCfg.slots.length!==crowdActors.length)throw Error('P7 slot count')
+    crowdCfg.slots.forEach(([x0,y,scale],i)=>Object.assign(crowdActors[i],{x0,y,scale}))
+  }
   window.__SHOT = { cfg, imgs, actors, crowdActors, cv, ctx: cv.getContext('2d') };
   return { actors: actors.length, crowd: crowdActors.length };
 };
 
-window.renderShotFrame = function(frameIdx) {
+// @libraryCamera
+window.renderShotFrame = function(frameIdx,drawOnly=false) {
   const { cfg, imgs, actors, crowdActors, cv, ctx } = window.__SHOT;
   const Ww = cv.width, Hh = cv.height;
   const fps = cfg.fps;
@@ -587,13 +593,27 @@ window.renderShotFrame = function(frameIdx) {
 
   ctx.clearRect(0, 0, Ww, Hh);
   ctx.save();
-  ctx.translate(Ww * 0.5 + shake, Hh * 0.5 + shakeY);
-  ctx.scale(zoom, zoom);
-  ctx.translate(-Ww * 0.5 - camX, -Hh * 0.5 - camY);
+  const layout = cfg.params.scene?.library
+  const view = layout && composeCamera(cam,u,frameIdx,layout)
+  if (layout) {
+    ctx.translate(540,960)
+    ctx.scale(view.zoom,view.zoom)
+    ctx.translate(-540-view.x,-960-view.y)
+  } else {
+    ctx.translate(Ww * 0.5 + shake, Hh * 0.5 + shakeY);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-Ww * 0.5 - camX, -Hh * 0.5 - camY);
+  }
 
   // 1. Background layers (far + mid or procedural preset)
   const scene = cfg.params.scene || {};
-  if (imgs.image) {
+  if (layout) {
+    drawPlate(ctx,imgs.far||imgs.image,layout,0,view)
+    drawPlate(ctx,imgs.extra,layout,0,view)
+    drawPlate(ctx,imgs.mid,layout,1,view)
+    ctx.save()
+    ctx.translate(-view.pan*layout.travel[0],0)
+  } else if (imgs.image) {
     ctx.drawImage(imgs.image, 0, 0, Ww, Hh);
   } else if (imgs.far || imgs.mid) {
     if (imgs.far) ctx.drawImage(imgs.far, -camX * 0.15, 0, Ww, Hh);
@@ -619,6 +639,11 @@ window.renderShotFrame = function(frameIdx) {
       const cycleSec = a.cycle_sec || (actionMeta ? actionMeta.seconds : 1.0);
       const phase = ((a.phase ?? 0) + (tSec / Math.max(0.1, cycleSec)) * (a.speed ?? 1.0)) % 1;
       m = item.bound.sample(act, phase < 0 ? phase + 1 : phase);
+    }
+    if (a.lockStride && m.cycleTravel) {
+      const cycle = a.cycle_sec || R.actions[a.action].seconds
+      const advance = tSec / cycle * (a.speed ?? 1) * m.cycleTravel
+      travelX = advance * (a.scale ?? 1.15) * (a.flip ? -1 : 1)
     }
     const baseX = a.x_to !== undefined ? lerp(a.x ?? 540, a.x_to, smoothstep(u)) : (a.x ?? 540) + (a.vx ?? 0) * tSec;
     const baseY = a.y_to !== undefined ? lerp(a.y ?? 1480, a.y_to, smoothstep(u)) : (a.y ?? 1480);
@@ -678,11 +703,35 @@ window.renderShotFrame = function(frameIdx) {
     });
   }
 
+  if (imgs.pole && layout) drawList.push({footY:layout.poleBase,draw:()=>{
+    ctx.save()
+    ctx.translate(view.pan*layout.travel[0],0)
+    drawPlate(ctx,imgs.pole,layout,2,view)
+    ctx.restore()
+  }})
   drawList.sort((a, b) => a.footY - b.footY);
   for (const d of drawList) d.draw();
 
   // 3. Foreground occlusion layer (near)
-  if (imgs.near) {
+  if (layout) {
+    ctx.restore()
+    drawPlate(ctx,imgs.near,layout,2,view)
+    if (view.wipe !== undefined) {
+      ctx.save()
+      ctx.setTransform(1,0,0,1,0,0)
+      const x = view.wipe
+      const strip = ctx.createLinearGradient(x-50,0,x+1130,0)
+      strip.addColorStop(0,'#10223100')
+      strip.addColorStop(.04,'#162531')
+      strip.addColorStop(.07,'#314859')
+      strip.addColorStop(.11,'#091522')
+      strip.addColorStop(.96,'#091522')
+      strip.addColorStop(1,'#09152200')
+      ctx.fillStyle=strip
+      ctx.fillRect(x-50,0,1180,Hh)
+      ctx.restore()
+    }
+  } else if (imgs.near) {
     ctx.drawImage(imgs.near, -camX * 1.15, 0, Ww, Hh);
   } else {
     drawFgOcclusionProcedural(ctx, scene.preset || 'studio_grid', Ww, Hh, camX);
@@ -695,11 +744,20 @@ window.renderShotFrame = function(frameIdx) {
   }
 
   ctx.restore();
-  return cv.toDataURL('image/png');
+  if (layout && cam.kind==='occlusion_cut') {
+    const x=540+(u-.5)*3000
+    ctx.fillStyle='#101828'; ctx.fillRect(x-560,0,1120,1920)
+    ctx.fillStyle='#508584'; ctx.fillRect(x+544,0,10,1920)
+  }
+  if (!drawOnly) return cv.toDataURL('image/png');
 };
 </script>
 </body></html>
 """
+
+
+CAMERA_JS = REPO_ROOT / "production/full/camera.js"
+_F3_HARNESS_HTML = _F3_HARNESS_HTML.replace("// @libraryCamera", CAMERA_JS.read_text(encoding="utf-8"))
 
 
 def render_f3_rig_shot(
@@ -719,7 +777,7 @@ def render_f3_rig_shot(
     params = json.loads(json.dumps(shot.get("params", {})))
     scene = params.get("scene", {})
     if isinstance(scene, dict):
-        for k in ("far", "mid", "near", "image"):
+        for k in ("far", "mid", "near", "image", "extra", "pole"):
             if scene.get(k):
                 ap = resolve_path(scene[k], base_dir)
                 rel = ap.relative_to(REPO_ROOT).as_posix()
