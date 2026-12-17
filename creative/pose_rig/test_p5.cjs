@@ -44,3 +44,29 @@ for(const o of W.outfits){
  }
 }
 console.log('P5 coverage, allowed swaps and state isolation OK,',poses,'P4 samples')
+
+// Capture the displayed pose without a canvas. Head fitting must not mutate
+// a shared sample, even when multiple actors render the same P4 frame.
+const offsets={T13:10,T08:6,'13B':6,'21A':5,'26B':5}
+const originalDraw=R.draw
+try{
+ let displayed
+ R.draw=(_,m)=>{displayed=m}
+ for(const {outfit,head} of W.pairs.concat(W.undead)){
+  const actor=W.bind(outfit,head)
+  const m=actor.sample(actor.zombie?'zWalkDrag':'run',.23)
+  const originalEar={...m.ear}
+  for(const face of actor.zombie?['infected']:W.expressions){
+   actor.draw(null,m,face)
+   assert.deepEqual(m.ear,originalEar)
+   if(!offsets[head])assert.equal(displayed,m)
+   else{
+    const distance=Math.hypot(displayed.ear.x-m.neck.x,displayed.ear.y-m.neck.y)
+    assert.ok(Math.abs(distance-(m.bones.neck-offsets[head]))<1e-6,head+' / '+outfit)
+    assert.equal(displayed.leg,m.leg)
+    assert.equal(displayed.arm,m.arm)
+   }
+  }
+ }
+}finally{R.draw=originalDraw}
+console.log('Portrait-specific fit and shared pose isolation OK')

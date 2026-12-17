@@ -25,6 +25,15 @@
   for(const head of choices)pairs.push({outfit:o.id,head})
  }
  const undead=outfits.slice(0,30).map(o=>({outfit:o.id,head:'Z'+o.id}))
+ // Visual fit in rig units. Only these portraits expose extra neck below the jaw.
+ // Apply at draw time so the shared P4 poses stay unchanged across cast swaps.
+ const neckFit=Object.freeze({T13:10,T08:6,'13B':6,'21A':5,'26B':5})
+ function fitPose(m,head){
+  const drop=neckFit[head]
+  if(!drop)return m
+  const amount=drop/m.profileSpec.bones.neck
+  return {...m,ear:{x:m.ear.x+(m.neck.x-m.ear.x)*amount,y:m.ear.y+(m.neck.y-m.ear.y)*amount}}
+ }
  const skin={near:'#ffa74c',sh:'#c8632e',far:'#c47435'}
  const skins={
   T16:{near:'#a46137',sh:'#6c392b',far:'#85432a'},
@@ -85,21 +94,53 @@
   const stripe=has('rescue','fire','courier','safety','vest')
   const pack=has('courier','trek','school','plaid','wind')
   const w=profile.limbWidth
+  const gleam='#fff4c95e',crease='#100e234d'
+  const field=has('badge','factory','rescue','fire','camo','courier','safety','trek','vest')
+  // Short angular facets follow the bone, keeping the large colour blocks legible.
+  function sleeveDetail(g){
+   path(g,gleam,'M-17 5 L-10 -10 6 -12 -5 -6Z M13 1 L17 12 14 31Z')
+   path(g,crease,'M-17 51 L10 38 -7 49 3 48 -14 54Z M-18 58 L17 63 16 66 -18 61Z')
+   path(g,gleam,'M-17 56 L17 60 15 62 -17 58Z')
+   if(has('trek')){
+    path(g,ink,'M-13 19 L-2 5 10 18 1 28 -9 27Z')
+    path(g,gold,'M-9 20 L-3 11 1 17 4 15 7 21Z')
+   }else if(field){
+    const accent=has('rescue','vest','safety')?'#ff8132':has('courier')?'#81cf83':gold
+    path(g,ink,'M-11 9 L6 7 8 23 0 30 -9 24Z')
+    path(g,accent,'M-8 12 L4 10 5 15 -7 17Z M-6 21 L4 19 0 25Z')
+   }else if(has('plaid','kid')){
+    band(g,'#fff4ca70',-16,32,31,2);band(g,crease,8,0,2,49)
+   }
+  }
   function leg(g,m,l,near,sk){
    const bare=shorts||skirt,body=near?sk.near:sk.far
    const trouser=()=>fabric(g,pants,-20,41,!near)
    segment(g,l.hip,l.knee,w,()=>{
     path(g,bare?body:trouser(),'M-21 -6 Q-12 -25 18 -16 L25 11 15 94 Q14 115 -14 106 L-21 48Z',3.5)
+    // The upper thigh sits under the waistband even during a long stride.
+    if(skirt)path(g,pants,'M-21 -6 Q-12 -25 18 -16 L25 11 21 32 -21 32Z')
     if(shorts)path(g,trouser(),'M-23 -10 L15 -17 25 -2 24 77 17 86 -24 83 -21 48Z',3)
     if(!bare||shorts){
      path(g,'#17162388','M-21 6 L18 1 -9 23 8 19 -15 50Z M-14 77 L17 56 9 71Z')
      path(g,'#fff8c738','M19 11 L12 44 18 56Z')
-     if(has('trek','factory','hoodie','courier'))path(g,pants,'M-16 29 L10 25 10 51 -12 53Z M-16 29 L12 25 7 33 -10 37Z',2)
+     if(near){
+      path(g,crease,'M-16 8 L-10 17 -13 66 -16 40Z M14 70 L-4 85 11 79Z')
+      path(g,gleam,'M19 16 L21 21 13 48Z M-16 24 L-12 20 -15 44Z')
+      if(has('trek','factory','hoodie','courier','rescue','fire','camo','safety')){
+       path(g,pants,'M-16 29 L10 25 10 51 -12 53Z M-16 29 L12 25 7 33 -10 37Z',2)
+       path(g,crease,'M-11 39 L8 34 8 40 -7 42 -9 51Z')
+       band(g,paper,-3,31,3,2)
+      }else path(g,crease,'M-14 8 L-11 11 6 6 -11 17Z')
+     }
     }
    })
    segment(g,l.knee,l.ankle,w,()=>{
     path(g,bare?body:trouser(),bare?'M-13 -4 Q0 -15 13 -6 L15 29 7 94 9 103 -8 102 -16 38Z':'M-16 -4 Q0 -13 16 -6 L18 36 13 80 20 93 13 103 -21 101 -17 65 -20 26Z',3)
     if(!bare)path(g,'#15122388','M-18 16 L12 1 -4 22 9 18 -16 62Z M-18 78 L15 94 -19 91Z')
+    if(near&&!bare){
+     path(g,gleam,'M12 10 L16 33 10 61Z M-15 89 L9 95 -13 94Z')
+     path(g,crease,'M-13 73 L12 61 0 72 10 71 -8 80Z')
+    }
     if(boot||has('school','sailor'))path(g,boot?(has('kid')?gold:'#2d2830'):paper,'M-16 58 L15 57 12 102 -15 102Z',3)
     if(has('rescue','fire'))band(g,has('fire')?'#e6ec49':paper,-17,44,34,7)
    })
@@ -109,6 +150,10 @@
    path(g,ink,'M-17 -9 L8 -11 22 -1 39 3 45 15 43 19 -18 19Z')
    path(g,shoe,'M-14 -6 L7 -7 19 1 36 6 40 12 -14 12Z')
    path(g,'#645456','M-14 5 L-5 -3 10 10 -14 11Z M6 -4 L17 0 8 5 19 4 12 9Z')
+   if(near){
+    path(g,'#130f2077','M-14 7 L-4 6 6 10 36 8 38 12 -14 12Z')
+    path(g,'#ffeac0ac','M10 -4 L17 0 11 1 5 -2Z M14 2 L21 4 16 6 10 4Z M25 3 L35 7 23 6Z')
+   }
    band(g,near?'#d1a26d':'#9d6d55',-15,13,56,3);g.restore()
    if(near&&skirt)hem(g,m)
   }
@@ -119,6 +164,9 @@
    const extension=has('sarong','skirt','long')?48:6
    const left=a.x-22*w,right=b.x+22*w,ay=a.y+extension,by=b.y+extension
    path(g,fabric(g,pants,left,right-left),'M'+[x-W,y-8]+' L'+[x+W,y-10]+' '+[right,by]+' Q'+[(left+right)/2,Math.max(ay,by)+15]+' '+[left,ay]+'Z',3)
+   path(g,ink,'M'+[x-W,y-16]+' L'+[x+W,y-16]+' '+[x+W,y-5]+' '+[x-W,y-5]+'Z')
+   band(g,gleam,x-W+3,y-14,2*W-6,2)
+   band(g,gold,x+W-13,y-13,7,5)
    for(let i=1;i<=4;i++){
     const r=i/5,xx=left+(right-left)*r,yy=ay+(by-ay)*r
     path(g,'#19173366','M'+[x+(r-.5)*W,y+3]+' L'+[xx-7,yy]+' '+[xx+3,yy+2]+'Z')
@@ -129,17 +177,25 @@
    const cloth=()=>fabric(g,has('varsity')?'#f8dfab':shirt,-19,39,!near)
    segment(g,l.shoulder,l.elbow,w,()=>{
     path(g,sleeve===2?cloth():bare,'M-15 -3 Q0 -26 16 -8 L16 19 11 103 Q0 115 -12 104 L-17 34Z',3)
+    if(!sleeve&&near)path(g,'#fff3bd55','M-12 1 L-6 -10 5 -9 -4 -6Z M10 8 L13 15 10 37Z')
     if(sleeve){
      path(g,cloth(),'M-21 3 Q-14 -22 9 -16 L20 2 17 48 22 58 18 68 -22 63 -19 49Z',3)
      path(g,'#130f234f','M-19 6 L4 -12 -10 10 3 40 -18 28Z M-20 57 L15 46 -11 53 18 60Z')
      if(stripe||has('badge','factory','sailor','kid'))band(g,has('fire')?'#e7ed42':paper,-19,43,36,8)
      if(has('aloha','floral','apron','resort','camo','plaid'))pattern(g,-3,17)
+     if(near)sleeveDetail(g)
     }
    })
    segment(g,l.elbow,l.wrist,w,()=>{
     path(g,sleeve===2?cloth():bare,'M-12 -5 Q-1 -13 12 -4 L14 20 8 102 -9 102 -15 29Z',3)
     path(g,'#29133654','M-12 3 L11 17 -7 15 -8 78Z')
-    if(sleeve===2)band(g,stripe?gold:ink,-11,81,22,10)
+    if(sleeve===2){
+     band(g,stripe?gold:ink,-11,81,22,10)
+     if(near){
+      path(g,gleam,'M9 17 L12 21 8 49Z M-9 80 L8 77 9 80Z')
+      band(g,paper,-6,84,3,3)
+     }
+    }
     else if(near&&has('polo','tank','taxi','skirt','aloha','mechanic','camera'))band(g,ink,-11,73,22,10)
    })
   }
@@ -164,7 +220,11 @@
     const packColor=has('school')?'#d74327':has('courier')?'#1c8160':has('trek')?'#556036':'#b4562d'
     path(g,packColor,'M-29 -145 L-61 -138 -79 -115 -82 -36 -66 -18 -28 -19Z',5)
     path(g,'#19122b70','M-73 -106 L-40 -113 -42 -43 -72 -36Z')
+    path(g,gleam,'M-72 -113 L-58 -133 -43 -134 -56 -127Z M-73 -77 L-70 -48 -76 -51Z')
+    path(g,crease,'M-75 -61 L-51 -72 -53 -44 -71 -41Z M-61 -127 L-54 -130 -56 -96 -63 -96Z')
     band(g,ink,-77,-88,43,6);band(g,gold,-76,-83,10,6)
+    path(g,ink,'M-66 -95 H-53 V-79 H-66Z')
+    band(g,'#e5bb78',-63,-92,7,3);band(g,'#9c8055',-63,-85,7,3)
    }
    if(has('hoodie','wind','rain','trek'))path(g,shirt,'M-9 -147 Q-71 -207 -50 -105 L-18 -79Z',4)
    path(g,cloth,'M-15 -155 L-37 -141 -43 -117 -32 -63 -39 -21 -32 2 29 8 42 -12 36 -64 44 -103 30 -140 15 -153Z',4)
@@ -214,6 +274,25 @@
    if(!has('dress','long','hoodie','coat','resort','rain','nurse','wind')){
     band(g,ink,-33,-16,69,10);band(g,gold,15,-15,12,7)
    }
+   if(has('polo','taxi','coat','cardigan','floral','aloha','skirt','resort','plaid')){
+    path(g,crease,'M15 -124 L20 -121 30 -39 26 -44Z')
+    for(const y of [-112,-86,-60])band(g,paper,17+(-110-y)*.12,y,3,3)
+   }
+   if(has('badge','taxi','nurse','factory')){
+    path(g,ink,'M-28 -147 L-10 -151 1 -144 -27 -139Z')
+    band(g,gold,-14,-148,5,3)
+    path(g,crease,'M12 -106 L32 -105 25 -99 14 -102Z')
+   }
+   if(has('trek','courier','sport','school','tie','student','pleat')){
+    path(g,gleam,'M26 -129 L30 -132 -33 -36Z')
+    path(g,ink,'M11 -110 L27 -100 19 -88 3 -98Z')
+    path(g,'#baaa85','M12 -107 L23 -100 21 -97 10 -104Z M8 -101 L19 -94 18 -92 7 -99Z')
+   }
+   if(has('camera','dress')){
+    path(g,ink,'M3 -80 H19 L23 -76 H-1Z')
+    path(g,'#5cc8c4','M10 -65 L17 -69 14 -63 8 -61Z')
+    band(g,paper,27,-74,5,3)
+   }
    if(zombie){
     path(g,'#511a1d','M-14 -126 L8 -97 -1 -64 18 -81 3 -47 -19 -87Z M19 -45 L35 -71 20 -30Z')
     path(g,'#2a202b99','M-32 -13 L-21 -82 -5 -41 18 -9Z')
@@ -232,7 +311,7 @@
    draw(ctx,m,expression,settings={}){
     if(!faces.has(expression)||m.profileSpec?.id!==options.profile||
        (zombie&&m.profileSpec.baseId!==o.profile)||!!m.infected!==zombie)throw Error('Invalid cast, pose or expression')
-    R.draw(ctx,m,{...settings,wardrobe:faces.get(expression)})
+    R.draw(ctx,fitPose(m,head),{...settings,wardrobe:faces.get(expression)})
    }}
  }
  return {outfits,heads,pairs,undead,expressions,bind,ready}

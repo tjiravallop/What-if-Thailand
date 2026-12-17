@@ -290,7 +290,9 @@ function createCastRenderer(ctx,m,opts,helpers){
  function neckOn(g){
   const neckAnchor=(m.bones?m.bones.collar:163)*(142/163)
   const collarBase={x:m.hip.x+neckAnchor*sin(m.lean),y:m.hip.y-neckAnchor*cos(m.lean)}
-  const jawTarget={x:m.ear.x+8*cos(m.tilt)-3*sin(m.tilt),y:m.ear.y+8*sin(m.tilt)+3*cos(m.tilt)}
+  // Keep the neck inside the jaw when a P5 portrait turns independently.
+  const jawX=wardrobe?8*(m.look??1)*(m.face<0?-1:1):8
+  const jawTarget={x:m.ear.x+jawX*cos(m.tilt)-3*sin(m.tilt),y:m.ear.y+jawX*sin(m.tilt)+3*cos(m.tilt)}
   const len=hypot(jawTarget.x-collarBase.x,jawTarget.y-collarBase.y)
   const w=spec.neckW*wRel,topW=w-1.8*wRel
   g.save()
