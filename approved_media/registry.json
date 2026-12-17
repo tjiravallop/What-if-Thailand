@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "description": "Immutable approved cross-episode media registry. Never point to mutable episode configs.",
+  "assets": {},
+  "artifacts": [
+    {
+      "asset_id": "TEST-APPROVED-CLIP",
+      "version": "v1",
+      "path": "approved_media/test_clips/test_approved_v1.mp4",
+      "sha256": "2291869b8b7fbd0c4853ba9b9aef9c2ed7a50105ef444dfc240bf3ddb144f31e",
+      "duration_frames": 48,
+      "fps": 24,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "provenance": {
+        "status": "OWN_ORIGINAL",
+        "source": "generate_fixtures.py (AT08 test fixture)"
+      }
+    },
+    {
+      "asset_id": "EP001-S015-FAHSAI-POV-DRAFT",
+      "version": "draft-v1",
+      "path": "approved_media/EP001_draft/EP001_S015_fahsai_pov_draft_v1.mkv",
+      "sha256": "fe1e32ef4fd7050797eb0ef430f2d64a16445342234adbd5a9957119d7b643b8",
+      "parent_episode": "WIT_S01_EP001_Draft_Animatic",
+      "parent_shot_id": "EP001-S015",
+      "frame_range": [
+        2100,
+        2280
+      ],
+      "duration_frames": 180,
+      "fps": 24,
+      "resolution": [
+        1080,
+        1920
+      ],
+      "provenance": {
+        "status": "DRAFT_ONLY",
+        "note": "Draft clean shot artifact pinned by SHA-256 for EP002/S028 replay trial; never auto-promoted to release."
+      }
+    }
+  ]
+}

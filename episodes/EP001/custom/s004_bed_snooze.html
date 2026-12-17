@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP001-S004 — Ton Bed Snooze (Custom HTML Prototype)</title>
+<style>
+@font-face {
+  font-family: 'WitThai';
+  src: url('/creative/phase_05/f3_v3/art/Thai.ttf') format('truetype');
+  font-weight: 100 900;
+}
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #101e2b; }
+#stage { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('stage');
+const ctx = cv.getContext('2d');
+
+window.SHOT_READY = (async () => {
+  await document.fonts.ready;
+  await document.fonts.load("800 54px 'WitThai'");
+  return true;
+})();
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = t => { const c = clamp(t, 0, 1); return c * c * (3 - 2 * c); };
+
+function rrect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+
+window.renderFrame = function(frameIdx, totalFrames) {
+  const W = 1080, H = 1920;
+  const u = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 0;
+
+  // Phase 1 [0..0.40]: 07:05 alarm buzzing -> hand hits snooze
+  // Phase 2 [0.40..0.72]: time-skip whip 07:05 -> 07:35 (brighter morning sunlight)
+  // Phase 3 [0.72..1.00]: Ton jolts awake in panic!
+  const sunT = smoothstep((u - 0.35) / 0.35);
+  const boltT = smoothstep((u - 0.72) / 0.14);
+
+  // Bedroom wall gradient (cool dawn -> bright warm morning)
+  const wall = ctx.createLinearGradient(0, 0, 0, H);
+  wall.addColorStop(0, sunT > 0.5 ? '#26495c' : '#152736');
+  wall.addColorStop(0.6, sunT > 0.5 ? '#4c6d7a' : '#1e3545');
+  wall.addColorStop(1, '#121f2a');
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, W, H);
+
+  // Morning window with diagonal sunlight beam
+  ctx.fillStyle = sunT > 0.5 ? '#ffd48a' : '#588aa0';
+  ctx.fillRect(110, 260, 440, 460);
+  ctx.strokeStyle = '#121a24';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(110, 260, 440, 460);
+  ctx.beginPath(); ctx.moveTo(330, 260); ctx.lineTo(330, 720); ctx.moveTo(110, 490); ctx.lineTo(550, 490); ctx.stroke();
+
+  // Diagonal light rays across bed
+  ctx.fillStyle = `rgba(255, 224, 148, ${lerp(0.08, 0.24, sunT)})`;
+  ctx.beginPath();
+  ctx.moveTo(110, 720); ctx.lineTo(550, 260); ctx.lineTo(1080, 960); ctx.lineTo(420, 1420); ctx.closePath();
+  ctx.fill();
+
+  // Wall clock showing 07:05 -> rapid spin -> 07:35
+  const cx = 810, cy = 440, cr = 138;
+  // Cyan offset shadow
+  ctx.fillStyle = '#4ee2d4';
+  ctx.beginPath(); ctx.arc(cx + 12, cy + 12, cr, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff5dc';
+  ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#141724'; ctx.lineWidth = 10; ctx.stroke();
+
+  const minutes = lerp(5, 35, smoothstep((u - 0.36) / 0.32));
+  const minAngle = (minutes / 60) * Math.PI * 2 - Math.PI / 2;
+  const hrAngle = ((7 + minutes / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+  ctx.strokeStyle = '#141724'; ctx.lineCap = 'round';
+  ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(hrAngle) * 70, cy + Math.sin(hrAngle) * 70); ctx.stroke();
+  ctx.lineWidth = 8; ctx.strokeStyle = '#d6452e'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(minAngle) * 102, cy + Math.sin(minAngle) * 102); ctx.stroke();
+
+  // Digital clock badge under wall clock
+  const dispMin = String(Math.round(minutes)).padStart(2, '0');
+  rrect(680, 610, 260, 78, 16);
+  ctx.fillStyle = '#101b25'; ctx.fill();
+  ctx.strokeStyle = minutes > 20 ? '#ff6b35' : '#4ee2d4'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = minutes > 20 ? '#ff9955' : '#8ef8ee';
+  ctx.font = "900 46px 'WitThai', monospace";
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(`07:${dispMin}`, 810, 650);
+
+  // Bed headboard & mattress
+  ctx.fillStyle = '#332724';
+  ctx.fillRect(60, 960, 960, 220);
+  ctx.strokeStyle = '#121520'; ctx.lineWidth = 8;
+  ctx.strokeRect(60, 960, 960, 220);
+
+  // Pillow
+  rrect(130, 1020, 320, 130, 36);
+  ctx.fillStyle = '#f8eed5'; ctx.fill(); ctx.stroke();
+
+  // Ton's body & head (sleeping -> jolting upright!)
+  const headX = lerp(290, 420, boltT);
+  const headY = lerp(1070, 860, boltT);
+  const torsoTilt = lerp(1.35, 0.1, boltT);
+
+  // Blanket wave
+  ctx.fillStyle = '#155a5c';
+  ctx.beginPath();
+  ctx.moveTo(110, 1480); ctx.lineTo(110, 1140);
+  ctx.quadraticCurveTo(520, lerp(1040, 1170, boltT), 960, 1150);
+  ctx.lineTo(960, 1480); ctx.closePath();
+  ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = '#121622'; ctx.stroke();
+
+  // Cyan shadow rim on blanket
+  ctx.strokeStyle = '#4ee2d4'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(124, 1152); ctx.quadraticCurveTo(520, lerp(1055, 1185, boltT), 946, 1162); ctx.stroke();
+
+  // Ton upper torso when bolting awake
+  if (boltT > 0.05) {
+    ctx.save();
+    ctx.translate(headX - 10, headY + 120);
+    ctx.rotate(torsoTilt * 0.2);
+    rrect(-72, -60, 144, 190, 32);
+    ctx.fillStyle = '#f8d39b'; ctx.fill();
+    ctx.strokeStyle = '#141724'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.restore();
+  }
+
+  // Ton head (SIGNAL PUPPET warm skin + dark hair)
+  ctx.save();
+  ctx.translate(headX, headY);
+  // Cyan rim behind head
+  ctx.fillStyle = '#4ee2d4';
+  ctx.beginPath(); ctx.arc(8, 6, 76, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffa74c';
+  ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#141724'; ctx.lineWidth = 7; ctx.stroke();
+  // Hair cap
+  ctx.fillStyle = '#181826';
+  ctx.beginPath(); ctx.arc(0, -14, 75, Math.PI * 0.95, Math.PI * 2.08); ctx.closePath(); ctx.fill();
+
+  // Eyes: closed sleepy -> wide-eyed shock!
+  if (boltT < 0.4) {
+    ctx.strokeStyle = '#141724'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-26, 6); ctx.lineTo(-4, 6); ctx.moveTo(14, 6); ctx.lineTo(36, 6); ctx.stroke();
+    // Zzz floating
+    ctx.fillStyle = '#8ef8ee';
+    ctx.font = "800 44px 'WitThai', sans-serif";
+    const zOff = (frameIdx % 24) * 2;
+    ctx.fillText('Zzz...', 78, -56 - zOff);
+  } else {
+    ctx.fillStyle = '#fff9ec';
+    ctx.beginPath(); ctx.arc(-16, 4, 16, 0, Math.PI * 2); ctx.arc(24, 4, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#141724'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#141724';
+    ctx.beginPath(); ctx.arc(-14, 4, 6, 0, Math.PI * 2); ctx.arc(26, 4, 6, 0, Math.PI * 2); ctx.fill();
+    // Shock lines around head
+    ctx.strokeStyle = '#ffbe4f'; ctx.lineWidth = 7;
+    for (let i = 0; i < 6; i++) {
+      const a = -2.4 + i * 0.45;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 96, Math.sin(a) * 96); ctx.lineTo(Math.cos(a) * 134, Math.sin(a) * 134); ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  // Bedside table + buzzing alarm phone
+  ctx.fillStyle = '#293542';
+  ctx.fillRect(720, 1180, 290, 320);
+  ctx.strokeStyle = '#121520'; ctx.lineWidth = 7;
+  ctx.strokeRect(720, 1180, 290, 320);
+
+  const buzz = (u < 0.34) ? Math.sin(frameIdx * 2.8) * 9 : 0;
+  ctx.save();
+  ctx.translate(860 + buzz, 1120);
+  rrect(-56, -86, 112, 168, 18);
+  ctx.fillStyle = '#121822'; ctx.fill();
+  ctx.strokeStyle = '#53e2d4'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = u < 0.34 ? '#ff6b35' : '#1f3b4a';
+  ctx.fillRect(-44, -68, 88, 126);
+  ctx.fillStyle = '#fff7e2';
+  ctx.font = "800 22px 'WitThai', sans-serif";
+  ctx.textAlign = 'center';
+  ctx.fillText(u < 0.34 ? 'เลื่อนปลุก' : 'SNOOZED', 0, -4);
+  ctx.fillText(u < 0.34 ? '+5 นาที' : '07:35!', 0, 28);
+  ctx.restore();
+
+  // Reaching snooze hand during u in [0.18, 0.38]
+  if (u >= 0.16 && u <= 0.42) {
+    const reach = Math.sin(clamp((u - 0.16) / 0.26, 0, 1) * Math.PI);
+    const hx = lerp(490, 825, reach);
+    const hy = lerp(1150, 1105, reach);
+    ctx.strokeStyle = '#141724'; ctx.lineWidth = 34; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(450, 1165); ctx.lineTo(hx, hy); ctx.stroke();
+    ctx.strokeStyle = '#ffa74c'; ctx.lineWidth = 22;
+    ctx.beginPath(); ctx.moveTo(450, 1165); ctx.lineTo(hx, hy); ctx.stroke();
+  }
+
+  // Graphic comic caption
+  if (boltT > 0.45) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = "900 62px 'WitThai', sans-serif";
+    ctx.lineWidth = 12; ctx.strokeStyle = '#101520';
+    ctx.strokeText('สายแล้ว!!', 540, 1520);
+    ctx.fillStyle = '#ffbe4f';
+    ctx.fillText('สายแล้ว!!', 540, 1520);
+    ctx.restore();
+  }
+  return true;
+};
+</script>
+</body>
+</html>
