@@ -4,11 +4,26 @@
 
 | งาน | สกิล |
 | --- | --- |
+| ตรวจมาสเตอร์หลัง P8 ทำซับ ปรับเสียง และส่งออก | [ffmpeg-skill](ffmpeg-skill/SKILL.md) |
 | วิเคราะห์คลิปอ้างอิง จังหวะฮุก เสียง และภาพ | [thai-reference-reel](thai-reference-reel/SKILL.md) |
 | วางช็อตและเล่าเรื่องการ์ตูนแนวตั้ง | [night-shift-cartoon-reel](night-shift-cartoon-reel/SKILL.md) |
 | เพิ่มชีวิตให้ฉากด้วยโมชั่นเฉพาะจุด | [ink-neon-cinemagraph-reel](ink-neon-cinemagraph-reel/SKILL.md) |
 | เล่าสถานที่และแผนที่ประเทศไทย | [thai-geo-story-reel](thai-geo-story-reel/SKILL.md) |
 | อธิบายกลไกด้วยแผนภาพเมื่อเรื่องต้องการ | [diagram-story-reel](diagram-story-reel/SKILL.md) |
+
+## ตรวจหลังเรนเดอร์
+
+ใช้ [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/490396f2f59ad7ac89c5442260d8a4f7a6bf0acd) รุ่นที่ระบุในลิงก์ [MIT](ffmpeg-skill/LICENSE) เฉพาะสกิล สคริปต์ Python เทมเพลตและเอกสาร ใช้ Python 3.10+ และ FFmpeg/ffprobe 6.1+ ในเครื่อง
+
+คำสั่ง `python3 production/p8.py build` ตรวจมาสเตอร์อัตโนมัติหลังประกอบงาน ดูช่อง `post_qc` ในผล CLI ใช้ `--no-post-qc` เพื่อข้ามเฉพาะส่วนเสริมนี้ สำหรับไฟล์จาก P8 Full หรือระบบอื่นเรียกแยกได้
+
+```sh
+python3 production/post_qc.py path/to/master.mp4 --frames 4308 --fps 24
+```
+
+แทนจำนวนเฟรมและ fps ด้วยค่าของงานนั้น หรือละสองตัวเลือกนี้เพื่อเช็กเฉพาะไฟล์ ดู `review.json` และ `safe_area.png` ในโฟลเดอร์ post_qc_* ข้างมาสเตอร์ สถานะ pass, review, error ตรงกับรหัสออก 0, 2, 1 ของคำสั่งแยก ส่วน build ยังคงใช้ผล QC เดิมของ P8
+
+เกณฑ์ Reels และพื้นที่บังเป็นค่าประมาณ ตรวจภาพบนมือถือและฟังเสียงจริงก่อนตัดสิน ซับฝังภาพอาจไม่มีแทร็กแยก ใช้ audio.py, loudness.py หรือ caption.py เฉพาะเมื่อแก้ไฟล์ตามคำขอ ส่งออกเป็นไฟล์ใหม่
 
 ## สกิลเสริม
 

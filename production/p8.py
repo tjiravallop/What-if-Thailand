@@ -31,6 +31,7 @@ from production.lib.cache import check_cache_hit, compute_shot_cache_key, write_
 from production.lib.manifest import load_and_validate_manifest
 from production.lib.overlay import render_overlay_segments, write_srt
 from production.lib.qc import run_master_qc
+from production.post_qc import review
 from production.lib.utils import EXPORTS_DIR, RENDER_CACHE_DIR, REPO_ROOT, git_info, sha256_file
 from production.producers.custom_html import render_custom_html_shot
 from production.producers.f3_rig import render_f3_rig_shot
@@ -536,6 +537,7 @@ def main() -> int:
     p_build.add_argument("--mode", choices=["draft", "release"], default=None)
     p_build.add_argument("--out-dir", default=None)
     p_build.add_argument("--no-mobile", action="store_true")
+    p_build.add_argument("--no-post-qc", action="store_true", help="Skip extra Reels review")
 
     args = parser.parse_args()
 
@@ -564,6 +566,8 @@ def main() -> int:
             out_dir=Path(args.out_dir) if args.out_dir else None,
             make_mobile=not args.no_mobile,
         )
+        post = {"status": "skipped"} if args.no_post_qc else review(
+            rep["outputs"]["master_mp4"], rep["total_frames"], rep["fps"])
         print(
             json.dumps(
                 {
@@ -572,6 +576,7 @@ def main() -> int:
                     "duration_seconds": rep["duration_seconds"],
                     "cache": rep["cache"],
                     "qc_passed": rep["qc"]["passed"],
+                    "post_qc": post,
                     "qc_defects": rep["qc"]["defects"],
                     "master_mp4": rep["outputs"]["master_mp4"],
                     "report_path": rep["report_path"],

@@ -1,5 +1,7 @@
 # What If Thailand · EP001 Draft Animatic พร้อมตรวจ Checkpoint 2 · Minimal P8 Hybrid + P7 Crowd ผ่าน AT01–AT12 (12/12) · Rig P1–P2, P4–P6 ผ่านแล้ว
 
+**Post-production** เพิ่ม [FFmpeg Skill และการตรวจ Reels](.agents/skills/README.md) หลัง CLI build บนฐาน work e961ab8 ทดสอบกับไฟล์ storyboard แล้ว รอทดสอบกับมาสเตอร์ P8 Full เมื่อเข้าถึงได้
+
 **Story Bible / EP001 ทดลอง** เก็บไฟล์ทั้งห้าที่เจ้าของส่งไว้ใน [ชุดทดสอบ](episodes/EP001/story_bible_test/README.md) เพื่อทบทวน ยังไม่ถือเป็นฉบับอนุมัติหรือแทนแผนเดิม
 
 **สกิลผลิต** เพิ่มสกิล AIhubSkill ห้าชุดและสกิลเสริม Live Code Cozy กับ Torn Paper พร้อมเครดิตและ [แนวทางใช้กับ F3](.agents/skills/README.md) ยังไม่ได้ทดสอบ pipeline หรือเปลี่ยนเสียงที่เจ้าของเลือก
