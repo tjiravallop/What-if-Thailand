@@ -1,7 +1,7 @@
 """Exercise the self-contained reviewer and capture the Checkpoint 1 proof only."""
 import base64
 import json
-import shutil
+from production.lib.utils import find_chromium
 import subprocess
 from playwright.sync_api import sync_playwright
 from .director import OUT, read, save
@@ -89,7 +89,7 @@ def capture(page, errors):
 
 if __name__=='__main__':
     with sync_playwright() as api:
-        browser=api.chromium.launch(executable_path=shutil.which('chromium'),args=['--disable-gpu'])
+        browser=api.chromium.launch(headless=True, executable_path=find_chromium(),args=['--disable-gpu'])
         page=browser.new_page(viewport={'width':1280,'height':900},offline=True)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))

@@ -71,10 +71,7 @@ def git_info(baseline_ref: str = "429c3ebaf00658ede7ed9a25655ba7568cdc7071") -> 
 
 
 def find_chromium() -> str | None:
-    for cand in [os.getenv("CHROME"), shutil.which("chromium"), shutil.which("chromium-browser")]:
-        if cand and Path(cand).exists():
-            return cand
-    return None
+    return os.getenv("CHROME") or shutil.which("chromium")
 
 
 def ffprobe_media(path: Path, count_frames: bool = True) -> dict[str, Any]:

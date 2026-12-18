@@ -1,5 +1,5 @@
 """Exercise the real P8 producer paths with a two-frame excerpt per shot."""
-import shutil
+from production.lib.utils import find_chromium
 import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -14,7 +14,7 @@ def smoke():
     assert check.ok,check.errors
     manifest=check.normalized_manifest
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as api, _LocalRepoServer(ROOT) as server:
-        browser=api.chromium.launch(executable_path=shutil.which('chromium'),args=['--disable-gpu'])
+        browser=api.chromium.launch(headless=True, executable_path=find_chromium(),args=['--disable-gpu'])
         for s in manifest['shots']:
             path=Path(tmp)/(s['shot_id']+'.mkv')
             producer=render_f3_rig_shot if s['producer']=='f3_rig' else render_custom_html_shot

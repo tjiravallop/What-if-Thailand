@@ -1,5 +1,5 @@
 """Collect the proof, storyboard, review and source delta for an owner checkpoint."""
-import shutil
+from production.lib.utils import find_chromium
 from html import escape
 from zipfile import ZipFile, ZIP_DEFLATED
 from playwright.sync_api import sync_playwright
@@ -30,7 +30,7 @@ def contact(board):
     </style><h1><strong>P8 FULL</strong>　 /　 ตรวจการจัดฉาก　·　01
     <small>DRAFT　 /　 24 FPS　 /　 000　·　072　·　143</small></h1><main>"""+''.join(cards)+'</main>'
     with sync_playwright() as api:
-        browser=api.chromium.launch(executable_path=shutil.which('chromium'),args=['--disable-gpu'])
+        browser=api.chromium.launch(headless=True, executable_path=find_chromium(),args=['--disable-gpu'])
         page=browser.new_page(viewport={'width':1720,'height':900},offline=True)
         page.set_content(body,timeout=90000)
         page.evaluate('document.fonts.ready')
