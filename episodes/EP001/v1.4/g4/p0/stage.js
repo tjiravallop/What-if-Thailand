@@ -25,6 +25,20 @@ function actor(id,u,v,s,pose='idleBreath',emotion='worry',flip=false,t=.38,arms=
  }
  const b=F3Wardrobe.bind(...cast[id].split('/')),m=b.sample(pose,t)
  const k=flip?-s:s,x=u-k*m.ear.x,y=v-s*m.ear.y
+ // R02: plant the leading feet without moving the torso or changing bone lengths.
+ const stance=id==='G03'&&pose==='waveCall' ? [-6,-44] :
+              id==='G01'&&pose==='guard'&&emotion==='worry' ? [12,-88] : null
+ if(stance)m.leg.forEach((l,j)=>{
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+  const thigh=dist(l.hip,l.knee),shin=dist(l.knee,l.ankle)
+  const dx=stance[j]-l.ankle.x
+  for(const joint of [l.ankle,l.toe,l.heel])joint.x+=dx
+  const d=dist(l.hip,l.ankle),along=(thigh**2-shin**2+d**2)/(2*d)
+  const off=Math.sqrt(thigh**2-along**2)
+  if(!Number.isFinite(off))throw Error('Foot target out of reach')
+  const a=(l.ankle.x-l.hip.x)/d,b=(l.ankle.y-l.hip.y)/d
+  l.knee={x:l.hip.x+a*along+b*off,y:l.hip.y+b*along-a*off}
+ })
  const pt=a=>[Math.round(x+k*a.x),Math.round(y+s*a.y)]
  for(const [i,[ex,ey,wx,wy,hand]] of Object.entries(arms)){
   const a=m.arm[i]
@@ -40,7 +54,7 @@ function actor(id,u,v,s,pose='idleBreath',emotion='worry',flip=false,t=.38,arms=
  }
  layer(id+(part==='all'?'':'_'+part))
  b.draw(g,m,id==='Z01'?'infected':emotion,{x,y,scale:s,flip,shadow:false,layer:part})
- meta.actors[id]={pair:cast[id],pose,t,emotion:id==='Z01'?'infected':emotion,flip,x,y,scale:s,arms:m.arm.map(a=>[pt(a.shoulder),pt(a.elbow),pt(a.wrist),a.hand])}
+ meta.actors[id]={...(stance?{legs:m.leg.map(l=>[pt(l.hip),pt(l.knee),pt(l.ankle)])}:{}),pair:cast[id],pose,t,emotion:id==='Z01'?'infected':emotion,flip,x,y,scale:s,arms:m.arm.map(a=>[pt(a.shoulder),pt(a.elbow),pt(a.wrist),a.hand])}
 }
 function compose(i){
  layers={};meta={actors:{}}
@@ -95,7 +109,16 @@ function compose(i){
  meta.layers=Object.keys(layers)
  return meta
 }
+function phoneShoulder(){
+ const overlay=canvas(),prev=g
+ g=overlay.getContext('2d')
+ g.lineJoin='round'
+ shoulder(true)
+ g=prev
+ return overlay
+}
 function encode(name){
+ if(name==='phoneShoulder')return phoneShoulder().toDataURL().split(',')[1]
  if(layers[name])return layers[name].toDataURL().split(',')[1]
  const c=canvas(),ctx=c.getContext('2d')
  for(const [id,l] of Object.entries(layers)){
@@ -106,7 +129,10 @@ function encode(name){
    const dx=({far:-54,mid:-38,pole:-106,rail:-106,foreground_shoulder:-42})[id]??0
    ctx.translate(dx-48,-96);ctx.scale(1.15,1.15)
   }
-  ctx.drawImage(l,0,0);ctx.restore()
+  if(name.startsWith('pov') && id==='foreground_shoulder'){
+   ctx.drawImage(phoneShoulder(),0,0)
+  }else ctx.drawImage(l,0,0)
+  ctx.restore()
  }
  if(name==='small'||name==='povSmall'){
   const sm=canvas(360,640),a=sm.getContext('2d');a.imageSmoothingQuality='high';a.drawImage(c,0,0,360,640)
@@ -137,13 +163,14 @@ function bag(){
  path('#a9d4c7','M206 1180H233V1202H209Z')
  path('#201d31','M212 1001L238 991 252 1119 222 1120Z')
 }
-function shoulder(){
- layer('foreground_shoulder');g.translate(-14,0)
- path('#242741','M1090 790 L994 881 813 925 Q626 924 544 1061 L399 1446 329 1930H1100Z',14)
- path('#3e4a68','M1080 817 L993 890 823 930 Q618 946 557 1061 L426 1406 587 1204 669 1092 778 1109 1080 1334Z')
+function shoulder(pov=false){
+ if(!pov)layer('foreground_shoulder')
+ g.translate(-14,0)
+ path('#242741',pov?'M1090 790 L994 881 813 925 Q626 924 544 1061 Q480 1270 602 1930H1100Z':'M1090 790 L994 881 813 925 Q626 924 544 1061 L399 1446 329 1930H1100Z',14)
+ path('#3e4a68',pov?'M1080 817 L993 890 823 930 Q618 946 557 1061 Q520 1210 560 1406 L650 1204 669 1092 778 1109 1080 1334Z':'M1080 817 L993 890 823 930 Q618 946 557 1061 L426 1406 587 1204 669 1092 778 1109 1080 1334Z')
  path('#67718a','M562 1056 Q647 932 836 931 L1008 881 938 938 734 991 705 1059 681 1011Z')
  path('#64d6d1','M555 1065 Q611 941 812 917 L995 875 955 899 732 950 628 992Z')
- path('#141930','M480 1394 L646 1140 524 1538 753 1264 552 1741 406 1813Z')
+ path('#141930',pov?'M565 1410 L700 1140 628 1538 804 1264 717 1741 609 1780Z':'M480 1394 L646 1140 524 1538 753 1264 552 1741 406 1813Z')
  path('#19192a','M896 901L965 875 1080 1300 1080 1550Z')
 }
 function light(){

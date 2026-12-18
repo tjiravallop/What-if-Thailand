@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 ผ่าน G2 และ G3 · P8 Full R02 ผ่านชุดทดลอง
 
-**EP001 G4 P0 · 02 อาร์ต** [ตัวอย่าง T09 สามช็อตและ POV](episodes/EP001/v1.4/g4/p0/README.md) บนฐาน 1e33948 เฟรม 1224–1463 พร้อมชั้นภาพให้ 03 มูฟ รอเจ้าของตรวจภาพและปิดสิทธิ์ ยังไม่เริ่ม P1 หรือ G5
+**EP001 G4 P0 · 02 อาร์ต** [ตัวอย่าง T09 R02 ปรับแนวขาและลดพื้นที่ไหล่ POV](episodes/EP001/v1.4/g4/p0/README.md) บนฐาน 1e33948 เฟรม 1224–1463 พร้อมชั้นภาพให้ 03 มูฟ รอเจ้าของตรวจภาพและปิดสิทธิ์ ยังไม่เริ่ม P1 หรือ G5
 
 **Render Node** Codex พัฒนาและตรวจช่วงสั้น ส่วนงานเต็มส่งไปรันบน Ubuntu 24.04 LTS x86_64 CPU 32 vCPU / RAM 64 GB ใช้ Python 3.12 ใน .venv ที่ราก repo และ Playwright Chromium แบบ headless ปิด GPU พร้อม FFmpeg ดู [ติดตั้งและแบ่งช่วง EP001 V2](creative/ep001/README.md#render-node) ความยาว 135 วินาที แยกจาก [v1.4](episodes/EP001/v1.4/README.md) ความยาว 145 วินาทีและ P8 Full
 

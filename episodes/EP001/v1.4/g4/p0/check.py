@@ -39,3 +39,24 @@ for preview in [r['shot'][-9:] for r in cuts]+['FAH-POV']:
         assert im.size==(1080,1920)
         im.verify()
 print('OK',count,'layers')
+
+# R02: test projected POV coverage and separation below the orange wrist.
+def mask(path):
+    with Image.open(D/path) as im:
+        assert im.size==(1080,1920)
+        return np.array(im.getchannel('A')) > 127
+
+orange = mask('SC05_SH03/G01_front.png') | mask('SC05_SH03/G01_back.png')
+blue = mask('SC05_SH03/G03.png')
+assert not (orange & blue)[1540:].any()
+ys, xs = np.indices((1920,1080))
+px = ((xs+90)/1.15).astype(int)
+py = ((ys+96)/1.15).astype(int)
+old = mask('SC06_SH01/foreground_shoulder.png')[py,px]
+new = mask('FAH-POV-shoulder.png')[py,px]
+assert new.mean() < old.mean()
+# Main lens probes are in actor space (offset -48,-96 in phone view).
+for point, covered in [((581,1029),True),((593,940),False)]:
+    x,y = point
+    assert new[round(y*1.15-96),round(x*1.15-48)] == covered
+print(f'POV shoulder coverage {old.mean():.2%} -> {new.mean():.2%}')

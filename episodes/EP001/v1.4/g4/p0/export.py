@@ -33,4 +33,5 @@ with sync_playwright() as pw:
         (out/key/'stack.json').write_text(json.dumps(dict(id='EP001-P0-'+key,start=row['start'],endExclusive=row['end'],fps=24,canvas=[1080,1920],**info),indent=2)+'\n')
         if i==1:
             save('FAH-POV.jpg','pov')
+            save('FAH-POV-shoulder.png','phoneShoulder')
     browser.close()
