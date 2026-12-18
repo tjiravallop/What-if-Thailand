@@ -27,6 +27,7 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from production.lib.parallel import render_parallel, renderer
 from production.lib.shots import produce, shot_report
 from production.lib.safety import exclusive, staged, publish_bytes
 from production.lib.audio import mix_master_audio
@@ -335,8 +336,11 @@ def build_episode(
     cache_dir: Path | None = None,
     make_mobile: bool = True,
     delay_rules: dict[str, float] | None = None,
+    jobs: int = 1,
 ) -> dict[str, Any]:
     """Validate, render (with Shot Cache), mix audio, composite overlays, QC, and emit build_report.json."""
+    if type(jobs) is not int or jobs < 1:
+        raise ValueError("jobs must be a positive integer")
     t_total_start = time.perf_counter()
     val = load_and_validate_manifest(manifest_path, mode_override=mode_override)
     if not val.ok:
@@ -348,11 +352,11 @@ def build_episode(
     export_dir.mkdir(parents=True, exist_ok=True)
     with exclusive(export_dir / "build_report.json", wait=False):
         return _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
-                      delay_rules, t_total_start)
+                      delay_rules, t_total_start, jobs)
 
 
 def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
-           delay_rules, t_total_start):
+           delay_rules, t_total_start, jobs):
     manifest = val.normalized_manifest
     ep_id = manifest.get("episode_id", Path(manifest_path).stem)
     cdir = (cache_dir or RENDER_CACHE_DIR).resolve()
@@ -361,7 +365,6 @@ def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
 
     # Compute cache status for every shot up front
     plan: list[dict[str, Any]] = []
-    need_browser = True  # Overlay renderer uses Chromium for Thai HarfBuzz shaping
     for shot in manifest["shots"]:
         ckey, deps = compute_shot_cache_key(shot, manifest, codec)
         hit, mpath, meta_path, meta = check_cache_hit(
@@ -379,28 +382,15 @@ def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
             }
         )
 
-    with _LocalRepoServer(REPO_ROOT, delay_rules=delay_rules) as srv:
-        pw = None
-        browser = None
-        try:
-            if need_browser:
-                from playwright.sync_api import sync_playwright
-
-                pw = sync_playwright().start()
-                browser = pw.chromium.launch(headless=True, executable_path=find_chromium(), args=['--disable-gpu'])
-
+    if jobs > 1:
+        shots_report = render_parallel(plan, manifest, codec, jobs, delay_rules)
+    with renderer(delay_rules) as (browser, srv):
+        if jobs == 1:
             shots_report = [shot_report(item) if item["hit"] else
                             produce(item, manifest, codec, browser, srv) for item in plan]
-            cache_hits = sum(row["cache_status"] == "HIT" for row in shots_report)
-            cache_misses = len(plan) - cache_hits
-
-            # 2. Render cached Thai Master Overlays + write SRT
-            overlay_segments = render_overlay_segments(manifest, browser, cache_dir=cdir)
-        finally:
-            if browser is not None:
-                browser.close()
-            if pw is not None:
-                pw.stop()
+        overlay_segments = render_overlay_segments(manifest, browser, cache_dir=cdir)
+    cache_hits = sum(row["cache_status"] == "HIT" for row in shots_report)
+    cache_misses = len(plan) - cache_hits
 
     out_srt = write_srt(manifest, export_dir / f"{ep_id}.srt")
 
@@ -434,6 +424,8 @@ def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
 
     report = {
         "episode_id": ep_id,
+        "jobs": jobs,
+        "build_id": work_dir.name,
         "manifest_path": str(Path(manifest_path).resolve()),
         "build_mode": manifest["build_mode"],
         "intermediate_codec": codec,
@@ -495,6 +487,7 @@ def main() -> int:
     p_build.add_argument("manifest", help="Path to episode manifest JSON")
     p_build.add_argument("--codec", choices=["ffv1", "h264_444_crf12", "h264_420_crf14"], default=DEFAULT_INTERMEDIATE_CODEC)
     p_build.add_argument("--mode", choices=["draft", "release"], default=None)
+    p_build.add_argument("--jobs", type=int, default=1)
     p_build.add_argument("--out-dir", default=None)
     p_build.add_argument("--no-mobile", action="store_true")
     p_build.add_argument("--no-post-qc", action="store_true", help="Skip extra Reels review")
@@ -522,6 +515,7 @@ def main() -> int:
         rep = build_episode(
             args.manifest,
             codec=args.codec,
+            jobs=args.jobs,
             mode_override=args.mode,
             out_dir=Path(args.out_dir) if args.out_dir else None,
             make_mobile=not args.no_mobile,
