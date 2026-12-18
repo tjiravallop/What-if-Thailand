@@ -5,6 +5,7 @@ Usage:
     python3 verify_flicker.py out/final.mp4 --cuts 268,483,711,908,1123,1405,1619,1851
 """
 import argparse
+import json
 import sys
 import cv2
 import numpy as np
@@ -12,6 +13,7 @@ import numpy as np
 
 def main():
     parser = argparse.ArgumentParser(description="Detect single-frame flicker spikes in a rendered video.")
+    parser.add_argument("--json", action="store_true")
     parser.add_argument("video", help="Path to rendered MP4 file")
     parser.add_argument("--cuts", default="", help="Comma-separated scene cut frame numbers to exclude")
     parser.add_argument("--threshold", type=float, default=15.0, help="Mean grayscale pixel diff threshold (default: 15.0)")
@@ -48,6 +50,9 @@ def main():
         if not in_cut(f) and d1 > args.threshold and d2 > args.threshold:
             flicker_pairs.append((f, round(d1, 2), round(d2, 2)))
 
+    if args.json:
+        print(json.dumps(dict(frames=i, spikes=non_cut_spikes, pairs=flicker_pairs)))
+        return
     print(f"Total frames: {i}")
     print(f"Non-transition spikes (> {args.threshold}): {len(non_cut_spikes)} {non_cut_spikes[:15]}")
     print(f"Non-transition flicker pairs: {len(flicker_pairs)} {flicker_pairs[:15]}")

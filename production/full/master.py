@@ -1,6 +1,8 @@
 """Checkpoint 2. Reuse the approved CP1 stage. Only change sound and timed text."""
 import argparse
+import json
 import math
+from production.post_qc import review
 import re
 import shutil
 from production.lib.safety import exclusive
@@ -49,6 +51,7 @@ def prepare(root=OUT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--post-qc', action='store_true', help='Review master with content checks')
     parser.add_argument('--jobs', type=int, default=1)
     parser.add_argument('--build-id', help='Fresh directory under output/builds/')
     args = parser.parse_args()
@@ -69,6 +72,14 @@ def main():
         print(report['report_path'], report['cache'], report['qc']['defects'], report['timings'])
         if not report['qc']['passed']:
             return 1
+        if args.post_qc:
+            post = review(report['outputs']['master_mp4'], report['total_frames'], report['fps'],
+                          content=True, shots=report['shots'])
+            print(json.dumps(post, ensure_ascii=False))
+            if post['status'] == 'error':
+                return 3
+            if post['failures'] or post['mismatches']:
+                return 2
     return 0
 
 

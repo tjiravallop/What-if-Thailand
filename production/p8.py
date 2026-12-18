@@ -490,6 +490,7 @@ def main() -> int:
     p_build.add_argument("--jobs", type=int, default=1)
     p_build.add_argument("--out-dir", default=None)
     p_build.add_argument("--no-mobile", action="store_true")
+    p_build.add_argument("--content", action="store_true")
     p_build.add_argument("--no-post-qc", action="store_true", help="Skip extra Reels review")
 
     args = parser.parse_args()
@@ -521,7 +522,7 @@ def main() -> int:
             make_mobile=not args.no_mobile,
         )
         post = {"status": "skipped"} if args.no_post_qc else review(
-            rep["outputs"]["master_mp4"], rep["total_frames"], rep["fps"])
+            rep["outputs"]["master_mp4"], rep["total_frames"], rep["fps"], content=args.content, shots=rep["shots"])
         print(
             json.dumps(
                 {

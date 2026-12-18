@@ -809,6 +809,7 @@ def main() -> int:
     else:
         row("audio", "WARN", "none", "audio stream", "audio.py --replace (silent uploads are often rejected)")
 
+    flashes = None
     if args.content:
         cd = detect_content(args.input, dur, video=bool(v), audio=bool(a))
         span = dur if dur > 0 else 0.0
@@ -962,6 +963,9 @@ def main() -> int:
         for n in notes:
             print(f"  note: {n}")
     extra: Dict[str, Any] = {"notes": notes} if notes else {}
+    if args.content:
+        extra["flash_frames"] = flashes
+        extra["content_spans"] = cd
     if levels_doc is not None:
         extra["levels"] = levels_doc
     if scope_doc is not None:
