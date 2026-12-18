@@ -81,7 +81,7 @@ def review(master, expected_frames=None, expected_fps=None, *, content=False, sh
         report["status"] = "review" if mismatches or report["warnings"] or any(
             row["status"] != "PASS" for row in checks
         ) else "pass"
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.TimeoutExpired) as exc:
+    except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError, RuntimeError, subprocess.TimeoutExpired) as exc:
         report["errors"].append(str(exc))
     if "report_path" in report:
         try:

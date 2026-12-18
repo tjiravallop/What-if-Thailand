@@ -2,11 +2,12 @@
 import argparse
 import json
 import math
-from production.post_qc import review
 import re
 import shutil
-from production.lib.safety import exclusive
 import wave
+
+from production.lib.safety import exclusive
+from production.post_qc import review
 from production.lib.manifest import load_and_validate_manifest
 from production.p8 import build_episode
 from .director import OUT, read, save
@@ -51,7 +52,7 @@ def prepare(root=OUT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--post-qc', action='store_true', help='Review master with content checks')
+    parser.add_argument('--post-qc', '--content', action='store_true', help='Review master with content checks')
     parser.add_argument('--jobs', type=int, default=1)
     parser.add_argument('--build-id', help='Fresh directory under output/builds/')
     args = parser.parse_args()
@@ -68,7 +69,7 @@ def main():
     with exclusive(root/'cp2.json', wait=False):
         prepare(root)
         report = build_episode(root/'cp2.json', out_dir=root/'cp2',
-                               cache_dir=OUT/'cache', jobs=args.jobs)
+                               cache_dir=OUT/'cache', jobs=args.jobs, build_id=args.build_id)
         print(report['report_path'], report['cache'], report['qc']['defects'], report['timings'])
         if not report['qc']['passed']:
             return 1

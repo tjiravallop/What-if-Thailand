@@ -13,7 +13,9 @@ if (( EUID != 0 )); then
     as_root=(sudo)
 fi
 "${as_root[@]}" apt-get update
-"${as_root[@]}" apt-get install -y --no-remove python3.12-venv ffmpeg fonts-noto-core libsndfile1 npm
+packages=(python3.12-venv ffmpeg fonts-noto-core libsndfile1)
+command -v npm >/dev/null || packages+=(npm)
+"${as_root[@]}" apt-get install -y --no-remove "${packages[@]}"
 python3.12 -m venv .venv
 py=.venv/bin/python
 export PATH="$PWD/.venv/bin:$PATH"

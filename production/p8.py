@@ -31,7 +31,7 @@ from production.lib.parallel import render_parallel, renderer
 from production.lib.shots import produce, shot_report
 from production.lib.safety import exclusive, staged, publish_bytes
 from production.lib.audio import mix_master_audio
-from production.lib.cache import check_cache_hit, compute_shot_cache_key
+from production.lib.cache import cache_artifact_paths, check_cache_hit, compute_shot_cache_key
 from production.lib.manifest import load_and_validate_manifest
 from production.lib.overlay import render_overlay_segments, write_srt
 from production.lib.qc import run_master_qc
@@ -337,6 +337,7 @@ def build_episode(
     make_mobile: bool = True,
     delay_rules: dict[str, float] | None = None,
     jobs: int = 1,
+    build_id: str | None = None,
 ) -> dict[str, Any]:
     """Validate, render (with Shot Cache), mix audio, composite overlays, QC, and emit build_report.json."""
     if type(jobs) is not int or jobs < 1:
@@ -352,11 +353,11 @@ def build_episode(
     export_dir.mkdir(parents=True, exist_ok=True)
     with exclusive(export_dir / "build_report.json", wait=False):
         return _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
-                      delay_rules, t_total_start, jobs)
+                      delay_rules, t_total_start, jobs, build_id)
 
 
 def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
-           delay_rules, t_total_start, jobs):
+           delay_rules, t_total_start, jobs, build_id):
     manifest = val.normalized_manifest
     ep_id = manifest.get("episode_id", Path(manifest_path).stem)
     cdir = (cache_dir or RENDER_CACHE_DIR).resolve()
@@ -367,9 +368,11 @@ def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
     plan: list[dict[str, Any]] = []
     for shot in manifest["shots"]:
         ckey, deps = compute_shot_cache_key(shot, manifest, codec)
-        hit, mpath, meta_path, meta = check_cache_hit(
-            shot, ckey, codec, manifest["fps"], manifest["resolution"], cache_dir=cdir
-        )
+        media, _ = cache_artifact_paths(shot["shot_id"], ckey, codec, cdir)
+        with exclusive(media):
+            hit, mpath, meta_path, _ = check_cache_hit(
+                shot, ckey, codec, manifest["fps"], manifest["resolution"], cache_dir=cdir
+            )
         plan.append(
             {
                 "shot": shot,
@@ -378,7 +381,6 @@ def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
                 "hit": hit,
                 "media_path": mpath,
                 "meta_path": meta_path,
-                "meta": meta,
             }
         )
 
@@ -425,7 +427,7 @@ def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
     report = {
         "episode_id": ep_id,
         "jobs": jobs,
-        "build_id": work_dir.name,
+        "build_id": build_id or work_dir.name,
         "manifest_path": str(Path(manifest_path).resolve()),
         "build_mode": manifest["build_mode"],
         "intermediate_codec": codec,
