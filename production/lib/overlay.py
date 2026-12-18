@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .safety import publish_bytes
 from .utils import RENDER_CACHE_DIR, THAI_FONT_PATH, sha256_file, sha256_json
 
 
@@ -28,7 +29,7 @@ def write_srt(manifest: dict[str, Any], out_srt: Path) -> Path:
             continue
         lines.append(f"{idx}\n{t0} --> {t1}\n{text}\n")
     out_srt.parent.mkdir(parents=True, exist_ok=True)
-    out_srt.write_text("\n".join(lines), encoding="utf-8")
+    publish_bytes(out_srt, "\n".join(lines).encode())
     return out_srt
 
 
@@ -424,7 +425,7 @@ def render_overlay_segments(
             for seg, png_path, _ in needed:
                 data_url = page.evaluate("(st) => window.renderOverlay(st)", seg["state"])
                 raw = base64.b64decode(data_url.split(",", 1)[1])
-                png_path.write_bytes(raw)
+                publish_bytes(png_path, raw)
         finally:
             page.close()
 

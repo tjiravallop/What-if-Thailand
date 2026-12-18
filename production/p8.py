@@ -16,6 +16,7 @@ import json
 import socketserver
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections import Counter
@@ -26,8 +27,10 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from production.lib.shots import produce, shot_report
+from production.lib.safety import exclusive, staged, publish_bytes
 from production.lib.audio import mix_master_audio
-from production.lib.cache import check_cache_hit, compute_shot_cache_key, write_cache_meta
+from production.lib.cache import check_cache_hit, compute_shot_cache_key
 from production.lib.manifest import load_and_validate_manifest
 from production.lib.overlay import render_overlay_segments, write_srt
 from production.lib.qc import run_master_qc
@@ -343,9 +346,18 @@ def build_episode(
     ep_id = manifest.get("episode_id", Path(manifest_path).stem)
     export_dir = (out_dir or (EXPORTS_DIR / ep_id)).resolve()
     export_dir.mkdir(parents=True, exist_ok=True)
+    with exclusive(export_dir / "build_report.json", wait=False):
+        return _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
+                      delay_rules, t_total_start)
+
+
+def _build(manifest_path, val, export_dir, cache_dir, codec, make_mobile,
+           delay_rules, t_total_start):
+    manifest = val.normalized_manifest
+    ep_id = manifest.get("episode_id", Path(manifest_path).stem)
     cdir = (cache_dir or RENDER_CACHE_DIR).resolve()
-    work_dir = cdir / "work" / ep_id
-    work_dir.mkdir(parents=True, exist_ok=True)
+    (cdir / "work").mkdir(parents=True, exist_ok=True)
+    work_dir = Path(tempfile.mkdtemp(dir=cdir / "work", prefix="build-"))
 
     # Compute cache status for every shot up front
     plan: list[dict[str, Any]] = []
@@ -367,10 +379,6 @@ def build_episode(
             }
         )
 
-    shots_report: list[dict[str, Any]] = []
-    cache_hits = 0
-    cache_misses = 0
-
     with _LocalRepoServer(REPO_ROOT, delay_rules=delay_rules) as srv:
         pw = None
         browser = None
@@ -381,63 +389,10 @@ def build_episode(
                 pw = sync_playwright().start()
                 browser = pw.chromium.launch(headless=True, executable_path=find_chromium(), args=['--disable-gpu'])
 
-            # 1. Produce / reuse shots
-            for item in plan:
-                shot = item["shot"]
-                if item["hit"]:
-                    cache_hits += 1
-                    shots_report.append(
-                        {
-                            "shot_id": shot["shot_id"],
-                            "producer": shot["producer"],
-                            "start_frame": shot["start_frame"],
-                            "end_frame": shot["end_frame"],
-                            "duration_frames": shot["duration_frames"],
-                            "cache_status": "HIT",
-                            "cache_key": item["cache_key"],
-                            "artifact_path": str(item["media_path"]),
-                            "render_ms": 0.0,
-                        }
-                    )
-                    continue
-
-                cache_misses += 1
-                t0 = time.perf_counter()
-                prod = shot["producer"]
-                if prod == "f3_rig":
-                    extra = render_f3_rig_shot(shot, manifest, item["media_path"], codec, browser, srv)
-                elif prod == "custom_html":
-                    extra = render_custom_html_shot(shot, manifest, item["media_path"], codec, browser, srv)
-                elif prod == "media_asset":
-                    extra = render_media_asset_shot(shot, manifest, item["media_path"], codec)
-                else:
-                    raise ValueError(f"Unknown producer: {prod}")
-                render_ms = (time.perf_counter() - t0) * 1000.0
-                meta = write_cache_meta(
-                    item["media_path"],
-                    item["meta_path"],
-                    shot,
-                    item["cache_key"],
-                    codec,
-                    item["deps"],
-                    render_ms,
-                    extra=extra,
-                )
-                shots_report.append(
-                    {
-                        "shot_id": shot["shot_id"],
-                        "producer": prod,
-                        "start_frame": shot["start_frame"],
-                        "end_frame": shot["end_frame"],
-                        "duration_frames": shot["duration_frames"],
-                        "cache_status": "MISS",
-                        "cache_key": item["cache_key"],
-                        "artifact_path": str(item["media_path"]),
-                        "render_ms": round(render_ms, 2),
-                        "size_bytes": meta["size_bytes"],
-                        "sha256": meta["sha256"],
-                    }
-                )
+            shots_report = [shot_report(item) if item["hit"] else
+                            produce(item, manifest, codec, browser, srv) for item in plan]
+            cache_hits = sum(row["cache_status"] == "HIT" for row in shots_report)
+            cache_misses = len(plan) - cache_hits
 
             # 2. Render cached Thai Master Overlays + write SRT
             overlay_segments = render_overlay_segments(manifest, browser, cache_dir=cdir)
@@ -457,13 +412,18 @@ def build_episode(
     shot_paths = [item["media_path"] for item in plan]
     out_mp4 = export_dir / f"{ep_id}_master.mp4"
     enc_preset = "veryfast" if manifest["build_mode"] == "draft" else "medium"
-    asm_info = _assemble_master_video(
-        manifest, shot_paths, overlay_segments, master_wav, out_mp4, codec, work_dir, preset=enc_preset
-    )
+    with staged(out_mp4) as temp_mp4:
+        asm_info = _assemble_master_video(
+            manifest, shot_paths, overlay_segments, master_wav, temp_mp4, codec, work_dir, preset=enc_preset
+        )
 
+    asm_info["out_mp4"] = str(out_mp4)
     mobile_info = None
     if make_mobile:
-        mobile_info = _render_mobile_preview(out_mp4, export_dir / f"{ep_id}_mobile_540x960.mp4")
+        mobile = export_dir / f"{ep_id}_mobile_540x960.mp4"
+        with staged(mobile) as temp_mobile:
+            mobile_info = _render_mobile_preview(out_mp4, temp_mobile)
+        mobile_info["mobile_mp4"] = str(mobile)
 
     # 5. Technical QC on final decoded MP4
     qc_result = run_master_qc(out_mp4, manifest, audio_info=audio_info)
@@ -518,7 +478,7 @@ def build_episode(
     }
 
     report_path = export_dir / "build_report.json"
-    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    publish_bytes(report_path, (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode())
     report["report_path"] = str(report_path)
     return report
 

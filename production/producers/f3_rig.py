@@ -1,6 +1,8 @@
 """PRODUCER 1: f3_rig — Deterministic F3Rig + F3Wardrobe + Minimal P7 Crowd renderer."""
 from __future__ import annotations
 
+import hashlib
+from ..lib.safety import publish_bytes
 import base64
 import json
 import subprocess
@@ -783,10 +785,11 @@ def render_f3_rig_shot(
                 rel = ap.relative_to(REPO_ROOT).as_posix()
                 scene[k + "_url"] = f"/{rel}"
 
-    harness_path = REPO_ROOT / "render_cache" / "_f3_harness.html"
+    digest = hashlib.sha256(_F3_HARNESS_HTML.encode()).hexdigest()
+    harness_path = REPO_ROOT / "render_cache" / f"_f3_{digest}.html"
     harness_path.parent.mkdir(parents=True, exist_ok=True)
     if not harness_path.exists() or harness_path.read_text(encoding="utf-8") != _F3_HARNESS_HTML:
-        harness_path.write_text(_F3_HARNESS_HTML, encoding="utf-8")
+        publish_bytes(harness_path, _F3_HARNESS_HTML.encode())
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg_cmd = [
@@ -813,7 +816,7 @@ def render_f3_rig_shot(
     page.on("requestfailed", lambda req: failed_reqs.append(f"{req.url}: {req.failure}"))
 
     try:
-        page.goto(f"{server.url}/render_cache/_f3_harness.html", wait_until="networkidle")
+        page.goto(f"{server.url}/render_cache/{harness_path.name}", wait_until="networkidle")
         init_info = page.evaluate(
             "(cfg) => window.initShot(cfg)",
             {
