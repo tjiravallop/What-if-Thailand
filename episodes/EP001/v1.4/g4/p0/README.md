@@ -1,6 +1,6 @@
 # EP001 · G4 P0 · T09 · 02 ART → 03 มูฟ
 
-ฐาน work `1e33948` · สาขา `wit/ep001/g4-p0-art` · รอตรวจภาพนิ่ง · DRAFT_ONLY / RIGHTS PENDING
+ฐาน work `1e33948` · สาขา `wit/ep001/g4-p0-art` · เจ้าของอนุมัติภาพนิ่ง R02 ทั้ง 3 ช็อตและ POV ที่ `72db23b` แล้ว · DRAFT_ONLY / RIGHTS PENDING
 
 ภาพนิ่งทดลองหนึ่งท่าต่อช็อต ครอบคลุมแผนเวลา 240 เฟรม 24 fps ตาม [G3](../../boards/timing.json) ยังไม่มีงานเคลื่อนไหว G5
 
