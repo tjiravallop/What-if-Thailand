@@ -35,13 +35,22 @@ def plan():
         # SH02's complete leaves and slide them to the approved SH03 positions.
         if i==28:
             closed=A/cuts[26]['stack']
-            doors={l['id']:l for l in json.loads(closed.read_text())['layers']
+            previous=json.loads(closed.read_text())
+            # Carry the passengers on both sides of the glass across the cut.
+            for name in ('FOCUS','G02','passenger','BYSTANDER'):
+                s['actors'][name]=previous['actors'][name]
+            del s['actors']['WAIT']
+            waiting=next(l for l in previous['layers'] if l['id']=='BYSTANDER')
+            s['layers']=[waiting if l['id']=='WAIT' else l for l in s['layers']]
+            index=next(j for j,l in enumerate(s['layers']) if l['id']=='door_L')
+            s['layers'][index:index]=[l for l in previous['layers'] if l['id'] in ('FOCUS','G02')]
+            doors={l['id']:l for l in previous['layers']
                    if l['id'].startswith(('door_', 'platform_gate_'))}
             s['layers']=[doors.get(l['id'],l) for l in s['layers']]
         assets={}
         for l in s['layers']:
             k=l['id']
-            path=(closed.parent if i==28 and k in doors else file.parent)/l['file']
+            path=(closed.parent if i==28 and (k in doors or k in ('FOCUS','G02','BYSTANDER','passenger')) else file.parent)/l['file']
             if k.startswith('camera_ui_'):
                 path=A/'camera-ui'/(k[10:]+'.svg')
             assert path.is_file(),path

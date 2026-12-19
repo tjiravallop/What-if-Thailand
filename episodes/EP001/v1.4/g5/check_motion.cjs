@@ -10,6 +10,11 @@ const prepare=require('./full.js')
  for(const [j,r] of read('index.json').entries()){
   if(r.p0)continue
   const s=read(r.stack)
+  if(j===27){
+   const previous=read(read('index.json')[26].stack)
+   for(const key of ['FOCUS','G02','passenger','BYSTANDER'])s.actors[key]=previous.actors[key]
+   delete s.actors.WAIT
+  }
   const sample=await prepare({i:j+1,s,assets:{}},W)
   const prev={}
   for(let f=r.start;f<r.endExclusive;f++){
@@ -30,13 +35,18 @@ const prepare=require('./full.js')
     const z=cast.Z01,ear=z.world(z.m.ear),scale=z.c.scale/4.03
     const x=ear[0]-112*scale,y=ear[1]+154*scale
     const post=s.layers.find(l=>l.id==='occluder')
-    assert.ok(x>post.x+8&&x<post.x+post.w-8,'post '+f)
+    assert.ok(Math.abs(x-(j===18?668:574))<post.w*.21-2,'post '+f)
     const a=j===18?cast.G02:cast.G03
     const arm=a.m.arm[j===18?1:0]
     const [ax,ay]=a.world(arm.shoulder),[bx,by]=a.world(arm.elbow)
     const d=j===18?Math.hypot(...a.world(arm.wrist).map((v,n)=>v-[x,y][n])):
        Math.abs((bx-ax)*(ay-y)-(ax-x)*(by-ay))/Math.hypot(bx-ax,by-ay)
     assert.ok(d<18,'contact '+f+' '+d)
+   }
+   if(j===19 && u>.85){
+    const a=cast.G03,arm=a.m.arm
+    const p=a.world(arm[1].wrist),q=a.world(arm[0].shoulder)
+    assert.ok(Math.hypot(p[0]-q[0],p[1]-q[1])<95,'upper arm reaction '+f)
    }
    count++
   }

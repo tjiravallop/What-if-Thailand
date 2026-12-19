@@ -3,9 +3,9 @@ import json
 from render import A, cuts, timing, plan
 
 def timeline():
-    list(plan())
+    staged={i:s for i,s,_ in plan()}
     for i,(row,cue) in enumerate(zip(cuts,timing,strict=True),1):
-        stack=json.loads((A/row['stack']).read_text())
+        stack=staged.get(i) or json.loads((A/row['stack']).read_text())
         actors=stack['actors']
         yield dict(**cue, shot_number=i, stack='../g4/'+row['stack'],
                    source='p0' if row['p0'] else 'full.js',
