@@ -512,10 +512,10 @@ function street(i){
    dot(cream,847,1471,68,29);line(red,9,843,1484,896,1448)
   }
   if(i===6){
-   layer('ambulance_shadow');dot('#17283b88',150,940,54,12)
-   layer('ambulance');g.save();g.transform(1,0,-.48,1,195,845);g.drawImage(bank.ambulance,-62,-100,124,200);g.restore()
-   layer('beacon');glow(231,792,48,'#ff442399');glow(205,792,48,'#4df9ff88')
-   crowd([[946,829,.39],[978,883,.44],[1010,935,.51]])
+   layer('ambulance_shadow');dot('#17283b88',225,1118,88,17)
+   layer('ambulance');g.drawImage(bank.ambulance,133,818,184,300)
+   layer('beacon');glow(246,887,40,'#ff442388');glow(200,887,40,'#4df9ff77')
+   crowd([[1055,635,.27],[1060,695,.30],[1065,754,.33]])
   }
  }
  near()
