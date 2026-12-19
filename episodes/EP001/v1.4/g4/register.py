@@ -49,6 +49,10 @@ for i,e in enumerate(items,1):
                 where += ' + '+path
         refs += ' HANDOFF'
         missing += ' · รถคลังใหม่ยังไม่พบใบอนุญาตและผู้สร้างรายชิ้น ต้องยืนยันสิทธิ์'
+    if i==6:
+        where += ' + creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_ambulance_rescue.png'
+        refs += ' HANDOFF'
+        missing += ' · เจ้าของอนุมัติใช้ assets ตามข้อความในแชต แต่ยังไม่พบใบอนุญาตและผู้สร้างรายชิ้น'
     if i==10:
         where += ' + creative/environments/handoff/props_library/Thai_Props_BTS/bts_trash_bin.png'
         refs += ' HANDOFF'
