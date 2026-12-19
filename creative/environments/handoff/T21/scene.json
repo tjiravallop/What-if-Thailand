@@ -1,0 +1,47 @@
+﻿{
+    "id":  "T21",
+    "episode":  "EP001_BASE",
+    "brief_code":  "T21",
+    "title":  "Bangkok Urban Scene T21",
+    "version":  1,
+    "style":  "TRUE_F3",
+    "status":  "OWNER_APPROVED",
+    "canvas_target":  [
+                          1080,
+                          1920
+                      ],
+    "plate_size":  [
+                       1600,
+                       1920
+                   ],
+    "overscan_x_px":  520,
+    "source_far_file":  "T21_far.png",
+    "source_near_file":  "T21_near.png",
+    "has_near":  true,
+    "alpha_cutout":  "none",
+    "recommended_sky_parallax":  null,
+    "layers":  [
+                   {
+                       "path":  "far.png",
+                       "alpha_cutout":  "none",
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "far"
+                   },
+                   {
+                       "path":  "near.png",
+                       "transparent":  true,
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "near"
+                   }
+               ],
+    "recommended_props":  [
+
+                          ],
+    "clean_plate_verified":  true
+}

@@ -1,10 +1,12 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
+**00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ ยังไม่เปลี่ยนภาพ G4 หรือสถานะสิทธิ์
+
 ผ่าน G1–G3 และ[ภาพนิ่ง P0 R02](episodes/EP001/v1.4/g4/p0/README.md) สามช็อตกับ POV ที่ `72db23b` รวมจาก `51610bb` ล็อกเวลา [G3](episodes/EP001/v1.4/boards/timing.json) เหนือ CSV ทั้งตอน 145 วินาที 24 fps · DRAFT_ONLY / RIGHTS PENDING
 
 **02 อาร์ต · G4 ส่งตรวจ 38/38 ช็อต** `wit/ep001/g4-art` ฐาน ef769ce · [ภาพรวม](episodes/EP001/v1.4/g4/overview.jpg) · [คู่มือและเลเยอร์](episodes/EP001/v1.4/g4/README.md) · [สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) เก็บ P0 ทั้งสามช็อตเดิม เพิ่มภาพนิ่ง 35 ช็อตตาม G3 รอ 06 ตรวจแล้วให้ 00 พิจารณารวมงาน ยังต้องยืนยันสถานที่ สิทธิ์ OPEN-54 และคลิป POV จริง ห้ามเผยแพร่
 
-**03 มูฟ · พร้อมเริ่มทดลอง 10 วินาทีเท่านั้น** `wit/ep001/g5-p0-motion` ใช้ R02 ตรวจขา G01/G03 และไหล่ POV ที่เปลี่ยนจาก `933d132` ระหว่างทำใน `episodes/EP001/v1.4/g5/p0/` ใช้ Rig เดิมและ IK เฟรม [1224,1464) ตัดที่ 1320 และ 1371 ตรวจการจับ บังปาก เปิดตา ชนกระเป๋า และกุมแขนทุกเฟรมที่เกี่ยวข้อง ส่ง MP4 แนวตั้งและซอร์สให้ 06 และ 00 เพื่อให้เจ้าของดู ก่อนขยาย G5
+**03 มูฟ · G5 Pilot ผ่านและปิดงานที่ 7f2811d** `wit/ep001/g5-p0-motion` ฐาน ef769ce · [MP4 10 วินาที](episodes/EP001/v1.4/g5/p0/review/EP001-G5-P0-1224-1464.mp4) และ [ซอร์ส ผลตรวจและมุมมือถือ](episodes/EP001/v1.4/g5/p0/README.md) ใช้ R02 เฟรม [1224,1464) ตรวจครบ 240 เฟรม + POV 51 เฟรม ยังไม่มีเสียงหรือซับ เจ้าของอนุมัติเฉพาะ Pilot และ POV ยังไม่ขยายเต็มตอน · DRAFT_ONLY / RIGHTS PENDING
 
 **05 คิว · พร้อมเริ่ม P8 Render Node** `wit/p8/node-safety` ทำการติดตั้งและความปลอดภัยแคชก่อน เมื่อผ่านให้ต่อ scheduler, Post QC และ benchmark ในสาขาเดียว ดูเกณฑ์ด้านล่าง ส่งผลจริงและคำสั่งทำซ้ำให้ 06 และ 00
 

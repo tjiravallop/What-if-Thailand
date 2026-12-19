@@ -1,0 +1,47 @@
+﻿{
+    "id":  "T30",
+    "episode":  "EP002",
+    "brief_code":  "BG06",
+    "title":  "Phrom Phong Sidewalk Win-Moto Stand (18:20)",
+    "version":  1,
+    "style":  "TRUE_F3",
+    "status":  "OWNER_APPROVED",
+    "canvas_target":  [
+                          1080,
+                          1920
+                      ],
+    "plate_size":  [
+                       1600,
+                       1920
+                   ],
+    "overscan_x_px":  520,
+    "source_far_file":  "T30_PhromPhong_WinSidewalk_far.png",
+    "source_near_file":  null,
+    "has_near":  false,
+    "alpha_cutout":  "sky",
+    "recommended_sky_parallax":  "../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+    "layers":  [
+                   {
+                       "path":  "../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+                       "size":  [
+                                    2400,
+                                    1920
+                                ],
+                       "role":  "sky_parallax"
+                   },
+                   {
+                       "path":  "far.png",
+                       "alpha_cutout":  "sky",
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "far"
+                   }
+               ],
+    "recommended_props":  [
+                              "street_props",
+                              "street_signs"
+                          ],
+    "clean_plate_verified":  true
+}
