@@ -216,7 +216,11 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
    if(id==='curtain')around(591,176,0,2.12-1.43*beat(.04,.45,.77))
    if(id==='traffic_mixed')around(540,960,0,1.014,1.014)
    if(['helmet','vest'].includes(id))around(...actors.WIN.world(actors.WIN.m.hip),actors.WIN.lean)
-   if(['ambulance','beacon'].includes(id))g.translate(58*(u-.5),305*(u-.5))
+   // T19 sits in a narrow traffic gap. Keep the approved G4 position at mid-shot.
+   if(['ambulance_shadow','ambulance','beacon'].includes(id)){
+    const creep=e(0,1)-.5
+    g.translate(-8*creep,36*creep)
+   }
    if(id==='beacon')g.globalAlpha=.4+.6*Number(t%14<7)
 
    if(id==='briefcase')g.translate(0,-110*release)

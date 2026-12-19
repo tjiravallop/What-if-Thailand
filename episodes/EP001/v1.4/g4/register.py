@@ -1,6 +1,15 @@
 """Publish the layered local review, provenance register, checksums and shot list."""
 from build import D,R,H,rows,timing,csv,json
 import hashlib
+# Owner-approved frames at 9ea9f2e and SC02_SH03 at 3386d54.
+approved_frames={
+    "SC01_SH01": "cfce14bb391af306a3aaf489467d9625cc1aeead632d18ea454191782fc97e5c",
+    "SC01_SH02": "fb0ccbfbb241965045941c7e7f4c127c406ce79fc4bbb2cecaa0c08af75ee9a7",
+    "SC01_SH03": "f9ee737a88686548846d375d7619838775de06ba50818025bc9887c84e574be9",
+    "SC02_SH03": "773c2de2fad856bf2e79d744d0f06434b4d6e64ed57860c0fdf44854853da8fc",
+    "SC04_SH01": "af8d9eb964668a760850ab43491facea87b36acdfbbad57b565e5aa8b0cf876d",
+    "SC11_SH01": "80ea31e98e9a31da1d62f4aed43c78d7be0276f4ceb303a3211d1d00b3be38f5"
+}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def write(file,data):(D/file).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 def compact(p):return p.relative_to(R).as_posix()
@@ -49,6 +58,10 @@ for i,e in enumerate(items,1):
                 where += ' + '+path
         refs += ' HANDOFF'
         missing += ' · รถคลังใหม่ยังไม่พบใบอนุญาตและผู้สร้างรายชิ้น ต้องยืนยันสิทธิ์'
+    if i==6:
+        where += ' + creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_ambulance_rescue.png'
+        refs += ' HANDOFF'
+        missing += ' · เจ้าของอนุมัติใช้ assets ตามข้อความในแชต แต่ยังไม่พบใบอนุญาตและผู้สร้างรายชิ้น'
     if i==10:
         where += ' + creative/environments/handoff/props_library/Thai_Props_BTS/bts_trash_bin.png'
         refs += ' HANDOFF'
@@ -63,8 +76,9 @@ for i,e in enumerate(items,1):
         l['file']=p.relative_to(D).as_posix()
         ls.append(l)
         parts.append(dict(shot=key,asset=e['id']+'-'+l['id'],path=l['file'],x=l['x'],y=l['y'],width=l['w'],height=l['h'],sha256=sha(p)))
-    review.append(dict(**e,parts=ls))
-    rights.append(dict(shot=key,asset=e['id'],frames=f"{e['start']}..{e['endExclusive']-1}",background=e['plan'],source=where,reference=refs,cast=' '.join(k+'='+v['pair'] for k,v in a['actors'].items()),stack=e['stack'],visual='OWNER_APPROVED_STILL' if e['p0'] else 'OWNER_PENDING',release='DRAFT_ONLY / RIGHTS_PENDING',pending=missing))
+    approved=e['p0'] or approved_frames.get(key)==e['sha256']
+    review.append(dict(**e,parts=ls,approved=approved))
+    rights.append(dict(shot=key,asset=e['id'],frames=f"{e['start']}..{e['endExclusive']-1}",background=e['plan'],source=where,reference=refs,cast=' '.join(k+'='+v['pair'] for k,v in a['actors'].items()),stack=e['stack'],visual='OWNER_APPROVED_STILL' if approved else 'OWNER_PENDING',release='DRAFT_ONLY / RIGHTS_PENDING',pending=missing))
 assert len(rights)==38 and len({p['asset'] for p in parts})==len(parts)
 dump('rights.csv',rights);dump('layers.csv',parts)
 (D/'review.html').write_text((D/'viewer.html').read_text().replace('/*INDEX*/[]',json.dumps(review,ensure_ascii=False)))

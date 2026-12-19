@@ -45,7 +45,7 @@ def generate(nums):
     p.evaluate('Promise.all([F3Rig.ready,F3Wardrobe.ready])')
     loaded=set()
     props=H/'props_library'
-    for name,path in {'car1':'T19_HighAngle_Front/t19_front_hatchback_white.png','car2':'T19_HighAngle_Front/t19_front_sedan_maroon.png','car3':'T19_HighAngle_Front/t19_front_taxi_pink.png','bin':'Thai_Props_BTS/bts_trash_bin.png'}.items():
+    for name,path in {'car1':'T19_HighAngle_Front/t19_front_hatchback_white.png','car2':'T19_HighAngle_Front/t19_front_sedan_maroon.png','car3':'T19_HighAngle_Front/t19_front_taxi_pink.png','ambulance':'T19_HighAngle_Front/t19_front_ambulance_rescue.png','bin':'Thai_Props_BTS/bts_trash_bin.png'}.items():
         p.evaluate('loadImage',[name,data(props/path)])
     for name in ['record','guides','focus']:
         p.evaluate('loadImage',['ui_'+name,data(D/'camera-ui'/f'{name}.svg')])

@@ -512,14 +512,20 @@ function street(i){
    dot(cream,847,1471,68,29);line(red,9,843,1484,896,1448)
   }
   if(i===6){
-   layer('ambulance');move(382,1025,.79,-.19)
-   rect('#b7d1c2',-161,-321,322,649,44,11);rect(cream,-137,-291,273,411,20,7)
-   rect(navy,-138,130,268,116,19);rect(blue,-112,146,209,74,9)
-   dot(blue,0,-109,112);line(cream,18,-94,-112,-49,-112,-19,-159,13,-54,38,-112,90,-112)
-   for(let x of [-105,72])rect(warm,x,284,46,21,7)
-   g.restore();layer('beacon');rect(ink,259,1045,263,59,8)
-   for(let j=0;j<2;j++){rect(j?red:mint,270+j*121,1050,116,47,7);glow(316+j*125,1078,196,j?'#ff4423c0':'#4df9ff99')}
-   crowd([[946,829,.39],[978,883,.44],[1010,935,.51]])
+   layer('ambulance_shadow');dot('#17283b88',225,1118,88,17)
+   layer('ambulance');g.drawImage(bank.ambulance,133,818,184,300)
+   layer('beacon');glow(246,887,40,'#ff442388');glow(200,887,40,'#4df9ff77')
+   // Clear strip of asphalt between the grey car and the bus.
+   layer('pedestrian_shadows')
+   const ground=g
+   crowd([[818,864,.32,true],[886,881,.34,true],[959,914,.31,true]])
+   for(const id of ['P7_1','P7_2','P7_3']){
+    const {x,y}=meta.actors[id]
+    ground.fillStyle='#14203988'
+    ground.beginPath()
+    ground.ellipse(x+5,y,24,5,0,0,Math.PI*2)
+    ground.fill()
+   }
   }
  }
  near()
