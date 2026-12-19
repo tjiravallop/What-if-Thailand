@@ -32,6 +32,34 @@ for s,t,r in zip(shots,timing,rights):
         if k=='Z01':assert 'run' not in m.get('pose','').lower()
         assert m['scale']>0
     assert [p['asset'] for p in layers if p['shot']==s['key']]==[s['id']+'-'+(j if s['p0'] else j['id']) for j in stack['layers']]
+# Independent screen-space marks on the T12 road, in the wide master.
+# Test only opaque vehicle bodies. The open door intentionally crosses a line.
+for n,expected in enumerate([{'taxi','white','maroon'},{'maroon'},{'taxi','white'}],1):
+    folder=D/'shots'/f'SC01_SH0{n}'
+    stack=read(folder/'stack.json')
+    cam=stack['camera']
+    cx,cy=cam['center']
+    cars={l['id'][8:]:l for l in stack['layers'] if l['id'].startswith('vehicle_')}
+    assert cars.keys()==expected
+    for name,l in cars.items():
+        with Image.open(folder/l['file']) as im:
+            assert im.format=='PNG' and im.mode=='RGBA'
+            alpha=im.getchannel('A').point(lambda a:255 if a>=128 else 0)
+            assert alpha.getextrema()==(0,255)
+            gaps=[]
+            for y in range(im.height):
+                box=alpha.crop((0,y,im.width,y+1)).getbbox()
+                if not box:continue
+                t=((l['y']+y-960)/cam['zoom']+cy-1000)/250
+                dividers=[454-194*t,580-136*t,690-50*t,815+43*t]
+                k={'taxi':0,'maroon':1,'white':2}[name]
+                a,b=[(l['x']+j-540)/cam['zoom']+cx-260 for j in (box[0],box[2])]
+                gaps.append(min(a-dividers[k],dividers[k+1]-b))
+            assert min(gaps)>0,(folder,name,min(gaps))
+            print(folder.name,name,'lane clearance at master scale',round(min(gaps),1))
+ui=read(D/'shots/SC11_SH01/stack.json')['layers']
+assert [l['id'] for l in ui if l['id'].startswith('camera_ui_')]==['camera_ui_guides','camera_ui_focus','camera_ui_record']
+assert Image.open(D/'camera-ui/preview.jpg').size==(1080,1920)
 assert len(roles)==11
 for p in layers:
     f=D/p['path']

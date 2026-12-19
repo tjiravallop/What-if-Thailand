@@ -4,7 +4,7 @@
 
 ผ่าน G1–G3 และ[ภาพนิ่ง P0 R02](episodes/EP001/v1.4/g4/p0/README.md) สามช็อตกับ POV ที่ `72db23b` รวมจาก `51610bb` ล็อกเวลา [G3](episodes/EP001/v1.4/boards/timing.json) เหนือ CSV ทั้งตอน 145 วินาที 24 fps · DRAFT_ONLY / RIGHTS PENDING
 
-**02 อาร์ต · G4 ปรับคลังใหม่ ส่งตรวจ 38/38 ช็อต** `wit/ep001/g4-art` ฐาน ef769ce · [ภาพรวม](episodes/EP001/v1.4/g4/overview.jpg) · [คู่มือและเลเยอร์](episodes/EP001/v1.4/g4/README.md) · [สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) เก็บ P0 ทั้งสามช็อตเดิม เพิ่มภาพนิ่ง 35 ช็อตตาม G3 รอ 06 ตรวจแล้วให้ 00 พิจารณารวมงาน ยังต้องยืนยันสถานที่ สิทธิ์ OPEN-54 และคลิป POV จริง ห้ามเผยแพร่
+**02 อาร์ต · G4 รอเจ้าของพิจารณา** `wit/ep001/g4-art` ฐาน work 1fc67d3 · ชุด 757eea3 ไม่ผ่าน แก้ [ห้าช็อตและ Camera UI](episodes/EP001/v1.4/g4/revision.jpg) จัดรถตามช่อง T12 คง P0 R02 และเวลา G3 ยังไม่ส่งทีมอื่น รอยืนยัน[สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) สถานที่ OPEN-54 และคลิป POV จริง ห้ามเผยแพร่
 
 **03 มูฟ · G5 Pilot ผ่านและปิดงานที่ 7f2811d** `wit/ep001/g5-p0-motion` ฐาน ef769ce · [MP4 10 วินาที](episodes/EP001/v1.4/g5/p0/review/EP001-G5-P0-1224-1464.mp4) และ [ซอร์ส ผลตรวจและมุมมือถือ](episodes/EP001/v1.4/g5/p0/README.md) ใช้ R02 เฟรม [1224,1464) ตรวจครบ 240 เฟรม + POV 51 เฟรม ยังไม่มีเสียงหรือซับ เจ้าของอนุมัติเฉพาะ Pilot และ POV ยังไม่ขยายเต็มตอน · DRAFT_ONLY / RIGHTS PENDING
 

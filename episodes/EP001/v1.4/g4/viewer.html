@@ -29,7 +29,7 @@ function openAt(n){
  $('view').replaceChildren();$('list').replaceChildren()
  $('shot').textContent=a.key+' · '+a.plan
  $('info').textContent=a.action
- $('note').textContent='เฟรม '+a.start+'–'+(a.endExclusive-1)+'  •  '+a.cast+(a.p0?'  •  P0 ผ่านภาพนิ่งแล้ว':'  •  รอ 06 ตรวจ')
+ $('note').textContent='เฟรม '+a.start+'–'+(a.endExclusive-1)+'  •  '+a.cast+(a.p0?'  •  P0 ผ่านภาพนิ่งแล้ว':'  •  รอเจ้าของพิจารณา')
  $('full').href=a.preview;$('json').href=a.stack
  for(const l of a.parts){
   const img=new Image();img.src=l.file;img.alt=l.id

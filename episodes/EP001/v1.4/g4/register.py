@@ -41,7 +41,12 @@ for i,e in enumerate(items,1):
         where+=' + p0/FAH-POV.jpg'
         refs='T09-1';missing+=' · เปลี่ยนภาพทดสอบเป็น POV เฉพาะปฏิกิริยาจากไทม์ไลน์จริงก่อนปล่อย'
     if i in (1,2,3):
-        where += ' + creative/environments/handoff/props_library/T14_TopDown_Vehicles/topdown_hatchback_white.png + T19_HighAngle_Rear/t19_rear_sedan_maroon.png + T19_HighAngle_Front/t19_front_taxi_pink.png'
+        vehicles={'vehicle_white':'hatchback_white','vehicle_maroon':'sedan_maroon','vehicle_taxi':'taxi_pink'}
+        for layer in a['layers']:
+            if layer['id'] in vehicles:
+                path='creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_'+vehicles[layer['id']]+'.png'
+                assert (R/path).is_file()
+                where += ' + '+path
         refs += ' HANDOFF'
         missing += ' · รถคลังใหม่ยังไม่พบใบอนุญาตและผู้สร้างรายชิ้น ต้องยืนยันสิทธิ์'
     if i==10:
@@ -59,7 +64,7 @@ for i,e in enumerate(items,1):
         ls.append(l)
         parts.append(dict(shot=key,asset=e['id']+'-'+l['id'],path=l['file'],x=l['x'],y=l['y'],width=l['w'],height=l['h'],sha256=sha(p)))
     review.append(dict(**e,parts=ls))
-    rights.append(dict(shot=key,asset=e['id'],frames=f"{e['start']}..{e['endExclusive']-1}",background=e['plan'],source=where,reference=refs,cast=' '.join(k+'='+v['pair'] for k,v in a['actors'].items()),stack=e['stack'],visual='OWNER_APPROVED_STILL' if e['p0'] else 'REVIEW_06',release='DRAFT_ONLY / RIGHTS_PENDING',pending=missing))
+    rights.append(dict(shot=key,asset=e['id'],frames=f"{e['start']}..{e['endExclusive']-1}",background=e['plan'],source=where,reference=refs,cast=' '.join(k+'='+v['pair'] for k,v in a['actors'].items()),stack=e['stack'],visual='OWNER_APPROVED_STILL' if e['p0'] else 'OWNER_PENDING',release='DRAFT_ONLY / RIGHTS_PENDING',pending=missing))
 assert len(rights)==38 and len({p['asset'] for p in parts})==len(parts)
 dump('rights.csv',rights);dump('layers.csv',parts)
 (D/'review.html').write_text((D/'viewer.html').read_text().replace('/*INDEX*/[]',json.dumps(review,ensure_ascii=False)))

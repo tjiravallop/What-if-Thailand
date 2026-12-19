@@ -91,16 +91,20 @@ function pole(x,w=56){
 function trainShots(i){
  if(i===10){
   const near=room(1,757,960)
-  layer('E4_bin');g.drawImage(bank.bin,895,1014,84,157)
-  rain()
-  crowd([[694,830,.82],[819,831,.97],[869,829,1.22],[967,838,1.55]])
-  person('Z01',708,839,1.59,'zWalkLurch','infected',true)
-  person('YUM',810,826,1.82,'guard','worry',true)
+  layer('rain')
+  for(let j=0;j<90;j++){
+   const x=j*103%1080,y=422+x*.29+j*31%104
+   line('#a9deeb85',2,x,y,x-6,y+27)
+  }
+  layer('E4_bin');dot('#121e34af',967,1134,89,17);g.drawImage(bank.bin,912,969,106,171)
+  crowd([[575,832,.78],[714,835,.89],[749,838,1.07],[833,834,1.2]])
+  person('Z01',640,795,1.57,'zWalkLurch','infected',true)
+  person('YUM',812,859,1.96,'guard','worry',true)
   handheld('YUM','map')
-  person('DAN',494,819,2.07,'idleBreath','happy',true)
+  person('DAN',449,846,2.17,'idleBreath','happy',true)
   sling()
-  person('TON',208,814,2.46,'idleBreath','worry')
-  near();stamp('อโศก  •  E4','17:45 น.',1580)
+  person('TON',148,891,2.31,'idleBreath','worry')
+  near();stamp('อโศก  •  E4','17:45 น.',154)
  }
  if(i===11){
   const near=room()
@@ -202,7 +206,7 @@ function pack(id){
  const item=meta.layers.find(a=>a.id===id)
  const {x,y,w,h}=item,l=canvas(w,h)
  l.getContext('2d').drawImage(layers[id],-x,-y)
- return {...item,data:l.toDataURL('image/webp',.96).split(',')[1]}
+ return {...item,data:l.toDataURL(id.startsWith('vehicle_')?'image/png':'image/webp',.96).split(',')[1]}
 }
 function flush(){for(const c of Object.values(layers))c.width=1;layers={}}
 
@@ -396,39 +400,92 @@ function sedan(x,y,s,open=false){
  }
  g.restore()
 }
+// T12 Day 1 traffic faces the viewer. Samples in the 1080-wide master
+// (plate x minus 260), measured on lane dividers at y=1000 and y=1500.
+function parked(lane,y,key,id,open=false){
+ const edges=[[456,64],[579,310],[688,589],[818,900]]
+ const at=([a,b])=>a+(b-a)*(y-1000)/500
+ const l=edges[lane],r=edges[lane+1],x=(at(l)+at(r))/2
+ const slope=(l[1]-l[0]+r[1]-r[0])/1000
+ const s=(at(r)-at(l))*.695/150
+ const {zoom:z,center:[cx,cy]}=meta.camera
+ const u=540+(x+260-cx)*z,v=960+(y-cy)*z
+ if(u+150*s*z<0||v-125*s*z>H||v+210*s*z<0||u-220*s*z>W)return
+ function local(name){
+  layer(name)
+  g.setTransform(z*s,0,slope*z*s,z*s,u,v)
+ }
+ local('shadow_'+id)
+ g.shadowColor='#0c1327';g.shadowBlur=9*s*z
+ path('#0b172bba','M-57 -52L61 -49 99 58 76 104 -54 96 -69 65Z')
+ dot('#080e1ee0',1,76,66,19)
+ if(open){
+  path('#10193099','M-57 35L-142 4 -135 23 -54 61Z')
+  local('puddle')
+  path('#59869399','M-137 127Q-121 113 -86 114L-66 110 17 112 43 117 73 119 60 124 89 128 83 135 45 138 26 147 -8 145 -39 153 -68 151 -89 162 -106 157 -91 144 -118 140 -109 134Z')
+  line('#accdcc99',1,-138,127,-87,114,-12,113)
+  local('indicator_reflection')
+  glow(-48,132,40,'#ff842baa')
+  for(let j=0;j<18;j++){
+   const dx=12*Math.sin(j*4),h=116+2.3*j
+   line(j%3?'#ffb143cd':'#ffef9ae0',j%3?1:2,-68+dx,h,-27+dx-j*.7,h)
+  }
+ }
+ local('vehicle_'+id)
+ g.imageSmoothingQuality='high'
+ g.filter='saturate(72%) brightness(82%)'
+ g.drawImage(bank[key],-75,-96,150,192)
+ g.filter='none'
+ if(key!=='car3')rect('#182338',-10,54,20,13,3)
+ g.globalCompositeOperation='source-atop'
+ rect(grad(-96,96,'#ffae6444','#28547633','#161d3755'),-76,-96,152,192)
+ if(open){
+  local('door_open')
+  path('#162134','M-60 -11L-71 -23 -144 -62 -154 -20 -67 27Z',3)
+  path('#546f7b','M-70 -17L-140 -54 -146 -31 -71 6Z')
+  path('#f7b87c77','M-138 -52L-112 -38 -141 -36Z')
+  path('#753140','M-70 9L-149 -29 -150 -20 -68 24Z')
+  line('#f6a166',2,-64,-14,-143,-60,-152,-21)
+  line('#ddb5a2',2,-138,-19,-127,-14)
+  local('indicator')
+  glow(-52,45,36,'#ff8a1aeb')
+  path('#ffda75','M-61 37L-46 48 -44 54 -59 49Z')
+ }
+}
 function street(i){
- const shots=[[1,800,960],[1.58,718,1262],[1.46,1090,965],[1,800,960],[1.34,800,1190],[1.45,743,1217]]
+ const shots=[[1,800,960],[3.55,725,1378],[2.53,937,790],[1,800,960],[1.34,800,1190],[1.45,743,1217]]
  const [z,cx,cy]=shots[i-1],near=room(z,cx,cy)
  if(i<=3){
   layer('day7_grade');rect(grad(0,H,'#222b4777','#244b6066','#0c192899'),0,0,W,H)
-  if(i!==2){
-   layer('abandoned');g.drawImage(bank.car2,267,1140,130,240);g.drawImage(bank.car1,606,1011,74,142);g.drawImage(bank.car3,449,895,49,100)
-  }
+  parked(0,993,'car3','taxi')
+  parked(2,1108,'car1','white')
+  parked(1,1350,'car2','maroon',true)
   if(i===1){
-   person('Z01',552,1184,.52,'zWalkDrag','infected',true)
-   cast.Z02='04/Z04';person('Z02',299,1362,.75,'zWalkLurch','infected',false,.68)
+   person('Z01',713,1243,.49,'zWalkDrag','infected',true)
+   cast.Z02='04/Z04';person('Z02',276,1422,.62,'zWalkLurch','infected',false,.68)
    stamp('เรื่องสมมติ','EP001   ขบวนที่พาเชื้อไปด้วย',330)
   }
-  if(i===2){
-   layer('puddle')
-   path('#5ea4ab96','M10 1480L409 1207 1025 1337 728 1382 915 1474 540 1463 421 1653 169 1574Z')
-   for(let j=0;j<28;j++)line(j%3?'#f8a14a99':'#ffeea6af',4,401+68*Math.sin(j),1321+j*10,630+84*Math.cos(j),1321+j*10)
-   layer('door_open');g.drawImage(bank.car2,355,364,540,956);path('#344863','M418 762 L191 925 181 1035 419 889Z',8);path('#192135','M406 790L216 931 215 1005 408 875Z');line(warm,8,418,762,191,925,181,1035)
-   stamp('วันที่ 7','กรุงเทพมหานคร')
-  }
+  if(i===2)stamp('วันที่ 7','กรุงเทพมหานคร')
   if(i===3){
-   layer('crossing')
-   for(let j=0;j<7;j++)path('#eacda399',`M${j*102-80} 1376l55 -9 -182 189 -81 4Z`)
-   layer('window');rect(ink,516,0,564,1076);rect(blue,574,123,506,870)
-   rect(grad(200,1067,'#e68242','#ffd983',navy),612,192,460,760)
-   person('passenger',847,633,1.57,'guard','fear',true)
+   // Use the painted crossing in the distance, without adding road markings.
+   layer('window')
+   path(ink,'M579 0H1080V1920H579Z')
+   rect(grad(210,1380,'#5a4856','#f9af5e','#ffdb94','#854442'),635,189,445,1160)
+   path('#f4c07b66','M640 303L1080 193 1080 467 640 522Z')
+   for(let k=0;k<9;k++)line('#38284170',5,633,244+k*28,1080,207+k*28)
+   person('passenger',896,713,2.45,'guard','fear',true)
    layer('curtain')
-   for(let j=0;j<6;j++){
-    const x=538+j*49;path(j%2?'#334967':'#607789',`M${x} 156h72l-99 829h-81Z`)
+   for(let j=0;j<5;j++){
+    const x=621+j*38
+    path(j%2?'#223552':'#405671',`M${x} 175h55q-68 590 -12 1157h-78Z`)
+    line('#f8bb7966',4,x+49,186,x+10,688,x+17,1325)
    }
-   rect(navy,992,121,88,923);rect(ink,439,963,641,162);line(warm,13,478,965,1080,965)
-   rect('#213550',535,1122,545,798)
-   for(let j=0;j<9;j++)rect(navy,530,1130+j*92,550,12)
+   layer('sill')
+   rect('#283750',579,0,58,1395);rect('#c69574',628,185,7,1124)
+   rect(navy,1046,0,34,1360);rect(ink,519,1304,561,101)
+   line(warm,10,528,1308,1080,1308)
+   rect('#22314a',579,1405,501,515)
+   for(let j=0;j<6;j++)rect(navy,579,1414+j*97,501,9)
   }
  }else{
   plate('T12','traffic_mixed',z,cx,cy)
@@ -553,15 +610,21 @@ function chatShell(i){
  dot(mint,257,453,48);dot(blue,257,444,16);dot(blue,257,479,29,15)
  txt(title,334,477,61,cream,519,'left')
  if(i===33){
-  rect('#325777',214,552,601,818,26)
-  // Left portion of the approved POV holds the reaction. Cover the contact area.
+  rect('#325777',289,550,502,832,22)
   layer('POV_reaction')
-  g.drawImage(bank.pov,0,405,499,797,239,579,551,737)
-  path('#1f2b45','M504 1331L565 1137Q637 1020 797 988V1331Z')
-  rect(ink,726,579,42,419);rect('#80b7ac',735,579,11,413)
-  dot('#0e162bc9',526,1154,67);path(cream,'M507 1119L570 1154 507 1192Z')
-
-  for(const id of ['record','guides','focus']){layer('camera_ui_'+id);g.drawImage(bank['ui_'+id],239,579,551,737)}
+  // Preserve the source aspect and stop the crop before the second face.
+  g.drawImage(bank.pov,0,243,504,896,315,566,450,800)
+  layer('POV_pole')
+  g.drawImage(bank.pov,880,243,88,896,686,566,79,800)
+  layer('POV_shoulder')
+  g.clip(new Path2D('M546 1366Q552 1185 636 1136L765 1096V1366Z'))
+  g.drawImage(bank.pov,580,1200,460,570,546,1096,219,270)
+  for(const id of ['guides','focus','record']){
+   layer('camera_ui_'+id)
+   g.drawImage(bank['ui_'+id],315,566,450,800)
+  }
+  layer('play')
+  dot('#0e162bdb',540,1233,51);path(cream,'M526 1203L573 1233 526 1263Z')
   layer('share');rect(mint,402,1391,465,90,42);txt('ส่งต่อ',637,1453,48,ink)
  }else if(i===35){
   txt('ผู้ดูแลกลุ่ม',435,631,45,mint)

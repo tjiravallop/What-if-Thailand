@@ -45,7 +45,7 @@ def generate(nums):
     p.evaluate('Promise.all([F3Rig.ready,F3Wardrobe.ready])')
     loaded=set()
     props=H/'props_library'
-    for name,path in {'car1':'T14_TopDown_Vehicles/topdown_hatchback_white.png','car2':'T19_HighAngle_Rear/t19_rear_sedan_maroon.png','car3':'T19_HighAngle_Front/t19_front_taxi_pink.png','bin':'Thai_Props_BTS/bts_trash_bin.png'}.items():
+    for name,path in {'car1':'T19_HighAngle_Front/t19_front_hatchback_white.png','car2':'T19_HighAngle_Front/t19_front_sedan_maroon.png','car3':'T19_HighAngle_Front/t19_front_taxi_pink.png','bin':'Thai_Props_BTS/bts_trash_bin.png'}.items():
         p.evaluate('loadImage',[name,data(props/path)])
     for name in ['record','guides','focus']:
         p.evaluate('loadImage',['ui_'+name,data(D/'camera-ui'/f'{name}.svg')])
@@ -65,7 +65,7 @@ def generate(nums):
         for part in info['layers']:
             img=p.evaluate('pack',part['id'])
             for k in ['x','y','w','h']:part[k]=img[k]
-            part['file']=part['id']+'.webp'
+            part['file']=part['id']+('.png' if part['id'].startswith('vehicle_') else '.webp')
             (dest/part['file']).write_bytes(base64.b64decode(img['data']))
         p.evaluate('flush')
         (dest/'stack.json').write_text(json.dumps(dict(id='EP001-G4-'+key,start=timing[i-1]['start'],endExclusive=timing[i-1]['end'],fps=24,canvas=[1080,1920],**info),indent=2)+'\n')

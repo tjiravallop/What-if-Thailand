@@ -53,7 +53,7 @@ with sync_playwright() as pw:
         if not p0:
             files=[j['file'] for j in a['layers']]
             assert len(files)==len(set(files)) and len(a['actors'])<=21
-            if not partial:assert sorted(files)==sorted(z.name for z in f.parent.glob('*.webp')),folder
+            if not partial:assert sorted(files)==sorted(z.name for z in f.parent.iterdir() if z.suffix in ('.webp','.png')),folder
             if not (D/prev).exists() or f.stat().st_mtime>(D/prev).stat().st_mtime or (not partial and '--changed' not in sys.argv):
                 (D/prev).write_bytes(base64.b64decode(p.evaluate('rebuild',[folder,a['layers']])))
         assert Image.open(D/prev).size==(1080,1920)
@@ -63,6 +63,19 @@ with sync_playwright() as pw:
         assert len(entries)==len(timing)==len(rows)==38 and entries[0]['start']==0 and entries[-1]['endExclusive']==3480 and all(a['endExclusive']==b['start'] for a,b in zip(entries,entries[1:]))
         (D/'index.json').write_text(json.dumps(entries,ensure_ascii=False,indent=2)+'\n')
         (D/'overview.jpg').write_bytes(base64.b64decode(p.evaluate('sheet',[entries,6,288])))
+        # Inspect the three SVGs at native size over the identical reaction crop.
+        stack=json.loads((D/entries[32]['stack']).read_text())
+        parts=[x for x in stack['layers'] if x['id'].startswith('POV_')]
+        pic=p.evaluate('''async parts=>{
+          const c=document.createElement('canvas');c.width=1080;c.height=1920
+          const g=c.getContext('2d')
+          for(const a of parts)g.drawImage(await photo('shots/SC11_SH01/'+a.file),(a.x-315)*2.4,(a.y-566)*2.4,a.w*2.4,a.h*2.4)
+          for(const id of ['guides','focus','record'])g.drawImage(await photo('camera-ui/'+id+'.svg'),0,0)
+          return c.toDataURL('image/jpeg',.95).split(',')[1]
+        }''',parts)
+        (D/'camera-ui/preview.jpg').write_bytes(base64.b64decode(pic))
+        changed=[entries[j] for j in (0,1,2,9,32)]+[dict(key='FAH POV  /  UI',preview='camera-ui/preview.jpg')]
+        (D/'revision.jpg').write_bytes(base64.b64decode(p.evaluate('sheet',[changed,3,432])))
     for i in range(0,len(entries),10):
         (C/f'review{i}.jpg').write_bytes(base64.b64decode(p.evaluate('sheet',[entries[i:i+10],5,216])))
     browser.close()
