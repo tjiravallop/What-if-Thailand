@@ -9,7 +9,7 @@ F=R/'creative/pose_rig/output'
 C=D/'.cache'
 C.mkdir(exist_ok=True)
 def data(p):
-    return 'data:image/'+p.suffix[1:]+';base64,'+base64.b64encode(p.read_bytes()).decode()
+    return 'data:image/'+('svg+xml' if p.suffix=='.svg' else p.suffix[1:])+';base64,'+base64.b64encode(p.read_bytes()).decode()
 def page():
     p=b.new_page()
     p.on('pageerror',lambda e:print(e))
@@ -44,6 +44,11 @@ def generate(nums):
         p.add_script_tag(path=str(f))
     p.evaluate('Promise.all([F3Rig.ready,F3Wardrobe.ready])')
     loaded=set()
+    props=H/'props_library'
+    for name,path in {'car1':'T14_TopDown_Vehicles/topdown_hatchback_white.png','car2':'T19_HighAngle_Rear/t19_rear_sedan_maroon.png','car3':'T19_HighAngle_Front/t19_front_taxi_pink.png','bin':'Thai_Props_BTS/bts_trash_bin.png'}.items():
+        p.evaluate('loadImage',[name,data(props/path)])
+    for name in ['record','guides','focus']:
+        p.evaluate('loadImage',['ui_'+name,data(D/'camera-ui'/f'{name}.svg')])
     for i in nums:
         r=rows[i-1];key=r['shot_id'][-9:]
         if i in [15,16,17]:continue

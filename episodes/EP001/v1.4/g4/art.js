@@ -91,6 +91,7 @@ function pole(x,w=56){
 function trainShots(i){
  if(i===10){
   const near=room(1,757,960)
+  layer('E4_bin');g.drawImage(bank.bin,895,1014,84,157)
   rain()
   crowd([[694,830,.82],[819,831,.97],[869,829,1.22],[967,838,1.55]])
   person('Z01',708,839,1.59,'zWalkLurch','infected',true)
@@ -401,7 +402,7 @@ function street(i){
  if(i<=3){
   layer('day7_grade');rect(grad(0,H,'#222b4777','#244b6066','#0c192899'),0,0,W,H)
   if(i!==2){
-   layer('abandoned');sedan(333,1280,.36,true);sedan(643,1097,.23);sedan(472,950,.14)
+   layer('abandoned');g.drawImage(bank.car2,267,1140,130,240);g.drawImage(bank.car1,606,1011,74,142);g.drawImage(bank.car3,449,895,49,100)
   }
   if(i===1){
    person('Z01',552,1184,.52,'zWalkDrag','infected',true)
@@ -412,7 +413,7 @@ function street(i){
    layer('puddle')
    path('#5ea4ab96','M10 1480L409 1207 1025 1337 728 1382 915 1474 540 1463 421 1653 169 1574Z')
    for(let j=0;j<28;j++)line(j%3?'#f8a14a99':'#ffeea6af',4,401+68*Math.sin(j),1321+j*10,630+84*Math.cos(j),1321+j*10)
-   layer('door_open');sedan(624,854,1.66,true)
+   layer('door_open');g.drawImage(bank.car2,355,364,540,956);path('#344863','M418 762 L191 925 181 1035 419 889Z',8);path('#192135','M406 790L216 931 215 1005 408 875Z');line(warm,8,418,762,191,925,181,1035)
    stamp('วันที่ 7','กรุงเทพมหานคร')
   }
   if(i===3){
@@ -560,7 +561,8 @@ function chatShell(i){
   rect(ink,726,579,42,419);rect('#80b7ac',735,579,11,413)
   dot('#0e162bc9',526,1154,67);path(cream,'M507 1119L570 1154 507 1192Z')
 
-  rect(mint,402,1391,465,90,42);txt('ส่งต่อ',637,1453,48,ink)
+  for(const id of ['record','guides','focus']){layer('camera_ui_'+id);g.drawImage(bank['ui_'+id],239,579,551,737)}
+  layer('share');rect(mint,402,1391,465,90,42);txt('ส่งต่อ',637,1453,48,ink)
  }else if(i===35){
   txt('ผู้ดูแลกลุ่ม',435,631,45,mint)
   rect('#38667c',210,694,654,192,28)

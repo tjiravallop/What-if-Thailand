@@ -15,6 +15,7 @@ for key in ('T09','T10','T12','T18'):
     if key=='T18':refs=[refs['2']]
     for j,r in enumerate(refs):
         sources[key+'-'+str(j+1)]=dict(**{k:r[k] for k in ['page','author','photoDate','license','licenseURL']},record=compact(f),check='Commons page contains credit, photo date and license label',viewedForG4=key=='T10' and j==0)
+sources['HANDOFF']={'page':'creative/environments/handoff/README_T14_T48.md','record':'creative/environments/handoff/props_library/manifest.json','check':'166 transparent props catalogued; no per-item license or creator recorded; commercial use pending owner evidence'}
 sources['BTS']={'page':'https://www.bts.co.th/btsroutes/btsroutes.pdf','check':'E4 Asok to E5 Phrom Phong. Route only, map not reproduced.'}
 groups={
 'T09':('creative/environments/handoff/b01/work/T09/','T09-1','ตรวจรุ่นรถและฝั่งประตูปัจจุบัน รวมถึงที่มาชั้นภาพเดิม'),
@@ -39,6 +40,17 @@ for i,e in enumerate(items,1):
     if i==33:
         where+=' + p0/FAH-POV.jpg'
         refs='T09-1';missing+=' · เปลี่ยนภาพทดสอบเป็น POV เฉพาะปฏิกิริยาจากไทม์ไลน์จริงก่อนปล่อย'
+    if i in (1,2,3):
+        where += ' + creative/environments/handoff/props_library/T14_TopDown_Vehicles/topdown_hatchback_white.png + T19_HighAngle_Rear/t19_rear_sedan_maroon.png + T19_HighAngle_Front/t19_front_taxi_pink.png'
+        refs += ' HANDOFF'
+        missing += ' · รถคลังใหม่ยังไม่พบใบอนุญาตและผู้สร้างรายชิ้น ต้องยืนยันสิทธิ์'
+    if i==10:
+        where += ' + creative/environments/handoff/props_library/Thai_Props_BTS/bts_trash_bin.png'
+        refs += ' HANDOFF'
+        missing += ' · ถังขยะคลังใหม่ยังไม่พบหลักฐานสิทธิ์รายชิ้น'
+    if i==33:
+        where += ' + camera-ui/{record,guides,focus}.svg'
+        missing += ' · Camera UI วาดใหม่ในงานนี้ ป้ายและหน้าจอสมมติ'
     ls=[]
     for entry in a['layers']:
         l=dict(id=entry,x=0,y=0,w=1080,h=1920,file=entry+'.png') if e['p0'] else entry.copy()
