@@ -1,0 +1,54 @@
+"""Publish the layered local review, provenance register, checksums and shot list."""
+from build import D,R,H,rows,timing,csv,json
+import hashlib
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write(file,data):(D/file).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+def compact(p):return p.relative_to(R).as_posix()
+def dump(file,items):
+    with (D/file).open('w',encoding='utf-8-sig',newline='') as f:
+        wr=csv.DictWriter(f,fieldnames=list(items[0]),lineterminator=chr(10))
+        wr.writeheader();wr.writerows(items)
+sources={}
+for key in ('T09','T10','T12','T18'):
+    f=H/'b01/revision3/r2'/key/'REFERENCES.json' if key!='T18' else H/'library/references.json'
+    refs=json.loads(f.read_text())
+    if key=='T18':refs=[refs['2']]
+    for j,r in enumerate(refs):
+        sources[key+'-'+str(j+1)]=dict(**{k:r[k] for k in ['page','author','photoDate','license','licenseURL']},record=compact(f),check='Commons page contains credit, photo date and license label',viewedForG4=key=='T10' and j==0)
+sources['BTS']={'page':'https://www.bts.co.th/btsroutes/btsroutes.pdf','check':'E4 Asok to E5 Phrom Phong. Route only, map not reproduced.'}
+groups={
+'T09':('creative/environments/handoff/b01/work/T09/','T09-1','ตรวจรุ่นรถและฝั่งประตูปัจจุบัน รวมถึงที่มาชั้นภาพเดิม'),
+'T10':('creative/environments/handoff/b01/work/T10/ + b01/revision3/r2/T10/','T10-1 T10-2','ทางเท้าข้างสถานีจำลอง ยังไม่ยืนยันทางออก 3 และตำแหน่งคิววิน'),
+'T12':('creative/environments/handoff/b01/work/T12/ + b01/revision3/r2/T12/','T12-1 T12-2','ตรวจแนวทางเชื่อมและทิศถนนอโศกปัจจุบัน รวมสิทธิ์รถและฉาก'),
+'T15':('creative/environments/handoff/pilots/still.js','T12-1 BTS','ภาพทดลองอโศก E4 ผ่านตัวอย่าง ต้องตรวจผังและทิศทางจริง'),
+'T17':('creative/environments/handoff/pilots/train.js','T09-1','ภาพทดลองในรถ ตรวจรุ่นรถและตำแหน่งประตูก่อนปล่อย'),
+'T18':('creative/environments/handoff/library/station.js','T18-1 BTS','ภาพจำลองมองออก E4 ตรวจช่องว่างและระดับธรณีจริง'),
+'E5':('art.js · platform','T10-1 BTS','ตรวจรูปชานชาลาปี 2023 แล้ว ยังไม่ยืนยันผัง เสา แนวประตู รุ่นรถ และป้ายปัจจุบัน'),
+'CAR-TOP':('art.js · topView + ../../mapping/BTS_Train_Blocking.md','T09-1','มุมสูงวาดใหม่ ตรวจตำแหน่งคนและเบาะกับผังรุ่นรถจริง'),
+'OFFICE':('art.js · office, interior','','ฉากสมมติ ตรวจข้อความข่าวและ UI ก่อนเผยแพร่'),
+'SARDINE':('art.js · sardine + T09','T09-1','วาดมุกใหม่โดยใช้ฉาก T09 ต้องปิดสิทธิ์ฉาก'),
+'CHAT':('art.js · chatShell, home, interior','','UI กลุ่มสมมติ ตรวจ OPEN-54 และข้อความก่อนเผยแพร่'),
+'END':('art.js · endCard','','ตรวจข้อความกับชื่อ EP002 ขั้นสุดท้าย')}
+write('sources.json',dict(refs=sources,groups=groups,original='art.js in this directory, no new external photo pixels included',cast='creative/pose_rig/p5_pairs.csv · verify upstream character art before release',font='creative/phase_05/f3_v3/art/Thai.ttf + Noto_font_license.txt · SIL OFL 1.1',decision='DRAFT_ONLY / RIGHTS_PENDING'))
+items=json.loads((D/'index.json').read_text())
+review=[];rights=[];parts=[]
+for i,e in enumerate(items,1):
+    file=D/e['stack'];a=json.loads(file.read_text());key=e['key']
+    group=e['plan'].split('-D')[0]
+    where,refs,missing=groups[group]
+    if i==33:
+        where+=' + p0/FAH-POV.jpg'
+        refs='T09-1';missing+=' · เปลี่ยนภาพทดสอบเป็น POV เฉพาะปฏิกิริยาจากไทม์ไลน์จริงก่อนปล่อย'
+    ls=[]
+    for entry in a['layers']:
+        l=dict(id=entry,x=0,y=0,w=1080,h=1920,file=entry+'.png') if e['p0'] else entry.copy()
+        p=file.parent/l['file']
+        l['file']=p.relative_to(D).as_posix()
+        ls.append(l)
+        parts.append(dict(shot=key,asset=e['id']+'-'+l['id'],path=l['file'],x=l['x'],y=l['y'],width=l['w'],height=l['h'],sha256=sha(p)))
+    review.append(dict(**e,parts=ls))
+    rights.append(dict(shot=key,asset=e['id'],frames=f"{e['start']}..{e['endExclusive']-1}",background=e['plan'],source=where,reference=refs,cast=' '.join(k+'='+v['pair'] for k,v in a['actors'].items()),stack=e['stack'],visual='OWNER_APPROVED_STILL' if e['p0'] else 'REVIEW_06',release='DRAFT_ONLY / RIGHTS_PENDING',pending=missing))
+assert len(rights)==38 and len({p['asset'] for p in parts})==len(parts)
+dump('rights.csv',rights);dump('layers.csv',parts)
+(D/'review.html').write_text((D/'viewer.html').read_text().replace('/*INDEX*/[]',json.dumps(review,ensure_ascii=False)))
+print(len(items),'shots',len(parts),'layers')

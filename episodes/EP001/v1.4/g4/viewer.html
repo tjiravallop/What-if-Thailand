@@ -1,0 +1,55 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G4 • ขบวนที่พาเชื้อไปด้วย</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1723;color:#f8ead0;font:16px/1.55 system-ui}main{margin:auto;padding:4vw;max-width:1700px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(23px,3.7vw,57px);margin:4px 0 12px;letter-spacing:-.03em}
+small,b{color:#82dece;letter-spacing:.06em}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:transparent;padding:0;text-align:left}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}nav button,nav a,header a{padding:6px 12px;border:1px solid #48616d;border-radius:6px}
+button:hover,a:hover,button.active{color:#ffb261}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(201px,41vw),1fr));gap:26px 14px}
+img{width:100%;display:block;border-radius:6px;margin-bottom:7px}strong{color:#ffb261}article{display:grid;grid-template-columns:min(47vw,47vh) 1fr;gap:25px;max-width:1040px;margin:auto}
+dialog{border:1px solid #356172;color:inherit;background:#122131;border-radius:12px;width:min(93vw,1020px);padding:18px}
+dialog::backdrop{background:#050a12e8}#view{position:relative;aspect-ratio:9/16;overflow:hidden;background:#070e16;align-self:start}
+#view img{position:absolute;width:auto;border-radius:0;margin:0}label{display:block;padding:4px;cursor:pointer}input{accent-color:#77deca}#list{overflow:auto;max-height:39vh;columns:2;word-break:break-word;font:13px monospace}
+aside{min-width:0}p{margin:9px 0}nav a{color:#8ce1d2}#grid small{display:block;font-size:12px;letter-spacing:0}
+@media(max-width:670px){article{display:block}#view{max-width:57vw;margin:auto}#list{columns:1}dialog{padding:10px}#grid{gap:12px 8px}b{font-size:13px}}
+</style>
+<main><header><small>SIGNAL STUDIO　/　EP001　•　v1.4　 /　G4</small><strong>DRAFT ONLY　•　รอตรวจสิทธิ์</strong></header>
+<h1>ขบวนที่พาเชื้อไปด้วย</h1>
+<p>38 ช็อต　·　24 fps　·　02:25　·　แตะภาพเพื่อเปิดปิดแต่ละชั้น</p>
+<nav id="scenes"></nav><div id="grid"></div></main>
+<dialog id="show"><article><div id="view"></div><aside><header><b id="shot"></b><button onclick="show.close()">ปิด ×</button></header>
+<p id="info"></p><small id="note"></small><nav><button onclick="openAt(current-1)">← ก่อนหน้า</button><button onclick="openAt(current+1)">ถัดไป →</button><a id="full">ภาพเต็ม</a><a id="json">Stack</a></nav>
+<p>ลำดับซ้อนจากหลังมาหน้า</p><div id="list"></div></aside></article></dialog>
+<script>
+const shots=/*INDEX*/[], $=id=>document.getElementById(id)
+let current=0
+function openAt(n){
+ current=(n+38)%38
+ const a=shots[current]
+ $('view').replaceChildren();$('list').replaceChildren()
+ $('shot').textContent=a.key+' · '+a.plan
+ $('info').textContent=a.action
+ $('note').textContent='เฟรม '+a.start+'–'+(a.endExclusive-1)+'  •  '+a.cast+(a.p0?'  •  P0 ผ่านภาพนิ่งแล้ว':'  •  รอ 06 ตรวจ')
+ $('full').href=a.preview;$('json').href=a.stack
+ for(const l of a.parts){
+  const img=new Image();img.src=l.file;img.alt=l.id
+  Object.assign(img.style,{left:l.x/10.8+'%',top:l.y/19.2+'%',width:l.w/10.8+'%'})
+  $('view').append(img)
+  const lab=document.createElement('label'),ck=document.createElement('input')
+  ck.type='checkbox';ck.checked=true;ck.onchange=()=>img.style.display=ck.checked?'block':'none'
+  lab.append(ck,l.id);$('list').append(lab)
+ }
+ if(!$('show').open)$('show').showModal()
+}
+document.onkeydown=e=>{if($('show').open&&['ArrowLeft','ArrowRight'].includes(e.key))openAt(current+(e.key==='ArrowRight'?1:-1))}
+for(let i=0;i<=12;i++){
+ const b=document.createElement('button');b.textContent=i?'SC'+String(i).padStart(2,'0'):'ทุกฉาก'
+ b.onclick=()=>{document.querySelectorAll('#scenes button').forEach(x=>x.classList.toggle('active',x===b));$('grid').replaceChildren()
+ shots.forEach((s,j)=>{if(i&&!s.key.startsWith(b.textContent))return
+ const card=document.createElement('button')
+ card.innerHTML='<img loading="lazy" src="'+s.preview+'" alt="'+s.key+'"><b>'+s.key+'</b>　'+(s.p0?'<strong>P0</strong>':'')+'<small>'+s.plan+'　·　'+s.layers+' ชั้น</small>'
+ card.onclick=()=>openAt(j);$('grid').append(card)})}
+ $('scenes').append(b)
+}
+$('scenes').firstChild.click()
+</script></html>
