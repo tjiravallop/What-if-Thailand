@@ -515,7 +515,17 @@ function street(i){
    layer('ambulance_shadow');dot('#17283b88',225,1118,88,17)
    layer('ambulance');g.drawImage(bank.ambulance,133,818,184,300)
    layer('beacon');glow(246,887,40,'#ff442388');glow(200,887,40,'#4df9ff77')
-   crowd([[1055,635,.27],[1060,695,.30],[1065,754,.33]])
+   // Clear strip of asphalt between the grey car and the bus.
+   layer('pedestrian_shadows')
+   const ground=g
+   crowd([[818,864,.32,true],[886,881,.34,true],[959,914,.31,true]])
+   for(const id of ['P7_1','P7_2','P7_3']){
+    const {x,y}=meta.actors[id]
+    ground.fillStyle='#14203988'
+    ground.beginPath()
+    ground.ellipse(x+5,y,24,5,0,0,Math.PI*2)
+    ground.fill()
+   }
   }
  }
  near()
