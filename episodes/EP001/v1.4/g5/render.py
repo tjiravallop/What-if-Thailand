@@ -31,9 +31,25 @@ def plan():
         file=A/r['stack']
         s=json.loads(file.read_text())
         assert (s['start'],s['endExclusive'],s['fps'])==(c['start'],cursor,24)
+        if i in (4,6):
+            # Keep waiting commuters on the pavement in both street views.
+            queue=([(892,1150),(937,1228),(972,1306),(1000,1395),(1034,1490)]
+                   if i==4 else [(944,963),(986,1048),(1030,1138)])
+            for n,(x,y) in enumerate(queue,1):
+                s['actors'][f'P7_{n}'].update(x=x,y=y)
+        if i==29:
+            s['actors']['BYSTANDER']['scale']=2.19
+        if i==37:
+            # A second commuter crosses after the red backpack clears the shot.
+            s['actors']['BYSTANDER']['pair']='W05/T05'
         # The fully open door files in SH03 are edge-cropped. Start from
         # SH02's complete leaves and slide them to the approved SH03 positions.
-        if i==28:
+        if i in (27,28):
+            opened=A/cuts[27]['stack']
+            if i==27:
+                stage=json.loads(opened.read_text())
+                s['layers']=stage['layers']
+                s['actors']=stage['actors']
             closed=A/cuts[26]['stack']
             previous=json.loads(closed.read_text())
             # Carry the passengers on both sides of the glass across the cut.
@@ -47,14 +63,26 @@ def plan():
             doors={l['id']:l for l in previous['layers']
                    if l['id'].startswith(('door_', 'platform_gate_'))}
             s['layers']=[doors.get(l['id'],l) for l in s['layers']]
+            if i==27:
+                gate=next(j for j,l in enumerate(s['layers']) if l['id']=='platform_gate_R')
+                s['layers'].insert(gate+1,next(l for l in previous['layers'] if l['id']=='glass_tap'))
         assets={}
         for l in s['layers']:
             k=l['id']
-            path=(closed.parent if i==28 and (k in doors or k in ('FOCUS','G02','BYSTANDER','passenger')) else file.parent)/l['file']
+            folder=file.parent
+            if i in (27,28):
+                folder=closed.parent if k in doors or k=='glass_tap' else opened.parent
+            path=folder/l['file']
+            if i==6 and k in ('far','traffic_mixed'):
+                # The close crop cuts off the pavement. Reframe the same street from shot 04.
+                street=A/cuts[3]['stack']
+                path=street.parent/next(l['file'] for l in json.loads(street.read_text())['layers'] if l['id']==k)
+                if k=='traffic_mixed':
+                    l.update(x=-177,y=363,w=1122,h=1485)
             if k.startswith('camera_ui_'):
                 path=A/'camera-ui'/(k[10:]+'.svg')
-            assert path.is_file(),path
             if k.removesuffix('_back').removesuffix('_front') not in s['actors'] or i==21:
+                assert path.is_file(),path
                 assets[k]=path
         yield i,s,assets
     assert cursor==3480 and phone.is_file()

@@ -14,6 +14,8 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
   const t=frame-s.start,u=t/(s.endExclusive-s.start-1)
   const e=(a,b)=>{let x=max(0,min(1,(u-a)/(b-a)));return x*x*(3-2*x)}
   const beat=(a,b,c)=>e(a,b)-e(b,c)
+  const station=i===27||i===28
+  const open=(a,b)=>i===28?e(a,b):0
   const recoil=e(.56,.71)
   const hit=beat(.14,.23,.38)+beat(.4,.49,.64)+beat(.68,.76,.88)
   const response=e(.19,.4),release=e(.55,.82), actors={}
@@ -26,11 +28,14 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
   function pose(id,j){
    const c=s.actors[id],rig=cast[id],k=c.flip?-1:1,z=c.scale
    let action=c.pose,phase=c.t,cycles=0,emotion=c.emotion
-   const crowd=id.startsWith('P7'),wave=sin(t*.105+j*2.4),delay=(j%7)*.052
+   const clock=i===27?t-93:t
+   const crowd=id.startsWith('P7'),wave=sin(clock*.105+j*2.4),delay=(j%7)*.052
    const notice=e(.1+delay,.26+delay)
-   let lean=.017*wave,nod=.036*sin(t*.136+j),turn=0,dx=0,dy=0
+   let lean=.017*wave,nod=.036*sin(clock*.136+j),turn=0,dx=0,dy=0
    const walk=(n,offset=.5)=>{cycles=n-offset}
-   if(crowd){
+   if(station&&crowd){
+    lean-=.064;nod+=.02;emotion='shock'
+   }else if(crowd){
     lean+=i===13?.15*sin(u*PI*2):-.064*notice
     nod+=.14*notice-.12*release
     if([14,18,22,23,24,27,28,29].includes(i)&&notice>.6)emotion='shock'
@@ -74,26 +79,20 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
      action='runPanic';walk(.98*u,.43);turn=e(.22,.42)
      nod-=.16*response;emotion='shock';break
     case 26: if(id==='FOCUS')walk(.54*e(.34,.98),.25);else lean+=.11*notice;break
-    case 27:
-     lean+=id==='FOCUS'?.07*hit:-.12*notice
-     if(id==='passenger'||id==='BYSTANDER'){
-      const flinch=beat(.12,.36,.94)
-      lean-=.19*flinch;nod-=.15*flinch
-      if(u>.22)emotion='shock'
-     }
-     break
-    case 28:
+    case 27:case 28:
      if(id==='FOCUS'||id==='G02'){
-      action='walk';walk(-1.16*e(0,.49),0)
-      lean+=id==='FOCUS'?.07:-.12
+      action='walk';walk(-1.16*open(0,.49),0)
+      lean+=id==='FOCUS'?.07*(i===27?hit:open(0,.17)):-.12
      }else if(id==='passenger'||id==='BYSTANDER'){
-      action='walk';walk(-.62*e(.05,.47),0)
-      lean-=.12
-     }else if(id==='DAN')walk(.62*e(.31,.95),.1)
-     else if(id==='YUM')walk(1.09*e(.47,1),.17)
-     else if(id!=='Z01')lean-=.21*response;break
+      action='walk';walk(-.62*open(.05,.47),0)
+      const flinch=i===27?beat(.12,.36,.94):0
+      lean-=.12+.19*flinch;nod-=.15*flinch
+      if(i===28||u>.22)emotion='shock'
+     }else if(id==='DAN')walk(.62*open(.31,.95),.1)
+     else if(id==='YUM')walk(1.09*open(.47,1),.17)
+     break
     case 29:
-     if(id==='BYSTANDER'){phase=.82*e(.03,.57);lean=nod=0;dy=290;dx=90}
+     if(id==='BYSTANDER'){phase=.82*e(.03,.57);lean=nod=0;dy=284;dx=-115+265*e(.04,.57)}
      else if(id==='passenger'){lean+=.48*response;nod+=.18*response;dx=96}
      else {dy=-175;lean+=.05*wave;nod+=.16*response;action='walk';walk(.36*release,0)}
      break
@@ -107,7 +106,8 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
       cycles=i===36?.72*e(.29,1):.72+.26*e(0,.28)+.58*e(.65,1)
       nod+=i===37?.26*beat(.08,.39,.74):.12*response
       if(i===37)emotion=u>.32&&u<.66?'strain':'worry'
-     }else walk(i===37?1.12*e(.46,1):1.55*e(.19,1),i===37?.12:.69)
+     }else if(i===37)walk(1.65*e(.47,1),.43)
+     else walk(1.55*e(.19,1),.69)
      break
    }
    const m=rig.sample(action,((phase+cycles)%1+1)%1)
@@ -120,8 +120,8 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
    }
    if(cycles)dx+=k*z*m.cycleTravel*cycles
    if(id==='G01'&&i>=36)dx-=z*276*cycles*.88
-   if(i===28&&['DAN','YUM'].includes(id)){
-    const exit=id==='DAN'?e(.33,.58):e(.47,.79)
+   if(station&&['DAN','YUM'].includes(id)){
+    const exit=id==='DAN'?open(.33,.58):open(.47,.79)
     dy=(1-exit)*(1304-c.y)
    }
    const x=c.x+dx,y=c.y+dy
@@ -137,7 +137,7 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
     const shifted=[20,28,29,30,32].includes(i)
     const anchor=([x0,y0])=>shifted?[x0+dx,y0+dy]:[x0,y0]
     // Preserve G4 blocking when art overrides a stock pose.
-    if(action===c.pose && !cycles && phase===c.t){
+    if(i!==4 && i!==6 && action===c.pose && !cycles && phase===c.t){
      const [ex,ey]=world(a.elbow)
      if(hypot(ex-anchor(source[1])[0],ey-anchor(source[1])[1])>2){
       a.elbow=local(anchor(source[1]));a.wrist=local(anchor(source[2]));a.hand=source[3]
@@ -166,18 +166,21 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
     if(i===24&&id==='passenger'&&!n)fore=-.19*response
     if(i===28&&!n&&id==='FOCUS')target=[348+dx+136*e(0,.17),816+172*response]
     if(i===27&&!n&&id==='FOCUS')target=[403-55*(1-hit),737+79*(1-hit)]
-    if(i===27&&!n&&id==='G02')fore=.48*sin(t*.24)
+    if(i===27&&!n&&id==='G02')fore=.48*sin(clock*.24)
     if(i===30&&id==='ST01'&&!n)target=[620+90*hit,886-34*hit]
     if(i===30&&id==='ST02')target=n?[831,1216]:[607+9*response,979-79*response]
-    if(i===32&&id==='G01')target=n?[510+dx,841+407*(1-e(.04,.38))]:[648+dx,1049]
+    if(i===32&&id==='G01')target=n?[591+dx-143*e(.24,.46),841+407*(1-e(.04,.38))]:[648+dx,1049]
     if(i===32&&id==='AIDE')target=n?[640+73*release,1087]:[516+73*release,1060]
-    if(i===29&&id==='passenger'&&!n)target=[699-172*release,958+505*response]
-    if(i===34&&!n)target=[700-89*release,1200+132*(1-response)-494*release]
+    if(i===29&&id==='passenger'){
+     target=n?[844,1220+184*response]:[829-343*e(.24,.61),1150+348*response]
+     a.fist=false;a.palm=rig.sample('idleBreath',.4).arm[n].palm
+    }
+    if(i===34)target=n?[744,1290+27*response]:[701-162*release,1200+132*(1-response)-398*release]
     if(i>=36&&id==='G01'){
      const p=source[2]
-     const pocket=i===36?e(.02,.31):0
+     const pocket=i===36?e(.02,.31):1
      const relax=i===36?beat(.09,.39,.99):0
-     target=[p[0]+dx-(n?95*pocket:118*relax),p[1]+(n?120*pocket:151*relax)+8*wave]
+     target=[p[0]+dx-(n?95*pocket:118*relax+72),p[1]+(n?120*pocket:151*relax-95)+8*wave]
     }
     for(const key of ['shoulder','elbow','wrist'])a[key]=rot(a[key],pivot,lean)
     a.wrist=rot(a.wrist,a.elbow,fore);a.hand+=lean+fore
@@ -188,6 +191,20 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
      a.elbow={x:p.x+L*cos(b),y:p.y+L*sin(b)}
      a.wrist={x:p.x+h*cos(r),y:p.y+h*sin(r)}
      a.hand=angle(a.elbow,a.wrist)-PI/2
+    }
+    if(id==='G01'&&n&&i===32){
+     // The far forearm turns toward the camera as the handset approaches the ear.
+     const bend=e(.19,.39),rest=local([600+dx,1054])
+     a.elbow={x:mix(a.elbow.x,rest.x,bend),y:mix(a.elbow.y,rest.y,bend)}
+     a.hand=angle(a.elbow,a.wrist)-PI/2
+    }
+    if(id==='G01'&&n&&(i===32||i===36)){
+     a.fist=true;a.palm=null
+    }
+    if(i===34){
+     a.fist=false
+     a.palm=rig.sample('idleBreath',.4).arm[n].palm
+     a.hand=n?-1.2:-2.75-.65*release
     }
    }
    actors[id]={m,rig,emotion,x,y,world,c,lean:k*lean}
@@ -203,12 +220,12 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
    layers=s.layers.filter(l=>l.id!=='BYSTANDER')
    layers.splice(layers.findIndex(l=>l.id==='atmosphere'),0,s.layers.find(l=>l.id==='BYSTANDER'))
   }
-  if(i===28){
-   const behind=l=>((l.id==='DAN'||l.id==='DAN_satchel')&&u<.33)||(l.id==='YUM'&&u<.47)
+  if(station){
+   const behind=l=>((l.id==='DAN'||l.id==='DAN_satchel')&&(i===27||u<.33))||(l.id==='YUM'&&(i===27||u<.47))
    layers=s.layers.filter(l=>!behind(l))
    layers.splice(layers.findIndex(l=>l.id==='FOCUS'),0,...s.layers.filter(behind))
   }
-  if(i===28){
+  if(station){
    const bag=layers.find(l=>l.id==='DAN_satchel')
    layers=layers.filter(l=>l!==bag)
    layers.splice(layers.findIndex(l=>l.id==='DAN'),0,bag)
@@ -227,9 +244,9 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
     g.translate(540+pan*depth,960);const scale=1+push*depth+Math.abs(pan)*1.3/540
     g.scale(scale,scale);g.translate(-540,-960)
    }
-   if(i===28&&['DAN','DAN_satchel','YUM'].includes(id)){
+   if(station&&['DAN','DAN_satchel','YUM'].includes(id)){
     const person=actors[id.split('_')[0]]
-    const exit=id==='YUM'?e(.47,.79):e(.33,.58)
+    const exit=id==='YUM'?open(.47,.79):open(.33,.58)
     const size=mix(id==='YUM'?.77:.65,1,exit)
     g.translate(person.x,person.y);g.scale(size,size);g.translate(-person.x,-person.y)
    }
@@ -251,7 +268,7 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
     let from=src[2],to=world(arm.wrist)
     if(id.endsWith('satchel')){
      from=src[0];to=world(arm.shoulder)
-     if(i===28)g.translate(131,-12)
+     if(station)g.translate(131,-12)
     }
     if(wrap&&!id.endsWith('hand')){
      const pts=[arm.shoulder,arm.elbow,arm.wrist].map(world)
@@ -265,15 +282,31 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
      around(...from,axis(points)-axis(src))
     }
     if(i===9)around(...from,1.53*release)
-    if(i===36)g.globalAlpha=1-e(.20,.32)
+    if(id==='G01_phone'){
+     // Register the illustrated thumb at the grip, relative to the moving wrist.
+     g.translate(-26*sin(arm.hand)+22-(i===32?24*e(.24,.46):0), -14+26*cos(arm.hand))
+     if(i===36){
+      g.beginPath();g.rect(-1000,-1000,3000,2350-210*e(.16,.32));g.clip()
+     }
+    }
    }
    if(id.startsWith('indicator'))g.globalAlpha=.09+.91*Number((frame%22)<11)
    if(id==='curtain')around(591,176,0,2.12-1.43*beat(.04,.45,.77))
+   if(i===6&&['ambulance_shadow','ambulance','beacon','near'].includes(id))g.translate(-134,0)
    if(id==='traffic_mixed'){
+    if(i===4)g.translate(-34,0)
     // Expand about the vanishing point so near vehicles advance more.
-    const advance=i===4?.039*e(.03,.82):0
+    const advance=i===4?.135*e(.02,.99):i===6?.087*e(0,1):0
     around(540,960,0,1.014,1.014)
-    if(advance)around(558,756,0,1+advance,1+advance)
+    if(advance)around(558,i===4?756:328,0,1+advance,1+advance)
+   }
+   if(i===6&&id==='far'){g.translate(-702,-1195);g.scale(1.91,1.91)}
+   if(i===6&&id==='pedestrian_shadows'){
+    g.fillStyle='rgba(30,30,54,.34)'
+    for(const person of Object.values(actors)){
+     g.beginPath();g.ellipse(person.x+6,person.y,26,6,0,0,2*PI);g.fill()
+    }
+    g.restore();continue
    }
    if(i===4&&id==='time')g.translate(0,81)
    if(i===1&&id==='time')g.translate(0,34)
@@ -283,7 +316,7 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
    // T19 sits in a narrow traffic gap. Keep the approved G4 position at mid-shot.
    if(['ambulance_shadow','ambulance','beacon'].includes(id)){
     const creep=e(0,1)-.5
-    g.translate(-9*creep,53*creep)
+    g.translate(-42*creep,132*creep)
    }
    if(id==='beacon'){
     const strength=.5+.5*cos(t*PI/12)
@@ -332,7 +365,7 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
     g.translate((i===19?668:574)-(l.x+l.w/2),0)
     around(l.x+l.w/2,0,0,.42,1)
    }
-   if(i===32&&id==='G01_phone')g.translate(-48,34)
+
 
    if(id==='POV_reaction')g.drawImage(window.clip,315,566,450,800)
    else if(id.startsWith('camera_ui_'))g.drawImage(im,315,566,450,800)
