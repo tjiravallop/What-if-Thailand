@@ -4,7 +4,7 @@
 
 ผ่าน G1–G3 และ[ภาพนิ่ง P0 R02](episodes/EP001/v1.4/g4/p0/README.md) สามช็อตกับ POV ที่ `72db23b` รวมจาก `51610bb` ล็อกเวลา [G3](episodes/EP001/v1.4/boards/timing.json) เหนือ CSV ทั้งตอน 145 วินาที 24 fps · DRAFT_ONLY / RIGHTS PENDING
 
-**02 อาร์ต · G4** `wit/ep001/g4-art` · ปรับ [SC02 SH03](episodes/EP001/v1.4/g4/shots/SC02_SH03/frame.jpg) ให้คนรอข้ามถนนเห็นเต็มตัว รอเจ้าของดูภาพล่าสุด · เจ้าของผ่าน [ห้าช็อตและ Camera UI](episodes/EP001/v1.4/g4/revision.jpg) ที่ 9ea9f2e และอนุมัติใช้ Asset กับภาพนิ่ง POV แล้ว ยังขาดหลักฐาน[สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) รายชิ้นและคลิป POV จริง คง P0 R02 และเวลา G3
+**02 อาร์ต · G4** `wit/ep001/g4-art` · ปรับ [SC02 SH03](episodes/EP001/v1.4/g4/shots/SC02_SH03/frame.jpg) ให้คนรอข้ามถนนเห็นเต็มตัว เจ้าของผ่านภาพนิ่งที่ 3386d54 แล้ว · เจ้าของผ่าน [ห้าช็อตและ Camera UI](episodes/EP001/v1.4/g4/revision.jpg) ที่ 9ea9f2e และอนุมัติใช้ Asset กับภาพนิ่ง POV แล้ว ยังขาดหลักฐาน[สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) รายชิ้นและคลิป POV จริง คง P0 R02 และเวลา G3
 
 **03 มูฟ · G5 Pilot ผ่านและปิดงานที่ 7f2811d** `wit/ep001/g5-p0-motion` ฐาน ef769ce · [MP4 10 วินาที](episodes/EP001/v1.4/g5/p0/review/EP001-G5-P0-1224-1464.mp4) และ [ซอร์ส ผลตรวจและมุมมือถือ](episodes/EP001/v1.4/g5/p0/README.md) ใช้ R02 เฟรม [1224,1464) ตรวจครบ 240 เฟรม + POV 51 เฟรม ยังไม่มีเสียงหรือซับ เจ้าของอนุมัติเฉพาะ Pilot และ POV ยังไม่ขยายเต็มตอน · DRAFT_ONLY / RIGHTS PENDING
 
