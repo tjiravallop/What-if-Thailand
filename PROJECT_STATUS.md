@@ -6,7 +6,7 @@
 
 **02 อาร์ต · G4** `wit/ep001/g4-art` · ปรับ [SC02 SH03](episodes/EP001/v1.4/g4/shots/SC02_SH03/frame.jpg) ให้คนรอข้ามถนนเห็นเต็มตัว เจ้าของผ่านภาพนิ่งที่ 3386d54 แล้ว · เจ้าของผ่าน [ห้าช็อตและ Camera UI](episodes/EP001/v1.4/g4/revision.jpg) ที่ 9ea9f2e และอนุมัติใช้ Asset กับภาพนิ่ง POV แล้ว ยังขาดหลักฐาน[สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) รายชิ้นและคลิป POV จริง คง P0 R02 และเวลา G3
 
-**03 มูฟ · เจ้าของผ่าน G6 R2 แล้ว** ภาพ G5 R3 จาก VM ฐาน `56cb1bf` บน `wit/ep001/g5-full-motion` ผ่านการตรวจไฟล์รีวิว 3,480 เฟรม ใช้ [ชุด G6 R2 ที่อนุมัติ](episodes/EP001/v1.4/g6/r2/README.md) สำหรับประกอบ Full HD และตรวจ G7 ต่อ ยังไม่อนุมัติเผยแพร่ · [Skill ผลิตคลิปและวิธีอัปเดต](.agents/skills/wit-production/README.md)
+**03 มูฟ · เจ้าของผ่าน G6 R2 แล้ว** ภาพ G5 R3 จาก VM ฐาน `56cb1bf` บน `wit/ep001/g5-full-motion` ผ่านการตรวจไฟล์รีวิว 3,480 เฟรม ใช้ [ชุด G6 R2 ที่อนุมัติ](episodes/EP001/v1.4/g6/r2/README.md) สำหรับประกอบ Full HD และตรวจ G7 ต่อ ยังไม่อนุมัติเผยแพร่ · [Skill ผลิตคลิปและวิธีอัปเดต](.agents/skills/wit-production/README.md) · เจ้าของอนุมัติ[ท่าวิ่ง P9 R2](.agents/skills/wit-production/references/p9.md) ครบทุกมุมแล้ว · ภาพตัวละคร P9 Art R2 ทั้ง 120 หัว **รอรีวิว**
 
 **05 คิว · พร้อมเริ่ม P8 Render Node** `wit/p8/node-safety` ทำการติดตั้งและความปลอดภัยแคชก่อน เมื่อผ่านให้ต่อ scheduler, Post QC และ benchmark ในสาขาเดียว ดูเกณฑ์ด้านล่าง ส่งผลจริงและคำสั่งทำซ้ำให้ 06 และ 00
 

@@ -40,6 +40,13 @@ def validate():
         for key in ['bg','front']:
             if key in q:required(picture(q[key]).is_file(),q[key])
         for a in q['actors']:
+            if a.get('rig')=='p9':
+                if a.get('pair') and '/Z' not in a['pair']:
+                    required(not a.get('zombie') and a['motion'] not in ('chase','stagger','lunge'),'Use a Z head for infected motion')
+                required((a['pair'] in cat['pairs'] if a.get('pair') else a['head'] in ('nok','fon','chai') and a['outfit'] in ('crew','office','win')) and a['motion'] in 'idle look walk run sprint turn stop lookBack trip fall crawl rise stagger chase lunge'.split(),a)
+                required(a['scale']>0 and a.get('depth',1)>0 and all(isinstance(a[k],(int,float)) for k in ('angle','x','y')),a)
+                required(a.get('camera','fixed') in ('fixed','front','follow','side','shoulder','pov'),a)
+                continue
             required(a['pair'] in cat['pairs'] and a['motion'] in cat['motions'] and a['face'] in cat['faces']+['infected'],a)
             required(a['scale']>0 and all(isinstance(a[key],(float,int)) for key in ['x','y']),a)
         text=q.get('text','')
@@ -64,6 +71,7 @@ def video():
     from playwright.sync_api import sync_playwright
     js=S/'scripts/stage.js'
     libs=[(A if A.exists() else rig/'output')/k for k in ['f3-rig.js','f3-wardrobe.js']]
+    libs.append(S/'scripts/angle.js')
     h=hashlib.sha256()
     for file in libs+[js]:h.update(file.read_bytes())
     with sync_playwright() as pw:
@@ -132,6 +140,7 @@ if __name__=='__main__':
         args.end=total if args.end is None else args.end
         required(0<=args.start<args.end<=total,'invalid frame range')
         key=hashlib.sha256((S/'scripts/stage.js').read_bytes())
+        key.update((S/'scripts/angle.js').read_bytes())
         for lib in ['f3-rig.js','f3-wardrobe.js']:
             key.update(((A if A.exists() else rig/'output')/lib).read_bytes())
         for q in shots:

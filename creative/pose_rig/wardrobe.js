@@ -324,5 +324,14 @@
     R.draw(ctx,fitPose(m,head),{...settings,wardrobe:faces.get(expression)})
    }}
  }
- return {outfits,heads,pairs,undead,expressions,bind,ready}
+ // P9 cutout in a centered 52-unit box, including the five original infected.
+ function sheetHead(ctx,id,expression='worry'){
+  const z=id.startsWith('Z'),i=z?Number(id.slice(1)):heads.indexOf(id)
+  if(z&&i<=5)return R.drawZombieHead(ctx,id,-30,-30,60)
+  const n=z?i-6:i, cell=z?192:176
+  const col=z?n%5:expressions.indexOf(expression)
+  if(i<0||col<0)throw Error('Unknown head or expression '+id)
+  ctx.drawImage(images[z?6:Math.floor(n/15)],col*cell,(z?Math.floor(n/5):n%15)*cell,cell,cell,-27,-27,54,54)
+ }
+ return {outfits,heads,pairs,undead,expressions,bind,ready,sheetHead}
 })

@@ -4,6 +4,7 @@ description: Produce and revise Thai vertical F3 cartoon reels from script to ch
 ---
 
 # What If Thailand • Production
+ตัวละครตาม Character Sheet ใช้ pair จาก catalog และตรวจรหัสในคู่มือ P9 ก่อน งานหลายมุม หันตัว วิ่งตามหลัง หรือสร้าง Rig แยกชิ้น ให้อ่าน [P9 และกติกาสร้าง Asset ตามทิศ](references/p9.md) แล้วใช้ templates/p9.json
 ดู [ขอบเขตและวิธีอัปเดต Skill](README.md) เมื่อต้องปรับเครื่องมือหรือออกเวอร์ชันใหม่
 
 ลงมือสร้างไฟล์และตรวจผลตามขอบเขตที่เจ้าของสั่ง ตอบภาษาไทยเมื่อทำงานกับทีมไทย อ่าน [คู่มือผลิตและบทเรียน EP001](references/production.md) ก่อนทำงาน ติดตั้งหรือทดสอบตาม [วิธีรัน](references/run.md) ใช้ path ของโฟลเดอร์ที่มี SKILL.md นี้เป็น S และเก็บงานตอนใหม่แยกจาก S

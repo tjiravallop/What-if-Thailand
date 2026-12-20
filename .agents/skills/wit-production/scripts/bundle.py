@@ -16,7 +16,7 @@ if __name__=='__main__':
     sp.run(['node','build.mjs'],cwd=rig,check=True)
     with zipfile.ZipFile(sys.argv[1],'x',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(S.rglob('*')):
-            if f.is_file() and f.suffix in {'.py','.js','.md','.json','.txt'} and 'assets' not in f.relative_to(S).parts:
+            if f.is_file() and f.suffix in {'.py','.js','.md','.json','.txt','.html'} and 'assets' not in f.relative_to(S).parts:
                 z.write(f,S.name+'/'+str(f.relative_to(S)))
         for name in ['f3-rig.js','f3-wardrobe.js']:
             z.write(rig/'output'/name,S.name+'/assets/'+name)
