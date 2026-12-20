@@ -1,0 +1,53 @@
+# เริ่มจาก ZIP
+
+แตกให้ได้ ~/.agents/skills/wit-production/SKILL.md หรือวางใน .agents/skills ของโปรเจกต์ แล้วเปิดเซสชัน Codex ใหม่ เลือกติดตั้งที่เดียว หลีกเลี่ยงการทับโฟลเดอร์เก่า ถ้ารันผ่านเชลล์ใช้โฟลเดอร์ที่แตกได้โดยตรง
+
+ทดสอบบน Linux ใช้ Python 3.12, FFmpeg ที่มี libx264 และ libass, ffprobe, fontconfig, fonts-noto-core และ Chromium พร้อมไลบรารีระบบ ใช้เครื่องที่ติดตั้งแล้วได้เลย สำหรับสภาพแวดล้อมใหม่ที่อนุญาตให้ติดตั้ง dependency ใช้คำสั่งต่อไปนี้จากโฟลเดอร์ทำงาน
+
+```bash
+S="$HOME/.agents/skills/wit-production"
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r "$S/assets/requirements.txt"
+python -m playwright install chromium
+fc-match "Noto Sans Thai"
+```
+
+ถ้ามีระบบ Chromium อยู่แล้วจะใช้ก่อน Playwright ตั้ง CHROME เป็น path ของ binary ได้ ถ้าใช้ซอร์สใน repo จาก root ให้ใช้ environment ของ repo และรันคำสั่งนี้แทนขั้นติดตั้ง ZIP
+
+```bash
+S="$PWD/.agents/skills/wit-production"
+node creative/pose_rig/build.mjs
+# สร้าง ZIP พร้อมของที่ใช้รันได้โดยไม่ต้องพก repo เลือกชื่อใหม่ทุกครั้ง
+python "$S/scripts/bundle.py" /tmp/wit-production.zip
+```
+
+## ลองสองช็อต
+
+```bash
+P="$S/scripts/studio.py"
+python "$P" init demo
+python "$P" video demo
+python "$P" finish demo --guide
+python "$P" qc demo --guide
+```
+
+เปิด demo/output/540/guide.mp4 ต้องเห็นคนเดินบนรถไฟ ตัดเข้าซอมบี้ มีซับ เพลง และเสียงประกอบ ยาว 144 เฟรม ไม่มีเสียงพูด ลองแก้ซับใน demo/episode.json แล้วเรียก finish และ qc แบบเดิมได้เลย
+
+## ทำตอนจริง
+
+```bash
+python "$P" init EP002
+# แก้ EP002/episode.json ให้ครบก่อนรันแผน
+python "$P" plan EP002
+python "$P" video EP002
+# วางเสียงตาม output/540/voices.txt ใน EP002/voice/ ก่อน finish
+python "$P" finish EP002
+python "$P" qc EP002
+```
+
+ผลอยู่ใน output/540/ มี timeline.json, captions.srt, voices.txt, ภาพเงียบ silent-*.mp4, mix.wav และ review.mp4 ไฟล์ guide.wav และ guide.mp4 แยกจากรุ่นพากย์ เก็บสำเนาก่อนทำรอบใหม่ qc ตรวจไฟล์ที่มีอยู่ จึงต้อง finish ใหม่ทุกครั้งหลังแก้เสียงหรือซับ
+
+ทดสอบช่วงด้วย video EP002 --start 0 --end 72 ปลายช่วงไม่นับรวม ถ้าแบ่งงานให้ตัดที่ขอบช็อตตาม timeline.json แล้วเรียก video EP002 อีกครั้งเพื่อรวมทั้งหมด หลังหยุดกลางคันรันคำสั่งเดิมซ้ำได้ ระบบตรวจและใช้ช็อตที่สมบูรณ์ซ้ำ หากเปลี่ยนภาพ เวลา หรือท่า ให้รัน video ก่อน finish เสมอ
+
+เมื่อภาพผ่านและได้รับคำสั่งทำ Full HD ให้เพิ่ม --full ท้าย video, finish และ qc ทุกครั้ง ใช้ VM สำหรับงานยาว ผลอยู่ใน output/1080/ เลือกมาสเตอร์หลังตรวจบนมือถือ เก็บ SHA ของซอร์สและไฟล์ส่งออกด้วย sha256sum
