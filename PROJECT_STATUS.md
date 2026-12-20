@@ -1,5 +1,7 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
+**00 ต้น · แผนร่วมทุกทีม** [F3 Asset Factory V1](F3_ASSET_FACTORY.md) เตรียมฉากและพร็อพใช้ร่วม 3 ซีรีส์ เริ่มจาก EP002–003 รอคำสั่งเริ่มรายทีม ยังไม่อนุมัติ GPU หรืองบ
+
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
 
 ผ่าน G1–G3 และ[ภาพนิ่ง P0 R02](episodes/EP001/v1.4/g4/p0/README.md) สามช็อตกับ POV ที่ `72db23b` รวมจาก `51610bb` ล็อกเวลา [G3](episodes/EP001/v1.4/boards/timing.json) เหนือ CSV ทั้งตอน 145 วินาที 24 fps · DRAFT_ONLY / RIGHTS PENDING
