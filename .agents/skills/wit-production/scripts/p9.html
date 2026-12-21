@@ -11,12 +11,13 @@ button{color:#102e30;background:#ffcf75;font-weight:600}
 label{display:grid;gap:5px;color:#96d1b8;font-size:14px}section{align-items:end}
 canvas{width:100%;display:block;margin:20px 0 8px;border-radius:9px}p{color:#bbd7c8;font-size:14px}input{accent-color:#ffbb48;width:100%}
 </style>
-<header><h1>F3 / P9 &nbsp; CAST STUDY &nbsp; 02</h1><b>รอรีวิว</b></header>
+<header><h1>F3 / P9 &nbsp; HEAD STUDY &nbsp; 03</h1><b>รอรีวิว</b></header>
 <section>
 <label>หัวตามชีต<select id="who"></select></label>
 <label>ชุดที่เข้าคู่ได้<select id="suit"></select></label>
 <label>ท่าทาง<select id="action"></select></label>
 <label>มุมมอง<select id="view"><option value="all">ครบ 8 มุม</option></select></label>
+<label>ระยะภาพ<select id="zoom"><option value="head">ซูมหัว</option><option value="full">เต็มตัว</option></select></label>
 <button id="play">เล่น</button><button id="step">+1 เฟรม</button>
 </section>
 <canvas width="1600" height="960"></canvas>
@@ -42,12 +43,18 @@ function show(t){
   c.fillStyle=i%2?'#eae4d5':'#f5efdf';c.fillRect(0,0,w,h)
   c.fillStyle='#1e4446';c.font='bold 23px monospace';c.fillText(angle+'°',22,36)
   c.fillStyle='#122c3022';c.fillRect(20,h-32,w-40,2)
-  c.translate(w/2,h-32)
-  const moving=!['idle','look','turn'].includes(a.motion)
-  const k=Math.min((h-80)/265, moving?w/300:w/245)
-  if(a.pair.includes('/Z')&&a.motion!=='turn')c.translate(-36*k*Math.sin(angle*Math.PI/180),0)
-  c.scale(k,k)
   const u=t%2/2
+  if(el('zoom').value==='head'){
+   const {face}=P9.pose({...a,angle},t,u)
+   const k=Math.min(w/89,h/95)
+   c.translate(w/2,h*.55);c.scale(k,k);c.translate(-face[0],-face[1])
+  }else{
+   c.translate(w/2,h-32)
+   const moving=!['idle','look','turn'].includes(a.motion)
+   const k=Math.min((h-80)/265, moving?w/300:w/245)
+   if(a.pair.includes('/Z')&&a.motion!=='turn')c.translate(-36*k*Math.sin(angle*Math.PI/180),0)
+   c.scale(k,k)
+  }
   P9.draw(c,{...a,angle},t,u)
   c.restore()
  }
@@ -69,7 +76,7 @@ function switchHead(){
 }
 function pause(state){paused=state;el('play').textContent=state?'เล่น':'หยุด';last=performance.now()}
 el('who').onchange=switchHead
-el('suit').onchange=el('action').onchange=el('view').onchange=update
+el('suit').onchange=el('action').onchange=el('view').onchange=el('zoom').onchange=update
 el('step').onclick=()=>{pause(true);frame=(frame+1)%48;update()}
 el('seek').oninput=()=>{pause(true);frame=+el('seek').value;update()}
 el('play').onclick=()=>pause(!paused)

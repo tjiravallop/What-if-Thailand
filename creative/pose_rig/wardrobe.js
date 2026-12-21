@@ -4,13 +4,15 @@
  else root.F3Wardrobe=factory(root.F3Rig)
 })(globalThis,R=>{
  const outfits=/*OUTFITS*/
- const images=/*SPRITES*/.map(data=>{
+ function loadSheet(data){
   if(typeof Image==='undefined')return null
   const img=new Image()
   img.src='data:image/webp;base64,'+data
   return img
- })
- const ready=Promise.all([R.ready,...images.map(img=>img?.decode())])
+ }
+ const images=/*SPRITES*/.map(loadSheet)
+ const portraits=/*P9*/[].map(loadSheet)
+ const ready=Promise.all([R.ready,...images.concat(portraits).map(img=>img?.decode())])
  const expressions='shock fear anger worry cry smirk happy laugh strain'.split(' ')
  const pad=i=>String(i).padStart(2,'0')
  const crowd=['14','01','27','10','08','13','03','09','02','26']
@@ -333,5 +335,25 @@
   if(i<0||col<0)throw Error('Unknown head or expression '+id)
   ctx.drawImage(images[z?6:Math.floor(n/15)],col*cell,(z?Math.floor(n/5):n%15)*cell,cell,cell,-27,-27,54,54)
  }
- return {outfits,heads,pairs,undead,expressions,bind,ready,sheetHead}
+ // Sheets 0–11 have two triples per row. Sheets 12–15 have six 45° keys per row.
+ const ids=heads.concat(undead.map(p=>p.head))
+ // Fit the skull under hair and headgear, without moving the jaw anchor.
+ // Large silhouettes need more space than a close crop or a receding hairline.
+ const portraitSize={
+  '08A':51,'12B':50,'14A':50,'20A':50,'20B':50,'21A':45,'25A':51,'29A':51,
+  Z01:51,Z02:47,Z03:47,Z04:49,Z05:51,Z06:44,Z07:44,Z08:52,Z09:45,
+  Z11:44,Z12:47,Z13:46,Z14:52,Z16:50,Z17:50,Z18:46,Z19:50,Z20:51,
+  Z21:44,Z24:46,Z25:56,Z27:52,Z28:45,Z29:51
+ }
+ function portrait(ctx,id,view){
+  const n=ids.indexOf(id)
+  if(n<0||![0,45,135,180].includes(view))throw Error('Unknown portrait '+id+' / '+view)
+  const atlas=portraits[view===45?12+Math.floor(n/30):Math.floor(n/10)]
+  const column=view===45?n%6:n%2*3+[0,135,180].indexOf(view)
+  const row=view===45?Math.floor(n%30/6):Math.floor(n%10/2)
+  const size=portraitSize[id]||48
+  const bottom=view<=45?15:12
+  ctx.drawImage(atlas,column*224,row*224,224,224,-size/2,bottom-217*size/224,size,size)
+ }
+ return {outfits,heads,pairs,undead,expressions,bind,ready,sheetHead,portrait}
 })

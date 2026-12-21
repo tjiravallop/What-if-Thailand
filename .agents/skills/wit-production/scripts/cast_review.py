@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         return order(a).localeCompare(order(b))
       })
       window.renderPair=(pair,row)=>{
-        const atlas=sheet(3200,6000), views={}
+        const atlas=sheet(3200,6000), views={}, close=sheet(6*288,288)
         const text=(x,y,label,col='#133139',size=24)=>{
           grid.fillStyle=col;grid.font='bold '+size+'px sans-serif';grid.textAlign='center';grid.fillText(label,x,y)
         }
@@ -45,9 +45,22 @@ with sync_playwright() as pw:
         grid.save();grid.translate(134,305);grid.scale(4.8,4.8)
         F3Wardrobe.sheetHead(grid,head,'worry');grid.restore()
         text(134,523,'P5   /   SOURCE','#fff1cb',24)
-        text(134,566,'F3     •     P9 R2','#80d4bc',20)
+        text(134,566,'F3     •     HEAD R3','#80d4bc',20)
+        close.fillStyle='#18373a';close.fillRect(0,0,288,288)
+        close.save();close.translate(144,119);close.scale(3.58,3.58)
+        F3Wardrobe.sheetHead(close,head,'worry');close.restore()
+        close.fillStyle='#ffda95';close.textAlign='center';close.font='bold 25px sans-serif'
+        close.fillText(head+'   /   Original P5',144,263)
         for(let col=0;col<8;col++){
           const angle=col*45, a={pair,angle,motion:'idle'}
+          if(col<=4){
+            const {face}=P9.pose(a,0,0)
+            close.save();close.translate((col+1)*288,0)
+            close.beginPath();close.rect(0,0,288,288);close.clip()
+            close.fillStyle=col%2?'#ebe6d5':'#f5efdf';close.fillRect(0,0,288,288)
+            close.translate(144,160);close.scale(3.58,3.58);close.translate(-face[0],-face[1])
+            P9.draw(close,a,0,0);close.restore()
+          }
           const X=(col+1)*268
           const zombie=head.startsWith('Z')
           const dx=zombie?-48*Math.sin(angle*Math.PI/180):0
@@ -69,7 +82,7 @@ with sync_playwright() as pw:
           })
           scratch.restore()
         }
-        return {views,png:atlas.canvas.toDataURL().split(',')[1],sheet:grid.canvas.toDataURL('image/jpeg',.96).split(',')[1]}
+        return {views,heads:close.canvas.toDataURL('image/jpeg',.97).split(',')[1],png:atlas.canvas.toDataURL().split(',')[1],sheet:grid.canvas.toDataURL('image/jpeg',.96).split(',')[1]}
       }
       return {first,pairs}
     }""")
@@ -80,6 +93,7 @@ with sync_playwright() as pw:
         name=pair.replace('/','-')
         (out/(name+'.png')).write_bytes(base64.b64decode(item['png']))
         (out/(name+'.json')).write_text(json.dumps(dict(pair=pair,root=[320,544],cell=400,views=item['views'])))
+        (out/('head-%03d.jpg'%(n+1))).write_bytes(base64.b64decode(item['heads']))
         if item['sheet']:
             (out/('sheet-%03d.jpg'%(n+1))).write_bytes(base64.b64decode(item['sheet']))
             if n%10==9: print(n+1,flush=True)

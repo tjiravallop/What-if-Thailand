@@ -60,7 +60,10 @@ fs.writeFileSync('output/F3_P4.html',p4+license)
 const sheets=[0,1,2,3,4,5,'z'].map(i=>fs.readFileSync('p5-'+i+'.webp').toString('base64'))
 const wardrobe=read('wardrobe.js').replace('/*OUTFITS*/',()=>read('outfits.json'))
  .replace('/*SPRITES*/',()=>JSON.stringify(sheets))
-fs.writeFileSync('output/f3-wardrobe.js',wardrobe)
+// Embed the reverse angles in the production library only. Standalone P5/P6
+// review pages below still ship just their original seven sheets.
+const portraits=Array.from({length:16},(_,i)=>fs.readFileSync('p9/heads-'+i+'.webp').toString('base64'))
+fs.writeFileSync('output/f3-wardrobe.js',wardrobe.replace('/*P9*/[]',()=>JSON.stringify(portraits)))
 const review=read('p5.html')
  .replace('<script src="output/f3-rig.js"></script>',()=>'<script>'+code+'</script>')
  .replace('<script src="output/f3-wardrobe.js"></script>',()=>'<script>'+wardrobe+'</script>')

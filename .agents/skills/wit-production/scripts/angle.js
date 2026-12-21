@@ -2,24 +2,8 @@
 globalThis.P9=(()=>{
  const heads={nok:['#ecaa76','#202131',0],fon:['#edb88c','#502538',1],chai:['#b47250','#161e29',2]}
  const outfits={win:['#f35b30','#253040','#ffd466'],crew:['#1b9196','#202137','#efe0bb'],office:['#f7e2bb','#55334a','#bf3846']}
- // Rows in each atlas, in source order. A head ID owns its silhouette across outfits.
- const designs=[
-  'bob bun spike crop-moustache silver-glasses-senior bald-senior fringe fringe-glasses police police-moustache short bun-glasses crop wave-goatee pony-red',
-  'wave-streak short blond-spike-glasses silver-lowbun-senior silver-wave-senior crop swept-glasses bob pony fringe curly-glasses short-glasses fringe curly-band blond-spike',
-  'police police-moustache beret-lowbun camo spike beard nurse-lowbun nurse-glasses fire-yellow-moustache fire-red slick curly-glasses hard-yellow hard-white-stubble helmet',
-  'helmet-visor bald-moustache slick-glasses-silver pony-red pony-goggles wave-goatee short-glasses bun wave-streak fringe cap-back bun fringe-glasses-star silver-glasses-senior bald-senior',
-  'bob-clip lowbun-glasses rust-spike wave-streak pony short-glasses buzz-beard rust-wave silver-glasses curly-fade blond-bob rust-beard silver-wave-glasses fringe bun-clip',
-  'bald-silver-glasses-senior visor-bob short rough pony curly-goggles wave-moustache curly-fade scarf-glasses cap-back braid-dark fade-dark-glasses bun-dark-flower curly-dark scarf-red-dark',
-  'bob spike silver-glasses-senior fringe police short crop pony-red short silver-lowbun-senior crop bob short bun curly-band',
-  'police beret-lowbun spike nurse-lowbun fire-yellow slick hard-yellow helmet bald pony-red wave bun cap bun silver-senior'
- ].flatMap(row=>{const ids=row.split(" ");if(ids.length!==15)throw Error(row);return ids})
- function identity(id){
-  const i=id.startsWith('Z')?89+Number(id.slice(1)):F3Wardrobe.heads.indexOf(id)
-  const tags=designs[i].split('-'),has=t=>tags.includes(t)
-
-
-  return {has,i}
- }
+ const dark=new Set(['T16','T17','T18','T19','T20'])
+ const older=new Set(['03A','03B','10A','10B','30A','30B','T06'])
  const motions=['idle','look','walk','run','sprint','turn','stop','lookBack','trip','fall','crawl','rise','stagger','chase','lunge']
  const ink='#151421',pi=Math.PI,rad=pi/180,{sin,cos}=Math
  // P9 units are half a master unit. T17 convention: forward motion becomes depth.
@@ -87,11 +71,10 @@ globalThis.P9=(()=>{
    p.rig.draw(c,p.m,z?'infected':a.face||'worry',{x:0,y:0,scale:.5,flip:sin(yaw)<0,shadow:false})
    return
   }
-  const ref=identity(p.rig.head),{has}=ref
   const o=F3Wardrobe.outfits.find(x=>x.id===p.rig.outfit),id=o.id
   const is=(...ids)=>ids.includes(id)
-  const female=o.profile==='R02', kid=o.profile==='R04', senior=o.profile==='R05'
-  const skin=z?'#c2aa65':has('dark')?'#ae6032':has('senior')?'#edaf6c':female?'#ffb461':'#fca04b'
+  const female=o.profile==='R02', senior=o.profile==='R05'
+  const skin=z?'#c2aa65':dark.has(p.rig.head)?'#ae6032':older.has(p.rig.head)?'#edaf6c':female?'#ffb461':'#fca04b'
   const sea='#00b4bd',paper='#fff0ce',gold='#ffbd37',shade='#100e2566',fold='#161320a8',light='#fff6d671'
   const sleeve=is('09')?'#ffe3c2':is('05')?paper:o.shirt
   const shirt=is('07')?'#ff581c':is('05')?'#262637':is('22')?'#ff711f':o.shirt
@@ -375,239 +358,31 @@ globalThis.P9=(()=>{
    if(is('W01','W11','W14','W15')&&front)mark('M-9 1Q0 39 9 1',paper,1)
    if(z)path('M-21 24L-6 35L-17 30L-3 50L-20 39Z M20 58L12 71L15 60L6 69Z',fold)
   }
-  // Frontal and rear keys use the same jaw, hair mass and accessories.
   function portrait(){
-   const x=sin(p.head),f=cos(p.head),back=f<0,three=Math.abs(x)>.37
-   const short=has('crop')||has('buzz')||has('fade')
-   const woman=has('bun')||has('bob')||has('pony')||has('braid')||has('nurse')||has('scarf')||has('beret')||has('visor')||has('lowbun')||['10B','27B','C04','T03','T10'].includes(p.rig.head)
-   const gray=has('silver')||has('senior')
-   const hairTone=gray?'#f1d7aa':has('blond')?'#ffdd8b':has('rust')?'#b94921':'#23212b'
-   const glint=gray?'#fff5ce':has('blond')?'#fff6c1':'#ffe2ac'
-   const under=gray?'#696e77':has('blond')?'#b86b36':has('rust')?'#57252a':'#11101a'
-   const locks=has('curly')||has('wave')||has('rough')
-   const fringe=has('fringe')||has('bob')
-   const cap=has('police')||has('beret')||has('camo')||has('fire')||has('hard')||has('helmet')||has('cap')||has('visor')
-   const tiny=kid?1.02:1
-   c.translate(face[0],face[1]-4)
-   const k=(p.m.headScale||1)*tiny*(kid?1:woman?.99:1.03)
-   c.rotate(p.m.tilt||0);c.scale(k*(x<0?-1:1),k)
-   if(!back&&three&&(Math.abs(x)>.9||a.sheetFace)){
-    const zoom=z?1.19:1
-    c.scale(zoom,zoom)
-    c.translate(2,-.5)
-    F3Wardrobe.sheetHead(c,p.rig.head,z?'infected':a.face||'worry')
-    return
+   const id=p.rig.head, facing=cos(p.head), k=p.m.headScale||1
+   // Snap the drawing, never the joint. The ear follows the master even
+   // while the head glances independently of the torso.
+   c.translate(face[0],face[1])
+   // Project the infected hunch onto the screen, reversing tilt on the left.
+   const lateral=sin(p.head)
+   c.rotate((p.m.tilt||0)*(z ? lateral : 1))
+   c.imageSmoothingQuality='high'
+   const straight=Math.cos(22.5*rad)
+   const useArt=!a.sheetFace&&(z||!a.face||a.face==='worry')
+   const axial=facing<=-straight||(facing>=straight&&useArt)
+   c.scale(!axial&&lateral<0?-k:k,k)
+   if(facing<=-straight)return F3Wardrobe.portrait(c,id,180)
+   if(facing< -Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,135)
+   // A requested expression uses the original expressive P5 key.
+   if(useArt){
+    if(facing>=straight)return F3Wardrobe.portrait(c,id,0)
+    if(facing>Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,45)
    }
-   const scarf=has('red')?'#983458':'#087f83'
-   const quarter=!back&&three
-   // Per-portrait fit, independent of the selected garment.
-   const code=p.rig.head
-   const broad=['02B','05B','07B','15A','16B','20A','24A','30B','T01','T06','T12','T17'].includes(code)
-   const slim=['01A','06A','07A','12B','13A','14A','16A','18A','19A','T04','T03','T11'].includes(code)
-   c.scale(broad?1.08:slim?.93:1,broad?.97:slim?1.04:1)
-   const offset=back&&three?-5:quarter?2:0
-   const tail=()=>{
-    path('M-12 -16Q-30 -25 -30 -6L-28 -10L-32 2L-28 0Q-29 8 -21 14L-22 8L-16 12Q-22 0 -15 -6Z',hairTone,1.3)
-    path('M-29 3L-25 -10L-24 2L-21 -4L-23 10Z',under)
-    path('M-29 -9Q-27 -21 -16 -17L-23 -14L-20 -15Z',glint)
-    mark('M-30 -6Q-31 -18 -19 -19',sea,1.3)
-    mark('M-19 -18L-14 -9',has('red')?'#f34425':gold,2.5)
-   }
-   if(has('pony')||has('braid'))tail()
-   if(has('bob')||has('scarf')){
-    path('M-17 20Q-32 -2 -15 -19Q4 -33 19 -12Q26 10 18 19L7 22L-7 20Z',has('scarf')?scarf:hairTone,1.5)
-    path('M-22 11L-18 -4L-11 18L7 8L19 11L12 20L-14 21Z',shade)
-   }
-   if(has('lowbun')){
-    path('M-14 0Q-31 2 -21 13Q-14 20 -7 10Z',hairTone,1)
-    mark('M-22 9Q-21 2 -13 4',glint,1)
-   }
-   if(has('bun')){
-    path('M-20 -14C-29 -34 4 -34 0 -18L-12 -9Z',hairTone,1.45)
-    path('M-19 -21Q-14 -31 -5 -26L-12 -25L-9 -25Z',glint)
-    mark('M-21 -19Q-21 -28 -13 -29',sea,1.25)
-   }
-   path('M-16 2Q-22 -15 -10 -19Q6 -26 15 -13Q20 -4 15 9L10 14L-9 16Z',textile(hairTone,18),1.45)
-   const earPath='M13 1C22 -6 20 9 13 10L11 6Z'
-   if(!three)reflect(()=>{path(earPath,skin,1);mark('M15 4L17 2L15 7','#83402b',.95)})
-   if(back&&three){
-    path('M0 -14L14 -13L18 -6L17 1L20 6L17 7L15 14L11 15L6 11L0 20L-9 12Z',skin,1.25)
-    path('M14 6L15 11L10 10L6 17L4 6Z','#98401f94')
-    if(has('glasses'))mark('M7 0L18 -2L18 3',ink,1.6)
-   }
-   const age=gray||has('bald')
-   if(!back){
-    c.save()
-    if(quarter){
-     path('M-11 2L-4 -13L14 -11L17 0L20 6L17 7L16 13L11 18L4 18L-8 11Z',skin,1)
-     c.translate(6,0);c.scale(.84,1)
-    }
-    const jaw=broad?13:woman||kid?9:age?11:12
-    path('M-15 -7L-11 -14L9 -16L15 -10L14 5L'+jaw+' 12L4 18H-3L-'+jaw+' 12L-14 5Z',textile(skin,17),1.1)
-    path('M-14 -8L-6 -10L-9 -4L-11 3L-5 6L-9 7L-6 13L0 17L-4 17L-12 10Z M13 -6L11 2L14 0L13 8L8 11L10 6L6 4Z',z?'#554437':'#a8442577')
-    path('M-6 -7L11 -12L8 -8L3 -6L7 -8L-1 -7Z M4 6L10 4L8 6Z',light)
-    const exp=a.face||'worry',alarm=['fear','shock'].includes(exp),smile=['smirk','happy','laugh'].includes(exp)
-    const crease=exp==='anger'||exp==='strain'
-    reflect(s=>{
-     c.save();c.translate(0,kid?1:0)
-     if(z)path('M1 -3L13 -6L11 3L6 5L3 2Z','#30242b')
-     if(quarter)c.scale(s===1?.72:1.05,1)
-     if(!kid&&!z)c.scale(broad?1.04:.96,short?.78:.94)
-     const h=alarm?1.4:kid?1.2:woman?1:.81
-     c.save();c.scale(1,h)
-     path('M2 0Q6 -4 11 -2Q9 2 6 2L3 1Z',z?'#ffdf51':'#fff4ce',.7)
-     oval(quarter?6+s*1.35:6,0,alarm?1.05:1.65,1.95,ink)
-     oval(quarter?5.6+s*1.35:5.6,-.6,.49,.54,paper)
-     path('M2 0Q4 -4 12 -3L10 -2Q5 -2 2 0Z',ink)
-     c.restore()
-     path(crease?'M1 -2L12 -8L10 -5L2 -1Z':exp==='worry'||alarm?'M1 -7L3 -7L12 -4L8 -4L3 -5L1 -4Z':'M1 -4L7 -7L12 -6L7 -5L2 -2Z',age?'#67503d':ink)
-     if(age)mark('M4 4L9 3L12 4M8 7L10 11M11 1L13 2','#77482e',.6)
-     if(has('glasses')){
-      path('M1 -2Q7 -4 13 -2L12 3Q7 6 2 3Z','#9ce1ee55',1.1)
-      mark('M0 -1H2M12 -1L16 -2',ink,1.2);mark('M8 -2L5 2',paper,.8)
-     }
-     c.restore()
-    })
-    path('M0 -1L-2 7L3 7L0 8L-4 7Z',z?'#39282a':'#9a4028')
-    mark('M0 1L1 5',paper,.8)
-    if(age){
-     path('M-14 3L-8 6L-11 6L-9 12L-13 8ZM14 0L11 6L13 5L11 12L15 7Z',shade)
-     path('M-9 11L-6 8L-7 13L-2 16L-6 15ZM7 8L11 12L7 11Z','#81452b88')
-     if(has('glasses'))path('M-9 13Q-6 8 0 10Q7 8 9 13L3 12L0 13L-3 12Z',paper,.75)
-    }
-    if(age)mark('M-6 -9L3 -10M-5 -11L5 -12','#95613d',.6)
-    if(woman&&!kid&&!age&&!z){
-     path('M-12 -3L-7 -2L-10 -1Z M12 -3L7 -2L10 -1Z',ink)
-     path('M-7 4L-12 4L-10 6ZM12 4L6 4L10 6Z','#d143303f')
-     path('M-4 12L2 11L5 12L1 14Z','#b64236')
-    }
-    if(has('beard')||has('stubble'))path('M-14 2L-8 11L-4 9L4 9L8 11L14 2L12 13L6 19L1 21L-6 19L-12 13Z',has('beard')?hairTone:shade,.7)
-    if(has('goatee'))path('M-8 13L-4 15L4 15L9 12L5 19L0 20L-6 18Z',ink)
-    if(z||alarm||exp==='laugh'){
-     path('M-6 10L-1 9L6 10L4 15L-3 15Z',ink,.6)
-     path('M-5 10H5L3 11H-3Z',paper)
-     if(z)mark('M-3 10V12M1 10V12M3 10V12',ink,.8)
-    }else{
-     mark(smile?'M-5 10Q0 15 6 10':'M-5 12L-1 11L5 12',has('beard')?paper:ink,1)
-     mark('M-2 14H2','#9f472c',.75)
-    }
-    if(has('moustache')||has('goatee'))path('M-10 12L-6 9L-1 8L1 9L4 8L10 12L5 11L0 10L-6 11Z',hairTone,1)
-    if(quarter)path('M7 -1L15 6L7 8L11 5Z','#bb522b')
-    c.restore()
-    if(quarter){
-     path('M-10 -9L-6 -4L-7 3L-11 1L-14 4L-15 -6Z',hairTone)
-     path('M-7 3C-15 -5 -15 8 -7 9Z',skin,1)
-     mark('M-11 3L-9 6','#ab481e',1)
-    }
-    if(z){
-     path('M-9 5L-4 5L-9 8L-7 12L-12 7ZM8 4L13 3L9 10L10 6ZM0 -5L2 -9L3 -4L2 1Z','#5f4934')
-     mark('M-13 1L-15 -1L-16 1M9 -4L7 -8L10 -11','#49322d',.7)
-    }
-    if(z)path('M-12 -9L-9 -4L-10 -8L-6 -10L-8 -15ZM8 5L10 12L7 9Z',fold)
-   }
-   c.save();c.translate(offset,0)
-   if(back){
-    path('M-15 -10Q0 -26 16 -11L15 3L12 1L10 13L7 11L5 15L2 13L-6 15L-6 12L-12 12L-15 3Z',hairTone,.9)
-    path('M-15 -1L-6 7L-7 2L0 9L8 3L3 12L10 8L8 13L-10 13Z',under)
-    if(short){
-     path('M-16 -6Q-1 -4 15 -6L11 9L8 13L-10 13Z','#614336')
-     path('M-16 -6L13 -7L10 -4L6 -5L4 -3L-8 -3Z',under)
-     mark('M-14 -3Q0 -6 13 -5',glint,1.05)
-    }
-    if(has('bob'))path('M-18 -6Q-22 8 -16 19L-11 16L-8 20L16 16L18 1L13 -13Z',hairTone)
-    if(!short)for(let j=-12;j<=12;j+=6)path('M'+j+' -10q-5 12 0 20l-1 -10Z','#ffe4b234')
-    if(!short&&!has('bob'))path('M-14 -8Q-2 5 14 -10Q8 -2 1 0L6 -1L-4 5L-11 1L-6 2Z',under)
-   }
-   if(has('bald')){
-    path('M-14 -5Q-15 -23 1 -21Q17 -20 14 -5Q0 -10 -14 -5Z',skin)
-    mark('M-9 -15Q-4 -19 2 -18',paper,1.1)
-   }else if(!cap){
-    const styles=[
-     'M-17 1L-20 -11L-14 -10L-18 -20L-8 -16L-9 -24L-1 -21L7 -25L5 -21L17 -22L13 -17L20 -13L15 -12L16 -3L9 -12L2 -8L6 -12L-4 -9L-1 -14L-12 -8L-13 4Z',
-     'M-16 1L-21 -9L-17 -9Q-19 -20 -5 -21L-8 -23L6 -22L12 -25L11 -21Q21 -19 15 -2L10 -13L7 -8L7 -13L-6 -7L-1 -13L-11 -7L-14 4Z',
-     'M-15 3L-18 -7L-22 -3Q-20 -16 -8 -20L-14 -21L1 -22L11 -24L8 -21Q21 -20 15 -1L9 -13L1 -9L5 -14L-9 -6L-12 -1Z'
-    ]
-    if(short){
-     path('M-17 -5L-18 -14Q-15 -23 4 -23L13 -22L11 -21L18 -17L16 -6L10 -12L-7 -12L-12 -9Z',hairTone,1)
-     if(!back)path('M-13 -8L-11 -12L10 -13L14 -8L12 -5L9 -10L-8 -9Z',skin)
-    }else if(gray){
-     path('M-16 -1Q-26 -19 -9 -20Q0 -27 10 -21L15 -22L12 -19Q20 -17 15 -4L9 -14L-1 -9L-8 -11L-13 -2Z',hairTone,1.3)
-     mark('M-13 -7Q-10 -17 1 -17L9 -20M-16 -10L-12 -15',under,1.15)
-    }else path(styles[has('spike')||has('rough')?0:short?1:2],textile(hairTone,18),1)
-    if(fringe)path('M-16 0L-16 -13L11 -18L15 -10L14 1L9 -8L7 -5L5 -10L4 -5L-3 -6L-1 -11L-7 -5L-8 -10Z',hairTone,.7)
-    if(locks){
-     for(let j=-2;j<3;j++){
-      c.save();c.translate(7*j,-17+j*j*1.6)
-      path('M-6 2Q-8 -6 1 -6L-1 -8Q9 -5 6 3L3 5L3 1L-4 6L-2 1Z',hairTone,.8)
-      mark('M-4 -1Q-1 -5 2 -4',glint,.9);c.restore()
-     }
-    }else{
-     path('M-18 -5L-9 -16L-12 -12L0 -18L-4 -13L7 -18L-3 -11L-2 -16Z',under)
-     path('M-14 -13L-5 -19L4 -20L-3 -17L0 -17L-9 -13L-5 -17Z M7 -18L13 -17L17 -12Z',glint)
-    }
-    if(short){
-     path('M-16 0L-18 -11L-8 -14L-12 -7L-12 4Z','#6a493b')
-     path('M-18 -12L-10 -18L0 -19L-11 -15L-6 -16L-14 -10Z',under)
-     mark('M-18 -8L-13 -10M-17 -6L-14 -7',ink,.65)
-    }
-    if(has('bob')&&!back)path('M-4 -17Q-16 -4 -13 11L-8 18L-16 15L-15 19Q-26 1 -16 -11Z',hairTone,1)
-    mark('M-18 -4Q-18 -16 -6 -20',sea,1.5)
-   }
-   if(has('streak'))path('M-16 -14Q-12 -14 -8 -18Q-4 -25 4 -19L10 -20Q5 -14 -1 -17Q-6 -19 -7 -13L-12 -9L-10 -13Z','#c3b19e')
-   if(has('clip'))mark('M-16 -9L-11 -12M-16 -6L-11 -9','#cf4341',1.6)
-   if(has('flower'))for(let n=0;n<5;n++)oval(-16+sin(n*1.256)*3,cos(n*1.256)*3,2.6,2.6,'#ea6474',.6)
-   if(has('scarf'))path('M-18 14Q-32 -25 6 -25L18 -13L7 -18Q-9 -14 -18 14Z',scarf,1.2)
-   if(cap||has('nurse')){
-    const brim=has('police'), hard=has('hard')||has('fire'),helmet=has('helmet')
-    const color=has('nurse')?'#ffefd8':brim?(ref.i===8||ref.i===9||ref.i===94?'#242337':'#8c4631'):has('white')?'#ffe6cb':has('yellow')?'#ffbb23':has('red')||has('cap')?'#d33f20':has('camo')?'#676132':'#4e682d'
-    const shape=has('nurse')?'M-14 -10L-17 -20L0 -24L17 -20L14 -10L0 -14Z':brim?'M-18 -8L-24 -17L-8 -23L2 -27L22 -19L16 -7Z':has('beret')?'M-16 -9Q-31 -14 -14 -21L6 -25Q22 -22 15 -8Z':'M-19 -7Q-19 -26 0 -25Q19 -25 19 -7Z'
-    path(shape,textile(color,21),1.35)
-    path('M-15 -13L-8 -21L3 -23L-7 -19L-9 -16Z',light)
-    if(helmet){
-     path('M-19 -9Q-21 -30 7 -25L18 -18L18 -7L14 -14Q3 -21 -18 -10Z','#7d9034',1.1)
-     mark('M-17 -11Q-4 -23 16 -14','#f8ee98',2)
-    }
-    if(has('fire')){
-     path('M-21 -10L-23 -6L-7 -6L-1 -9L19 -7L23 -8L13 -13Z',color,1.2)
-     mark('M-14 -12Q-13 -23 0 -25L11 -22',ink,1.2)
-    }
-    if(has('visor'))path('M-17 -10Q-1 -17 20 -12L23 -7L16 0L9 -6Z','#d3dbdc87',1)
-    if(has('camo'))path('M-13 -12L-10 -21L-5 -19L-6 -15L2 -11ZM3 -24L8 -19L10 -22L15 -13L10 -13Z',fold)
-    if(helmet)reflect(()=>path('M14 -10L19 -10L18 6L12 7Z',color,1))
-    if(!has('nurse'))path('M-19 -11Q-3 -14 18 -11L22 -8L18 -6Q0 -9 -20 -6Z',hard?color:ink,1)
-    if(back&&has('back'))path('M-19 -10Q-2 -15 21 -9L24 -5Q-2 -8 -20 -4Z',color,1.2)
-    if(!back){
-     if(quarter)c.translate(4,0)
-     if(brim||has('cap')&&!has('back')||has('visor'))path('M-17 -8Q-4 -13 17 -8L13 -5Q0 -8 -13 -5Z',hairTone,1)
-     if(has('nurse'))mark('M0 -21V-16M-2 -18H2','#cc3c22',1.7)
-     else if(brim||hard||has('beret'))path('M-4 -18L0 -20L4 -18L3 -14L0 -12L-3 -14Z',gold,1)
-    }
-    mark('M-17 -12Q-17 -19 -5 -23',sea,1.25)
-   }
-   if(has('nurse')&&three)mark('M-10 -12L-8 -18L-4 -20',sea,1)
-   if(has('scarf')){
-    const silk=has('red')?'#a44051':'#168995'
-    path('M-16 -9Q-18 19 -3 18L12 14L9 22L-14 23L-21 16Z',silk,1)
-    mark('M-17 -2Q-16 15 -5 18M-17 10Q-14 20 -9 21',light,1)
-   }
-   if(has('braid')){
-    for(let j=0;j<6;j++)mark('M'+(-16+j*5)+' -12q-6 7 -4 14',under,1.4)
-    for(let j=0;j<4;j++)oval(-17,3+j*4,3,3.5,hairTone,1)
-    oval(-17,11,2,2,gold)
-   }
-   if(code==='07A'||code==='Z07'||has('fade')){
-    path('M-17 -8L-19 -15L-16 -14L-17 -20L-11 -18L-13 -22L-6 -21L-3 -25L0 -22L10 -23L9 -21L16 -20L17 -13L8 -16L0 -15Z',hairTone,.9)
-    mark('M-16 -10L-8 -14L1 -16',glint,1.3)
-    if(!back)mark('M-14 -6L-10 -8',gold,1)
-   }
-   if(has('goggles'))reflect(()=>oval(6,-17,5,4,'#52666d',1.8))
-   if(has('band'))reflect(()=>oval(17,1,5,8,'#f8dfb4',1.6))
-   if(has('star'))path('M-15 -13L-13 -10L-10 -10L-13 -7L-12 -5L-15 -7L-18 -5L-17 -9Z','#ff3926')
-   c.restore()
-   if(back&&three){
-    path('M6 2C12 -5 14 1 10 6L7 8Z',skin,.9)
-    mark('M8 3L10 1L9 5','#864228',.8)
-   }
+   const custom=z&&Number(id.slice(1))>5
+   const zoom=z?(custom?72.5/54:.88):60/54
+   c.translate(z?0:2,custom?-12.75:-5.3)
+   c.scale(zoom,zoom)
+   F3Wardrobe.sheetHead(c,id,z?'infected':a.face||'worry')
   }
   const order=(a,b)=>(a.foot||a.elbow)[2]-(b.foot||b.elbow)[2]
   legs.sort(order);arms.sort(order);legs.forEach(leg)

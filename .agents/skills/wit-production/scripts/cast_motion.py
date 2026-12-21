@@ -19,7 +19,7 @@ with sync_playwright() as pw:
  const pair=['07/07A','01/01A','20/20A','23/Z23'][Math.floor(i/60)]
  g.fillStyle='#123337';g.fillRect(0,0,1440,810)
  g.fillStyle='#f8e5b5';g.font='bold 27px monospace'
- g.fillText('F3   /   P9 ART    02       +       '+pair,36,49)
+ g.fillText('F3   /   P9 HEAD   03       +       '+pair,36,49)
  g.fillStyle='#7cd3c1';g.fillText('REVIEW    /    RUN',1100,49)
  for(let j=0;j<4;j++){
  const angle=[0,45,135,180][j]
@@ -33,6 +33,6 @@ with sync_playwright() as pw:
  return canvas.toDataURL('image/jpeg',.96).split(',')[1]
  }
 }""")
- with sp.Popen(['ffmpeg','-v','error','-n','-f','image2pipe','-framerate','24','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-preset','fast','-crf','16','-movflags','faststart',out/'P9-art-R2.mp4'],stdin=sp.PIPE) as enc:
+ with sp.Popen(['ffmpeg','-v','error','-n','-f','image2pipe','-framerate','24','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-preset','fast','-crf','16','-movflags','faststart',out/'P9-head-R3.mp4'],stdin=sp.PIPE) as enc:
   for i in range(240):enc.stdin.write(base64.b64decode(p.evaluate('n=>f(n)',i)))
  if enc.returncode:raise SystemExit(enc.returncode)

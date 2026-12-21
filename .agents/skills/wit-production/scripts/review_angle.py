@@ -26,6 +26,28 @@ with sync_playwright() as pw:
   p.select_option('#action',motion)
   p.click('#step')
   assert p.evaluate('a.pair')==suit+'/'+who
+ p.select_option('#zoom','full')
+ p.select_option('#zoom','head')
+ print(p.evaluate("""()=>{
+ const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true})
+ ctx.canvas.width=ctx.canvas.height=64
+ ctx.translate(32,36)
+ const keys=new Set()
+ for(const id of [...F3Wardrobe.heads,...F3Wardrobe.undead.map(p=>p.head)]){
+   for(const view of [0,45,135,180]){
+     ctx.clearRect(-32,-36,64,64)
+     F3Wardrobe.portrait(ctx,id,view)
+     const a=ctx.getImageData(0,0,64,64).data
+     let count=0
+     for(let i=3;i<a.length;i+=4)if(a[i]>127)count++
+     const key=ctx.canvas.toDataURL()
+     if(count<600||count>2050||keys.has(key))throw Error([id,view,count])
+     keys.add(key)
+   }
+ }
+ if(keys.size!==480)throw Error(keys.size)
+ return keys.size+' distinct portraits'
+}"""))
  assert not errors,errors
  (d/'P9-master.png').write_bytes(base64.b64decode(p.evaluate('()=>{show(.12);return c.canvas.toDataURL().split(",")[1]}')))
  print(p.evaluate("""()=>{
