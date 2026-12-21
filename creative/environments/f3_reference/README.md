@@ -2,6 +2,8 @@
 
 ฐาน [V1.1](../../../F3_ASSET_FACTORY.md) ที่ 4dd6e50 · [ผลตรวจออฟไลน์](checks.txt) · [ชุดทดลอง](assets.csv) · [6 โจทย์แรก](smoke.csv) · [สิทธิ์และ Caption](lora.csv)
 
+> **Phase B R2 (`wit/assets/f3-reference`):** แยกบทบาท Style/Object Reference และรายการรอยืนยันสิทธิ์ดูที่ [reference_roles_r2.md](reference_roles_r2.md) · Filled Mask ของ `F3_SOI_NEAR` แยกไว้ที่ [layouts/F3_SOI_NEAR_mask.svg](layouts/F3_SOI_NEAR_mask.svg) (คง [layouts/F3_SOI_NEAR.svg](layouts/F3_SOI_NEAR.svg) เดิมไว้)
+
 | ถนนกรุงเทพ T30 | บ้าน T28 | สถานี T25 | โรงพยาบาล T44 | โรงงาน T47 |
 |---|---|---|---|---|
 | ![Street](../handoff/T30/far.png) | ![Home](../handoff/T28/far.png) | ![Station](../handoff/T25/far.png) | ![Hospital](../handoff/T44/far.png) | ![Factory](../handoff/T47/far.png) |
