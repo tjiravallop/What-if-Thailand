@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · แผนร่วมทุกทีม** [F3 Asset Factory V1](F3_ASSET_FACTORY.md) เตรียมฉากและพร็อพใช้ร่วม 3 ซีรีส์ เริ่มจาก EP002–003 รอคำสั่งเริ่มรายทีม ยังไม่อนุมัติ GPU หรืองบ
+**00 ต้น · เปิดงาน [F3 Asset Factory V1.1](F3_ASSET_FACTORY.md)** 02 เตรียมภาพอ้างอิงและ CSV พร้อมกับ 05 พัฒนาระบบออฟไลน์ เจมส์แจ้งว่า GPU และเครดิตพร้อม ให้เจมส์เริ่มชุดทดลอง 12 ภาพเมื่อพร้อม ยังไม่สั่งผลิตจำนวนมาก
 
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
 
