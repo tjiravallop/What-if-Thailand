@@ -1,0 +1,91 @@
+# SIGNAL STUDIO · F3 Asset Factory V1.1
+
+Phase A สำหรับ Linux / Python 3.12 ใช้ CPU ในการทดสอบออฟไลน์และ NVIDIA CUDA บนเครื่องเจ้าของ แยกจาก Production Engine, Rig และ P9 ทั้งหมด ดู [ผลตรวจ](OFFLINE.md) และ [สิทธิ์](LICENSES.md)
+
+## เริ่มจากราก repo
+
+ใช้ checkout เต็มที่มีคลัง handoff ครบ ติดตั้ง git, Python 3.12 venv และ libcairo2 บน Ubuntu 24.04 หากยังไม่มี ใช้บัญชีปกติ เลือก SSD ถาวรนอก repo ผ่าน F3_HOME ทุก terminal ควรเตรียมพื้นที่ว่าง 60 GiB ขึ้นไปสำหรับ CUDA wheels, น้ำหนัก 21,339,320,594 ไบต์ และผลทดสอบ ตรวจราคาและการหยุดคิดเงินกับผู้ให้บริการก่อนเริ่ม
+
+```bash
+git fetch origin wit/assets/comfy-factory
+git switch wit/assets/comfy-factory
+git rev-parse HEAD
+cd production/asset_factory
+export F3_HOME="${F3_HOME:-$HOME/.local/share/f3-factory}"
+bash setup.sh --offline
+bash smoke.sh --mock
+```
+
+การติดตั้งครั้งแรกใช้ PyPI หลังติดตั้งแล้วทดสอบซ้ำโดยไม่ใช้อินเทอร์เน็ตได้ด้วย `"$F3_HOME/venv/bin/python" -m unittest -v test_factory` โปรแกรมไม่ติดต่อ API ในโหมดจำลอง
+
+## เจ้าของรันบน GPU เท่านั้น
+
+อ่าน LICENSES.md และตกลงเงื่อนไขก่อนรัน ใช้ไดรเวอร์ที่รองรับ PyTorch cu128 หรือเลือก wheel index ที่รองรับผ่าน F3_TORCH_INDEX เครื่องมี nvidia-smi และ CUDA ใช้งานได้
+
+```bash
+F3_ACCEPT_LICENSES=yes bash setup.sh --gpu
+read -rp 'Actual hourly rate: ' F3_HOURLY
+read -rp 'Generation budget in the same currency: ' F3_BUDGET
+export F3_HOURLY F3_BUDGET
+bash run-gpu.sh
+```
+
+ขั้นสุดท้ายเริ่มเฉพาะโปรเซส ComfyUI บน loopback, ตรวจเครื่อง, รุ่น, น้ำหนัก, node schema และคิว จากนั้นส่ง 6 โจทย์ × 2 วิธีทีละงาน จบแล้วหยุดเฉพาะโปรเซสที่สคริปต์เริ่ม **VM ยังคิดค่าบริการได้** เจ้าของตรวจผลและหยุดคิดเงินผ่าน provider ด้วยตัวเอง หากไม่มีเวลาหรืองบพอจะหยุดส่งงานและคืน exit 2 เมื่อชุดยังไม่ครบ รันคำสั่งเดิมต่อด้วย batch เดิม ใช้แคชเดิมและหักเงินที่ใช้แล้วจากเพดานรวม ตรวจ log ที่ F3_HOME/comfy-*.log
+
+ค่าเริ่มต้นใช้ mock/smoke.csv ซึ่งใช้ภาพเรขาคณิตเป็น reference เพื่อทดสอบ pipeline เท่านั้น ใช้คำสั่งเดียวกันกับ CSV จริงเมื่อพร้อม โดยส่งพาธเป็น argument แรกและตั้ง F3_BATCH ใหม่ อย่ารันทั้งสองชุดโดยไม่มีงบ ใช้ `F3_MINUTES` กำหนดเพดานต่อการเรียก (30 นาที สูงสุด 240) ค่าใช้จ่ายใน cost.json เป็นประมาณการจากเวลาแต่ละครั้ง × ราคาต่อชั่วโมง รวมรอบล้มเหลวและ retry แยกจากใบแจ้งหนี้จริง ไม่รวมติดตั้ง เปิดเครื่อง ตรวจ hash ว่างงาน และค่าดิสก์ การยกเลิก Comfy เป็น best effort งานที่กำลังจบอาจเกินเพดานได้ ตั้งเพดานที่ provider ด้วย
+
+หากต้องการตรวจโดยไม่ส่งงาน ให้รัน `bash comfy.sh` ค้างบน VM ในอีก terminal แล้วใช้คำสั่งต่อไปนี้แทน run-gpu.sh ห้ามเปิดพอร์ต Comfy ออกนอกเครื่อง ใช้ instance เฉพาะ ห้ามสลับแหล่งข้อมูลระหว่างรัน
+
+```bash
+py="$F3_HOME/venv/bin/python"
+"$py" factory.py check --gpu
+bash smoke.sh --gpu
+```
+
+## ข้อมูลจาก 02
+
+CSV UTF-8 ตาม [ตัวอย่าง](mock/smoke.csv) หนึ่งรหัสต่อแถว พาธอ้างอิงจากราก repo ใช้ layouts/<asset_id>.svg รูปทรงเรขาคณิตเท่านั้น รองรับ preset.json, scenes.json, references.csv, inventory.csv และ lora.csv ของ 02 หลัง 00 รวมสาขาแล้ว
+
+```bash
+py="$F3_HOME/venv/bin/python"
+art=../../creative/environments/f3_reference
+"$py" factory.py plan --input "$art/smoke.csv"
+"$py" factory.py plan --input "$art/assets.csv" --method sdxl
+```
+
+plan ตรวจโดยไม่สร้างคิว ใช้ 35 scene IDs, 166 props, SHA ของ PNG และ inventory ตรวจซ้ำด้วย ID, เนื้อหา brief และแฮชไฟล์ ผลใกล้เคียงเชิงความหมายยังให้ 02 ตัดสิน รหัสเดียวกันใน smoke และ assets แยก batch ห้ามรวม CSV สองไฟล์
+
+ทะเบียนสิทธิ์ใช้ rights.json ข้าง CSV หรือใน F3_HOME สำหรับหลักฐานส่วนตัว เก็บ key เป็นพาธสัมพัทธ์จากราก repo สำหรับทั้งภาพและ SVG แต่ละค่ามี sha256, source, holder, license และ allowed เป็น boolean ตั้ง true เฉพาะเมื่อได้สิทธิ์ป้อนโมเดลจริง โดยเก็บหลักฐานอ้างอิงแบบไม่มีความลับใน source เพราะจะติดไปกับผลส่งต่อ ข้อมูลไม่ครบจะบล็อก GPU แม้ dry run ผ่าน ตรวจทะเบียนใหม่ก่อนเริ่ม batch ใหม่ หากถอนสิทธิ์ให้หยุดใช้ batch ที่ค้าง
+
+- SDXL ใช้ IP-Adapter Plus ViT-H และ ControlNet Union ProMax เมื่อมี SVG เทียบ HiDream-O1 Dev FP8 scaled โดยใช้ reference และ layout ตามลำดับ ใช้ขนาดใกล้เคียง training bucket ของ O1 ประมาณ 4 MP อาจต้องใช้ RAM สำหรับ offload ดู [ต้นแบบ O1](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json)
+- รักษา aspect ratio ด้วย crop หรือ pad พร็อพ ใช้ BiRefNet สำหรับ MID/NEAR/PROPS/FX และแก้สีขอบที่ต่างจากแกนทึบเท่านั้น FAR เป็น clean plate ทึบ หากต้องเจาะช่องเฉพาะจุดให้ 02 ตรวจ mask แยก ไม่มี LUT, grain หรือตัวอักษรไทยฝัง
+- เก็บ seed, graph, สิทธิ์และ hash ใน record.json, workflow.json และ SQLite ใช้ UUID เป็น prefix ของไฟล์ดิบใน ComfyUI/output/F3 เพื่อกู้หลังแครช เมื่อมี running จะตาม UUID ก่อน ห้ามส่งซ้ำหากไม่ทราบผล ตรวจไฟล์ดิบเมื่อไม่มี history
+- Smoke ปิด retry และการปล่อย Regen ชุดถัดไปต้องมีการเลือกวิธีและงบโดยเจ้าของ แยก batch และเลือก --method sdxl หรือ hidream เพียงวิธีเดียว คำสั่ง generate/resume บน GPU ต้องมี --gpu --confirm --hourly --budget ใช้ --minutes และ --max-jobs จำกัดต่อรอบ สูงสุด 100 ครั้ง ค่าเริ่มต้น 12 ครั้ง เฉพาะงานนอก smoke ใช้ resume --retry ได้อีกครั้งเดียวต่อรายการ หรือ --release-regen เพื่อทำรุ่นใหม่ที่พักไว้
+- รายงาน STOP เมื่อผ่านศูนย์ภาพ ไม่หารศูนย์ ต้องผ่าน 24/30 พร้อม QC ไฟล์และให้ 06 ตรวจประกอบ Rig ด้วยตาก่อนขยาย ไม่มีการสั่งชุดถัดไปอัตโนมัติ
+
+## ตรวจและส่งต่อ
+
+ผลอยู่ที่ F3_HOME/{mock,gpu}/<batch>/ มี Generated, Rejected, Approved/registry.json, decisions.json, contact.png, cost.json และ queue.sqlite ปิดงานเขียนก่อนคัดลอกทั้ง batch มาที่เครื่องเจ้าของ ใช้ --gpu เพื่อเลือกข้อมูล GPU แม้ตรวจบนเครื่อง CPU โดยคำสั่ง review, qc, contact-sheet และ export ไม่ส่งงานเจน
+
+```bash
+py="$F3_HOME/venv/bin/python"
+"$py" factory.py qc --gpu --batch smoke
+"$py" factory.py review --gpu --batch smoke
+```
+
+เปิด URL loopback ที่คำสั่งพิมพ์ กดภาพเพื่อดูขนาดจริง มีพื้นดำ ขาว และโปร่งใสในเฟรม 1080×1920 บันทึกเวลาคนแก้กับวัตถุที่ติดจาก reference ก่อนเลือก Approve, Reject หรือ Regen ใช้ Undo เพื่อย้อนทีละรายการ Regen อยู่สถานะ held เท่านั้น ดาวน์โหลด decisions.json ได้บนหน้าเดียวกัน ตรวจสี/ความคมเป็นคำเตือนทางสถิติ ตรวจป้าย องค์ประกอบ และสไตล์จริงโดยคน
+
+โหมดมือถือเปิดบนคอมเจ้าของเท่านั้น ใช้ IP ส่วนตัวที่เข้าถึงได้ใน LAN ที่เชื่อถือได้ พร้อมใบรับรอง TLS ที่มือถือเชื่อถือและมี IP ใน SAN จำกัด firewall ให้เฉพาะอุปกรณ์ที่ต้องใช้ ผู้ใช้คือ owner ห้ามเปิด public tunnel
+
+```bash
+read -rp 'Private IPv4: ' LAN
+read -rsp 'Random ASCII password (16+): ' F3_REVIEW_PASSWORD
+export F3_REVIEW_PASSWORD F3_CERT="$F3_HOME/lan.crt" F3_KEY="$F3_HOME/lan.key"
+"$py" factory.py review --gpu --batch smoke --lan "$LAN"
+```
+
+## Watchdog แยก
+
+ทดสอบด้วย `"$py" watchdog.py --simulate` เท่านั้นใน Dev คำสั่งปกติไม่มีสิทธิ์ปิดเครื่อง การปิดจริงต้องมีทั้ง F3_ALLOW_POWEROFF ตั้งเป็น OWNER_GPU_VM และ flag --arm จากเจ้าของบน GPU VM พร้อมสิทธิ์ systemctl poweroff ใช้เฉพาะแบบแยก terminal ที่เปิด comfy.sh ค้างไว้ หาก Comfy หายจะไม่ปิด ตรวจ GPU ว่างต่อเนื่อง 20 นาทีด้วยการสุ่มทุก 30 วินาที คิว Comfy ว่าง SQLite ทุก batch จบ ไม่มีงานค้าง รวมถึง held ตรวจ hash งานและรายงานก่อนปิด ทุกการเขียนต้องใช้ lock เดียวกัน
+
+ใช้ `"$py" sync.py rsync -a SOURCE DESTINATION` สำหรับสำรองแบบ foreground เมื่อ sync ล้มเหลว marker จะค้างจนทำใหม่สำเร็จ ระบบอื่นที่เขียนข้อมูลต้องใช้ wrapper นี้หรือถือ lock เดียวกัน ห้ามลบ lock ระหว่างทำงาน หากแครชให้ตรวจผลและ resume ก่อน เปิด watchdog ใหม่เมื่อทุกงานจบ ตรวจสำเนาและ SHA ก่อนลบต้นฉบับด้วยตนเอง สคริปต์ไม่ลบ VM ดิสก์ หรือผลผลิต การปิด OS อาจไม่หยุดการคิดเงินของ provider
