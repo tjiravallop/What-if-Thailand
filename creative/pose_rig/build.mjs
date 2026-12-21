@@ -63,7 +63,15 @@ const wardrobe=read('wardrobe.js').replace('/*OUTFITS*/',()=>read('outfits.json'
 // Embed the reverse angles in the production library only. Standalone P5/P6
 // review pages below still ship just their original seven sheets.
 const portraits=Array.from({length:16},(_,i)=>fs.readFileSync('p9/heads-'+i+'.webp').toString('base64'))
-fs.writeFileSync('output/f3-wardrobe.js',wardrobe.replace('/*P9*/[]',()=>JSON.stringify(portraits)))
+// Worry is the approved R3 front. Each additional expression uses three
+// sheets in the same 30-person order as the 45-degree keys.
+const front={}
+for(const face of ['shock','fear','anger','cry','smirk','happy','laugh','strain']){
+ front[face]=[0,1,2].map(i=>fs.readFileSync('p9/front/'+face+'-'+i+'.webp').toString('base64'))
+}
+fs.writeFileSync('output/f3-wardrobe.js',wardrobe
+ .replace('/*P9*/[]',()=>JSON.stringify(portraits))
+ .replace('/*FRONT*/{}',()=>JSON.stringify(front)))
 const review=read('p5.html')
  .replace('<script src="output/f3-rig.js"></script>',()=>'<script>'+code+'</script>')
  .replace('<script src="output/f3-wardrobe.js"></script>',()=>'<script>'+wardrobe+'</script>')

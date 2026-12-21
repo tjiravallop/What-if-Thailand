@@ -369,11 +369,16 @@ globalThis.P9=(()=>{
    c.imageSmoothingQuality='high'
    const straight=Math.cos(22.5*rad)
    const useArt=!a.sheetFace&&(z||!a.face||a.face==='worry')
+   // A centered face keeps its orientation even across 359° -> 0°.
+   if(facing>=straight&&!z){
+    c.scale(k,k)
+    return F3Wardrobe.portrait(c,id,0,a.face||'worry')
+   }
    const axial=facing<=-straight||(facing>=straight&&useArt)
    c.scale(!axial&&lateral<0?-k:k,k)
    if(facing<=-straight)return F3Wardrobe.portrait(c,id,180)
    if(facing< -Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,135)
-   // A requested expression uses the original expressive P5 key.
+   // Preserve R3 routing for oblique views, profiles and infected heads.
    if(useArt){
     if(facing>=straight)return F3Wardrobe.portrait(c,id,0)
     if(facing>Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,45)

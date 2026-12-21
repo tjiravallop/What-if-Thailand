@@ -1,4 +1,4 @@
-"""Export P9 neutral layered directional sprites with anatomical pivots."""
+"""Export P9 posed layered directional sprites with anatomical pivots."""
 import argparse,base64,json,shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -40,6 +40,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('out',type=Path)
     p.add_argument('--pair')
+    p.add_argument('--face',help='P5 expression name, e.g. fear or laugh')
     p.add_argument('--head',default='nok')
     p.add_argument('--outfit',default='win')
     p.add_argument('--zombie',action='store_true')

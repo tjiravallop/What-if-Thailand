@@ -41,6 +41,9 @@ def validate():
             if key in q:required(picture(q[key]).is_file(),q[key])
         for a in q['actors']:
             if a.get('rig')=='p9':
+                infected=a.get('zombie') or '/Z' in a.get('pair','') or a['motion'] in ('chase','stagger','lunge')
+                if 'face' in a:
+                    required(a['face'] in (['infected'] if infected else cat['faces']),a)
                 if a.get('pair') and '/Z' not in a['pair']:
                     required(not a.get('zombie') and a['motion'] not in ('chase','stagger','lunge'),'Use a Z head for infected motion')
                 required((a['pair'] in cat['pairs'] if a.get('pair') else a['head'] in ('nok','fon','chai') and a['outfit'] in ('crew','office','win')) and a['motion'] in 'idle look walk run sprint turn stop lookBack trip fall crawl rise stagger chase lunge'.split(),a)

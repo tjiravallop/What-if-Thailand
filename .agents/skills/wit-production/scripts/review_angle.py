@@ -20,6 +20,19 @@ with sync_playwright() as pw:
  p.evaluate('F3Wardrobe.ready')
  p.evaluate('paused=true')
  assert p.locator('#who option').count()==120
+ assert p.locator('#face option').count()==9 and p.input_value('#view')=='grid'
+ (d/'P9-front.png').write_bytes(base64.b64decode(p.evaluate('c.canvas.toDataURL().split(",")[1]')))
+ p.evaluate('''()=>{
+   const rect=c.canvas.getBoundingClientRect()
+   c.canvas.dispatchEvent(new MouseEvent('click',{clientX:rect.x+rect.width/2,clientY:rect.y+rect.height/2}))
+ }''')
+ assert p.input_value('#view')=='0' and p.evaluate('a.face')=='cry'
+ p.select_option('#face','worry')
+ p.select_option('#who','Z05')
+ assert p.input_value('#face')=='infected' and p.locator('#face option').count()==1
+ p.select_option('#who','07A')
+ assert p.evaluate('a.face')=='worry'
+ p.select_option('#view','all')
  for who,suit,motion in [('T04','W05','walk'),('C01','14','sprint'),('Z20','20','chase'),('07A','07','run')]:
   p.select_option('#who',who)
   p.select_option('#suit',suit)
