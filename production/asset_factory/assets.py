@@ -12,7 +12,7 @@ import numpy as np
 from defusedxml import ElementTree
 from PIL import Image, ImageDraw, ImageOps
 
-from common import HOME, LOCK, ROOT, atomic, digest, require, sha
+from common import HOME, LOCK, ROOT, atomic, digest, require, save, sha
 from workflows import CUT, METHODS, graph
 
 FIELDS = [
@@ -301,6 +301,9 @@ def finish(im, row):
     require("A" in im.getbands(), "Expected RGBA")
     if row["category"] == "PROPS":
         im = ImageOps.pad(im, size, method=Image.Resampling.LANCZOS, color=(0, 0, 0, 0))
+    elif row["asset_id"] == "F3_SOI_NEAR":
+        # Keep left and top anchors even if the latent aspect differs by a few pixels.
+        im = ImageOps.fit(im, size, method=Image.Resampling.LANCZOS, centering=(0, 0))
     else:
         im = ImageOps.fit(im, size, method=Image.Resampling.LANCZOS)
     arr = np.array(im)
@@ -376,3 +379,33 @@ def proofs(im, path):
             layer, ((1080 - layer.width) // 2, (1920 - layer.height) // 2)
         )
         atomic(path / (name + ".png"), png(bg))
+
+
+def diagnostics(path, im, out, checks):
+    if "A" not in im.getbands() or "A" not in out.getbands():
+        return
+
+    def coverage(mask):
+        return float((np.asarray(mask) > 16).mean())
+
+    alpha = im.getchannel("A")
+    checks.update(
+        before_resize=coverage(alpha), after_resize=coverage(out.getchannel("A"))
+    )
+    if "mask_raw" in im.info:
+        with Image.open(io.BytesIO(im.info["mask_raw"])) as raw:
+            checks["raw_coverage"] = coverage(raw.convert("L"))
+    if checks["errors"]:
+        for name in ("raw_rgb", "mask_raw"):
+            if name in im.info:
+                atomic(path / (name + ".png"), im.info[name])
+        atomic(path / "mask_applied.png", png(alpha))
+        atomic(path / "final_rgba.png", png(out))
+    save(
+        path / "coverage.json",
+        {
+            k: v
+            for k, v in checks.items()
+            if k in ("before_resize", "after_resize", "raw_coverage")
+        },
+    )

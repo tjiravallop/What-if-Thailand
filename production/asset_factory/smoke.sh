@@ -10,7 +10,7 @@ case "${1:-}" in
   --gpu)
     : "${F3_HOURLY:?Set the actual hourly rate}" "${F3_BUDGET:?Set a total generation cost cap}"
     file="${2:-mock/smoke.csv}"
-    "$py" factory.py plan --smoke --input "$file"
-    "$py" factory.py generate --smoke --input "$file" --gpu --confirm --hourly "$F3_HOURLY" --budget "$F3_BUDGET" --minutes "${F3_MINUTES:-30}" --max-jobs 12 --batch "${F3_BATCH:-smoke}" ;;
+    "$py" factory.py plan --smoke --input "$file" --batch "${F3_BATCH:-smoke}"
+    "$py" factory.py generate --smoke --input "$file" --gpu --confirm --hourly "$F3_HOURLY" --budget "$F3_BUDGET" --minutes "${F3_MINUTES:-30}" --max-jobs "${F3_JOB_LIMIT:-12}" --batch "${F3_BATCH:-smoke}" ;;
   *) echo 'Use --mock or --gpu [csv]'; exit 2 ;;
 esac

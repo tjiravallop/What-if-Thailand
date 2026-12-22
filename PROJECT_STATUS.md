@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · Phase B** เจมส์ยืนยันสิทธิ์ใช้ 6 ภาพและ 4 SVG เป็น input ทดลองเท่านั้น ตรวจ plan ผ่าน 12 งาน รอเจ้าของรัน bash production/asset_factory/phase-b.sh บน L4
+**00 ต้น · Phase B R2** รวม 02 @ 25399ab และ 05 @ a7eb5f8 ตรวจแผนจำลอง 8 งานผ่าน รอเจมส์ยืนยันสิทธิ์สองภาพใหม่ใน bash production/asset_factory/phase-b-r2.sh และรันบนเครื่องเดิม เก็บ R1 ไว้เทียบ
 
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
 
