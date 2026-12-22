@@ -235,6 +235,7 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  function handOn(g,l,near,useRealFingers){
   const skin=near?sk.near:sk.far
+  if(helpers.handRenderer?.(g,l,near,skin,17*(m.profileSpec?.limbWidth??1)))return
   const hs=m.bones?Math.max(0.72,Math.min(1.12,m.bones.fore/78)):(slim?0.86:sturdy?1.05:0.98)
   g.save()
   g.translate(l.wrist.x,l.wrist.y)

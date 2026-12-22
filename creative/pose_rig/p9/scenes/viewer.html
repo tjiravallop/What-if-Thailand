@@ -1,0 +1,121 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 Motion Library • R9–R16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c252b;color:#fff4dc;font:16px/1.45 system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:18px}
+header,nav,section,article{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,section{justify-content:space-between}header{margin-bottom:16px}
+b{color:#ffcd75}small,span,label{color:#a1e0d2}h1{font-size:23px;margin:0}
+aside{background:#15353c;padding:15px;display:flex;flex-direction:column;gap:13px;border-radius:14px}
+select,button{font:inherit;border:1px solid #527476;color:#fff4dc;background:#22454c;padding:8px;border-radius:8px;cursor:pointer;min-width:0}select{width:100%;margin-top:3px}button:hover,button[aria-pressed=true],#play{background:#ffcd75;color:#0c252b}label{font-size:15px;min-width:0}button{flex:1}
+#wrap{display:grid;grid-template-columns:305px 1fr;gap:15px}#view{min-width:0}
+canvas{width:100%;background:#fff4dc;border-radius:13px;display:block}
+#angles{display:grid;grid-template-columns:repeat(4,1fr)}#angles button{padding:6px}
+input{accent-color:#ffcd75;width:100%;margin:14px 0}#time{font-variant-numeric:tabular-nums}
+#speed{width:88px;margin:0}#bg{width:18px;height:18px;vertical-align:middle;margin:0}
+@media(max-width:790px){main{padding:9px}header{margin:5px 0 12px}h1{font-size:18px}
+#wrap{display:flex;flex-direction:column-reverse;gap:10px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+button,select{font-size:14px;padding:7px 4px}nav,article{gap:5px}#castLabel,#angles,#hint{grid-column:1/-1}
+#angles{grid-template-columns:repeat(8,1fr)}#angles button{font-size:13px;padding:6px 0}#speed{width:74px}#time{font-size:13px}input{margin:8px 0}}
+</style>
+<main>
+<header><h1><b>F3　/　P9</b>　คลังโมชั่น R9–R16</h1><span id="time">กำลังโหลด…</span></header>
+<div id="wrap">
+<aside>
+<label>หมวด<select id="group"></select></label>
+<label>ฉาก<select id="shot"></select></label>
+<label id="castLabel">ตัวละครหลัก<select id="pair"></select></label>
+<nav id="angles"></nav>
+<button id="all">ดู 8 มุม</button><button id="save">PNG พื้นใส</button>
+<label><input type="checkbox" id="bg" checked> แสดงฉากหลัง</label>
+<small id="hint">Space หยุดหรือเล่น • ลูกศรซ้ายขวาเลื่อนทีละเฟรม • PNG ใช้มุมที่เลือก</small>
+</aside>
+<div id="view">
+<canvas id="stage" width="1300" height="830"></canvas>
+<input id="scrub" type="range" min="0" value="0" aria-label="เลือกเฟรม">
+<article><button id="back">−1 เฟรม</button><button id="play">หยุด</button><button id="forward">+1 เฟรม</button>
+<select id="speed" aria-label="ความเร็ว"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+<button id="start">ดูซ้ำ</button></article>
+</div></div></main>
+<script src="f3-rig.js"></script><script src="f3-wardrobe.js"></script><script src="angle.js"></script>
+<script src="hands.js"></script><script src="motion.js"></script><script src="catalog.js"></script>
+<script src="actions.js"></script><script src="drawing.js"></script><script src="props.js"></script>
+<script src="stage.js"></script>
+<script>
+const $=name=>document.getElementById(name),S=F3Scenes,V=F3Motion.views
+const c=$('stage'),g=c.getContext('2d')
+let loaded=false,play=!location.hash.includes('render'),multi=false,view=90,frame=0,current=S.shots[0],prev=0,credit=0
+for(const [i,[name]] of S.groups.entries())$('group').add(new Option('R'+(9+i)+'  '+name,9+i))
+function category(){
+ const group=+$('group').value
+ $('shot').replaceChildren();$('pair').replaceChildren()
+ for(const row of S.shots.filter(v=>v.group===group))$('shot').add(new Option(row.number+'  '+row.label,row.id))
+ for(const {outfit,head} of group===12?F3Wardrobe.undead:F3Wardrobe.pairs){
+  const label=F3Wardrobe.outfits.find(o=>o.id===outfit).label
+  $('pair').add(new Option(head+'  /  '+outfit+'　'+label,outfit+'/'+head))
+ }
+ select()
+}
+function select(){
+ current=S.index[$('shot').value]
+ $('pair').value=current.pair;view=current.angle
+ $('scrub').max=current.frames-1
+ $('hint').textContent=(current.id==='pillion'?'เลือกผู้ซ้อนท้าย วินใช้ 07A • ':current.group===13?'เปลี่ยนตัวหลัก คู่แสดงคงเดิม • ':'')+'Space หยุดหรือเล่น • ลูกศรเลื่อนทีละเฟรม • PNG ใช้มุมที่เลือก'
+ frame=credit=0;paint()
+}
+for(const angle of V){
+ const b=document.createElement('button');b.textContent=angle+'°'
+ b.onclick=()=>{view=angle;multi=false;paint()};$('angles').append(b)
+}
+function state(){return S.sample(current.id,frame/(current.frames-1),$('pair').value)}
+function paint(){
+ if(!loaded)return
+ const mobile=innerWidth<790,n=mobile?2:4
+ const height=multi?(mobile?2640:855):(mobile?1200:830)
+ if(c.height!==height)c.height=height
+ const data=state(),mode=$('bg').checked?'scene':'plain'
+ if(!multi)S.panel(g,data,view,0,0,c.width,c.height,mode)
+ else{
+  g.fillStyle='#0c252b';g.fillRect(0,0,c.width,c.height)
+  V.forEach((v,i)=>{
+   const w=c.width/n,h=c.height*n/8
+   S.panel(g,data,v,i%n*w,Math.floor(i/n)*h,w-4,h-4,mode)
+  })
+ }
+ for(const [i,b] of [...$('angles').children].entries())b.setAttribute('aria-pressed',!multi&&V[i]===view)
+ $('all').textContent=multi?'ดูมุมเดียว':'ดู 8 มุม'
+ $('play').textContent=play?'หยุด':'เล่น'
+ $('time').textContent='R'+current.group+' • '+current.label+'　'+(frame+1)+' / '+current.frames
+ $('scrub').value=frame
+}
+function seek(f){play=false;frame=Math.min(current.frames-1,Math.max(0,f));credit=0;paint()}
+function update(t){
+ if(play){
+  credit+=Math.min(.1,(t-prev)/1000)*24*Number($('speed').value)
+  if(credit>=1){frame=(frame+Math.floor(credit))%current.frames;credit%=1;paint()}
+ }
+ prev=t;requestAnimationFrame(update)
+}
+$('group').onchange=category;$('shot').onchange=select;$('pair').onchange=paint
+$('play').onclick=()=>{play=!play;paint()}
+$('scrub').oninput=e=>seek(+e.target.value)
+$('forward').onclick=()=>seek(frame+1);$('back').onclick=()=>seek(frame-1)
+$('start').onclick=()=>{frame=credit=0;play=true;paint()}
+$('all').onclick=()=>{multi=!multi;paint()};$('bg').onchange=paint
+$('save').onclick=()=>{
+ if(!loaded)return
+ const a=document.createElement('a'),canvas=document.createElement('canvas')
+ canvas.width=canvas.height=1800
+ S.panel(canvas.getContext('2d'),state(),view,0,0,1800,1800,'alpha')
+ a.download=['R'+current.group,current.id,$('pair').value.replace('/','-'),view,frame].join('-')+'.png'
+ a.href=canvas.toDataURL();a.click()
+}
+addEventListener('keydown',e=>{
+ if(['INPUT','SELECT'].includes(e.target.tagName))return
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+ if(e.key==='ArrowLeft')seek(frame-1)
+ if(e.key==='ArrowRight')seek(frame+1)
+})
+addEventListener('resize',paint)
+F3Wardrobe.ready.then(()=>{loaded=true;category();prev=performance.now();requestAnimationFrame(update)})
+</script></html>

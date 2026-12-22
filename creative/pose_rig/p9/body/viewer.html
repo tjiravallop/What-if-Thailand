@@ -11,23 +11,29 @@
 <p id="note"></p></main>
 <!--LIBS-->
 <script>
-const base=bodyStudy(true),P9=bodyStudy()
+const frontOnly=Boolean(window.frontReview)
+const base=bodyStudy(!frontOnly),P9=bodyStudy(false,{frontShoulders:frontOnly})
 const el=id=>document.getElementById(id)
 const canvas=document.querySelector('canvas'),g=canvas.getContext('2d')
 const list=['01/01A','02/02A','03/03A','04/04A']
 const names=['สาวออฟฟิศ','ชายวัยทำงาน','ผู้สูงอายุ','เด็กนักเรียน']
-const notes=['เปิดช่วงคอ ปล่อยแขนลงเล็กน้อย','ลดระดับต้นแขน คงจุดวางหัวเดิม','เปิดระยะใต้คาง คงแนวหลังของผู้สูงวัย','จัดหูเหนือแนวไหล่ ลดขนาดศีรษะ ปรับปกเสื้อและท้ายทอย']
+const notes=frontOnly?[
+ 'ต่อแนวจากปกเสื้อถึงหัวแขนและคงสายกระเป๋า',
+ 'ลดความตั้งของหัวแขนเสื้อ ให้โค้งลงทีละน้อย',
+ 'ปรับความลาดไหล่และแนวลายตารางสองฝั่งตะเข็บ',
+ 'ต่อไหล่ข้างสายเป้ เก็บคอและตำแหน่งศีรษะเดิม'
+]:['เปิดช่วงคอ ปล่อยแขนลงเล็กน้อย','ลดระดับต้นแขน คงจุดวางหัวเดิม','เปิดระยะใต้คาง คงแนวหลังของผู้สูงวัย','จัดหูเหนือแนวไหล่ ลดขนาดศีรษะ ปรับปกเสื้อและท้ายทอย']
 let zoom=false
 el('zoom').onclick=()=>{zoom=!zoom;el('zoom').setAttribute('aria-pressed',zoom);show(angle)}
 let angle=0, timer=null
-const keys=Array.from({length:8},(_,i)=>{
+const keys=Array.from({length:frontOnly?0:8},(_,i)=>{
  const key=document.createElement('button')
  key.textContent=i*45+'°';document.querySelector('nav').append(key)
  key.onclick=()=>{stop();show(i*45)}
  return key
 })
 function show(value){
- angle=(value+360)%360
+ angle=frontOnly?0:(value+360)%360
  keys.forEach((key,i)=>key.setAttribute('aria-pressed',String(angle===i*45)))
  const all=el('who').value==='all',index=Number(el('who').value)
  el('stage').classList.toggle('compact',!all)
@@ -39,15 +45,15 @@ function show(value){
   g.fillStyle='#14363720'
   if(!zoom)for(let k=0;k<=5;k++)g.fillRect(x,1080-k*193,w,2)
   const closeChild=zoom&&!all&&i===3
-  const k=zoom?w/(closeChild?72:88):3.86
+  const k=zoom?w/(frontOnly&&!all?(closeChild?58:78):(closeChild?72:88)):3.86
   const neck=engine.pose({motion:'idle',angle,pair},0,0).neck
   g.save();g.beginPath();g.rect(x,0,w,1095);g.clip()
-  g.translate(x+w/2,zoom?(closeChild?406:375)-neck[1]*k:1080);g.scale(k,k)
+  g.translate(x+w/2,zoom?(frontOnly&&closeChild?468:closeChild?406:375)-neck[1]*k:1080);g.scale(k,k)
   g.beginPath();g.ellipse(0,2,34,4,0,0,7);g.fill()
   engine.draw(g,{motion:'idle',angle,pair},0,0)
   g.restore()
   g.fillStyle='#123437';g.textAlign='center';g.font='bold 34px system-ui'
-  g.fillText(all?pair.slice(3)+'  '+names[i]:col===0?'ก่อน · R5.1':'หลัง · R5.2',x+w/2,1148)
+  g.fillText(all?pair.slice(3)+'  '+names[i]:col===0?(frontOnly?'ก่อน · R5.2':'ก่อน · R5.1'):(frontOnly?'หลัง · R5.3':'หลัง · R5.2'),x+w/2,1148)
  }
  el('note').textContent=all?'ใช้สเกลเดียวกันทั้ง 4 คน เลือกตัวละครเพื่อเทียบแบบเดิมกับแบบใหม่':'มุม '+angle+'°  ·  '+notes[index]
 }
@@ -57,6 +63,12 @@ el('prev').onclick=()=>{stop();show(angle-45)}
 el('next').onclick=()=>{stop();show(angle+45)}
 el('who').onchange=()=>show(angle)
 document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowRight','ArrowLeft'].includes(e.key)){stop();show(angle+(e.key==='ArrowRight'?45:-45))}})
+if(frontOnly){
+ document.title='P9 · R5.3 · ไหล่หน้าตรง'
+ document.querySelector('h1').textContent='F3   /   P9   ไหล่หน้าตรง 0°'
+ document.querySelector('small').textContent='R5.3  ·  ผ่านแล้ว'
+ for(const key of ['prev','turn','next'])el(key).hidden=true
+}
 el('who').value='3'
 F3Wardrobe.ready.then(()=>{el('zoom').click()})
 </script></html>

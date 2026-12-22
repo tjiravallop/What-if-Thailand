@@ -1,0 +1,101 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 • R8 | ตรวจท่าทาง</title>
+<style>
+*{box-sizing:border-box}body{background:#102e33;color:#fff6e3;font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:1150px;margin:auto;padding:18px}header,nav,section,footer,article{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer{justify-content:space-between}header{margin:0 0 14px}h1{font-size:24px;margin:0}b{color:#ffcc77}select,button{font:inherit;padding:8px 13px;color:#fff6e3;background:#21464b;cursor:pointer;border:1px solid #517478;border-radius:9px}button[aria-pressed=true],button:hover,#pause{color:#102e33;background:#ffcf77}select{min-width:0;max-width:100%}span,small{color:#a6e0ce}nav button{flex:auto}canvas{display:block;background:#fff6e3;width:100%;border-radius:12px;margin:14px 0}input{flex:1;accent-color:#ffd077;min-width:100px}
+section{gap:7px}#views{display:grid;grid-template-columns:repeat(8,1fr);margin-top:12px}#views button{padding:6px}article{justify-content:space-between;margin-top:10px}article select{flex:1}
+@media(max-width:600px){main{padding:10px}header{margin-bottom:8px}h1{font-size:19px}button,select{padding:7px 8px;font-size:14px}nav,section{gap:4px}#views{gap:3px}#views button{font-size:13px;padding:7px 0}#scrub{order:-1;flex-basis:100%}canvas{margin:10px 0}article{gap:5px}}
+</style>
+<main>
+<header><h1><b>F3　/　P9 R8</b>　ตรวจท่าทาง</h1><span id="status">กำลังโหลดตัวละคร…</span></header>
+<nav id="moves"></nav>
+<canvas id="main" width="1200" height="670"></canvas>
+<section><button id="pause">หยุด</button><button id="prev">−1 เฟรม</button><button id="next">+1 เฟรม</button>
+<input type="range" id="scrub" min="0" value="0" step="1" aria-label="เฟรม">
+<select id="speed" aria-label="ความเร็ว"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+<button id="again">เริ่มใหม่</button></section>
+<section id="views"></section>
+<article><select id="cast" aria-label="ตัวละคร"></select><button id="multi">ดู 8 มุม</button><button id="export">บันทึก PNG</button></article>
+<footer><small>เดินวนต่อเนื่อง • ท่าอื่นหยุดค้างที่ปลายท่าก่อนเริ่มใหม่ • กด Space เพื่อหยุดหรือเล่น</small></footer>
+</main>
+<script src="f3-rig.js"></script><script src="f3-wardrobe.js"></script><script src="angle.js"></script>
+<script src="hands.js"></script><script src="motion.js"></script><script src="stage.js"></script>
+<script>
+const $=id=>document.getElementById(id),lib=F3Motion,canvas=$('main'),g=canvas.getContext('2d')
+let motion='walk',angle=90,multi=false,play=true,loaded=false,elapsed=0,last=0,rendered=-1
+const labels=new Map(F3Wardrobe.outfits.map(o=>[o.id,o.label]))
+for(const {outfit,head} of F3Wardrobe.pairs)
+ $('cast').add(new Option(outfit+' / '+head+'　'+labels.get(outfit),outfit+'/'+head))
+$('cast').value='07/07A'
+const action=()=>({pair:$('cast').value,motion,angle})
+const frames=()=>Math.round(lib.seconds(action())*24)
+function tabs(id,items,change){
+ for(const [value,label] of items){
+  const btn=document.createElement('button');btn.textContent=label;btn.value=value
+  btn.onclick=()=>change(value);$(id).append(btn)
+ }
+}
+tabs('moves',Object.entries(lib.names),name=>{motion=name;restart()})
+tabs('views',lib.views.map(v=>[v,v+'°']),v=>{angle=v;multi=false;render()})
+function render(){
+ if(!loaded)return
+ const end=frames(),loop=motion==='walk',period=loop?end:end+15
+ const n=Math.floor(elapsed*24),frame=Math.min(end,n%period)
+ rendered=n
+ const a=action(),u=loop?n/end:frame/end
+ $('scrub').max=loop?end-1:end;$('scrub').value=frame
+ $('pause').textContent=play?'หยุด':'เล่น'
+ $('status').textContent=a.pair+'　/　'+frame+' เฟรม　/　'+(frame/24).toFixed(2)+' วิ'
+ $('multi').textContent=multi?'ดูมุมเดียว':'ดู 8 มุม'
+ for(const b of $('moves').children)b.setAttribute('aria-pressed',b.value===motion)
+ for(const b of $('views').children)b.setAttribute('aria-pressed',!multi&&+b.value===angle)
+ const mobile=innerWidth<600
+ const W=1200,H=multi?(mobile?3020:842):(mobile?1130:670)
+ if(canvas.height!==H)canvas.height=H
+ g.fillStyle='#102e33';g.fillRect(0,0,W,H)
+ if(multi){
+  const cols=mobile?2:4,w=W/cols,h=H*cols/8
+  for(const [i,v] of lib.views.entries())R8Stage.panel(g,{...a,angle:v},u,(i%cols)*w,Math.floor(i/cols)*h,w-4,h-4,i%2?'#f5ecda':'#fff6e3',v+'°')
+ }else R8Stage.panel(g,a,u,0,0,W,H,'#fff6e3',lib.names[motion]+'   /   '+angle+'°',true)
+}
+function tick(t){
+ if(play&&loaded){
+  elapsed+=Math.min(.15,(t-last)/1000)*Number($('speed').value)
+  if(Math.floor(elapsed*24)!==rendered)render()
+ }
+ last=t;requestAnimationFrame(tick)
+}
+function seek(n){
+ play=false
+ const count=frames()+(motion==='walk'?0:1)
+ elapsed=(((n%count)+count)%count+.001)/24
+ render()
+}
+function restart(){elapsed=0;play=true;render()}
+$('cast').onchange=restart;$('again').onclick=restart
+$('scrub').oninput=e=>seek(+e.target.value)
+$('prev').onclick=()=>seek(+$('scrub').value-1)
+$('next').onclick=()=>seek(+$('scrub').value+1)
+$('pause').onclick=()=>{play=!play;render()}
+$('multi').onclick=()=>{multi=!multi;render()}
+$('export').onclick=()=>{
+ if(!loaded)return
+ const a=action(),n=+$('scrub').value,u=n/frames()
+ const stage=document.createElement('canvas'),c=stage.getContext('2d')
+ stage.width=2688;stage.height=2400;c.translate(1344,1600);c.scale(4,4)
+ lib.draw(c,a,u)
+ const link=document.createElement('a')
+ link.download=['R8',a.pair.replace('/','-'),motion,angle,n].join('-')+'.png'
+ link.href=stage.toDataURL();link.click()
+}
+addEventListener('resize',render)
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return
+ if(e.code==='Space'){e.preventDefault();$('pause').click()}
+ if(e.code==='ArrowLeft')$('prev').click()
+ if(e.code==='ArrowRight')$('next').click()
+})
+F3Wardrobe.ready.then(()=>{loaded=true;render();last=performance.now();requestAnimationFrame(tick)})
+</script></html>

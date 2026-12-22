@@ -2,7 +2,8 @@
 const {chromium}=require('playwright')
 const fs=require('node:fs'), path=require('node:path')
 const root=path.resolve(__dirname,'../..')
-const out=path.join(root,'output','P9-R5.2')
+const frontOnly=process.argv.includes('--front')
+const out=path.join(root,'output',frontOnly?'P9-R5.3':'P9-R5.2')
 const read=file=>fs.readFileSync(path.resolve(root,file),'utf8')
 const sheet=file=>fs.readFileSync(path.resolve(root,file)).toString('base64')
 const portraits=Array(13).fill('')
@@ -14,6 +15,8 @@ const wardrobe=read('wardrobe.js')
  .replace('/*P9*/[]',()=>JSON.stringify(portraits))
  .replace("if(typeof Image==='undefined')","if(!data||typeof Image==='undefined')")
 const scripts=[read('output/f3-rig.js'),wardrobe,read('p9/body/study.js')]
+if(require.main!==module){module.exports=scripts;return}
+if(frontOnly)scripts.push('window.frontReview=true')
 const html=read('p9/body/viewer.html').replace('<!--LIBS-->',()=>scripts.map(s=>'<script>'+s+'</script>').join(''))
 fs.mkdirSync(out,{recursive:true})
 fs.writeFileSync(path.join(out,'review.html'),html)
@@ -45,9 +48,30 @@ fs.writeFileSync(path.join(out,'review.html'),html)
    const cards={}
    const send=(id)=>{
     cards[id+'.jpg']=c.toDataURL('image/jpeg',.97).split(',')[1]
-    if(['child','lineup','04A','detail'].includes(id))cards[id+'.webp']=c.toDataURL('image/webp',.92).split(',')[1]
+    if(['child','lineup','04A','detail','front'].includes(id))cards[id+'.webp']=c.toDataURL('image/webp',.92).split(',')[1]
    }
    const names=['สาวออฟฟิศ','ชายวัยทำงาน','ผู้สูงอายุ','เด็กนักเรียน']
+   if(frontOnly){
+    c.width=2080;c.height=1520
+    top('P9     /     แนวไหล่หน้าตรง    0°','ซ้าย   R5.2      /      ขวา   R5.3     •     ผ่านแล้ว')
+    for(const [i,pair] of list.entries()){
+     const x=i%2*1040,y=100+Math.floor(i/2)*710
+     const k=[6.45,6.4,6.5,7.45][i]
+     for(const [j,engine] of [base,P9].entries()){
+      const left=x+520*j
+      g.save();g.beginPath();g.rect(left,y,520,635);g.clip()
+      g.fillStyle='#f8f1e0';g.fillRect(left,y,520,635)
+      const neck=engine.pose({pair,motion:'idle',angle:0}).neck
+      row(pair,i,0,left+260,y+(i===3?355:304)-neck[1]*k,k,engine)
+      label(left+30,y+54,j?'R5.3':'R5.2',28,j?'#126254':'#736857','left')
+      g.restore()
+     }
+     g.fillStyle=dark;g.fillRect(x+1037,y,6,635)
+     g.fillStyle='#16393830';g.fillRect(x+519,y,2,635)
+     label(x+520,y+685,pair.slice(3)+'   /   '+names[i],32,cream)
+    }
+    send('front')
+   }else{
    c.width=2400;c.height=1070
    for(const [i,pair] of list.entries()){
     top('F3    /    R5.2    •    รอรีวิว     •     '+pair.slice(3)+'     '+names[i], 'ไหล่และแขน  /  รอรีวิว')
@@ -59,8 +83,9 @@ fs.writeFileSync(path.join(out,'review.html'),html)
     }
     send(pair.slice(3))
    }
+   }
    c.width=1640;c.height=1230
-   top('F3    /    R5.2    •    รอรีวิว     •     01 — 04','ตัวอย่างสรีระ  /  สเกลเดียวกัน')
+   top('F3    /    '+(frontOnly?'R5.3    •    ผ่านแล้ว':'R5.2    •    รอรีวิว')+'     •     01 — 04','ตัวอย่างสรีระ  /  สเกลเดียวกัน')
    for(const [i,pair] of list.entries()){
     g.fillStyle=i%2?'#ede6d4':'#f7f1e2';g.fillRect(i*410,105,410,1025)
     g.fillStyle='#16393821'
@@ -69,6 +94,7 @@ fs.writeFileSync(path.join(out,'review.html'),html)
     label(i*410+205,1193,pair.slice(3)+'   /   '+names[i],30,cream)
    }
    send('lineup')
+   if(frontOnly)return cards
    c.width=2080;c.height=1680
    top('F3    /    R5.2    •    รอรีวิว     •     BEFORE    +    AFTER','ซ้าย  R5.1     /     ขวา  R5.2')
    for(const [i,pair] of list.entries()){
@@ -146,13 +172,36 @@ fs.writeFileSync(path.join(out,'review.html'),html)
    }
    if(Math.min(top,bottom,visible)<50)throw Error('Neck '+[a.angle,top,bottom,visible])
   }
+  if(frontOnly){
+   function raster(engine,a,part){
+    ctx.clearRect(0,0,240,240)
+    ctx.save()
+    ctx.translate(120,226);ctx.scale(.84,.84)
+    engine.draw(ctx,a,part);ctx.restore()
+    return c.toDataURL()
+   }
+   for(const pair of list){
+    for(let angle=0;angle<360;angle+=45){
+     const a={pair,angle,motion:'idle'}
+     if((raster(base,a)===raster(P9,a))!==(angle!==0))throw Error(pair+' '+angle)
+     if(angle===0){
+      for(const layer of ['neck','head','hand1','hand-1','forearm1','forearm-1']){
+       if(raster(base,a,layer)!==raster(P9,a,layer))throw Error(pair+' changed '+layer)
+      }
+      for(const layer of ['torso','sleeve1','sleeve-1']){
+       if(raster(base,a,layer)===raster(P9,a,layer))throw Error(pair+' unchanged '+layer)
+      }
+     }
+    }
+   }
+  }
   if(!zoom||el('who').value!=='3')throw Error('Expected child close-up')
   el('zoom').click()
   let count=0
   for(const id of ['all','0','1','2','3']){
    el('who').value=id;el('who').onchange()
-   for(let i=0;i<8;i++){
-    keys[i].click()
+   for(let i=0;i<(frontOnly?1:8);i++){
+    if(!frontOnly)keys[i].click()
     if(angle!==45*i)throw Error('angle')
     const w=canvas.width/(id==='all'?4:2)
     const samples=[]
@@ -169,9 +218,10 @@ fs.writeFileSync(path.join(out,'review.html'),html)
     count++
    }
   }
-  return count+' views, 8 child neck checks passed'
+  return count+' views, 8 child neck checks passed'+(frontOnly?', 4 shoulder changes, 28 other views identical':'')
  }))
  await p.click('#zoom')
+ if(frontOnly){await p.screenshot({path:path.join(out,'mobile.png')});return}
  await p.click('#next')
  await p.click('#turn')
  await p.waitForFunction('angle===45',{},{timeout:4000})

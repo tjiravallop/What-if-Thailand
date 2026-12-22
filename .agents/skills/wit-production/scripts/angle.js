@@ -66,15 +66,24 @@ globalThis.P9=(()=>{
   return {yaw,head:yaw+glance*rad,z,arms,legs,hip:project(m.hip),neck:project(m.neck,0,.48),face:project(m.ear,0,.25),running,shift:0,m,rig,key,phase}
  }
  function draw(c,a,t,u,emit){
-  const p=pose(a,t,u),{yaw,z,legs,arms,hip,neck,face}=p
+  const p=pose(a,t,u),{yaw,z}=p
   if(!emit && !(u>0 && u<1 && (a.turn || a.motion==="turn")) && Math.abs(cos(yaw))<1e-8){
    p.rig.draw(c,p.m,z?'infected':a.face||'worry',{x:0,y:0,scale:.5,flip:sin(yaw)<0,shadow:false})
    return
   }
+  paint(c,a,p,emit)
+ }
+ // Standing templates reuse the production wardrobe, including accessories
+ // and head routing. No sampling or motion overrides on this path.
+ function drawPart(c,a,p,layer){
+  paint(c,a,p,null,layer)
+ }
+ function paint(c,a,p,emit,layer){
+  const {yaw,z,legs,arms,hip,neck,face}=p
   const o=F3Wardrobe.outfits.find(x=>x.id===p.rig.outfit),id=o.id
   const is=(...ids)=>ids.includes(id)
   const female=o.profile==='R02', senior=o.profile==='R05'
-  const skin=z?'#c2aa65':dark.has(p.rig.head)?'#ae6032':older.has(p.rig.head)?'#edaf6c':female?'#ffb461':'#fca04b'
+  const skin=p.skin??(z?'#c2aa65':dark.has(p.rig.head)?'#ae6032':older.has(p.rig.head)?'#edaf6c':female?'#ffb461':'#fca04b')
   const sea='#00b4bd',paper='#fff0ce',gold='#ffbd37',shade='#100e2566',fold='#161320a8',light='#fff6d671'
   const sleeve=is('09')?'#ffe3c2':is('05')?paper:o.shirt
   const shirt=is('07')?'#ff581c':is('05')?'#262637':is('22')?'#ff711f':o.shirt
@@ -82,8 +91,9 @@ globalThis.P9=(()=>{
   const skirt=is('08','10','12','14','19','W01','W05','W14','W18','W20')
   const shorts=is('04','11','28','W02','W06','W07','W09','W13')
   const bare=shorts||skirt, boot=is('05','15','16','17','18','20','21','22','23','25','28','W13','W19')
-  const front=cos(yaw)>=0,side=sin(yaw),oblique=Math.abs(side),dir=side<0?-1:1
-  const w=p.m.profileSpec.limbWidth
+  const moving=layer==='motion'
+  const front=moving?p.front:cos(yaw)>=(layer?-1e-8:0),side=sin(yaw),oblique=Math.abs(side),dir=side<0?-1:1
+  const w=p.limbWidth??p.m.profileSpec.limbWidth
   const part=(name,j,fn)=>{c.save();fn();c.restore();if(emit)emit(name,j,p.shift)}
   c.save();c.lineJoin=c.lineCap='round'
   const path=(d,col,stroke=0,edge=ink)=>{
@@ -154,10 +164,10 @@ globalThis.P9=(()=>{
     c.restore()
    })
    part('shoe'+s,foot,()=>{
-    c.translate(foot[0],foot[1])
+    c.translate(foot[0],layer&&!moving?-10*w:foot[1])
     const dx=toe[0]-heel[0],dy=toe[1]-heel[1]
     c.scale(dir,1)
-    c.rotate(Math.atan2(dy,Math.max(17,Math.abs(dx))))
+    c.rotate(moving?p.shoe(s):Math.atan2(dy,Math.max(17,Math.abs(dx))))
     c.scale(w,w)
     const extra=oblique*10
     c.translate(extra*.6+s*1.2,0);c.scale(1+extra*.085,1)
@@ -192,7 +202,7 @@ globalThis.P9=(()=>{
     if(tank)return
     c.save()
     if(!long)c.scale(1,is('01','06','18')?.95:.68)
-    const cut=path('M-9 2Q-5 -11 5 -7L10 -1L10 24L8 30L10 37L8 41L10 47L6 51L-10 49L-9 42L-11 38L-8 30Z',textile(cloth),1.45)
+    const cut=path(moving?p.sleeve:'M-9 2Q-5 -11 5 -7L10 -1L10 24L8 30L10 37L8 41L10 47L6 51L-10 49L-9 42L-11 38L-8 30Z',textile(cloth),1.45)
     if(sh[0]<hip[0])mark('M-9 3L-10 22L-9 30L-11 37',sea,1.4)
     c.clip(cut)
     if(is('03','W04'))pattern('checks')
@@ -223,6 +233,7 @@ globalThis.P9=(()=>{
     }
    })
    part('hand'+s,hand,()=>{
+    if(moving)return p.palm(c,s,skin)
     c.translate(hand[0],hand[1]);c.rotate(Math.atan2(elbow[0]-hand[0],hand[1]-elbow[1]))
     c.scale(w*s*(front?1:-1),w);handShape(s)
    })
@@ -230,7 +241,7 @@ globalThis.P9=(()=>{
   function torso(){
    c.translate(...hip.slice(0,2));c.rotate(Math.atan2(neck[0]-hip[0],hip[1]-neck[1]))
    const height=Math.hypot(neck[0]-hip[0],neck[1]-hip[1])
-   c.scale(p.m.profileSpec.torsoWidth*(1-.22*oblique),height/80);c.translate(0,-80)
+   c.scale(p.cut?.width??p.m.profileSpec.torsoWidth*(1-.22*oblique),height/80);c.translate(0,-80)
    const waist=senior?25:female?18:20
    const hem=is('06')?112:is('29','W20')?97:79
    const coat=is('06','07','09','15','22','29','W03','W04','W08','W10','W17','W20')
@@ -256,7 +267,7 @@ globalThis.P9=(()=>{
     path('M-20 73L-3 81L-15 80L-19 86ZM18 74L4 86L12 84Z',shade)
     mark(front?'M0 75V84L4 85M-17 75L-21 82M17 75L21 82':'M-18 78L-5 80M18 78L5 80',ink,1)
    }
-   const shape=path('M-8 1L-22 8Q-27 10 -27 19L-24 38L-'+waist+' 57L-'+(waist+3)+' '+hem+'Q0 '+(hem+4)+' '+(waist+3)+' '+hem+'L'+waist+' 56L25 35L27 17Q27 10 21 8L8 1Z',textile(shirt,27),1.45)
+   const shape=path(p.cut?.outline(hem)??'M-8 1L-22 8Q-27 10 -27 19L-24 38L-'+waist+' 57L-'+(waist+3)+' '+hem+'Q0 '+(hem+4)+' '+(waist+3)+' '+hem+'L'+waist+' 56L25 35L27 17Q27 10 21 8L8 1Z',textile(shirt,27),1.45)
    c.save();c.clip(shape)
    if(is('08','27','W06','W09','W20'))pattern('flowers')
    if(is('03','W04'))pattern('checks')
@@ -389,6 +400,15 @@ globalThis.P9=(()=>{
    c.scale(zoom,zoom)
    F3Wardrobe.sheetHead(c,id,z?'infected':a.face||'worry')
   }
+  if(layer){
+   if(moving)p.paint(c,{arm,leg,torso,portrait,skin})
+   else if(layer==='legs')legs.forEach(leg)
+   else if(layer==='torso')torso()
+   else if(layer==='head')portrait()
+   else throw Error('Unknown wardrobe layer '+layer)
+   c.restore()
+   return
+  }
   const order=(a,b)=>(a.foot||a.elbow)[2]-(b.foot||b.elbow)[2]
   legs.sort(order);arms.sort(order);legs.forEach(leg)
   const behind=b=>p.running?(cos(yaw)<-.85||b.s*side>.35):(!front&&oblique<.38||b.s*side>.35)
@@ -412,5 +432,5 @@ globalThis.P9=(()=>{
   const x=a.x+(a.dx||0)*u*(track?1-(a.lock??1):1)
   return {x:540+(x-540)*r,y:860+(a.y+(a.dy||0)*u-860)*r,scale:a.scale*r}
  }
- return {heads,outfits,motions,pose,draw,camera}
+ return {heads,outfits,motions,pose,draw,camera,drawPart}
 })()
