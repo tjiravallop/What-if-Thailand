@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · F3 LoRA V1** รวม 02 @ 8587185 และ 05 @ cd4d8e8 เจมส์ยืนยัน[สิทธิ์ฝึก](creative/environments/f3_reference/LORA.md) 24 ภาพ แยก 6 holdout รอเจมส์รัน train และ benchmark บน L4
+**00 ต้น · F3 LoRA Benchmark R2** เจมส์ส่งผลฝึกและภาพเทียบ R1 แล้ว รวม 05 @ 4fad115 รอเจมส์รัน benchmark-r2 บน L4 เทียบ 6 โจทย์ × 5 น้ำหนักรวมฐาน SDXL โดยไม่ฝึกซ้ำ เพดานเวลาและงบต่อการเรียก ตรวจผลก่อนผลิตจริง
 
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
 
