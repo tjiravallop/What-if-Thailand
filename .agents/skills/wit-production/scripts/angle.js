@@ -394,11 +394,10 @@ globalThis.P9=(()=>{
     if(facing>=straight)return F3Wardrobe.portrait(c,id,0)
     if(facing>Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,45)
    }
-   const custom=z&&Number(id.slice(1))>5
-   const zoom=z?(custom?72.5/54:.88):60/54
-   c.translate(z?0:2,custom?-12.75:-5.3)
-   c.scale(zoom,zoom)
-   F3Wardrobe.sheetHead(c,id,z?'infected':a.face||'worry')
+   if(z)return F3Wardrobe.infectedProfile(c,Number(id.slice(1)))
+   c.translate(2,-5.3)
+   c.scale(60/54,60/54)
+   F3Wardrobe.sheetHead(c,id,a.face||'worry')
   }
   if(layer){
    if(moving)p.paint(c,{arm,leg,torso,portrait,skin})

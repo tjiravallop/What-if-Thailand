@@ -389,6 +389,12 @@ function createCastRenderer(ctx,m,opts,helpers){
   }
   g.save()
   if(relX!==1)g.scale(relX,1)
+  if(infectedCast&&meta){
+   drawZombieProfile(g,'Z'+charId,curP.headScale*2)
+   g.restore()
+   g.restore()
+   return
+  }
   g.translate(spec.headOff[0]*headRel,spec.headOff[1]*headRel)
   if(m.id==='ride'&&helmet){
    const k=headRel*(spec.helmetScale||1)
@@ -524,6 +530,20 @@ function drawZombieRef(ctx,zid,x,y,maxW,maxH){
  const w=meta.w*k,h=meta.h*k
  ctx.imageSmoothingQuality='high'
  ctx.drawImage(zombieAtlas,meta.x,meta.y,meta.w,meta.h,x+(maxW-w)/2,y+(maxH-h)/2,w,h)
+ return true
+}
+
+// The first five crops have different transparent margins. Fit their ink to
+// the 45-degree keys in P9 units, around the ear, with the jaw at y=15.
+// This is separate from drawZombieHead, which fits a square thumbnail.
+const infectedFit={Z01:[46,47],Z02:[50,45],Z03:[50,47],Z04:[49,44],Z05:[47,45]}
+function drawZombieProfile(ctx,id,scale=1){
+ const m=zombieRects[id+'_head']
+ if(!m||!zombieAtlas?.naturalWidth)return false
+ const [w,h]=infectedFit[id]
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(zombieAtlas,m.x,m.y,m.w,m.h,
+  -w*scale*m.earX/m.w,(15-h)*scale,w*scale,h*scale)
  return true
 }
 

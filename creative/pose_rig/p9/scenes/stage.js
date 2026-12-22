@@ -120,7 +120,7 @@
     for(const l of p.arms){include(l.elbow[0]+x,l.elbow[1]+y,14);include(l.hand[0]+x,l.hand[1]+y,30)}
     if(id==='bat'){
      const {grip,angle}=p.m.props.bat
-     include(...scene.world(grip.x+190*sin(angle),grip.y-190*cos(angle)).slice(0,2),16)
+     include(...(p.bat?.end||scene.world(grip.x+190*sin(angle),grip.y-190*cos(angle))).slice(0,2),16)
     }
    }
   }
@@ -152,8 +152,8 @@
   }
   g.restore()
  }
- function page(g,frame){
-  const {shot,u}=frame,{angle,number,group}=shot
+ function page(g,frame,angle=frame.shot.angle){
+  const {shot,u}=frame,{number,group}=shot
   const [title,,rows]=S.groups[group-9]
   g.fillStyle=ink;g.fillRect(0,0,900,1600)
   label(g,'F3    /    R'+group,32,55,32,gold)
@@ -161,7 +161,7 @@
   label(g,shot.label,30,132,53,cream)
   label(g,('0'+number).slice(-2)+'   /   0'+rows.length,868,127,32,gold,'right')
   panel(g,frame,angle,14,162,872,897)
-  const alt=angle===90?[45,180]:angle===0?[90,315]:[90,0]
+  const alt=angle===180?[90,45]:angle===90?[45,180]:angle===0?[90,315]:[90,0]
   panel(g,frame,alt[0],14,1071,430,435,'plain')
   panel(g,frame,alt[1],456,1071,430,435,'plain')
   box(g,16,1523,868,5,2,'#355055')

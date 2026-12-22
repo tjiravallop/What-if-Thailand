@@ -25,6 +25,21 @@
    line(g,sun,5,[xx-71,yy-257],[xx-71,yy-15])
    line(g,sun,5,[xx+71,yy-257],[xx+71,yy-15])
   }
+  // At either end of the stair flight the side panels project edge-on.
+  // Use one continuous set of treads rather than painting thin wedges.
+  if(Math.abs(s)<.1){
+   if(front)return
+   const floor=P(X(-36),0)[1],top=P(X(324),-220)[1]
+   box(g,-59,top,118,floor-top,1,ink)
+   for(let i=0;i<5;i++){
+    const y=P(X(72*i),-44*(i+1))[1]
+    const h=P(X(72*i-36),-44*i)[1]-y
+    box(g,-56,y,112,h,0,'#324a57')
+    box(g,-56,y,112,6,0,'#94a8ad')
+    line(g,sun,1.6,[-56,y+6],[56,y+6])
+   }
+   return
+  }
   const far=s<0?-112:112
   if(!front){
    // High landing and the open, recessed bus door.
@@ -61,7 +76,41 @@
    line(g,paper,2,P(X(325),-740,z),P(X(325),-244,z))
   }
  }
+ // A rear elevation needs a tyre tread, fender, saddle and lamp, not
+ // two superimposed wheel profiles and the headlight from the far end.
+ function rearBike(g,{world:P,id,u},front){
+  if(!front){
+   oval(g,0,0,61,8,'#14223940')
+   box(g,-10,-61,20,62,9,'#242334',2)
+   for(let i=0;i<7;i++){
+    const y=-5-i*7-(u*206)%7
+    line(g,'#504a5a',1.4,[-6,y-2],[0,y],[6,y-2])
+   }
+   for(const sign of [-1,1]){
+    const grip=P(162,-320,sign*70),mirror=[sign*53,grip[1]-26]
+    line(g,ink,6,[0,grip[1]+6],grip,[sign*45,grip[1]])
+    line(g,ink,2.8,grip,[sign*45,grip[1]-22],mirror)
+    oval(g,...mirror,10,6,ink);oval(g,...mirror,8,4,'#a4dce1')
+    line(g,paper,1,[mirror[0]-5,mirror[1]+1],[mirror[0],mirror[1]-2])
+    line(g,ink,5,[sign*13,-42],[sign*42,-42])
+    if(id==='pillion')line(g,ink,5,[sign*16,-29],[sign*54,-29])
+   }
+   box(g,-26,-107,52,74,12,ink,2)
+   box(g,-29,-115,58,24,9,'#343748',2)
+   return
+  }
+  box(g,-23,-104,46,15,7,'#303140',2)
+  line(g,'#6e7386',2,[-17,-99],[17,-99])
+  poly(g,orange,2,[-24,-92],[24,-92],[20,-63],[13,-51],[-13,-51],[-20,-63])
+  box(g,-18,-89,36,13,4,'#be202c',1.5)
+  line(g,'#ff8980',2,[-14,-85],[12,-85])
+  for(const sign of [-1,1])oval(g,sign*26,-80,5,4,sun,1.5)
+  box(g,-14,-70,28,19,2,paper,1)
+  line(g,ink,2,[-5,-65],[5,-65]);line(g,ink,2,[-9,-59],[8,-59])
+  box(g,13,-46,11,23,4,'#899999',1.5);oval(g,18,-32,4,4,ink)
+ }
  function bike(g,scene,front){
+  if(scene.c<-.99)return rearBike(g,scene,front)
   const {s,c,world:P,u}=scene,r=Math.abs(s)
   if(!front){
    oval(g,22*s,0,48+123*r,10,'#14223940')
@@ -115,6 +164,11 @@
    }
    poly(g,'#d0efe650',0,[cx-w*.55,-247],[cx-w*.35,-247],[cx-w*.61,-184],[cx-w*.66,-184])
    for(const x of [cx-w*.64,cx+w*.64]){
+    if(c<-.99){
+     box(g,x-14,-62,28,61,7,'#242334',2)
+     for(const dx of [-8,0,8])line(g,'#474654',1.7,[x+dx,-40],[x+dx,-6])
+     continue
+    }
     oval(g,x,-34,17+16*l,34,ink,2);oval(g,x,-34,11+10*l,23,'#b1a993',2)
     oval(g,x,-34,5+4*l,10,steel,1)
    }
@@ -135,7 +189,15 @@
    line(g,ink,3,[cx-30,-100],[cx,-95],[cx+30,-100])
    g.font='bold 11px sans-serif';g.fillStyle=ink;g.textAlign='center';g.fillText('ทข 82',cx,-59)
   }
-  if(c<-.4)box(g,cx-w*.72,-181,w*1.44,62,11,sun,2)
+  if(c<-.99){
+   // Rear glass, headrest, parcel shelf and brake strip.
+   box(g,-28,-180,56,33,9,'#273647',1.5)
+   line(g,'#617585',2,[-21,-175],[21,-175])
+   box(g,-71,-155,142,19,5,'#344354',2)
+   box(g,-22,-154,44,6,2,'#ce372c',1)
+   box(g,-77,-141,154,17,6,sun,1.6)
+   line(g,'#ffe38b',2,[-68,-137],[68,-137])
+  }else if(c<-.4)box(g,cx-w*.72,-181,w*1.44,62,11,sun,2)
  }
  S.props=(g,scene,front)=>{
   const {world:P,s,c,profile,u,id,list}=scene,{a,p,useMaster}=list[0]
@@ -156,8 +218,8 @@
   }
   if(id==='bat'&&!useMaster&&!front){
    const {grip,angle}=m.props.bat
-   const start=P(grip.x,grip.y)
-   const end=P(grip.x+185*sin(angle),grip.y-185*cos(angle))
+   const start=p.bat?.start||P(grip.x,grip.y)
+   const end=p.bat?.end||P(grip.x+185*sin(angle),grip.y-185*cos(angle))
    line(g,ink,12,start,end);line(g,'#d38342',8,start,end);oval(g,end[0],end[1],6,6,sun,1)
   }
   if((id==='ride'||id==='pillion')&&!profile)bike(g,scene,front)

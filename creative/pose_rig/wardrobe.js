@@ -75,6 +75,18 @@
   g.scale(width,Math.hypot(b.x-a.x,b.y-a.y)/100)
   draw();g.restore()
  }
+ // Keep the same jaw anchor in native Master and projected P9 profiles.
+ function infectedProfile(g,index){
+  if(index<=5)return R.drawZombieProfile(g,'Z'+pad(index))
+  const n=index-6
+  const [height,bottom]=({23:[80,27],24:[78,24],28:[72.5,30]})[index]||[72.5,24]
+  // Z24 includes a sliver of the old shoulder behind the ear. Exclude it
+  // from both renders and the rim mask without shifting the crop origin.
+  const trim=index===24?67:0
+  const offset=trim*72.5/192
+  g.drawImage(images[6],n%5*192+trim,Math.floor(n/5)*192,192-trim,192,
+   -35.5+offset,bottom-height,72.5-offset,height)
+ }
  function paintHead(g,m,index,col,zombie){
   const face=m.face??1,look=m.look??1,width=.44+.56*Math.abs(face)
   const scale=m.profileSpec.headScale
@@ -84,8 +96,8 @@
    path(g,ink,'M-42 5 Q-47 -47 1 -47 Q48 -47 42 7 L24 23 -4 17 -26 22Z')
    path(g,'#333146','M-33 -15 Q-21 -49 21 -37 L4 -35 14 -29 -7 -33Z')
   }else if(zombie){
-   const n=index-6
-   g.drawImage(images[6],n%5*192,Math.floor(n/5)*192,192,192,-71,-97,145,145)
+   g.scale(2,2)
+   infectedProfile(g,index)
   }else{
    g.drawImage(images[Math.floor(index/15)],col*176,(index%15)*176,176,176,-51,-69.6,120,120)
   }
@@ -361,5 +373,5 @@
   const bottom=view<=45?15:12
   ctx.drawImage(atlas,column*224,row*224,224,224,-size/2,bottom-217*size/224,size,size)
  }
- return {outfits,heads,pairs,undead,expressions,bind,ready,sheetHead,portrait}
+ return {outfits,heads,pairs,undead,expressions,bind,ready,sheetHead,portrait,infectedProfile}
 })

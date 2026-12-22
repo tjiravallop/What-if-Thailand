@@ -4,12 +4,39 @@ global.F3Rig=require('../../output/f3-rig.js')
 global.F3Wardrobe=require('../../output/f3-wardrobe.js')
 for(const file of ['./catalog','./actions','../motion/motion','./drawing','./stage'])require(file)
 const S=F3Scenes
+let rearFrames=0
 let poses=0,contacts=0,frames=0,swaps=0
 assert.equal(S.groups.length,8)
 assert.equal(S.shots.length,54)
 function check(data,angle){
  const {id}=data.shot
  const scene=S.project(data,angle)
+ if(angle===180&&[14,15].includes(data.shot.group)){
+  rearFrames++
+  const {p}=scene.list[0]
+  if(id==='kick'||id==='knee'){
+   if(data.u>.49&&data.u<.60)assert(p.legs[0].knee[0]-p.hip[0]>46,'Hidden '+id)
+  }
+  if(id==='bat'){
+   const {start,end,rotation}=p.bat
+   for(const {hand} of p.arms){
+    const x=hand[0]+7.9*p.limbWidth*Math.sin(rotation)-start[0]
+    const y=hand[1]-7.9*p.limbWidth*Math.cos(rotation)-start[1]
+    const dx=end[0]-start[0],dy=end[1]-start[1]
+    assert(Math.abs(x*dy-y*dx)<1e-6&&x*dx+y*dy>0&&x*dx+y*dy<dx*dx+dy*dy,'Bat grip')
+   }
+  }
+  if(id==='ride'||id==='pillion'){
+   for(const l of p.arms){
+    const [x,y]=scene.world(162,-320,l.s*70)
+    assert(Math.hypot(l.hand[0]-x,l.hand[1]-7.9*p.limbWidth-y)<.01,'Handlebar')
+   }
+   for(const [i,{p,origin}] of scene.list.entries())for(const l of p.legs){
+    assert(Math.abs(l.foot[0]+origin[0])>=33,'Foot over lamp')
+    assert(Math.abs(l.foot[1]+origin[1]+(i?39:52))<.01,'Footrest')
+   }
+  }
+ }
  for(const {p,a,origin} of scene.list){
   const nodes=[p.hip,p.neck,p.face,...p.legs.flatMap(l=>[l.foot,l.knee,l.heel,l.toe]),...p.arms.flatMap(l=>[l.sh,l.elbow,l.hand])]
   for(const node of nodes)assert(node.every(Number.isFinite),id+' '+angle)
@@ -45,7 +72,7 @@ for(const shot of S.shots){
  }
  assert.deepEqual(S.sample(id,.63,pair).cast[0].m,S.sample(id,.63,pair).cast[0].m)
 }
-console.log({frames,poses,contacts,swaps})
+console.log({frames,poses,contacts,swaps,rearFrames})
 prepare(async(p,out)=>{
  await p.selectOption('#group','15')
  await p.selectOption('#shot','pillion')
