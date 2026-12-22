@@ -128,3 +128,11 @@ bash run-gpu.sh "$CSV"
 ```
 
 เก็บผลที่ `$F3_HOME/gpu/$F3_BATCH` รันต่อด้วยชื่อเดิม ตรวจผลและสำรองด้วย sync.py ก่อนหยุด VM ไม่มีการตั้งปลายทาง GCS อัตโนมัติ
+
+## Phase B R2
+
+จากราก repo รัน `bash production/asset_factory/phase-b-r2.sh` บน VM เดิม แจ้งราคาต่อชั่วโมงและเพดานรวมเมื่อระบบถาม ใช้ /mnt/data/f3-factory และ rights.json เดิม ไม่ติดตั้งใหม่ ตรวจ seed จาก phaseB_01 แบบอ่านอย่างเดียว ส่งเฉพาะ 8 คู่ตาม r2.py คืนรหัส 2 หากไม่ครบหรือ invalid ตรวจ gpu/phaseB_02/comparison.png และ phaseB_02_audit.zip แม้มี invalid ไม่มี retry อัตโนมัติ
+
+ใช้ --plan บนเครื่อง Dev เพื่อดูรายการโดยไม่เรียก GPU ตั้งค่าใน preset.json ด้วย negative_by_category, negative_by_asset (ข้อความหรือรายการข้อความ), ip_adapter_weight_by_category (ตัวเลข), hidream_style_reference_by_asset (boolean แยกตาม ID) ค่าเริ่มต้น RACK/SEDAN ปิดภาพอ้างอิง HiDream และคง SVG หากมี SDXL ใช้ PROPS 0.30, NEAR 0.35 และหมวดอื่น 0.55
+
+เปรียบเทียบ raw_coverage, before_resize และ after_resize ใน coverage.json ด้วยเกณฑ์ Alpha > 16 เดิม mask_applied คือ Alpha ที่อ่านจากภาพหลัง Join ก่อน resize หาก invalid เทียบกับ mask_raw และ raw_rgb จาก Comfy และ final_rgba หลัง resize/defringe ก่อนตัดสินสาเหตุ

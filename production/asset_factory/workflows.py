@@ -30,24 +30,48 @@ def graph(row, method, seed, ref, layout):
         "height": max(64, round(height * ratio / 32) * 32),
         "batch_size": 1,
     }
-    prompt = "Thai graphic cartoon, clean dark outlines, flat cel colors, soft directional shadows, no lettering, no people. "
-    if prop:
-        prompt += "Single complete centered object, clear silhouette, margins on all sides, plain studio backdrop. "
-    elif cut:
-        prompt += "Foreground occluder only, preserve framing and empty space, plain contrasting backdrop. "
-    else:
-        prompt += "Empty background plate, blank signboards, clean ground plane, no moving objects. "
-    prompt += row["camera"] + ". " + row["description"]
     preset = row.get("preset", {})
-    if preset:
-        prompt = " ".join(
-            [
-                preset["positive"],
-                preset["layers"][row["category"]],
-                row["camera"],
-                row["description"],
-            ]
+    cat, aid = row["category"], row["asset_id"]
+    layer = (
+        "Single centered intact object on a plain backdrop"
+        if prop
+        else "Foreground occluder on a contrasting background"
+        if cut
+        else "Empty clean background plate"
+    )
+    layer = preset.get("layers", {}).get(cat, layer)
+    if aid == "F3_SOI_NEAR" and method == "sdxl":
+        layer += " Picturing only the awning and downpipe as one solid dark silhouette on a uniform light studio matte, no street, no scenery."
+    style = preset.get(
+        "positive",
+        "Thai graphic cartoon, clean dark outlines, flat cel colors, soft directional shadows, no lettering, no people",
+    )
+    prompt = ". ".join((row["description"], row["camera"], layer, style))
+
+    def text(value):
+        return ", ".join(value) if isinstance(value, list) else value
+
+    negative = ", ".join(
+        filter(
+            None,
+            map(
+                text,
+                [
+                    preset.get(
+                        "negative",
+                        "photorealism, watermark, letters, crowd, text, noise"
+                        if method == "sdxl"
+                        else "",
+                    ),
+                    preset.get("negative_by_category", {}).get(cat, ""),
+                    preset.get("negative_by_asset", {}).get(aid, ""),
+                ],
+            ),
         )
+    )
+    use_ref = method == "sdxl" or preset.get(
+        "hidream_style_reference_by_asset", {}
+    ).get(aid, aid not in ("F3_RACK", "F3_SEDAN"))
     if method == "hidream":
         # Choose the closest native O1 training bucket rather than SDXL's 1 MP latent.
         shapes = [
@@ -62,9 +86,12 @@ def graph(row, method, seed, ref, layout):
             shapes + [(h, w) for w, h in shapes],
             key=lambda x: abs(math.log(x[0] / x[1] * height / width)),
         )
-        prompt += " Use image one only for palette and stroke, do not copy its objects."
+        if use_ref:
+            prompt += (
+                " Use image one only for palette and stroke, do not copy its objects."
+            )
         if layout:
-            prompt += " Follow the geometry of image two."
+            prompt += " Follow the geometry of image " + ("two." if use_ref else "one.")
     g = {}
 
     def node(kind, **inputs):
@@ -75,17 +102,8 @@ def graph(row, method, seed, ref, layout):
     ck = node("CheckpointLoaderSimple", ckpt_name=weight(method).name)
     clip, vae = [ck[0], 1], [ck[0], 2]
     pos = node("CLIPTextEncode", clip=clip, text=prompt)
-    neg = node(
-        "CLIPTextEncode",
-        clip=clip,
-        text=preset.get(
-            "negative",
-            "photorealism, watermark, letters, crowd, text, noise"
-            if method == "sdxl"
-            else "",
-        ),
-    )
-    image = node("LoadImage", image=ref)
+    neg = node("CLIPTextEncode", clip=clip, text=negative)
+    image = node("LoadImage", image=ref) if use_ref else None
     guide = node("LoadImage", image=layout) if layout else None
     if method == "sdxl":
         ip = node("IPAdapterModelLoader", ipadapter_file=weight("ip").name)
@@ -96,7 +114,11 @@ def graph(row, method, seed, ref, layout):
             ipadapter=ip,
             clip_vision=vision,
             image=image,
-            weight=0.55,
+            weight=float(
+                preset.get("ip_adapter_weight_by_category", {}).get(
+                    cat, {"PROPS": 0.3, "NEAR": 0.35}.get(cat, 0.55)
+                )
+            ),
             weight_type="style transfer",
             combine_embeds="concat",
             start_at=0.0,
@@ -138,10 +160,13 @@ def graph(row, method, seed, ref, layout):
         )
     else:
         model = node("ModelNoiseScale", model=ck, noise_scale=7.6)
-        refs = {"images.image_1": image}
-        if guide:
-            refs["images.image_2"] = guide
-        cond = node("HiDreamO1ReferenceImages", positive=pos, negative=neg, **refs)
+        refs = {
+            f"images.image_{i}": v
+            for i, v in enumerate(filter(None, (image, guide)), 1)
+        }
+        if refs:
+            pos = node("HiDreamO1ReferenceImages", positive=pos, negative=neg, **refs)
+            neg = [pos[0], 1]
         sigmas = node(
             "BasicScheduler", model=model, scheduler="normal", steps=28, denoise=1.0
         )
@@ -153,8 +178,8 @@ def graph(row, method, seed, ref, layout):
             add_noise=True,
             noise_seed=seed,
             cfg=1.0,
-            positive=cond,
-            negative=[cond[0], 1],
+            positive=pos,
+            negative=neg,
             sampler=sampler,
             sigmas=sigmas,
             latent_image=latent,
@@ -165,6 +190,13 @@ def graph(row, method, seed, ref, layout):
         mask = node(
             "RemoveBackground", bg_removal_model=bg, image=output, resolution=1024
         )
+        if aid.startswith("F3_"):
+            node("SaveImage", images=output, filename_prefix="F3/raw_rgb")
+            node(
+                "SaveImage",
+                images=node("MaskToImage", mask=mask),
+                filename_prefix="F3/mask_raw",
+            )
         # Comfy masks represent transparency, BiRefNet returns foreground opacity.
         output = node(
             "JoinImageWithAlpha", image=output, alpha=node("InvertMask", mask=mask)
@@ -282,11 +314,16 @@ def run(job, ticket, inputs, deadline, stats, recover=False):
     if not recover:
         require(empty(), "Dedicated Comfy instance required")
         for name, data in inputs.items():
+            if not any(n["inputs"].get("image") == name for n in job["graph"].values()):
+                continue
             atomic(COMFY / "input" / name, data)
         require(time.monotonic() < deadline, "Run cap reached before submission")
         import copy
 
         prompt = copy.deepcopy(job["graph"])
+        for k, n in prompt.items():
+            if n["class_type"] == "SaveImage" and k != str(len(prompt)):
+                n["inputs"]["filename_prefix"] += "/" + ticket
         prompt[str(len(prompt))]["inputs"]["filename_prefix"] = "F3/" + ticket
         res = api(
             "prompt", {"prompt": prompt, "prompt_id": ticket, "client_id": ticket}
@@ -311,12 +348,24 @@ def run(job, ticket, inputs, deadline, stats, recover=False):
             out = result["outputs"][str(len(job["graph"]))]["images"][0]
             raw = api("view?" + urllib.parse.urlencode(out), raw=True)
             with Image.open(io.BytesIO(raw)) as im:
-                return im.copy()
+                joined = im.copy()
+            for k, n in job["graph"].items():
+                if n["class_type"] == "SaveImage" and k != str(len(job["graph"])):
+                    desc = result["outputs"][k]["images"][0]
+                    joined.info[n["inputs"]["filename_prefix"].split("/")[-1]] = api(
+                        "view?" + urllib.parse.urlencode(desc), raw=True
+                    )
+            return joined
         if recover and empty():
             saved = list((COMFY / "output/F3").glob(ticket + "_*.png"))
             if len(saved) == 1:
                 with Image.open(saved[0]) as im:
-                    return im.copy()
+                    joined = im.copy()
+                for name in ("raw_rgb", "mask_raw"):
+                    paths = list((COMFY / "output/F3" / name).glob(ticket + "_*.png"))
+                    if len(paths) == 1:
+                        joined.info[name] = paths[0].read_bytes()
+                return joined
             raise RuntimeError(
                 "Missing prompt history, inspect Comfy output: " + ticket
             )

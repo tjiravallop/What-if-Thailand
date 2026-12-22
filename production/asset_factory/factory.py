@@ -63,6 +63,11 @@ def main():
         require(not smoke or not args.method, "Both methods required for smoke")
         require(smoke or not args.gpu or args.method, "Choose one method after smoke")
         jobs = plan(args.input, (args.method,) if args.method else METHODS, smoke)
+        if args.batch == "phaseB_02":
+            from r2 import select
+
+            require(smoke, "R2 requires smoke mode")
+            jobs = select(jobs, root.parent / "phaseB_01" if args.gpu else None)
         print(
             "Jobs",
             len(jobs),
@@ -71,7 +76,7 @@ def main():
         pending = sorted({j["row"]["asset_id"] for j in jobs if not cleared(j)})
         if pending:
             print("GPU INPUT BLOCKED: pending rights", pending)
-        if args.gpu and args.command == "generate":
+        if args.gpu and (args.command == "generate" or args.batch == "phaseB_02"):
             require(not pending, "Pending rights")
         if args.command == "plan":
             return

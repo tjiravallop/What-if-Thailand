@@ -10,7 +10,18 @@ import uuid
 from PIL import Image, ImageDraw, ImageOps
 
 import workflows as wf
-from assets import cleared, finish, inputs, inventory, make_job, mock, png, proofs, qc
+from assets import (
+    cleared,
+    diagnostics,
+    finish,
+    inputs,
+    inventory,
+    make_job,
+    mock,
+    png,
+    proofs,
+    qc,
+)
 from common import LOCK, atomic, digest, require, save, sha
 
 
@@ -192,6 +203,7 @@ def generate(db, root, paid, limit, seconds, rate, budget, retry=False, regen=Fa
             atomic(path / "image.png", png(out))
             proofs(out, path)
             h, checks = validate(path, job, known)
+            diagnostics(path, im, out, checks)
             state = "invalid" if checks["errors"] else "done"
             save(
                 path / "record.json",
