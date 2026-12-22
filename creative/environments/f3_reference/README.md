@@ -40,6 +40,6 @@ V1.1 อ้างสัดส่วนชุดทดลองโดยไม่
 
 [inventory.csv](inventory.csv) รวม 35 FAR, 20 NEAR, 4 SKY, 166 props และ 40 แผ่นต้นทาง รวม 265 ไฟล์ 264 SHA ไม่ซ้ำ T34/near.png ตรงกับ prop_t34_rolling_shutter.png ใช้เพียงชั้นเดียว ดู [บัญชีไฟล์นำเข้า](../handoff/sources/T14-T48/files.csv) และ [ทะเบียน EP001](../../../episodes/EP001/v1.4/g4/rights.csv)
 
-LoRA แยก 24 candidate และ 6 holdout กลุ่มละหนึ่งใบ ไม่ใช้ holdout เป็นภาพป้อนคิวทดลอง คอลัมน์ provenance ระบุหลักฐานที่มา ตรวจเทียบด้วย SHA-256 การอนุมัติใช้ภาพใน EP001 ครอบคลุมงานตอนเดิม ยังไม่มีหลักฐานอนุญาตฝึกหรือใช้กับโมเดลรายภาพ ต้องผูกผู้ถือสิทธิ์และเงื่อนไขกับไฟล์ก่อนใช้งานจริง รวมถึงสิทธิ์ต้นฉบับ P5 และเงื่อนไขภาพอ้างอิง T10/T12 ใน REFERENCES.json ทุกแถวตั้ง train_allowed=NO
+LoRA 24 candidate + 6 holdout ดู [สิทธิ์ฝึกที่เจ้าของยืนยันแยกจาก CSV เดิม](LORA.md)
 
 ตรวจจาก checkout ที่มีต้นฉบับครบด้วย Python 3 และ Pillow โดยรัน `python creative/environments/f3_reference/check.py` ผลเป็นการตรวจข้อมูลออฟไลน์ ยังไม่มีผลจาก CLI ของ 05 หรือการทดลองบน GPU

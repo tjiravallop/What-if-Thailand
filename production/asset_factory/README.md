@@ -136,3 +136,23 @@ bash run-gpu.sh "$CSV"
 ใช้ --plan บนเครื่อง Dev เพื่อดูรายการโดยไม่เรียก GPU ตั้งค่าใน preset.json ด้วย negative_by_category, negative_by_asset (ข้อความหรือรายการข้อความ), ip_adapter_weight_by_category (ตัวเลข), hidream_style_reference_by_asset (boolean แยกตาม ID) ค่าเริ่มต้น RACK/SEDAN ปิดภาพอ้างอิง HiDream และคง SVG หากมี SDXL ใช้ PROPS 0.30, NEAR 0.35 และหมวดอื่น 0.55
 
 เปรียบเทียบ raw_coverage, before_resize และ after_resize ใน coverage.json ด้วยเกณฑ์ Alpha > 16 เดิม mask_applied คือ Alpha ที่อ่านจากภาพหลัง Join ก่อน resize หาก invalid เทียบกับ mask_raw และ raw_rgb จาก Comfy และ final_rgba หลัง resize/defringe ก่อนตัดสินสาเหตุ
+
+### SDXL Style LoRA บน L4 24 GB
+
+จากราก repo ใช้ bash production/asset_factory/lora.sh ตามด้วยคำสั่งด้านล่าง
+ใช้ F3_HOME เดิม /mnt/data/f3-factory และ Python 3.12 บนเครื่องที่ติดตั้ง F3 แล้ว
+หยุดงาน Comfy อื่นก่อนเพื่อคืน VRAM ตรวจเงื่อนไข SDXL ใน LICENSES.md ก่อนใช้
+
+- `prepare` ตรวจ SHA ทั้ง 30 ภาพและสร้าง style-lora/training-rights.json ครั้งเดียว
+  ใช้คำยืนยันของเจมส์เฉพาะชุดที่ระบุใน [LORA.md](../../creative/environments/f3_reference/LORA.md) คงค่า NO ใน CSV เดิมและใช้ทะเบียนฝึกแยกจากสิทธิ์ smoke
+- `check` ตรวจครบ 24 รายการก่อนติดตั้งหรือฝึก และตรวจซ้ำเมื่อ resume
+- `train` ติดตั้ง kohya-ss/sd-scripts v0.9.1 ใน style-lora/venv แยก (Torch cu124)
+  ครั้งแรกต้องมีอินเทอร์เน็ตสำหรับ dependency และ CLIP tokenizer สองชุด ใช้ checkpoint SDXL ที่ตรวจ SHA แล้วใน ComfyUI
+  ฝึกเฉพาะ UNet rank 16 alpha 8, AdamW 8e-5, BF16, batch 1, bucket 1024, 24 epochs (576 updates)
+  ใช้ caption เดิม f3signal และรองพื้นขาวให้ภาพโปร่งใสในสำเนาชั่วคราว
+- `resume` ใช้ state เต็มล่าสุดที่บันทึกทุก 4 epochs รวม optimizer และ scheduler ใช้เฉพาะ state ที่สร้างเองในพื้นที่เชื่อถือได้ หากยังไม่มี checkpoint ให้เริ่ม train ใหม่
+- `benchmark` หลังฝึก เปิด Comfy ชั่วคราวบน loopback ใช้เฉพาะ caption จาก 6 holdout
+  ทดสอบซ้าย SDXL ขวา SDXL + LoraLoader 0.8 ใช้ prompt เดียวกันรวม trigger และ seed 314159–314164 ตรงกันในแต่ละคู่
+  เก็บ PNG และ API graph 12 ชุดกับ comparison.png ใน style-lora/f3signal-<hash>/
+  น้ำหนักหลักอยู่ style-lora/output/f3signal.safetensors และสำเนาสำหรับโหลดอยู่ ComfyUI/models/loras/
+  ตรวจภาพด้วยตา ยังไม่มีคะแนนคุณภาพอัตโนมัติ คำสั่งฝึกและ benchmark ใช้เวลา GPU เจ้าของดูแลค่าเช่าและปิด VM เอง
