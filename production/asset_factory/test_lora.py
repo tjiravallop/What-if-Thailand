@@ -98,3 +98,198 @@ class StyleTest(unittest.TestCase):
                     self.assertEqual(inputs(g, "KSampler")[0]["seed"], L.SEED + i - 1)
                     self.assertFalse(inputs(g, "LoadImage"))
             self.assertTrue((folder / "comparison.png").is_file())
+
+
+class BenchmarkR2Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, cls.preset = L.r2_rows()
+
+    @staticmethod
+    def _nodes(g, kind):
+        return [n["inputs"] for n in g.values() if n["class_type"] == kind]
+
+    @staticmethod
+    def _mock_render(g):
+        # Return RGBA with partial opaque box when alpha nodes are present, else RGB.
+        has_alpha = any(n["class_type"] == "JoinImageWithAlpha" for n in g.values())
+        buf = io.BytesIO()
+        if has_alpha:
+            im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+            for x in range(16, 48):
+                for y in range(16, 48):
+                    im.putpixel((x, y), ((x * 5) % 255, (y * 7) % 255, 140, 255))
+        else:
+            im = Image.new("RGB", (64, 64), (30, 50, 70))
+            for x in range(10, 54):
+                for y in range(10, 54):
+                    im.putpixel((x, y), ((x * 4) % 255, (y * 6) % 255, 120))
+        im.save(buf, "PNG")
+        return buf.getvalue()
+
+    def test_benchmark_r2_graph_and_prompts(self):
+        self.assertEqual(tuple(r["asset_id"] for r in self.rows), L.R2_ASSETS)
+        for row in self.rows:
+            aid = row["asset_id"]
+            cat = row["category"]
+            seed = L.r2_seed(row)
+            has_layout = (L.LAYOUTS_DIR / f"{aid}.svg").is_file()
+            layout_name = f"f3_layout_{aid}.png" if has_layout else None
+            seen_samplers = []
+            for w in L.R2_WEIGHTS:
+                g = L.graph_r2(
+                    row,
+                    self.preset,
+                    seed,
+                    lora_name="f3signal-test.safetensors" if w is not None else None,
+                    lora_weight=w,
+                    layout=layout_name,
+                )
+                # No IP-Adapter anywhere
+                self.assertFalse(self._nodes(g, "IPAdapterModelLoader"))
+                self.assertFalse(self._nodes(g, "CLIPVisionLoader"))
+                self.assertFalse(self._nodes(g, "IPAdapterAdvanced"))
+                # LoRA check
+                loras = self._nodes(g, "LoraLoader")
+                if w is None:
+                    self.assertFalse(loras)
+                else:
+                    self.assertEqual(len(loras), 1)
+                    self.assertEqual(loras[0]["strength_model"], w)
+                    self.assertEqual(loras[0]["strength_clip"], 0.0)
+                # Prompt check (subject-first + R2 positive + combined negatives)
+                clips = self._nodes(g, "CLIPTextEncode")
+                pos_text, neg_text = clips[0]["text"], clips[1]["text"]
+                self.assertTrue(pos_text.startswith(row["description"]))
+                self.assertTrue(pos_text.endswith(L.R2_POSITIVE_STYLE))
+                self.assertIn("photorealistic", neg_text)
+                self.assertIn("floating symbols", neg_text)
+                cat_neg_first = self.preset["negative_by_category"][cat].split(",")[0].strip()
+                asset_neg_first = self.preset["negative_by_asset"][aid].split(",")[0].strip()
+                self.assertIn(cat_neg_first, neg_text)
+                self.assertIn(asset_neg_first, neg_text)
+                # ControlNet check
+                cns = self._nodes(g, "ControlNetApplyAdvanced")
+                self.assertEqual(bool(cns), has_layout)
+                self.assertEqual(len(self._nodes(g, "LoadImage")), 1 if has_layout else 0)
+                # Alpha check for PROPS / NEAR
+                alphas = self._nodes(g, "JoinImageWithAlpha")
+                self.assertEqual(bool(alphas), cat in L.CUT)
+                # Consistent sampler params across all 5 columns
+                ks = self._nodes(g, "KSampler")[0]
+                seen_samplers.append(
+                    (ks["seed"], ks["steps"], ks["cfg"], ks["sampler_name"], ks["scheduler"])
+                )
+            self.assertEqual(len(set(seen_samplers)), 1)
+            self.assertEqual(seen_samplers[0], (seed, 28, 6.0, "dpmpp_2m", "karras"))
+
+    def test_benchmark_r2_run_cache_resume_and_zip(self):
+        import zipfile
+
+        staged = []
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.object(L, "render", side_effect=self._mock_render) as render_mock,
+        ):
+            folder = Path(root) / "benchmark-r2-deadbeef"
+            res1 = L.benchmark_r2(
+                self.rows,
+                self.preset,
+                "f3signal-deadbeef.safetensors",
+                "deadbeef" * 8,
+                folder,
+                max_minutes=30.0,
+                hourly=1.0,
+                budget=5.0,
+                stage_layout_fn=lambda p, n: staged.append((p.name, n)),
+            )
+            self.assertEqual(render_mock.call_count, 30)
+            self.assertEqual(len(staged), 4)  # 4 scenes have layouts
+            self.assertEqual(res1["cost"]["generated"], 30)
+            self.assertEqual(res1["cost"]["cached"], 0)
+            self.assertEqual(res1["cost"]["completed"], 30)
+            self.assertIsNone(res1["cost"]["stopped_reason"])
+            self.assertEqual(res1["qc_summary"]["failed"], 0)
+            self.assertTrue(res1["sheet"].is_file())
+            self.assertTrue(res1["zip"].is_file())
+
+            with zipfile.ZipFile(res1["zip"]) as z:
+                names = set(z.namelist())
+                self.assertIn("contact_sheet_6x5.png", names)
+                self.assertIn("cost.json", names)
+                self.assertIn("qc_summary.json", names)
+                self.assertEqual(len([n for n in names if n.endswith("/image.png")]), 30)
+                self.assertEqual(len([n for n in names if n.endswith("/workflow.json")]), 30)
+                self.assertEqual(len([n for n in names if n.endswith("/record.json")]), 30)
+
+            # Second run should hit 100% cache (0 new renders)
+            render_mock.reset_mock()
+            res2 = L.benchmark_r2(
+                self.rows,
+                self.preset,
+                "f3signal-deadbeef.safetensors",
+                "deadbeef" * 8,
+                folder,
+                max_minutes=30.0,
+                hourly=1.0,
+                budget=5.0,
+                stage_layout_fn=lambda p, n: staged.append((p.name, n)),
+            )
+            self.assertEqual(render_mock.call_count, 0)
+            self.assertEqual(res2["cost"]["generated"], 0)
+            self.assertEqual(res2["cost"]["cached"], 30)
+            self.assertEqual(res2["cost"]["completed"], 30)
+
+    def test_benchmark_r2_time_cap_and_resume(self):
+        # Advance monotonic clock by 60s per call so a 2-minute cap stops after 2 items,
+        # then a subsequent run resumes and completes all 30 items.
+        clock = {"t": 1000.0}
+
+        def fake_mono():
+            val = clock["t"]
+            clock["t"] += 30.0
+            return val
+
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.object(L, "render", side_effect=self._mock_render) as render_mock,
+            patch.object(L.time, "monotonic", side_effect=fake_mono),
+        ):
+            folder = Path(root) / "benchmark-r2-cap"
+            res_partial = L.benchmark_r2(
+                self.rows,
+                self.preset,
+                "f3signal-deadbeef.safetensors",
+                "deadbeef" * 8,
+                folder,
+                max_minutes=2.0,
+                hourly=1.0,
+                budget=10.0,
+                stage_layout_fn=lambda p, n: None,
+            )
+            self.assertIsNotNone(res_partial["cost"]["stopped_reason"])
+            self.assertIn("time_cap_reached", res_partial["cost"]["stopped_reason"])
+            partial_done = res_partial["cost"]["completed"]
+            self.assertGreater(partial_done, 0)
+            self.assertLess(partial_done, 30)
+            self.assertTrue(res_partial["zip"].is_file())
+
+            # Resume with plenty of time cap
+            render_mock.reset_mock()
+            res_full = L.benchmark_r2(
+                self.rows,
+                self.preset,
+                "f3signal-deadbeef.safetensors",
+                "deadbeef" * 8,
+                folder,
+                max_minutes=500.0,
+                hourly=1.0,
+                budget=100.0,
+                stage_layout_fn=lambda p, n: None,
+            )
+            self.assertIsNone(res_full["cost"]["stopped_reason"])
+            self.assertEqual(res_full["cost"]["cached"], partial_done)
+            self.assertEqual(res_full["cost"]["generated"], 30 - partial_done)
+            self.assertEqual(render_mock.call_count, 30 - partial_done)
+            self.assertEqual(res_full["cost"]["completed"], 30)
+
