@@ -7,9 +7,9 @@ export HF_HOME="$F3_HOME/cache/huggingface" TMPDIR="$F3_HOME/tmp"
 mkdir -p "$TMPDIR"
 py="$F3_HOME/venv/bin/python"
 case "${1:-}" in
-  prepare|check|benchmark|benchmark-r2) exec "$py" lora.py "$1" ;;
+  prepare|check|benchmark|benchmark-r2|benchmark-r3) exec "$py" lora.py "$1" ;;
   train|resume) "$py" lora.py check ;;
-  *) echo 'Usage: bash lora.sh prepare|check|train|resume|benchmark|benchmark-r2'; exit 2 ;;
+  *) echo 'Usage: bash lora.sh prepare|check|train|resume|benchmark|benchmark-r2|benchmark-r3'; exit 2 ;;
 esac
 dir="$F3_HOME/style-lora"
 exec 9>"$dir/setup.lock"
