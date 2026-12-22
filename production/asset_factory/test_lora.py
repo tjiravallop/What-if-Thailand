@@ -489,3 +489,119 @@ class BenchmarkR3Test(unittest.TestCase):
             self.assertEqual(res2["cost"]["completed"], 12)
 
 
+class BenchmarkR4Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, cls.preset = L.r4_rows()
+
+    @staticmethod
+    def _nodes(g, kind):
+        return [n["inputs"] for n in g.values() if n["class_type"] == kind]
+
+    @staticmethod
+    def _mock_render(g):
+        buf = io.BytesIO()
+        im = Image.new("RGB", (64, 64), (30, 50, 70))
+        for x in range(10, 54):
+            for y in range(10, 54):
+                im.putpixel((x, y), ((x * 4) % 255, (y * 6) % 255, 120))
+        im.save(buf, "PNG")
+        return buf.getvalue()
+
+    def test_r4_graphs_subjects_and_new_seeds(self):
+        self.assertEqual(tuple(r["asset_id"] for r in self.rows), L.R3_ASSETS)
+        by_id = {r["asset_id"]: r for r in self.rows}
+        self.assertIn("no stairs", by_id["F3_HOME"]["description"].lower())
+        self.assertIn("tactile paving", by_id["F3_BTS"]["description"].lower())
+        self.assertIn("not an indoor corridor", by_id["F3_BTS"]["description"].lower())
+        self.assertIn("rain", by_id["F3_SOI"]["description"].lower())
+
+        for row in self.rows:
+            old_seed = L.r2_seed(row)
+            _, r2_neg = L.r2_prompts(row, self.preset)
+            r4_seeds = [L.r4_seed(row, s) for s in L.R4_SEED_SLOTS]
+            self.assertEqual(len(set(r4_seeds)), 4)
+            self.assertNotIn(old_seed, r4_seeds)
+            for seed in r4_seeds:
+                g = L.graph_r2(
+                    row,
+                    self.preset,
+                    seed,
+                    lora_name="f3signal-deadbeef.safetensors",
+                    lora_weight=L.R3_LORA_WEIGHT,
+                    layout=None,
+                    style_prompt=L.R3_POSITIVE_STYLE,
+                    controlnet_strength=None,
+                )
+                self.assertFalse(self._nodes(g, "IPAdapterAdvanced"))
+                self.assertFalse(self._nodes(g, "ControlNetApplyAdvanced"))
+                self.assertFalse(self._nodes(g, "LoadImage"))
+                loras = self._nodes(g, "LoraLoader")
+                self.assertEqual(len(loras), 1)
+                self.assertEqual(loras[0]["strength_model"], 0.8)
+                self.assertEqual(loras[0]["strength_clip"], 0.0)
+                clips = self._nodes(g, "CLIPTextEncode")
+                self.assertTrue(clips[0]["text"].startswith(row["description"]))
+                self.assertTrue(clips[0]["text"].endswith(L.R3_POSITIVE_STYLE))
+                self.assertEqual(clips[1]["text"], r2_neg)
+                ks = self._nodes(g, "KSampler")[0]
+                self.assertEqual(
+                    (ks["seed"], ks["steps"], ks["cfg"], ks["sampler_name"], ks["scheduler"]),
+                    (seed, 28, 6.0, "dpmpp_2m", "karras"),
+                )
+
+    def test_r4_run_12_images_zip_under_30mb_and_cache(self):
+        import zipfile
+
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.object(L, "render", side_effect=self._mock_render) as render_mock,
+        ):
+            folder = Path(root) / "benchmark-r4-deadbeef"
+            res1 = L.benchmark_r4(
+                self.rows,
+                self.preset,
+                "f3signal-deadbeef.safetensors",
+                "deadbeef" * 8,
+                folder,
+                max_minutes=30.0,
+                hourly=1.0,
+                budget=5.0,
+            )
+            self.assertEqual(render_mock.call_count, 12)
+            self.assertEqual(res1["cost"]["generated"], 12)
+            self.assertEqual(res1["cost"]["cached"], 0)
+            self.assertEqual(res1["cost"]["completed"], 12)
+            self.assertIsNone(res1["cost"]["stopped_reason"])
+            self.assertTrue(res1["sheet"].is_file())
+            self.assertTrue(res1["zip"].is_file())
+            self.assertLessEqual(res1["zip"].stat().st_size, L.R3_ZIP_MAX_BYTES)
+            self.assertEqual(len(list((folder / "cases").glob("*/image.png"))), 12)
+
+            with zipfile.ZipFile(res1["zip"]) as z:
+                names = set(z.namelist())
+                self.assertIn("contact_sheet_3x4.jpg", names)
+                self.assertIn("cost.json", names)
+                self.assertIn("qc_summary.json", names)
+                self.assertEqual(len([n for n in names if n.endswith("/preview.jpg")]), 12)
+                self.assertEqual(len([n for n in names if n.endswith("/workflow.json")]), 12)
+                self.assertEqual(len([n for n in names if n.endswith("/record.json")]), 12)
+
+            render_mock.reset_mock()
+            res2 = L.benchmark_r4(
+                self.rows,
+                self.preset,
+                "f3signal-deadbeef.safetensors",
+                "deadbeef" * 8,
+                folder,
+                max_minutes=30.0,
+                hourly=1.0,
+                budget=5.0,
+            )
+            self.assertEqual(render_mock.call_count, 0)
+            self.assertEqual(res2["cost"]["generated"], 0)
+            self.assertEqual(res2["cost"]["cached"], 12)
+            self.assertEqual(res2["cost"]["completed"], 12)
+
+
+

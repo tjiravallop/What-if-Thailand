@@ -87,6 +87,28 @@ R3_COLUMNS = (
 )
 R3_ZIP_MAX_BYTES = 30 * 1024 * 1024
 
+R4_SEED_SLOTS = (1, 2, 3, 4)
+R4_SUBJECTS = {
+    "F3_SOI": (
+        "Bangkok residential soi lane after rain at dusk, low terraced Thai homes, "
+        "damp concrete lane with open drain on left, clear empty footpath on right, "
+        "clean plate, empty floor, no people, no vehicles, no text, no furniture"
+    ),
+    "F3_HOME": (
+        "Thai townhouse ground-level front entry looking inward, "
+        "completely flat flush tiled threshold at street level with no stairs and no steps, "
+        "louvred wood screen, warm evening interior glow, "
+        "clean plate, empty floor, no people, no vehicles, no text, no furniture"
+    ),
+    "F3_BTS": (
+        "outdoor street-level Bangkok BTS skytrain station entrance at evening, "
+        "elevated concrete skytrain viaduct and heavy concrete support columns overhead, "
+        "open roadside footpath with yellow tactile paving and empty street curb, "
+        "open sky and street air, exterior street view not an indoor corridor, "
+        "clean plate, empty walkway, no people, no vehicles, no text, no furniture"
+    ),
+}
+
 
 def dataset():
     with CSV.open(encoding="utf-8-sig") as f:
@@ -1246,6 +1268,319 @@ def compare_r3(max_minutes, hourly, budget):
             proc.terminate()
 
 
+def r4_seed(row, slot):
+    return int(digest([row["asset_id"], "r4", int(slot)])[:12], 16)
+
+
+def r4_rows():
+    rows, preset = r3_rows()
+    updated = []
+    for row in rows:
+        item = dict(row)
+        item["description"] = R4_SUBJECTS[item["asset_id"]]
+        updated.append(item)
+    return updated, preset
+
+
+def r4_contact_sheet(rows, records_by_key, out_path):
+    cell_w, cell_h = 400, 440
+    header_h, row_label_w = 52, 175
+    cols = len(R4_SEED_SLOTS)
+    canvas = Image.new(
+        "RGB", (row_label_w + cell_w * cols, header_h + cell_h * len(rows)), "#181d26"
+    )
+    pen = ImageDraw.Draw(canvas)
+    pen.text((12, 16), "R4 Scene (CN OFF)", fill="#dce6f2")
+    for c, slot in enumerate(R4_SEED_SLOTS):
+        x = row_label_w + c * cell_w
+        pen.rectangle((x, 0, x + cell_w - 2, header_h - 2), fill="#232b38")
+        pen.text((x + 12, 16), f"Seed {slot} (LoRA {R3_LORA_WEIGHT} | CN OFF)", fill="#ffae4a")
+    for r_idx, row in enumerate(rows):
+        aid = row["asset_id"]
+        y = header_h + r_idx * cell_h
+        pen.rectangle((0, y, row_label_w - 2, y + cell_h - 2), fill="#1e2430")
+        pen.text((10, y + 18), aid, fill="white")
+        pen.text((10, y + 40), f"{row['category']} | LoRA {R3_LORA_WEIGHT}", fill="#7df4da")
+        pen.text((10, y + 62), "CN OFF | IP OFF", fill="#9fb0c7")
+        for c, slot in enumerate(R4_SEED_SLOTS):
+            slug = f"seed_{slot}"
+            x = row_label_w + c * cell_w
+            pen.rectangle((x, y, x + cell_w - 2, y + cell_h - 2), fill="#202630")
+            rec = records_by_key.get((aid, slug))
+            if not rec:
+                pen.text((x + 10, y + 10), f"{aid} | {slug} [PENDING]", fill="#f15635")
+                continue
+            qc_info = rec.get("qc", {})
+            status = (
+                "FAIL"
+                if qc_info.get("errors")
+                else "WARN"
+                if qc_info.get("warnings")
+                else "OK"
+            )
+            tag = f"{aid} | S{slot} ({rec['seed']}) | {status}"
+            color = (
+                "#f15635"
+                if status == "FAIL"
+                else "#ffae4a"
+                if status == "WARN"
+                else "#7df4da"
+            )
+            pen.text((x + 10, y + 8), tag, fill=color)
+            img_path = Path(rec["image_path"])
+            if img_path.is_file():
+                with Image.open(img_path) as im:
+                    thumb = ImageOps.contain(im.convert("RGBA"), (cell_w - 20, cell_h - 44))
+                    px = x + (cell_w - thumb.width) // 2
+                    py = y + 32 + (cell_h - 44 - thumb.height) // 2
+                    canvas.paste(thumb, (px, py), thumb)
+    buf = io.BytesIO()
+    canvas.save(buf, format="PNG")
+    atomic(out_path, buf.getvalue())
+
+
+def benchmark_r4(
+    rows,
+    preset,
+    lora_name,
+    lora_sha,
+    folder,
+    max_minutes=30.0,
+    hourly=0.0,
+    budget=0.0,
+):
+    require(tuple(r["asset_id"] for r in rows) == R3_ASSETS, f"Expected R4 assets {R3_ASSETS}")
+    require(max_minutes > 0, "max_minutes must be > 0")
+    require(hourly >= 0 and budget >= 0, "hourly and budget must be >= 0")
+
+    folder.mkdir(parents=True, exist_ok=True)
+    cases_dir = folder / "cases"
+    cases_dir.mkdir(exist_ok=True)
+
+    started = time.monotonic()
+    deadline = started + max_minutes * 60.0
+    records = []
+    records_by_key = {}
+    generated = 0
+    cached = 0
+    stopped_reason = None
+
+    for row in rows:
+        aid = row["asset_id"]
+        for slot in R4_SEED_SLOTS:
+            slug = f"seed_{slot}"
+            label = f"Seed {slot}"
+            seed = r4_seed(row, slot)
+            g = graph_r2(
+                row,
+                preset,
+                seed,
+                lora_name=lora_name,
+                lora_weight=R3_LORA_WEIGHT,
+                layout=None,
+                style_prompt=R3_POSITIVE_STYLE,
+                controlnet_strength=None,
+            )
+            cache_key = digest(
+                [
+                    g,
+                    int(row["width"]),
+                    int(row["height"]),
+                    row["category"],
+                    lora_sha,
+                    "r4",
+                ]
+            )
+            case_dir = cases_dir / f"{aid}__{slug}"
+            img_path = case_dir / "image.png"
+            wf_path = case_dir / "workflow.json"
+            rec_path = case_dir / "record.json"
+
+            if img_path.is_file() and rec_path.is_file():
+                existing = json.loads(rec_path.read_text(encoding="utf-8"))
+                if (
+                    existing.get("cache_key") == cache_key
+                    and sha(img_path) == existing.get("image_sha256")
+                ):
+                    rec = dict(existing, cached=True, image_path=str(img_path))
+                    records.append(rec)
+                    records_by_key[(aid, slug)] = rec
+                    cached += 1
+                    continue
+
+            elapsed_now = time.monotonic() - started
+            cost_now = (elapsed_now / 3600.0) * hourly
+            if time.monotonic() >= deadline:
+                stopped_reason = f"time_cap_reached ({max_minutes} min)"
+                break
+            if budget > 0 and cost_now >= budget:
+                stopped_reason = f"budget_cap_reached ({cost_now:.4f} >= {budget:.4f})"
+                break
+
+            case_dir.mkdir(parents=True, exist_ok=True)
+            save(wf_path, g)
+            t0 = time.monotonic()
+            raw = render(g)
+            item_elapsed = round(time.monotonic() - t0, 3)
+            finished = r2_finish(raw, row)
+            atomic(img_path, finished)
+            qc_res = r2_qc(img_path, row)
+            rec = {
+                "asset_id": aid,
+                "category": row["category"],
+                "column": slug,
+                "label": label,
+                "seed_slot": slot,
+                "lora_weight": R3_LORA_WEIGHT,
+                "strength_clip": 0.0,
+                "controlnet_strength": None,
+                "prompt_variant": "r4",
+                "seed": seed,
+                "layout": None,
+                "cache_key": cache_key,
+                "image_sha256": sha(img_path),
+                "elapsed_s": item_elapsed,
+                "cached": False,
+                "qc": qc_res,
+            }
+            save(rec_path, rec)
+            rec_mem = dict(rec, image_path=str(img_path))
+            records.append(rec_mem)
+            records_by_key[(aid, slug)] = rec_mem
+            generated += 1
+        if stopped_reason:
+            break
+
+    sheet_path = folder / "contact_sheet_3x4.png"
+    r4_contact_sheet(rows, records_by_key, sheet_path)
+
+    total_elapsed = round(time.monotonic() - started, 3)
+    estimated_cost = round((total_elapsed / 3600.0) * hourly, 4)
+    total_expected = len(rows) * len(R4_SEED_SLOTS)
+    cost_obj = {
+        "benchmark": "r4",
+        "lora_name": lora_name,
+        "lora_sha256": lora_sha,
+        "lora_weight": R3_LORA_WEIGHT,
+        "controlnet_strength": None,
+        "max_minutes": max_minutes,
+        "hourly": hourly,
+        "budget": budget,
+        "elapsed_s": total_elapsed,
+        "estimated_cost": estimated_cost,
+        "generated": generated,
+        "cached": cached,
+        "completed": len(records),
+        "total": total_expected,
+        "stopped_reason": stopped_reason,
+        "per_item_s": {
+            f"{r['asset_id']}__{r['column']}": r["elapsed_s"] for r in records
+        },
+    }
+    save(folder / "cost.json", cost_obj)
+
+    passed = sum(
+        1 for r in records if not r["qc"].get("errors") and not r["qc"].get("warnings")
+    )
+    warned = sum(
+        1 for r in records if not r["qc"].get("errors") and r["qc"].get("warnings")
+    )
+    failed = sum(1 for r in records if r["qc"].get("errors"))
+    qc_summary = {
+        "benchmark": "r4",
+        "lora_name": lora_name,
+        "lora_sha256": lora_sha,
+        "lora_weight": R3_LORA_WEIGHT,
+        "total": total_expected,
+        "completed": len(records),
+        "passed": passed,
+        "warned": warned,
+        "failed": failed,
+        "stopped_reason": stopped_reason,
+        "items": [
+            {k: v for k, v in r.items() if k != "image_path"} for r in records
+        ],
+    }
+    save(folder / "qc_summary.json", qc_summary)
+
+    zip_path = folder / f"f3_lora_benchmark_r4_{lora_sha[:8]}.zip"
+    tmp_zip = folder / "audit.tmp"
+    with zipfile.ZipFile(tmp_zip, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(
+            "contact_sheet_3x4.jpg",
+            r3_preview_jpeg(sheet_path, max_dim=2048, quality=88),
+        )
+        z.write(folder / "cost.json", "cost.json")
+        z.write(folder / "qc_summary.json", "qc_summary.json")
+        for r in records:
+            rel = f"{r['asset_id']}__{r['column']}"
+            cdir = cases_dir / rel
+            img_src = Path(r["image_path"])
+            if img_src.is_file():
+                z.writestr(
+                    f"cases/{rel}/preview.jpg",
+                    r3_preview_jpeg(img_src, max_dim=960, quality=85),
+                )
+            for fname in ("workflow.json", "record.json"):
+                fp = cdir / fname
+                if fp.is_file():
+                    z.write(fp, f"cases/{rel}/{fname}")
+    zip_size = tmp_zip.stat().st_size
+    require(
+        zip_size <= R3_ZIP_MAX_BYTES,
+        f"Audit ZIP exceeds 30MB limit ({zip_size} bytes)",
+    )
+    tmp_zip.replace(zip_path)
+    cost_obj["audit_zip_bytes"] = zip_size
+    save(folder / "cost.json", cost_obj)
+    print(sheet_path)
+    print(zip_path)
+    return {
+        "sheet": sheet_path,
+        "zip": zip_path,
+        "cost": cost_obj,
+        "qc_summary": qc_summary,
+    }
+
+
+def compare_r4(max_minutes, hourly, budget):
+    rows, preset = r4_rows()
+    lora_sha = sha(FINAL)
+    name = "f3signal-" + lora_sha[:16] + ".safetensors"
+    atomic(COMFY / "models/loras" / name, FINAL.read_bytes())
+    folder = BASE / f"benchmark-r4-{lora_sha[:16]}"
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        os.environ["F3_PORT"] = str(sock.getsockname()[1])
+    with subprocess.Popen(["bash", "comfy.sh"]) as proc:
+        try:
+            for _ in range(120):
+                time.sleep(1)
+                require(proc.poll() is None, "Comfy failed")
+                try:
+                    api("system_stats")
+                except OSError:
+                    continue
+                time.sleep(2)
+                require(proc.poll() is None and empty(), "Use an unused F3_PORT")
+                res = benchmark_r4(
+                    rows,
+                    preset,
+                    name,
+                    lora_sha,
+                    folder,
+                    max_minutes=max_minutes,
+                    hourly=hourly,
+                    budget=budget,
+                )
+                if res["cost"]["stopped_reason"]:
+                    raise SystemExit(2)
+                return res
+            raise TimeoutError("Comfy startup")
+        finally:
+            proc.terminate()
+
+
 def main(mode):
     train, hold = dataset()
     print("24 candidates / 6 holdout")
@@ -1305,6 +1640,16 @@ def main(mode):
         require(max_minutes > 0, "Set F3_MINUTES > 0 before running benchmark-r3")
         require(hourly > 0 and budget > 0, "Set F3_HOURLY > 0 and F3_BUDGET > 0 before running benchmark-r3")
         compare_r3(max_minutes, hourly, budget)
+        return
+    if mode == "benchmark-r4":
+        require(FINAL.is_file(), "Missing trained f3signal.safetensors")
+        require(sha(FINAL) == (BASE / "complete.sha").read_text().strip(), "Unverified adapter")
+        max_minutes = float(os.getenv("F3_MINUTES", "30"))
+        hourly = float(os.getenv("F3_HOURLY", "0"))
+        budget = float(os.getenv("F3_BUDGET", "0"))
+        require(max_minutes > 0, "Set F3_MINUTES > 0 before running benchmark-r4")
+        require(hourly > 0 and budget > 0, "Set F3_HOURLY > 0 and F3_BUDGET > 0 before running benchmark-r4")
+        compare_r4(max_minutes, hourly, budget)
         return
     require(
         mode in ("train", "resume") and not FINAL.exists(),
