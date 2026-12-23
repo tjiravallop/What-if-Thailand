@@ -30,6 +30,33 @@ def cue(duration):
     return a
 
 
+import json, os, re
+
+
+def normalize_loudness(src_wav, dest_wav, target_i=-14.0, target_tp=-1.0, target_lra=11.0):
+    """Two-pass EBU R128 loudness normalization to mobile short-form target (-14 LUFS / -1.0 dBTP / LRA 11)."""
+    base_af = f'loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}'
+    p1 = sp.run(
+        ['ffmpeg', '-nostdin', '-hide_banner', '-i', str(src_wav), '-af', f'{base_af}:print_format=json', '-f', 'null', '-'],
+        capture_output=True, text=True, check=True,
+    )
+    m = re.search(r'\{[^{}]*"input_i"[^{}]*\}', p1.stderr, re.S)
+    af = base_af
+    if m:
+        stats = json.loads(m.group(0))
+        vals = [stats.get(k, '') for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')]
+        if all(v not in ('', '-inf', 'inf', 'nan') for v in vals):
+            af = (
+                f"{base_af}:measured_I={stats['input_i']}:measured_TP={stats['input_tp']}"
+                f":measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}"
+                f":offset={stats['target_offset']}:linear=true"
+            )
+    sp.run(
+        ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', str(src_wav), '-af', af, '-ar', str(R), '-ac', '2', '-c:a', 'pcm_s16le', str(dest_wav)],
+        check=True,
+    )
+
+
 def assemble(root, ep, local, dest, total, draft=False, contacts=None):
     from effects import effect
     voice = np.zeros((total * 2000, 2), 'f')
@@ -82,4 +109,15 @@ def assemble(root, ep, local, dest, total, draft=False, contacts=None):
     peak = np.max(np.abs(mix))
     if not np.isfinite(peak) or peak == 0:
         raise ValueError('No usable audio')
-    write(dest, R, (mix * (32767 * min(1, .86 / peak))).astype('<i2'))
+    raw_wav = str(dest) + '.raw.wav'
+    try:
+        write(raw_wav, R, (mix * (32767 * min(1, .86 / peak))).astype('<i2'))
+        normalize_loudness(
+            raw_wav, dest,
+            target_i=float(ep.get('target_lufs', -14.0)),
+            target_tp=float(ep.get('target_tp', -1.0)),
+            target_lra=float(ep.get('target_lra', 11.0)),
+        )
+    finally:
+        if os.path.exists(raw_wav):
+            os.unlink(raw_wav)

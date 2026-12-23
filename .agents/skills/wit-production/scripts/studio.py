@@ -444,5 +444,16 @@ if __name__ == '__main__':
         with tempfile.TemporaryDirectory(dir=O) as tmp:
             lvl = Path(tmp) / 'levels.txt'
             sp.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(O / review), '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'], check=True, stderr=lvl.open('w'))
-            print(lvl.read_text().split('Summary:')[-1])
+            summary = lvl.read_text().split('Summary:')[-1]
+            print(summary)
+            mi = re.search(r'\bI:\s*(-?\d+(?:\.\d+)?)\s*LUFS', summary)
+            mp = re.search(r'\bPeak:\s*(-?\d+(?:\.\d+)?)\s*dBFS', summary)
+            if mi:
+                lufs = float(mi.group(1))
+                if lufs < -17.0:
+                    print(f'[WARN] Integrated loudness {lufs:.1f} LUFS is below -17.0 LUFS (too quiet for mobile Shorts/Reels/TikTok; target -14 LUFS)')
+            if mp:
+                peak_db = float(mp.group(1))
+                if peak_db > -1.0:
+                    print(f'[WARN] True peak {peak_db:.1f} dBFS exceeds -1.0 dBFS target')
     print(O)
