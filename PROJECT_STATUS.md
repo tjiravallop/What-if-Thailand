@@ -1,8 +1,8 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · ตรวจรวม EP002+** [f49a2a1](https://github.com/tjiravallop/What-if-Thailand/commit/f49a2a1f60485f0ca7feea0548baf09fd6f9fb2a) รวมจำลองกับ 5439a3d ได้ EP001 คงเดิม · รอแก้ contacts ของช่วงย่อยทับงานเต็มและ cache ขาด scene.json · เชื่อม pan_factor และชื่อสี Asset Factory พร้อมฉาก B02 · รอลิงก์รายงานและ MP4 เดิมก่อนตรวจภาพเสียง ไม่ต้องเรนเดอร์ซ้ำ
+**00 ต้น · EP002+** เจมส์อนุมัติรวม P9 + G5 @ 0aa638d เป็นแกนหลักบน work คง EP001 v1.4 เดิม · ตรวจโค้ดสี 6 ชื่อใหม่ เลเยอร์ B02 และ SHA ภาพ FAR ตรงทะเบียน แคชฉากและ contacts ช่วงย่อย · 03 รายงานผลทดสอบผ่านที่ 540p · รอไฟล์ unified_3shot_540p.mp4 และ Unified_P9_G5_Review.md เดิมสำหรับ 00 ตรวจภาพเสียง ยังไม่ยืนยัน 1080p ไม่ต้องเรนเดอร์เดโมซ้ำ
 
-**00 ต้น · P9 Pilot** [พรีวิว 03](https://github.com/tjiravallop/What-if-Thailand/blob/29a0858e8317b98f4f63c2ba10bfc97be0adefdb/creative/pose_rig/p9/parallax_pilot/B02_EP02_SHOPS_ALLEY_DAY_P9_pilot_540x960.mp4) · ตรวจตัวอย่าง 5 วินาที เห็นการแยกชั้นฉาก แต่เท้าไถลช่วงเฟรม 54–60 และขอบฟ้าเด่นเกินฉาก NATURAL · 03 ปรับจังหวะและระบุวิธีสร้าง output/f3-rig.js ก่อนรวม รอเจมส์ดูพรีวิว
+**00 ต้น · P9 Pilot** เจมส์ยอมรับเท้าไถลและขอบ Cyan เล็กน้อย ปิดงานตัวอย่างเดิม ไม่แก้หรือเรนเดอร์ซ้ำ
 
 **00 ต้น · [ตรวจงานรวม](PRODUCTION_COMPLIANCE.md)** 00 รีวิวได้โดยตรงใน Gate เดิม เจมส์อนุมัติการเผยแพร่
 
@@ -14,7 +14,7 @@
 
 **02 อาร์ต · G4** `wit/ep001/g4-art` · ปรับ [SC02 SH03](episodes/EP001/v1.4/g4/shots/SC02_SH03/frame.jpg) ให้คนรอข้ามถนนเห็นเต็มตัว เจ้าของผ่านภาพนิ่งที่ 3386d54 แล้ว · เจ้าของผ่าน [ห้าช็อตและ Camera UI](episodes/EP001/v1.4/g4/revision.jpg) ที่ 9ea9f2e และอนุมัติใช้ Asset กับภาพนิ่ง POV แล้ว ยังขาดหลักฐาน[สิทธิ์](episodes/EP001/v1.4/g4/rights.csv) รายชิ้นและคลิป POV จริง คง P0 R02 และเวลา G3
 
-**03 มูฟ · เจ้าของผ่าน G6 R2 แล้ว** ภาพ G5 R3 จาก VM ฐาน `56cb1bf` บน `wit/ep001/g5-full-motion` ผ่านการตรวจไฟล์รีวิว 3,480 เฟรม ใช้ [ชุด G6 R2 ที่อนุมัติ](episodes/EP001/v1.4/g6/r2/README.md) สำหรับประกอบ Full HD และตรวจ G7 ต่อ ยังไม่อนุมัติเผยแพร่
+**03 มูฟ · ผนวกรวม P9 + G5 (`wit/engine/unified-p9-g5`) เก็บงาน 5 จุดก่อน Integration ครบ พร้อมส่ง 00 ต้นตรวจรวม** · คง EP001 v1.4 เดิม (`56cb1bf` / `1de5e56` บน `wit/ep001/g5-full-motion`) ไว้ไม่แก้ไข · ระบบรวม EP002+ ยึด P9 ([f3-scenes.js](creative/pose_rig/build.mjs), 54 ฉาก 8 มุม + `silhouette` 2 โหมด + Add-on พร็อพ 5 ชิ้น + Auto-fallback ซอมบี้ 270°/90°) ร่วมกับ [studio.py](.agents/skills/wit-production/scripts/studio.py) / [stage.js](.agents/skills/wit-production/scripts/stage.js) / [bundle.py](.agents/skills/wit-production/scripts/bundle.py) รองรับคลัง `T14–T48` และนำเข้า [B02_EP02_SHOPS_ALLEY_DAY](creative/environments/handoff/B02_EP02_SHOPS_ALLEY_DAY/scene.json) (`far/mid/near`, `pan_factor` + `parallax`), Color Preset ครบทั้ง 6 เดิม + 6 Asset Factory (`NATURAL`/`WARM`/`VIBRANT`/`DRAMA`/`NIGHT`/`THRILLER`), เพิ่ม `scene.json` และค่าฉากเข้า Incremental Cache, ป้องกัน Partial Render ทับ `contacts.json`, `props_library` On-demand, Shot Template + JS Hook, Multi-series Config, `--workers` ขนาน, ซับ SRT/Burn-in และ BT.709 · ผ่านทดสอบ Offline เฉพาะจุดแก้ครบ (12 presets, `B02_EP02_SHOPS_ALLEY_DAY`, cache invalidation, partial `contacts.json` merge/skip) และ `test.cjs` 78 ท่า · คงผลทดสอบ 3 ช็อต 540p (-25.5 LUFS) และข้อค้างเดิม (หัวซอมบี้ 270°/90° รอวาดใหม่, ยังไม่รัน Full 1080p)
 
 **05 คิว · พร้อมเริ่ม P8 Render Node** `wit/p8/node-safety` ทำการติดตั้งและความปลอดภัยแคชก่อน เมื่อผ่านให้ต่อ scheduler, Post QC และ benchmark ในสาขาเดียว ดูเกณฑ์ด้านล่าง ส่งผลจริงและคำสั่งทำซ้ำให้ 06 และ 00
 

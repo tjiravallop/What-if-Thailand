@@ -1,0 +1,116 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • P9 R7 | ห้องลองตัวละคร</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff7e3;background:#0c272c;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:20px}header,nav,article{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:0 0 20px}b{color:#ffcc77}h1{margin:4px 0 0;font-size:clamp(20px,3vw,30px)}
+span,label,small{color:#abe1d5}span{white-space:nowrap;font-size:14px}section{display:grid;grid-template-columns:310px 1fr;gap:18px}
+aside{display:grid;align-content:start;gap:14px;background:#14383d;padding:18px;border-radius:14px}
+label{display:grid;gap:5px;font-size:14px}select,button{font:inherit;color:#fff7e3;background:#21464b;min-width:0;border:1px solid #507276;border-radius:8px;padding:8px;cursor:pointer}
+select{width:100%;font-size:16px}button:hover,button[aria-pressed=true]{background:#ffe1a4;color:#102e33}
+nav>*{flex:1}#angles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#save{background:#ffcc77;color:#102e33;font-weight:bold;padding:11px}
+canvas{display:block;width:100%;height:auto;background:#fff6e3;border-radius:14px}
+article{margin-top:8px}article label{display:flex;align-items:center}input{accent-color:#ffcc77;width:18px;height:18px}
+#strip{margin:14px 0;cursor:pointer}p{margin:0;color:#abe1d5;font-size:14px}
+@media(max-width:760px){main{padding:12px}section{display:flex;flex-direction:column-reverse;gap:10px}aside{grid-template-columns:1fr 1fr;gap:10px;padding:12px}aside>*{min-width:0}#angles,aside label:first-child,aside p{grid-column:1/-1}#angles{grid-template-columns:repeat(8,1fr)}#angles button{padding:7px 0;font-size:13px}header{margin-bottom:10px}article label{font-size:13px}nav button{font-size:14px}article{flex-wrap:wrap}}
+</style>
+<main>
+<header><div><b>F3　/　P9　•　R7</b><h1 id="title">กำลังโหลดตัวละคร…</h1></div><span>ท่ายืน　/　รอรีวิว</span></header>
+<section>
+<aside>
+<label>ชุดและตัวละคร<select id="pair"></select></label>
+<nav><button id="prev">‹ ก่อน</button><button id="next">ถัดไป ›</button></nav>
+<label>สีหน้า<select id="face"></select></label>
+<div id="angles"></div>
+<label>มือซ้ายของตัวละคร<select id="left"></select></label>
+<label>มือขวาของตัวละคร<select id="right"></select></label>
+<button id="reset">พักแขน</button><button id="save">บันทึก PNG</button>
+<p>สีหน้าเลือกได้เมื่อหันหน้าตรง เลือกกำหลวมเพื่อดูตัวอย่างสอดด้าม ภาพ PNG จะเป็นตัว R7 พื้นใส</p>
+</aside>
+<div>
+<canvas id="stage" width="1440" height="1120"></canvas>
+<article><label><input type="checkbox" id="compare" checked>เทียบกับตัวเดิม</label><label><input type="checkbox" id="handle" checked>แสดงด้าม</label><span id="code"></span></article>
+</div>
+</section>
+<canvas id="strip" width="2240" height="560"></canvas>
+<p>กดที่ภาพด้านบนเพื่อสลับมุม　•　ลูกศรซ้ายขวาเปลี่ยนมุม　•　ลูกศรขึ้นลงเปลี่ยนตัวละคร</p>
+</main>
+<script src="f3-rig.js"></script><script src="f3-wardrobe.js"></script><script src="angle.js"></script><script src="study.js"></script><script src="hands.js"></script>
+<script>
+const rig=bodyStudy(false,{frontShoulders:true,handLibrary:F3Hands,wardrobe:P9})
+const $=id=>document.getElementById(id),W=F3Wardrobe,H=F3Hands
+const catalog=[...W.pairs,...W.undead],labels=new Map(W.outfits.map(o=>[o.id,o.label]))
+let yaw=0,loaded=false
+for(const {outfit,head} of catalog)$('pair').add(new Option(outfit+' / '+head+'　'+labels.get(outfit),outfit+'/'+head))
+$('pair').value='28/28B'
+for(const side of ['left','right']){
+ $(side).add(new Option('พักแขน',''))
+ for(const pose of H.poses)$(side).add(new Option(H.names[pose],pose))
+}
+for(const [i,label] of ['ตกใจ','กลัว','โกรธ','กังวล','ร้องไห้','ยิ้มมุมปาก','ดีใจ','หัวเราะ','ออกแรง'].entries())
+ $('face').add(new Option(label,W.expressions[i]))
+$('face').value='worry'
+function actor(angle){
+ const pair=$('pair').value
+ const left=$('left').value,right=$('right').value
+ return {pair,angle,motion:'idle',gestures:left||right?{left,right}:null,handle:$('handle').checked,
+  face:angle===0&&!pair.includes('/Z')?$('face').value:undefined}
+}
+function draw(g,x,y,zoom,angle,old=false){
+ g.save();g.translate(x,y);g.scale(zoom,zoom)
+ if(old)P9.draw(g,actor(angle),0,0)
+ else rig.draw(g,actor(angle))
+ g.restore()
+}
+function card(g,x,w,h,angle,zoom,caption,old,selected){
+ g.save()
+ g.beginPath();g.rect(x,0,w,h);g.clip()
+ g.fillStyle=old?'#e3e3d8':selected?'#ffe5af':'#fff6e3'
+ g.fillRect(x,0,w,h)
+ g.fillStyle='#15383d';g.textAlign='center';g.font='bold '+(h>600?42:28)+'px sans-serif';g.fillText(caption,x+w/2,h-22)
+ g.beginPath();g.ellipse(x+w/2,h-zoom*27,zoom*42,zoom*4,0,0,Math.PI*2);g.fillStyle='#102e3320';g.fill()
+ draw(g,x+w/2,h-zoom*27,zoom,angle,old)
+ g.restore()
+}
+function refresh(){
+ if(!loaded)return
+ const a=actor(yaw),[outfit,head]=a.pair.split('/')
+ $('title').textContent=head+'　'+labels.get(outfit)
+ $('face').disabled=yaw!==0||head.startsWith('Z')
+ $('code').textContent=a.pair+'　•　'+yaw+'°'
+ const compare=$('compare').checked,g=$('stage').getContext('2d')
+ if(compare)card(g,0,720,1120,yaw,3.65,'เดิม',true)
+ card(g,compare?720:0,compare?720:1440,1120,yaw,3.65,'R7   /   '+yaw+'°')
+ for(const [i,v] of H.views.entries()){
+  $('angles').children[i].setAttribute('aria-pressed',v===yaw)
+  card($('strip').getContext('2d'),i*280,280,560,v,1.76,v+'°',false,v===yaw)
+ }
+}
+function turn(v){yaw=v;refresh()}
+for(const v of H.views){
+ const b=document.createElement('button')
+ b.textContent=v+'°';b.onclick=()=>turn(v);$('angles').append(b)
+}
+$('strip').onclick=e=>turn(H.views[Math.min(7,Math.floor(8*e.offsetX/$('strip').clientWidth))])
+function move(step){const s=$('pair');s.selectedIndex=(s.selectedIndex+step+catalog.length)%catalog.length;refresh()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||!e.key.startsWith('Arrow'))return
+ e.preventDefault()
+ if(e.key==='ArrowUp'||e.key==='ArrowDown')move(e.key==='ArrowUp'?-1:1)
+ else turn((yaw+(e.key==='ArrowLeft'?315:45))%360)
+})
+document.addEventListener('change',refresh)
+$('reset').onclick=()=>{$('left').value=$('right').value='';refresh()}
+$('save').onclick=()=>{
+ if(!loaded)return
+ const c=document.createElement('canvas'),link=document.createElement('a')
+ c.width=1536;c.height=2304
+ draw(c.getContext('2d'),768,2180,7.6,yaw)
+ link.download=['R7',$('pair').value.replace('/','-'),yaw,$('left').value,$('right').value].filter(v=>v!=='').join('-')+'.png'
+ link.href=c.toDataURL();link.click()
+}
+W.ready.then(()=>{loaded=true;refresh()})
+</script></html>

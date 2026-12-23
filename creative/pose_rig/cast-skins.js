@@ -142,7 +142,7 @@ function getRimBuffers(w,h){
 }
 
 function createCastRenderer(ctx,m,opts,helpers){
- const {charId,variant='A',expression='auto',helmet=true,infectedCast=false}=opts
+ const {charId,variant='A',expression='auto',helmet=true,infectedCast=false,rimColor='#14c2c4',rimStrength=1}=opts
  const wardrobe=opts.wardrobe
  const spec=wardrobe?.spec||characters[charId]
  if(!spec||charId==='hero')return null
@@ -235,6 +235,7 @@ function createCastRenderer(ctx,m,opts,helpers){
 
  function handOn(g,l,near,useRealFingers){
   const skin=near?sk.near:sk.far
+  if(helpers.handRenderer?.(g,l,near,skin,17*(m.profileSpec?.limbWidth??1)))return
   const hs=m.bones?Math.max(0.72,Math.min(1.12,m.bones.fore/78)):(slim?0.86:sturdy?1.05:0.98)
   g.save()
   g.translate(l.wrist.x,l.wrist.y)
@@ -388,6 +389,12 @@ function createCastRenderer(ctx,m,opts,helpers){
   }
   g.save()
   if(relX!==1)g.scale(relX,1)
+  if(infectedCast&&meta){
+   drawZombieProfile(g,'Z'+charId,curP.headScale*2)
+   g.restore()
+   g.restore()
+   return
+  }
   g.translate(spec.headOff[0]*headRel,spec.headOff[1]*headRel)
   if(m.id==='ride'&&helmet){
    const k=headRel*(spec.helmetScale||1)
@@ -430,7 +437,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  // Renders strictly outside the whole assembled character's back (-X) silhouette,
  // leaving ZERO cyan lines slicing across chests, shoulders, sleeves, or folded knees!
  function drawRim(subset='all'){
-  if(!bAtlas?.naturalWidth)return
+  if(!bAtlas?.naturalWidth||rimStrength<=0)return
   const pts=[m.hip,m.neck,m.ear]
   for(const i of [0,1]){
    const l=m.leg[i],a=m.arm[i]
@@ -470,7 +477,7 @@ function createCastRenderer(ctx,m,opts,helpers){
   const sy=-0.5*(ph/bh)
   og.drawImage(sil,sx,sy)
   og.globalCompositeOperation='source-in'
-  og.fillStyle='#14c2c4'
+  og.fillStyle=rimColor||'#14c2c4'
   og.fillRect(0,0,pw,ph)
   // Subtract unshifted body + head so rim NEVER enters interior limbs or doubles up on approved head rim!
   og.globalCompositeOperation='destination-out'
@@ -483,8 +490,11 @@ function createCastRenderer(ctx,m,opts,helpers){
   og.restore()
   og.globalCompositeOperation='source-over'
 
+  ctx.save()
+  ctx.globalAlpha*=Math.min(1,Math.max(0,rimStrength))
   ctx.imageSmoothingQuality='high'
   ctx.drawImage(out,x0,y0,bw,bh)
+  ctx.restore()
  }
 
  return {
@@ -523,6 +533,20 @@ function drawZombieRef(ctx,zid,x,y,maxW,maxH){
  const w=meta.w*k,h=meta.h*k
  ctx.imageSmoothingQuality='high'
  ctx.drawImage(zombieAtlas,meta.x,meta.y,meta.w,meta.h,x+(maxW-w)/2,y+(maxH-h)/2,w,h)
+ return true
+}
+
+// The first five crops have different transparent margins. Fit their ink to
+// the 45-degree keys in P9 units, around the ear, with the jaw at y=15.
+// This is separate from drawZombieHead, which fits a square thumbnail.
+const infectedFit={Z01:[46,47],Z02:[50,45],Z03:[50,47],Z04:[49,44],Z05:[47,45]}
+function drawZombieProfile(ctx,id,scale=1){
+ const m=zombieRects[id+'_head']
+ if(!m||!zombieAtlas?.naturalWidth)return false
+ const [w,h]=infectedFit[id]
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(zombieAtlas,m.x,m.y,m.w,m.h,
+  -w*scale*m.earX/m.w,(15-h)*scale,w*scale,h*scale)
  return true
 }
 

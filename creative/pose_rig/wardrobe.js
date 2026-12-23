@@ -4,13 +4,17 @@
  else root.F3Wardrobe=factory(root.F3Rig)
 })(globalThis,R=>{
  const outfits=/*OUTFITS*/
- const images=/*SPRITES*/.map(data=>{
+ function loadSheet(data){
   if(typeof Image==='undefined')return null
   const img=new Image()
   img.src='data:image/webp;base64,'+data
   return img
- })
- const ready=Promise.all([R.ready,...images.map(img=>img?.decode())])
+ }
+ const images=/*SPRITES*/.map(loadSheet)
+ const portraits=/*P9*/[].map(loadSheet)
+ const front={}
+ for(const [face,sheets] of Object.entries(/*FRONT*/{}))front[face]=sheets.map(loadSheet)
+ const ready=Promise.all([R.ready,...images.concat(portraits,...Object.values(front)).map(img=>img?.decode())])
  const expressions='shock fear anger worry cry smirk happy laugh strain'.split(' ')
  const pad=i=>String(i).padStart(2,'0')
  const crowd=['14','01','27','10','08','13','03','09','02','26']
@@ -71,6 +75,18 @@
   g.scale(width,Math.hypot(b.x-a.x,b.y-a.y)/100)
   draw();g.restore()
  }
+ // Keep the same jaw anchor in native Master and projected P9 profiles.
+ function infectedProfile(g,index){
+  if(index<=5)return R.drawZombieProfile(g,'Z'+pad(index))
+  const n=index-6
+  const [height,bottom]=({23:[80,27],24:[78,24],28:[72.5,30]})[index]||[72.5,24]
+  // Z24 includes a sliver of the old shoulder behind the ear. Exclude it
+  // from both renders and the rim mask without shifting the crop origin.
+  const trim=index===24?67:0
+  const offset=trim*72.5/192
+  g.drawImage(images[6],n%5*192+trim,Math.floor(n/5)*192,192-trim,192,
+   -35.5+offset,bottom-height,72.5-offset,height)
+ }
  function paintHead(g,m,index,col,zombie){
   const face=m.face??1,look=m.look??1,width=.44+.56*Math.abs(face)
   const scale=m.profileSpec.headScale
@@ -80,8 +96,8 @@
    path(g,ink,'M-42 5 Q-47 -47 1 -47 Q48 -47 42 7 L24 23 -4 17 -26 22Z')
    path(g,'#333146','M-33 -15 Q-21 -49 21 -37 L4 -35 14 -29 -7 -33Z')
   }else if(zombie){
-   const n=index-6
-   g.drawImage(images[6],n%5*192,Math.floor(n/5)*192,192,192,-71,-97,145,145)
+   g.scale(2,2)
+   infectedProfile(g,index)
   }else{
    g.drawImage(images[Math.floor(index/15)],col*176,(index%15)*176,176,176,-51,-69.6,120,120)
   }
@@ -324,5 +340,38 @@
     R.draw(ctx,fitPose(m,head),{...settings,wardrobe:faces.get(expression)})
    }}
  }
- return {outfits,heads,pairs,undead,expressions,bind,ready}
+ // P9 cutout in a centered 52-unit box, including the five original infected.
+ function sheetHead(ctx,id,expression='worry'){
+  const z=id.startsWith('Z'),i=z?Number(id.slice(1)):heads.indexOf(id)
+  if(z&&i<=5)return R.drawZombieHead(ctx,id,-30,-30,60)
+  const n=z?i-6:i, cell=z?192:176
+  const col=z?n%5:expressions.indexOf(expression)
+  if(i<0||col<0)throw Error('Unknown head or expression '+id)
+  ctx.drawImage(images[z?6:Math.floor(n/15)],col*cell,(z?Math.floor(n/5):n%15)*cell,cell,cell,-27,-27,54,54)
+ }
+ // Sheets 0–11 have two triples per row. Sheets 12–15 have six 45° keys per row.
+ const ids=heads.concat(undead.map(p=>p.head))
+ // Fit the skull under hair and headgear, without moving the jaw anchor.
+ // Large silhouettes need more space than a close crop or a receding hairline.
+ const portraitSize={
+  '08A':51,'12B':50,'14A':50,'20A':50,'20B':50,'21A':45,'25A':51,'29A':51,
+  Z01:51,Z02:47,Z03:47,Z04:49,Z05:51,Z06:44,Z07:44,Z08:52,Z09:45,
+  Z11:44,Z12:47,Z13:46,Z14:52,Z16:50,Z17:50,Z18:46,Z19:50,Z20:51,
+  Z21:44,Z24:46,Z25:56,Z27:52,Z28:45,Z29:51
+ }
+ function portrait(ctx,id,view,expression='worry'){
+  const n=ids.indexOf(id)
+  if(n<0||![0,45,135,180].includes(view))throw Error('Unknown portrait '+id+' / '+view)
+  const emoting=view===0&&n<heads.length&&expression!=='worry'
+  if(emoting&&!Object.hasOwn(front,expression))throw Error('Unknown front expression '+expression)
+  const single=view===45||emoting
+  const atlas=emoting?front[expression][Math.floor(n/30)]:
+   portraits[view===45?12+Math.floor(n/30):Math.floor(n/10)]
+  const column=single?n%6:n%2*3+[0,135,180].indexOf(view)
+  const row=single?Math.floor(n%30/6):Math.floor(n%10/2)
+  const size=portraitSize[id]||48
+  const bottom=view<=45?15:12
+  ctx.drawImage(atlas,column*224,row*224,224,224,-size/2,bottom-217*size/224,size,size)
+ }
+ return {outfits,heads,pairs,undead,expressions,bind,ready,sheetHead,portrait,infectedProfile}
 })

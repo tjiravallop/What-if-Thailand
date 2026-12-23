@@ -1,0 +1,74 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · P9 ช่วงคอและไหล่ 4 คน</title>
+<style>
+*{box-sizing:border-box}body{background:#102c30;color:#fbf1dc;font:16px system-ui,sans-serif;margin:0 auto;max-width:1050px;padding:14px}header,nav,.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #375356;margin-bottom:16px}h1{font-size:21px;margin:10px 0}small{color:#95d8c9}button,select{border:none;font:inherit;border-radius:6px;padding:.45em .78em;cursor:pointer;background:#24494b;color:#fff5dd}button[aria-pressed=true]{background:#ffce79;color:#112d30}button:focus-visible,select:focus-visible{outline:3px solid #91dbca}nav{margin:10px 0}nav button{flex:1;padding:.45em}canvas{width:100%;display:block;border-radius:9px}.line select{flex:auto}p{color:#b5d9d3;margin:10px 0 0}main{max-width:920px;margin:auto}#stage.compact{max-width:660px;margin:auto}@media(max-width:580px){nav button{min-width:21%}h1{font-size:18px}body{font-size:14px;padding:10px}}
+</style>
+<header><h1>F3 &nbsp; / &nbsp; P9 &nbsp; ช่วงคอและไหล่</h1><small>R5.2 &nbsp; · &nbsp; รอรีวิว</small></header>
+<main><div class="line">
+<select id="who" aria-label="เลือกตัวละคร"><option value="all">ทั้ง 4 คน</option><option value="0">01A · สาวออฟฟิศ</option><option value="1">02A · ชายวัยทำงาน</option><option value="2">03A · ผู้สูงอายุ</option><option value="3">04A · เด็กนักเรียน</option></select>
+<button id="prev" aria-label="มุมก่อนหน้า">◀</button><button id="turn">หมุนทีละมุม</button><button id="next" aria-label="มุมถัดไป">▶</button><button id="zoom" aria-pressed="false">ขยายคอและไหล่</button></div>
+<nav aria-label="องศา"></nav><div id="stage"><canvas></canvas></div>
+<p id="note"></p></main>
+<!--LIBS-->
+<script>
+const frontOnly=Boolean(window.frontReview)
+const base=bodyStudy(!frontOnly),P9=bodyStudy(false,{frontShoulders:frontOnly})
+const el=id=>document.getElementById(id)
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d')
+const list=['01/01A','02/02A','03/03A','04/04A']
+const names=['สาวออฟฟิศ','ชายวัยทำงาน','ผู้สูงอายุ','เด็กนักเรียน']
+const notes=frontOnly?[
+ 'ต่อแนวจากปกเสื้อถึงหัวแขนและคงสายกระเป๋า',
+ 'ลดความตั้งของหัวแขนเสื้อ ให้โค้งลงทีละน้อย',
+ 'ปรับความลาดไหล่และแนวลายตารางสองฝั่งตะเข็บ',
+ 'ต่อไหล่ข้างสายเป้ เก็บคอและตำแหน่งศีรษะเดิม'
+]:['เปิดช่วงคอ ปล่อยแขนลงเล็กน้อย','ลดระดับต้นแขน คงจุดวางหัวเดิม','เปิดระยะใต้คาง คงแนวหลังของผู้สูงวัย','จัดหูเหนือแนวไหล่ ลดขนาดศีรษะ ปรับปกเสื้อและท้ายทอย']
+let zoom=false
+el('zoom').onclick=()=>{zoom=!zoom;el('zoom').setAttribute('aria-pressed',zoom);show(angle)}
+let angle=0, timer=null
+const keys=Array.from({length:frontOnly?0:8},(_,i)=>{
+ const key=document.createElement('button')
+ key.textContent=i*45+'°';document.querySelector('nav').append(key)
+ key.onclick=()=>{stop();show(i*45)}
+ return key
+})
+function show(value){
+ angle=frontOnly?0:(value+360)%360
+ keys.forEach((key,i)=>key.setAttribute('aria-pressed',String(angle===i*45)))
+ const all=el('who').value==='all',index=Number(el('who').value)
+ el('stage').classList.toggle('compact',!all)
+ canvas.width=all?1600:1000;canvas.height=1180
+ for(let col=0;col<(all?4:2);col++){
+  const i=all?col:index,pair=list[i],engine=all||col===1?P9:base
+  const w=all?400:500,x=w*col
+  g.fillStyle=col%2?'#ebe5d5':'#f9f2e3';g.fillRect(x,0,w,1180)
+  g.fillStyle='#14363720'
+  if(!zoom)for(let k=0;k<=5;k++)g.fillRect(x,1080-k*193,w,2)
+  const closeChild=zoom&&!all&&i===3
+  const k=zoom?w/(frontOnly&&!all?(closeChild?58:78):(closeChild?72:88)):3.86
+  const neck=engine.pose({motion:'idle',angle,pair},0,0).neck
+  g.save();g.beginPath();g.rect(x,0,w,1095);g.clip()
+  g.translate(x+w/2,zoom?(frontOnly&&closeChild?468:closeChild?406:375)-neck[1]*k:1080);g.scale(k,k)
+  g.beginPath();g.ellipse(0,2,34,4,0,0,7);g.fill()
+  engine.draw(g,{motion:'idle',angle,pair},0,0)
+  g.restore()
+  g.fillStyle='#123437';g.textAlign='center';g.font='bold 34px system-ui'
+  g.fillText(all?pair.slice(3)+'  '+names[i]:col===0?(frontOnly?'ก่อน · R5.2':'ก่อน · R5.1'):(frontOnly?'หลัง · R5.3':'หลัง · R5.2'),x+w/2,1148)
+ }
+ el('note').textContent=all?'ใช้สเกลเดียวกันทั้ง 4 คน เลือกตัวละครเพื่อเทียบแบบเดิมกับแบบใหม่':'มุม '+angle+'°  ·  '+notes[index]
+}
+function stop(){clearInterval(timer);timer=null;el('turn').textContent='หมุนทีละมุม'}
+el('turn').onclick=()=>{if(timer)return stop();timer=setInterval(()=>show(angle+45),1100);el('turn').textContent='หยุด'}
+el('prev').onclick=()=>{stop();show(angle-45)}
+el('next').onclick=()=>{stop();show(angle+45)}
+el('who').onchange=()=>show(angle)
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowRight','ArrowLeft'].includes(e.key)){stop();show(angle+(e.key==='ArrowRight'?45:-45))}})
+if(frontOnly){
+ document.title='P9 · R5.3 · ไหล่หน้าตรง'
+ document.querySelector('h1').textContent='F3   /   P9   ไหล่หน้าตรง 0°'
+ document.querySelector('small').textContent='R5.3  ·  ผ่านแล้ว'
+ for(const key of ['prev','turn','next'])el(key).hidden=true
+}
+el('who').value='3'
+F3Wardrobe.ready.then(()=>{el('zoom').click()})
+</script></html>

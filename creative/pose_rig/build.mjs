@@ -33,7 +33,7 @@ const code=read('poses.js')
  .replace('// @extraMotions',()=>read('extra-motions.js'))
  .replace('// @zombieMotions',()=>read('zombie-motions.js'))
  .replace('// @profiles',()=>read('profiles.js'))
- .replace(' return {bones,profiles,resolveProfile,stairPresets,actions,zombieActions,bikeDefaults,sample,atTime,sampleZombie,atTimeZombie}',()=>draw+'\n return {bones,profiles,resolveProfile,stairPresets,actions,zombieActions,bikeDefaults,sample,atTime,sampleZombie,atTimeZombie,sequence,draw,ready,characters,zombieCharacters,castExpressions,drawCastRef,drawCastHead,drawZombieRef,drawZombieHead}')
+ .replace(' return {bones,profiles,resolveProfile,stairPresets,actions,zombieActions,bikeDefaults,sample,atTime,sampleZombie,atTimeZombie}',()=>draw+'\n return {bones,profiles,resolveProfile,stairPresets,actions,zombieActions,bikeDefaults,sample,atTime,sampleZombie,atTimeZombie,sequence,draw,ready,characters,zombieCharacters,castExpressions,drawCastRef,drawCastHead,drawZombieRef,drawZombieHead,drawZombieProfile}')
 if(!code.includes('function portrait(')||!code.includes('function draw(')||!code.includes('function createCastRenderer(')||!code.includes('function resolveProfile(')||!code.includes('function sampleLocomotion(')||!code.includes('function sampleExtraMotion(')||!code.includes('function sampleZombieMotion(')||!code.includes('function drawZombieRef('))throw Error('missing source')
 fs.writeFileSync('output/f3-rig.js',code)
 const font=fs.readFileSync('../phase_05/f3_v3/art/Thai.ttf').toString('base64')
@@ -60,7 +60,18 @@ fs.writeFileSync('output/F3_P4.html',p4+license)
 const sheets=[0,1,2,3,4,5,'z'].map(i=>fs.readFileSync('p5-'+i+'.webp').toString('base64'))
 const wardrobe=read('wardrobe.js').replace('/*OUTFITS*/',()=>read('outfits.json'))
  .replace('/*SPRITES*/',()=>JSON.stringify(sheets))
-fs.writeFileSync('output/f3-wardrobe.js',wardrobe)
+// Embed the reverse angles in the production library only. Standalone P5/P6
+// review pages below still ship just their original seven sheets.
+const portraits=Array.from({length:16},(_,i)=>fs.readFileSync('p9/heads-'+i+'.webp').toString('base64'))
+// Worry is the approved R3 front. Each additional expression uses three
+// sheets in the same 30-person order as the 45-degree keys.
+const front={}
+for(const face of ['shock','fear','anger','cry','smirk','happy','laugh','strain']){
+ front[face]=[0,1,2].map(i=>fs.readFileSync('p9/front/'+face+'-'+i+'.webp').toString('base64'))
+}
+fs.writeFileSync('output/f3-wardrobe.js',wardrobe
+ .replace('/*P9*/[]',()=>JSON.stringify(portraits))
+ .replace('/*FRONT*/{}',()=>JSON.stringify(front)))
 const review=read('p5.html')
  .replace('<script src="output/f3-rig.js"></script>',()=>'<script>'+code+'</script>')
  .replace('<script src="output/f3-wardrobe.js"></script>',()=>'<script>'+wardrobe+'</script>')
@@ -78,3 +89,16 @@ const p6=read('p6.html')
  .replace('/*P6*/',()=>read('p6.js'))
  .replace('../phase_05/f3_v3/art/Thai.ttf','data:font/ttf;base64,'+font)
 fs.writeFileSync('output/F3_P6.html',p6+license)
+
+// Unified P9 Scenes + G5 Compatibility bundle (f3-scenes.js).
+const scenesBundle=[
+ read('../../.agents/skills/wit-production/scripts/angle.js'),
+ read('p9/hands/hands.js'),
+ read('p9/motion/motion.js'),
+ read('p9/scenes/catalog.js'),
+ read('p9/scenes/actions.js'),
+ read('p9/scenes/drawing.js'),
+ read('p9/scenes/props.js'),
+ read('p9/scenes/stage.js')
+].join('\n')
+fs.writeFileSync('output/f3-scenes.js',scenesBundle)
