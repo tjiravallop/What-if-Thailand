@@ -206,6 +206,76 @@
    const {top,left,right}=m.props.chair
    chair(g,P,top,left,right)
   }
+  if(id==='typeDesk'&&!useMaster){
+   const ch=m.props&&m.props.chair
+   if(!front&&ch)chair(g,P,ch.top,ch.left,ch.right)
+   const drawDesk=()=>{
+    const tx0=92,tx1=258,dy=-258,dz=96
+    poly(g,'#8d6346',1.6,P(tx0,dy,-dz),P(tx1,dy,-dz),P(tx1,dy,dz),P(tx0,dy,dz))
+    poly(g,'#6b4932',1.4,P(tx0,dy,-dz),P(tx1,dy,-dz),P(tx1,dy+16,-dz),P(tx0,dy+16,-dz))
+    poly(g,'#6b4932',1.4,P(tx0,dy,dz),P(tx1,dy,dz),P(tx1,dy+16,dz),P(tx0,dy+16,dz))
+    for(const z of [-dz+12,dz-12])for(const x of [tx0+12,tx1-12])line(g,ink,5,P(x,dy+16,z),P(x,0,z))
+    poly(g,'#cfd8dc',1.3,P(112,dy-2,-44),P(164,dy-2,-44),P(164,dy-2,44),P(112,dy-2,44))
+    poly(g,'#24313f',1.5,P(164,dy-2,-44),P(194,dy-74,-44),P(194,dy-74,44),P(164,dy-2,44))
+    poly(g,'#72d6cf',0.8,P(168,dy-10,-36),P(189,dy-66,-36),P(189,dy-66,36),P(168,dy-10,36))
+   }
+   // +x is closest to camera when c>0 (0 deg front view), farthest when c<0 (180 deg rear)
+   if(c>.25&&front)drawDesk()
+   else if(c<=.25&&!front)drawDesk()
+  }
+  if((id==='knock'||id==='openDoor')&&!useMaster){
+   const open=id==='openDoor'?(a.doorOpen||0):0
+   const dx=148,hingeZ=-78,dw=156,dh=540
+   const swing=open*1.12
+   const xEnd=dx-Math.sin(swing)*dw,zEnd=hingeZ+Math.cos(swing)*dw
+   const drawDoor=(alpha=1)=>{
+    g.save();g.globalAlpha*=alpha
+    line(g,ink,8,P(dx,0,hingeZ),P(dx,-dh,hingeZ))
+    line(g,ink,8,P(dx,-dh,hingeZ),P(dx,-dh,hingeZ+dw))
+    line(g,ink,8,P(dx,-dh,hingeZ+dw),P(dx,0,hingeZ+dw))
+    poly(g,'#162231',1,P(dx,0,hingeZ),P(dx,-dh,hingeZ),P(dx,-dh,hingeZ+dw),P(dx,0,hingeZ+dw))
+    poly(g,'#a86d42',1.8,P(dx,0,hingeZ),P(dx,-dh,hingeZ),P(xEnd,-dh,zEnd),P(xEnd,0,zEnd))
+    const hx=dx-Math.sin(swing)*(dw-22),hz=hingeZ+Math.cos(swing)*(dw-22)
+    const hp=P(hx,-268,hz)
+    oval(g,hp[0],hp[1],6,6,sun,1.4)
+    g.restore()
+   }
+   if(id==='knock'){
+    if(!front)drawDoor(c>.45?.35:1)
+    if(front&&u>.22&&u<.78){
+     const beat=Math.sin((u-.22)/.56*Math.PI*6)
+     if(beat>.65){
+      const [kx,ky]=P(dx-6,-340,0)
+      g.save();g.strokeStyle=sun;g.lineWidth=3
+      for(const [ox,oy] of [[-18,-18],[0,-24],[-18,0]]){g.beginPath();g.moveTo(kx+ox,ky+oy);g.lineTo(kx+ox-12,ky+oy-8);g.stroke()}
+      g.restore()
+     }
+    }
+   }else{
+    if(!front)drawDoor(c>.45?.35:1)
+   }
+  }
+  if(id==='flashlight'&&front&&!useMaster){
+   const arm=p.arms[0],h=arm.hand
+   const reach=240,spread=72
+   // Project aim forward horizontally with subtle pitch from hand sweep
+   const pitch=0.14*(a.beam||0)
+   const dx=Math.abs(s)>.18?(s>0?1:-1)*Math.hypot(0.95*s,0.35):0.55*(a.beam>=0?1:-1)
+   const len=Math.hypot(dx,pitch)||1
+   const ux=dx/len,uy=pitch/len
+   const nx=-uy,ny=ux
+   const tx=h[0]+ux*22,ty=h[1]+uy*22
+   poly(g,'#2b3342',1.4,[h[0]-ux*8-nx*5,h[1]-uy*8-ny*5],[tx-nx*7,ty-ny*7],[tx+nx*7,ty+ny*7],[h[0]-ux*8+nx*5,h[1]-uy*8+ny*5])
+   oval(g,tx,ty,4,4,'#fff4b8',1)
+   const ex=tx+ux*reach,ey=ty+uy*reach
+   const grad=g.createLinearGradient(tx,ty,ex,ey)
+   grad.addColorStop(0,'rgba(255,238,150,0.48)')
+   grad.addColorStop(1,'rgba(255,238,150,0.0)')
+   g.save();g.fillStyle=grad;g.beginPath()
+   g.moveTo(tx-nx*6,ty-ny*6);g.lineTo(ex-nx*spread,ey-ny*spread)
+   g.lineTo(ex+nx*spread,ey+ny*spread);g.lineTo(tx+nx*6,ty+ny*6)
+   g.closePath();g.fill();g.restore()
+  }
   if(id==='vault'&&!front&&!useMaster){
    const {x,width,height}=m.props.vault
    for(const z of [-87,87])line(g,ink,9,P(x,-height,z),P(x,0,z))
