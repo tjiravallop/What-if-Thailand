@@ -240,8 +240,25 @@
   bts_interior:{label:'BTS Cabin Cool',tint:'rgba(14,48,58,0.14)',rimStrength:0.85,rimColor:'#14c2c4',palette:'night'},
   clean_neutral:{label:'Clean Neutral (No Rim)',tint:null,rimStrength:0.0,rimColor:'#14b5b2',palette:'day'}
  }
+ const colorPresetAliases={
+  NATURAL:'clean_neutral',
+  WARM:'street_rush_hour',
+  VIBRANT:{label:'Asset Factory Vibrant',tint:'rgba(255,224,160,0.06)',rimStrength:0.85,rimColor:'#14b5b2',palette:'day'},
+  DRAMA:'street_d7_chaos',
+  NIGHT:'bts_interior',
+  THRILLER:'bts_platform_asok'
+ }
+ function resolveColorPreset(preset){
+  if(!preset)return null
+  if(typeof preset!=='string')return preset
+  if(colorPresets[preset])return colorPresets[preset]
+  const up=preset.toUpperCase()
+  const mapped=colorPresetAliases[preset]||colorPresetAliases[up]
+  if(!mapped)return null
+  return typeof mapped==='string'?(colorPresets[mapped]||null):mapped
+ }
  function applyColorPreset(g,preset,w,h){
-  const spec=typeof preset==='string'?colorPresets[preset]:preset
+  const spec=resolveColorPreset(preset)
   if(!spec||!spec.tint)return
   g.save()
   g.fillStyle=spec.tint
@@ -263,5 +280,5 @@
   if(motionAliases[name]&&S.index[motionAliases[name]])return motionAliases[name]
   return null
  }
- Object.assign(S,{panel,page,bounds,silhouette,silhouettePalettes,colorPresets,applyColorPreset,motionAliases,resolveMotion})
+ Object.assign(S,{panel,page,bounds,silhouette,silhouettePalettes,colorPresets,colorPresetAliases,resolveColorPreset,applyColorPreset,motionAliases,resolveMotion})
 })(F3Scenes)

@@ -87,24 +87,31 @@ def load_episode(D):
 
 
 def resolve_shot_assets(D, q):
-    """Resolve background layers (T14-T48 / legacy / local), props, front, and hook JS."""
+    """Resolve background layers (T14-T48 / Asset Factory / legacy / local), props, front, and hook JS."""
     images = {}
     layer_specs = []
     asset_files = []
+    scene_meta = None
 
     bg = q.get('bg')
     if bg:
         env = resolve_env(bg) if isinstance(bg, str) else None
         if env:
+            scene_meta = env['meta']
+            if env.get('meta_file'):
+                asset_files.append(env['meta_file'])
             for idx, layer in enumerate(env['layers']):
                 key = f'bg_{bg}_{layer["role"]}_{idx}'
                 p = layer['abs_path']
                 images[key] = _encode_data_uri(p)
                 asset_files.append(p)
+                default_px = {'sky': 0.15, 'far': 0.35, 'mid': 0.65, 'near': 1.0}.get(layer['role'], 0.5)
+                factor = layer['pan_factor'] if 'pan_factor' in layer else layer.get('parallax', default_px)
                 layer_specs.append({
                     '_key': key,
                     'role': layer['role'],
-                    'parallax': layer.get('parallax', {'sky': 0.15, 'far': 0.35, 'mid': 0.65, 'near': 1.0}.get(layer['role'], 0.5)),
+                    'parallax': factor,
+                    'pan_factor': factor,
                 })
         else:
             p = picture(D, bg)
@@ -129,12 +136,26 @@ def resolve_shot_assets(D, q):
         hook_code = hp.read_text(encoding='utf-8')
         asset_files.append(hp)
 
-    return images, layer_specs, hook_code, asset_files
+    return images, layer_specs, hook_code, asset_files, scene_meta
 
 
 def _encode_data_uri(path):
     mime = mimetypes.guess_type(path)[0] or 'image/png'
     return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+
+
+def _scene_vis_payload(layer_specs, scene_meta):
+    meta_vis = None
+    if scene_meta:
+        meta_vis = {
+            k: scene_meta[k]
+            for k in ('color_preset', 'overscan_x_px', 'plate_size', 'canvas_target')
+            if k in scene_meta
+        }
+    return {
+        'layers': [{k: v for k, v in ls.items() if k != '_key'} for ls in layer_specs],
+        'scene_meta': meta_vis,
+    }
 
 
 def validate(D, ep, series, shots):
@@ -143,10 +164,16 @@ def validate(D, ep, series, shots):
     cat = json.loads((A / 'catalog.json').read_bytes() if A.exists() else catalog())
     valid_scene_shots = set(cat.get('sceneShots', []))
     valid_aliases = set(cat.get('motionAliases', {}).keys())
-    valid_presets = set(cat.get('colorPresets', []))
+    alias_presets = cat.get('colorPresetAliases', [])
+    valid_presets = set(cat.get('colorPresets', [])) | set(alias_presets.keys() if isinstance(alias_presets, dict) else alias_presets)
+    valid_presets_upper = {p.upper() for p in valid_presets}
+
+    def is_valid_preset(name):
+        return name in valid_presets or name.upper() in valid_presets_upper
+
     p9_legacy = set('idle look walk run sprint turn stop lookBack trip fall crawl rise stagger chase lunge'.split())
     if series.get('colorPreset'):
-        required(series['colorPreset'] in valid_presets, f'Unknown series colorPreset: {series["colorPreset"]}')
+        required(is_valid_preset(series['colorPreset']), f'Unknown series colorPreset: {series["colorPreset"]}')
 
     ids = set()
     f = 0
@@ -159,8 +186,10 @@ def validate(D, ep, series, shots):
         required(re.fullmatch('[A-Za-z0-9_-]+', k) and k not in ids and type(n) == int and n >= 2, k)
         ids.add(k)
         if q.get('colorPreset'):
-            required(q['colorPreset'] in valid_presets, f'{k}: unknown colorPreset {q["colorPreset"]}')
-        resolve_shot_assets(D, q)
+            required(is_valid_preset(q['colorPreset']), f'{k}: unknown colorPreset {q["colorPreset"]}')
+        _, _, _, _, scene_meta = resolve_shot_assets(D, q)
+        if scene_meta and scene_meta.get('color_preset'):
+            required(is_valid_preset(scene_meta['color_preset']), f'{k}: unknown scene color_preset {scene_meta["color_preset"]}')
         for a in q.get('actors', []):
             mname = a['motion']
             is_scene = a.get('rig') == 'scenes' or (a.get('rig') is None and (mname in valid_scene_shots or mname in valid_aliases))
@@ -219,7 +248,7 @@ def _render_worker(job):
         except (ValueError, sp.CalledProcessError, KeyError, json.JSONDecodeError):
             pass
 
-    images, layer_specs, hook_code, _ = resolve_shot_assets(D, q)
+    images, layer_specs, hook_code, _, scene_meta = resolve_shot_assets(D, q)
     chrome = os.getenv('CHROME') or shutil.which('chromium') or shutil.which('google-chrome')
     shot_contacts = []
     with tempfile.TemporaryDirectory(dir=O) as tmp:
@@ -230,7 +259,8 @@ def _render_worker(job):
             for lib in lib_paths:
                 page.add_script_tag(path=lib)
             page.evaluate(Path(stage_path).read_text(encoding='utf-8'), dict(
-                shot=q, images=images, layerSpecs=layer_specs, width=w, series=series, hookCode=hook_code
+                shot=q, images=images, layerSpecs=layer_specs, sceneMeta=scene_meta,
+                width=w, series=series, hookCode=hook_code
             ))
             cmd = [
                 'ffmpeg', '-v', 'error', '-framerate', '24', '-f', 'image2pipe', '-c:v', 'png', '-i', '-',
@@ -266,10 +296,11 @@ def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_ha
         offset += n
         if hi <= lo:
             continue
-        _, _, _, asset_files = resolve_shot_assets(D, q)
+        _, layer_specs, _, asset_files, scene_meta = resolve_shot_assets(D, q)
         vis = {k: q[k] for k in ('frames', 'actors', 'bg', 'front', 'props', 'zoom', 'focus', 'pan', 'colorPreset', 'rimStrength', 'rimColor', 'silhouettePalette', 'hook') if k in q}
+        scene_vis = _scene_vis_payload(layer_specs, scene_meta)
         digest = base_hash.copy()
-        digest.update(json.dumps([series_vis, vis, w, h_px, lo, hi], sort_keys=True).encode())
+        digest.update(json.dumps([series_vis, vis, scene_vis, w, h_px, lo, hi], sort_keys=True).encode())
         for af in asset_files:
             digest.update(af.read_bytes())
         jobs.append((str(D), str(O), str(stage_js), [str(x) for x in libs], q, series, w, h_px, lo, hi, digest.hexdigest()))
@@ -292,11 +323,24 @@ def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_ha
         for ev in shot_contacts:
             all_contacts.append({**ev, 'shot': sid, 'frame': base_off + ev['localFrame']})
 
-    write_atomic(O, 'contacts.json', json.dumps(all_contacts, indent=2))
+    is_full_range = (args.start == 0 and args.end == total)
+    if is_full_range:
+        write_atomic(O, 'contacts.json', json.dumps(all_contacts, indent=2))
+    else:
+        write_atomic(O, f'contacts-{args.start}-{args.end}.json', json.dumps(all_contacts, indent=2))
+        contacts_file = O / 'contacts.json'
+        if contacts_file.is_file():
+            existing = json.loads(contacts_file.read_text(encoding='utf-8'))
+            preserved = [ev for ev in existing if not (args.start <= ev.get('frame', -1) < args.end)]
+            merged = sorted(
+                preserved + all_contacts,
+                key=lambda ev: (ev.get('frame', 0), ev.get('shot', ''), ev.get('actor', ''), ev.get('fx', '')),
+            )
+            write_atomic(O, 'contacts.json', json.dumps(merged, indent=2))
     with tempfile.TemporaryDirectory(dir=O) as tmp:
         T = Path(tmp)
         (T / 'parts').write_text(''.join(f"file '../{c}'\n" for c in clips))
-        dest = movie_name(base_hash, series_vis, shots, D, args) if args.start == 0 and args.end == total else f'part-{args.start}-{args.end}.mp4'
+        dest = movie_name(base_hash, series_vis, shots, D, args) if is_full_range else f'part-{args.start}-{args.end}.mp4'
         sp.run(['ffmpeg', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', str(T / 'parts'), '-c', 'copy', str(T / dest)], check=True)
         verify(T / dest, args.end - args.start, w, h_px)
         (T / dest).replace(O / dest)
@@ -308,7 +352,8 @@ def movie_name(base_hash, series_vis, shots, D, args):
     key = base_hash.copy()
     key.update(json.dumps([series_vis, shots], sort_keys=True).encode())
     for q in shots:
-        _, _, _, files = resolve_shot_assets(D, q)
+        _, layer_specs, _, files, scene_meta = resolve_shot_assets(D, q)
+        key.update(json.dumps(_scene_vis_payload(layer_specs, scene_meta), sort_keys=True).encode())
         for af in files:
             key.update(af.read_bytes())
     return 'silent-' + key.hexdigest()[:16] + '.mp4'

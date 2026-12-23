@@ -1,4 +1,4 @@
-async ({shot, images, layerSpecs = [], width, series = {}, hookCode = null}) => {
+async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hookCode = null}) => {
   const W = series.width || 1080, H = series.height || 1920
   const canvas = document.createElement('canvas')
   canvas.width = width
@@ -14,8 +14,11 @@ async ({shot, images, layerSpecs = [], width, series = {}, hookCode = null}) => 
     pics[key] = img
   }
 
-  const presetId = shot.colorPreset || series.colorPreset || 'street_rush_hour'
-  const preset = (typeof F3Scenes !== 'undefined' && F3Scenes.colorPresets[presetId]) || {
+  const presetId = shot.colorPreset || series.colorPreset || (sceneMeta && sceneMeta.color_preset) || 'street_rush_hour'
+  const preset = (typeof F3Scenes !== 'undefined' && (
+    (F3Scenes.resolveColorPreset && F3Scenes.resolveColorPreset(presetId)) ||
+    F3Scenes.colorPresets[presetId]
+  )) || {
     tint: null, rimStrength: 1.0, rimColor: '#14b5b2', palette: 'dusk'
   }
   const rimStrength = shot.rimStrength ?? series.rimStrength ?? preset.rimStrength ?? 1.0
@@ -156,7 +159,7 @@ async ({shot, images, layerSpecs = [], width, series = {}, hookCode = null}) => 
     const midLayers = layerSpecs.filter(l => l.role === 'mid')
     const nearLayers = layerSpecs.filter(l => l.role === 'near')
 
-    for (const l of farLayers) drawLayerImg(pics[l._key], panVal * (l.parallax ?? 0.35))
+    for (const l of farLayers) drawLayerImg(pics[l._key], panVal * (l.pan_factor ?? l.parallax ?? 0.35))
     if (!layerSpecs.length && shot.bg && pics[shot.bg]) {
       const img = pics[shot.bg]
       ctx.drawImage(img, panVal, 0, img.width * H / img.height, H)
@@ -164,7 +167,7 @@ async ({shot, images, layerSpecs = [], width, series = {}, hookCode = null}) => 
     for (const p of propItems.filter(x => x.layer === 'far')) drawPropItem(p, panVal)
     for (const a of actors.filter(x => x.depthLayer === 'far')) renderActor(a, f, u, panVal, contacts)
 
-    for (const l of midLayers) drawLayerImg(pics[l._key], panVal * (l.parallax ?? 0.65))
+    for (const l of midLayers) drawLayerImg(pics[l._key], panVal * (l.pan_factor ?? l.parallax ?? 0.65))
     for (const p of propItems.filter(x => !x.layer || x.layer === 'mid')) drawPropItem(p, panVal)
     for (const a of actors.filter(x => x.depthLayer === 'mid')) renderActor(a, f, u, panVal, contacts)
 
@@ -172,7 +175,7 @@ async ({shot, images, layerSpecs = [], width, series = {}, hookCode = null}) => 
     for (const a of actors.filter(x => !x.depthLayer || x.depthLayer === 'hero')) renderActor(a, f, u, panVal, contacts)
 
     // 2. Near foreground PNG alpha layers (occlusion & parallax)
-    for (const l of nearLayers) drawLayerImg(pics[l._key], panVal * (l.parallax ?? 1.0))
+    for (const l of nearLayers) drawLayerImg(pics[l._key], panVal * (l.pan_factor ?? l.parallax ?? 1.0))
     for (const p of propItems.filter(x => x.layer === 'near')) drawPropItem(p, panVal)
     if (shot.front && pics[shot.front]) ctx.drawImage(pics[shot.front], 0, 0, W, H)
 

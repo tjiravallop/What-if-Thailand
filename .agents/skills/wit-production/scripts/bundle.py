@@ -30,7 +30,7 @@ def resolve_env(scene_id):
         p = scene_dir / layer['path']
         if p.is_file():
             layers.append({**layer, 'abs_path': p})
-    return {'meta': meta, 'layers': layers}
+    return {'meta': meta, 'meta_file': meta_file, 'layers': layers}
 
 
 def resolve_prop(prop_ref):
@@ -54,7 +54,8 @@ def catalog():
       motions:{...r.actions,...r.zombieActions},
       sceneShots:ctx.F3Scenes.shots.map(s=>s.id),
       motionAliases:ctx.F3Scenes.motionAliases,
-      colorPresets:Object.keys(ctx.F3Scenes.colorPresets)
+      colorPresets:Object.keys(ctx.F3Scenes.colorPresets),
+      colorPresetAliases:Object.keys(ctx.F3Scenes.colorPresetAliases||{})
     },null,2))"""
     return sp.check_output(['node', '-e', cmd], cwd=rig)
 
