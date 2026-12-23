@@ -309,9 +309,13 @@
    }
    if(id==='eatDrink'){
     const dr=a.drink||0
-    const rx=m.hip.x+74+(m.ear.x+86-(m.hip.x+74))*dr
-    const ry=m.hip.y-66+(m.ear.y+4-(m.hip.y-66))*dr
-    const rz=-38+(-22+38)*dr
+    // Keep hand forward of face/glasses at 45°/135°/225°/315° without lane*c pulling it onto the cheek
+    const offSide=abs(s)<.25?-26:0
+    const fwd=abs(s)<.25?74:98
+    const mouthY=abs(s)<.25?m.ear.y+34:m.ear.y+24
+    const rx=m.hip.x+72+(m.ear.x+fwd-(m.hip.x+72))*dr
+    const ry=m.hip.y-64+(mouthY-(m.hip.y-64))*dr
+    const rz=-32+(offSide+32)*dr
     pin(0,local(rx,ry,rz),1)
     pin(1,local(m.hip.x+24,m.hip.y-28,44),1)
    }

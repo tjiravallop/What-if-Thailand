@@ -362,15 +362,16 @@
   if(id==='eatDrink'&&!useMaster){
    const drawBottle=()=>{
     const dr=a.drink||0,h=p.arms[0].hand
-    const tilt=Math.abs(s)>.18?-(s>0?1:-1)*(0.08+dr*0.98):-0.18*dr
-    g.save();g.translate(h[0],h[1]);g.rotate(tilt)
-    // Lower bottle body held in palm, narrow shoulder & cap pointing toward mouth
-    box(g,-6,-12,12,26,3,'#8bd4ed',1.3)
-    box(g,-6,0,12,14,2,'#349ec6',0.8)
-    box(g,-5.5,-4,11,5,0,'#f4f7f9',0.6)
-    // Tapered neck & cap
-    poly(g,'#8bd4ed',1.2,[-6,-12],[-3,-20],[3,-20],[6,-12])
-    box(g,-3.5,-26,7,6,1.5,'#195a78',1.0)
+    const tiltAmt=0.06+dr*(0.16+0.68*Math.abs(s))
+    const tilt=Math.abs(s)>.18?-(s>0?1:-1)*tiltAmt:-0.10*dr
+    const ox=Math.abs(s)>.18?(s>0?1:-1)*dr*5:0
+    g.save();g.translate(h[0]+ox,h[1]+dr*2);g.rotate(tilt)
+    // Lower bottle body held in palm, narrow shoulder & cap pointing toward lips
+    box(g,-5.5,-8,11,22,3,'#8bd4ed',1.3)
+    box(g,-5.5,3,11,11,2,'#349ec6',0.8)
+    box(g,-5,-1,10,4.5,0,'#f4f7f9',0.6)
+    poly(g,'#8bd4ed',1.2,[-5.5,-8],[-3,-15],[3,-15],[5.5,-8])
+    box(g,-3.2,-21,6.4,6,1.5,'#195a78',1.0)
     g.restore()
    }
    if(c<-.45&&!front)drawBottle()
