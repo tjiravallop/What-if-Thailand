@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · F3 Asset Factory** รวม 02 @ 8d5159e [Batch 01](creative/environments/f3_reference/batch_01.csv) FAR 24 / MID 2 / NEAR 4 รอเชื่อม R4 ก่อนผลิต · R4 ผ่านด้านสไตล์ ตรงโจทย์ 6/12 · Props R1 ตรงโจทย์ 0/18 · 05 @ 9926dd5 benchmark-props-r2 ผ่าน offline plan รอเจมส์รัน SEDAN 6 ภาพบน VM ข้าม RACK เพราะขาดภาพอ้างอิง พัก NEAR ส่ง props_r2.zip ให้ 00 ตรวจ
+**00 ต้น · F3 Asset Factory** [Batch 01](creative/environments/f3_reference/batch_01.csv) FAR 72/72 ภาพ QC 71 ผ่าน 1 เตือน · คัดเบื้องต้น 9 ฉาก ปรับ 12 พัก 3 (ทางเข้า BTS ประตูโรงงาน ช่องจ่ายยา) · Props R2 รถมุมสูง 6 ภาพ พัก RACK/MID/NEAR · Color 18/18 ผ่าน QC เทคนิค เจมส์ให้เดินหน้า Batch 02 ตามแผน 00 ใช้ NATURAL เป็นหลัก · 02 จัด batch_02.csv เฉพาะ FAR ที่ขาด EP002–003 สูงสุด 12 ฉาก · 05 เชื่อม color_preset รายแถวกับ production-batch โดยคง Batch 01 เดิม · รอตรวจคิว offline ก่อนเจมส์รัน VM
 
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
 
