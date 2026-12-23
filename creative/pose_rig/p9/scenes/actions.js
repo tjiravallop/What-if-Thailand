@@ -386,15 +386,23 @@
     -1272*seg(t,3.02,4.06)-1152*seg(t,4.06,5.28)-1272*seg(t,8.1,9)
   return a
  }
- function sample(id,u,pair){
+ function sample(id,u,pair,opts={}){
   const shot=S.index[id]
   if(!shot||!Number.isFinite(u))throw Error('Unknown scene or invalid time')
+  if(typeof pair==='object'&&pair!==null){opts=pair;pair=opts.pair}
   pair=pair||shot.pair
   if(bind(pair).zombie!==(shot.group===12))throw Error('Wrong actor type for '+id)
   u=clamp(u)
-  const cast=shot.group===13?duo(id,pair,u):shot.group===15?travel(id,pair,u):
+  let cast=shot.group===13?duo(id,pair,u):shot.group===15?travel(id,pair,u):
    [id==='escape'?escape(pair,u):solo(id,pair,u)]
-  return {shot,cast,u,pan:cast[0].pan||0}
+  if(opts.pair2&&cast[1]){
+   const second=cast[1],r2=bind(opts.pair2),m2=r2.sample(second.key,second.t??u)
+   cast[1]={...second,rig:r2,m:m2}
+  }
+  if(opts.face&&cast[0]&&!cast[0].rig.zombie)cast[0].face=opts.face
+  if(opts.addons&&cast[0])cast[0].addons=opts.addons
+  if(opts.fallbackSide!==undefined)for(const a of cast)a.fallbackSide=opts.fallbackSide
+  return {shot,cast,u,pan:cast[0].pan||0,addons:opts.addons||null}
  }
  S.index=Object.fromEntries(S.shots.map(s=>[s.id,s]))
  S.sample=sample

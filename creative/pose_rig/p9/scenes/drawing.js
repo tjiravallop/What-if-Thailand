@@ -333,16 +333,60 @@
    if(max(foot.heel.y,foot.toe.y)>-20)oval(g,l.foot[0]+origin[0]+5*scene.s,l.foot[1]+origin[1]-foot.ankle.y*.5,16,3,'#231c3340')
   }
  }
- function body(g,scene,v){
+ function drawAddons(g,scene,v){
+  const {a,p}=v,list=a.addons
+  if(!list||!list.length)return
+  const w=p.limbWidth||1,u=scene.u||0
+  for(const item of list){
+   const spec=typeof item==='string'?{type:item}:item
+   const t=spec.type
+   if(t==='phone'){
+    const arm=p.arms[spec.hand??0]
+    const ang=atan2(arm.hand[0]-arm.elbow[0],arm.elbow[1]-arm.hand[1])
+    phone(g,arm.hand[0],arm.hand[1]-6*w,ang,w*.85)
+   }else if(t==='radio'){
+    const arm=p.arms[spec.hand??0]
+    g.save();g.translate(arm.hand[0],arm.hand[1]);g.scale(w,w)
+    box(g,-5,-15,10,19,2,'#212536',1.2)
+    line(g,ink,2.2,[2,-15],[2,-26])
+    box(g,-3,-11,6,6,1,'#49989a')
+    oval(g,0,-2,1.5,1.5,'#ff8c3a')
+    g.restore()
+   }else if(t==='bandage'){
+    const arm=p.arms[spec.hand??0]
+    const cx=(arm.elbow[0]+arm.hand[0])*.5,cy=(arm.elbow[1]+arm.hand[1])*.5
+    const ang=atan2(arm.hand[0]-arm.elbow[0],arm.elbow[1]-arm.hand[1])
+    g.save();g.translate(cx,cy);g.rotate(ang);g.scale(w,w)
+    box(g,-7,-11,14,22,2,'#f7efd8',1.1)
+    line(g,'#d5c5a3',1.3,[-6,-4],[6,0],[-6,5],[6,8])
+    g.restore()
+   }else if(t==='glasses'){
+    const ang=((v.angle%360)+360)%360
+    if(ang<=120||ang>=240){
+     const fx=p.face[0]+sin(ang*rad)*5*w,fy=p.face[1]-5*w
+     g.save();g.translate(fx,fy);g.scale(w,w)
+     box(g,-9,-3,7,5,1,'#182230',1);box(g,2,-3,7,5,1,'#182230',1)
+     line(g,ink,1.2,[-2,-1],[2,-1])
+     g.restore()
+    }
+   }else if(t==='beacon'){
+    const pulse=.4+.6*abs(sin(u*PI*6))
+    g.save();g.globalAlpha*=pulse
+    oval(g,p.face[0],p.face[1]-36*w,28*w,28*w,spec.color||'#ff4c38')
+    g.restore()
+   }
+  }
+ }
+ function body(g,scene,v,opts={}){
   const {a,p,origin,angle,useMaster}=v,{id}=scene
   g.save();g.translate(origin[0],origin[1])
   if(id==='drive'){
    g.beginPath();g.rect(-300,-450,600,364);g.clip()
   }
   if(useMaster){
-   a.rig.draw(g,a.m,a.face,{x:0,y:0,flip:angle===270,scale:.5,shadow:false,props:id!=='board'&&id!=='exit'})
+   a.rig.draw(g,a.m,a.face,{x:0,y:0,flip:angle===270,scale:.5,shadow:false,props:id!=='board'&&id!=='exit',rim:opts.rim??true,rimStrength:opts.rimStrength??1,rimColor:opts.rimColor||'#14b5b2'})
   }else{
-   P9.drawPart(g,{face:a.face},p,'motion')
+   P9.drawPart(g,{face:a.face,fallbackSide:a.fallbackSide},p,'motion')
    // Bring the wrist in front of the near cheek when touching the face.
    if(['call','head','sob','cover','scroll','bat'].includes(id)&&scene.u>.15&&!(id==='bat'&&scene.c<0)){
     const skin=p.z?'#c2aa65':p.m.profileSpec.id==='R02'?'#ffb461':'#fca04b'
@@ -353,16 +397,17 @@
     }
    }
   }
+  drawAddons(g,scene,v)
   g.restore()
  }
- function action(g,frame,view){
+ function action(g,frame,view,opts={}){
   const scene=project(frame,view)
   g.save();g.lineJoin=g.lineCap='round'
   for(const v of scene.list)shadow(g,scene,v)
   S.props(g,scene,false)
   const order=[...scene.list].sort((a,b)=>a.depth-b.depth)
   if(scene.id==='carry'||scene.id==='pillion')order.sort((a,b)=>(scene.profile?-1:scene.c)*(a.a.x-b.a.x))
-  for(const v of order)body(g,scene,v)
+  for(const v of order)body(g,scene,v,opts)
   S.props(g,scene,true)
   g.restore()
   return scene

@@ -142,7 +142,7 @@ function getRimBuffers(w,h){
 }
 
 function createCastRenderer(ctx,m,opts,helpers){
- const {charId,variant='A',expression='auto',helmet=true,infectedCast=false}=opts
+ const {charId,variant='A',expression='auto',helmet=true,infectedCast=false,rimColor='#14c2c4',rimStrength=1}=opts
  const wardrobe=opts.wardrobe
  const spec=wardrobe?.spec||characters[charId]
  if(!spec||charId==='hero')return null
@@ -437,7 +437,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  // Renders strictly outside the whole assembled character's back (-X) silhouette,
  // leaving ZERO cyan lines slicing across chests, shoulders, sleeves, or folded knees!
  function drawRim(subset='all'){
-  if(!bAtlas?.naturalWidth)return
+  if(!bAtlas?.naturalWidth||rimStrength<=0)return
   const pts=[m.hip,m.neck,m.ear]
   for(const i of [0,1]){
    const l=m.leg[i],a=m.arm[i]
@@ -477,7 +477,7 @@ function createCastRenderer(ctx,m,opts,helpers){
   const sy=-0.5*(ph/bh)
   og.drawImage(sil,sx,sy)
   og.globalCompositeOperation='source-in'
-  og.fillStyle='#14c2c4'
+  og.fillStyle=rimColor||'#14c2c4'
   og.fillRect(0,0,pw,ph)
   // Subtract unshifted body + head so rim NEVER enters interior limbs or doubles up on approved head rim!
   og.globalCompositeOperation='destination-out'
@@ -490,8 +490,11 @@ function createCastRenderer(ctx,m,opts,helpers){
   og.restore()
   og.globalCompositeOperation='source-over'
 
+  ctx.save()
+  ctx.globalAlpha*=Math.min(1,Math.max(0,rimStrength))
   ctx.imageSmoothingQuality='high'
   ctx.drawImage(out,x0,y0,bw,bh)
+  ctx.restore()
  }
 
  return {

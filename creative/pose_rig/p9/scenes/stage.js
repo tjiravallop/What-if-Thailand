@@ -232,5 +232,36 @@
   g.drawImage(silCanvas,x-cx,y-cy)
   g.restore()
  }
- Object.assign(S,{panel,page,bounds,silhouette,silhouettePalettes})
+ const colorPresets={
+  street_d7_chaos:{label:'D7 Chaos Dusk',tint:'rgba(18,40,48,0.14)',rimStrength:0.75,rimColor:'#14b5b2',palette:'dusk'},
+  street_rush_hour:{label:'Rush Hour Warm',tint:'rgba(255,214,150,0.08)',rimStrength:1.0,rimColor:'#14b5b2',palette:'dusk'},
+  office_d1:{label:'Office Interior',tint:'rgba(22,38,54,0.10)',rimStrength:0.55,rimColor:'#3bdaca',palette:'day'},
+  bts_platform_asok:{label:'Asok Twilight',tint:'rgba(25,58,76,0.16)',rimStrength:1.0,rimColor:'#14b5b2',palette:'day'},
+  bts_interior:{label:'BTS Cabin Cool',tint:'rgba(14,48,58,0.14)',rimStrength:0.85,rimColor:'#14c2c4',palette:'night'},
+  clean_neutral:{label:'Clean Neutral (No Rim)',tint:null,rimStrength:0.0,rimColor:'#14b5b2',palette:'day'}
+ }
+ function applyColorPreset(g,preset,w,h){
+  const spec=typeof preset==='string'?colorPresets[preset]:preset
+  if(!spec||!spec.tint)return
+  g.save()
+  g.fillStyle=spec.tint
+  g.fillRect(0,0,w,h)
+  g.restore()
+ }
+ // G5 & P9-R8 -> P9 F3Scenes compatibility adapter (zero duplicate motions).
+ const motionAliases={
+  idle:'freeze',look:'whip',run:'flee',sprint:'flee',turn:'whip',
+  lookBack:'glance',trip:'dodge',fall:'kneel',rise:'riseFront',stagger:'lurch',lunge:'bite',
+  idleBreath:'freeze',runPanic:'flee',hurtStagger:'flinch',waveCall:'wave',
+  pushForce:'push',zIdleHunch:'drag',zWalkDrag:'drag',zWalkLurch:'lurch',zIdleTwitch:'twitch',
+  zAlertTurn:'alert',zWalkReach:'chase',zBiteLunge:'bite',zRunChase:'chase',zRunStagger:'lurch',
+  zCrowdPush:'chase',zDeathForward:'kneel',zCrawlDrag:'zCrawl',zRiseUnnatural:'riseFront',
+  bellyCrawl:'crawl',getUp:'riseFront',koCollapse:'kneel',brake:'stop'
+ }
+ function resolveMotion(name){
+  if(S.index[name])return name
+  if(motionAliases[name]&&S.index[motionAliases[name]])return motionAliases[name]
+  return null
+ }
+ Object.assign(S,{panel,page,bounds,silhouette,silhouettePalettes,colorPresets,applyColorPreset,motionAliases,resolveMotion})
 })(F3Scenes)

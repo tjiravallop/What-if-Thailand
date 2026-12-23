@@ -51,6 +51,7 @@ sha256sum "$Z"
 
 ## ประวัติรุ่น
 
+- 1.4.0 — ผนวกรวม P9 + G5 เป็นระบบเดียว (`f3-scenes.js`, `unified_demo.json`): โหลด T14–T48 และ `props_library` แบบ On-demand, Shot Templates + JS Hook, Multi-series Config, 6 Color Presets + คุม `rimStrength`, Silhouette 2 โหมด, Incremental SHA-256 Cache, `--workers` ขนาน, auto `contacts.json` และ BT.709
 - 1.3.0-rc3 — [สีหน้าตรง R4](references/p9.md) ผ่านแล้ว เพิ่ม 8 อารมณ์ต่อหัวคน 90 รหัส รวมกับ worry เดิมเป็น 810 แบบ พร้อมตัวเทียบมุมเฉียงและส่งออก PNG
 - 1.3.0-rc2 — [หัว P9 R3](references/p9.md) รอรีวิว เพิ่มภาพ 4 มุมต่อรหัสสำหรับหัว 120 รหัส รวม 480 ภาพ เพิ่มโหมดซูมหัวและ PDF เทียบต้นฉบับ คงท่าวิ่ง R2 และชุดเดิม
 - 1.3.0-rc1 — ภาพ P9 R2 รอรีวิว วาดหน้า ผม ชุด แขน ขา มือ และรองเท้าใหม่ แยกหัวและชุดในตัวตรวจ เพิ่มเช็กขอบชิ้นส่วนและ pivot ดู [วิธีตรวจและแก้รายตัว](references/p9.md)

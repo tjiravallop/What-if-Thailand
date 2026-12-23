@@ -89,3 +89,16 @@ const p6=read('p6.html')
  .replace('/*P6*/',()=>read('p6.js'))
  .replace('../phase_05/f3_v3/art/Thai.ttf','data:font/ttf;base64,'+font)
 fs.writeFileSync('output/F3_P6.html',p6+license)
+
+// Unified P9 Scenes + G5 Compatibility bundle (f3-scenes.js).
+const scenesBundle=[
+ read('../../.agents/skills/wit-production/scripts/angle.js'),
+ read('p9/hands/hands.js'),
+ read('p9/motion/motion.js'),
+ read('p9/scenes/catalog.js'),
+ read('p9/scenes/actions.js'),
+ read('p9/scenes/drawing.js'),
+ read('p9/scenes/props.js'),
+ read('p9/scenes/stage.js')
+].join('\n')
+fs.writeFileSync('output/f3-scenes.js',scenesBundle)

@@ -394,7 +394,10 @@ globalThis.P9=(()=>{
     if(facing>=straight)return F3Wardrobe.portrait(c,id,0)
     if(facing>Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,45)
    }
-   if(z)return F3Wardrobe.infectedProfile(c,Number(id.slice(1)))
+   if(z){
+    if(a.fallbackSide!==false)return F3Wardrobe.portrait(c,id,45)
+    return F3Wardrobe.infectedProfile(c,Number(id.slice(1)))
+   }
    c.translate(2,-5.3)
    c.scale(60/54,60/54)
    F3Wardrobe.sheetHead(c,id,a.face||'worry')

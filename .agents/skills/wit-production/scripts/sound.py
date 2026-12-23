@@ -1,56 +1,85 @@
-"""48 kHz stereo timeline. Speech is never truncated to make it fit."""
+"""48 kHz stereo timeline. Supports VO, guide music, auto contacts.json SFX, and censor beeps."""
 import subprocess as sp
 import numpy as np
 from scipy.io.wavfile import write
-from scipy.ndimage import gaussian_filter1d,maximum_filter1d
-R=48000
+from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+
+R = 48000
+
+
 def decode(f):
-    return np.frombuffer(sp.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-i',f,'-vn','-ac','2','-ar','48000','-f','f32le','-']),'<f4').reshape(-1,2)
+    return np.frombuffer(
+        sp.check_output(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', f, '-vn', '-ac', '2', '-ar', '48000', '-f', 'f32le', '-']),
+        '<f4',
+    ).reshape(-1, 2)
+
+
 def cue(duration):
     # Original short suspense motif for a silent storyboard.
-    x=np.arange(duration)/R
-    a=np.zeros((duration,2))
-    for j,t in enumerate(np.arange(0,duration/R,.375)):
-        pos=round(t*R)
-        u=x[:min(R,duration-pos)]
-        f=[146.83,220,293.66,311.13,146.83,196,261.63,220][j%8]
-        pluck=sum(np.sin(2*np.pi*f*k*u)*np.exp(-(5+k)*u)/k for k in (1,2,3))
-        if j%4==0:pluck+=np.sin(2*np.pi*73.415*u)*np.exp(-3*u)
-        a[pos:pos+len(u)]+=.07*pluck[:,None]*([1,.8] if j%2 else [.8,1])
-    a*=np.clip((duration/R-x)*4,0,1)[:,None]
+    x = np.arange(duration) / R
+    a = np.zeros((duration, 2))
+    for j, t in enumerate(np.arange(0, duration / R, .375)):
+        pos = round(t * R)
+        u = x[:min(R, duration - pos)]
+        f = [146.83, 220, 293.66, 311.13, 146.83, 196, 261.63, 220][j % 8]
+        pluck = sum(np.sin(2 * np.pi * f * k * u) * np.exp(-(5 + k) * u) / k for k in (1, 2, 3))
+        if j % 4 == 0:
+            pluck += np.sin(2 * np.pi * 73.415 * u) * np.exp(-3 * u)
+        a[pos:pos + len(u)] += .07 * pluck[:, None] * ([1, .8] if j % 2 else [.8, 1])
+    a *= np.clip((duration / R - x) * 4, 0, 1)[:, None]
     return a
-def assemble(root,ep,local,dest,total,draft=False):
-    voice=np.zeros((total*2000,2),'f')
-    bed=np.zeros_like(voice)
-    f=0
+
+
+def assemble(root, ep, local, dest, total, draft=False, contacts=None):
+    from effects import effect
+    voice = np.zeros((total * 2000, 2), 'f')
+    bed = np.zeros_like(voice)
+    f = 0
     for q in ep['shots']:
         if q.get('text') and not draft:
-            name=q.get('audio','voice/'+q['id']+'.wav')
-            a=decode(local(name))
-            offset=q.get('delay',0)
-            if type(offset)!=int or offset<0 or len(a)+offset*2000>q['frames']*2000:
+            name = q.get('audio', 'voice/' + q['id'] + '.wav')
+            a = decode(local(name))
+            offset = q.get('delay', 0)
+            if type(offset) != int or offset < 0 or len(a) + offset * 2000 > q['frames'] * 2000:
                 raise ValueError(f"{name} duration {len(a)/R:.3f}s plus delay exceeds shot")
-            start=(f+offset)*2000
-            voice[start:start+len(a)]+=a*q.get('gain',1)
-        f+=q['frames']
-    if ep.get('guide_music'):bed+=cue(len(bed))
-    for tr in ep.get('tracks',[]):
-        start=tr['at']*2000
+            start = (f + offset) * 2000
+            voice[start:start + len(a)] += a * q.get('gain', 1)
+        f += q['frames']
+    if ep.get('guide_music'):
+        bed += cue(len(bed))
+    manual_at = [tr['at'] for tr in ep.get('tracks', []) if 'at' in tr]
+    for tr in ep.get('tracks', []):
+        start = tr['at'] * 2000
         if 'beep' in tr:
-            x=np.arange(tr['beep']*2000)/R
-            a=(.16*np.sin(2*np.pi*1010*x)*np.clip(np.minimum(x,x[-1]-x)*180,0,1))[:,None]
-            target=voice
-            if np.max(np.abs(voice[start:start+len(a)]))>.02:
-                print('Check speech under censor tone',tr['at'])
+            x = np.arange(tr['beep'] * 2000) / R
+            a = (.16 * np.sin(2 * np.pi * 1010 * x) * np.clip(np.minimum(x, x[-1] - x) * 180, 0, 1))[:, None]
+            target = voice
+            if np.max(np.abs(voice[start:start + len(a)])) > .02:
+                print('Check speech under censor tone', tr['at'])
         else:
-            from effects import effect
-            a=effect(tr['fx']) if 'fx' in tr else decode(local(tr['file']))
-            target=bed
-        if start+len(a)>len(target):raise ValueError(f'Audio outside episode {tr}')
-        target[start:start+len(a)]+=a*tr.get('gain',1)
-    rms=np.sqrt(np.mean(voice.reshape(-1,80,2)**2,axis=(1,2)))
-    duck=gaussian_filter1d(maximum_filter1d(np.clip(rms/.05,0,1),131),46)
-    mix=voice+bed*(1-.55*np.repeat(duck,80)[:,None])
-    peak=np.max(np.abs(mix))
-    if not np.isfinite(peak) or peak==0:raise ValueError('No usable audio')
-    write(dest,R,(mix*(32767*min(1,.86/peak))).astype('<i2'))
+            a = effect(tr['file'] if 'file' in tr and tr['file'] in ('step', 'impact', 'rush', 'pulse', 'ping', 'siren') else tr['fx']) if 'fx' in tr else decode(local(tr['file']))
+            target = bed
+        if start + len(a) > len(target):
+            raise ValueError(f'Audio outside episode {tr}')
+        target[start:start + len(a)] += a * tr.get('gain', 1)
+    # Optional auto-contacts SFX from contacts.json (footsteps / impacts)
+    if contacts and ep.get('auto_contacts', True):
+        for ev in contacts:
+            at = ev.get('frame', -1)
+            fx = ev.get('fx', 'step')
+            if not (0 <= at < total) or fx not in ('step', 'impact', 'rush', 'pulse', 'ping'):
+                continue
+            if any(abs(m - at) < 4 for m in manual_at):
+                continue
+            a = effect(fx)
+            start = at * 2000
+            end = min(len(bed), start + len(a))
+            if end > start:
+                bed[start:end] += a[:end - start] * ev.get('gain', 0.45)
+    rms = np.sqrt(np.mean(voice.reshape(-1, 80, 2) ** 2, axis=(1, 2)))
+    duck = gaussian_filter1d(maximum_filter1d(np.clip(rms / .05, 0, 1), 131), 46)
+    mix = voice + bed * (1 - .55 * np.repeat(duck, 80)[:, None])
+    peak = np.max(np.abs(mix))
+    if not np.isfinite(peak) or peak == 0:
+        raise ValueError('No usable audio')
+    write(dest, R, (mix * (32767 * min(1, .86 / peak))).astype('<i2'))

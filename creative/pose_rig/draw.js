@@ -4,8 +4,8 @@
 const atlas=typeof Image==='undefined'?null:new Image()
 if(atlas)atlas.src='data:image/png;base64,@atlas'
 const ready=Promise.all([atlas?atlas.decode():Promise.resolve(),castReady])
-function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all',character='hero',variant='A',expression='auto',wardrobe=null,handRenderer=null}={}){
- const black='#111323',paper='#fff0c3',rim='#14b5b2',gold='#ffa33e',warm='#fa571c'
+function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true,helmet=true,layer='all',character='hero',variant='A',expression='auto',wardrobe=null,handRenderer=null,rim:useRim=true,rimStrength=1,rimColor='#14b5b2'}={}){
+ const black='#111323',paper='#fff0c3',rim=(useRim&&rimStrength>0)?rimColor:'transparent',gold='#ffa33e',warm='#fa571c'
  const {sin,cos,atan2,PI,hypot}=Math
  function enter(x=0,y=0,a=0,k=1,h=k){c.save();c.translate(x,y);c.rotate(a);c.scale(k,h)}
  function exit(){c.restore()}
@@ -690,13 +690,14 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
    if(m.hip.y>-140&&(m.shock||m.fall))ellipse('#1225302b',m.hip.x,1,159*(P?P.bones.collar/163:1),6)
   }
  }
+ const effectiveRim=useRim?rimStrength:0
  const isZCast=typeof character==='string'&&/^Z0[1-5]$/.test(character)
  const skin=wardrobe
-  ?createCastRenderer(c,m,{charId:wardrobe.id,wardrobe,infectedCast:wardrobe.zombie,helmet:false},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step,handRenderer})
+  ?createCastRenderer(c,m,{charId:wardrobe.id,wardrobe,infectedCast:wardrobe.zombie,helmet:false,rimColor,rimStrength:effectiveRim},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step,handRenderer})
   :isZCast
-  ?createCastRenderer(c,m,{charId:character.slice(1),variant:'A',expression:'neutral',helmet:false,infectedCast:true},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step,handRenderer})
+  ?createCastRenderer(c,m,{charId:character.slice(1),variant:'A',expression:'neutral',helmet:false,infectedCast:true,rimColor,rimStrength:effectiveRim},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step,handRenderer})
   :(character&&character!=='hero'&&character!=='zbase'&&(!m.infected||P?.id==='R08')
-   ?createCastRenderer(c,m,{charId:character,variant,expression,helmet},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step,handRenderer})
+   ?createCastRenderer(c,m,{charId:character,variant,expression,helmet,rimColor,rimStrength:effectiveRim},{black,paper,rim,enter,exit,p,b,grad,ellipse,line,from,fingers,step,handRenderer})
    :null)
  const drawLeg=skin?skin.leg:leg
  const drawArm=skin?skin.arm:arm
