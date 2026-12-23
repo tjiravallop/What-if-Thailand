@@ -20,6 +20,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+import color_benchmark as cb
 import lora as L
 from common import COMFY, HOME, LOCK, ROOT, WEIGHTS, atomic, digest, lock, require, save, sha, weight
 
@@ -35,6 +36,7 @@ FIELDS = [
     "height",
     "variants",
 ]
+FIELDS_WITH_COLOR = FIELDS + ["color_preset"]
 SIZES = {"SKY": (2400, 1920), "FAR": (1600, 1920), "NEAR": (1600, 1920), "MID": (1600, 1920)}
 DEFAULT_CSV = ROOT / "creative/environments/f3_reference/batch_01.csv"
 ZIP_MAX_BYTES = 30 * 1024 * 1024
@@ -72,8 +74,15 @@ def prod_seed(asset_id, slot):
     return int(digest([asset_id, "prod_r4", int(slot)])[:12], 16)
 
 
-def plan_batch(csv_path, lora_name, lora_sha, categories=("FAR",), seeds=3):
-    """Validate CSV schema & references, then build deterministic Preset R4 jobs."""
+def plan_batch(
+    csv_path,
+    lora_name,
+    lora_sha,
+    categories=("FAR",),
+    seeds=3,
+    color_presets_path=cb.DEFAULT_COLOR_PRESETS,
+):
+    """Validate CSV schema & references, then build deterministic Preset R4 (or Color Preset) jobs."""
     csv_path = Path(csv_path)
     if not csv_path.is_absolute():
         csv_path = (ROOT / csv_path).resolve()
@@ -98,9 +107,18 @@ def plan_batch(csv_path, lora_name, lora_sha, categories=("FAR",), seeds=3):
 
     with csv_path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        require(reader.fieldnames == FIELDS, f"Invalid CSV header: {reader.fieldnames}")
+        require(
+            reader.fieldnames in (FIELDS, FIELDS_WITH_COLOR),
+            f"Invalid CSV header: {reader.fieldnames}",
+        )
+        has_color = reader.fieldnames == FIELDS_WITH_COLOR
         raw_rows = list(reader)
     require(0 < len(raw_rows) <= 100, f"Expected 1..100 rows in CSV, got {len(raw_rows)}")
+
+    color_presets_map = {}
+    color_presets_sha = None
+    if has_color:
+        _, color_presets_map, color_presets_sha = cb.load_color_presets(color_presets_path)
 
     seen_ids = set()
     seen_sigs = set()
@@ -134,6 +152,15 @@ def plan_batch(csv_path, lora_name, lora_sha, categories=("FAR",), seeds=3):
             f"Invalid dimensions or variants for {aid}",
         )
 
+        color_name = None
+        if has_color:
+            color_name = row["color_preset"].strip().upper()
+            require(
+                color_name in color_presets_map,
+                f"Unknown color_preset '{color_name}' for {aid}; expected one of {sorted(color_presets_map)}",
+            )
+            row["color_preset"] = color_name
+
         ref_rel = row["reference"]
         ref_p = Path(ref_rel)
         require(not ref_p.is_absolute() and ".." not in ref_p.parts, "Relative reference required: " + ref_rel)
@@ -149,7 +176,10 @@ def plan_batch(csv_path, lora_name, lora_sha, categories=("FAR",), seeds=3):
                 "Reference not cleared or hash mismatch in references.csv: " + ref_rel,
             )
 
-        sig = digest([cat, row["camera"].casefold(), row["description"].casefold(), ref_sha])
+        sig_parts = [cat, row["camera"].casefold(), row["description"].casefold(), ref_sha]
+        if color_name is not None:
+            sig_parts.append(color_name)
+        sig = digest(sig_parts)
         require(sig not in seen_sigs, "Duplicate brief signature: " + aid)
         seen_sigs.add(sig)
 
@@ -173,32 +203,68 @@ def plan_batch(csv_path, lora_name, lora_sha, categories=("FAR",), seeds=3):
         }
         for slot in range(1, int(seeds) + 1):
             seed = prod_seed(aid, slot)
-            # Locked Background Preset R4: SDXL + f3signal LoRA 0.8 + R3 Positive Style + CN OFF + IP OFF
-            g = L.graph_r2(
-                row,
-                preset,
-                seed,
-                lora_name=lora_name,
-                lora_weight=L.R3_LORA_WEIGHT,
-                layout=None,
-                style_prompt=L.R3_POSITIVE_STYLE,
-                controlnet_strength=None,
-            )
-            spec = {
-                "row": dict(row),
-                "sources": sources,
-                "method": "sdxl_r4",
-                "variant": slot - 1,
-                "version": 1,
-                "seed": seed,
-                "seed_slot": slot,
-                "lora_name": lora_name,
-                "lora_sha256": lora_sha,
-                "lora_weight": L.R3_LORA_WEIGHT,
-                "graph": g,
-                "models": LOCK,
-                "workflow": "F3-R4-PROD",
-            }
+            if color_name is not None:
+                cpreset = color_presets_map[color_name]
+                pos_text, neg_text, clean_subj = cb.compose_color_prompts(row, preset, cpreset)
+                g = L.graph_r2(
+                    row,
+                    preset,
+                    seed,
+                    lora_name=lora_name,
+                    lora_weight=L.R3_LORA_WEIGHT,
+                    layout=None,
+                    style_prompt=cb.COLOR_NEUTRAL_STYLE,
+                    controlnet_strength=None,
+                )
+                clips = [n for n in g.values() if n["class_type"] == "CLIPTextEncode"]
+                clips[0]["inputs"]["text"] = pos_text
+                clips[1]["inputs"]["text"] = neg_text
+                spec = {
+                    "row": dict(row),
+                    "sources": sources,
+                    "method": "sdxl_r4",
+                    "variant": slot - 1,
+                    "version": 1,
+                    "seed": seed,
+                    "seed_slot": slot,
+                    "lora_name": lora_name,
+                    "lora_sha256": lora_sha,
+                    "lora_weight": L.R3_LORA_WEIGHT,
+                    "color_preset": color_name,
+                    "color_presets_sha256": color_presets_sha,
+                    "color_palette": cpreset["palette"],
+                    "clean_subject": clean_subj,
+                    "graph": g,
+                    "models": LOCK,
+                    "workflow": "F3-R4-COLOR-PROD",
+                }
+            else:
+                # Locked Background Preset R4: SDXL + f3signal LoRA 0.8 + R3 Positive Style + CN OFF + IP OFF
+                g = L.graph_r2(
+                    row,
+                    preset,
+                    seed,
+                    lora_name=lora_name,
+                    lora_weight=L.R3_LORA_WEIGHT,
+                    layout=None,
+                    style_prompt=L.R3_POSITIVE_STYLE,
+                    controlnet_strength=None,
+                )
+                spec = {
+                    "row": dict(row),
+                    "sources": sources,
+                    "method": "sdxl_r4",
+                    "variant": slot - 1,
+                    "version": 1,
+                    "seed": seed,
+                    "seed_slot": slot,
+                    "lora_name": lora_name,
+                    "lora_sha256": lora_sha,
+                    "lora_weight": L.R3_LORA_WEIGHT,
+                    "graph": g,
+                    "models": LOCK,
+                    "workflow": "F3-R4-PROD",
+                }
             jobs.append(dict(spec, key=digest(spec)))
 
     require(jobs, f"No jobs matched categories {cats}")
@@ -242,23 +308,24 @@ def _records(db):
     data = []
     for r in db.execute("select * from jobs order by rowid"):
         j = json.loads(r["spec"])
-        data.append(
-            {
-                "key": r["key"],
-                "asset_id": j["row"]["asset_id"],
-                "method": j["method"],
-                "version": j["version"],
-                "variant": j["variant"],
-                "description": j["row"]["description"],
-                "seed": j["seed"],
-                "sha256": r["hash"],
-                "state": r["state"],
-                "choice": r["choice"],
-                "minutes": r["minutes"],
-                "leakage": r["leakage"],
-                "qc": json.loads(r["checks"] or "{}"),
-            }
-        )
+        rec = {
+            "key": r["key"],
+            "asset_id": j["row"]["asset_id"],
+            "method": j["method"],
+            "version": j["version"],
+            "variant": j["variant"],
+            "description": j["row"]["description"],
+            "seed": j["seed"],
+            "sha256": r["hash"],
+            "state": r["state"],
+            "choice": r["choice"],
+            "minutes": r["minutes"],
+            "leakage": r["leakage"],
+            "qc": json.loads(r["checks"] or "{}"),
+        }
+        if j.get("color_preset"):
+            rec["color_preset"] = j["color_preset"]
+        data.append(rec)
     return data
 
 
@@ -299,7 +366,9 @@ def build_contact_sheets(db, root):
         cw, ch, hh = 360, 440, 46
         canvas = Image.new("RGB", (cols * cw, hh + ch), "#181d26")
         draw = ImageDraw.Draw(canvas)
-        draw.text((12, 12), f"{aid}  |  Preset R4 (LoRA 0.8, CN OFF, IP OFF)", fill="#ffae4a", font=font)
+        cp = group[0].get("color_preset")
+        hdr = f"{aid}  |  Color: {cp} (LoRA 0.8, CN OFF)" if cp else f"{aid}  |  Preset R4 (LoRA 0.8, CN OFF, IP OFF)"
+        draw.text((12, 12), hdr, fill="#ffae4a", font=font)
         for idx, it in enumerate(group):
             x = idx * cw
             status = (
@@ -525,18 +594,24 @@ def run_batch(
                             img_path = dest / "image.png"
                             atomic(img_path, finished)
                             save(dest / "workflow.json", job["graph"])
-                            qc_res = L.r2_qc(img_path, job["row"])
+                            color_report = None
+                            if job.get("color_preset"):
+                                qc_res, color_report = cb.technical_qc_and_color_report(
+                                    img_path, job["row"], {"palette": job["color_palette"]}
+                                )
+                            else:
+                                qc_res = L.r2_qc(img_path, job["row"])
                             img_sha = sha(img_path)
                             state = "invalid" if qc_res.get("errors") else "done"
-                            save(
-                                dest / "record.json",
-                                {
-                                    "job": job,
-                                    "qc": qc_res,
-                                    "sha256": img_sha,
-                                    "mock": False,
-                                },
-                            )
+                            rec_payload = {
+                                "job": job,
+                                "qc": qc_res,
+                                "sha256": img_sha,
+                                "mock": False,
+                            }
+                            if color_report is not None:
+                                rec_payload["color_report"] = color_report
+                            save(dest / "record.json", rec_payload)
                             _write_proofs(finished, job["row"]["reference"], dest)
                             with db:
                                 db.execute(
@@ -590,6 +665,7 @@ def main(argv=None):
     p.add_argument("--batch", default=None)
     p.add_argument("--categories", default="FAR")
     p.add_argument("--seeds", type=int, default=3)
+    p.add_argument("--color-presets", type=Path, default=cb.DEFAULT_COLOR_PRESETS)
     p.add_argument("--minutes", type=float, default=float(os.getenv("F3_MINUTES", "90")))
     p.add_argument("--hourly", type=float, default=None)
     p.add_argument("--budget", type=float, default=None)
@@ -602,11 +678,17 @@ def main(argv=None):
 
     if args.plan:
         jobs, active_assets, paused = plan_batch(
-            args.input, "f3signal-plan.safetensors", "0" * 64, categories=cats, seeds=args.seeds
+            args.input,
+            "f3signal-plan.safetensors",
+            "0" * 64,
+            categories=cats,
+            seeds=args.seeds,
+            color_presets_path=args.color_presets,
         )
+        colors = dict(Counter(a["color_preset"] for a in active_assets if a.get("color_preset")))
         print(
             f"PLAN OK: batch={batch_name} assets={len(active_assets)} seeds={args.seeds} "
-            f"jobs={len(jobs)} categories={cats} paused={paused}"
+            f"jobs={len(jobs)} categories={cats} paused={paused} colors={colors}"
         )
         return
 
@@ -618,7 +700,12 @@ def main(argv=None):
 
     name = f"f3signal-{checksum[:16]}.safetensors"
     jobs, active_assets, paused = plan_batch(
-        args.input, name, checksum, categories=cats, seeds=args.seeds
+        args.input,
+        name,
+        checksum,
+        categories=cats,
+        seeds=args.seeds,
+        color_presets_path=args.color_presets,
     )
     print(
         f"QUEUE READY: batch={batch_name} assets={len(active_assets)} x {args.seeds} seeds = "
