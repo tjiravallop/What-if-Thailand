@@ -210,16 +210,23 @@
    const ch=m.props&&m.props.chair
    if(!front&&ch)chair(g,P,ch.top,ch.left,ch.right)
    const drawDesk=()=>{
-    const tx0=92,tx1=258,dy=-258,dz=96
+    const tx0=92,tx1=248,dy=-258,dz=106
+    // Legs
+    for(const z of [-dz+12,dz-12])for(const x of [tx0+12,tx1-12])line(g,ink,5,P(x,dy+14,z),P(x,0,z))
+    // Slab & edge thickness
     poly(g,'#8d6346',1.6,P(tx0,dy,-dz),P(tx1,dy,-dz),P(tx1,dy,dz),P(tx0,dy,dz))
     poly(g,'#6b4932',1.4,P(tx0,dy,-dz),P(tx1,dy,-dz),P(tx1,dy+16,-dz),P(tx0,dy+16,-dz))
     poly(g,'#6b4932',1.4,P(tx0,dy,dz),P(tx1,dy,dz),P(tx1,dy+16,dz),P(tx0,dy+16,dz))
-    for(const z of [-dz+12,dz-12])for(const x of [tx0+12,tx1-12])line(g,ink,5,P(x,dy+16,z),P(x,0,z))
-    poly(g,'#cfd8dc',1.3,P(112,dy-2,-44),P(164,dy-2,-44),P(164,dy-2,44),P(112,dy-2,44))
-    poly(g,'#24313f',1.5,P(164,dy-2,-44),P(194,dy-74,-44),P(194,dy-74,44),P(164,dy-2,44))
-    poly(g,'#72d6cf',0.8,P(168,dy-10,-36),P(189,dy-66,-36),P(189,dy-66,36),P(168,dy-10,36))
+    poly(g,'#6b4932',1.4,P(tx0,dy,-dz),P(tx0,dy,dz),P(tx0,dy+16,dz),P(tx0,dy+16,-dz))
+    // Compact laptop so face stays clear above lid even at 0°
+    poly(g,'#cfd8dc',1.3,P(114,dy-2,-46),P(168,dy-2,-46),P(168,dy-2,46),P(114,dy-2,46))
+    poly(g,'#24313f',1.5,P(168,dy-2,-46),P(194,dy-56,-46),P(194,dy-56,46),P(168,dy-2,46))
+    if(c<=.25)poly(g,'#72d6cf',0.8,P(171,dy-8,-38),P(190,dy-50,-38),P(190,dy-50,38),P(171,dy-8,38))
+    else{
+     const [lx,ly]=P(183,dy-30,0)
+     oval(g,lx,ly,5,5,'#72d6cf',0)
+    }
    }
-   // +x is closest to camera when c>0 (0 deg front view), farthest when c<0 (180 deg rear)
    if(c>.25&&front)drawDesk()
    else if(c<=.25&&!front)drawDesk()
   }
@@ -227,54 +234,103 @@
    const open=id==='openDoor'?(a.doorOpen||0):0
    const dx=148,hingeZ=-78,dw=156,dh=540
    const swing=open*1.12
-   const xEnd=dx-Math.sin(swing)*dw,zEnd=hingeZ+Math.cos(swing)*dw
-   const drawDoor=(alpha=1)=>{
+   const xEnd=dx+Math.sin(swing)*dw,zEnd=hingeZ+Math.cos(swing)*dw
+   const lerp3=(t,u2)=>[dx+(xEnd-dx)*t,-u2,hingeZ+(zEnd-hingeZ)*t]
+   const drawDoor=(alpha=1,outlineOnly=false)=>{
     g.save();g.globalAlpha*=alpha
-    line(g,ink,8,P(dx,0,hingeZ),P(dx,-dh,hingeZ))
-    line(g,ink,8,P(dx,-dh,hingeZ),P(dx,-dh,hingeZ+dw))
-    line(g,ink,8,P(dx,-dh,hingeZ+dw),P(dx,0,hingeZ+dw))
-    poly(g,'#162231',1,P(dx,0,hingeZ),P(dx,-dh,hingeZ),P(dx,-dh,hingeZ+dw),P(dx,0,hingeZ+dw))
-    poly(g,'#a86d42',1.8,P(dx,0,hingeZ),P(dx,-dh,hingeZ),P(xEnd,-dh,zEnd),P(xEnd,0,zEnd))
-    const hx=dx-Math.sin(swing)*(dw-22),hz=hingeZ+Math.cos(swing)*(dw-22)
+    // Crisp wooden frame jambs & header
+    line(g,ink,10,P(dx,0,hingeZ),P(dx,-dh,hingeZ))
+    line(g,ink,10,P(dx,-dh,hingeZ),P(dx,-dh,hingeZ+dw))
+    line(g,ink,10,P(dx,-dh,hingeZ+dw),P(dx,0,hingeZ+dw))
+    if(!outlineOnly){
+     // Dark room interior opening behind swung door
+     poly(g,'#121d2b',1.2,P(dx,0,hingeZ),P(dx,-dh,hingeZ),P(dx,-dh,hingeZ+dw),P(dx,0,hingeZ+dw))
+     // Articulated door slab with slight edge thickness
+     const thick=10,nx=Math.cos(swing)*thick,nz=-Math.sin(swing)*thick
+     poly(g,'#6e4327',1.2,P(dx+nx,0,hingeZ+nz),P(dx+nx,-dh,hingeZ+nz),P(xEnd+nx,-dh,zEnd+nz),P(xEnd+nx,0,zEnd+nz))
+     poly(g,'#a86d42',1.8,P(dx,0,hingeZ),P(dx,-dh,hingeZ),P(xEnd,-dh,zEnd),P(xEnd,0,zEnd))
+     // Top & bottom recessed wooden panels
+     poly(g,'#8d5732',1.0,P(...lerp3(.14,492)),P(...lerp3(.84,492)),P(...lerp3(.84,310)),P(...lerp3(.14,310)))
+     poly(g,'#8d5732',1.0,P(...lerp3(.14,225)),P(...lerp3(.84,225)),P(...lerp3(.84,48)),P(...lerp3(.14,48)))
+    }
+    // Brass lever handle
+    const hx=dx+Math.sin(swing)*(dw-22),hz=hingeZ+Math.cos(swing)*(dw-22)
     const hp=P(hx,-268,hz)
     oval(g,hp[0],hp[1],6,6,sun,1.4)
     g.restore()
    }
    if(id==='knock'){
-    if(!front)drawDoor(c>.45?.35:1)
-    if(front&&u>.22&&u<.78){
-     const beat=Math.sin((u-.22)/.56*Math.PI*6)
-     if(beat>.65){
-      const [kx,ky]=P(dx-6,-340,0)
-      g.save();g.strokeStyle=sun;g.lineWidth=3
-      for(const [ox,oy] of [[-18,-18],[0,-24],[-18,0]]){g.beginPath();g.moveTo(kx+ox,ky+oy);g.lineTo(kx+ox-12,ky+oy-8);g.stroke()}
-      g.restore()
+    if(!front)drawDoor(c>.55?.24:1,c>.55)
+    if(front&&a.knockStrike>.55){
+     const [kx,ky]=P(dx-4,-342,-28)
+     g.save();g.strokeStyle=sun;g.lineWidth=3.2
+     for(const [ox,oy,dx2,dy2] of [[-12,-14,-10,-9],[0,-20,0,-12],[12,-14,10,-9]]){
+      g.beginPath();g.moveTo(kx+ox,ky+oy);g.lineTo(kx+ox+dx2,ky+oy+dy2);g.stroke()
      }
+     g.restore()
     }
    }else{
-    if(!front)drawDoor(c>.45?.35:1)
+    if(!front)drawDoor(c>.55?.24:1,c>.55)
    }
   }
-  if(id==='flashlight'&&front&&!useMaster){
-   const arm=p.arms[0],h=arm.hand
-   const reach=240,spread=72
-   // Project aim forward horizontally with subtle pitch from hand sweep
-   const pitch=0.14*(a.beam||0)
-   const dx=Math.abs(s)>.18?(s>0?1:-1)*Math.hypot(0.95*s,0.35):0.55*(a.beam>=0?1:-1)
-   const len=Math.hypot(dx,pitch)||1
-   const ux=dx/len,uy=pitch/len
-   const nx=-uy,ny=ux
-   const tx=h[0]+ux*22,ty=h[1]+uy*22
-   poly(g,'#2b3342',1.4,[h[0]-ux*8-nx*5,h[1]-uy*8-ny*5],[tx-nx*7,ty-ny*7],[tx+nx*7,ty+ny*7],[h[0]-ux*8+nx*5,h[1]-uy*8+ny*5])
-   oval(g,tx,ty,4,4,'#fff4b8',1)
-   const ex=tx+ux*reach,ey=ty+uy*reach
-   const grad=g.createLinearGradient(tx,ty,ex,ey)
-   grad.addColorStop(0,'rgba(255,238,150,0.48)')
-   grad.addColorStop(1,'rgba(255,238,150,0.0)')
-   g.save();g.fillStyle=grad;g.beginPath()
-   g.moveTo(tx-nx*6,ty-ny*6);g.lineTo(ex-nx*spread,ey-ny*spread)
-   g.lineTo(ex+nx*spread,ey+ny*spread);g.lineTo(tx+nx*6,ty+ny*6)
-   g.closePath();g.fill();g.restore()
+  if(id==='flashlight'&&!useMaster){
+   const sw=a.beam||0,nd=a.beamNod||0
+   const zStart=-24+48*sw,yStart=-322+22*nd
+   const tip=P(168,yStart,zStart)
+   const hPt=P(148,yStart,zStart)
+   const far=P(580,yStart+26*nd,zStart+86*sw)
+   const isFront=c>.72,isRear=c<-.72
+   if(isFront){
+    // 0°: Beam points STRAIGHT AT the camera -> expanding circular glow + bright bulb (NEVER sideways!)
+    if(front){
+     const [tx,ty]=tip
+     const [ox,oy]=P(360,yStart+14*nd,zStart+52*sw)
+     const rFar=135
+     const grad=g.createRadialGradient(ox,oy,6,ox,oy,rFar)
+     grad.addColorStop(0,'rgba(255,248,195,0.68)')
+     grad.addColorStop(0.28,'rgba(255,234,140,0.28)')
+     grad.addColorStop(1,'rgba(255,234,140,0.0)')
+     g.save();g.fillStyle=grad;g.beginPath();g.arc(ox,oy,rFar,0,Math.PI*2);g.fill();g.restore()
+     oval(g,tx,ty,9,9,'#2b3342',1.6)
+     oval(g,tx,ty,5.5,5.5,'#fff7c8',0.8)
+    }
+   }else if(isRear){
+    // 180°: Beam shines AWAY from camera BEHIND torso into darkness -> soft diffused radial pool (no hard triangle edges!)
+    if(!front){
+     const [ox,oy]=P(420,yStart+22*nd,zStart+64*sw)
+     const [tx,ty]=P(240,yStart+10*nd,zStart+24*sw)
+     const rNear=95,rFar=175
+     g.save()
+     const nearG=g.createRadialGradient(tx,ty,8,tx,ty,rNear)
+     nearG.addColorStop(0,'rgba(255,244,180,0.34)')
+     nearG.addColorStop(1,'rgba(255,234,140,0.0)')
+     g.fillStyle=nearG;g.beginPath();g.arc(tx,ty,rNear,0,Math.PI*2);g.fill()
+     const farG=g.createRadialGradient(ox,oy-12,12,ox,oy-12,rFar)
+     farG.addColorStop(0,'rgba(255,238,155,0.26)')
+     farG.addColorStop(0.45,'rgba(255,234,140,0.12)')
+     farG.addColorStop(1,'rgba(255,234,140,0.0)')
+     g.fillStyle=farG;g.beginPath();g.arc(ox,oy-12,rFar,0,Math.PI*2);g.fill()
+     g.restore()
+    }
+   }else if(front){
+    // 45° / 90° / 135° / 225° / 270° / 315°: True 3D projected torch & forward beam cone
+    const [tx,ty]=tip,[hx,hy]=hPt,[fx,fy]=far
+    const vx=fx-tx,vy=fy-ty,len=Math.hypot(vx,vy)||1
+    const ux=vx/len,uy=vy/len,nx=-uy,ny=ux
+    // Torch barrel
+    line(g,'#171727',13,[hx,hy],[tx,ty])
+    line(g,'#333f52',9,[hx,hy],[tx,ty])
+    oval(g,tx,ty,4.5,4.5,'#fff7c8',1)
+    // Expanding beam cone along true projected forward direction
+    const spread=76+34*Math.abs(c)
+    const grad=g.createLinearGradient(tx,ty,fx,fy)
+    grad.addColorStop(0,'rgba(255,242,165,0.52)')
+    grad.addColorStop(1,'rgba(255,238,150,0.0)')
+    g.save();g.fillStyle=grad;g.beginPath()
+    g.moveTo(tx-nx*6,ty-ny*6);g.lineTo(fx-nx*spread,fy-ny*spread)
+    g.lineTo(fx+nx*spread,fy+ny*spread);g.lineTo(tx+nx*6,ty+ny*6)
+    g.closePath();g.fill();g.restore()
+   }
   }
   if(id==='vault'&&!front&&!useMaster){
    const {x,width,height}=m.props.vault

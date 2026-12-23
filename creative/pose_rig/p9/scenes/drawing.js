@@ -248,6 +248,46 @@
    if(id==='bat')for(let i=0;i<2;i++)pin(i,local(m.arm[i].wrist.x,m.arm[i].wrist.y,(i?1:-1)*8))
    if(id==='ride'||(id==='pillion'&&!j))for(let i=0;i<2;i++)pin(i,local(162,-320,(i?1:-1)*70))
    if(id==='pick'&&u>.45&&u<.57)pin(0,local(128*m.bones.thigh/124,-12,-56),clamp(min(u-.45,.57-u)*24))
+   if(id==='talk'&&a.talk){
+    const {g1,g2}=a.talk
+    pin(0,local(m.hip.x+108+28*g1,m.hip.y-126-44*g1,-48-34*g1),1)
+    pin(1,local(m.hip.x+64+18*g2,m.hip.y-62-28*g2,42+26*g2),1)
+   }
+   if(id==='shrug'&&a.shrug>0){
+    const k=a.shrug
+    // Lift both shoulders toward ears & flare hands out laterally (anatomical ±lane)
+    p.neck[1]+=4*size*k;p.face[1]+=6*size*k
+    for(let i=0;i<2;i++){
+     const sign=i?1:-1,l=p.arms[i]
+     l.sh[1]-=14*size*k
+     const target=local(m.hip.x+56*k,m.hip.y-88-22*k,sign*(62+48*k))
+     pin(i,target,k)
+     const elb=local(m.hip.x+10*k,m.hip.y-36-18*k,sign*(44+22*k))
+     for(let n=0;n<3;n++)l.elbow[n]+=(elb[n]-l.elbow[n])*k
+    }
+   }
+   if(id==='typeDesk'&&a.typeTap){
+    const [t0,t1]=a.typeTap
+    pin(0,local(128,-264+5*t0,-30),1)
+    pin(1,local(132,-264+5*t1,28),1)
+   }
+   if(id==='knock'&&a.knockEnv>0){
+    const env=a.knockEnv,st=a.knockStrike||0
+    pin(0,local(106+40*st,-342,-28),env)
+    pin(1,local(44,-235,38),env)
+   }
+   if(id==='openDoor'){
+    const reach=a.doorReach||0,open=a.doorOpen||0
+    const swing=open*1.12,dw=156,dx=148,hz0=-78
+    const hx=dx+sin(swing)*(dw-22),hz=hz0+cos(swing)*(dw-22)
+    pin(0,local(hx,-268,hz),reach)
+    pin(1,local(32,-228,44),1)
+   }
+   if(id==='flashlight'){
+    const sw=a.beam||0,nd=a.beamNod||0
+    pin(0,local(156,-322+22*nd,-24+48*sw),1)
+    pin(1,local(46,-230,42),1)
+   }
    if(view===180&&frame.shot.group===14&&id!=='spin'){
     rearFight(p,id,m)
     if(id==='bat')p.bat=rearBat(p,u,pin)

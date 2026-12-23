@@ -190,54 +190,46 @@
    a.face=id==='point'?'shock':'happy'
   }else if(id==='talk'){
    m=idle()
-   const g1=sin(t*2)*.5+.5,g2=sin(t*2+2.3)*.5+.5
+   const g1=sin(t*2)*.5+.5,g2=sin(t*2+2.6)*.5+.5
    const sway=sin(t)
-   spine(m,move(m.hip,3*sway,2*sin(t*2)),.04+.03*g1,.05+.07*sin(t*2+.6))
-   aim(m,0,96+24*g1,76-34*g1,1)
-   aim(m,1,70+20*g2,86-28*g2,1)
+   spine(m,move(m.hip,4*sway,2*sin(t*2)),.03+.03*g1,.04+.08*sin(t*2+.5))
+   a.talk={g1,g2}
    a.hands=['open','open'];a.face='happy'
   }else if(id==='shrug'){
-   const k=pulse(u,.12,.34,.68,.92)
+   const k=pulse(u,.10,.30,.70,.92)
    m=idle()
-   spine(m,move(m.hip,-2*k,8*k),-.04*k,.12*k*sin(u*PI*1.2))
-   aim(m,0,76+26*k,88-24*k,1)
-   aim(m,1,68+20*k,92-22*k,1)
+   spine(m,move(m.hip,0,7*k),-.03*k,.16*k*(u<.5?1:.6))
+   a.shrug=k
    a.hands=['open','open'];a.face=k>.2?'worry':'happy'
   }else if(id==='typeDesk'){
    m=at('chair',1)
    const size=m.bones.thigh/124
    const tap0=sin(t*8),tap1=cos(t*9.5)
-   spine(m,move(m.hip,8*size,6*size),m.lean+.12,.26+.04*sin(t*2))
-   aim(m,0,104*size,68*size+5*tap0*size,1)
-   aim(m,1,112*size,66*size+5*tap1*size,1)
+   spine(m,move(m.hip,6*size,5*size),m.lean+.10,.22+.03*sin(t*2))
+   a.typeTap=[tap0,tap1]
    a.hands=['open','open'];a.face='worry'
   }else if(id==='knock'){
-   const env=pulse(u,.08,.22,.78,.94)
+   const env=pulse(u,.06,.20,.80,.95)
    const beat=sin(clamp((u-.22)/.56)*PI*6)
    const strike=beat>0?beat*beat:0
    m=idle()
-   spine(m,move(m.hip,10*env,5*env),.08*env,.10*env)
-   aim(m,0,96+44*strike,26-10*strike,env)
-   aim(m,1,42,84,env)
+   spine(m,move(m.hip,10*env,4*env),.09*env,.10*env)
+   a.knockEnv=env;a.knockStrike=strike
    a.hands=['fist','open'];a.face='worry'
   }else if(id==='openDoor'){
-   const reach=ease(u,.04,.30)
-   const pull=ease(u,.30,.70)
-   const step=ease(u,.62,.96)
-   m=blend(idle(),at('walkSlow',step*.35),step*.45)
-   spine(m,move(m.hip,12*reach-16*pull+20*step,5*reach),.11*reach-.07*pull+.09*step,.09*reach+.07*step)
-   aim(m,0,lerp(56,136,reach)-54*pull+16*step,lerp(88,42,reach)+14*pull,1)
-   aim(m,1,38,88,1)
-   a.doorOpen=pull
-   a.hands=[u>.26?'grip':'open','open'];a.face='worry'
+   const reach=ease(u,.04,.28)
+   const pull=ease(u,.28,.72)
+   const step=ease(u,.64,.96)
+   m=blend(idle(),at('walkSlow',step*.32),step*.42)
+   spine(m,move(m.hip,10*reach-16*pull+22*step,4*reach),.10*reach-.06*pull+.09*step,.08*reach+.06*step)
+   a.doorReach=reach;a.doorOpen=pull
+   a.hands=[u>.24?'grip':'open','open'];a.face='worry'
   }else if(id==='flashlight'){
    const sweep=sin(t)
    const nod=cos(t*2)
    m=idle()
-   spine(m,move(m.hip,8,14),.18+.03*nod,.10+.06*sweep)
-   aim(m,0,154+8*sweep,52+14*nod,1)
-   aim(m,1,48,86,1)
-   a.beam=sweep
+   spine(m,move(m.hip,8,12),.14+.03*nod,.08+.06*sweep)
+   a.beam=sweep;a.beamNod=nod
    a.hands=['grip','open'];a.face='fear'
   }else if(a.rig.zombie){
    const [key,n]=({drag:['zWalkDrag',1.5],lurch:['zWalkLurch',2],twitch:['zIdleTwitch',1],alert:['zAlertTurn',1],chase:['zRunChase',3],bite:['zBiteLunge',1],zCrawl:['zCrawlDrag',1.5]})[id]
