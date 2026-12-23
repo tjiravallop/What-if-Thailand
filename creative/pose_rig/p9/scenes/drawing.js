@@ -35,26 +35,147 @@
   const lift=raised?clamp((-m.leg[0].ankle.y-22)/210):0
   const strike=lift*lift*(3-2*lift)
   const high=id==='kick'
-  leg(right,7+strike*(high?48:39),11+strike*(high?83:33))
-  leg(left,-6,-10)
-  if(raised){
-   // Transfer weight to the planted leg. Compress the projected vertical
-   // excursion of the knee as the leg opens to the side.
-   for(const q of [p.hip,p.neck,p.face,...p.legs.map(l=>l.h)])q[0]-=17*w*strike
-   for(const l of p.arms)for(const q of [l.sh,l.elbow,l.hand])q[0]-=17*w*strike
-   right.knee[1]+=strike*(high?34:30)*w
-   for(const q of [right.foot,right.heel,right.toe])q[1]+=strike*(high?21:9)*w
-   p.shoe=s=>s===-1?-strike*(high?.83:.3):0
+  if(high){
+   // Rear 180° view of a FRONT high kick: leg drives straight UP and AWAY
+   // from the camera (negative Z, behind the hip/torso) with only a slight
+   // outward offset so the shin and shoe silhouette stay clearly readable.
+   leg(right,8+strike*18,10+strike*24)
+   leg(left,-6,-8)
+   const hipShift=7*w*strike
+   for(const q of [p.hip,left.h,right.h])q[0]-=hipShift
+   // Slight backward lean reads as compact vertical shortening in 180° view.
+   p.neck[0]-=hipShift+3*w*strike
+   p.neck[1]+=8*w*strike
+   p.face[0]-=hipShift+4*w*strike
+   p.face[1]+=10*w*strike
+   // Push kicking leg forward (away from rear camera = behind the torso).
+   right.knee[2]-=38*w*strike
+   right.knee[1]-=8*w*strike
+   for(const q of [right.foot,right.heel,right.toe]){
+    q[2]-=85*w*strike
+    q[1]+=6*w*strike
+   }
+   p.shoe=s=>s===-1?-strike*.12:0
+   const [armR,armL]=p.arms
+   armL.sh[0]-=hipShift+3*w*strike
+   armL.sh[1]+=5*w*strike
+   armR.sh[0]-=hipShift+1*w*strike
+   armR.sh[1]+=7*w*strike
+   for(const [i,l] of p.arms.entries()){
+    const side=-l.s*w
+    if(i===0){
+     // Right arm pulls slightly back/down for balance, close to ribs.
+     l.elbow[0]+=side*(10+strike*8)-4*w*strike
+     l.elbow[1]+=10*w*strike
+     l.hand[0]+=side*(8+strike*8)-4*w*strike
+     l.hand[1]+=14*w*strike
+    }else{
+     // Left arm holds a compact high guard near jaw.
+     l.elbow[0]+=side*(6+strike*2)-6*w*strike
+     l.elbow[1]+=4*w*strike
+     l.hand[0]+=side*(2+strike*2)-7*w*strike
+     l.hand[1]-=2*w*strike
+    }
+   }
+   return
   }
+  // Knee strike from behind (180°): drive knee straight UP and AWAY (-Z)
+  // with only a slight outward offset so the bent leg stays readable.
+  if(id==='knee'){
+   leg(right,8+strike*16,8+strike*14)
+   leg(left,-6,-8)
+   const hipShift=8*w*strike
+   for(const q of [p.hip,left.h,right.h])q[0]-=hipShift
+   p.neck[0]-=hipShift+3*w*strike
+   p.neck[1]+=4*w*strike
+   p.face[0]-=hipShift+4*w*strike
+   p.face[1]+=5*w*strike
+   right.knee[2]-=46*w*strike
+   right.knee[1]-=10*w*strike
+   for(const q of [right.foot,right.heel,right.toe]){
+    q[2]-=24*w*strike
+    q[1]+=14*w*strike
+   }
+   p.shoe=s=>s===-1?-strike*.18:0
+   const [armR,armL]=p.arms
+   armL.sh[0]-=hipShift+3*w*strike
+   armR.sh[0]-=hipShift+2*w*strike
+   for(const [i,l] of p.arms.entries()){
+    const side=-l.s*w
+    l.elbow[0]+=side*(6+strike*2)-(i?5:3)*w*strike
+    l.hand[0]+=side*(3+strike*2)-(i?6:4)*w*strike
+    l.hand[1]-=6*w*strike
+   }
+   return
+  }
+  leg(right,7+strike*39,11+strike*33)
+  leg(left,-6,-10)
   for(const [i,l] of p.arms.entries()){
    const advance=id==='punch'?clamp((m.arm[i].wrist.x-m.neck.x-79)/73):0
    const side=-l.s*w
-   l.elbow[0]+=side*(8+advance*7+strike*6)
-   l.hand[0]+=side*(2+advance*22+strike*5)
-   l.hand[1]-=advance*9
+   l.elbow[0]+=side*(8+advance*7+strike*5)+(raised?(i?-8:-6)*w*strike:0)
+   l.hand[0]+=side*(2+advance*22+strike*4)+(raised?(i?-10:-7)*w*strike:0)
+   l.hand[1]-=advance*9+(i===1&&id==='guard'?3*w:0)
    if(id==='elbow'&&!i){
-    l.hand[0]=max(l.hand[0],p.face[0]+32*w)
-    l.hand[1]=max(l.hand[1],p.face[1]+9*w)
+    l.hand[0]=max(l.hand[0],p.face[0]+34*w)
+    l.hand[1]=max(l.hand[1],p.face[1]+6*w)
+   }
+  }
+ }
+ // Front-view (0°) bat swing across the torso plane, mirroring rearBat so the
+ // bat swings cleanly side-to-side instead of freezing straight up by the face.
+ function frontBat(p,u,pin){
+  const smooth=(start,end)=>{
+   const t=clamp((u-start)/(end-start))
+   return t*t*(3-2*t)
+  }
+  const load=smooth(.02,.28),swing=smooth(.29,.66),reset=smooth(.69,.99)
+  const w=p.limbWidth
+  const arc=-.72-.42*load+2.42*swing-2.00*reset
+  const dx=sin(arc),dy=-cos(arc)
+  const x=p.neck[0]+w*(-30-7*load+76*swing-69*reset)
+  const y=p.neck[1]+w*(20-8*load+20*swing-12*reset)
+  const at=d=>[x+dx*d*w,y+dy*d*w,p.neck[2]+34]
+  for(let i=0;i<2;i++){
+   const l=p.arms[i]
+   const wrist=at(i?6:-6)
+   wrist[0]-=dy*7.5*w;wrist[1]+=dx*7.5*w
+   pin(i,wrist)
+   l.elbow[0]=l.sh[0]-l.s*10*w+x*.22
+   l.elbow[1]=p.neck[1]+w*38
+  }
+  return {start:at(-16),end:at(85),rotation:arc-PI/2}
+ }
+ // Keep crawl / zCrawl low to the ground plane in axial 0° and 180° views.
+ function fixCrawl(p,view){
+  const w=p.limbWidth
+  const floor=p.floor
+  if(view===0){
+   // Legs trail behind the torso on the floor (never pointing up past the head).
+   for(const l of p.legs){
+    const spread=l.s*14*w
+    l.h[1]=max(l.h[1],floor-24*w)
+    l.knee[0]=l.h[0]+spread*.85
+    l.knee[1]=floor-14*w
+    l.knee[2]=p.hip[2]-40*w
+    for(const q of [l.foot,l.heel,l.toe]){
+     q[0]=l.h[0]+spread
+     q[1]=floor-8*w
+     q[2]=p.hip[2]-82*w
+    }
+   }
+  }else if(view===180){
+   // Lower upper body closer to the ground so crawling away reads flat and low.
+   const drop=28*w
+   p.neck[1]=min(p.neck[1]+drop,floor-34*w)
+   p.face[1]=min(p.face[1]+drop,floor-42*w)
+   for(const l of p.arms){
+    l.sh[1]=min(l.sh[1]+drop*.9,floor-30*w)
+    l.elbow[1]=min(l.elbow[1]+drop*.7,floor-18*w)
+    l.hand[1]=min(l.hand[1]+drop*.45,floor-4*w)
+   }
+   for(const l of p.legs){
+    l.knee[1]=min(l.knee[1]+8*w,floor-12*w)
    }
   }
  }
@@ -131,6 +252,8 @@
     rearFight(p,id,m)
     if(id==='bat')p.bat=rearBat(p,u,pin)
    }
+   if(view===0&&id==='bat')p.bat=frontBat(p,u,pin)
+   if((view===0||view===180)&&(id==='crawl'||id==='zCrawl'))fixCrawl(p,view)
    const rearDriver=view===180&&(id==='ride'||id==='pillion')&&!j
    if(view===180&&(id==='ride'||id==='pillion')){
     // The R6.1 grip centre sits 42/34 wrist widths above the wrist.
