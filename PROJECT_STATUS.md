@@ -1,5 +1,7 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
+**00 ต้น · P9 Pilot** [พรีวิว 03](https://github.com/tjiravallop/What-if-Thailand/blob/29a0858e8317b98f4f63c2ba10bfc97be0adefdb/creative/pose_rig/p9/parallax_pilot/B02_EP02_SHOPS_ALLEY_DAY_P9_pilot_540x960.mp4) · ตรวจตัวอย่าง 5 วินาที เห็นการแยกชั้นฉาก แต่เท้าไถลช่วงเฟรม 54–60 และขอบฟ้าเด่นเกินฉาก NATURAL · 03 ปรับจังหวะและระบุวิธีสร้าง output/f3-rig.js ก่อนรวม รอเจมส์ดูพรีวิว
+
 **00 ต้น · [ตรวจงานรวม](PRODUCTION_COMPLIANCE.md)** 00 รีวิวได้โดยตรงใน Gate เดิม เจมส์อนุมัติการเผยแพร่
 
 **00 ต้น · F3 Asset Factory** Batch 01 + 02 ผลิต FAR 108 ภาพ · [คัดเบื้องต้น 15 ภาพ](creative/environments/f3_reference/far_picks.csv) เทียบ key/seed กับรายงานแล้ว รอต้นฉบับ PNG และตรวจ SHA-256 ก่อนนำเข้า · ทดลอง B02_EP02_SHOPS_ALLEY_DAY S3 ฉากเดียว 02 จัด MID/NEAR จากคลังเดิม ส่ง 03 ทดสอบ P9 บนเครื่องพัฒนาแล้วส่ง 00 · พักเจน FAR และ BTS บันได รอภาพอ้างอิง
