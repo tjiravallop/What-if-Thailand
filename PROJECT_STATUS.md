@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · F3 LoRA Benchmark R2** เจมส์ส่งผลฝึกและภาพเทียบ R1 แล้ว รวม 05 @ 4fad115 รอเจมส์รัน benchmark-r2 บน L4 เทียบ 6 โจทย์ × 5 น้ำหนักรวมฐาน SDXL โดยไม่ฝึกซ้ำ เพดานเวลาและงบต่อการเรียก ตรวจผลก่อนผลิตจริง
+**00 ต้น · F3 Asset Factory** รวม 02 @ 8d5159e [Batch 01](creative/environments/f3_reference/batch_01.csv) FAR 24 / MID 2 / NEAR 4 รอเชื่อม R4 ก่อนผลิต · R4 ผ่านด้านสไตล์ ตรงโจทย์ 6/12 · Props R1 ตรงโจทย์ 0/18 · 05 @ 9926dd5 benchmark-props-r2 ผ่าน offline plan รอเจมส์รัน SEDAN 6 ภาพบน VM ข้าม RACK เพราะขาดภาพอ้างอิง พัก NEAR ส่ง props_r2.zip ให้ 00 ตรวจ
 
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
 
