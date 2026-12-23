@@ -492,16 +492,37 @@
     -1272*seg(t,3.02,4.06)-1152*seg(t,4.06,5.28)-1272*seg(t,8.1,9)
   return a
  }
+ function masterCast(key,pair,u,pair2){
+  const a=actor(pair)
+  a.key=key
+  const m=a.m=a.sample(key,u)
+  a.pan=(m.cycleTravel||0)*u
+  if(a.rig.zombie){a.face='infected';a.hands=['claw','claw']}
+  if(m.face!=null){
+   const degrees=x=>Math.acos(Math.max(-1,Math.min(1,x)))*180/PI
+   a.angle=degrees(m.face)
+   a.look=degrees(m.look??m.face)-a.angle
+  }
+  for(const [i,l] of m.arm.entries())if(l.fist)a.hands[i]='fist'
+  if(!m.partner)return [a]
+  const b=actor(pair2||'02/Z02')
+  if(!b.rig.zombie)throw Error('Infected partner required')
+  b.m={...m.partner,profileSpec:b.sample('zIdleHunch',0).profileSpec}
+  b.angle=b.m.mirror?180:0;b.face='infected';b.hands=['claw','claw']
+  a.m={...m,partner:null}
+  return [a,b]
+ }
  function sample(id,u,pair,opts={}){
+  if(!S.index[id]&&Object.hasOwn(S.master,id))id=S.master[id]
   const shot=S.index[id]
   if(!shot||!Number.isFinite(u))throw Error('Unknown scene or invalid time')
   if(typeof pair==='object'&&pair!==null){opts=pair;pair=opts.pair}
   pair=pair||shot.pair
-  if(bind(pair).zombie!==(shot.group===12))throw Error('Wrong actor type for '+id)
+  if(bind(pair).zombie!==(shot.group===12||shot.group===18))throw Error('Wrong actor type for '+id)
   u=clamp(u)
-  let cast=shot.group===13?duo(id,pair,u):shot.group===15?travel(id,pair,u):
+  let cast=id.startsWith('f3.')?masterCast(id.slice(3),pair,u,opts.pair2):shot.group===13?duo(id,pair,u):shot.group===15?travel(id,pair,u):
    [id==='escape'?escape(pair,u):solo(id,pair,u)]
-  if(opts.pair2&&cast[1]){
+  if(opts.pair2&&cast[1]&&!id.startsWith('f3.')){
    const second=cast[1],r2=bind(opts.pair2),m2=r2.sample(second.key,second.t??u)
    cast[1]={...second,rig:r2,m:m2}
   }

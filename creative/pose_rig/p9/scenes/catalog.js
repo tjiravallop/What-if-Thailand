@@ -75,6 +75,19 @@ globalThis.F3Scenes={groups:[
  ['shake','ตัวสั่นด้วยความกลัว',2,'01/01B',45],
  ['kneel','ทรุดลงกับพื้น',2.25,'02/02B',90]]]
 ]}
+// Keep the original 66 scene IDs and their timing. Only exact equivalents
+// reuse a scene. Master keys also remain accessible without G5 aliases.
+F3Scenes.master={}
+for(const [table,title,pair] of [[F3Rig.actions,'ท่าต้นฉบับคน','02/02A'],[F3Rig.zombieActions,'ท่าต้นฉบับซอมบี้','02/Z02']]){
+ const rows=[]
+ for(const [key,spec] of Object.entries(table)){
+  const shared=['ride','guard','kick','knee','squat'].includes(key)
+  const id=shared?key:'f3.'+key
+  F3Scenes.master[key]=id
+  if(!shared)rows.push([id,spec.label.split(' (')[0],spec.seconds,pair,90])
+ }
+ F3Scenes.groups.push([title,'MASTER',rows])
+}
 F3Scenes.shots=F3Scenes.groups.flatMap(([title,site,rows],i)=>rows.map(([id,label,seconds,pair,angle],j)=>({
  id,label,seconds,pair,angle,title,site,group:i+9,number:j+1,frames:Math.round(seconds*24)
 })))

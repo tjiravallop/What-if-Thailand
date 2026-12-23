@@ -658,6 +658,14 @@ function draw(c,m,{x=0,y=0,scale=1,flip=false,props=true,bones=false,shadow=true
  }
  enter(x,y,0,flip?-scale:scale,scale)
  c.lineJoin='round'
+ if(layer==='heldProp'){
+  const {pole,weapon,bat:club}=m.props
+  if(club)bat(club)
+  if(pole){poleArt(pole);poleFx(pole)}
+  if(weapon){weaponArt(weapon);weaponFx(weapon)}
+  exit()
+  return
+ }
  const z=m.partner
  if(z)draw(c,z,{flip:z.mirror,shadow,layer:'back'})
  if(props&&m.props.stairs)stairsArt(m.props.stairs)

@@ -50,7 +50,7 @@ function category(){
  const group=+$('group').value
  $('shot').replaceChildren();$('pair').replaceChildren()
  for(const row of S.shots.filter(v=>v.group===group))$('shot').add(new Option(row.number+'  '+row.label,row.id))
- for(const {outfit,head} of group===12?F3Wardrobe.undead:F3Wardrobe.pairs){
+ for(const {outfit,head} of (group===12||group===18)?F3Wardrobe.undead:F3Wardrobe.pairs){
   const label=F3Wardrobe.outfits.find(o=>o.id===outfit).label
   $('pair').add(new Option(head+'  /  '+outfit+'　'+label,outfit+'/'+head))
  }

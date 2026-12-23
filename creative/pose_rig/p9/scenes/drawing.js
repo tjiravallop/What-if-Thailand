@@ -203,20 +203,146 @@
   }
   return {start:at(-16),end:at(85),rotation:arc-PI/2}
  }
+ // Axial keys for deep bends. Keep depth from the master, but separate
+ // knees and forearms in screen space as the hip drops between the feet.
+ function axialLow(p,id,c){
+  const {m,hip,neck,face,arms,legs,limbWidth:w}=p
+  const squat=id==='squat',pick=id==='f3.pickupLow',dash=id==='f3.dash'
+  const t=clamp(squat?(m.lean-.06)/.65:pick?(m.lean-.07)/.73:(m.lean-.09)/.98)
+  const lean=dash?-16*t:pick?-10*t:squat?0:-23*t
+  const shift=lean*c*w
+  neck[0]+=shift;face[0]+=1.3*shift
+  const span=m.bones.collar*.5
+  const old=neck[1]
+  neck[1]=hip[1]-span*(1-t*(pick?.62:squat?.29:dash?.43:.54))
+  if(!squat){
+   p.headRoll=-c*t*(pick?.18:dash?.12:.32)
+   if(pick)neck[1]+=6*w*t
+  }
+  face[1]=neck[1]-m.bones.neck*.5-4*w
+  const bottom=hip[1]
+  for(let i=0;i<2;i++){
+   const l=legs[i],a=arms[i],dir=l.s*c*w
+   const lead=i===0
+   const gap=squat?22:pick?26:22
+   const knee=squat?19+27*t:pick?23+17*t:21+(lead?17:12)*t
+   l.knee[0]=dir*knee
+   l.knee[1]=Math.max(l.knee[1],bottom-12*w)
+   if(squat||pick)l.knee[1]-=t*9*w
+   if(!squat&&!pick){
+    if(!lead){
+     l.knee[1]+=t*5*w
+     l.knee[0]=dir*(20-t*10)
+     if(!dash)for(const q of [l.foot,l.toe,l.heel])q[1]+=t*6*w
+    }else l.knee[0]=dir*(21+t*19)
+   }
+   for(const q of [l.foot,l.toe,l.heel])q[0]=dir*gap
+   a.sh[0]+=shift;a.sh[1]+=neck[1]-old
+   a.elbow[0]=shift*.6+dir*(30+t*9)
+   a.hand[0]=dir*(27+t*4)+shift
+   if(squat){
+    a.elbow[1]+=(l.knee[1]-13*w-a.elbow[1])*t
+    a.hand[0]=dir*(27-12*t)
+    a.hand[1]+=(l.knee[1]-5*w-a.hand[1])*t
+   }else if(pick){
+    const reach=lead?p.floor-12*w:l.knee[1]-10*w
+    a.hand[0]=dir*(28-(lead?21:0)*t)
+    a.hand[1]+=(reach-a.hand[1])*t
+    a.elbow[0]=dir*(30-(lead?13:0)*t)
+    a.elbow[1]=(a.sh[1]+a.hand[1])/2
+    if(lead)a.hand[1]=min(a.hand[1],p.floor-15*w)
+   }else{
+    const reach=clamp((m.arm[i].wrist.x-m.neck.x)/110)
+    a.hand[0]=shift+dir*(29-13*reach)
+    a.hand[1]+=reach*(neck[1]-a.hand[1]+12*w)
+    a.elbow[1]=a.sh[1]+(27+9*(1-reach))*w
+    if(!dash){
+     a.hand[0]=dir*(27+12*t)
+     a.hand[1]=lead?face[1]+12*w:neck[1]+w*(32+17*t)
+     a.elbow[0]=dir*(32+17*t)
+    }else{
+     const swing=clamp((m.arm[i].wrist.x-m.neck.x+65)/165)
+     a.hand[0]=dir*(39-33*swing)+shift*.3
+     a.hand[1]=neck[1]+w*(62-72*swing)
+     a.elbow[0]=dir*(48-14*swing)+shift*.6
+     a.elbow[1]=neck[1]+w*(28+21*(1-swing))
+    }
+   }
+   // Stable layer order even when the hips and knees cross in depth.
+   l.layer=c>0?hip[2]+2:hip[2]-12
+   a.layer=c>0?Math.max(hip[2],neck[2])+6:Math.min(hip[2],neck[2])-3
+  }
+  p.front=c>0
+  p.shoe=s=>s*c*(squat?.36:.17)
+ }
+ // The camera follows the climber. Each planted limb moves down with
+ // the rung, then lifts off and reaches two rungs higher during recovery.
+ function climb(p,u,P){
+  const {m,limbWidth:w}=p,{rungStep:h,offset}=m.props.ladder,x=m.props.ladder.x+68*w
+  const base=-2.2*h
+  p.ladder={x,h,y:base+offset,width:88*w}
+  for(let i=0;i<2;i++){
+   const l=p.legs[i],a=p.arms[i],side=l.s*w
+   function contact(phase,high){
+    const v=clamp((phase-.55)/.45)
+    return [base+h*(2*phase-high-2*v*v*(3-2*v)),sin(PI*v)]
+   }
+   const [foot,kick]=contact((u+i*.5)%1,0)
+   const [hand,lift]=contact((u+(1-i)*.5)%1,6)
+   const ankle=P(x-(16+22*kick)*w,foot-19*w,side*37)
+   for(const q of [l.toe,l.heel,l.foot]){
+    for(let n=0;n<3;n++)q[n]+=ankle[n]-l.foot[n]
+   }
+   l.knee=P(m.leg[i].knee.x*.82,m.leg[i].knee.y,side*64)
+   a.hand=P(x-24*w*lift,hand+16*w,side*60)
+   a.elbow=P(x-55*w,(m.arm[i].shoulder.y+hand)*.5+55*w,side*80)
+  }
+ }
  function project(frame,view){
   const {shot:{id},cast,u}=frame
   const yaw=view*rad,s=sin(yaw),c=cos(yaw)
-  const low=['riseFront','riseBack','crawl','zCrawl'].includes(id)
-  const pitch=(low?.39:id==='escape'?.31:.15)*c*c
+  const low=/^f3\.(roll|face|belly|crawl|prone|feed|zCrawl|zDeath|zRise|koCollapse)/.test(id)||['riseFront','riseBack','crawl','zCrawl'].includes(id)
+  const masterPair=id.startsWith('f3.')&&cast.length===2
+  const axial=abs(c)>.99
+  const lowKey=['squat','f3.dash','f3.duck','f3.pickupLow'].includes(id)
+  const feeding=id==='f3.feedBack'
+  const pitch=(feeding?.43:lowKey?.11:masterPair?.40:low?.39:id==='escape'?.31:.15)*c*c
   const C=cos(pitch),D=sin(pitch)
   const world=(x,y=0,lane=0)=>[(x*s+lane*c)/2,(y*C+(x*c-lane*s)*D)/2,((x*c-lane*s)*C-y*D)/2]
   const profile=view===90||view===270
   const list=cast.map((a,j)=>{
    const {m,rig}=a,angle=(view+a.angle+720)%360
-   const p=F3Motion.project(angle,a.key,u,rig,m,{elevation:pitch})
+   const feedAngle=feeding&&axial?38:0
+   const p=F3Motion.project(angle+feedAngle,a.key,u,rig,m,{elevation:pitch})
+   if(feeding){
+    // Stage the pair along a shallow diagonal and keep the victim on the floor.
+    p.floor=m.hip.x*.5*c*D
+    if(axial){
+     // Turn the cheek toward the floor and keep the infected jaw
+     // above the shoulder blade, even at the bottom of the bite.
+     p.head=(view+90)*rad
+     p.headRoll=j?1.12*c+m.tilt*(1-.72*c):1.26*c
+     p.face[0]+=j?-5*c:4*c
+     if(j){
+      for(const l of p.legs){
+       l.knee[0]+=l.s*c*15
+       for(const q of [l.foot,l.toe,l.heel])q[0]+=l.s*c*20
+      }
+     }
+    }
+   }
+   if(lowKey&&axial)axialLow(p,id,c)
+   if(id==='f3.ladderClimb')climb(p,u,world)
    p.z=rig.zombie
    p.head+=a.look*rad
-   const origin=world(a.x,a.y,a.lane)
+   // Stagger paired silhouettes along the optical axis. Keep the wrist
+   // contacts close to the centre line and preserve the original profiles.
+   const spread=masterPair&&!feeding?(j?1:-1)*c*c:0
+   const origin=world(a.x,a.y,a.lane+spread*27)
+   if(masterPair){
+    p.face[0]+=spread*c*4
+    for(const l of p.arms)l.hand[0]-=spread*c*10
+   }
    const local=(x,y,z)=>world(x,y,z).map((q,i)=>q-origin[i])
    const size=p.limbWidth
    function pin(i,q,w=1){
@@ -309,14 +435,25 @@
    }
    if(id==='eatDrink'){
     const dr=a.drink||0
-    // Keep hand forward of face/glasses at 45°/135°/225°/315° without lane*c pulling it onto the cheek
-    const offSide=abs(s)<.25?-26:0
-    const fwd=abs(s)<.25?74:98
-    const mouthY=abs(s)<.25?m.ear.y+34:m.ear.y+24
-    const rx=m.hip.x+72+(m.ear.x+fwd-(m.hip.x+72))*dr
-    const ry=m.hip.y-64+(mouthY-(m.hip.y-64))*dr
-    const rz=-32+(offSide+32)*dr
-    pin(0,local(rx,ry,rz),1)
+    // Bring the open rim to the lips first. Pivot about the rim while
+    // drinking, rather than rotating the bottle around a fixed wrist.
+    const sip=clamp((u-.37)/.11)*clamp((.69-u)/.10)
+    const tilt=abs(s)<.25?-.12:-Math.sign(s)*(.10+dr*1.15+sip*.49)
+    const gripAngle=-.38*s*dr
+    const k=m.headScale||1
+    const lipX=p.face[0]+(s*(abs(s)>.9?21:25)-c*1)*k
+    const lipY=p.face[1]+(8-8*dr*abs(s))*k
+    const len=24*size
+    const rest=local(m.hip.x+76,m.hip.y-80,-66)
+    const wrist=[rest[0]*(1-dr)+(lipX-sin(tilt)*len-sin(gripAngle)*8*size)*dr,
+     rest[1]*(1-dr)+(lipY+cos(tilt)*len+cos(gripAngle)*8*size)*dr,p.face[2]+c*44+s*19]
+    pin(0,wrist)
+    p.drinkTilt=tilt;p.gripAngle=gripAngle;p.lip=[lipX,lipY]
+    const {sh,elbow}=p.arms[0]
+    const dx=wrist[0]-sh[0],dy=wrist[1]-sh[1],distance=hypot(dx,dy)||1
+    const bend=Math.sqrt(max(0,(39*size)**2-distance**2/4))
+    elbow[0]=sh[0]+dx*.5-dy/distance*bend*s-c*17*size
+    elbow[1]=sh[1]+dy*.5+dx/distance*bend*s+abs(c)*19*size
     pin(1,local(m.hip.x+24,m.hip.y-28,44),1)
    }
    if(view===180&&frame.shot.group===14&&id!=='spin'){
@@ -341,6 +478,23 @@
      for(const q of [l.foot,l.toe,l.heel]){q[0]+=dx;q[1]+=dy}
     }
    }
+   if(id.startsWith('f3.')&&!profile){
+    const tool=m.props.weapon||m.props.pole||m.props.bat
+    if(tool){
+     // Keep a finite projected thickness when the shaft points down the lens.
+     const {x,y}=tool.grip
+     const lane=tool.kind==='bow'?28:-24
+     const grip=local(x,y,lane)
+     const dx=abs(s)<.01?.22:s
+     p.tool={grip,dx,dy:c*D,scaleY:C,tool}
+     for(const [i,l] of m.arm.entries()){
+      const rx=l.wrist.x-x,ry=l.wrist.y-y
+      if(hypot(rx,ry)<88||tool.kind==='bow'){
+       pin(i,[grip[0]+rx*dx/2,grip[1]+(ry*C+rx*c*D)/2,grip[2]])
+      }
+     }
+    }
+   }
    const actualView=Math.round(angle/45)%8*45
    const regular=p.palm
    p.palm=(g,sign,skin)=>{
@@ -351,6 +505,11 @@
      g.save();g.translate(hand[0],hand[1]);g.scale(size,size)
      box(g,s>=0?-4:-13,-3,17,7,3,skin,1);g.restore();return
     }
+    if(lowKey&&axial&&id==='f3.pickupLow'&&!i){
+     const reach=clamp((m.lean-.18)/.57)
+     return F3Hands.draw(g,'grip',{side:'right',view:actualView,width:6.4*size,angle:PI-.4*c*reach,skin,x:hand[0],y:hand[1]})
+    }
+    if(p.ladder)return F3Hands.draw(g,'grip',{side:i?'left':'right',view:actualView,width:6.4*size,angle:0,skin,x:hand[0],y:hand[1]})
     if(!pose)return regular(g,sign,skin)
     const rot=rearDriver?0:p.bat?.rotation??atan2(hand[0]-elbow[0],elbow[1]-hand[1])
     const opts={side:i?'left':'right',view:actualView,width:6.4*size,angle:rot,skin,x:hand[0],y:hand[1]}
@@ -374,19 +533,17 @@
      phone(g,hand[0],hand[1]-11*size,0,size)
      F3Hands.draw(g,pose,{...opts,angle:0,layer:'cover'})
     }else if(id==='eatDrink'&&i===0){
-     const dr=a.drink||0
-     const tiltAmt=0.06+dr*(0.16+0.68*abs(s))
-     const bTilt=abs(s)>.18?-(s>0?1:-1)*tiltAmt:-0.10*dr
-     const bOpts={...opts,angle:bTilt}
+     const bTilt=p.drinkTilt
+     const bOpts={...opts,angle:p.gripAngle,view:c<-.3?180:0}
      // Keep wrist locked to forearm; R6.1 grip centre sits ~8*size ahead of wrist along hand axis
-     const bx=hand[0]+sin(bTilt)*8*size,by=hand[1]-cos(bTilt)*8*size
+     const bx=hand[0]+sin(p.gripAngle)*8*size,by=hand[1]-cos(p.gripAngle)*8*size
      F3Hands.draw(g,'grip',{...bOpts,x:hand[0],y:hand[1],layer:'base'})
      bottle(g,bx,by,bTilt,size)
      F3Hands.draw(g,'grip',{...bOpts,x:hand[0],y:hand[1],layer:'cover'})
     }else F3Hands.draw(g,pose,opts)
    }
-   const useMaster=profile&&(native.has(id)||id==='pillion'&&!j)&&!a.look&&!a.angle
-   return {a,p,origin,useMaster,angle,depth:origin[2],local}
+   const useMaster=profile&&!p.ladder&&(id.startsWith('f3.')&&cast.length===1||native.has(id)||id==='pillion'&&!j)&&!a.look&&!a.angle
+   return {a,p,origin,useMaster,angle,depth:feeding?j:masterPair?origin[2]+p.hip[2]:origin[2],local}
   })
   return {list,world,profile,yaw,s,c,id,u,frame}
  }
@@ -403,11 +560,21 @@
   box(g,-6,2,12,12,2,'#349ec6',0.8)
   box(g,-5.4,-2,10.8,5,0,'#f4f7f9',0.6)
   poly(g,'#8bd4ed',1.2,[-6,-10],[-3.2,-18],[3.2,-18],[6,-10])
-  box(g,-3.5,-24,7,6,1.5,'#195a78',1.0)
+  box(g,-3,-24,6,6,1,'#c4f2ff',.8);box(g,-4,-24,8,2,1,'#4896bd',.7)
   g.restore()
  }
  function shadow(g,scene,v){
   const {a,p,origin}=v
+  if(p.ladder)return
+  if(scene.id==='f3.feedBack'){
+   if(v===scene.list[0]){
+    const a=p.legs[0].foot,b=p.face
+    g.save();g.translate((a[0]+b[0])/2,(a[1]+b[1])/2+20)
+    g.rotate(atan2(b[1]-a[1],b[0]-a[0]))
+    oval(g,0,0,hypot(b[0]-a[0],b[1]-a[1])*.58,29,'#1b23372c');g.restore()
+   }
+   return
+  }
   if(scene.id==='carry'&&v===scene.list[1])return
   if(['board','exit','drive'].includes(scene.id))return
   if(scene.id==='ride'||scene.id==='pillion'){

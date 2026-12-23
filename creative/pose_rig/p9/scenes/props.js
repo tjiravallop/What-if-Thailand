@@ -202,7 +202,48 @@
  S.props=(g,scene,front)=>{
   const {world:P,s,c,profile,u,id,list}=scene,{a,p,useMaster}=list[0]
   const m=a.m
-  if(id==='sit'&&!front&&!useMaster){
+  if(id.startsWith('f3.')&&!useMaster){
+   const {ramp,stairs,ladder}=m.props
+   if(p.tool&&front===(c>=0)){
+    const {grip,dx,dy,scaleY,tool}=p.tool
+    g.save();g.translate(grip[0],grip[1])
+    g.transform(dx/2,dy/2,0,scaleY/2,0,0)
+    F3Rig.draw(g,m,{x:-tool.grip.x,y:-tool.grip.y,layer:'heldProp'})
+    g.restore()
+   }
+   if(ladder&&front===(c>.9)){
+    const {x,h,y,width}=p.ladder
+    const rail=(side,v)=>P(x+side*28*s*(c<-.1?-1:1),v,side*width)
+    for(const sign of [-1,1]){
+     line(g,ink,6,rail(sign,0),rail(sign,-ladder.height))
+     line(g,steel,3,rail(sign,0),rail(sign,-ladder.height))
+    }
+    for(let k=-14;k<=3;k++){
+     const v=y+k*h
+     if(v>0||v< -ladder.height)continue
+     g.save()
+     if(front)g.globalAlpha=.22+.78*Math.min(1,Math.max(0,(Math.abs(rail(0,v)[1]-p.face[1])/p.limbWidth-16)/13))
+     line(g,ink,4,rail(-1,v),rail(1,v))
+     line(g,'#83a4a8',2,rail(-1,v),rail(1,v));g.restore()
+    }
+    if(front)for(const arm of p.arms){
+     g.save();p.palm(g,arm.s,'#fca04b');g.restore()
+    }
+   }
+   if(!front&&(stairs||ramp)){
+    const tread=(x,y,x2,y2)=>{poly(g,steel,1,P(x,y,-95),P(x,y,95),P(x2,y2,95),P(x2,y2,-95));line(g,sun,2,P(x,y,-95),P(x,y,95))}
+    if(stairs){
+     const {steps,tread:w,rise:h,dir}=stairs
+     for(let j=0;j<steps;j++){
+      const i=c>0?j:steps-1-j,y=-(dir>0?i+1:steps-i)*h
+      tread(i*w,y,i*w+w,y)
+      const x=(dir>0?i:i+1)*w
+      poly(g,'#263c4d',1,P(x,y,-95),P(x,y,95),P(x,y+h,95),P(x,y+h,-95))
+     }
+    }else tread(-280,ramp.y0+280*ramp.slope,280,ramp.y0-280*ramp.slope)
+   }
+  }
+  if((id==='sit'||id==='f3.chair')&&!front&&!useMaster){
    const {top,left,right}=m.props.chair
    chair(g,P,top,left,right)
   }
@@ -369,8 +410,8 @@
    poly(g,'#f4eedc',1.4,P(-246,-36,-64),P(-154,-36,-64),P(-154,-36,64),P(-246,-36,64))
    poly(g,'#d8cfb7',1.2,P(-246,-36,64),P(-154,-36,64),P(-154,-18,64),P(-246,-18,64))
   }
-  if(id==='vault'&&!front&&!useMaster){
-   const {x,width,height}=m.props.vault
+  if((id==='vault'||id==='f3.vaultOver'||id==='f3.box')&&!front&&!useMaster){
+   const {x,width,height}=m.props.vault||m.props.box
    for(const z of [-87,87])line(g,ink,9,P(x,-height,z),P(x,0,z))
    poly(g,orange,1.6,...[[-1,-1],[-1,1],[1,1],[1,-1]].map(([i,j])=>P(x+i*width/2,-height,j*90)))
    line(g,sun,6,P(x,-height,-90),P(x,-height,90))
