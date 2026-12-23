@@ -10,10 +10,13 @@ if(bodyAtlas)bodyAtlas.src='data:image/webp;base64,@bodyAtlas'
 const bodyRects=@bodyRects
 const zombieAtlas=typeof Image==='undefined'?null:new Image()
 if(zombieAtlas)zombieAtlas.src='data:image/webp;base64,@zombieHeads'
+const sideHeads=typeof Image==='undefined'?null:new Image()
+if(sideHeads)sideHeads.src='data:image/webp;base64,@sideHeads'
 const zombieRects=@zombieRects
 const zombieBodyAtlas=typeof Image==='undefined'?null:new Image()
 if(zombieBodyAtlas)zombieBodyAtlas.src='data:image/webp;base64,@zombieBodies'
 const castReady=Promise.all([
+ sideHeads?.decode(),
  castAtlas?castAtlas.decode():Promise.resolve(),
  bodyAtlas?bodyAtlas.decode():Promise.resolve(),
  zombieAtlas?zombieAtlas.decode():Promise.resolve(),
@@ -142,7 +145,7 @@ function getRimBuffers(w,h){
 }
 
 function createCastRenderer(ctx,m,opts,helpers){
- const {charId,variant='A',expression='auto',helmet=true,infectedCast=false,rimColor='#14c2c4',rimStrength=1}=opts
+ const {charId,variant='A',expression='auto',helmet=true,infectedCast=false}=opts
  const wardrobe=opts.wardrobe
  const spec=wardrobe?.spec||characters[charId]
  if(!spec||charId==='hero')return null
@@ -390,6 +393,7 @@ function createCastRenderer(ctx,m,opts,helpers){
   g.save()
   if(relX!==1)g.scale(relX,1)
   if(infectedCast&&meta){
+   g.rotate(-.28*m.tilt)
    drawZombieProfile(g,'Z'+charId,curP.headScale*2)
    g.restore()
    g.restore()
@@ -437,7 +441,7 @@ function createCastRenderer(ctx,m,opts,helpers){
  // Renders strictly outside the whole assembled character's back (-X) silhouette,
  // leaving ZERO cyan lines slicing across chests, shoulders, sleeves, or folded knees!
  function drawRim(subset='all'){
-  if(!bAtlas?.naturalWidth||rimStrength<=0)return
+  if(!bAtlas?.naturalWidth)return
   const pts=[m.hip,m.neck,m.ear]
   for(const i of [0,1]){
    const l=m.leg[i],a=m.arm[i]
@@ -477,7 +481,7 @@ function createCastRenderer(ctx,m,opts,helpers){
   const sy=-0.5*(ph/bh)
   og.drawImage(sil,sx,sy)
   og.globalCompositeOperation='source-in'
-  og.fillStyle=rimColor||'#14c2c4'
+  og.fillStyle='#14c2c4'
   og.fillRect(0,0,pw,ph)
   // Subtract unshifted body + head so rim NEVER enters interior limbs or doubles up on approved head rim!
   og.globalCompositeOperation='destination-out'
@@ -490,11 +494,8 @@ function createCastRenderer(ctx,m,opts,helpers){
   og.restore()
   og.globalCompositeOperation='source-over'
 
-  ctx.save()
-  ctx.globalAlpha*=Math.min(1,Math.max(0,rimStrength))
   ctx.imageSmoothingQuality='high'
   ctx.drawImage(out,x0,y0,bw,bh)
-  ctx.restore()
  }
 
  return {
@@ -536,26 +537,29 @@ function drawZombieRef(ctx,zid,x,y,maxW,maxH){
  return true
 }
 
-// The first five crops have different transparent margins. Fit their ink to
-// the 45-degree keys in P9 units, around the ear, with the jaw at y=15.
-// This is separate from drawZombieHead, which fits a square thumbnail.
-const infectedFit={Z01:[46,47],Z02:[50,45],Z03:[50,47],Z04:[49,44],Z05:[47,45]}
+// 6 x 5 independent right profiles. Draw square cells without stretching.
+// Registration is at the ear. Hats, buns and the bob need extra crown space.
+const profileSizes=[
+ 51,47,48,48,50,46, 46,52,47,49,46,48, 47,52,49,50,50,47,
+ 50,50,46,49,50,48, 54,47,52,46,52,48
+]
 function drawZombieProfile(ctx,id,scale=1){
- const m=zombieRects[id+'_head']
- if(!m||!zombieAtlas?.naturalWidth)return false
- const [w,h]=infectedFit[id]
+ const n=Number(id.slice(1))-1
+ if(!sideHeads?.naturalWidth||!profileSizes[n])return false
+ const cell=229,size=profileSizes[n]*scale
  ctx.imageSmoothingQuality='high'
- ctx.drawImage(zombieAtlas,m.x,m.y,m.w,m.h,
-  -w*scale*m.earX/m.w,(15-h)*scale,w*scale,h*scale)
+ ctx.drawImage(sideHeads,n%6*cell,Math.floor(n/6)*cell,cell,cell,
+  -size*.46,17*scale-size*.98,size,size)
  return true
 }
 
 function drawZombieHead(ctx,zid,x=0,y=0,size=80){
- const meta=zombieRects[zid+'_head']
- if(!zombieAtlas?.naturalWidth||!meta)return false
- const k=Math.min((size-8)/meta.w,(size-8)/meta.h)
- const w=meta.w*k,h=meta.h*k
- ctx.imageSmoothingQuality='high'
- ctx.drawImage(zombieAtlas,meta.x,meta.y,meta.w,meta.h,x+(size-w)/2,y+(size-h)/2,w,h)
- return true
+ const n=Number(zid.slice(1))-1
+ if(!profileSizes[n])return false
+ const k=(size-8)/profileSizes[n]
+ ctx.save()
+ ctx.translate(x+4+.46*(size-8),y+4+.98*(size-8)-17*k)
+ const ok=drawZombieProfile(ctx,zid,k)
+ ctx.restore()
+ return ok
 }

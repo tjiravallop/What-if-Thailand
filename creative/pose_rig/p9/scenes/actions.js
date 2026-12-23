@@ -390,17 +390,23 @@
    a.hands[0]='grip';b.hands[0]='grip'
   }else if(id==='giveItem'){
    a.m=a.sample('idleBreath',u);b.m=b.sample('idleBreath',u)
-   a.x=-12;b.x=264;a.lane=-34;b.lane=34
-   const give=ease(u,.08,.36),back=ease(u,.62,.90)
-   const recv=ease(u,.26,.54),pull=ease(u,.62,.90)
-   a.face='happy';b.face=u>.48?'happy':'worry'
-   spine(a.m,move(a.m.hip,6*(give-back),2),.08*(give-back),.06)
-   spine(b.m,move(b.m.hip,-6*(recv-pull),2),.08*(recv-pull),.06)
-   lock(a,0,124-40*back,-278+18*back,-16,give)
-   lock(b,0,128+38*pull,-278+18*pull,-16,recv)
-   a.hands[0]=u<.58?'grip':'open'
-   b.hands[0]=u>.46?'grip':'open'
-   a.giveU=u
+   a.x=-38;b.x=298;a.lane=0;b.lane=0
+   const offer=ease(u,.06,.34),hold=ease(u,.34,.58),finish=ease(u,.62,.92)
+   const bx=u<.34?lerp(56,130,offer):u<.62?130:lerp(130,204,finish)
+   const by=-312
+   a.face='happy';b.face=u>.45?'happy':'worry'
+   spine(a.m,move(a.m.hip,8*(offer-finish),2),.08*(offer-finish),.05)
+   spine(b.m,move(b.m.hip,-8*(hold-finish),2),.08*(hold-finish),.05)
+   const aGrip=u<.58?1:1-finish
+   const bGrip=u<.28?0:u<.58?ease(u,.28,.52):1
+   for(let i=0;i<2;i++){
+    const z=i?26:-26
+    lock(a,i,bx-22,by,z,aGrip)
+    lock(b,i,bx+22,by,z,bGrip)
+   }
+   a.hands=u<.58?['grip','grip']:['open','open']
+   b.hands=u>.42?['grip','grip']:['open','open']
+   a.boxPos=[bx,by,0]
   }else{
    const grab=id==='grab'
    a.m=a.sample('idleBreath',u);b.m=b.sample('idleBreath',u)

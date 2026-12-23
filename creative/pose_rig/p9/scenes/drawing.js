@@ -309,11 +309,11 @@
    }
    if(id==='eatDrink'){
     const dr=a.drink||0
-    const rx=m.hip.x+64+(m.ear.x+46-(m.hip.x+64))*dr
-    const ry=m.hip.y-88+(m.ear.y+52-(m.hip.y-88))*dr
-    const rz=-32+(-10+32)*dr
+    const rx=m.hip.x+74+(m.ear.x+86-(m.hip.x+74))*dr
+    const ry=m.hip.y-66+(m.ear.y+4-(m.hip.y-66))*dr
+    const rz=-38+(-22+38)*dr
     pin(0,local(rx,ry,rz),1)
-    pin(1,local(m.hip.x+28,m.hip.y-32,42),1)
+    pin(1,local(m.hip.x+24,m.hip.y-28,44),1)
    }
    if(view===180&&frame.shot.group===14&&id!=='spin'){
     rearFight(p,id,m)
@@ -472,9 +472,18 @@
   g.save();g.lineJoin=g.lineCap='round'
   for(const v of scene.list)shadow(g,scene,v)
   S.props(g,scene,false)
-  const order=[...scene.list].sort((a,b)=>a.depth-b.depth)
-  if(scene.id==='carry'||scene.id==='pillion')order.sort((a,b)=>(scene.profile?-1:scene.c)*(a.a.x-b.a.x))
-  for(const v of order)body(g,scene,v,opts)
+  const items=scene.list.map(v=>({depth:v.depth,draw:()=>body(g,scene,v,opts)}))
+  if(scene.id==='carry'||scene.id==='pillion'){
+   items.sort((a,b)=>(scene.profile?-1:scene.c)*(scene.list[items.indexOf(a)].a.x-scene.list[items.indexOf(b)].a.x))
+  }else{
+   if(scene.id==='giveItem'&&scene.list[0]&&scene.list[0].a.boxPos){
+    const [bx,by,bz]=scene.list[0].a.boxPos
+    const bDepth=scene.world(bx,by,bz)[2]
+    items.push({depth:bDepth,draw:()=>S.drawParcel&&S.drawParcel(g,scene.world,bx,by,bz,scene.s,scene.c)})
+   }
+   items.sort((a,b)=>a.depth-b.depth)
+  }
+  for(const it of items)it.draw()
   S.props(g,scene,true)
   g.restore()
   return scene

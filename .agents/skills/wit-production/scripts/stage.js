@@ -73,7 +73,7 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
         pair2: a.pair2,
         face: a.face,
         addons: a.addons,
-        fallbackSide: a.fallbackSide ?? true,
+        fallbackSide: a.fallbackSide ?? false,
       })
       const view = (((a.angle ?? action.angle ?? 90) + (a.turn || 0) * u * u * (3 - 2 * u)) % 360 + 360) % 360
       const ax = a.x + (a.dx || 0) * u + baseShift

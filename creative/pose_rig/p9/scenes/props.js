@@ -362,13 +362,15 @@
   if(id==='eatDrink'&&!useMaster){
    const drawBottle=()=>{
     const dr=a.drink||0,h=p.arms[0].hand
-    const dir=s>=0?1:-1
-    // When lifting to drink, tip bottom outward/upward so spout meets mouth cleanly
-    const tilt=-dir*(0.15+dr*1.05)
+    const tilt=Math.abs(s)>.18?-(s>0?1:-1)*(0.08+dr*0.98):-0.18*dr
     g.save();g.translate(h[0],h[1]);g.rotate(tilt)
-    box(g,-6,-18,12,28,4,'#7ec8e3',1.3)
-    box(g,-6,-6,12,16,3,'#3ca4c9',0.8)
-    box(g,-3.5,-24,7,7,2,'#1e5f7a',1.0)
+    // Lower bottle body held in palm, narrow shoulder & cap pointing toward mouth
+    box(g,-6,-12,12,26,3,'#8bd4ed',1.3)
+    box(g,-6,0,12,14,2,'#349ec6',0.8)
+    box(g,-5.5,-4,11,5,0,'#f4f7f9',0.6)
+    // Tapered neck & cap
+    poly(g,'#8bd4ed',1.2,[-6,-12],[-3,-20],[3,-20],[6,-12])
+    box(g,-3.5,-26,7,6,1.5,'#195a78',1.0)
     g.restore()
    }
    if(c<-.45&&!front)drawBottle()
@@ -383,16 +385,6 @@
    // Pillow under head side
    poly(g,'#f4eedc',1.4,P(-246,-36,-64),P(-154,-36,-64),P(-154,-36,64),P(-246,-36,64))
    poly(g,'#d8cfb7',1.2,P(-246,-36,64),P(-154,-36,64),P(-154,-18,64),P(-246,-18,64))
-  }
-  if(id==='giveItem'&&front&&list.length>=2){
-   const holder=(a.giveU||0)<.58?list[0]:list[1]
-   const [hx,hy]=holder.p.arms[0].hand
-   const ox=holder.origin[0]+hx,oy=holder.origin[1]+hy
-   g.save();g.translate(ox,oy-10)
-   box(g,-18,-18,36,28,4,'#c99863',1.6)
-   box(g,-18,-6,36,7,0,'#4db6ac',0.8)
-   box(g,-3,-18,6,28,0,'#4db6ac',0.8)
-   g.restore()
   }
   if(id==='vault'&&!front&&!useMaster){
    const {x,width,height}=m.props.vault
@@ -423,5 +415,28 @@
     box(g,top[0]+dx-14,top[1]+29,28,19,7,sun,2)
    }
   }
+ }
+ S.drawParcel=(g,P,bx,by,bz,s,c)=>{
+  const hx=22,y0=by-26,y1=by+16,hz=26
+  const x0=bx-hx,x1=bx+hx,z0=bz-hz,z1=bz+hz
+  // Top & side shaded faces drawn back-to-front by camera angle (s, c)
+  if(s>=0){
+   poly(g,'#a87946',1.5,P(x0,y0,z0),P(x0,y0,z1),P(x0,y1,z1),P(x0,y1,z0))
+  }else{
+   poly(g,'#a87946',1.5,P(x1,y0,z0),P(x1,y0,z1),P(x1,y1,z1),P(x1,y1,z0))
+  }
+  if(c>=0){
+   poly(g,'#c99863',1.6,P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0))
+   poly(g,'#d4a672',1.6,P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1))
+   // Cyan tape stripe across visible side
+   poly(g,'#4db6ac',0.6,P(x0,y0+12,z1),P(x1,y0+12,z1),P(x1,y0+19,z1),P(x0,y0+19,z1))
+  }else{
+   poly(g,'#d4a672',1.6,P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1))
+   poly(g,'#c99863',1.6,P(x0,y0,z0),P(x1,y0,z0),P(x1,y1,z0),P(x0,y1,z0))
+   poly(g,'#4db6ac',0.6,P(x0,y0+12,z0),P(x1,y0+12,z0),P(x1,y0+19,z0),P(x0,y0+19,z0))
+  }
+  // Top face with center tape strip
+  poly(g,'#ddb482',1.5,P(x0,y0,z0),P(x1,y0,z0),P(x1,y0,z1),P(x0,y0,z1))
+  poly(g,'#4db6ac',0.6,P(x0,y0,-4),P(x1,y0,-4),P(x1,y0,4),P(x0,y0,4))
  }
 })(F3Scenes)

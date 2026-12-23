@@ -34,7 +34,7 @@ require('./browser.cjs')(async(page,out)=>{
    })
    for(const {height,chin} of sides){
     const ratio=height/ref.height
-    if(ratio<.91||ratio>1.15||Math.abs(chin-ref.chin)>3.5)
+    if(ratio<1.02||ratio>1.15||Math.abs(chin-ref.chin)>3.5)
      throw Error(head+' height '+height+' vs '+ref.height+' chin '+chin)
    }
    if(sides[0].height!==sides[1].height)throw Error(head+' not mirrored')
