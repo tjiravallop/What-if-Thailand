@@ -12,9 +12,14 @@ case "${1:-}" in
     [[ -n ${F3_BUDGET:-} ]] || read -rp "Budget USD for this invocation: " F3_BUDGET
     export F3_HOURLY F3_BUDGET
     exec "$py" props.py ;;
+  benchmark-props-r2)
+    [[ -n ${F3_HOURLY:-} ]] || read -rp "VM USD/hour: " F3_HOURLY
+    [[ -n ${F3_BUDGET:-} ]] || read -rp "Budget USD for this invocation: " F3_BUDGET
+    export F3_HOURLY F3_BUDGET
+    exec "$py" props_r2.py ;;
   prepare|check|benchmark|benchmark-r2|benchmark-r3|benchmark-r4) exec "$py" lora.py "$1" ;;
   train|resume) "$py" lora.py check ;;
-  *) echo 'Usage: bash lora.sh prepare|check|train|resume|benchmark|benchmark-r2|benchmark-r3|benchmark-r4|benchmark-props'; exit 2 ;;
+  *) echo 'Usage: bash lora.sh prepare|check|train|resume|benchmark|benchmark-r2|benchmark-r3|benchmark-r4|benchmark-props|benchmark-props-r2'; exit 2 ;;
 esac
 dir="$F3_HOME/style-lora"
 exec 9>"$dir/setup.lock"
