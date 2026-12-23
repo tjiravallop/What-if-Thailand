@@ -7,7 +7,7 @@ const S=F3Scenes
 let rearFrames=0
 let poses=0,contacts=0,frames=0,swaps=0
 assert.equal(S.groups.length,8)
-assert.equal(S.shots.length,60)
+assert.equal(S.shots.length,66)
 function check(data,angle){
  const {id}=data.shot
  const scene=S.project(data,angle)

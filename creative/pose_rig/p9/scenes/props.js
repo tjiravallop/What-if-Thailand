@@ -332,6 +332,68 @@
     g.closePath();g.fill();g.restore()
    }
   }
+  if(id==='peekCorner'&&!useMaster&&!front){
+   // Corner concrete wall edge positioned slightly ahead of the peeking shoulder
+   const wx0=94,wx1=156,wz0=-175,wz1=-26,wh=560
+   const alpha=c>.55?.26:1
+   g.save();g.globalAlpha*=alpha
+   poly(g,'#586575',1.8,P(wx0,0,wz1),P(wx0,-wh,wz1),P(wx1,-wh,wz1),P(wx1,0,wz1))
+   poly(g,'#434f5e',1.6,P(wx0,0,wz0),P(wx0,-wh,wz0),P(wx0,-wh,wz1),P(wx0,0,wz1))
+   poly(g,'#6e7d8f',1.4,P(wx1,0,wz0),P(wx1,-wh,wz0),P(wx1,-wh,wz1),P(wx1,0,wz1))
+   line(g,sun,3,P(wx0,-wh,wz1),P(wx0,0,wz1))
+   g.restore()
+  }
+  if(id==='barricade'&&!useMaster){
+   const hv=a.heave||0
+   const bx0=124+14*hv,bx1=246+14*hv,by=-320,bz=92
+   const drawCrate=()=>{
+    poly(g,'#9c6b3f',1.8,P(bx0,by,-bz),P(bx1,by,-bz),P(bx1,0,-bz),P(bx0,0,-bz))
+    poly(g,'#9c6b3f',1.8,P(bx0,by,bz),P(bx1,by,bz),P(bx1,0,bz),P(bx0,0,bz))
+    poly(g,'#b88250',1.8,P(bx0,by,-bz),P(bx0,by,bz),P(bx0,0,bz),P(bx0,0,-bz))
+    poly(g,'#c79362',1.6,P(bx0,by,-bz),P(bx1,by,-bz),P(bx1,by,bz),P(bx0,by,bz))
+    // Diagonal wood brace plank
+    line(g,'#6e4327',6,P(bx0,by+18,-bz),P(bx1,-18,-bz))
+    line(g,'#6e4327',6,P(bx0,by+18,bz),P(bx1,-18,bz))
+    line(g,'#6e4327',5,P(bx0,by+18,-bz),P(bx0,-18,bz))
+   }
+   if(c>.35&&front)drawCrate()
+   else if(c<=.35&&!front)drawCrate()
+  }
+  if(id==='eatDrink'&&!useMaster){
+   const drawBottle=()=>{
+    const dr=a.drink||0,h=p.arms[0].hand
+    const dir=s>=0?1:-1
+    // When lifting to drink, tip bottom outward/upward so spout meets mouth cleanly
+    const tilt=-dir*(0.15+dr*1.05)
+    g.save();g.translate(h[0],h[1]);g.rotate(tilt)
+    box(g,-6,-18,12,28,4,'#7ec8e3',1.3)
+    box(g,-6,-6,12,16,3,'#3ca4c9',0.8)
+    box(g,-3.5,-24,7,7,2,'#1e5f7a',1.0)
+    g.restore()
+   }
+   if(c<-.45&&!front)drawBottle()
+   else if(c>=-.45&&front)drawBottle()
+  }
+  if(id==='sleepWake'&&!front&&!useMaster){
+   // Quilted sleeping mat + pillow on the ground
+   const x0=-265,x1=185,z0=-100,z1=100
+   poly(g,'#3b5368',1.6,P(x0,-18,z0),P(x1,-18,z0),P(x1,-18,z1),P(x0,-18,z1))
+   poly(g,'#2b3e50',1.4,P(x0,-18,z1),P(x1,-18,z1),P(x1,0,z1),P(x0,0,z1))
+   poly(g,'#2b3e50',1.4,P(x1,-18,z0),P(x1,-18,z1),P(x1,0,z1),P(x1,0,z0))
+   // Pillow under head side
+   poly(g,'#f4eedc',1.4,P(-246,-36,-64),P(-154,-36,-64),P(-154,-36,64),P(-246,-36,64))
+   poly(g,'#d8cfb7',1.2,P(-246,-36,64),P(-154,-36,64),P(-154,-18,64),P(-246,-18,64))
+  }
+  if(id==='giveItem'&&front&&list.length>=2){
+   const holder=(a.giveU||0)<.58?list[0]:list[1]
+   const [hx,hy]=holder.p.arms[0].hand
+   const ox=holder.origin[0]+hx,oy=holder.origin[1]+hy
+   g.save();g.translate(ox,oy-10)
+   box(g,-18,-18,36,28,4,'#c99863',1.6)
+   box(g,-18,-6,36,7,0,'#4db6ac',0.8)
+   box(g,-3,-18,6,28,0,'#4db6ac',0.8)
+   g.restore()
+  }
   if(id==='vault'&&!front&&!useMaster){
    const {x,width,height}=m.props.vault
    for(const z of [-87,87])line(g,ink,9,P(x,-height,z),P(x,0,z))

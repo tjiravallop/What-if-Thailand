@@ -288,6 +288,33 @@
     pin(0,local(156,-322+22*nd,-24+48*sw),1)
     pin(1,local(46,-230,42),1)
    }
+   if(id==='peekCorner'){
+    const pk=a.peek||0
+    pin(0,local(88+10*pk,-306,-34),1)
+    pin(1,local(32,-236,38),1)
+   }
+   if(id==='barricade'){
+    const hv=a.heave||0
+    for(let i=0;i<2;i++)pin(i,local(124+14*hv,-286,i?36:-36),1)
+   }
+   if(id==='handsUp'&&a.handsUp>0){
+    const k=a.handsUp,tr=a.trem||0
+    for(let i=0;i<2;i++){
+     const sign=i?1:-1,l=p.arms[i]
+     const target=local(m.hip.x+24*k,m.ear.y-18*k+tr,sign*(72+28*k))
+     pin(i,target,k)
+     const elb=local(m.hip.x+8*k,m.arm[i].shoulder.y+10*k,sign*(62+18*k))
+     for(let n=0;n<3;n++)l.elbow[n]+=(elb[n]-l.elbow[n])*k
+    }
+   }
+   if(id==='eatDrink'){
+    const dr=a.drink||0
+    const rx=m.hip.x+64+(m.ear.x+46-(m.hip.x+64))*dr
+    const ry=m.hip.y-88+(m.ear.y+52-(m.hip.y-88))*dr
+    const rz=-32+(-10+32)*dr
+    pin(0,local(rx,ry,rz),1)
+    pin(1,local(m.hip.x+28,m.hip.y-32,42),1)
+   }
    if(view===180&&frame.shot.group===14&&id!=='spin'){
     rearFight(p,id,m)
     if(id==='bat')p.bat=rearBat(p,u,pin)

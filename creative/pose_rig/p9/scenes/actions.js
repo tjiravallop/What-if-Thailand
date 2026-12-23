@@ -231,6 +231,50 @@
    spine(m,move(m.hip,8,12),.14+.03*nod,.08+.06*sweep)
    a.beam=sweep;a.beamNod=nod
    a.hands=['grip','open'];a.face='fear'
+  }else if(id==='peekCorner'){
+   const peek=pulse(u,.12,.40,.68,.92)
+   m=idle()
+   spine(m,move(m.hip,20*peek,18),.10+.28*peek,.12+.18*peek)
+   a.peek=peek;a.look=22*peek
+   a.hands=['open','open'];a.face=peek>.3?'fear':'worry'
+  }else if(id==='barricade'){
+   const heave=sin(t*2)*.5+.5
+   m=at('pushForce',seg(u,.05,.95))
+   const size=m.bones.thigh/124
+   spine(m,move(m.hip,10*heave*size,8*size),max(.26,m.lean+.08*heave),.18)
+   a.heave=heave
+   a.hands=['open','open'];a.face='strain'
+  }else if(id==='handsUp'){
+   const k=ease(u,.06,.24)
+   const trem=sin(u*PI*14)*k*2.5
+   m=idle()
+   spine(m,move(m.hip,-10*k,6*k),-.08*k,.04*k)
+   a.handsUp=k;a.trem=trem
+   a.hands=['open','open'];a.face=k>.15?'shock':'worry'
+  }else if(id==='eatDrink'){
+   const lift=pulse(u,.14,.38,.66,.88)
+   m=idle()
+   spine(m,move(m.hip,0,2),-.03*lift,-.30*lift)
+   a.drink=lift
+   a.hands=['grip','open'];a.face=lift>.35?'happy':'smirk'
+  }else if(id==='sleepWake'){
+   const wake=ease(u,.40,.60)
+   const breath=sin(u*PI*4)*(1-wake)
+   const lying=at('faceUp',1)
+   const size=lying.bones.thigh/124
+   const awake=at('faceUp',1)
+   // Grounded startled sit-up ON the mat (hip stays low, torso jolts upright, legs stretch forward)
+   spine(awake,pt(-58*size,-52*size),-.06,.12)
+   for(let i=0;i<2;i++){
+    leg(awake,i,pt((138-i*16)*size,-18*size),-0.18)
+    aim(awake,i,i?48:96,i?56:28,1)
+   }
+   ground(awake)
+   m=blend(lying,awake,wake)
+   if(wake<.01)spine(m,move(m.hip,0,-4*breath*size),m.lean,m.tilt)
+   ground(m)
+   a.wake=wake
+   a.hands=[wake>.3?'open':'fist','open'];a.face=wake>.25?'shock':'worry'
   }else if(a.rig.zombie){
    const [key,n]=({drag:['zWalkDrag',1.5],lurch:['zWalkLurch',2],twitch:['zIdleTwitch',1],alert:['zAlertTurn',1],chase:['zRunChase',3],bite:['zBiteLunge',1],zCrawl:['zCrawlDrag',1.5]})[id]
    m=n===1?at(key,u):loop(key,n)
@@ -344,6 +388,19 @@
    lock(a,0,x,y,0,k*release)
    lock(b,0,x,y,0,k*release)
    a.hands[0]='grip';b.hands[0]='grip'
+  }else if(id==='giveItem'){
+   a.m=a.sample('idleBreath',u);b.m=b.sample('idleBreath',u)
+   a.x=-12;b.x=264;a.lane=-34;b.lane=34
+   const give=ease(u,.08,.36),back=ease(u,.62,.90)
+   const recv=ease(u,.26,.54),pull=ease(u,.62,.90)
+   a.face='happy';b.face=u>.48?'happy':'worry'
+   spine(a.m,move(a.m.hip,6*(give-back),2),.08*(give-back),.06)
+   spine(b.m,move(b.m.hip,-6*(recv-pull),2),.08*(recv-pull),.06)
+   lock(a,0,124-40*back,-278+18*back,-16,give)
+   lock(b,0,128+38*pull,-278+18*pull,-16,recv)
+   a.hands[0]=u<.58?'grip':'open'
+   b.hands[0]=u>.46?'grip':'open'
+   a.giveU=u
   }else{
    const grab=id==='grab'
    a.m=a.sample('idleBreath',u);b.m=b.sample('idleBreath',u)
