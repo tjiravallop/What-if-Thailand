@@ -1,5 +1,7 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
+**00 ต้น · [ตรวจงานรวม](PRODUCTION_COMPLIANCE.md)** 00 รีวิวได้โดยตรงใน Gate เดิม เจมส์อนุมัติการเผยแพร่
+
 **00 ต้น · F3 Asset Factory** Batch 01 + 02 ผลิต FAR 108 ภาพ · [คัดเบื้องต้น 15 ภาพ](creative/environments/f3_reference/far_picks.csv) เทียบ key/seed กับรายงานแล้ว รอต้นฉบับ PNG และตรวจ SHA-256 ก่อนนำเข้า · ทดลอง B02_EP02_SHOPS_ALLEY_DAY S3 ฉากเดียว 02 จัด MID/NEAR จากคลังเดิม ส่ง 03 ทดสอบ P9 บนเครื่องพัฒนาแล้วส่ง 00 · พักเจน FAR และ BTS บันได รอภาพอ้างอิง
 
 **00 ต้น · คลังภาพ T14–T48** [35 ฉาก](creative/environments/handoff/HANDOFF_INDEX.json) · [166 พร็อพ](creative/environments/handoff/props_library/manifest.json) · [เทียบต้นฉบับ](creative/environments/handoff/sources/T14-T48/files.csv) ใช้ของเดิมก่อนสร้างเพิ่ม ตรวจตำแหน่ง near ของ T34 ขนาด 824×960 ก่อนใช้ สถานะสิทธิ์ตามทะเบียน G4
