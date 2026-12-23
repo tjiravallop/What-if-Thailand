@@ -147,3 +147,82 @@ class ProductionBatchTests(unittest.TestCase):
                 self.assertEqual(len(sheets), 2)
                 self.assertEqual(json.loads(z.read("cost.json"))["cache_hits"], 6)
                 self.assertEqual(json.loads(z.read("qc_summary.json"))["completed"], 6)
+
+    def test_color_preset_csv_12x3_cache_key_and_nonblocking_qc(self):
+        # Mock 12-scene Batch 02 CSV exercising all 6 color presets without depending on 02's branch
+        presets = ("NATURAL", "WARM", "VIBRANT", "DRAMA", "NIGHT", "THRILLER")
+        lines = [
+            "asset_id,category,series,episode,camera,description,reference,width,height,variants,color_preset"
+        ]
+        for i in range(12):
+            cp = presets[i % 6]
+            lines.append(
+                f'B02_MOCK_{i:02d},FAR,SHARED,EP002,eye_level_one_point,'
+                f'"Thai urban scene number {i}, wide clear floor for actor placement, clean plate, no text",'
+                f"creative/environments/handoff/T30/far.png,1600,1920,1,{cp}"
+            )
+        csv_p = self.home / "mock_batch_02.csv"
+        csv_p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+        jobs, assets, paused = pb.plan_batch(
+            csv_p, "f3signal-test.safetensors", "c" * 64, categories=("FAR",), seeds=3
+        )
+        self.assertEqual(len(assets), 12)
+        self.assertEqual(len(jobs), 36)
+        self.assertEqual(paused, {})
+        self.assertEqual({j["color_preset"] for j in jobs}, set(presets))
+
+        # Verify LoRA 0.8 / CN OFF / IP OFF and compose_color_prompts applied
+        for j in jobs:
+            nodes = {n["class_type"]: n["inputs"] for n in j["graph"].values()}
+            self.assertFalse(any("IPAdapter" in k or "ControlNet" in k for k in nodes))
+            self.assertEqual(nodes["LoraLoader"]["strength_model"], 0.8)
+            self.assertEqual(nodes["LoraLoader"]["strength_clip"], 0.0)
+            clips = [n["inputs"]["text"] for n in j["graph"].values() if n["class_type"] == "CLIPTextEncode"]
+            if j["color_preset"] != "THRILLER":
+                self.assertNotIn("teal", clips[0].lower())
+                self.assertNotIn("amber", clips[0].lower())
+
+        # Cache key MUST change when color_preset changes for the same scene
+        csv_changed = self.home / "mock_batch_02_changed.csv"
+        csv_changed.write_text(
+            csv_p.read_text(encoding="utf-8").replace(",NATURAL\n", ",NIGHT\n", 1),
+            encoding="utf-8",
+        )
+        jobs_changed, _, _ = pb.plan_batch(
+            csv_changed, "f3signal-test.safetensors", "c" * 64, categories=("FAR",), seeds=3
+        )
+        self.assertNotEqual(jobs[0]["key"], jobs_changed[0]["key"])
+        self.assertEqual(jobs[3]["key"], jobs_changed[3]["key"])  # unaffected scene keeps same key
+
+        # Invalid color_preset must fail before GPU
+        bad_csv = self.home / "mock_bad_color.csv"
+        bad_csv.write_text(
+            "asset_id,category,series,episode,camera,description,reference,width,height,variants,color_preset\n"
+            'B02_BAD,FAR,SHARED,EP002,eye_level_one_point,"Bad color test, no text",creative/environments/handoff/T30/far.png,1600,1920,1,NEON_FAKE\n',
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "Unknown color_preset"):
+            pb.plan_batch(bad_csv, "f3signal-test.safetensors", "c" * 64)
+
+        # End-to-end 3-job subset run: non-blocking color QC + Reviewer + Watchdog + ZIP
+        subset = jobs[:3]
+        root = self.home / "gpu" / "batch_02_color_test"
+        with (
+            patch.object(pb, "comfy", return_value=nullcontext()),
+            patch.object(pb.L, "render", return_value=self.png),
+        ):
+            ok = pb.run_batch(
+                root, "batch_02_color_test", subset, "c" * 64, {}, hourly=1.0, budget=2.0, minutes=30.0
+            )
+            self.assertTrue(ok)
+            self.assertTrue(watchdog.saved(self.home))
+            decisions = json.loads((root / "decisions.json").read_text())
+            self.assertEqual(len(decisions), 3)
+            for item in decisions:
+                self.assertEqual(item["color_preset"], "NATURAL")
+                self.assertNotIn("palette", item["qc"]["warnings"])
+                rec = json.loads((root / item["choice"] / item["key"] / "record.json").read_text())
+                self.assertIn("color_report", rec)
+                self.assertTrue(rec["color_report"]["non_blocking"])
+
