@@ -1,5 +1,7 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
+**00 ต้น · ตรวจรวม EP002+** [f49a2a1](https://github.com/tjiravallop/What-if-Thailand/commit/f49a2a1f60485f0ca7feea0548baf09fd6f9fb2a) รวมจำลองกับ 5439a3d ได้ EP001 คงเดิม · รอแก้ contacts ของช่วงย่อยทับงานเต็มและ cache ขาด scene.json · เชื่อม pan_factor และชื่อสี Asset Factory พร้อมฉาก B02 · รอลิงก์รายงานและ MP4 เดิมก่อนตรวจภาพเสียง ไม่ต้องเรนเดอร์ซ้ำ
+
 **00 ต้น · P9 Pilot** [พรีวิว 03](https://github.com/tjiravallop/What-if-Thailand/blob/29a0858e8317b98f4f63c2ba10bfc97be0adefdb/creative/pose_rig/p9/parallax_pilot/B02_EP02_SHOPS_ALLEY_DAY_P9_pilot_540x960.mp4) · ตรวจตัวอย่าง 5 วินาที เห็นการแยกชั้นฉาก แต่เท้าไถลช่วงเฟรม 54–60 และขอบฟ้าเด่นเกินฉาก NATURAL · 03 ปรับจังหวะและระบุวิธีสร้าง output/f3-rig.js ก่อนรวม รอเจมส์ดูพรีวิว
 
 **00 ต้น · [ตรวจงานรวม](PRODUCTION_COMPLIANCE.md)** 00 รีวิวได้โดยตรงใน Gate เดิม เจมส์อนุมัติการเผยแพร่
