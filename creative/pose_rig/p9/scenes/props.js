@@ -359,24 +359,6 @@
    if(c>.35&&front)drawCrate()
    else if(c<=.35&&!front)drawCrate()
   }
-  if(id==='eatDrink'&&!useMaster){
-   const drawBottle=()=>{
-    const dr=a.drink||0,h=p.arms[0].hand
-    const tiltAmt=0.06+dr*(0.16+0.68*Math.abs(s))
-    const tilt=Math.abs(s)>.18?-(s>0?1:-1)*tiltAmt:-0.10*dr
-    const ox=Math.abs(s)>.18?(s>0?1:-1)*dr*5:0
-    g.save();g.translate(h[0]+ox,h[1]+dr*2);g.rotate(tilt)
-    // Lower bottle body held in palm, narrow shoulder & cap pointing toward lips
-    box(g,-5.5,-8,11,22,3,'#8bd4ed',1.3)
-    box(g,-5.5,3,11,11,2,'#349ec6',0.8)
-    box(g,-5,-1,10,4.5,0,'#f4f7f9',0.6)
-    poly(g,'#8bd4ed',1.2,[-5.5,-8],[-3,-15],[3,-15],[5.5,-8])
-    box(g,-3.2,-21,6.4,6,1.5,'#195a78',1.0)
-    g.restore()
-   }
-   if(c<-.45&&!front)drawBottle()
-   else if(c>=-.45&&front)drawBottle()
-  }
   if(id==='sleepWake'&&!front&&!useMaster){
    // Quilted sleeping mat + pillow on the ground
    const x0=-265,x1=185,z0=-100,z1=100

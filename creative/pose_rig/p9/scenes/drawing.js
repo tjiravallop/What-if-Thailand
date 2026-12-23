@@ -373,6 +373,16 @@
      F3Hands.draw(g,pose,{...opts,angle:0,layer:'base'})
      phone(g,hand[0],hand[1]-11*size,0,size)
      F3Hands.draw(g,pose,{...opts,angle:0,layer:'cover'})
+    }else if(id==='eatDrink'&&i===0){
+     const dr=a.drink||0
+     const tiltAmt=0.06+dr*(0.16+0.68*abs(s))
+     const bTilt=abs(s)>.18?-(s>0?1:-1)*tiltAmt:-0.10*dr
+     const bOpts={...opts,angle:bTilt}
+     // Keep wrist locked to forearm; R6.1 grip centre sits ~8*size ahead of wrist along hand axis
+     const bx=hand[0]+sin(bTilt)*8*size,by=hand[1]-cos(bTilt)*8*size
+     F3Hands.draw(g,'grip',{...bOpts,x:hand[0],y:hand[1],layer:'base'})
+     bottle(g,bx,by,bTilt,size)
+     F3Hands.draw(g,'grip',{...bOpts,x:hand[0],y:hand[1],layer:'cover'})
     }else F3Hands.draw(g,pose,opts)
    }
    const useMaster=profile&&(native.has(id)||id==='pillion'&&!j)&&!a.look&&!a.angle
@@ -386,6 +396,15 @@
   box(g,-5.5,-10,11,18,1,'#59d3cf');box(g,-4,-8,8,6,1,'#fbf3c9')
   box(g,-4,0,6,1,0,'#142843');box(g,-4,3,8,1,0,'#142843')
   oval(g,0,10,1,1,'#ffeecc');g.restore()
+ }
+ function bottle(g,x,y,ang,scale=1){
+  g.save();g.translate(x,y);g.rotate(ang);g.scale(scale,scale)
+  box(g,-6,-10,12,24,3,'#8bd4ed',1.3)
+  box(g,-6,2,12,12,2,'#349ec6',0.8)
+  box(g,-5.4,-2,10.8,5,0,'#f4f7f9',0.6)
+  poly(g,'#8bd4ed',1.2,[-6,-10],[-3.2,-18],[3.2,-18],[6,-10])
+  box(g,-3.5,-24,7,6,1.5,'#195a78',1.0)
+  g.restore()
  }
  function shadow(g,scene,v){
   const {a,p,origin}=v
