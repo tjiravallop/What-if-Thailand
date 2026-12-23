@@ -76,3 +76,16 @@ node creative/pose_rig/p9/scenes/render.cjs --rear 14 15
 ```
 
 ได้ profiles.jpg, R14-180.mp4 และ R15-180.mp4 แยกจากคลิปมาตรฐาน ตัวตรวจวัดความสูงและแนวคางบนภาพที่ตัดพื้นใส ตรวจจุดจับด้ามไม้ แฮนด์ ที่พักเท้า และระยะกางเข่าในมุมหลัง การประเมินความเป็นธรรมชาติของท่ายังรอผู้ใช้ดูคลิป
+
+## โหมดฝูงชน Silhouette (No-Detail)
+
+ใช้ `F3Scenes.silhouette(ctx, frame, view, opts)` เพื่อวางฝูงชนฉากหลังโดยไม่แย่งจุดสายตาจากตัวเอก ดึงท่าเดิมได้ครบทั้ง 54 ฉาก × 8 มุมโดยไม่ต้องวาด Asset ใหม่ มีชุดสีแนะนำใน `F3Scenes.silhouettePalettes` (`dusk`, `day`, `night`)
+
+```js
+const pal = F3Scenes.silhouettePalettes.night
+// โหมด 1: เงาแบนล้วน ไม่มีตาขาว (ค่าเริ่มต้น)
+F3Scenes.silhouette(ctx, frame, 45, { color: pal.zombie, alpha: 0.85, x: 400, y: 760, scale: 0.7 })
+
+// โหมด 2: เงาซอมบี้เปิดตาขาวจาง ๆ (เฉพาะซอมบี้และมุมที่หันหน้าเข้ากล้อง)
+F3Scenes.silhouette(ctx, frame, 45, { color: pal.zombie, eyes: true, eyeColor: pal.eye, x: 600, y: 760, scale: 0.7 })
+```

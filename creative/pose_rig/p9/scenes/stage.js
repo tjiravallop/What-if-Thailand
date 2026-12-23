@@ -169,5 +169,68 @@
   label(g,shot.pair+'    •    '+shot.site,30,1575,26,mint)
   label(g,'P9    /    24 FPS',868,1575,25,cream,'right')
  }
- Object.assign(S,{panel,page,bounds})
+ const silhouettePalettes={
+  dusk:{far:'#c89b82',mid:'#7a5e63',zombie:'#524957',eye:'#f4f0cf',fog:'rgba(255,235,200,0.22)'},
+  day:{far:'#8fa8ac',mid:'#4b626d',zombie:'#384b52',eye:'#eef7e8',fog:'rgba(235,245,242,0.24)'},
+  night:{far:'#7d5b6e',mid:'#3c2e45',zombie:'#2a2033',eye:'#f2f7c8',fog:'rgba(90,65,95,0.22)'}
+ }
+ let silCanvas=null
+ // Draw any P9 frame as a flat faceless silhouette (no new assets required).
+ // opts.eyes=false (default): pure flat silhouette for humans & zombies.
+ // opts.eyes=true: adds subtle pale eyes on zombie actors facing the camera.
+ function silhouette(g,frame,view,opts={}){
+  const {color='#5a5666',alpha=.85,eyes=false,eyeColor='#f4f0cf',blur=0,x=0,y=0,scale=1}=opts
+  const size=max(1,Math.ceil(opts.canvasSize||720))
+  if(!silCanvas)silCanvas=document.createElement('canvas')
+  if(silCanvas.width!==size||silCanvas.height!==size){silCanvas.width=silCanvas.height=size}
+  const og=silCanvas.getContext('2d')
+  const cx=size*.5,cy=size*.78
+  og.save()
+  og.setTransform(1,0,0,1,0,0)
+  og.clearRect(0,0,size,size)
+  og.translate(cx,cy)
+  og.scale(scale,scale)
+  S.action(og,frame,view)
+  og.setTransform(1,0,0,1,0,0)
+  og.globalCompositeOperation='source-in'
+  og.fillStyle=color
+  og.fillRect(0,0,size,size)
+  og.globalCompositeOperation='source-over'
+  if(eyes){
+   const proj=S.project(frame,view)
+   for(const v of proj.list){
+    if(!v.p.z)continue
+    const ang=((v.angle%360)+360)%360
+    // Skip rear-facing views where eyes would not be visible.
+    if(ang>120&&ang<240)continue
+    const w=v.p.limbWidth||1
+    const side=sin(ang*PI/180)
+    const front=cos(ang*PI/180)
+    const fx=v.origin[0]+v.p.face[0]
+    const fy=v.origin[1]+v.p.face[1]-4*w
+    const ex=fx+side*6.5*w
+    const ey=fy+1.5*w
+    const spread=max(1.2,abs(front)*4.8*w)
+    const r=max(1.4,2.2*w)
+    og.save()
+    og.translate(cx,cy)
+    og.scale(scale,scale)
+    og.fillStyle=eyeColor
+    if(abs(front)<.35){
+     og.beginPath();og.ellipse(ex,ey,r*1.15,r*.78,0,0,2*PI);og.fill()
+    }else{
+     og.beginPath();og.ellipse(ex-spread,ey,r,r*.72,0,0,2*PI);og.fill()
+     og.beginPath();og.ellipse(ex+spread,ey,r,r*.72,0,0,2*PI);og.fill()
+    }
+    og.restore()
+   }
+  }
+  og.restore()
+  g.save()
+  g.globalAlpha=alpha
+  if(blur>0)g.filter='blur('+blur+'px)'
+  g.drawImage(silCanvas,x-cx,y-cy)
+  g.restore()
+ }
+ Object.assign(S,{panel,page,bounds,silhouette,silhouettePalettes})
 })(F3Scenes)
