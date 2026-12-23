@@ -77,15 +77,7 @@
  }
  // Keep the same jaw anchor in native Master and projected P9 profiles.
  function infectedProfile(g,index){
-  if(index<=5)return R.drawZombieProfile(g,'Z'+pad(index))
-  const n=index-6
-  const [height,bottom]=({23:[80,27],24:[78,24],28:[72.5,30]})[index]||[72.5,24]
-  // Z24 includes a sliver of the old shoulder behind the ear. Exclude it
-  // from both renders and the rim mask without shifting the crop origin.
-  const trim=index===24?67:0
-  const offset=trim*72.5/192
-  g.drawImage(images[6],n%5*192+trim,Math.floor(n/5)*192,192-trim,192,
-   -35.5+offset,bottom-height,72.5-offset,height)
+  return R.drawZombieProfile(g,'Z'+pad(index))
  }
  function paintHead(g,m,index,col,zombie){
   const face=m.face??1,look=m.look??1,width=.44+.56*Math.abs(face)
@@ -96,6 +88,7 @@
    path(g,ink,'M-42 5 Q-47 -47 1 -47 Q48 -47 42 7 L24 23 -4 17 -26 22Z')
    path(g,'#333146','M-33 -15 Q-21 -49 21 -37 L4 -35 14 -29 -7 -33Z')
   }else if(zombie){
+   g.rotate(-.28*m.tilt)
    g.scale(2,2)
    infectedProfile(g,index)
   }else{
@@ -343,11 +336,15 @@
  // P9 cutout in a centered 52-unit box, including the five original infected.
  function sheetHead(ctx,id,expression='worry'){
   const z=id.startsWith('Z'),i=z?Number(id.slice(1)):heads.indexOf(id)
-  if(z&&i<=5)return R.drawZombieHead(ctx,id,-30,-30,60)
-  const n=z?i-6:i, cell=z?192:176
-  const col=z?n%5:expressions.indexOf(expression)
+  if(z){
+   ctx.save();ctx.translate(0,7)
+   const ok=infectedProfile(ctx,i)
+   ctx.restore()
+   return ok
+  }
+  const col=expressions.indexOf(expression)
   if(i<0||col<0)throw Error('Unknown head or expression '+id)
-  ctx.drawImage(images[z?6:Math.floor(n/15)],col*cell,(z?Math.floor(n/5):n%15)*cell,cell,cell,-27,-27,54,54)
+  ctx.drawImage(images[Math.floor(i/15)],col*176,i%15*176,176,176,-27,-27,54,54)
  }
  // Sheets 0–11 have two triples per row. Sheets 12–15 have six 45° keys per row.
  const ids=heads.concat(undead.map(p=>p.head))
