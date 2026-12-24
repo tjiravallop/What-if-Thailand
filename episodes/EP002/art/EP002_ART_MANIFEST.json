@@ -1,6 +1,6 @@
 {
   "episode": "EP002",
-  "version": "audited-final-r3",
+  "version": "audited-final-r4-blocking-fix",
   "base_commit": "3118926",
   "branch": "wit/ep002/art",
   "source_story": "episodes/EP002/EP002_G1_STORY.md",
@@ -79,7 +79,7 @@
         {
           "id": "T25",
           "scene_json": "creative/environments/handoff/T25/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": true,
           "alpha_cutout": "sky",
           "anchor": {
@@ -135,7 +135,7 @@
         {
           "id": "T30",
           "scene_json": "creative/environments/handoff/T30/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": false,
           "alpha_cutout": "sky",
           "anchor": {
@@ -200,7 +200,7 @@
         {
           "id": "T30",
           "scene_json": "creative/environments/handoff/T30/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": false,
           "alpha_cutout": "sky",
           "anchor": {
@@ -243,7 +243,23 @@
         "creative/environments/handoff/props_library/Thai_Signs_BusTraffic/thai_bus_stop_sign.png"
       ],
       "compliance_note": "Rule-of-Three beat 1 (4s); fictional taxi plate",
-      "status": "ready_for_03"
+      "status": "ready_for_03",
+      "blocking_fix": {
+        "taxi_and_24A_side": "left_road_lane",
+        "taxi_x_in_1080": [
+          120,
+          560
+        ],
+        "taxi_road_y": 1560,
+        "driver_24A_inside_taxi": true,
+        "fahsai_01A_side": "right_sidewalk",
+        "fahsai_01A_x_in_1080": [
+          640,
+          820
+        ],
+        "fahsai_01A_ground_y": 1640,
+        "note": "Keep 01A on right sidewalk waving toward taxi+24A on left road lane (do not place 01A in road or 24A standing on sidewalk)."
+      }
     },
     {
       "shot_id": "SC02_SH05",
@@ -276,7 +292,7 @@
         {
           "id": "T30",
           "scene_json": "creative/environments/handoff/T30/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": false,
           "alpha_cutout": "sky",
           "anchor": {
@@ -333,7 +349,7 @@
         {
           "id": "T30",
           "scene_json": "creative/environments/handoff/T30/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": false,
           "alpha_cutout": "sky",
           "anchor": {
@@ -383,7 +399,7 @@
         {
           "id": "T28",
           "scene_json": "creative/environments/handoff/T28/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Backdrop_Thai_SuburbRainyNight_Window.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Backdrop_Thai_SuburbRainyNight_Window.png",
           "has_near": false,
           "alpha_cutout": "windows",
           "anchor": {
@@ -450,7 +466,7 @@
         {
           "id": "T30",
           "scene_json": "creative/environments/handoff/T30/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": false,
           "alpha_cutout": "sky",
           "anchor": {
@@ -473,7 +489,7 @@
         {
           "id": "T34",
           "scene_json": "creative/environments/handoff/T34/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": true,
           "alpha_cutout": "sky",
           "anchor": {
@@ -589,7 +605,7 @@
         {
           "id": "T44",
           "scene_json": "creative/environments/handoff/T44/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": false,
           "alpha_cutout": "sky",
           "anchor": {
@@ -754,26 +770,70 @@
       "bg_asset_raw": "T31",
       "bg_refs": [
         {
-          "id": "T31",
-          "scene_json": "creative/environments/handoff/T31/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
+          "id": "T32",
+          "role": "recommended_driver_and_rearview_cutin",
+          "scene_json": "creative/environments/handoff/T32/scene.json",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
           "has_near": true,
           "alpha_cutout": "windows",
           "anchor": {
-            "horizon_y": 840,
+            "horizon_y": 770,
+            "rearview_mirror_box_plate1600": [
+              646,
+              416,
+              954,
+              514
+            ],
+            "steering_wheel_box_plate1600": [
+              975,
+              745,
+              1375,
+              1165
+            ],
+            "driver_24A_x_plate1600": [
+              1080,
+              1260
+            ],
+            "driver_24A_head_y": [
+              560,
+              760
+            ],
+            "driver_24A_standing_ref_px": 1100,
+            "mode": "car_interior_front_driver_and_mirror",
+            "blocking_rule": "Use T32 for driver 24A (right-hand drive) in SH15 0-3s, rearview mirror Z reflection cut-in (SH15 3-5.5s), and 24A shock cut-in (SH16 2.5-5.5s); reverse-cut to T31 for Z alone on rear bench."
+          }
+        },
+        {
+          "id": "T31",
+          "scene_json": "creative/environments/handoff/T31/scene.json",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
+          "has_near": true,
+          "alpha_cutout": "windows",
+          "anchor": {
+            "horizon_y": 760,
             "vp": null,
-            "seat_y": 1340,
-            "headrest_y_range": [
+            "seat_y": 1400,
+            "backrest_y_range": [
               630,
-              780
+              1340
+            ],
+            "headrest_y_range": [
+              620,
+              790
             ],
             "window_y_range": [
               400,
               880
             ],
-            "char_height_px": 640,
-            "rear_char_height_ref_px": 560,
-            "mode": "car_interior_rear_view"
+            "rear_z_standing_ref_px": 1300,
+            "rear_z_visible_upper_px": 760,
+            "rear_z_x_in_1080": [
+              520,
+              860
+            ],
+            "mode": "car_interior_rear_seat_only",
+            "blocking_rule": "T31 shows ONLY the large rear bench (~710px backrest). Place ONLY Z silhouette on center-right rear seat (seat_y~1400, head y:620..800, standing_ref~1300px). NEVER place driver 24A on the rear bench.",
+            "ots_fallback_if_no_t32": "If keeping T31 only, pan plate hard-left (x:0..1080) and place 24A as large foreground OTS at front seatback edge (x:0..320, standing_ref~1350px) or cut to tight 24A close-up."
           }
         }
       ],
@@ -799,7 +859,13 @@
         "episodes/EP002/art/effects/time_badges.html"
       ],
       "compliance_note": "Closes taxi logic; mobile visibility via red/amber rear backlight; F3Scenes.silhouette() flat mode",
-      "status": "ready_for_03"
+      "status": "ready_for_03",
+      "blocking_fix": {
+        "shot_reverse_shot": true,
+        "driver_24A_bg": "T32 (recommended: right-hand steering wheel + rearview mirror) OR T31 hard-left OTS",
+        "rear_Z_bg": "T31 (Z silhouette ALONE on center-right rear bench, standing_ref~1300px, head y:620..800)",
+        "never_overlap": "Do NOT place 24A and Z on the same rear bench in T31."
+      }
     },
     {
       "shot_id": "SC05_SH16",
@@ -810,32 +876,76 @@
       "bg_asset_raw": "T31 -> T34",
       "bg_refs": [
         {
-          "id": "T31",
-          "scene_json": "creative/environments/handoff/T31/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
+          "id": "T32",
+          "role": "recommended_driver_and_rearview_cutin",
+          "scene_json": "creative/environments/handoff/T32/scene.json",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
           "has_near": true,
           "alpha_cutout": "windows",
           "anchor": {
-            "horizon_y": 840,
+            "horizon_y": 770,
+            "rearview_mirror_box_plate1600": [
+              646,
+              416,
+              954,
+              514
+            ],
+            "steering_wheel_box_plate1600": [
+              975,
+              745,
+              1375,
+              1165
+            ],
+            "driver_24A_x_plate1600": [
+              1080,
+              1260
+            ],
+            "driver_24A_head_y": [
+              560,
+              760
+            ],
+            "driver_24A_standing_ref_px": 1100,
+            "mode": "car_interior_front_driver_and_mirror",
+            "blocking_rule": "Use T32 for driver 24A (right-hand drive) in SH15 0-3s, rearview mirror Z reflection cut-in (SH15 3-5.5s), and 24A shock cut-in (SH16 2.5-5.5s); reverse-cut to T31 for Z alone on rear bench."
+          }
+        },
+        {
+          "id": "T31",
+          "scene_json": "creative/environments/handoff/T31/scene.json",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
+          "has_near": true,
+          "alpha_cutout": "windows",
+          "anchor": {
+            "horizon_y": 760,
             "vp": null,
-            "seat_y": 1340,
-            "headrest_y_range": [
+            "seat_y": 1400,
+            "backrest_y_range": [
               630,
-              780
+              1340
+            ],
+            "headrest_y_range": [
+              620,
+              790
             ],
             "window_y_range": [
               400,
               880
             ],
-            "char_height_px": 640,
-            "rear_char_height_ref_px": 560,
-            "mode": "car_interior_rear_view"
+            "rear_z_standing_ref_px": 1300,
+            "rear_z_visible_upper_px": 760,
+            "rear_z_x_in_1080": [
+              520,
+              860
+            ],
+            "mode": "car_interior_rear_seat_only",
+            "blocking_rule": "T31 shows ONLY the large rear bench (~710px backrest). Place ONLY Z silhouette on center-right rear seat (seat_y~1400, head y:620..800, standing_ref~1300px). NEVER place driver 24A on the rear bench.",
+            "ots_fallback_if_no_t32": "If keeping T31 only, pan plate hard-left (x:0..1080) and place 24A as large foreground OTS at front seatback edge (x:0..320, standing_ref~1350px) or cut to tight 24A close-up."
           }
         },
         {
           "id": "T34",
           "scene_json": "creative/environments/handoff/T34/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": true,
           "alpha_cutout": "sky",
           "anchor": {
@@ -877,7 +987,13 @@
         "episodes/EP002/art/props/taxi_green_yellow_clean.png"
       ],
       "compliance_note": "Single episode censor split; F3Scenes.silhouette() zombie white-eyes mode for 0.5s mobile readability; no gore",
-      "status": "ready_for_03"
+      "status": "ready_for_03",
+      "blocking_fix": {
+        "shot_reverse_shot": true,
+        "driver_24A_bg": "T32 (recommended: right-hand steering wheel + rearview mirror) OR T31 hard-left OTS",
+        "rear_Z_bg": "T31 (Z silhouette ALONE on center-right rear bench, standing_ref~1300px, head y:620..800)",
+        "never_overlap": "Do NOT place 24A and Z on the same rear bench in T31."
+      }
     },
     {
       "shot_id": "SC05_SH17",
@@ -945,7 +1061,7 @@
         {
           "id": "T34",
           "scene_json": "creative/environments/handoff/T34/scene.json",
-          "sky_parallax": "creative/environments/handoff/sky_parallax/../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+          "sky_parallax": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
           "has_near": true,
           "alpha_cutout": "sky",
           "anchor": {
@@ -1055,7 +1171,8 @@
     "Added deterministic setProgress(t) API to animated overlays and locked ride_th_surge punch-zoom + village_chat_rumor bubbles strictly inside Safe Box x:120-780 y:288-1040",
     "Flagged T34/near.png (824x960 rolling shutter, not full-plate) and T14/near.png (dusk birds, must hide in SH19 night shot)",
     "Final Chromium DOM & visual audit: fixed .fare-price overflow in ride_th_surge.html (inline-block + overflow:hidden) and moved ep003_endcard.html strictly inside Safe Box x:120-780 y:288-1040",
-    "Final 30-prop visual compliance audit: swapped t19_rear_crossover_black.png (small Mazda badge) -> t19_rear_pickup_cage_white.png; removed bkk_sign_sukhumvit_rd.png (official BMA seal) and thai_pole_streetlight.png (wire cutout artifact)"
+    "Final 30-prop visual compliance audit: swapped t19_rear_crossover_black.png (small Mazda badge) -> t19_rear_pickup_cage_white.png; removed bkk_sign_sukhumvit_rd.png (official BMA seal) and thai_pole_streetlight.png (wire cutout artifact)",
+    "Blocking audit fix (r4): corrected T31 rear-bench scale (Z standing_ref 560px -> 1300px to match ~710px backrest), separated driver 24A from T31 rear bench via library T32 shot/reverse-shot (or hard-left OTS fallback), and swapped SC02_SH04 left/right lanes so taxi+24A stay on left road and 01A stands on right sidewalk"
   ],
   "missing_items_handoff": [
     "Real TTS audio generation and listening verification (7 Voice IDs) before locking timeline or full render (Audio team)",
