@@ -11,8 +11,10 @@
 - `ep002_director.js` + `ep002_stage.html` — Animation ครบ 20 ช็อต (Parallax, Camera Beats ทุก ~3 วิ, Micro-Action, Expression, Prop Attachment, `T32` ครอป `x=360..1440`, `T31` เงา `Z` ตัวเดียว, `SH04` ล็อกเลนถนนซ้าย/ฟุตบาทขวา, ซ่อน `T14/near.png` ใน `SH19`, ไม่ยืด `T34/near.png` และ HTML Overlays ของ 02 Art)
 - `render_ep002.py` — ตัวรันครบ 3 โหมด (`plan`, `contact-sheet`, `render`) พร้อม HTTP server บน `('127.0.0.1', 0)`, Playwright Chromium headless `--disable-gpu`, Parallel `--workers N`, SHA-256 Cache/Resume + Atomic Writes
 - `EP002_MOTION_BLOCKING.json`, `validate_ep002_motion.cjs`, `preview_ep002_blocking.py` — ไฟล์อ้างอิงและตัวตรวจ Blocking
-- **R02 Visual Correction Deliverables**:
-  - `EP002_R02_corrected_contact_sheet.jpg` — Contact Sheet ขนาดใหญ่ (`2160×3976`, `540×960` ต่อเฟรม) ครบ 16 มุมเฉพาะช็อตที่แก้ (`SH04`, `SH06`, `SH07`, `SH08`, `SH10`, `SH12`, `SH13`, `SH15`, `SH16`, `SH17`)
+- **R02 Full Visual Scale & Composition Deliverables**:
+  - `EP002_contact_sheet_20shots.jpg` — Contact Sheet ใหม่ครบ 20 ช็อต (29 มุมสำคัญ, `1800×4008`)
+  - `EP002_R02_before_after.jpg` — เปรียบเทียบ Before (`da3252c`) / After (`R02`) ครบ 12 คู่ (`SH04`, `SH06`, `SH08`, `SH12`, `SH13`, `SH15`, `SH16`, `SH17`)
+  - `EP002_R02_taxi_zoom_showcase.jpg` — ภาพขยายฉากแท็กซี่ทั้งภายในและภายนอก (`2160×3966`, `720×1280` ต่อช่อง 9 มุม)
   - `EP002_R02_SH15_SH16_preview_540p.mp4` — Motion Preview 540p (`540×960`, `24fps`, `431` เฟรม / `17.958` วิ) เฉพาะ `SC05_SH15` + `SC05_SH16`
 
 ---

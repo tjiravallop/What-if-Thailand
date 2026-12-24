@@ -255,12 +255,15 @@
           qaOut.poses.push({ actor: spec.id || spec.pair, layer: spec.depthLayer || 'hero', sil: false, cx: Math.round(cx), cy: Math.round(cy), angles: { lean: Math.round((m?.lean || 0) * 1000) / 1000 } });
         }
       }
-      // Optional clean handkerchief / bandage prop anchored near character wrist
-      if (spec.wristProp && fr.cast?.[0]?.m?.arm?.[0]?.wrist) {
-        const wr = fr.cast[0].m.arm[0].wrist;
-        const wx = x + wr.x * 0.45 * sc;
-        const wy = y + wr.y * 0.45 * sc;
-        drawProp(spec.wristProp, wx, wy, 48 * sc * 0.55, null, { anchorX: 0.5, anchorY: 0.5 });
+      // Optional clean handkerchief / bandage prop anchored directly to angle-projected hand/wrist bone (works at ALL angles!)
+      if (spec.wristProp) {
+        const wProj = F3Scenes.project(fr, angle)?.list?.[0];
+        const handPt = wProj?.p?.arms?.[0]?.hand;
+        if (handPt) {
+          const wx = x + ((wProj.origin?.[0] || 0) + handPt[0]) * sc;
+          const wy = y + ((wProj.origin?.[1] || 0) + handPt[1]) * sc;
+          drawProp(spec.wristProp, wx, wy, 48 * sc * 0.55, null, { anchorX: 0.5, anchorY: 0.5 });
+        }
       }
     }
 
@@ -319,7 +322,7 @@
       const mx = spec.x + dir * ((el.x + wr.x) * 0.5) * sc;
       const my = spec.y + ((el.y + wr.y) * 0.5) * sc;
       const ang = Math.atan2(wr.y - el.y, dir * (wr.x - el.x));
-      drawProp('episodes/EP002/art/props/hero_arm_bandage.svg', mx, my, 46 * sc, null, { anchorX: 0.5, anchorY: 0.5, rot: ang });
+      drawProp('episodes/EP002/art/props/hero_arm_bandage.svg', mx, my, 62 * sc, null, { anchorX: 0.5, anchorY: 0.5, rot: ang });
     }
 
     // Subtle animated sweat drop on temple in SH14
@@ -395,11 +398,11 @@
     SC01_SH01: [
       'creative/environments/handoff/T19/far.png',
       'creative/environments/handoff/T19/near.png',
-      'creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png',
-      'creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_pink.png',
       'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png',
+      'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png',
       'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png',
       'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_bmta_orange.png',
+      'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_ev_blue.png',
     ],
     SC01_SH02: [
       SKY_DUSK,
@@ -450,9 +453,10 @@
     SC03_SH11: [
       'creative/environments/handoff/T19/far.png',
       'creative/environments/handoff/T19/near.png',
-      'creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png',
       'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png',
       'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png',
+      'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png',
+      'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_bmta_orange.png',
       'creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_ev_blue.png',
     ],
     SC04_SH12: [
@@ -529,34 +533,57 @@
     return { z, fx, fy };
   }
 
-  // Helper: render T19 gridlocked traffic BELOW T19/near.png railing
+  // Helper: render T19 gridlocked traffic strictly ON road lanes (y<=1248, clipped above overpass stairs, all rear high-angle)
   function drawT19Traffic(f, dense = false) {
+    // Measured T19/far.png road geometry: VP=(550,690), median x=550..595, overpass stair lip y=1250
+    // All vehicles use T19_HighAngle_Rear assets so direction & camera pitch match 100%, width scales monotonically with y
     const cars = dense ? [
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 470, 910, 120],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 650, 930, 132],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_ev_blue.png', 340, 1060, 210],
-      ['creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png', 590, 1085, 195],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 820, 1105, 190],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 280, 1265, 250],
-      ['creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png', 555, 1295, 265],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_ev_blue.png', 840, 1330, 290],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 350, 1470, 310],
-      ['creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png', 690, 1495, 320],
+      // Far row (y ~ 845..865, lane width ~90px)
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 405, 850, 72],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 498, 856, 76],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 638, 856, 76],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 735, 862, 74],
+      // Mid-far row (y ~ 965..985, lane width ~125px)
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_ev_blue.png', 345, 975, 112],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 475, 980, 102],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 662, 982, 106],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 792, 988, 108],
+      // Mid-near row (y ~ 1110..1130, lane width ~175px)
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 255, 1118, 146],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 435, 1124, 152],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_bmta_orange.png', 698, 1126, 162],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 882, 1132, 148],
+      // Near row right above overpass lip (y ~ 1242..1248, lane width ~210px — NEVER on stairs!)
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 180, 1246, 182],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 392, 1248, 192],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 735, 1248, 194],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 948, 1246, 184],
     ] : [
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 480, 920, 125],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 690, 950, 145],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_bmta_orange.png', 360, 1110, 225],
-      ['creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png', 630, 1135, 210],
-      ['creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_pink.png', 320, 1315, 265],
-      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 625, 1340, 275],
-      ['creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png', 480, 1500, 325],
+      // SH01 Rush-hour jam (slightly less packed than SH11 full gridlock, clean lane alignment)
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 405, 855, 74],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 642, 860, 76],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_bmta_orange.png', 348, 985, 116],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 478, 990, 104],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 668, 992, 108],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 260, 1122, 148],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png', 438, 1128, 146],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_ev_blue.png', 705, 1130, 162],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_mpv_champagne.png', 392, 1248, 190],
+      ['creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png', 742, 1248, 192],
     ];
     const pulse = 0.62 + 0.18 * Math.sin(f * 0.22);
+    ctx.save();
+    // Clip strictly to road deck ABOVE overpass staircase lip (y<=1252) so zero cars ever bleed onto stairs
+    ctx.beginPath();
+    ctx.rect(0, 680, W, 572);
+    ctx.clip();
     for (const [path, cx, cy, w] of cars) {
+      drawGroundShadow(cx, cy - 4, w * 0.48, w * 0.10, 0.36);
       drawProp(path, cx, cy, w, null, { anchorX: 0.5, anchorY: 1.0 });
-      drawTaillightGlow(cx - w * 0.28, cy - w * 0.16, w * 0.13, w * 0.06, pulse);
-      drawTaillightGlow(cx + w * 0.28, cy - w * 0.16, w * 0.13, w * 0.06, pulse);
+      drawTaillightGlow(cx - w * 0.30, cy - w * 0.26, w * 0.14, w * 0.06, pulse);
+      drawTaillightGlow(cx + w * 0.30, cy - w * 0.26, w * 0.14, w * 0.06, pulse);
     }
+    ctx.restore();
   }
 
   // Helper: draw T34/near.png UNSTRETCHED at exact rolling shutter box (plate x:240..880 -> 1080 canvas x:-20..620, y:680..1426)
@@ -582,11 +609,14 @@
 
     switch (shotId) {
       case 'SC01_SH01': {
-        const z = f < 66 ? sLerp(1.0, 1.05, seg(f, 0, 66)) : sLerp(1.05, 1.24, seg(f, 66, totalFrames - 1));
-        const pan = f < 66 ? sLerp(-80, 35, seg(f, 0, 66)) : sLerp(35, 10, seg(f, 66, totalFrames - 1));
-        const cam = beginCamera(z, 540, 1140);
+        const z = f < 66 ? sLerp(1.0, 1.04, seg(f, 0, 66)) : sLerp(1.04, 1.18, seg(f, 66, totalFrames - 1));
+        const pan = f < 66 ? sLerp(-55, 25, seg(f, 0, 66)) : sLerp(25, 0, seg(f, 66, totalFrames - 1));
+        const cam = beginCamera(z, 540, 1080);
         drawPlate('creative/environments/handoff/T19/far.png', pan * 0.45);
+        ctx.save();
+        ctx.translate(pan * 0.45, 0);
         drawT19Traffic(f, false);
+        ctx.restore();
         // Overpass railing STRICTLY ABOVE all vehicles
         drawPlate('creative/environments/handoff/T19/near.png', pan * 1.0);
         ctx.restore();
@@ -595,21 +625,23 @@
       }
 
       case 'SC01_SH02': {
-        const z = f < 95 ? sLerp(1.0, 1.04, seg(f, 0, 95)) : sLerp(1.04, 1.14, seg(f, 95, totalFrames - 1));
-        const pan = f < 95 ? sLerp(-70, 25, seg(f, 0, 95)) : sLerp(25, 40, seg(f, 95, totalFrames - 1));
+        // R02: T25 BTS platform — adults 75-90% of screen-door height at platform depth, staggered cleanly so ZERO merging!
+        const z = f < 95 ? sLerp(1.0, 1.04, seg(f, 0, 95)) : sLerp(1.04, 1.12, seg(f, 95, totalFrames - 1));
+        const pan = f < 95 ? sLerp(-55, 20, seg(f, 0, 95)) : sLerp(20, 35, seg(f, 95, totalFrames - 1));
         const cam = beginCamera(z, 460, 1280);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T25/far.png', pan * 0.4);
         drawProp('creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_exit_1_left.png', 520 + pan * 0.55, 620, 340, null, { anchorX: 0.5, anchorY: 0.5 });
-        drawProp('creative/environments/handoff/props_library/Thai_Props_BTS/bts_info_pillar.png', 860 + pan * 0.7, 1520, 175, null);
-        // Rushing crowd BEHIND T25/near.png pillar, scaled by perspective depth
-        drawP9({ id: 'crowd_14A', pair: '14/14A', motion: 'f3.walkBrisk', face: 'worry', angle: 90, x: lerp(-60, 980, u) + pan * 0.55, y: 1380, heightPx: 390, depthLayer: 'far' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: 'crowd_13A', pair: '13/13A', motion: 'f3.runPanic', face: 'fear', angle: 90, x: lerp(-120, 1240, u) + pan * 0.65, y: 1455, heightPx: 435, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: 'crowd_02A', pair: '02/02A', motion: 'flee', face: 'worry', angle: 90, x: lerp(-240, 1180, clamp(u * 1.15 - 0.1)) + pan * 0.72, y: 1500, heightPx: 475, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawGroundShadow(865 + pan * 0.7, 1540, 80, 14, 0.34);
+        drawProp('creative/environments/handoff/props_library/Thai_Props_BTS/bts_info_pillar.png', 865 + pan * 0.7, 1545, 205, null);
+        // Rushing commuters staggered by depth & X-lane BEHIND T25/near.png pillar (never clumping on 05A!)
+        drawP9({ id: 'crowd_14A', pair: '14/14A', motion: 'f3.walkBrisk', face: 'worry', angle: 90, x: lerp(380, 960, u) + pan * 0.52, y: 1345, heightPx: 355, depthLayer: 'far' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: 'crowd_13A', pair: '13/13A', motion: 'f3.runPanic', face: 'fear', angle: 90, x: lerp(140, 840, u) + pan * 0.64, y: 1455, heightPx: 465, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: 'crowd_02A', pair: '02/02A', motion: 'flee', face: 'worry', angle: 90, x: lerp(-180, 560, u) + pan * 0.74, y: 1535, heightPx: 545, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
         // T25 foreground pillar OVER rushing crowd
         drawPlate('creative/environments/handoff/T25/near.png', pan * 1.0);
-        // 05/05A foreground near pillar reacting to rush
-        drawP9({ id: '05A', pair: '05/05A', motion: f < 80 ? 'freeze' : 'whip', face: 'worry', angle: 45, x: 430 + pan * 0.9, y: 1580, heightPx: 590, depthLayer: 'hero', f0: f < 80 ? 0 : 80, f1: f < 80 ? 80 : totalFrames }, f, totalFrames, cam, contacts, qa);
+        // 05/05A BTS officer cleanly separated at foreground-left beside pillar
+        drawP9({ id: '05A', pair: '05/05A', motion: f < 80 ? 'freeze' : 'whip', face: 'worry', angle: 45, x: 310 + pan * 0.9, y: 1625, heightPx: 645, depthLayer: 'hero', f0: f < 80 ? 0 : 80, f1: f < 80 ? 80 : totalFrames }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
         applyGrade('bts_platform_asok', 0.5);
         badgeUrl = 'episodes/EP002/art/effects/time_badges.html';
@@ -618,27 +650,30 @@
       }
 
       case 'SC01_SH03': {
+        // R02: T30 rush hour — real-scale BMA trash bins (w=330 ~95cm) + separated walking lanes (ZERO clumping!)
         const isCutIn = f >= 62;
-        const z = isCutIn ? sLerp(1.18, 1.32, seg(f, 62, totalFrames - 1)) : sLerp(1.0, 1.06, seg(f, 0, 62));
+        const z = isCutIn ? sLerp(1.16, 1.28, seg(f, 62, totalFrames - 1)) : sLerp(1.0, 1.05, seg(f, 0, 62));
         const fx = isCutIn ? 620 : 540, fy = isCutIn ? 1240 : 1320;
-        const pan = isCutIn ? sLerp(30, 50, seg(f, 62, totalFrames - 1)) : sLerp(-80, 30, seg(f, 0, 62));
+        const pan = isCutIn ? sLerp(25, 45, seg(f, 62, totalFrames - 1)) : sLerp(-65, 25, seg(f, 0, 62));
         const cam = beginCamera(z, fx, fy);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T30/far.png', pan * 0.45);
-        drawProp('creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_bma_trash_bins.png', 940 + pan * 0.85, 1650, 150, null);
-        // Parallax crowd exiting left-to-right (no child cast!)
-        drawP9({ id: '14A', pair: '14/14A', motion: 'f3.walk', face: 'neutral', angle: 90, x: lerp(180, 960, u) + pan * 0.6, y: 1565, heightPx: 580, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '13A', pair: '13/13A', motion: 'f3.run', face: 'worry', angle: 90, x: lerp(-80, 1180, u) + pan * 0.68, y: 1590, heightPx: 600, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '02A', pair: '02/02A', motion: 'f3.walkBrisk', face: 'worry', angle: 90, x: lerp(40, 880, u) + pan * 0.78, y: 1615, heightPx: 625, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        // 01/01A foreground walks then stops to check phone at f=62
-        const x01 = f < 62 ? sLerp(300, 610, seg(f, 0, 62)) : 610;
+        // Real-scale BMA 2-bin set (~95cm tall = ~300px tall at foreground sidewalk y=1700) + contact shadow
+        drawGroundShadow(935 + pan * 0.85, 1692, 130, 18, 0.38);
+        drawProp('creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_bma_trash_bins.png', 935 + pan * 0.85, 1700, 330, null);
+        // Staggered sidewalk commuters separated by depth & horizontal slot (no merged crowd blob!)
+        drawP9({ id: '14A', pair: '14/14A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(520, 1080, u) + pan * 0.58, y: 1555, heightPx: 545, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '13A', pair: '13/13A', motion: 'f3.run', face: 'worry', angle: 90, x: lerp(180, 920, u) + pan * 0.68, y: 1595, heightPx: 590, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '02A', pair: '02/02A', motion: 'f3.walkBrisk', face: 'worry', angle: 90, x: lerp(-90, 440, u) + pan * 0.78, y: 1625, heightPx: 625, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        // 01/01A foreground walks cleanly in open space then stops to check phone at f=62
+        const x01 = f < 62 ? sLerp(290, 610, seg(f, 0, 62)) : 610;
         drawP9({
           id: '01A', pair: '01/01A',
           motion: isCutIn ? 'scroll' : 'f3.walkBrisk',
           face: 'worry',
           angle: isCutIn ? 45 : 90,
           addons: isCutIn ? ['phone'] : undefined,
-          x: x01 + pan * 0.9, y: 1645, heightPx: 650, depthLayer: 'hero',
+          x: x01 + pan * 0.9, y: 1665, heightPx: 660, depthLayer: 'hero',
           f0: isCutIn ? 62 : 0, f1: isCutIn ? totalFrames : 62,
         }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
@@ -647,64 +682,67 @@
       }
 
       case 'SC02_SH04': {
-        // R02 REAL-WORLD SCALE: Altis taxi = 1.45m tall vs 01A 1.68m (650px at y=1640 -> ~500px vis / 535px drawH at road_y=1585)
+        // R02 REAL-WORLD SCALE: Altis taxi = 1.46m roof + 0.18m roof sign = 1.64m vs 01A 1.64m (660px at y=1660) -> drawH=660 on road_y=1605!
+        // Front bumper naturally extends to left frame edge (no toy-car shrinking!), roof meets 01A chest/shoulder, wheels meet knee height!
         const isCutDriver = f >= 43; // Exact start of SC02_SH04_L02 ("ส่งรถครับ")
-        const z = isCutDriver ? sLerp(1.16, 1.24, seg(f, 43, totalFrames - 1)) : sLerp(1.0, 1.04, seg(f, 0, 42));
-        const fx = isCutDriver ? 360 : 540;
-        const fy = isCutDriver ? 1360 : 1400;
+        const z = isCutDriver ? sLerp(1.14, 1.22, seg(f, 43, totalFrames - 1)) : sLerp(1.0, 1.03, seg(f, 0, 42));
+        const fx = isCutDriver ? 410 : 540;
+        const fy = isCutDriver ? 1320 : 1380;
         const cam = beginCamera(z, fx, fy);
         drawPlate(SKY_DUSK, 0);
         drawPlate('creative/environments/handoff/T30/far.png', 0);
-        drawProp('creative/environments/handoff/props_library/Thai_Signs_BusTraffic/thai_bus_stop_sign.png', 975, 1650, 130, null);
-        // Taxi rolls cleanly along LEFT ROAD LANE (tires firmly on asphalt y=1585, NEVER on red-white curb!)
+        // Bus stop sign scaled proportionally to sidewalk (~345px tall) + contact shadow
+        drawGroundShadow(985, 1712, 55, 10, 0.32);
+        drawProp('creative/environments/handoff/props_library/Thai_Signs_BusTraffic/thai_bus_stop_sign.png', 985, 1715, 225, null);
+        // Taxi rolls cleanly along LEFT ROAD LANE (tires firmly on asphalt y=1605, NEVER on red-white curb!)
         const taxiShift = f < 18 ? sLerp(-140, 0, seg(f, 0, 18)) : (f > 72 ? sLerp(0, 85, seg(f, 72, totalFrames - 1)) : 0);
-        const taxiX = 240 + taxiShift;
-        const roadY = 1585;
-        const taxiH = 535;
+        const taxiX = 195 + taxiShift;
+        const roadY = 1605;
+        const taxiH = 660;
+        const scT = taxiH / 535;
         // Clean Green-Yellow Taxi (no Toyota logo, fictional clean yellow plate)
-        drawGroundShadow(taxiX, roadY - 14, 345, 32, 0.48);
+        drawGroundShadow(taxiX + 20, roadY - 18, 430, 38, 0.50);
         drawProp(TAXI_CLEAN, taxiX, roadY, null, taxiH, { anchorX: 0.5, anchorY: 1.0 });
         // 24/24A seated INSIDE the front-left side window glass (exact curve behind A-pillar, in front of B-pillar, ABOVE yellow mirror)
         const winClose = seg(f, 61, 73);
         ctx.save();
         ctx.beginPath();
-        // Exact inner glass path measured on taxi_green_yellow_clean.png at drawH=535 (keeps yellow mirror intact in foreground)
-        ctx.moveTo(taxiX + 168, roadY - 356);
-        ctx.lineTo(taxiX + 174, roadY - 414);
-        ctx.quadraticCurveTo(taxiX + 188, roadY - 444, taxiX + 211, roadY - 442);
-        ctx.lineTo(taxiX + 240, roadY - 374);
-        ctx.lineTo(taxiX + 195, roadY - 376);
-        ctx.lineTo(taxiX + 188, roadY - 365);
+        // Exact inner glass path measured on taxi_green_yellow_clean.png scaled cleanly by scT = 660/535
+        ctx.moveTo(taxiX + 168 * scT, roadY - 356 * scT);
+        ctx.lineTo(taxiX + 174 * scT, roadY - 414 * scT);
+        ctx.quadraticCurveTo(taxiX + 188 * scT, roadY - 444 * scT, taxiX + 211 * scT, roadY - 442 * scT);
+        ctx.lineTo(taxiX + 240 * scT, roadY - 374 * scT);
+        ctx.lineTo(taxiX + 195 * scT, roadY - 376 * scT);
+        ctx.lineTo(taxiX + 188 * scT, roadY - 365 * scT);
         ctx.closePath();
         ctx.clip();
-        // Dark interior cabin backdrop inside open side window
         ctx.fillStyle = '#151f2e';
-        ctx.fillRect(taxiX + 160, roadY - 450, 90, 100);
+        ctx.fillRect(taxiX + 160 * scT, roadY - 450 * scT, 92 * scT, 102 * scT);
         drawP9({
           id: '24A_driver', pair: '24/24A', motion: 'drive', face: 'worry', angle: 45,
           hideBuiltinProps: true, fixedPhase: 0.5,
-          x: taxiX + 200, y: roadY - 172, heightPx: 295, depthLayer: 'mid', shadow: false,
+          x: taxiX + 200 * scT, y: roadY - 172 * scT, heightPx: Math.round(295 * scT), depthLayer: 'mid', shadow: false,
         }, f, totalFrames, cam, contacts, qa);
         // Animated tinted power window rolling SNAP SHUT inside the window frame at f=61..73 right after "ส่งรถครับ"
         if (winClose > 0) {
           ctx.fillStyle = `rgba(15, 23, 42, ${0.86 * winClose})`;
-          const wh = 96 * winClose;
-          ctx.fillRect(taxiX + 160, roadY - 354 - wh, 90, wh);
+          const wh = 98 * scT * winClose;
+          ctx.fillRect(taxiX + 160 * scT, roadY - 354 * scT - wh, 92 * scT, wh);
           ctx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
-          ctx.lineWidth = 2.5;
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.moveTo(taxiX + 160, roadY - 354 - wh);
-          ctx.lineTo(taxiX + 250, roadY - 354 - wh);
+          ctx.moveTo(taxiX + 160 * scT, roadY - 354 * scT - wh);
+          ctx.lineTo(taxiX + 252 * scT, roadY - 354 * scT - wh);
           ctx.stroke();
         }
         ctx.restore();
-        // 01/01A standing on RIGHT SIDEWALK (x=765 in 640..820, ground_y=1650) facing LEFT toward taxi
+        // 01/01A standing on RIGHT SIDEWALK (x=790, ground_y=1665) facing LEFT toward driver eye-line
         drawP9({
           id: '01A_hail', pair: '01/01A',
           motion: f < 56 ? 'wave' : 'shrug',
           face: f < 56 ? 'worry' : 'shock',
           angle: 315,
-          x: 765, y: 1650, heightPx: 650, depthLayer: 'hero',
+          x: 790, y: 1665, heightPx: 660, depthLayer: 'hero',
           f0: f < 56 ? 0 : 56, f1: f < 56 ? 56 : totalFrames,
         }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
@@ -720,43 +758,43 @@
       }
 
       case 'SC02_SH06': {
-        // R02 FIX: Full-scale Thai scooter (~1.08m tall -> ~420px tall / 690px wide vs 07A 650px).
-        // 07A stands BESIDE parked bike (NEVER standing on top of bike!), helmet held directly in hand (NEVER floating!).
+        // R02 REAL-WORLD SCALE: Thai scooter (~195cm long, ~78cm seat = 07A hip height!) -> maroon drawW=820, teal drawW=610;
+        // Helmet (~28cm > head 23cm -> drawW=142) gripped directly in 07A's hand bone! 07A stands BESIDE bike (never overlapping bike!)
         const isPush = f >= 42;
-        const z = isPush ? sLerp(1.04, 1.18, seg(f, 42, totalFrames - 1)) : sLerp(1.0, 1.04, seg(f, 0, 42));
-        const pan = isPush ? 10 : sLerp(-80, 10, seg(f, 0, 42));
-        const cam = beginCamera(z, isPush ? 620 : 540, 1340);
+        const z = isPush ? sLerp(1.03, 1.14, seg(f, 42, totalFrames - 1)) : sLerp(1.0, 1.03, seg(f, 0, 42));
+        const pan = isPush ? 10 : sLerp(-65, 10, seg(f, 0, 42));
+        const cam = beginCamera(z, isPush ? 600 : 540, 1340);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T30/far.png', pan * 0.45);
         // Background parked teal scooter at proper depth scale + contact shadow
-        drawGroundShadow(915 + pan * 0.72, 1612, 190, 20, 0.36);
-        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_teal.png', 915 + pan * 0.72, 1622, 520, null);
-        // Crowd on left sidewalk whipping heads toward win stand
-        drawP9({ id: '02A_win', pair: '02/02A', motion: 'whip', face: 'shock', angle: 45, x: 185 + pan * 0.78, y: 1615, heightPx: 615, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '13A_win', pair: '13/13A', motion: 'whip', face: 'worry', angle: 45, x: 315 + pan * 0.82, y: 1630, heightPx: 625, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        // Parked maroon scooter behind/beside 07A at realistic 1.08m height (~415px tall, 680px wide) + solid contact shadow
-        const bikeX = 780 + pan * 0.88;
-        const bikeY = 1675;
-        drawGroundShadow(bikeX, bikeY - 12, 265, 26, 0.46);
-        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_maroon.png', bikeX, bikeY, 680, null);
+        drawGroundShadow(940 + pan * 0.72, 1608, 225, 22, 0.36);
+        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_teal.png', 940 + pan * 0.72, 1620, 610, null);
+        // Crowd on left sidewalk cleanly separated (no overlapping bodies!)
+        drawP9({ id: '02A_win', pair: '02/02A', motion: 'whip', face: 'shock', angle: 45, x: 135 + pan * 0.76, y: 1605, heightPx: 605, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '13A_win', pair: '13/13A', motion: 'whip', face: 'worry', angle: 45, x: 315 + pan * 0.82, y: 1630, heightPx: 630, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        // Parked maroon scooter at full real-world scale (seat at 07A's hip height, ~500px tall mirrors, 820px wide) + solid contact shadow
+        const bikeX = 835 + pan * 0.88;
+        const bikeY = 1695;
+        drawGroundShadow(bikeX, bikeY - 14, 320, 30, 0.48);
+        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_maroon.png', bikeX, bikeY, 820, null);
         // Phi Win 07/07A standing cleanly BESIDE bike on pavement (NOT standing inside/over bike!)
-        const winX = 595 + pan * 0.9;
-        const winY = 1672;
+        const winX = 565 + pan * 0.9;
+        const winY = 1690;
         const winFr = drawP9({
           id: '07A_win', pair: '07/07A',
           motion: isPush ? 'point' : 'talk',
           face: 'smirk',
           angle: 315,
-          x: winX, y: winY, heightPx: 650, depthLayer: 'hero',
+          x: winX, y: winY, heightPx: 660, depthLayer: 'hero',
           f0: isPush ? 42 : 0, f1: isPush ? totalFrames : 42,
         }, f, totalFrames, cam, contacts, qa);
-        // Helmet gripped directly in 07A's right hand bone (NEVER floating in mid-air!)
+        // Helmet (~28cm wide, slightly larger than 07A's head) gripped directly in 07A's hand bone (NEVER floating!)
         const wProj = F3Scenes.project(winFr, 315)?.list?.[0];
         if (wProj?.p?.arms?.[0]?.hand) {
-          const sc07 = 650 / F3_SCENE_UNIT_H;
+          const sc07 = 660 / F3_SCENE_UNIT_H;
           const hx = winX + (wProj.origin[0] + wProj.p.arms[0].hand[0]) * sc07;
           const hy = winY + (wProj.origin[1] + wProj.p.arms[0].hand[1]) * sc07;
-          drawProp('creative/environments/handoff/b01/work/T10/props/helmet.png', hx, hy, 118, null, { anchorX: 0.5, anchorY: 0.55 });
+          drawProp('creative/environments/handoff/b01/work/T10/props/helmet.png', hx, hy, 142, null, { anchorX: 0.5, anchorY: 0.52 });
         }
         ctx.restore();
         applyGrade('street_rush_hour', 0.45);
@@ -764,59 +802,64 @@
       }
 
       case 'SC02_SH07': {
-        const z = sLerp(1.0, 1.12, u);
-        const pan = sLerp(-80, 65, seg(f, 0, 80));
-        const fy = sLerp(1380, 1100, seg(f, 65, totalFrames - 1));
+        // R02: Consistent full-scale exterior taxi (drawH=620 on road_y=1595) + real-scale noodle cart (w=440) + separated sidewalk walkers
+        const z = sLerp(1.0, 1.10, u);
+        const pan = sLerp(-65, 55, seg(f, 0, 80));
+        const fy = sLerp(1380, 1140, seg(f, 65, totalFrames - 1));
         const cam = beginCamera(z, 540, fy);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T30/far.png', pan * 0.45);
-        // R02: Consistent real-scale taxi on LEFT ROAD LANE (drawH=515, road_y=1580, contact shadow!)
-        const tx7 = 165 + pan * 0.65;
-        drawGroundShadow(tx7, 1566, 330, 30, 0.46);
-        drawProp(TAXI_CLEAN, tx7, 1580, null, 515);
-        drawProp('creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_noodle_food_cart.png', 940 + pan * 0.8, 1655, 290, null);
-        // Overflowing sidewalk commuters on right sidewalk
-        drawP9({ id: '14A_w', pair: '14/14A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(420, 760, u) + pan * 0.65, y: 1595, heightPx: 590, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '13A_w', pair: '13/13A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(340, 700, u) + pan * 0.75, y: 1630, heightPx: 620, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '05A_w', pair: '05/05A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(260, 620, u) + pan * 0.9, y: 1665, heightPx: 660, depthLayer: 'hero' }, f, totalFrames, cam, contacts, qa);
+        const tx7 = 155 + pan * 0.65;
+        drawGroundShadow(tx7 + 20, 1580, 395, 34, 0.48);
+        drawProp(TAXI_CLEAN, tx7, 1595, null, 620);
+        // Real-scale street noodle cart (~1.7m tall at sidewalk edge) + shadow
+        drawGroundShadow(965 + pan * 0.8, 1682, 185, 22, 0.38);
+        drawProp('creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_noodle_food_cart.png', 965 + pan * 0.8, 1690, 440, null);
+        // Staggered sidewalk commuters cleanly separated (no merged crowd overlap!)
+        drawP9({ id: '14A_w', pair: '14/14A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(540, 860, u) + pan * 0.62, y: 1585, heightPx: 585, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '13A_w', pair: '13/13A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(330, 680, u) + pan * 0.74, y: 1630, heightPx: 625, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '05A_w', pair: '05/05A', motion: 'f3.walk', face: 'worry', angle: 90, x: lerp(120, 480, u) + pan * 0.88, y: 1675, heightPx: 665, depthLayer: 'hero' }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
         applyGrade('street_rush_hour', 0.5);
         break;
       }
 
       case 'SC03_SH08': {
-        // R02: Keep 10A genuinely SEATED ('sit' locked at fixedPhase ~0.92) on chair behind teak table!
+        // R02 CRITICAL: Enlarged Pa Jim 1.58x (heightPx=1040 vs old 660!) matching foreground tile/wainscot/louvered-window perspective (~6.2px/cm)!
+        // Chair seat ~45cm (w=390), teak low table (w=560), far sideboard (w=375). Face, glasses, smirk & phone clearly readable on mobile!
         const isTap = f >= 70;
-        const z = isTap ? sLerp(1.06, 1.24, seg(f, 70, totalFrames - 1)) : sLerp(1.0, 1.06, seg(f, 0, 70));
-        const cam = beginCamera(z, 540, isTap ? 1160 : 1240);
+        const z = isTap ? sLerp(1.02, 1.12, seg(f, 70, totalFrames - 1)) : sLerp(1.0, 1.02, seg(f, 0, 70));
+        const cam = beginCamera(z, 510, isTap ? 1220 : 1260);
         drawPlate(SKY_SUBURB, 0);
         drawPlate('creative/environments/handoff/T28/far.png', 0);
-        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_cabinet_teapot.png', 200, 1500, 310, null);
-        // Chair sized proportionally (~375px tall = 0.9m vs 10A 650px) + contact shadow
-        drawGroundShadow(460, 1695, 110, 22, 0.35);
-        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_wood_chair.png', 460, 1700, 250, null);
-        // Pa Jim 10/10A stays SEATED on wood chair with phone & subtle tapping motion
+        // Sideboard cabinet aligned to far left wall wainscot scale (~85cm tall)
+        drawGroundShadow(185, 1522, 165, 22, 0.30);
+        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_cabinet_teapot.png', 185, 1528, 375, null);
+        // Full-scale wooden armchair (~92cm tall -> 585px tall at foreground floor y=1865) + contact shadow
+        drawGroundShadow(425, 1855, 165, 28, 0.38);
+        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_wood_chair.png', 425, 1865, 390, null);
+        // Pa Jim 10/10A genuinely SEATED on chair (hips on cushion, thighs along seat, feet on floor tiles, phone clearly visible)
         const tapBob = isTap ? Math.sin(f * 0.9) * 2.5 : 0;
         drawP9({
           id: '10A_pajim', pair: '10/10A',
           motion: 'sit',
           hideBuiltinProps: true,
-          fixedPhase: 0.92 + Math.sin(f * 0.12) * 0.02,
+          fixedPhase: 0.92 + Math.sin(f * 0.12) * 0.015,
           face: isTap ? 'smirk' : 'worry',
           angle: 45,
           addons: ['phone'],
-          x: 475, y: 1685 + tapBob, heightPx: 660, depthLayer: 'hero',
+          x: 455, y: 1852 + tapBob, heightPx: 1040, depthLayer: 'hero',
         }, f, totalFrames, cam, contacts, qa);
-        // Dining teak table (~325px tall = 0.76m) cleanly in front of seated 10A's lap
-        drawGroundShadow(725, 1755, 225, 30, 0.38);
-        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_teak_table.png', 725, 1765, 480, null);
+        // Teak living-room table (~52cm tall coffee/low table) cleanly in front of seated knees without blocking phone/face
+        drawGroundShadow(775, 1892, 255, 34, 0.40);
+        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_teak_table.png', 775, 1902, 560, null);
         if (isTap) {
           ctx.save();
-          const g = ctx.createRadialGradient(560, 1340, 10, 560, 1340, 170);
-          g.addColorStop(0, 'rgba(125, 211, 252, 0.28)');
+          const g = ctx.createRadialGradient(585, 1340, 12, 585, 1340, 210);
+          g.addColorStop(0, 'rgba(125, 211, 252, 0.30)');
           g.addColorStop(1, 'rgba(125, 211, 252, 0)');
           ctx.fillStyle = g;
-          ctx.fillRect(360, 1120, 420, 420);
+          ctx.fillRect(360, 1110, 460, 460);
           ctx.restore();
         }
         ctx.restore();
@@ -834,10 +877,10 @@
       }
 
       case 'SC03_SH10': {
-        // R02: Consistent real-scale taxi on LEFT ROAD LANE (drawH=525, road_y=1580, contact shadow!)
+        // R02: Consistent full-scale exterior taxi on LEFT ROAD LANE (drawH=630, road_y=1595, contact shadow!)
         const isShock = f >= 38;
         const isHonk = f >= 96;
-        const z = isHonk ? sLerp(1.22, 1.04, seg(f, 96, totalFrames - 1)) : (isShock ? sLerp(1.02, 1.22, seg(f, 38, 96)) : 1.02);
+        const z = isHonk ? sLerp(1.20, 1.03, seg(f, 96, totalFrames - 1)) : (isShock ? sLerp(1.02, 1.20, seg(f, 38, 96)) : 1.02);
         const shakeX = isHonk ? Math.sin(f * 3.1) * 5 : 0;
         const cam = beginCamera(z, 540 + shakeX, 1300);
         drawPlate(SKY_DUSK, 0);
@@ -845,16 +888,16 @@
         drawProp('creative/environments/handoff/props_library/Thai_Signs_Expressway/thai_exp_bang_na_200m.png', 885, 705, 255, null, { anchorX: 0.5, anchorY: 0.5 });
         // Surrounding roadside taxi swerving / cutting lanes on road (never on curb!)
         const cutShift = isHonk ? sLerp(0, 100, seg(f, 96, totalFrames - 1)) : 0;
-        const tx10 = 155 + cutShift;
-        drawGroundShadow(tx10, 1566, 335, 30, 0.48);
-        drawProp(TAXI_CLEAN, tx10, 1580, null, 525);
+        const tx10 = 150 + cutShift;
+        drawGroundShadow(tx10 + 20, 1580, 405, 36, 0.48);
+        drawProp(TAXI_CLEAN, tx10, 1595, null, 630);
         drawP9({
           id: '01A_rumor', pair: '01/01A',
           motion: isShock ? 'flinch' : 'scroll',
           face: isShock ? 'shock' : 'worry',
           angle: isShock ? 0 : 45,
           addons: ['phone'],
-          x: 680, y: 1650, heightPx: 650, depthLayer: 'hero',
+          x: 730, y: 1660, heightPx: 660, depthLayer: 'hero',
           f0: isShock ? 38 : 0, f1: isShock ? totalFrames : 38,
         }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
@@ -864,8 +907,8 @@
       }
 
       case 'SC03_SH11': {
-        const z = f < 85 ? sLerp(1.24, 1.20, seg(f, 0, 85)) : sLerp(1.20, 1.0, seg(f, 85, totalFrames - 1));
-        const cam = beginCamera(z, 540, 1140);
+        const z = f < 85 ? sLerp(1.18, 1.14, seg(f, 0, 85)) : sLerp(1.14, 1.0, seg(f, 85, totalFrames - 1));
+        const cam = beginCamera(z, 540, 1080);
         drawPlate('creative/environments/handoff/T19/far.png', 0);
         drawT19Traffic(f, true);
         // Overpass railing STRICTLY ABOVE all vehicles
@@ -879,18 +922,18 @@
         // Mid-shot cut at f=110 (~4.6s): Part A = T44 exterior canopy (HERO enters), Part B = T37 waiting room + Nurse 19A
         if (f < 110) {
           const tA = seg(f, 0, 109);
-          const cam = beginCamera(sLerp(1.0, 1.10, tA), 540, 1260);
-          drawPlate(SKY_DUSK, sLerp(-30, 20, tA) * 0.15);
-          drawPlate('creative/environments/handoff/T44/far.png', sLerp(-30, 20, tA) * 0.4);
-          // R02: Wheelchair scaled accurately to 0.92m vs HERO (~255px tall at y=1510) + solid wheel shadow!
-          drawGroundShadow(835, 1510, 95, 16, 0.36);
-          drawProp('creative/environments/handoff/props_library/prop_h01_wheelchair.png', 835, 1515, 250, null);
-          // Canonical EP001 Orange-shirt HERO walking into canopy (480px -> 405px matching sliding door y:940..1360)
+          const cam = beginCamera(sLerp(1.0, 1.08, tA), 540, 1260);
+          drawPlate(SKY_DUSK, sLerp(-25, 18, tA) * 0.15);
+          drawPlate('creative/environments/handoff/T44/far.png', sLerp(-25, 18, tA) * 0.4);
+          // R02 REAL-WORLD SCALE: Adult wheelchair (~95cm tall, handles at waist) at foreground right y=1635 -> w=330 (~336px tall) + shadow!
+          drawGroundShadow(835, 1625, 130, 22, 0.40);
+          drawProp('creative/environments/handoff/props_library/prop_h01_wheelchair.png', 835, 1635, 330, null);
+          // Canonical EP001 Orange-shirt HERO walking from foreground (y=1675, h=610) toward canopy doors (y=1470, h=450 matching 2.2m doors!)
           drawHero({
             action: 'walk', expression: 'worry', bandage: true,
-            x: sLerp(310, 585, tA),
-            y: sLerp(1560, 1410, tA),
-            heightPx: sLerp(480, 405, tA),
+            x: sLerp(235, 550, tA),
+            y: sLerp(1675, 1470, tA),
+            heightPx: sLerp(610, 450, tA),
             f0: 0, f1: 110, cycles: 3.2,
           }, f, totalFrames, cam, contacts, qa);
           drawRainStreaks(f, 0.30);
@@ -901,26 +944,26 @@
         } else {
           const isNurseCU = f >= 210; // Synced right before L02 (217..275)
           const tB = seg(f, 110, 209);
-          const z = isNurseCU ? sLerp(1.14, 1.24, seg(f, 210, totalFrames - 1)) : 1.04;
-          const pan = isNurseCU ? 35 : sLerp(-85, 35, tB);
-          const cam = beginCamera(z, isNurseCU ? 630 : 540, isNurseCU ? 1240 : 1320);
+          const z = isNurseCU ? sLerp(1.12, 1.22, seg(f, 210, totalFrames - 1)) : 1.03;
+          const pan = isNurseCU ? 30 : sLerp(-70, 30, tB);
+          const cam = beginCamera(z, isNurseCU ? 635 : 540, isNurseCU ? 1240 : 1320);
           drawPlate('creative/environments/handoff/T37/far.png', pan * 0.45);
-          // R02: Bench, patients (locked seated fixedPhase), triage desk proportional to 650px nurse & 460px back patients
-          drawGroundShadow(345 + pan * 0.65, 1452, 200, 18, 0.28);
-          drawProp('creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png', 345 + pan * 0.65, 1455, 440, null);
-          drawP9({ id: '02A_wait', pair: '02/02A', motion: 'sit', hideBuiltinProps: true, fixedPhase: 0.92 + Math.sin(f * 0.08) * 0.015, face: 'worry', angle: 45, x: 240 + pan * 0.68, y: 1442, heightPx: 460, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-          drawP9({ id: '13A_wait', pair: '13/13A', motion: 'sit', hideBuiltinProps: true, fixedPhase: 0.93 + Math.cos(f * 0.07) * 0.015, face: 'strain', angle: 45, x: 410 + pan * 0.68, y: 1445, heightPx: 465, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-          // Nurse 19/19A behind properly scaled triage desk (~410px tall counter)
+          // R02 REAL-WORLD SCALE: Waiting bench (w=480) + seated patients (h=500, hips on bench, feet on floor) + triage desk (w=465) + 19A nurse (h=685)
+          drawGroundShadow(335 + pan * 0.65, 1460, 220, 20, 0.28);
+          drawProp('creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png', 335 + pan * 0.65, 1465, 480, null);
+          drawP9({ id: '02A_wait', pair: '02/02A', motion: 'sit', hideBuiltinProps: true, fixedPhase: 0.92 + Math.sin(f * 0.08) * 0.015, face: 'worry', angle: 45, x: 225 + pan * 0.68, y: 1455, heightPx: 500, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+          drawP9({ id: '13A_wait', pair: '13/13A', motion: 'sit', hideBuiltinProps: true, fixedPhase: 0.93 + Math.cos(f * 0.07) * 0.015, face: 'strain', angle: 45, x: 405 + pan * 0.68, y: 1458, heightPx: 505, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+          // Nurse 19/19A behind properly scaled triage desk (~115cm counter + monitor)
           drawP9({
             id: '19A_nurse', pair: '19/19A',
             motion: isNurseCU ? 'talk' : 'freeze',
             face: 'worry', angle: 315,
-            x: 655 + pan * 0.85, y: 1625, heightPx: 650, depthLayer: 'hero',
+            x: 660 + pan * 0.85, y: 1665, heightPx: 685, depthLayer: 'hero',
             f0: isNurseCU ? 210 : 110, f1: isNurseCU ? totalFrames : 210,
           }, f, totalFrames, cam, contacts, qa);
-          drawGroundShadow(790 + pan * 0.9, 1695, 190, 26, 0.34);
-          drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_triage_desk.png', 790 + pan * 0.9, 1700, 415, null);
-          drawProp('creative/environments/handoff/props_library/prop_h01_clipboard_pen_topdown.png', 725 + pan * 0.9, 1365, 76, null, { anchorX: 0.5, anchorY: 0.5 });
+          drawGroundShadow(805 + pan * 0.9, 1730, 215, 28, 0.36);
+          drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_triage_desk.png', 805 + pan * 0.9, 1740, 465, null);
+          drawProp('creative/environments/handoff/props_library/prop_h01_clipboard_pen_topdown.png', 730 + pan * 0.9, 1368, 82, null, { anchorX: 0.5, anchorY: 0.5 });
           ctx.restore();
           applyGrade('office_d1', 0.35);
         }
@@ -928,36 +971,44 @@
       }
 
       case 'SC04_SH13': {
-        // R02: Proportionally scaled hospital chairs (~335px tall vs 650px 21A), 21A stays seated on chair during phase 0!
+        // R02 COLLISION-FREE BLOCKING:
+        // - BOTH 02B_wait (entire shot) AND 21A_worker (phase 0) genuinely SEATED ('sit', fixedPhase=0.92) ON their chairs (ZERO chair piercing!)
+        // - Phase 1 (61..128f): 21A steps slightly forward in front of chair 1 (y=1705) to talk -> legs cleanly in front of chair!
+        // - Phase 2 (129..end): 21A walks across foreground aisle (y=1725 -> 1700) cleanly IN FRONT of seated 02B (y=1635) -> ZERO walk-through!
         const phase = f < 61 ? 0 : (f < 129 ? 1 : 2);
-        const z = phase === 0 ? 1.04 : (phase === 1 ? sLerp(1.14, 1.22, seg(f, 61, 128)) : sLerp(1.14, 1.04, seg(f, 129, totalFrames - 1)));
-        const pan = phase === 2 ? sLerp(0, 95, seg(f, 129, totalFrames - 1)) : 0;
-        const cam = beginCamera(z, phase === 1 ? 470 : 540, phase === 1 ? 1240 : 1320);
+        const z = phase === 0 ? 1.03 : (phase === 1 ? sLerp(1.12, 1.20, seg(f, 61, 128)) : sLerp(1.12, 1.03, seg(f, 129, totalFrames - 1)));
+        const pan = phase === 2 ? sLerp(0, -65, seg(f, 129, totalFrames - 1)) : 0;
+        const cam = beginCamera(z, phase === 1 ? 480 : 540, phase === 1 ? 1250 : 1330);
         drawPlate('creative/environments/handoff/T37/far.png', pan * 0.45);
-        drawProp('creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png', 280 + pan * 0.65, 1448, 420, null);
-        drawGroundShadow(445 + pan * 0.85, 1630, 95, 18, 0.32);
-        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_34.png', 445 + pan * 0.85, 1635, 236, null);
-        drawGroundShadow(760 + pan * 0.85, 1630, 95, 18, 0.32);
-        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_34.png', 760 + pan * 0.85, 1635, 236, null);
-        // 02/02B coworker watching 21A leave
+        drawGroundShadow(265 + pan * 0.65, 1460, 210, 18, 0.26);
+        drawProp('creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png', 265 + pan * 0.65, 1465, 465, null);
+        // Two adult-scale patient chairs (w=252 -> ~360px tall = 86cm at y=1655)
+        drawGroundShadow(420 + pan * 0.85, 1650, 102, 18, 0.32);
+        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_34.png', 420 + pan * 0.85, 1655, 252, null);
+        drawGroundShadow(775 + pan * 0.85, 1650, 102, 18, 0.32);
+        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_34.png', 775 + pan * 0.85, 1655, 252, null);
+        // 02/02B coworker genuinely SEATED on chair 2 throughout shot (hips on cushion, feet on floor, ZERO chair piercing!)
         drawP9({
           id: '02B_wait', pair: '02/02B',
-          motion: phase === 2 ? 'whip' : 'freeze',
-          face: 'worry',
+          motion: 'sit',
+          hideBuiltinProps: true,
+          fixedPhase: 0.92 + Math.sin(f * 0.09) * 0.015,
+          face: phase === 2 ? 'shock' : 'worry',
           angle: 315,
-          x: 760 + pan * 0.85, y: 1625, heightPx: 640, depthLayer: 'mid',
+          x: 770 + pan * 0.85, y: 1642, heightPx: 675, depthLayer: 'mid',
         }, f, totalFrames, cam, contacts, qa);
-        // 21/21A factory worker with clean wrist handkerchief (no wound, locked seated during phase 0!)
-        const x21 = phase === 2 ? sLerp(460, 1020, seg(f, 129, totalFrames - 1)) : 460;
-        const y21 = phase === 2 ? sLerp(1625, 1460, seg(f, 129, totalFrames - 1)) : 1625;
-        const h21 = phase === 2 ? sLerp(650, 520, seg(f, 129, totalFrames - 1)) : 650;
+        // 21/21A factory worker: seated ON chair 1 (phase 0), stands IN FRONT of chair 1 (phase 1), exits LEFT toward glass lobby door (phase 2, ZERO overlap with 02B!)
+        const tExit = seg(f, 129, totalFrames - 1);
+        const x21 = phase === 0 ? 430 : (phase === 1 ? 470 : sLerp(470, 55, tExit));
+        const y21 = phase === 0 ? 1642 : (phase === 1 ? 1705 : sLerp(1705, 1560, tExit));
+        const h21 = phase === 0 ? 680 : (phase === 1 ? 700 : sLerp(700, 585, tExit));
         drawP9({
           id: '21A_worker', pair: '21/21A',
           motion: phase === 0 ? 'sit' : (phase === 1 ? 'talk' : 'f3.walkBrisk'),
           hideBuiltinProps: phase === 0,
-          fixedPhase: phase === 0 ? (0.92 + Math.sin(f * 0.14) * 0.02) : undefined,
+          fixedPhase: phase === 0 ? (0.92 + Math.sin(f * 0.14) * 0.015) : undefined,
           face: phase === 2 ? 'strain' : 'worry',
-          angle: phase === 2 ? 90 : 45,
+          angle: phase === 2 ? 270 : 45,
           wristProp: HANDKERCHIEF_SVG,
           x: x21 + pan * 0.85, y: y21, heightPx: h21, depthLayer: 'hero',
           f0: phase === 0 ? 0 : (phase === 1 ? 61 : 129),
@@ -970,20 +1021,22 @@
 
       case 'SC04_SH14': {
         // 0..65f HERO watching door | 65..130f tight CU left bandaged hand trembling | 130..194f slow push-in HERO sweating
+        // R02: HERO scale (h=695 at y=1665) continuous with T37 Nurse/21A foreground scale & T44 entrance!
         const beat = f < 65 ? 0 : (f < 130 ? 1 : 2);
-        const z = beat === 0 ? sLerp(1.04, 1.12, seg(f, 0, 64)) : (beat === 1 ? 1.72 : sLerp(1.36, 1.56, seg(f, 130, totalFrames - 1)));
+        const z = beat === 0 ? sLerp(1.03, 1.10, seg(f, 0, 64)) : (beat === 1 ? 1.68 : sLerp(1.34, 1.54, seg(f, 130, totalFrames - 1)));
         const fx = beat === 1 ? 565 : 540;
-        const fy = beat === 1 ? 1310 : (beat === 2 ? 1040 : 1240);
+        const fy = beat === 1 ? 1315 : (beat === 2 ? 1045 : 1245);
         const cam = beginCamera(z, fx, fy);
         drawPlate('creative/environments/handoff/T37/far.png', 0);
-        drawProp('creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png', 360, 1455, 440, null);
+        drawGroundShadow(350, 1460, 215, 18, 0.26);
+        drawProp('creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png', 350, 1465, 480, null);
         drawHero({
           action: 'idleBreath',
           expression: beat === 0 ? 'worry' : 'fear',
           bandage: true,
           trembleAmp: beat >= 1 ? 6.5 : 1.5,
           sweatProgress: beat === 2 ? seg(f, 130, totalFrames - 1) : 0,
-          x: 540, y: 1625, heightPx: 660,
+          x: 540, y: 1665, heightPx: 695,
           f0: 0, f1: totalFrames,
         }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
@@ -1014,7 +1067,7 @@
           drawP9({
             id: '24A_T32_rear', pair: '24/24A', motion: 'drive', hideBuiltinProps: true,
             face: 'worry', angle: glanceAng,
-            x: 855, y: 2155, heightPx: 1840, depthLayer: 'hero', shadow: false,
+            x: 882, y: 2155, heightPx: 1840, depthLayer: 'hero', shadow: false,
             clipRect: [430, 300, 650, 1580],
           }, f, totalFrames, cam, contacts, qa);
           // Driver seatback & headrest OVER 24A lower back/right edge -> true cabin occlusion!
@@ -1137,17 +1190,20 @@
           ctx.restore();
           applyGrade('street_d7_chaos', 0.45);
         } else {
-          // Beat 3 (129..191f): Exterior T34 — FULL REAL-SCALE taxi (drawH=615 = 1.45m vs 24A 670px) on RIGHT road + tire shadow!
+          // Beat 3 (129..191f): Exterior T34 — FULL REAL-SCALE taxi (drawH=660 matching SH04 continuity!) + 24A scaling UP as he runs closer!
           const t3 = seg(f, 129, totalFrames - 1);
-          const cam = beginCamera(sLerp(1.04, 1.0, t3), 540, 1360);
+          const cam = beginCamera(sLerp(1.03, 1.0, t3), 540, 1360);
           drawPlate(SKY_DUSK, 0);
           drawPlate('creative/environments/handoff/T34/far.png', 0);
           drawT34Shutter(0);
-          drawGroundShadow(945, 1705, 380, 34, 0.52);
-          drawProp(TAXI_CLEAN, 945, 1720, null, 615);
+          drawGroundShadow(955, 1726, 425, 38, 0.52);
+          drawProp(TAXI_CLEAN, 955, 1745, null, 660);
           drawP9({
             id: '24A_flee_T34', pair: '24/24A', motion: 'flee', face: 'shock', angle: 270,
-            x: sLerp(565, 85, t3), y: 1705, heightPx: 670, depthLayer: 'hero',
+            x: sLerp(575, 70, t3),
+            y: sLerp(1685, 1775, t3),
+            heightPx: sLerp(640, 755, t3),
+            depthLayer: 'hero',
             f0: 129, f1: totalFrames,
           }, f, totalFrames, cam, contacts, qa);
           drawRainStreaks(f, 0.38);
@@ -1159,19 +1215,23 @@
 
       case 'SC05_SH17': {
         // 0..72f wide factory (22:30) | 72..168f tracking pan 21A staggering in | 168..258f framed cutaway badge scan green
+        // R02: Real-scale factory props (pallet w=340, cart w=270, safety cone w=185) + clear unobstructed yellow walkway for 21A!
         const isScan = f >= 168;
         const tWalk = seg(f, 0, totalFrames - 1);
-        const pan = isScan ? 75 : sLerp(-65, 75, seg(f, 40, 168));
-        const z = isScan ? sLerp(1.12, 1.24, seg(f, 168, totalFrames - 1)) : sLerp(1.0, 1.12, seg(f, 40, 168));
-        const cam = beginCamera(z, isScan ? 680 : 540, 1320);
+        const pan = isScan ? 65 : sLerp(-55, 65, seg(f, 40, 168));
+        const z = isScan ? sLerp(1.10, 1.20, seg(f, 168, totalFrames - 1)) : sLerp(1.0, 1.10, seg(f, 40, 168));
+        const cam = beginCamera(z, isScan ? 660 : 540, 1320);
         drawPlate('creative/environments/handoff/T47/far.png', pan * 0.45);
-        drawProp('creative/environments/handoff/props_library/prop_f01_pallet_boxes.png', 200 + pan * 0.65, 1520, 260, null);
-        drawProp('creative/environments/handoff/props_library/prop_f01_factory_cart.png', 870 + pan * 0.65, 1530, 220, null);
-        drawProp('creative/environments/handoff/props_library/prop_f01_safety_cone_sign.png', 360 + pan * 0.78, 1630, 110, null);
-        // Oblivious night-shift coworkers
-        drawP9({ id: '13A_fact', pair: '13/13A', motion: 'freeze', face: 'worry', angle: 315, x: 790 + pan * 0.7, y: 1510, heightPx: 500, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '02A_fact', pair: '02/02A', motion: 'talk', face: 'worry', angle: 45, x: 640 + pan * 0.7, y: 1500, heightPx: 490, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        // 21/21A human heavy staggering walk down yellow walkway (f3.walkHeavy -> f3.hurtStagger -> f3.walkHeavy)
+        drawGroundShadow(165 + pan * 0.65, 1558, 145, 22, 0.34);
+        drawProp('creative/environments/handoff/props_library/prop_f01_pallet_boxes.png', 165 + pan * 0.65, 1565, 340, null);
+        drawGroundShadow(885 + pan * 0.65, 1540, 115, 18, 0.32);
+        drawProp('creative/environments/handoff/props_library/prop_f01_factory_cart.png', 885 + pan * 0.65, 1545, 270, null);
+        drawGroundShadow(335 + pan * 0.78, 1670, 75, 14, 0.32);
+        drawProp('creative/environments/handoff/props_library/prop_f01_safety_cone_sign.png', 335 + pan * 0.78, 1675, 185, null);
+        // Oblivious night-shift coworkers standing further back along machine aisle (cleanly separated from 21A's yellow walkway!)
+        drawP9({ id: '02A_fact', pair: '02/02A', motion: 'talk', face: 'worry', angle: 45, x: 405 + pan * 0.66, y: 1438, heightPx: 450, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '13A_fact', pair: '13/13A', motion: 'freeze', face: 'worry', angle: 315, x: 530 + pan * 0.66, y: 1445, heightPx: 455, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        // 21/21A human heavy staggering walk down yellow walkway (f3.walkHeavy -> f3.hurtStagger -> f3.walkHeavy, NO lurch!)
         const isStumble = f >= 130 && f < 172;
         const swayX = Math.sin(f * 0.24) * (isStumble ? 12 : 6);
         drawP9({
@@ -1179,9 +1239,9 @@
           motion: isStumble ? 'f3.hurtStagger' : 'f3.walkHeavy',
           face: 'strain', angle: 90,
           wristProp: HANDKERCHIEF_SVG,
-          x: sLerp(230, 700, tWalk) + swayX + pan * 0.88,
-          y: sLerp(1485, 1660, tWalk),
-          heightPx: sLerp(480, 600, tWalk),
+          x: sLerp(200, 725, tWalk) + swayX + pan * 0.88,
+          y: sLerp(1475, 1705, tWalk),
+          heightPx: sLerp(465, 660, tWalk),
           f0: isStumble ? 130 : (f < 130 ? 0 : 172),
           f1: isStumble ? 172 : (f < 130 ? 130 : totalFrames),
           depthLayer: 'hero',
@@ -1189,7 +1249,7 @@
         // T47 yellow-black foreground pillar OVER walkway
         drawPlate('creative/environments/handoff/T47/near.png', pan * 1.0);
         ctx.restore();
-        // R02: Framed cutaway PiP insert for RFID badge scanner (never a floating raw SVG in mid-air!)
+        // R02: Framed cutaway PiP insert for RFID badge scanner (positioned at reachable gate-height cutaway, never raw floating SVG)
         if (isScan) {
           const slide = sLerp(340, 0, seg(f, 168, 186));
           const cardX = 635 + slide, cardY = 535, cardW = 310, cardH = 340;
@@ -1221,10 +1281,10 @@
       }
 
       case 'SC06_SH18': {
-        // 22:45 rain on T34 — clean single-step right-street blackout at f=36 (NO flicker >3Hz) + ride_th_searching.html in Safe Box
+        // 22:45 rain on T34 — 01A scaled proportionally (h=700 at y=1745) to shophouse shutter, clean below ride_th_searching.html Safe Box!
         const blackout = f >= 36;
         const isSigh = f >= 122;
-        const z = sLerp(1.02, 1.10, u);
+        const z = sLerp(1.02, 1.09, u);
         const cam = beginCamera(z, 540, 1280);
         drawPlate(SKY_DUSK, 0);
         ctx.fillStyle = 'rgba(8, 12, 26, 0.62)';
@@ -1242,7 +1302,7 @@
           face: 'worry',
           angle: isSigh ? 0 : 45,
           addons: ['phone'],
-          x: 420, y: 1700, heightPx: 670, depthLayer: 'hero',
+          x: 415, y: 1745, heightPx: 700, depthLayer: 'hero',
           f0: isSigh ? 122 : 0, f1: isSigh ? totalFrames : 122,
         }, f, totalFrames, cam, contacts, qa);
         drawRainStreaks(f, 0.36);
