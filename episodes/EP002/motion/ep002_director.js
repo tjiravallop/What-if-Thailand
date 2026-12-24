@@ -109,12 +109,16 @@
     if (!w && !h) { w = im.width; h = im.height; }
     ctx.save();
     ctx.globalAlpha *= (opts.alpha ?? 1);
+    if (opts.filter) ctx.filter = opts.filter;
     const ax = opts.anchorX ?? 0.5;
     const ay = opts.anchorY ?? 1.0; // bottom-center default so props sit firmly on ground_y
     ctx.translate(x, y);
     if (opts.rot) ctx.rotate(opts.rot);
     if (opts.flip) ctx.scale(-1, 1);
-    ctx.drawImage(im, -w * ax, -h * ay, w, h);
+    const passes = Math.max(1, opts.solidify || 1);
+    for (let i = 0; i < passes; i++) {
+      ctx.drawImage(im, -w * ax, -h * ay, w, h);
+    }
     ctx.restore();
   }
 
@@ -766,17 +770,21 @@
         const cam = beginCamera(z, isPush ? 600 : 540, 1340);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T30/far.png', pan * 0.45);
-        // Background parked teal scooter at proper depth scale + contact shadow
-        drawGroundShadow(940 + pan * 0.72, 1608, 225, 22, 0.36);
-        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_teal.png', 940 + pan * 0.72, 1620, 610, null);
+        // Background parked teal scooter at proper depth scale + solidified opacity (PNG has ~23% semi-transparent pixels) + contact shadow
+        drawGroundShadow(940 + pan * 0.72, 1608, 225, 22, 0.40);
+        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_teal.png', 940 + pan * 0.72, 1620, 610, null, {
+          solidify: 3, filter: 'contrast(1.18) saturate(1.32) brightness(1.04)',
+        });
         // Crowd on left sidewalk cleanly separated (no overlapping bodies!)
         drawP9({ id: '02A_win', pair: '02/02A', motion: 'whip', face: 'shock', angle: 45, x: 135 + pan * 0.76, y: 1605, heightPx: 605, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
         drawP9({ id: '13A_win', pair: '13/13A', motion: 'whip', face: 'worry', angle: 45, x: 315 + pan * 0.82, y: 1630, heightPx: 630, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        // Parked maroon scooter at full real-world scale (seat at 07A's hip height, ~500px tall mirrors, 820px wide) + solid contact shadow
+        // Parked maroon scooter at full real-world scale + solidified 100% opaque rendering (eliminates ghosting/washed-out fade!)
         const bikeX = 835 + pan * 0.88;
         const bikeY = 1695;
-        drawGroundShadow(bikeX, bikeY - 14, 320, 30, 0.48);
-        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_maroon.png', bikeX, bikeY, 820, null);
+        drawGroundShadow(bikeX, bikeY - 14, 320, 30, 0.52);
+        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_maroon.png', bikeX, bikeY, 820, null, {
+          solidify: 3, filter: 'contrast(1.24) saturate(1.45) brightness(1.06)',
+        });
         // Phi Win 07/07A standing cleanly BESIDE bike on pavement (NOT standing inside/over bike!)
         const winX = 565 + pan * 0.9;
         const winY = 1690;
@@ -1061,13 +1069,12 @@
           const cam = beginCamera(z, fx, fy);
           drawPlate(SKY_BOKEH, Math.sin(f * 0.04) * 14);
           drawPlate('creative/environments/handoff/T32/far.png', 0, 360);
-          // 24/24A seen from 3/4-REAR (angle=202..216 subtle glance toward mirror), NEVER front-facing!
-          // Unclipped head aligned with headrest (y:820..1140), seated BETWEEN T32/far (wheel) and T32/near (seatback)
-          const glanceAng = 202 + Math.sin(f * 0.08) * 7 + (isMirror ? 12 : 0);
+          // R02 FINAL: Pure rear driving angle (169..179 deg) keeps 24A's left hand firmly ON the steering wheel rim (ZERO hand floating over console!)
+          const driveAng = 174 + Math.sin(f * 0.08) * 5;
           drawP9({
             id: '24A_T32_rear', pair: '24/24A', motion: 'drive', hideBuiltinProps: true,
-            face: 'worry', angle: glanceAng,
-            x: 882, y: 2155, heightPx: 1840, depthLayer: 'hero', shadow: false,
+            face: 'worry', angle: driveAng,
+            x: 860, y: 2155, heightPx: 1840, depthLayer: 'hero', shadow: false,
             clipRect: [430, 300, 650, 1580],
           }, f, totalFrames, cam, contacts, qa);
           // Driver seatback & headrest OVER 24A lower back/right edge -> true cabin occlusion!
@@ -1145,8 +1152,8 @@
           drawPlate('creative/environments/handoff/T31/near.png', 0);
           ctx.restore();
           applyGrade('street_d7_chaos', 0.35);
-        } else if (f < 89) {
-          // Beat 2A (48..88f — "เฮ้ย! [ติ๊ด!]"): Intense Rearview Mirror Close-Up of 24/24A's terrified wide eyes (NO hands-up!)
+        } else if (f < 63) {
+          // Beat 2A (48..62f — L01 "เฮ้ย!" 48..52 + locked censor [ติ๊ด!] 54..61): Intense Rearview Mirror Close-Up of 24/24A's terrified wide eyes
           const isBeep = f >= 54 && f < 62;
           const shakeX = Math.sin(f * 4.2) * (isBeep ? 12 : 5);
           const shakeY = Math.cos(f * 3.5) * (isBeep ? 8 : 3);
@@ -1172,18 +1179,29 @@
           ctx.restore();
           applyGrade('street_d7_chaos', 0.42);
         } else if (f < 129) {
-          // Beat 2B (89..128f — "พี่ไม่ได้หลับใช่มั้ย?!"): T32 wide rear view (zoom=1.0), HUGE 24A whipping head back in terror from driver seat!
-          const t2b = seg(f, 89, 128);
-          const shakeX = Math.sin(f * 3.2) * 5;
-          const cam = beginCamera(1.0, 540 + shakeX, 960);
+          // Beat 2B (63..128f — EXACT sync to L02 "พี่ไม่ได้หลับใช่มั้ย?!" 63..89 + panic recoil 90..128 before door burst at f=129!):
+          // Realistic seated torso twist over left shoulder from driver seat (182 -> 215 deg, whip phase 0.06 -> 0.34) behind seatback!
+          const tTwist = seg(f, 63, 73);
+          const tRecoil = seg(f, 90, 128);
+          const isSpeakingL02 = f >= 63 && f <= 89;
+          const tremor = isSpeakingL02 ? Math.sin(f * 1.4) * 2.5 : Math.sin(f * 2.4) * 4.0;
+          const twistAng = f <= 73
+            ? sLerp(182, 214, tTwist)
+            : (f <= 89 ? 214 + Math.sin(f * 0.7) * 3 : sLerp(214, 224, tRecoil));
+          const twistPhase = f <= 73
+            ? sLerp(0.06, 0.32, tTwist)
+            : (f <= 89 ? 0.32 + Math.sin(f * 0.8) * 0.02 : sLerp(0.32, 0.38, tRecoil));
+          const driverX = f <= 89 ? sLerp(860, 868, tTwist) : sLerp(868, 892, tRecoil);
+          const cam = beginCamera(1.0, 540 + tremor, 960);
           drawPlate(SKY_BOKEH, 0);
           drawPlate('creative/environments/handoff/T32/far.png', 0, 360);
           drawP9({
             id: '24A_recoil_rear', pair: '24/24A', motion: 'whip', hideBuiltinProps: true,
-            face: 'shock', angle: sLerp(212, 255, t2b),
-            x: sLerp(855, 885, t2b), y: 2390, heightPx: 1840, depthLayer: 'hero', shadow: false,
+            fixedPhase: twistPhase,
+            face: 'shock', angle: twistAng,
+            x: driverX, y: 2375, heightPx: 1840, depthLayer: 'hero', shadow: false,
             clipRect: [430, 300, 650, 1580],
-            f0: 89, f1: 129, loop: false,
+            f0: 63, f1: 129, loop: false,
           }, f, totalFrames, cam, contacts, qa);
           drawPlate('creative/environments/handoff/T32/near.png', 0, 360);
           drawRainStreaks(f, 0.30);
