@@ -16,6 +16,7 @@
   - `EP002_R02_before_after.jpg` — เปรียบเทียบ Before (`da3252c`) / After (`R02`) ครบ 12 คู่ (`SH04`, `SH06`, `SH08`, `SH12`, `SH13`, `SH15`, `SH16`, `SH17`)
   - `EP002_R02_taxi_zoom_showcase.jpg` — ภาพขยายฉากแท็กซี่ทั้งภายในและภายนอก (`2160×3966`, `720×1280` ต่อช่อง 9 มุม)
   - `EP002_R02_SH15_SH16_preview_540p.mp4` — Motion Preview 540p (`540×960`, `24fps`, `431` เฟรม / `17.958` วิ) เฉพาะ `SC05_SH15` + `SC05_SH16`
+  - `EP002_opening_identity_10s_540p.mp4` — Opening Identity Preview 10 วินาทีแรก (`540×960`, `24fps`, `240` เฟรม / `10.000` วิ, ซับไทยฝังครบ) เฉพาะ `SC01_SH01`–`SC01_SH02` (รองรับใช้ต่อใน EP003+ ผ่าน `OPENING_IDENTITY`)
 
 ---
 

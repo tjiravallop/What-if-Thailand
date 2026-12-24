@@ -598,6 +598,213 @@
     ctx.drawImage(im, -20 + panX, 680, 640, 746);
   }
 
+  // Reusable F3 SIGNAL STUDIO Opening Identity (drop-in config for EP003+ — swap copy strings only, no new engine needed!)
+  // Continuity verified vs EP001 v1.4: outbreak doors open 17:50 น. -> EP002 opens 17:55 น. = "5 นาทีหลังเกิดเหตุ"
+  const OPENING_IDENTITY = {
+    signature: 'ถ้าหากว่า…',
+    premise: 'ซอมบี้มีจริงในประเทศไทย',
+    elapsed: '5 นาทีหลังเกิดเหตุ',
+    locationTime: 'กรุงเทพฯ • 17:55 น.',
+    compactTime: '17:55 น.',
+    compactLoc: 'กรุงเทพฯ • พร้อมพงษ์',
+    disclaimer: 'เหตุการณ์สมมติ',
+    // Global 24fps windows across SH01 (0..132) -> SH02 (133..303):
+    // 0..71f (0.00s..3.00s): 100% clean Hook (zero overlay)
+    // 72..180f (3.00s..7.50s): Staggered reveal & hold over live SH01->SH02 footage (no freeze, no full-screen intro)
+    // 180..198f (7.50s..8.25s): Retracts smoothly into single compact F3 timestamp pill (replaces SH02 duplicate badge)
+    startF: 72,
+    holdEndF: 180,
+    outEndF: 198,
+    compactOutStartF: 290,
+    compactOutEndF: 303,
+  };
+
+  function easeOutCubic(t) {
+    const c = clamp(t);
+    return 1 - Math.pow(1 - c, 3);
+  }
+
+  function easeInOutQuad(t) {
+    const c = clamp(t);
+    return c < 0.5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2;
+  }
+
+  // Draw crisp Thai text with subtle dark F3 comic ink halo for mobile legibility
+  function drawThaiText(text, x, y, font, fill, strokeAlpha = 0.78) {
+    ctx.font = font;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    if (strokeAlpha > 0) {
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = `rgba(8, 12, 24, ${strokeAlpha})`;
+      ctx.strokeText(text, x, y);
+    }
+    ctx.fillStyle = fill;
+    ctx.fillText(text, x, y);
+  }
+
+  function drawOpeningIdentity(globalF, cfg = OPENING_IDENTITY) {
+    if (globalF < cfg.startF) return;
+
+    const THAI_FONT = '"Noto Sans Thai", "Loma", sans-serif';
+    // Facebook Reels Safe Area: x in [88..884] (>=196px clear on right for icons), y in [264..552] (clear of top bar, EXIT sign, actors & bottom subs)
+    const x0 = 88, y0 = 264, cardW = 796, cardH = 288;
+
+    const inPanel = easeOutCubic(seg(globalF, cfg.startF, cfg.startF + 9));
+    const inSig   = easeOutCubic(seg(globalF, cfg.startF + 2, cfg.startF + 12));
+    const inPrem  = easeOutCubic(seg(globalF, cfg.startF + 8, cfg.startF + 18));
+    const inDiv   = easeOutCubic(seg(globalF, cfg.startF + 14, cfg.startF + 22));
+    const inMeta  = easeOutCubic(seg(globalF, cfg.startF + 16, cfg.startF + 26));
+    const inDisc  = easeOutCubic(seg(globalF, cfg.startF + 22, cfg.startF + 30));
+    const outMain = easeInOutQuad(seg(globalF, cfg.holdEndF, cfg.outEndF));
+    const mainAlpha = inPanel * (1 - outMain);
+
+    // Phase 1: Full Opening Identity card (3.00s..8.25s)
+    if (mainAlpha > 0.01) {
+      const liftY = -18 * outMain;
+      const slideX = -18 * (1 - inPanel);
+      ctx.save();
+      ctx.globalAlpha = mainAlpha;
+      ctx.translate(slideX, liftY);
+
+      // Soft drop shadow + translucent dusk-slate glass card (lets live sky/station roof breathe underneath)
+      ctx.save();
+      ctx.shadowColor = 'rgba(2, 6, 18, 0.55)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      const bgGrad = ctx.createLinearGradient(x0, y0, x0 + cardW, y0 + cardH);
+      bgGrad.addColorStop(0, 'rgba(11, 17, 32, 0.86)');
+      bgGrad.addColorStop(1, 'rgba(17, 25, 45, 0.74)');
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.roundRect(x0, y0, cardW, cardH, 22);
+      ctx.fill();
+      ctx.restore();
+
+      // F3 subtle amber-ink rim border (editorial F3 style, NOT breaking-news red!)
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.52)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(x0, y0, cardW, cardH, 22);
+      ctx.stroke();
+
+      // Left vertical F3 Signal Studio amber accent bar (wipes downward cleanly with gentle living pulse)
+      const barH = (cardH - 44) * inPanel;
+      const pulse = 0.88 + 0.12 * Math.sin(globalF * 0.16);
+      const barGrad = ctx.createLinearGradient(0, y0 + 22, 0, y0 + 22 + barH);
+      barGrad.addColorStop(0, `rgba(251, 191, 36, ${pulse})`);
+      barGrad.addColorStop(1, `rgba(245, 158, 11, ${0.85 * pulse})`);
+      ctx.fillStyle = barGrad;
+      ctx.beginPath();
+      ctx.roundRect(x0 + 20, y0 + 22, 8, Math.max(8, barH), 4);
+      ctx.fill();
+
+      const tx = x0 + 48;
+
+      // 1. Signature line: "ถ้าหากว่า…" (warm amber-gold channel signature)
+      if (inSig > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = mainAlpha * inSig;
+        drawThaiText(cfg.signature, tx, y0 + 74 + (1 - inSig) * 14, `900 46px ${THAI_FONT}`, '#fbbf24', 0.82);
+        ctx.restore();
+      }
+
+      // 2. Hero Premise line: "ซอมบี้มีจริงในประเทศไทย" (crisp pure white, clear mobile hierarchy)
+      if (inPrem > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = mainAlpha * inPrem;
+        drawThaiText(cfg.premise, tx, y0 + 136 + (1 - inPrem) * 16, `900 48px ${THAI_FONT}`, '#f8fafc', 0.85);
+        ctx.restore();
+      }
+
+      // Thin warm hairline divider expanding left-to-right
+      if (inDiv > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = mainAlpha * inDiv;
+        const divW = (cardW - 76) * inDiv;
+        const divGrad = ctx.createLinearGradient(tx, 0, tx + divW, 0);
+        divGrad.addColorStop(0, 'rgba(251, 191, 36, 0.72)');
+        divGrad.addColorStop(0.75, 'rgba(251, 191, 36, 0.25)');
+        divGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = divGrad;
+        ctx.fillRect(tx, y0 + 158, divW, 2.5);
+        ctx.restore();
+      }
+
+      // 3. Continuity elapsed time + Location/Clock (integrated timestamp — zero duplicate badge!)
+      if (inMeta > 0.01) {
+        const dyM = (1 - inMeta) * 12;
+        ctx.save();
+        ctx.globalAlpha = mainAlpha * inMeta;
+        drawThaiText(cfg.elapsed, tx, y0 + 206 + dyM, `800 31px ${THAI_FONT}`, '#fde68a', 0.75);
+        drawThaiText(cfg.locationTime, tx, y0 + 252 + dyM, `800 33px ${THAI_FONT}`, '#f8fafc', 0.78);
+        ctx.restore();
+      }
+
+      // 4. Clearly legible calm disclaimer pill: "เหตุการณ์สมมติ"
+      if (inDisc > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = mainAlpha * inDisc;
+        ctx.font = `700 22px ${THAI_FONT}`;
+        const pillTextW = ctx.measureText(cfg.disclaimer).width;
+        const pillW = Math.ceil(pillTextW + 34);
+        const pillH = 42;
+        const px = x0 + cardW - 24 - pillW;
+        const py = y0 + cardH - 24 - pillH;
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.92)';
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(px, py, pillW, pillH, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(cfg.disclaimer, px + pillW * 0.5, py + pillH * 0.5 + 1);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // Phase 2: Seamless compact F3 timestamp pill in SH02 right AFTER Opening Identity finishes exiting (8.17s..end of SH02)
+    // Zero text cross-overlap during transition, and matches time_badges.html F3 style with ZERO duplicate timestamp!
+    if (globalF >= cfg.outEndF - 2) {
+      const cIn = easeOutCubic(seg(globalF, cfg.outEndF - 2, cfg.outEndF + 8));
+      const cOut = easeInOutQuad(seg(globalF, cfg.compactOutStartF, cfg.compactOutEndF));
+      const cAlpha = cIn * (1 - cOut);
+      if (cAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = cAlpha;
+        ctx.font = `900 36px ${THAI_FONT}`;
+        const tw = ctx.measureText(cfg.compactTime).width;
+        ctx.font = `700 23px ${THAI_FONT}`;
+        const lw = ctx.measureText(cfg.compactLoc).width;
+        const pw = Math.ceil(26 + tw + 16 + lw + 26);
+        const ph = 66;
+        const py = y0 + (1 - cIn) * 14;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(x0, py, pw, ph, 16);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.font = `900 36px ${THAI_FONT}`;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(cfg.compactTime, x0 + 26, py + ph * 0.5 + 1);
+        ctx.font = `700 23px ${THAI_FONT}`;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(cfg.compactLoc, x0 + 26 + tw + 16, py + ph * 0.5 + 2);
+        ctx.restore();
+      }
+    }
+  }
+
   async function renderShotFrame(shotId, f, totalFrames) {
     const u = totalFrames > 1 ? f / (totalFrames - 1) : 0;
     const contacts = [];
@@ -625,6 +832,8 @@
         drawPlate('creative/environments/handoff/T19/near.png', pan * 1.0);
         ctx.restore();
         applyGrade('street_rush_hour', 0.4);
+        // Opening Identity enters cleanly at 3.00s (globalF=72..132) after opening Hook completes!
+        drawOpeningIdentity(f);
         break;
       }
 
@@ -648,8 +857,8 @@
         drawP9({ id: '05A', pair: '05/05A', motion: f < 80 ? 'freeze' : 'whip', face: 'worry', angle: 45, x: 310 + pan * 0.9, y: 1625, heightPx: 645, depthLayer: 'hero', f0: f < 80 ? 0 : 80, f1: f < 80 ? 80 : totalFrames }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
         applyGrade('bts_platform_asok', 0.5);
-        badgeUrl = 'episodes/EP002/art/effects/time_badges.html';
-        badgeTime = '17:55 น.'; badgeLoc = 'พร้อมพงษ์';
+        // Seamless continuation of Opening Identity (globalF=133..198) -> settles into single compact F3 timestamp pill (NO duplicate time_badges.html!)
+        drawOpeningIdentity(133 + f);
         break;
       }
 
