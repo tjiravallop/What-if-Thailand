@@ -41,7 +41,9 @@ python "$P" init EP002
 # แก้ EP002/episode.json ให้ครบก่อนรันแผน
 python "$P" plan EP002
 python "$P" video EP002
-# วางเสียงตาม output/540/voices.txt ใน EP002/voice/ ก่อน finish
+# วางเสียงตาม output/540/voices.txt หรือเจนด้วย Gemini 3.8 Flash TTS (ดู references/tts.md)
+python "$P" tts EP002                # Dry run (offline)
+# python "$P" tts EP002 --execute    # เรียก API จริงเมื่อตั้ง GEMINI_API_KEY แล้ว
 python "$P" finish EP002
 python "$P" qc EP002
 ```

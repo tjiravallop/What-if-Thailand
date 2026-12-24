@@ -6,16 +6,54 @@ for(const file of ['./catalog','./actions','../motion/motion','./drawing','./sta
 const S=F3Scenes
 let rearFrames=0
 let poses=0,contacts=0,frames=0,swaps=0
-assert.equal(S.groups.length,8)
-assert.equal(S.shots.length,54)
+assert.equal(S.groups.length,10)
+assert.equal(S.shots.length,157)
+const allKeys=[...Object.keys(F3Rig.actions),...Object.keys(F3Rig.zombieActions)]
+assert.equal(allKeys.length,96)
+for(const angle of [0,180]){
+ const pose=(id,t)=>S.project(S.sample(id,t),angle).list[0].p
+ assert.ok(pose('pickupLow',.48).arms[0].hand[1]>-24)
+ for(const key of ['squat','dash','duck']){
+  const p=pose(key,key==='squat'?1:.48)
+  assert.ok(Math.abs(p.legs[0].knee[0]-p.legs[1].knee[0])>35,key)
+ }
+ assert.deepEqual(S.project(S.sample('feedBack',.5),angle).list.map(a=>a.p.z),[false,true])
+}
+for(const key of allKeys){
+ assert.equal(S.resolveMotion(key),S.master[key])
+ const f=S.sample(key,.5)
+ assert.equal(f.cast[0].m.id,key)
+ assert.equal(f.cast[0].rig.zombie,Object.hasOwn(F3Rig.zombieActions,key))
+}
 function check(data,angle){
  const {id}=data.shot
  const scene=S.project(data,angle)
+ if(id==='f3.ladderClimb'&&(angle===0||angle===180)){
+  const p=scene.list[0].p,{h,x,y}=p.ladder,w=p.limbWidth
+  for(let i=0;i<2;i++){
+   const side=p.legs[i].s*w
+   for(const hand of [false,true]){
+    const phase=(data.u+(hand?1-i:i)*.5)%1
+    if(phase>.55)continue
+    const rung=Math.round(2*phase-(hand?6:0)-2*data.u)
+    const expected=hand?scene.world(x,y+h*rung+16*w,side*60):scene.world(x-16*w,y+h*rung-19*w,side*37)
+    const pt=hand?p.arms[i].hand:p.legs[i].foot
+    assert.ok(Math.hypot(pt[0]-expected[0],pt[1]-expected[1])<.01,'ladder contact')
+   }
+  }
+ }
+ if(id==='eatDrink'&&data.cast[0].drink===1){
+  const {p}=scene.list[0],{hand}=p.arms[0]
+  const {sin,cos}=Math
+  const x=hand[0]+(8*sin(p.gripAngle)+24*sin(p.drinkTilt))*p.limbWidth
+  const y=hand[1]-(8*cos(p.gripAngle)+24*cos(p.drinkTilt))*p.limbWidth
+  assert(Math.hypot(x-p.lip[0],y-p.lip[1])<.01,'Bottle rim detached')
+ }
  if(angle===180&&[14,15].includes(data.shot.group)){
   rearFrames++
   const {p}=scene.list[0]
   if(id==='kick'||id==='knee'){
-   if(data.u>.49&&data.u<.60)assert(p.legs[0].knee[0]-p.hip[0]>46,'Hidden '+id)
+   if(data.u>.49&&data.u<.60)assert(p.legs[0].knee[0]-p.hip[0]>=(id==='kick'?47:46)&&p.legs[0].knee[2]<p.hip[2],'Hidden '+id)
   }
   if(id==='bat'){
    const {start,end,rotation}=p.bat
@@ -65,7 +103,7 @@ for(const shot of S.shots){
   for(const angle of F3Motion.views)check(f,angle)
   frames++
  }
- for(const {outfit,head} of group===12?F3Wardrobe.undead:F3Wardrobe.pairs){
+ for(const {outfit,head} of (group===12||group===18)?F3Wardrobe.undead:F3Wardrobe.pairs){
   const f=S.sample(id,.54,outfit+'/'+head)
   assert(f.cast.every(a=>Number.isFinite(a.m.hip.x+a.m.ear.y+a.m.arm[0].wrist.x)),id+' swap')
   swaps++

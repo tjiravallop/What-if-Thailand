@@ -8,7 +8,7 @@ prepare(async(p,out)=>{
   globalThis.canvasMP=document.createElement('canvas');canvasMP.width=900;canvasMP.height=1600
   return F3Scenes.shots
  })
- for(const group of selection.length?selection:[9,10,11,12,13,14,15,16]){
+ for(const group of selection.length?selection:[9,10,11,12,13,14,15,16,17,18]){
   const suffix=rear?'-180':''
   const dest=path.join(out,'R'+group+suffix+'.mp4')
   const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','24','-i','-','-an','-c:v','libx264','-threads','3','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',dest],{stdio:['pipe','ignore','inherit']})

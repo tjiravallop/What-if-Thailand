@@ -142,14 +142,14 @@ globalThis.F3Motion=(()=>{
    // At the edge-on point of a somersault, show the volume of the
    // shoulders even when the neck and hip project onto the same point.
    const trunkZ=(hip[2]+neck[2])*.5
-   for(const l of legs)put((l.knee[2]+l.foot[2]+l.h[2])/3-6,()=>{
+   for(const l of legs)put(l.layer??(l.knee[2]+l.foot[2]+l.h[2])/3-6,()=>{
     leg(l)
     sole(g,l)
    })
    for(const l of arms){
     const z=l.sh[2]*.32+l.elbow[2]*.38+l.hand[2]*.3
     const near=oblique>.3?l.s*side<0:front
-    put(near?Math.max(trunkZ+2,z):Math.min(trunkZ-2,z),()=>arm(l))
+    put(l.layer??(near?Math.max(trunkZ+2,z):Math.min(trunkZ-2,z)),()=>arm(l))
    }
    put(trunkZ,()=>{
     const length=hypot(neck[0]-hip[0],neck[1]-hip[1])
@@ -167,7 +167,7 @@ globalThis.F3Motion=(()=>{
    })
    put(face[2]+4,()=>{
     // Roll in screen space, including a reversed sign on left-facing views.
-    g.translate(face[0],face[1]);g.rotate(pitchAxis(tilt)-tilt)
+    g.translate(face[0],face[1]);g.rotate((p.headRoll??pitchAxis(tilt))-tilt)
     if(away)g.scale(1-landing*.09,1-landing*.21)
     g.translate(-face[0],-face[1])
     portrait()

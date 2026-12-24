@@ -15,7 +15,13 @@ globalThis.F3Scenes={groups:[
  ['crawl','คลานต่ำ',2.1,'17/17A',90],
  ['cover','หมอบหลบ',1.6,'02/02B',45],
  ['sneak','ย่องผ่านจุดอันตราย',2.3,'01/01A',90],
- ['vault','ข้ามเครื่องกีดขวาง',1.65,'07/07A',90]]],
+ ['vault','ข้ามเครื่องกีดขวาง',1.65,'07/07A',90],
+ ['knock','เคาะประตู',1.8,'01/01B',90],
+ ['openDoor','เปิดประตู',2.2,'07/07A',90],
+ ['flashlight','ส่องไฟฉาย',2.6,'07/07A',90],
+ ['peekCorner','แอบชะโงกมองมุมกำแพง',2.2,'01/01A',90],
+ ['barricade','ดันของขวางประตู',2.2,'07/07A',90],
+ ['handsUp','ยกมือยอมแพ้/ชะงัก',2.0,'02/02A',0]]],
  ['ชีวิตประจำวัน','BUS STOP',[
  ['sit','นั่งเก้าอี้',2.1,'03/03A',90],
  ['squat','นั่งยอง',1.85,'04/04B',45],
@@ -23,7 +29,12 @@ globalThis.F3Scenes={groups:[
  ['scroll','เลื่อนดูมือถือ',2.3,'01/01A',45],
  ['call','รับสายโทรศัพท์',2.2,'09/09B',0],
  ['point','ชี้บอกทาง',1.8,'16/16A',45],
- ['wave','โบกมือเรียก',1.95,'14/14A',0]]],
+ ['wave','โบกมือเรียก',1.95,'14/14A',0],
+ ['talk','คุยอธิบายออกท่ามือ',2.4,'01/01A',45],
+ ['shrug','ยักไหล่สงสัย',1.8,'02/02A',0],
+ ['typeDesk','นั่งพิมพ์งาน',2.2,'03/03A',90],
+ ['eatDrink','ดื่มน้ำ/กิน',2.2,'03/03A',45],
+ ['sleepWake','นอนหลับแล้วสะดุ้งตื่น',2.6,'02/02B',90]]],
  ['ซอมบี้','QUARANTINE',[
  ['drag','เดินลากขา',2.5,'05/Z05',90],
  ['lurch','เดินเซเสียหลัก',2.5,'23/Z23',45],
@@ -38,7 +49,8 @@ globalThis.F3Scenes={groups:[
  ['support','พยุงคนเจ็บ',2.6,'18/18A',45],
  ['carry','แบกคนออกจากพื้นที่',2.6,'20/20A',90],
  ['grab','กระชากเสื้อ',1.6,'05/05B',90],
- ['help','ช่วยดึงคนลุกขึ้น',2.45,'18/18B',90]]],
+ ['help','ช่วยดึงคนลุกขึ้น',2.45,'18/18B',90],
+ ['giveItem','ยื่นของให้กัน',2.2,'01/01A',45]]],
  ['ต่อสู้','TRAINING',[
  ['punch','ต่อยหมัดชุด',1.4,'02/02A',90],
  ['kick','เตะสูง',1.45,'07/07B',90],
@@ -63,6 +75,19 @@ globalThis.F3Scenes={groups:[
  ['shake','ตัวสั่นด้วยความกลัว',2,'01/01B',45],
  ['kneel','ทรุดลงกับพื้น',2.25,'02/02B',90]]]
 ]}
+// Keep the original 66 scene IDs and their timing. Only exact equivalents
+// reuse a scene. Master keys also remain accessible without G5 aliases.
+F3Scenes.master={}
+for(const [table,title,pair] of [[F3Rig.actions,'ท่าต้นฉบับคน','02/02A'],[F3Rig.zombieActions,'ท่าต้นฉบับซอมบี้','02/Z02']]){
+ const rows=[]
+ for(const [key,spec] of Object.entries(table)){
+  const shared=['ride','guard','kick','knee','squat'].includes(key)
+  const id=shared?key:'f3.'+key
+  F3Scenes.master[key]=id
+  if(!shared)rows.push([id,spec.label.split(' (')[0],spec.seconds,pair,90])
+ }
+ F3Scenes.groups.push([title,'MASTER',rows])
+}
 F3Scenes.shots=F3Scenes.groups.flatMap(([title,site,rows],i)=>rows.map(([id,label,seconds,pair,angle],j)=>({
  id,label,seconds,pair,angle,title,site,group:i+9,number:j+1,frames:Math.round(seconds*24)
 })))

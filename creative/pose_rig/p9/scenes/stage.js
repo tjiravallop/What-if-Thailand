@@ -18,7 +18,7 @@
  }
  const mod=(x,w)=>(x%w+w)%w
  function city(g,group,w,h,horizon,pan,zoom,angle,id){
-  const [sky,far,shade,floor,light,trim]=sets[group-9]
+  const [sky,far,shade,floor,light,trim]=sets[group===17?5:group===18?3:group-9]
   const unit=h/800,tilt=angle*PI/180
   const z=pan*zoom*.5,scroll=z*sin(tilt)
   const grad=g.createLinearGradient(0,0,0,horizon)
@@ -118,6 +118,12 @@
     include(x+p.hip[0],y+p.hip[1],30)
     for(const l of p.legs){include(l.knee[0]+x,l.knee[1]+y,14);include(l.foot[0]+x,l.foot[1]+y,23)}
     for(const l of p.arms){include(l.elbow[0]+x,l.elbow[1]+y,14);include(l.hand[0]+x,l.hand[1]+y,30)}
+    if(p.tool||p.m.props.bat||p.m.props.weapon||p.m.props.pole){
+     const q=p.m.props.weapon||p.m.props.pole||p.m.props.bat
+     const length=q.head||q.length||(p.m.props.bat?190:80)
+     const tip=scene.world(q.grip.x+length*sin(q.angle),q.grip.y-length*cos(q.angle))
+     include(tip[0],tip[1],36)
+    }
     if(id==='bat'){
      const {grip,angle}=p.m.props.bat
      include(...(p.bat?.end||scene.world(grip.x+190*sin(angle),grip.y-190*cos(angle))).slice(0,2),16)
@@ -277,6 +283,7 @@
  }
  function resolveMotion(name){
   if(S.index[name])return name
+  if(Object.hasOwn(S.master,name))return S.master[name]
   if(motionAliases[name]&&S.index[motionAliases[name]])return motionAliases[name]
   return null
  }

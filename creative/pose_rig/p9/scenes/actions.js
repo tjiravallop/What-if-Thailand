@@ -188,6 +188,93 @@
    else aim(m,0,47+40*sin(3*t),-110,hold)
    if(hold>.24)a.hands[0]=id==='point'?'point':'open'
    a.face=id==='point'?'shock':'happy'
+  }else if(id==='talk'){
+   m=idle()
+   const g1=sin(t*2)*.5+.5,g2=sin(t*2+2.6)*.5+.5
+   const sway=sin(t)
+   spine(m,move(m.hip,4*sway,2*sin(t*2)),.03+.03*g1,.04+.08*sin(t*2+.5))
+   a.talk={g1,g2}
+   a.hands=['open','open'];a.face='happy'
+  }else if(id==='shrug'){
+   const k=pulse(u,.10,.30,.70,.92)
+   m=idle()
+   spine(m,move(m.hip,0,7*k),-.03*k,.16*k*(u<.5?1:.6))
+   a.shrug=k
+   a.hands=['open','open'];a.face=k>.2?'worry':'happy'
+  }else if(id==='typeDesk'){
+   m=at('chair',1)
+   const size=m.bones.thigh/124
+   const tap0=sin(t*8),tap1=cos(t*9.5)
+   spine(m,move(m.hip,6*size,5*size),m.lean+.10,.22+.03*sin(t*2))
+   a.typeTap=[tap0,tap1]
+   a.hands=['open','open'];a.face='worry'
+  }else if(id==='knock'){
+   const env=pulse(u,.06,.20,.80,.95)
+   const beat=sin(clamp((u-.22)/.56)*PI*6)
+   const strike=beat>0?beat*beat:0
+   m=idle()
+   spine(m,move(m.hip,10*env,4*env),.09*env,.10*env)
+   a.knockEnv=env;a.knockStrike=strike
+   a.hands=['fist','open'];a.face='worry'
+  }else if(id==='openDoor'){
+   const reach=ease(u,.04,.28)
+   const pull=ease(u,.28,.72)
+   const step=ease(u,.64,.96)
+   m=blend(idle(),at('walkSlow',step*.32),step*.42)
+   spine(m,move(m.hip,10*reach-16*pull+22*step,4*reach),.10*reach-.06*pull+.09*step,.08*reach+.06*step)
+   a.doorReach=reach;a.doorOpen=pull
+   a.hands=[u>.24?'grip':'open','open'];a.face='worry'
+  }else if(id==='flashlight'){
+   const sweep=sin(t)
+   const nod=cos(t*2)
+   m=idle()
+   spine(m,move(m.hip,8,12),.14+.03*nod,.08+.06*sweep)
+   a.beam=sweep;a.beamNod=nod
+   a.hands=['grip','open'];a.face='fear'
+  }else if(id==='peekCorner'){
+   const peek=pulse(u,.12,.40,.68,.92)
+   m=idle()
+   spine(m,move(m.hip,20*peek,18),.10+.28*peek,.12+.18*peek)
+   a.peek=peek;a.look=22*peek
+   a.hands=['open','open'];a.face=peek>.3?'fear':'worry'
+  }else if(id==='barricade'){
+   const heave=sin(t*2)*.5+.5
+   m=at('pushForce',seg(u,.05,.95))
+   const size=m.bones.thigh/124
+   spine(m,move(m.hip,10*heave*size,8*size),max(.26,m.lean+.08*heave),.18)
+   a.heave=heave
+   a.hands=['open','open'];a.face='strain'
+  }else if(id==='handsUp'){
+   const k=ease(u,.06,.24)
+   const trem=sin(u*PI*14)*k*2.5
+   m=idle()
+   spine(m,move(m.hip,-10*k,6*k),-.08*k,.04*k)
+   a.handsUp=k;a.trem=trem
+   a.hands=['open','open'];a.face=k>.15?'shock':'worry'
+  }else if(id==='eatDrink'){
+   const lift=pulse(u,.14,.38,.66,.88)
+   m=idle()
+   spine(m,move(m.hip,0,2),-.03*lift,-.30*lift)
+   a.drink=lift
+   a.hands=['grip','open'];a.face=lift>.35?'happy':'smirk'
+  }else if(id==='sleepWake'){
+   const wake=ease(u,.40,.60)
+   const breath=sin(u*PI*4)*(1-wake)
+   const lying=at('faceUp',1)
+   const size=lying.bones.thigh/124
+   const awake=at('faceUp',1)
+   // Grounded startled sit-up ON the mat (hip stays low, torso jolts upright, legs stretch forward)
+   spine(awake,pt(-58*size,-52*size),-.06,.12)
+   for(let i=0;i<2;i++){
+    leg(awake,i,pt((138-i*16)*size,-18*size),-0.18)
+    aim(awake,i,i?48:96,i?56:28,1)
+   }
+   ground(awake)
+   m=blend(lying,awake,wake)
+   if(wake<.01)spine(m,move(m.hip,0,-4*breath*size),m.lean,m.tilt)
+   ground(m)
+   a.wake=wake
+   a.hands=[wake>.3?'open':'fist','open'];a.face=wake>.25?'shock':'worry'
   }else if(a.rig.zombie){
    const [key,n]=({drag:['zWalkDrag',1.5],lurch:['zWalkLurch',2],twitch:['zIdleTwitch',1],alert:['zAlertTurn',1],chase:['zRunChase',3],bite:['zBiteLunge',1],zCrawl:['zCrawlDrag',1.5]})[id]
    m=n===1?at(key,u):loop(key,n)
@@ -301,6 +388,25 @@
    lock(a,0,x,y,0,k*release)
    lock(b,0,x,y,0,k*release)
    a.hands[0]='grip';b.hands[0]='grip'
+  }else if(id==='giveItem'){
+   a.m=a.sample('idleBreath',u);b.m=b.sample('idleBreath',u)
+   a.x=-38;b.x=298;a.lane=0;b.lane=0
+   const offer=ease(u,.06,.34),hold=ease(u,.34,.58),finish=ease(u,.62,.92)
+   const bx=u<.34?lerp(56,130,offer):u<.62?130:lerp(130,204,finish)
+   const by=-312
+   a.face='happy';b.face=u>.45?'happy':'worry'
+   spine(a.m,move(a.m.hip,8*(offer-finish),2),.08*(offer-finish),.05)
+   spine(b.m,move(b.m.hip,-8*(hold-finish),2),.08*(hold-finish),.05)
+   const aGrip=u<.58?1:1-finish
+   const bGrip=u<.28?0:u<.58?ease(u,.28,.52):1
+   for(let i=0;i<2;i++){
+    const z=i?26:-26
+    lock(a,i,bx-22,by,z,aGrip)
+    lock(b,i,bx+22,by,z,bGrip)
+   }
+   a.hands=u<.58?['grip','grip']:['open','open']
+   b.hands=u>.42?['grip','grip']:['open','open']
+   a.boxPos=[bx,by,0]
   }else{
    const grab=id==='grab'
    a.m=a.sample('idleBreath',u);b.m=b.sample('idleBreath',u)
@@ -386,16 +492,37 @@
     -1272*seg(t,3.02,4.06)-1152*seg(t,4.06,5.28)-1272*seg(t,8.1,9)
   return a
  }
+ function masterCast(key,pair,u,pair2){
+  const a=actor(pair)
+  a.key=key
+  const m=a.m=a.sample(key,u)
+  a.pan=(m.cycleTravel||0)*u
+  if(a.rig.zombie){a.face='infected';a.hands=['claw','claw']}
+  if(m.face!=null){
+   const degrees=x=>Math.acos(Math.max(-1,Math.min(1,x)))*180/PI
+   a.angle=degrees(m.face)
+   a.look=degrees(m.look??m.face)-a.angle
+  }
+  for(const [i,l] of m.arm.entries())if(l.fist)a.hands[i]='fist'
+  if(!m.partner)return [a]
+  const b=actor(pair2||'02/Z02')
+  if(!b.rig.zombie)throw Error('Infected partner required')
+  b.m={...m.partner,profileSpec:b.sample('zIdleHunch',0).profileSpec}
+  b.angle=b.m.mirror?180:0;b.face='infected';b.hands=['claw','claw']
+  a.m={...m,partner:null}
+  return [a,b]
+ }
  function sample(id,u,pair,opts={}){
+  if(!S.index[id]&&Object.hasOwn(S.master,id))id=S.master[id]
   const shot=S.index[id]
   if(!shot||!Number.isFinite(u))throw Error('Unknown scene or invalid time')
   if(typeof pair==='object'&&pair!==null){opts=pair;pair=opts.pair}
   pair=pair||shot.pair
-  if(bind(pair).zombie!==(shot.group===12))throw Error('Wrong actor type for '+id)
+  if(bind(pair).zombie!==(shot.group===12||shot.group===18))throw Error('Wrong actor type for '+id)
   u=clamp(u)
-  let cast=shot.group===13?duo(id,pair,u):shot.group===15?travel(id,pair,u):
+  let cast=id.startsWith('f3.')?masterCast(id.slice(3),pair,u,opts.pair2):shot.group===13?duo(id,pair,u):shot.group===15?travel(id,pair,u):
    [id==='escape'?escape(pair,u):solo(id,pair,u)]
-  if(opts.pair2&&cast[1]){
+  if(opts.pair2&&cast[1]&&!id.startsWith('f3.')){
    const second=cast[1],r2=bind(opts.pair2),m2=r2.sample(second.key,second.t??u)
    cast[1]={...second,rig:r2,m:m2}
   }

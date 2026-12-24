@@ -395,7 +395,7 @@ globalThis.P9=(()=>{
     if(facing>Math.sin(22.5*rad))return F3Wardrobe.portrait(c,id,45)
    }
    if(z){
-    if(a.fallbackSide!==false)return F3Wardrobe.portrait(c,id,45)
+    c.rotate(-.28*(p.m.tilt||0)*Math.abs(lateral))
     return F3Wardrobe.infectedProfile(c,Number(id.slice(1)))
    }
    c.translate(2,-5.3)

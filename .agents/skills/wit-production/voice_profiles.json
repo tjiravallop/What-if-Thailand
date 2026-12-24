@@ -1,0 +1,119 @@
+{
+  "schema": "wit-voice-profiles/v1",
+  "defaults": {
+    "model": "gemini-3.8-flash-tts",
+    "api_version": "v1beta",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+    "voice": "Charon",
+    "character": "NARRATOR",
+    "emotion": "normal",
+    "store": false,
+    "pricing_usd_per_1m": {
+      "input_text_2026": 0.5,
+      "output_audio_2026": 9.0,
+      "input_text_2027": 1.0,
+      "output_audio_2027": 18.0,
+      "audio_tokens_per_sec": 25
+    }
+  },
+  "pronunciation": {
+    "BTS": "บีทีเอส",
+    "MRT": "เอ็มอาร์ที",
+    "ARL": "แอร์พอร์ตเรลลิงก์",
+    "EP": "อีพี",
+    "CCTV": "ซีซีทีวี",
+    "QR": "คิวอาร์",
+    "SMS": "เอสเอ็มเอส",
+    "GPS": "จีพีเอส",
+    "SOS": "เอสโอเอส",
+    "VIP": "วีไอพี",
+    "AI": "เอไอ",
+    "PM2.5": "พีเอ็มสองจุดห้า",
+    "กทม.": "กรุงเทพมหานคร",
+    "รพ.": "โรงพยาบาล",
+    "ตร.": "ตำรวจ",
+    "พ.ศ.": "พุทธศักราช",
+    "น.": "นาฬิกา",
+    "ซ.": "ซอย",
+    "ถ.": "ถนน",
+    "จ.": "จังหวัด",
+    "อโศก": "อะโศก"
+  },
+  "emotions": {
+    "normal": "",
+    "conversational": "Relaxed, natural everyday conversational tone.",
+    "suspense": "Subtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.",
+    "deadpan": "Dry deadpan delivery, flatly understated with punchlines delivered casually.",
+    "urgent": "Slightly faster, hushed urgency while keeping articulation crisp and grounded.",
+    "whisper": "Soft, tense low-volume whisper close to the mic, no theatrical hiss.",
+    "amused": "Subtly amused, wry half-smile in the voice without laughing out loud.",
+    "shocked": "Brief caught-off-guard reaction, grounded disbelief without screaming."
+  },
+  "characters": {
+    "NARRATOR": {
+      "voice": "Charon",
+      "experimental": false,
+      "description": "Default Thai male narrator (Charon).",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting."
+    },
+    "SECONDARY_MALE": {
+      "voice": "Puck",
+      "experimental": true,
+      "description": "Experimental secondary male voice (Puck).",
+      "style": "Native Thai young adult male speaker. Natural Bangkok Thai pronunciation, conversational, candid and reactive like a real friend talking face to face. Clear articulation, moderate brisk pacing, no announcer tone and no theatrical overacting."
+    }
+  },
+  "series": {
+    "what_if_thailand": {
+      "aliases": [
+        "What If Thailand",
+        "What If Zombie Thailand",
+        "WIT"
+      ],
+      "default_character": "NARRATOR",
+      "pronunciation": {},
+      "characters": {
+        "NARRATOR": {
+          "inherits": "NARRATOR"
+        },
+        "HERO": {
+          "inherits": "SECONDARY_MALE",
+          "style": "Native Thai young adult male lead character. Grounded Bangkok Thai, slightly skeptical, quick conversational reactions, clear articulation, no theatrical overacting."
+        },
+        "FRIEND": {
+          "inherits": "SECONDARY_MALE"
+        },
+        "RESCUE": {
+          "inherits": "SECONDARY_MALE",
+          "style": "Native Thai male responder. Calm, practical Bangkok Thai, steady concise delivery, no news anchor tone."
+        }
+      }
+    },
+    "series_2_template": {
+      "aliases": [],
+      "default_character": "NARRATOR",
+      "pronunciation": {},
+      "characters": {
+        "NARRATOR": {
+          "inherits": "NARRATOR"
+        },
+        "COHOST": {
+          "inherits": "SECONDARY_MALE"
+        }
+      }
+    },
+    "series_3_template": {
+      "aliases": [],
+      "default_character": "NARRATOR",
+      "pronunciation": {},
+      "characters": {
+        "NARRATOR": {
+          "inherits": "NARRATOR"
+        },
+        "SIDEKICK": {
+          "inherits": "SECONDARY_MALE"
+        }
+      }
+    }
+  }
+}

@@ -60,14 +60,36 @@ def catalog():
     return sp.check_output(['node', '-e', cmd], cwd=rig)
 
 
+EXCLUDED_PARTS = {'assets', '__pycache__', 'voice', 'tts_cache', '.wit_tts_cache', 'output', 'render_cache'}
+EXCLUDED_FILES = {'usage.json', 'tts_manifest.json', 'tts_timing_report.json', '.env'}
+_SECRET_RE = None
+
+
+def _is_excluded(rel):
+    if any(p in EXCLUDED_PARTS or p.startswith('.env') for p in rel.parts):
+        return True
+    name = rel.name
+    if name in EXCLUDED_FILES or name.startswith('.env') or name.endswith('.key'):
+        return True
+    return False
+
+
 if __name__ == '__main__':
+    import os, re
     if len(sys.argv) != 2:
         sys.exit('bundle.py OUTPUT.zip')
+    _SECRET_RE = re.compile(r'AIza[A-Za-z0-9_-]{20,}')
+    env_key = os.environ.get('GEMINI_API_KEY', '').strip()
     sp.run(['node', 'build.mjs'], cwd=rig, check=True)
     with zipfile.ZipFile(sys.argv[1], 'x', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(S.rglob('*')):
-            if f.is_file() and f.suffix in {'.py', '.js', '.md', '.json', '.txt', '.html'} and 'assets' not in f.relative_to(S).parts:
-                z.write(f, S.name + '/' + str(f.relative_to(S)))
+            rel = f.relative_to(S)
+            if f.is_file() and f.suffix in {'.py', '.js', '.md', '.json', '.txt', '.html'} and not _is_excluded(rel):
+                data = f.read_bytes()
+                txt = data.decode('utf-8', errors='ignore')
+                if _SECRET_RE.search(txt) or (env_key and env_key in txt):
+                    raise RuntimeError(f'Refusing to bundle potential secret in {rel}')
+                z.writestr(S.name + '/' + str(rel), data)
         for name in ['f3-rig.js', 'f3-wardrobe.js', 'f3-scenes.js']:
             z.write(rig / 'output' / name, S.name + '/assets/' + name)
         for name, path in scenes.items():
