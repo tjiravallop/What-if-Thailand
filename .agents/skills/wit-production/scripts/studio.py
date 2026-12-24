@@ -228,6 +228,12 @@ def validate(D, ep, series, shots):
     return f, ''.join(subs), '\n\n'.join(voices), json.dumps(timeline, indent=2)
 
 
+def _sub_style(series):
+    base = {'FontSize': 12, 'Bold': -1, 'Outline': 1, 'Shadow': 0, 'MarginV': 52, 'MarginL': 12, 'MarginR': 12}
+    overrides = series.get('subStyle') or {}
+    return {**base, **overrides}
+
+
 def _render_worker(job):
     """Render one shot range [lo, hi) in an isolated Chromium + FFmpeg process with atomic rename."""
     from playwright.sync_api import sync_playwright
@@ -236,21 +242,25 @@ def _render_worker(job):
     O = Path(O_str)
     name = f"{q['id']}-{digest_hex[:20]}.mp4"
     contacts_name = f"{q['id']}-{digest_hex[:20]}.contacts.json"
+    qa_name = f"{q['id']}-{digest_hex[:20]}.qa.json"
     cache = O / name
     contacts_cache = O / contacts_name
+    qa_cache = O / qa_name
     t0 = time.perf_counter()
 
     if cache.exists() and contacts_cache.exists():
         try:
             verify(cache, hi - lo, w, h_px)
             contacts = json.loads(contacts_cache.read_text(encoding='utf-8'))
-            return q['id'], name, contacts, 0.0, True
+            qa_data = json.loads(qa_cache.read_text(encoding='utf-8')) if qa_cache.exists() else []
+            return q['id'], name, contacts, qa_data, 0.0, True
         except (ValueError, sp.CalledProcessError, KeyError, json.JSONDecodeError):
             pass
 
     images, layer_specs, hook_code, _, scene_meta = resolve_shot_assets(D, q)
     chrome = os.getenv('CHROME') or shutil.which('chromium') or shutil.which('google-chrome')
     shot_contacts = []
+    shot_qa = []
     with tempfile.TemporaryDirectory(dir=O) as tmp:
         T = Path(tmp)
         with sync_playwright() as pw:
@@ -274,13 +284,16 @@ def _render_worker(job):
                     enc.stdin.write(base64.b64decode(res['png']))
                     for ev in res.get('contacts', []):
                         shot_contacts.append({**ev, 'localFrame': i})
+                    if res.get('qa') is not None:
+                        shot_qa.append({'localFrame': i, 'heads': res['qa'].get('heads', []), 'poses': res['qa'].get('poses', [])})
                 enc.stdin.close()
                 required(enc.wait() == 0, name)
             browser.close()
         verify(T / name, hi - lo, w, h_px)
         (T / name).replace(cache)
         write_atomic(O, contacts_name, json.dumps(shot_contacts, indent=2))
-    return q['id'], name, shot_contacts, round(time.perf_counter() - t0, 2), False
+        write_atomic(O, qa_name, json.dumps(shot_qa, separators=(',', ':')))
+    return q['id'], name, shot_contacts, shot_qa, round(time.perf_counter() - t0, 2), False
 
 
 def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_hash):
@@ -316,18 +329,23 @@ def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_ha
 
     clips = []
     all_contacts = []
-    for sid, name, shot_contacts, sec, reused in results:
+    all_qa = []
+    for sid, name, shot_contacts, shot_qa, sec, reused in results:
         print(('reuse' if reused else 'render'), name, ('' if reused else f'({sec:.2f}s)'), flush=True)
         clips.append(name)
         base_off = shot_offsets[sid]
         for ev in shot_contacts:
             all_contacts.append({**ev, 'shot': sid, 'frame': base_off + ev['localFrame']})
+        for rec in shot_qa:
+            all_qa.append({'shot': sid, 'frame': base_off + rec['localFrame'], 'heads': rec.get('heads', []), 'poses': rec.get('poses', [])})
 
     is_full_range = (args.start == 0 and args.end == total)
     if is_full_range:
         write_atomic(O, 'contacts.json', json.dumps(all_contacts, indent=2))
+        write_atomic(O, 'qa.json', json.dumps(all_qa, separators=(',', ':')))
     else:
         write_atomic(O, f'contacts-{args.start}-{args.end}.json', json.dumps(all_contacts, indent=2))
+        write_atomic(O, f'qa-{args.start}-{args.end}.json', json.dumps(all_qa, separators=(',', ':')))
         contacts_file = O / 'contacts.json'
         if contacts_file.is_file():
             existing = json.loads(contacts_file.read_text(encoding='utf-8'))
@@ -337,6 +355,12 @@ def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_ha
                 key=lambda ev: (ev.get('frame', 0), ev.get('shot', ''), ev.get('actor', ''), ev.get('fx', '')),
             )
             write_atomic(O, 'contacts.json', json.dumps(merged, indent=2))
+        qa_file = O / 'qa.json'
+        if qa_file.is_file():
+            existing_qa = json.loads(qa_file.read_text(encoding='utf-8'))
+            preserved_qa = [rec for rec in existing_qa if not (args.start <= rec.get('frame', -1) < args.end)]
+            merged_qa = sorted(preserved_qa + all_qa, key=lambda rec: rec.get('frame', 0))
+            write_atomic(O, 'qa.json', json.dumps(merged_qa, separators=(',', ':')))
     with tempfile.TemporaryDirectory(dir=O) as tmp:
         T = Path(tmp)
         (T / 'parts').write_text(''.join(f"file '../{c}'\n" for c in clips))
@@ -366,13 +390,20 @@ def finish(D, O, ep, series, shots, total, w, h_px, args, movie):
     contacts = json.loads(contacts_file.read_text(encoding='utf-8')) if contacts_file.is_file() else []
     burn = series.get('burnSubs', True) if args.burn_subs is None else args.burn_subs
     font_name = series.get('font', 'Noto Sans Thai')
+    sub_style = _sub_style(series)
     with tempfile.TemporaryDirectory(dir=O) as tmp:
         T = Path(tmp)
         assemble(D, ep, lambda name: local(D, name), T / 'mix.wav', total, args.guide, contacts=contacts)
         vf = []
         if burn and (O / 'captions.srt').stat().st_size:
             required(font_name in sp.check_output(['fc-list', ':lang=th', 'family'], text=True), f'Install {font_name}')
-            vf = ['-vf', f"subtitles=captions.srt:force_style='FontName={font_name},FontSize=12,Bold=-1,Outline=1,Shadow=0,MarginV=52,MarginL=12,MarginR=12'"]
+            style_parts = [f'FontName={font_name}'] + [
+                f'{k}={sub_style[k]}' for k in ('FontSize', 'Bold', 'Outline', 'Shadow', 'MarginV', 'MarginL', 'MarginR')
+            ]
+            for ck in ('PrimaryColour', 'OutlineColour'):
+                if ck in sub_style and str(sub_style[ck]).startswith('&H'):
+                    style_parts.append(f'{ck}={sub_style[ck]}')
+            vf = ['-vf', f"subtitles=captions.srt:force_style='{','.join(style_parts)}'"]
         review = 'guide.mp4' if args.guide else 'review.mp4'
         sp.run([
             'ffmpeg', '-v', 'error', '-i', movie, '-i', str(T / 'mix.wav'), *vf,
@@ -434,12 +465,20 @@ if __name__ == '__main__':
     series_vis = {k: series[k] for k in ('width', 'height', 'fps', 'colorPreset', 'rimStrength', 'rimColor', 'silhouettePalette') if k in series}
     movie = movie_name(base_hash, series_vis, shots, D, args)
     review = 'guide.mp4' if args.guide else 'review.mp4'
+    burn = series.get('burnSubs', True) if args.burn_subs is None else args.burn_subs
+    sub_style = _sub_style(series)
+    timeline_data = json.loads(timeline_text)
 
-    if args.command == 'video':
+    if args.command == 'plan':
+        from qc_checks import run_all_qc, print_report
+        report = run_all_qc(srt_text, timeline_data, ep.get('tracks'), None, sub_style, burn, width=base_w, height=base_h, fps=24)
+        print_report(report)
+    elif args.command == 'video':
         video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_hash)
     elif args.command == 'finish':
         finish(D, O, ep, series, shots, total, w, h_px, args, movie)
     elif args.command == 'qc':
+        from qc_checks import run_all_qc, print_report
         verify(O / review, total, w, h_px, True)
         with tempfile.TemporaryDirectory(dir=O) as tmp:
             lvl = Path(tmp) / 'levels.txt'
@@ -456,4 +495,11 @@ if __name__ == '__main__':
                 peak_db = float(mp.group(1))
                 if peak_db > -1.0:
                     print(f'[WARN] True peak {peak_db:.1f} dBFS exceeds -1.0 dBFS target')
+        qa_file = O / 'qa.json'
+        qa_frames = json.loads(qa_file.read_text(encoding='utf-8')) if qa_file.is_file() else None
+        if qa_frames is None:
+            print('[WARN] QA_TELEMETRY_MISSING: qa.json not found (re-run studio.py video to enable head/layout/motion checks)')
+        report = run_all_qc(srt_text, timeline_data, ep.get('tracks'), qa_frames, sub_style, burn, width=base_w, height=base_h, fps=24)
+        write_atomic(O, 'qa_report.json', json.dumps(report, ensure_ascii=False, indent=2))
+        print_report(report)
     print(O)

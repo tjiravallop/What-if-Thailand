@@ -31,15 +31,15 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
   const hookFn = hookCode ? new Function('ctx', 'state', hookCode) : null
 
   // Pre-bind actors (support F3Scenes 54 actions + G5 aliases, legacy P9, and Master Rig)
-  const actors = (shot.actors || []).map(a => {
+  const actors = (shot.actors || []).map((a, idx) => {
     const resolvedScene = typeof F3Scenes !== 'undefined' ? F3Scenes.resolveMotion(a.motion) : null
     if (a.rig === 'scenes' || (!a.rig && resolvedScene)) {
-      return {...a, _mode: 'scenes', _sceneId: resolvedScene || a.motion}
+      return {...a, _idx: idx, _mode: 'scenes', _sceneId: resolvedScene || a.motion}
     }
     if (a.rig === 'p9' || (!a.rig && (a.motion === 'walk' || a.motion === 'walkSlow'))) {
-      return {...a, _mode: 'p9', motion: a.motion === 'walkSlow' ? 'walk' : a.motion}
+      return {...a, _idx: idx, _mode: 'p9', motion: a.motion === 'walkSlow' ? 'walk' : a.motion}
     }
-    return {...a, _mode: 'master', rig: F3Wardrobe.bind(...a.pair.split('/'))}
+    return {...a, _idx: idx, _mode: 'master', rig: F3Wardrobe.bind(...a.pair.split('/'))}
   })
 
   function drawLayerImg(img, dx) {
@@ -62,9 +62,52 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
     ctx.restore()
   }
 
-  function renderActor(a, f, u, panVal, contactsOut) {
+  function round3(v) { return Math.round(v * 1000) / 1000 }
+  function boneAngle(a, b) { return (a && b) ? Math.atan2(b.x - a.x, b.y - a.y) : null }
+  function poseAngles(m) {
+    if (!m) return {}
+    const out = {lean: round3(m.lean || 0), tilt: round3(m.tilt || 0)}
+    if (Array.isArray(m.leg)) {
+      m.leg.forEach((l, i) => {
+        const thigh = boneAngle(l.hip, l.knee)
+        const shin = boneAngle(l.knee, l.ankle)
+        if (thigh !== null) out['l' + i] = round3(thigh)
+        if (thigh !== null && shin !== null) out['k' + i] = round3(shin - thigh)
+      })
+    }
+    if (Array.isArray(m.arm)) {
+      m.arm.forEach((ar, i) => {
+        const upper = boneAngle(ar.shoulder, ar.elbow)
+        const fore = boneAngle(ar.elbow, ar.wrist)
+        if (upper !== null) out['a' + i] = round3(upper)
+        if (upper !== null && fore !== null) out['e' + i] = round3(fore - upper)
+      })
+    }
+    return out
+  }
+
+  function recordQa(qaOut, actorId, layer, sil, cx, cy, rx, ry, angles) {
+    if (!qaOut) return
+    qaOut.heads.push({
+      actor: actorId, layer, sil: !!sil,
+      x0: Math.round(cx - rx), y0: Math.round(cy - ry),
+      x1: Math.round(cx + rx), y1: Math.round(cy + ry),
+      cx: Math.round(cx), cy: Math.round(cy),
+    })
+    qaOut.poses.push({
+      actor: actorId, layer, sil: !!sil,
+      cx: Math.round(cx), cy: Math.round(cy),
+      angles,
+    })
+  }
+
+  function renderActor(a, f, u, panVal, contactsOut, qaOut, cam) {
     const px = a.parallax ?? (a.depthLayer === 'far' ? 0.35 : a.depthLayer === 'mid' ? 0.65 : 1.0)
     const baseShift = panVal * px
+    const layer = a.depthLayer || 'hero'
+    const actorKey = a.id || `${a.pair || 'actor'}_${a._sceneId || a.motion}_${a._idx}`
+    const toScrX = x => (x - cam.fx) * cam.z + cam.fx
+    const toScrY = y => (y - cam.fy) * cam.z + cam.fy
     if (a._mode === 'scenes') {
       const action = F3Scenes.index[a._sceneId]
       const travel = (a.cycles ?? (action.seconds ? shot.frames / 24 / action.seconds : 1)) * (f / shot.frames)
@@ -78,6 +121,7 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
       const view = (((a.angle ?? action.angle ?? 90) + (a.turn || 0) * u * u * (3 - 2 * u)) % 360 + 360) % 360
       const ax = a.x + (a.dx || 0) * u + baseShift
       const ay = a.y + (a.dy || 0) * u
+      const asc = a.scale || 1
       const silMode = a.silhouette ?? (a.depthLayer === 'far' ? 'flat' : a.depthLayer === 'mid' && a.sil ? 'flat' : false)
       if (silMode) {
         const isZ = (a.pair || '').includes('/Z') || action.group === 12
@@ -89,15 +133,35 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
           eyeColor: pal.eye,
           x: ax,
           y: ay,
-          scale: a.scale || 1,
+          scale: asc,
           canvasSize: a.canvasSize || 760,
         })
+        if (qaOut && fr.cast && fr.cast[0] && fr.cast[0].m && fr.cast[0].m.ear) {
+          const m = fr.cast[0].m
+          const hs = m.headScale || 1
+          const cx = toScrX(ax + m.ear.x * 0.5 * asc)
+          const cy = toScrY(ay + (m.ear.y * 0.5 - 8 * hs) * asc)
+          recordQa(qaOut, actorKey, layer, true, cx, cy, 26 * hs * asc * cam.z, 30 * hs * asc * cam.z, poseAngles(m))
+        }
       } else {
         ctx.save()
         ctx.translate(ax, ay)
-        ctx.scale(a.scale || 1, a.scale || 1)
-        F3Scenes.action(ctx, fr, view, {rim: rimStrength > 0, rimStrength, rimColor})
+        ctx.scale(asc, asc)
+        const scene = F3Scenes.action(ctx, fr, view, {rim: rimStrength > 0, rimStrength, rimColor})
         ctx.restore()
+        if (qaOut && scene && Array.isArray(scene.list)) {
+          scene.list.forEach((v, j) => {
+            if (!v || !v.p || !v.p.face) return
+            const m = v.p.m || (v.a && v.a.m)
+            const hs = (m && m.headScale) || 1
+            const ox = (v.origin && v.origin[0]) || 0
+            const oy = (v.origin && v.origin[1]) || 0
+            const cx = toScrX(ax + (ox + v.p.face[0]) * asc)
+            const cy = toScrY(ay + (oy + v.p.face[1] - 8 * hs) * asc)
+            const idJ = scene.list.length > 1 ? `${actorKey}#${j}` : actorKey
+            recordQa(qaOut, idJ, layer, false, cx, cy, 26 * hs * asc * cam.z, 30 * hs * asc * cam.z, poseAngles(m))
+          })
+        }
       }
       // Footstep contact detection for auto contacts.json
       if (contactsOut && fr.cast && fr.cast[0] && fr.cast[0].m && fr.cast[0].m.leg) {
@@ -119,7 +183,18 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
           ctx.fillStyle = '#191826'
           ctx.beginPath(); ctx.ellipse(160 * s, 50 + 35 * s * Math.sin(t * 10), 28, 78, s * .4, 0, 7); ctx.fill()
         }
-      } else P9.draw(ctx, a, t, u)
+      } else {
+        P9.draw(ctx, a, t, u)
+        if (qaOut && typeof P9.pose === 'function') {
+          const p = P9.pose(a, t, u)
+          if (p && p.face) {
+            const hs = (p.m && p.m.headScale) || 1
+            const cx = toScrX(b.x + baseShift + p.face[0] * b.scale)
+            const cy = toScrY(b.y + (p.face[1] - 8 * hs) * b.scale)
+            recordQa(qaOut, actorKey, layer, false, cx, cy, 26 * hs * b.scale * cam.z, 30 * hs * b.scale * cam.z, poseAngles(p.m))
+          }
+        }
+      }
       ctx.restore()
       return
     }
@@ -129,12 +204,21 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
     const travel = (a.cycles ?? (action.loop ? shot.frames / 24 / action.seconds : 1)) * (action.loop ? f / shot.frames : u)
     const phase = (a.phase || 0) + travel
     const m = a.rig.sample(a.motion, action.loop ? phase % 1 : Math.min(1, phase))
-    const dx = a.dx === undefined ? (a.flip ? -1 : 1) * (m.cycleTravel || 0) * a.scale * travel : a.dx * u
+    const asc = a.scale || 1
+    const dx = a.dx === undefined ? (a.flip ? -1 : 1) * (m.cycleTravel || 0) * asc * travel : a.dx * u
+    const ax = a.x + dx + baseShift
+    const ay = a.y + (a.dy || 0) * u
     a.rig.draw(ctx, m, a.face || 'worry', {
-      x: a.x + dx + baseShift, y: a.y + (a.dy || 0) * u,
-      scale: a.scale, flip: !!a.flip, shadow: false,
+      x: ax, y: ay,
+      scale: asc, flip: !!a.flip, shadow: false,
       rim: rimStrength > 0, rimStrength, rimColor,
     })
+    if (qaOut && m && m.ear) {
+      const hs = m.headScale || 1
+      const cx = toScrX(ax + (a.flip ? -1 : 1) * m.ear.x * asc)
+      const cy = toScrY(ay + (m.ear.y - 16 * hs) * asc)
+      recordQa(qaOut, actorKey, layer, false, cx, cy, 52 * hs * asc * cam.z, 60 * hs * asc * cam.z, poseAngles(m))
+    }
   }
   renderActor._floorState = {}
 
@@ -147,7 +231,9 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
     const [fx, fy] = shot.focus || [W / 2, H / 2]
     const z = interp(shot.zoom || [1, 1])
     const panVal = interp(shot.pan || [0, 0])
+    const cam = {fx, fy, z}
     const contacts = []
+    const qa = {heads: [], poses: []}
 
     ctx.setTransform(width / W, 0, 0, width / W, 0, 0)
     ctx.fillStyle = '#111526'
@@ -165,14 +251,14 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
       ctx.drawImage(img, panVal, 0, img.width * H / img.height, H)
     }
     for (const p of propItems.filter(x => x.layer === 'far')) drawPropItem(p, panVal)
-    for (const a of actors.filter(x => x.depthLayer === 'far')) renderActor(a, f, u, panVal, contacts)
+    for (const a of actors.filter(x => x.depthLayer === 'far')) renderActor(a, f, u, panVal, contacts, qa, cam)
 
     for (const l of midLayers) drawLayerImg(pics[l._key], panVal * (l.pan_factor ?? l.parallax ?? 0.65))
     for (const p of propItems.filter(x => !x.layer || x.layer === 'mid')) drawPropItem(p, panVal)
-    for (const a of actors.filter(x => x.depthLayer === 'mid')) renderActor(a, f, u, panVal, contacts)
+    for (const a of actors.filter(x => x.depthLayer === 'mid')) renderActor(a, f, u, panVal, contacts, qa, cam)
 
     // Hero / foreground actors
-    for (const a of actors.filter(x => !x.depthLayer || x.depthLayer === 'hero')) renderActor(a, f, u, panVal, contacts)
+    for (const a of actors.filter(x => !x.depthLayer || x.depthLayer === 'hero')) renderActor(a, f, u, panVal, contacts, qa, cam)
 
     // 2. Near foreground PNG alpha layers (occlusion & parallax)
     for (const l of nearLayers) drawLayerImg(pics[l._key], panVal * (l.pan_factor ?? l.parallax ?? 1.0))
@@ -185,6 +271,6 @@ async ({shot, images, layerSpecs = [], sceneMeta = null, width, series = {}, hoo
     // 4. Color preset atmospheric grade
     if (typeof F3Scenes !== 'undefined') F3Scenes.applyColorPreset(ctx, {...preset, rimStrength, rimColor}, W, H)
 
-    return {png: canvas.toDataURL('image/png').split(',')[1], contacts}
+    return {png: canvas.toDataURL('image/png').split(',')[1], contacts, qa}
   }
 }
