@@ -57,20 +57,61 @@ def normalize_loudness(src_wav, dest_wav, target_i=-14.0, target_tp=-1.0, target
     )
 
 
-def assemble(root, ep, local, dest, total, draft=False, contacts=None):
+def _resolve_audio_path(root, local, cue_id, cfg):
+    if cfg.get('manual_audio'):
+        return local(cfg['manual_audio'])
+    manual_convention = root / 'voice' / 'manual' / f'{cue_id}.wav'
+    if manual_convention.is_file():
+        return manual_convention
+    name = cfg.get('audio', 'voice/' + cue_id + '.wav')
+    return local(name)
+
+
+def assemble(root, ep, local, dest, total, draft=False, contacts=None, shots=None):
     from effects import effect
+    from tts import prepare_speech_text
     voice = np.zeros((total * 2000, 2), 'f')
     bed = np.zeros_like(voice)
     f = 0
-    for q in ep['shots']:
-        if q.get('text') and not draft:
-            name = q.get('audio', 'voice/' + q['id'] + '.wav')
-            a = decode(local(name))
-            offset = q.get('delay', 0)
-            if type(offset) != int or offset < 0 or len(a) + offset * 2000 > q['frames'] * 2000:
-                raise ValueError(f"{name} duration {len(a)/R:.3f}s plus delay exceeds shot")
-            start = (f + offset) * 2000
-            voice[start:start + len(a)] += a * q.get('gain', 1)
+    for q in (shots if shots is not None else ep['shots']):
+        if not draft:
+            lines = q.get('lines')
+            if isinstance(lines, list) and len(lines) > 0:
+                cursor_frame = q.get('delay', 0)
+                if type(cursor_frame) != int or cursor_frame < 0:
+                    raise ValueError(f"{q['id']}: invalid shot delay {cursor_frame}")
+                for idx, ln in enumerate(lines, 1):
+                    cid = ln.get('id') or f"{q['id']}_L{idx:02d}"
+                    raw_sp = ln.get('speech') if ln.get('speech') is not None else (
+                        ln.get('tts_text') if ln.get('tts_text') is not None else ln.get('text', '')
+                    )
+                    has_explicit_audio = bool(ln.get('manual_audio') or ln.get('audio'))
+                    has_manual_conv = (root / 'voice' / 'manual' / f'{cid}.wav').is_file()
+                    if not has_explicit_audio and not has_manual_conv:
+                        cleaned, _ = prepare_speech_text(raw_sp)
+                        if not cleaned:
+                            continue
+                    wav_path = _resolve_audio_path(root, local, cid, ln)
+                    a = decode(wav_path)
+                    if ln.get('delay') is not None:
+                        offset = ln['delay']
+                    elif idx == 1:
+                        offset = cursor_frame
+                    else:
+                        offset = cursor_frame + int(ln.get('gap', 4) or 0)
+                    if type(offset) != int or offset < 0 or len(a) + offset * 2000 > q['frames'] * 2000:
+                        raise ValueError(f"{cid} ({wav_path}) duration {len(a)/R:.3f}s plus delay {offset}f exceeds shot {q['frames']/24:.3f}s")
+                    start = (f + offset) * 2000
+                    voice[start:start + len(a)] += a * ln.get('gain', q.get('gain', 1))
+                    cursor_frame = max(cursor_frame, offset + (len(a) + 1999) // 2000)
+            elif any(q.get(k) for k in ('speech', 'tts_text', 'text', 'audio', 'manual_audio')):
+                wav_path = _resolve_audio_path(root, local, q['id'], q)
+                a = decode(wav_path)
+                offset = q.get('delay', 0)
+                if type(offset) != int or offset < 0 or len(a) + offset * 2000 > q['frames'] * 2000:
+                    raise ValueError(f"{wav_path} duration {len(a)/R:.3f}s plus delay exceeds shot")
+                start = (f + offset) * 2000
+                voice[start:start + len(a)] += a * q.get('gain', 1)
         f += q['frames']
     if ep.get('guide_music'):
         bed += cue(len(bed))

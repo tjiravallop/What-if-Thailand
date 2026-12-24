@@ -20,6 +20,7 @@ Codex ใช้คู่มือช่วยวางเรื่องแล�
 | รูปแบบข้อมูลช็อตและตัวอย่าง | templates/episode.json และ scripts/studio.py |
 | การวางตัวละคร กล้อง และการเคลื่อนที่ | scripts/stage.js |
 | เสียงพากย์ ดนตรี การลดเสียงพื้นหลัง และเอฟเฟกต์ | scripts/sound.py และ scripts/effects.py |
+| เจนเสียงพากย์ไทย Gemini 3.8 Flash TTS และโปรไฟล์เสียง | voice_profiles.json, scripts/tts.py, templates/tts_test_3cues.json และ [คู่มือ TTS](references/tts.md) |
 | ฉากที่พกไปกับ ZIP และการสร้างรายการท่า | scripts/bundle.py และต้นฉบับใน creative/pose_rig ที่ root ของ repo |
 
 เก็บเวลาเฉพาะตอน เทคเสียง และไฟล์เรนเดอร์แยกไว้ในงานของตอนนั้น หากเพิ่มฟิลด์ใหม่ ให้กำหนดค่าเริ่มต้นสำหรับแผนช็อตเดิมหรือเขียนวิธีย้ายข้อมูล ตรวจว่าชื่อท่าเดิมยังเรียกได้หลังเปลี่ยน Rig
