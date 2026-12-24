@@ -4,6 +4,8 @@ description: Produce and revise Thai vertical F3 cartoon reels from script to ch
 ---
 
 # What If Thailand • Production
+
+ทุกตอนตรวจ [Hook และ Signature](references/production.md#opening) ใน G1 และ G5 โดยดู 10 วินาทีแรกทั้งเปิดและปิดเสียง
 ตัวละครตาม Character Sheet ใช้ pair จาก catalog และตรวจรหัสในคู่มือ P9 ก่อน งานหลายมุม หันตัว วิ่งตามหลัง หรือสร้าง Rig แยกชิ้น ให้อ่าน [P9 และกติกาสร้าง Asset ตามทิศ](references/p9.md) แล้วใช้ templates/p9.json
 ดู [ขอบเขตและวิธีอัปเดต Skill](README.md) เมื่อต้องปรับเครื่องมือหรือออกเวอร์ชันใหม่
 
