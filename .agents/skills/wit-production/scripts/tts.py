@@ -798,6 +798,30 @@ def _classify_http_error(code: int, body: str, secret: str) -> TTSError:
     return FatalAPIError(f'HTTP {code} API error: {safe_body}')
 
 
+def validate_endpoint(endpoint: str | None) -> str:
+    """Enforce the official Google v1beta Interactions endpoint for real API keys."""
+    ep = (endpoint or DEFAULT_ENDPOINT).strip()
+    if ep != DEFAULT_ENDPOINT:
+        raise FatalAPIError(
+            f'Custom TTS endpoint is forbidden when using a real GEMINI_API_KEY '
+            f'(got "{ep}"; allowed: "{DEFAULT_ENDPOINT}").'
+        )
+    return ep
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse all HTTP redirects so x-goog-api-key can never be forwarded to another host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise FatalAPIError(
+            f'Blocked HTTP {code} redirect from official TTS endpoint to prevent API key leakage.'
+        )
+
+
+def _build_no_redirect_opener() -> urllib.request.OpenerDirector:
+    return urllib.request.build_opener(_NoRedirectHandler())
+
+
 def synthesize_cue(
     cue: dict,
     api_key: str,
@@ -805,27 +829,55 @@ def synthesize_cue(
     timeout: float = 45.0,
     max_retries: int = 2,
     retry_delay: float = 1.0,
+    transport=None,
 ) -> tuple[bytes, dict, dict, int]:
-    """Call Gemini v1beta Interactions TTS API with bounded retries (0 retries on 429/4xx)."""
+    """Call Gemini v1beta Interactions TTS API with bounded retries (0 retries on 429/4xx/redirects).
+
+    When ``transport`` is None (production path), ``endpoint`` is strictly locked to
+    ``DEFAULT_ENDPOINT`` and all HTTP redirects are blocked so ``x-goog-api-key`` can never
+    be sent to any other host. Offline tests pass a mock ``transport(url, data, headers, timeout)``
+    returning ``(status_code, raw_text)``.
+    """
     validate_model(cue['model'])
+    locked_endpoint = validate_endpoint(endpoint) if transport is None else (endpoint or DEFAULT_ENDPOINT)
     payload = build_interactions_payload(cue)
     data = json.dumps(payload, ensure_ascii=False).encode('utf-8')
     headers = {
         'Content-Type': 'application/json',
         'x-goog-api-key': api_key,
     }
+    opener = _build_no_redirect_opener() if transport is None else None
     retries_cap = max(0, min(int(max_retries), 2))
     attempts = 0
     while True:
         attempts += 1
-        req = urllib.request.Request(endpoint, data=data, headers=headers, method='POST')
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                raw_text = resp.read().decode('utf-8')
+            if transport is not None:
+                status, raw_text = transport(locked_endpoint, data, headers, timeout)
+                if 300 <= int(status) < 400:
+                    raise FatalAPIError(
+                        f'Blocked HTTP {status} redirect from official TTS endpoint to prevent API key leakage.'
+                    )
+                if int(status) >= 400:
+                    err = _classify_http_error(int(status), raw_text, api_key)
+                    if isinstance(err, TransientAPIError) and attempts <= retries_cap:
+                        time.sleep(retry_delay * (2 ** (attempts - 1)))
+                        continue
+                    raise err
+            else:
+                req = urllib.request.Request(locked_endpoint, data=data, headers=headers, method='POST')
+                with opener.open(req, timeout=timeout) as resp:
+                    raw_text = resp.read().decode('utf-8')
             resp_json = json.loads(raw_text)
             wav_bytes, _mime, usage = extract_audio_and_usage(resp_json)
             wav_info = validate_wav_bytes(wav_bytes, check_ffmpeg=True)
             return wav_bytes, wav_info, usage, attempts
+        except FatalAPIError:
+            raise
+        except QuotaError:
+            raise
+        except InvalidAudioError:
+            raise
         except urllib.error.HTTPError as exc:
             body = exc.read().decode('utf-8', errors='replace') if exc.fp else ''
             err = _classify_http_error(exc.code, body, api_key)
@@ -1028,6 +1080,7 @@ def run_tts(
     overwrite_manual: bool = False,
     endpoint: str | None = None,
     api_key: str | None = None,
+    transport=None,
     fps: int = 24,
 ) -> tuple[dict, int]:
     """Plan or execute Gemini 3.8 Flash TTS generation with caching, cost caps, and resume.
@@ -1036,7 +1089,8 @@ def run_tts(
     """
     effective_execute = bool(execute and not dry_run)
     eff_cache = (cache_dir or default_cache_dir()).resolve()
-    eff_endpoint = endpoint or (profiles.get('defaults') or {}).get('endpoint', DEFAULT_ENDPOINT)
+    cfg_endpoint = endpoint or (profiles.get('defaults') or {}).get('endpoint', DEFAULT_ENDPOINT)
+    eff_endpoint = validate_endpoint(cfg_endpoint) if transport is None else cfg_endpoint
     eff_conc = max(1, min(int(concurrency), 2))
     pricing = current_pricing(profiles)
 
@@ -1193,6 +1247,7 @@ def run_tts(
                 timeout=timeout,
                 max_retries=max_retries,
                 retry_delay=retry_delay,
+                transport=transport,
             )
             retries_used = max(0, attempts - 1)
             in_tok, out_tok = _extract_token_counts(api_usage, wav_info['duration'], c['_est_in'])

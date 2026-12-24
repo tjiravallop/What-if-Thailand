@@ -3,29 +3,47 @@
 ระบบเจนเสียงพากย์ภาษาไทยอัตโนมัติจาก `episode.json` เชื่อมต่อระบบ `sound.py` เดิม (48 kHz stereo PCM, `loudnorm -14 LUFS`, `contacts.json`, SFX, censor `beep`, SRT) โดยใช้ **Python 3.12 stdlib + FFmpeg เดิม** ไม่เพิ่ม pip dependency
 
 - **Model ที่อนุญาต:** `gemini-3.8-flash-tts` เท่านั้น (ผ่าน API **`v1beta/interactions`**)
+- **Endpoint Lock & Security:** ล็อกปลายทางเป็น `https://generativelanguage.googleapis.com/v1beta/interactions` เท่านั้น บล็อก HTTP Redirect ทั้งหมด และไม่อนุญาตให้ Config หรือ CLI เปลี่ยนปลายทางเมื่อใช้ `GEMINI_API_KEY` จริง
 - **ห้ามใช้ Flash-Lite:** `gemini-3.8-flash-lite-tts` ยังไม่รองรับภาษาไทย (`—` ในตาราง Google Docs) สคริปต์จะบล็อกทันทีและไม่สลับโมเดลอัตโนมัติ
 - **ค่าเริ่มต้นปลอดภัย:** รัน `studio.py tts` จะเป็น **Offline Dry-Run** เสมอ ต้องใส่ `--execute` เท่านั้นจึงจะยิง API จริง
 - **แก้เสียงไม่เรนเดอร์ภาพใหม่:** `movie_name()` แฮชเฉพาะฟิลด์ภาพ (`VISUAL_SHOT_KEYS`) แก้ `text` / `speech` / `lines` / `captions` / WAV แล้วใช้ `silent-*.mp4` เดิมซ้ำได้ทันที
 
 ---
 
-## 1. ติดตั้ง (ครั้งเดียว)
+## 1. ติดตั้งจาก Fresh Clone (ครั้งเดียว · รันจาก root ของ Repo)
+
+บน Fresh Clone ยังไม่มีไฟล์ `creative/pose_rig/output/f3-*.js` (ไม่ถูก track ใน Git) จึงต้องมี **Node.js 20+** และรัน **`node creative/pose_rig/build.mjs`** ก่อนรัน `studio.py plan` / `tts` / `video` / `finish` / `qc`
 
 ### Ubuntu 24.04 (เครื่อง Render Node / Dev)
 ```bash
 sudo apt-get update && sudo apt-get install -y python3.12-venv ffmpeg fonts-noto-core libsndfile1
 bash setup.sh
+node creative/pose_rig/build.mjs
+python3 --version && node --version && ffmpeg -version | head -n 1 && ffprobe -version | head -n 1
 ```
 
 ### Windows 11 (Notebook / Desktop · PowerShell)
 ```powershell
+# 1) ติดตั้งเครื่องมือหลัก (ข้ามตัวที่มีแล้วได้)
 winget install --id Python.Python.3.12 -e
+winget install --id OpenJS.NodeJS.LTS -e
 winget install --id Gyan.FFmpeg -e
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+
+# 2) ปิดแล้วเปิด PowerShell ใหม่ที่ root ของ Repo แล้วตรวจคำสั่งบน PATH
+py -3.12 --version
+node --version
+ffmpeg -version | Select-Object -First 1
+ffprobe -version | Select-Object -First 1
+
+# 3) สร้าง .venv และติดตั้ง Python dependencies จาก requirements.txt ที่ root ของ Repo
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+
+# 4) สร้างไฟล์ Rig/Catalog ที่จำเป็นก่อนรัน studio.py (จำเป็นบน Fresh Clone)
+node .\creative\pose_rig\build.mjs
 ```
-*(เปิด PowerShell ใหม่หลังติดตั้งเพื่อให้ `ffmpeg` / `ffprobe` อยู่บน `PATH`)*
+*(หากต้องการเรนเดอร์วิดีโอด้วย Playwright บน Windows ให้รัน `.\.venv\Scripts\python.exe -m playwright install chromium` เพิ่ม)*
 
 ---
 
@@ -35,14 +53,14 @@ python -m pip install -r requirements.txt
 
 ### Windows 11 (PowerShell — เก็บเป็น User Environment Variable)
 ```powershell
-[Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "ใส่คีย์ของคุณที่นี่", "User")
+[Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "YOUR_KEY_HERE", "User")
 # ปิดแล้วเปิด PowerShell ใหม่ จากนั้นตรวจว่ามีค่าโดยไม่พิมพ์คีย์ออกหน้าจอ:
 if ($env:GEMINI_API_KEY) { "GEMINI_API_KEY is set" } else { "MISSING" }
 ```
 
-### Ubuntu 24.04 (`~/.profile` หรือ `~/.bashrc`, สิทธิ์ `600`)
+### Ubuntu 24.04 (`~/.bashrc`, สิทธิ์ `600`)
 ```bash
-echo 'export GEMINI_API_KEY="ใส่คีย์ของคุณที่นี่"' >> ~/.bashrc
+echo 'export GEMINI_API_KEY="YOUR_KEY_HERE"' >> ~/.bashrc
 chmod 600 ~/.bashrc
 source ~/.bashrc
 # ตรวจว่ามีค่าโดยไม่พิมพ์คีย์ออกหน้าจอ:
@@ -61,23 +79,39 @@ test -n "$GEMINI_API_KEY" && echo "GEMINI_API_KEY is set" || echo "MISSING"
 
 ---
 
-## 4. คำสั่งใช้งาน
-
-กำหนดตัวแปรย่อก่อน (เลือกตาม OS):
-- **Ubuntu:** `P=.agents/skills/wit-production/scripts/studio.py` · `PY=.venv/bin/python`
-- **Windows (PowerShell):** `$P=".agents\skills\wit-production\scripts\studio.py"` · `$PY=".venv\Scripts\python.exe"`
+## 4. คำสั่งใช้งาน (คัดลอกรันได้จาก root ของ Repo)
 
 ### 4.1 Dry Run (Offline — ไม่เรียก API, ไม่ต้องมี Key)
+
+**Ubuntu / Bash:**
 ```bash
-$PY $P init /tmp/tts_demo --template tts_test_3cues.json
-$PY $P tts /tmp/tts_demo
+PY=.venv/bin/python
+P=.agents/skills/wit-production/scripts/studio.py
+$PY "$P" init /tmp/tts_demo --template tts_test_3cues.json
+$PY "$P" tts /tmp/tts_demo
 ```
-*(Windows ใช้โฟลเดอร์เช่น `$env:TEMP\tts_demo`)*
+
+**Windows 11 / PowerShell:**
+```powershell
+$PY = ".\.venv\Scripts\python.exe"
+$P  = ".\.agents\skills\wit-production\scripts\studio.py"
+$DEMO = Join-Path $env:TEMP "tts_demo"
+& $PY $P init $DEMO --template tts_test_3cues.json
+& $PY $P tts $DEMO
+```
 
 ### 4.2 ทดสอบจริง 3 คิวสำหรับเจ้าของ (คุมเพดานคำขอและงบ)
+
+**Ubuntu / Bash:**
 ```bash
-$PY $P tts /tmp/tts_demo --execute --max-requests 3 --max-cost-usd 0.05
+$PY "$P" tts /tmp/tts_demo --execute --max-requests 3 --max-cost-usd 0.05
 ```
+
+**Windows 11 / PowerShell:**
+```powershell
+& $PY $P tts $DEMO --execute --max-requests 3 --max-cost-usd 0.05
+```
+
 ผลลัพธ์อยู่ใน `tts_demo/voice/`:
 - `raw/<cue_id>.wav` — เสียงดิบจาก API (24 kHz mono)
 - `<cue_id>.wav` — เสียงแปลงให้ `sound.py` (48 kHz stereo PCM s16le)
@@ -87,28 +121,36 @@ $PY $P tts /tmp/tts_demo --execute --max-requests 3 --max-cost-usd 0.05
 
 ### 4.3 แก้เฉพาะคิวเดียว / Manual Override
 ```bash
-# เจนซ้ำเฉพาะ 1 คิว
-$PY $P tts /path/to/EP002 --execute --cue SH02_CHARON_SUSPENSE --force
-
-# Manual WAV Override: วางไฟล์เสียงอัดเองไว้ที่
-#   /path/to/EP002/voice/manual/<cue_id>.wav
-# หรือระบุ "manual_audio": "voice/custom_take.wav" ใน episode.json
-# ระบบจะไม่เรียก API ทับไฟล์ manual และ sound.py จะดึงไฟล์นี้ไปมิกซ์ก่อนอัตโนมัติ
+# Ubuntu: เจนซ้ำเฉพาะ 1 คิว
+$PY "$P" tts /path/to/EP002 --execute --cue SH02_CHARON_SUSPENSE --force
 ```
+```powershell
+# Windows (PowerShell): เจนซ้ำเฉพาะ 1 คิว
+& $PY $P tts "C:\path\to\EP002" --execute --cue SH02_CHARON_SUSPENSE --force
+```
+- **Manual WAV Override:** วางไฟล์เสียงอัดเองไว้ที่ `<EP_DIR>/voice/manual/<cue_id>.wav` หรือระบุ `"manual_audio": "voice/custom_take.wav"` ใน `episode.json` — ระบบจะไม่เรียก API ทับไฟล์ manual และ `sound.py` จะดึงไฟล์นี้ไปมิกซ์ก่อนอัตโนมัติ
 
 ### 4.4 ผลิตเสียงเต็มตอน (Resume ได้หากหยุดหรือชน 429)
+
+**Ubuntu / Bash:**
 ```bash
-# 1) ตรวจแผน + ซับ + ประเมินงบ TTS (Offline)
-$PY $P plan /path/to/EP002
-$PY $P tts /path/to/EP002
+$PY "$P" plan /path/to/EP002
+$PY "$P" tts /path/to/EP002
+$PY "$P" tts /path/to/EP002 --execute --rpm 15 --concurrency 1 --max-requests 80 --max-cost-usd 0.50
+$PY "$P" video /path/to/EP002 --workers 2
+$PY "$P" finish /path/to/EP002
+$PY "$P" qc /path/to/EP002
+```
 
-# 2) เจนเสียงจริง (concurrency ค่าเริ่มต้น 1, จำกัด rpm & budget)
-$PY $P tts /path/to/EP002 --execute --rpm 15 --concurrency 1 --max-requests 80 --max-cost-usd 0.50
-
-# 3) เรนเดอร์ภาพ (ถ้ายังไม่เคยเรนเดอร์) + มิกซ์เสียง (-14 LUFS) + QC
-$PY $P video /path/to/EP002 --workers 2
-$PY $P finish /path/to/EP002
-$PY $P qc /path/to/EP002
+**Windows 11 / PowerShell:**
+```powershell
+$EP = "C:\path\to\EP002"
+& $PY $P plan $EP
+& $PY $P tts $EP
+& $PY $P tts $EP --execute --rpm 15 --concurrency 1 --max-requests 80 --max-cost-usd 0.50
+& $PY $P video $EP --workers 2
+& $PY $P finish $EP
+& $PY $P qc $EP
 ```
 *(หากแก้เฉพาะบทพูด/WAV ภายหลัง ข้ามขั้น `video` แล้วรัน `tts --execute` → `finish` → `qc` ได้เลย)*
 

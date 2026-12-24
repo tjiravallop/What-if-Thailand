@@ -488,7 +488,6 @@ if __name__ == '__main__':
     p.add_argument('--timeout', type=float, default=45.0, help='HTTP timeout per TTS request in seconds')
     p.add_argument('--force', action='store_true', help='Bypass TTS cache and regenerate selected non-manual cues')
     p.add_argument('--overwrite-manual', action='store_true', help='Allow regenerating untracked/modified WAVs (never overwrites voice/manual/ or manual_audio)')
-    p.add_argument('--endpoint', help='Override API endpoint (for local mock testing only)')
     args = p.parse_args()
 
     D = args.directory.resolve()
@@ -536,7 +535,6 @@ if __name__ == '__main__':
                 timeout=args.timeout,
                 force=args.force,
                 overwrite_manual=args.overwrite_manual,
-                endpoint=args.endpoint,
                 fps=24,
             )
             tts_mod.print_tts_summary(result)
