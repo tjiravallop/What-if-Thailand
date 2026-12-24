@@ -514,6 +514,52 @@ def run_offline_checks() -> int:
     return 0
 
 
+def backup_existing_cues(work_dir: Path, cue_ids: list[str]) -> list[str]:
+    """Back up existing voice/<cue>.wav and voice/raw/<cue>.wav before overwriting."""
+    ts = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    backed_up: list[str] = []
+    for cid in cue_ids:
+        backup_dir = work_dir / 'voice' / 'backup' / f'{cid}_{ts}'
+        for rel in (Path('voice') / f'{cid}.wav', Path('voice') / 'raw' / f'{cid}.wav'):
+            src = work_dir / rel
+            if src.is_file():
+                dst_name = 'raw_' + src.name if rel.parts[1] == 'raw' else src.name
+                tts_mod.write_atomic_bytes(backup_dir, dst_name, src.read_bytes())
+                backed_up.append(str(backup_dir / dst_name))
+    return backed_up
+
+
+def export_single_cue_review(
+    work_dir: Path,
+    cue_id: str,
+    dest_path: Path,
+    max_duration_sec: float | None = None,
+    fps: int = 24,
+) -> dict[str, Any]:
+    """Measure real WAV duration for a single cue and export a review copy for owner listening."""
+    src = work_dir / 'voice' / f'{cue_id}.wav'
+    if not src.is_file():
+        raise FileNotFoundError(f'Generated WAV not found for cue {cue_id}: {src}')
+    info = tts_mod.probe_audio_duration(src)
+    dur = float(info['duration'])
+    frames = math.ceil(dur * fps)
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    tts_mod.write_atomic_bytes(dest_path.parent, dest_path.name, src.read_bytes())
+    sha = tts_mod.sha256_file(dest_path)
+    within_target = True if max_duration_sec is None else (dur <= max_duration_sec + 1e-6)
+    return {
+        'cue_id': cue_id,
+        'duration_sec': round(dur, 4),
+        'duration_frames_24fps': frames,
+        'sample_rate': info['sample_rate'],
+        'channels': info['channels'],
+        'max_duration_sec': max_duration_sec,
+        'within_target': within_target,
+        'export_path': str(dest_path),
+        'sha256': sha,
+    }
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description='EP002 Voice Production Runner (Gemini 3.8 Flash TTS)')
     p.add_argument('--execute', action='store_true', help='Call Gemini 3.8 Flash TTS API (default is offline dry-run)')
@@ -531,6 +577,9 @@ def main() -> int:
     p.add_argument('--max-requests', type=int, default=30, help='Hard cap on API requests per run (default: 30)')
     p.add_argument('--max-cost-usd', type=float, default=0.25, help='Hard cap on estimated USD spend per run (default: 0.25)')
     p.add_argument('--force', action='store_true', help='Bypass cache and regenerate selected cues')
+    p.add_argument('--backup-existing', action='store_true', help='Back up existing voice/<cue>.wav & voice/raw/<cue>.wav before overwriting')
+    p.add_argument('--max-duration-sec', type=float, help='Target max duration in seconds for single-cue check (e.g. 6.8)')
+    p.add_argument('--export-review', type=Path, help='Export generated single-cue 48kHz WAV to this path for owner listening')
     args = p.parse_args()
 
     if args.check_offline:
@@ -560,8 +609,22 @@ def main() -> int:
         return 1
 
     # Dry-run or Execute via shared Engine tts.run_tts()
-    cues = tts_mod.extract_cues(AUDIO_DIR, ep, series, shots, profiles)
-    dual_cost = compute_dual_period_cost(cues, profiles)
+    all_cues = tts_mod.extract_cues(AUDIO_DIR, ep, series, shots, profiles)
+    only_cues_set = set(args.cues) if args.cues else None
+    only_shots_set = set(args.only_shots) if args.only_shots else None
+    selected_cues = [
+        c for c in all_cues
+        if (not only_cues_set or c['id'] in only_cues_set)
+        and (not only_shots_set or c['shot_id'] in only_shots_set)
+    ]
+    dual_cost = compute_dual_period_cost(selected_cues, profiles)
+
+    if args.execute and not args.dry_run and args.backup_existing:
+        backed = backup_existing_cues(AUDIO_DIR, [c['id'] for c in selected_cues])
+        if backed:
+            print(f"Backup saved ({len(backed)} file(s)): " + ', '.join(backed))
+        else:
+            print('Backup skipped: no existing WAV found for selected cue(s)')
 
     try:
         result, rc = tts_mod.run_tts(
@@ -569,8 +632,8 @@ def main() -> int:
             execute=args.execute,
             dry_run=args.dry_run,
             cache_dir=args.cache_dir,
-            only_cues=set(args.cues) if args.cues else None,
-            only_shots=set(args.only_shots) if args.only_shots else None,
+            only_cues=only_cues_set,
+            only_shots=only_shots_set,
             rpm=args.rpm,
             concurrency=args.concurrency,
             max_requests=args.max_requests,
@@ -591,6 +654,19 @@ def main() -> int:
     )
 
     if args.execute and not args.dry_run:
+        if args.export_review and len(selected_cues) == 1:
+            cid = selected_cues[0]['id']
+            rev = export_single_cue_review(
+                AUDIO_DIR, cid, args.export_review.resolve(),
+                max_duration_sec=args.max_duration_sec, fps=24,
+            )
+            verdict = 'PASS' if rev['within_target'] else 'OVER_TARGET'
+            target_txt = f" (target <= {rev['max_duration_sec']:.2f}s -> {verdict})" if rev['max_duration_sec'] is not None else ''
+            print(
+                f"Review WAV [{cid}]: {rev['duration_sec']:.3f}s ({rev['duration_frames_24fps']}f @ 24fps, "
+                f"{rev['sample_rate']}Hz {rev['channels']}ch){target_txt}"
+            )
+            print(f"Exported: {rev['export_path']} (sha256={rev['sha256']})")
         report = measure_durations(AUDIO_DIR, ep, series, shots, profiles, fps=24)
         print(
             f"Duration check: {report['measured_cues']}/{report['total_cues']} measured | "
