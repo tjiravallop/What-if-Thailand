@@ -12,6 +12,13 @@
 
 > ตรวจสอบก่อนรันว่าตั้งค่า `GEMINI_API_KEY` ใน Environment แล้ว (`test -n "$GEMINI_API_KEY" && echo OK`) และมี `ffmpeg`/`ffprobe` บน PATH
 
+### 1.0 Opening Voice R02 — เจนเฉพาะ `SC01_SH02` (ห้ามเจนอีก 22 คิวซ้ำ)
+สำรอง `voice/SC01_SH02.wav` และ `voice/raw/SC01_SH02.wav` เดิมอัตโนมัติ → เจนเฉพาะ `SC01_SH02` 1 คิว (`Charon` B+C) → วัดความยาวจริงเทียบเป้าหมาย `<= 6.80 วิ` → ส่งออก WAV ให้เจ้าของฟังที่ `episodes/EP002/audio/SC01_SH02_R02_review.wav`:
+```bash
+python3 episodes/EP002/audio/run_ep002_voice.py --execute --cue SC01_SH02 --max-requests 1 --max-cost-usd 0.02 --backup-existing --max-duration-sec 6.8 --export-review episodes/EP002/audio/SC01_SH02_R02_review.wav --no-zip
+```
+*(หากต้องการทดสอบ Dry Run เฉพาะคิวนี้ก่อนโดยไม่เรียก API: `python3 episodes/EP002/audio/run_ep002_voice.py --dry-run --cue SC01_SH02`)*
+
 ### 1.1 สร้างเสียงครบ 23 คิว + วัดระยะเวลาจริง + แพ็ก ZIP ส่งกลับ (คำสั่งเดียว)
 ```bash
 python3 episodes/EP002/audio/run_ep002_voice.py --execute
