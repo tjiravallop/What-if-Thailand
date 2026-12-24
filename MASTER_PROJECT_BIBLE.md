@@ -92,6 +92,26 @@ B เป็นพื้น เล่าเหมือนเล่าเหต�
 - ตัวอย่างบท “เฮ้ย! [ติ๊ด!] มันกัดคนจริงด้วย!” อัด “เฮ้ย!” กับ “มันกัดคนจริงด้วย!” แยกกัน ซับฝังภาพและ SRT แสดง **[ติ๊ด!]** ตรงเสียง ให้ท่าทางช่วยเล่าเมื่อปิดเสียง งดคำหยาบชัดเจน คำสะกดเลี่ยง และคำใบ้ที่อ่านคืนได้ทั้งคำในแชต กราฟิก ชื่อคลิป คำบรรยายโพสต์ และภาพปกด้วย
 - ใช้เฉพาะจังหวะที่ช่วยมุกหรืออารมณ์ ลอง 2–3 จุดต่อตอนแล้วฟังจริง ปรับตามเรื่อง [EP001 v1.4](episodes/EP001/v1.4/README.md) ทดลอง 4 จุดใน SC03/04/06/08 ตรวจเสียงเดี่ยว มิกซ์ และฉบับปิดเสียงบนมือถือก่อนส่ง เกณฑ์นี้เป็นแนวทางของช่อง ผลพิจารณาจากแพลตฟอร์มขึ้นกับเนื้อหาทั้งคลิป
 
+### ทะเบียนเสียง Casting 01–02
+
+ใช้ `gemini-3.8-flash-tts` เลือกเสียงต่างกันเมื่อหลายคนคุยกัน แล้วคงเสียงเดิมให้ตัวละครนั้นข้ามตอน เก็บคู่ `voice` และ `style` ตามเทคที่ฟัง เพราะชื่อเสียงเดียวกันเล่นได้หลายวัย
+
+**Casting 01** ผู้บรรยายหลัก Charon (B+C) · ชายหลักเลือก Orus ก่อน · Aoede เป็นธรรมชาติ · Fenrir เหน่อเล็กน้อย เหมาะกับบทตลก · Algenib เสียงเข้มแต่ไม่สูงวัย · Puck ในเดโมผู้ชายเสียงใกล้ Charon · Leda และ Kore ยังไม่มีข้อสรุปจากรอบนี้
+
+พรอมต์เปรียบเทียบรอบแรก `Speak natural conversational Bangkok Thai, slightly puzzled, with a brief pause before the question.` ส่วน [พรอมต์บรรยาย Charon สำหรับ TTS V1](https://github.com/tjiravallop/What-if-Thailand/blob/2666571d51a233692cc265ab4c786842dc8a2afb/.agents/skills/wit-production/voice_profiles.json) ร่างใหม่จากแนว B+C
+
+**Casting 02** อายุในพรอมต์เป็นโจทย์ทดลอง เลือกใช้ตามวัยที่เจมส์ได้ยิน
+
+| บทที่เหมาะ | เสียง | ผล | style ที่ทดลอง |
+|---|---|---|---|
+| ชายสูงวัย | Schedar, Alnilam, Iapetus | ผ่านทั้งหมด | `Natural spoken Thai. Play a 70-year-old man, weathered, amused, unhurried. No caricature.` |
+| หญิงสูงวัย | Gacrux, Vindemiatrix, Sulafat | ผ่านทั้งหมด | `Natural spoken Thai. Play a 75-year-old grandmother, warm, gently textured. No caricature.` |
+| เด็กชาย | Puck, Fenrir | ผ่านทั้งคู่ | `Natural spoken Thai. Play a 9-year-old boy, bright and curious. No caricature.` |
+| วัยรุ่นหญิง | Leda, Zephyr | ตัวเลือกจากบทเด็กหญิง | `Natural spoken Thai. Play a 9-year-old girl, mildly frustrated. No caricature.` |
+| หญิงผู้ใหญ่ | Laomedeia, Autonoe | ตัวเลือกจากบทวัยรุ่น | `Natural spoken Thai. Play a 17-year-old girl, casual, quick, playful. No caricature.` |
+
+เด็กหญิงวัยประถมยังไม่มีเสียงที่ผ่าน ค่อยทดสอบเมื่อมีบทใช้จริง
+
 ## 4. ซอร์สและการสร้างซ้ำ
 
 เส้นทางด้านล่างอิงราก repo ห้ามอาศัยไฟล์ชั่วคราวหรือประวัติแชตจากเครื่องเดิม ดูเลขเวอร์ชันที่เลือกใช้ใน [สถานะ](PROJECT_STATUS.md)
