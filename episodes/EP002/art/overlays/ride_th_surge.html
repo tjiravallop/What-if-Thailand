@@ -42,6 +42,7 @@
     border: 3px solid #334155;
     box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
     padding: 36px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -76,7 +77,7 @@
   }
   .fare-stage {
     text-align: center;
-    padding: 18px 0;
+    padding: 14px 0;
   }
   .fare-label {
     font-size: 24px;
@@ -84,15 +85,19 @@
     margin-bottom: 10px;
   }
   .fare-price {
-    font-size: 112px;
+    display: inline-block;
+    font-size: 98px;
     font-weight: 900;
-    line-height: 1;
+    line-height: 1.15;
     color: #fbbf24;
     text-shadow: 0 8px 28px rgba(245, 158, 11, 0.35);
+    transform-origin: center center;
+  }
+  .fare-badge-wrap {
+    margin-top: 12px;
   }
   .fare-badge {
     display: inline-block;
-    margin-top: 14px;
     padding: 8px 22px;
     border-radius: 999px;
     background: #b45309;
@@ -135,7 +140,7 @@
     <div class="fare-stage">
       <div class="fare-label">ค่าโดยสารโดยประมาณ</div>
       <div class="fare-price" id="price">690 ฿</div>
-      <div class="fare-badge" id="mult">เกือบ 5×</div>
+      <div class="fare-badge-wrap"><div class="fare-badge" id="mult">เกือบ 5×</div></div>
     </div>
     <div class="steps">
       <div class="step" id="s1">145 ฿</div>
@@ -158,10 +163,10 @@
     const c = Math.max(0, Math.min(1, Number(t) || 0));
     const price = document.getElementById('price');
     if (c < 0.375) { window.setBeat(0); price.style.transform = 'scale(1)'; }
-    else if (c < 0.75) { window.setBeat(1); price.style.transform = 'scale(1.04)'; }
+    else if (c < 0.75) { window.setBeat(1); price.style.transform = 'scale(1.03)'; }
     else {
       window.setBeat(2);
-      const z = 1.08 + 0.12 * ((c - 0.75) / 0.25);
+      const z = 1.04 + 0.04 * ((c - 0.75) / 0.25);
       price.style.transform = 'scale(' + z.toFixed(4) + ')';
     }
   };

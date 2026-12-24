@@ -49,15 +49,15 @@
 1. **แท็กซี่เขียวเหลือง (`SC02_SH04`) — พบประเด็นและแก้แล้ว**:
    - ไฟล์เดิม `b01/vehicles_v02/B02_taxi/props/taxi_green_yellow_altis.png` มี **โลโก้ Toyota** และ **ทะเบียนลักษณะเหมือนจริง `ทศ 4837 กรุงเทพมหานคร`** + ข้อความข้างประตู
    - **การแก้ไข**: สร้างสำเนาปรับคลีนที่ `episodes/EP002/art/props/taxi_green_yellow_clean.png` (ลบโลโก้เป็นตราเปล่า, ป้ายทะเบียนเหลืองสมมติเกลี้ยงตามสไตล์ `B05`, ลบเลขทะเบียนข้างประตู) โดย **คงไฟล์ต้นฉบับในคลังเดิมไว้ 100%**
-   - ส่วนมุมสูง `SC01_SH01`, `SC03_SH11` ใช้ `b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png` (ไม่มีโลโก้/ทะเบียนเกลี้ยงอยู่แล้ว) + `props_library/T19_HighAngle_Rear/*`
-2. **UI แอปสมมติ (`SH05`, `SH09`, `SH10`, `SH18`)**:
+   - ส่วนมุมสูง `SC01_SH01`, `SC03_SH11` ใช้ `b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png` (ไม่มีโลโก้/ทะเบียนเกลี้ยงอยู่แล้ว) + `props_library/T19_HighAngle_Rear/*` *(คัดออก `t19_rear_crossover_black.png` ที่ติดโลโก้ท้ายรถ และใช้ `t19_rear_pickup_cage_white.png` แทน; คัดออก `bkk_sign_sukhumvit_rd.png` ที่ติดตราราชการ กทม. และ `thai_pole_streetlight.png` ที่มีรอยตัดสายไฟ)*
+2. **UI แอปสมมติ (`SH05`, `SH09`, `SH10`, `SH18`) และการ์ดจบ (`SH20`)**:
    - `RIDE-TH` (`Amber-Slate`), `แชตหมู่บ้านของเรา` (`Slate-Navy`) — ไม่มีสีเขียว/ชื่อ/เลย์เอาต์แบรนด์จริง มีป้าย **`WHAT IF • เหตุการณ์สมมติ`** ทุกเฟรม
-   - วางทั้งหมดใน **Safe Box `x: 120–780, y: 288–1040`** พ้น UI TikTok/Reels และซับไทย (`y 1050–1220`) พร้อม deterministic API `window.setProgress(t)` / `window.setBeat(b)` สำหรับ 24 fps
+   - ตรวจวัด `getBoundingClientRect()` จริงใน Chromium แล้ว: ทุกองค์ประกอบอยู่ใน **Safe Box `x: 120–780, y: 288–1040`** (`0 overflow`, `0 out-of-safe-box`) พ้น UI TikTok/Reels และซับไทย (`y 1050–1220`) พร้อม deterministic API `window.setProgress(t)` / `window.setBeat(b)` สำหรับ 24 fps
 3. **ความรุนแรง/เลือด (`SH12–16`)**:
    - ไม่มีเลือดสด ไม่มีแผลเปิด ใช้ `props/hero_arm_bandage.svg` (ผ้าพันแผลสะอาด), `props/wrist_handkerchief.svg` (ผ้าเช็ดหน้าสะอาด), `effects/taxi_rim_backlight.svg` และ `F3Scenes.silhouette(..., { eyes: true })` (0.5s)
 4. **ความปลอดภัยของเด็ก**: งดใช้ตัวละครเด็ก (`04`, `28`) ในทุกช็อต
-5. **แสงกะพริบ (`SH19`)**: `effects/bkk_night_blackout.html` ใช้ Step Blackout 3 ช่วงห่างกัน ไม่มีการกะพริบเกิน `3 Hz`
-6. **การ์ดจบ (`SH20`)**: `overlays/ep003_endcard.html` พื้นดำนิ่ง 48 เฟรม เงียบ ไม่มีเสียงอ่าน
+5. **แสงกะพริบ (`SH18`, `SH19`)**: `SH18` ลดไฟถนนฝั่งตรงข้ามโซนขวาของ `T34` (`x: 900..1340` บน plate `1600`) แบบ step เดียวสะอาด · `SH19` ใช้ `effects/bkk_night_blackout.html` แบบ Step Blackout 3 ช่วงห่างกัน ไม่มีการกะพริบเกิน `3 Hz`
+6. **การ์ดจบ (`SH20`)**: `overlays/ep003_endcard.html` พื้นดำนิ่ง 48 เฟรม เงียบ ไม่มีเสียงอ่าน วางกลาง Safe Box `x: 120–780, y: 560–720`
 
 ---
 

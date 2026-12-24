@@ -1,6 +1,6 @@
 {
   "episode": "EP002",
-  "version": "audited-r2",
+  "version": "audited-final-r3",
   "base_commit": "3118926",
   "branch": "wit/ep002/art",
   "source_story": "episodes/EP002/EP002_G1_STORY.md",
@@ -62,7 +62,7 @@
         "creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_green_yellow.png",
         "creative/environments/handoff/b01/vehicles_v02/B05_elevated_original/props/altis_taxi_pink.png",
         "creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_hatchback_white.png",
-        "creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_crossover_black.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_pickup_cage_white.png",
         "creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_bus_bmta_orange.png"
       ],
       "compliance_note": "Hook A locked; no gore/shock",
@@ -184,7 +184,6 @@
       "emotion": "deadpan",
       "camera_beat_3s": "0-2.5s parallax crowd exiting left-to-right | 2.5-5s cut-in 01A checking phone",
       "props_and_overlays": [
-        "creative/environments/handoff/props_library/Thai_Signs_BKK_Streets/bkk_sign_sukhumvit_rd.png",
         "creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_bma_trash_bins.png"
       ],
       "compliance_note": "No child cast in crowd",
@@ -318,8 +317,7 @@
       "props_and_overlays": [
         "creative/environments/handoff/b01/work/T10/props/scooter_maroon.png",
         "creative/environments/handoff/b01/work/T10/props/scooter_teal.png",
-        "creative/environments/handoff/b01/work/T10/props/helmet.png",
-        "creative/environments/handoff/props_library/Thai_Signs_BKK_Streets/bkk_sign_sukhumvit_rd.png"
+        "creative/environments/handoff/b01/work/T10/props/helmet.png"
       ],
       "compliance_note": "Rule-of-Three beat 3 (4s)",
       "status": "ready_for_03"
@@ -369,8 +367,7 @@
       "emotion": "conversational",
       "camera_beat_3s": "0-2s wide pan sidewalk overflow | 2-4s tilt up to gridlocking road",
       "props_and_overlays": [
-        "creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_noodle_food_cart.png",
-        "creative/environments/handoff/props_library/Thai_Props_Utility/thai_pole_streetlight.png"
+        "creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_noodle_food_cart.png"
       ],
       "compliance_note": "-",
       "status": "ready_for_03"
@@ -985,7 +982,8 @@
         "episodes/EP002/art/overlays/ride_th_searching.html"
       ],
       "compliance_note": "Satirical ending; fictional UI in safe zone x120-780 y288-1040; WHAT IF label",
-      "status": "ready_for_03"
+      "status": "ready_for_03",
+      "compositing_note": "0-3s drop lighting cleanly (single step, no flicker) on opposite-street right zone x:900..1340 of T34 plate"
     },
     {
       "shot_id": "SC06_SH19",
@@ -1055,7 +1053,9 @@
     "Mapped existing library props for all 20 shots including T19_HighAngle_Rear, B05 elevated taxis, BTS signs/props, T10 win-moto scooters & helmet, H01 hospital props, and F01 factory props",
     "Added missing G1 vector/HTML props & effects: hero_arm_bandage.svg, wrist_handkerchief.svg, factory_badge_scanner.svg, taxi_rim_backlight.svg, bkk_night_blackout.html, time_badges.html, phone_rumor_alert_sh10.html",
     "Added deterministic setProgress(t) API to animated overlays and locked ride_th_surge punch-zoom + village_chat_rumor bubbles strictly inside Safe Box x:120-780 y:288-1040",
-    "Flagged T34/near.png (824x960 rolling shutter, not full-plate) and T14/near.png (dusk birds, must hide in SH19 night shot)"
+    "Flagged T34/near.png (824x960 rolling shutter, not full-plate) and T14/near.png (dusk birds, must hide in SH19 night shot)",
+    "Final Chromium DOM & visual audit: fixed .fare-price overflow in ride_th_surge.html (inline-block + overflow:hidden) and moved ep003_endcard.html strictly inside Safe Box x:120-780 y:288-1040",
+    "Final 30-prop visual compliance audit: swapped t19_rear_crossover_black.png (small Mazda badge) -> t19_rear_pickup_cage_white.png; removed bkk_sign_sukhumvit_rd.png (official BMA seal) and thai_pole_streetlight.png (wire cutout artifact)"
   ],
   "missing_items_handoff": [
     "Real TTS audio generation and listening verification (7 Voice IDs) before locking timeline or full render (Audio team)",
