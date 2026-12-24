@@ -422,7 +422,21 @@ def cmd_contact_sheet(args):
     print(f'[contact-sheet] DONE in {time.perf_counter() - t0:.2f}s -> {jpg_path} ({sheet.size[0]}x{sheet.size[1]})')
 
 
-def stage_voice_wavs(ep, voice_src_dir: Path):
+def stage_opening_r02(src: Path, dst: Path):
+    # Pin the owner's approved recording to the waveform beats in the director.
+    if not src.is_file():
+        raise FileNotFoundError(f'Missing opening R02: {src} (use --sh02-wav)')
+    if hashlib.sha256(src.read_bytes()).hexdigest() != '258cd1a5f2546ccefd21af124bf3c27de4cd8d6f6191ac2198cda7a36b02c027':
+        raise ValueError(f'{src}: expected approved SC01_SH02_R02_review.wav')
+    with tempfile.TemporaryDirectory(dir=dst.parent) as td:
+        tmp = Path(td) / dst.name
+        sp.run(['ffmpeg', '-v', 'error', '-i', str(src), '-af',
+                'atrim=end_sample=324000,afade=t=out:st=6.725:d=0.025',
+                '-ar', '48000', '-ac', '2', str(tmp)], check=True)
+        tmp.replace(dst)
+
+
+def stage_voice_wavs(ep, voice_src_dir: Path, sh02_wav: Path):
     """Copy real approved WAVs into gitignored episodes/EP002/motion/voice/ for sound.py."""
     expected_cids = []
     for sh in ep['shots']:
@@ -437,6 +451,12 @@ def stage_voice_wavs(ep, voice_src_dir: Path):
     missing = []
     copied = 0
     for cid in expected_cids:
+        if cid == 'SC01_SH02':
+            if (voice_dst / 'manual' / f'{cid}.wav').exists():
+                raise ValueError('Manual SC01_SH02 override would mask approved R02')
+            stage_opening_r02(sh02_wav, voice_dst / f'{cid}.wav')
+            copied += 1
+            continue
         src = voice_src_dir / f'{cid}.wav'
         if not src.is_file():
             # Also check manual subfolder
@@ -477,7 +497,7 @@ def cmd_render(args):
 
     # Stage real audio early (fail fast before spending render time if audio path is wrong!)
     if not args.guide and not args.video_only:
-        stage_voice_wavs(ep, Path(args.voice_dir).resolve())
+        stage_voice_wavs(ep, Path(args.voice_dir).resolve(), Path(args.sh02_wav).resolve())
 
     allow = {s.strip() for s in args.shots.split(',') if s.strip()} if args.shots else None
     jobs = []
@@ -612,6 +632,7 @@ def main():
     rn.add_argument('--full', action='store_true', help='Render full 1080x1920 (default 540x960 preview)')
     rn.add_argument('--workers', type=int, default=8, help='Parallel shot workers (default 8 on 32 vCPU VM)')
     rn.add_argument('--voice-dir', default=str(DEFAULT_VOICE_DIR), help='Directory containing approved 23 real voice WAVs')
+    rn.add_argument('--sh02-wav', default=str(EP_DIR / 'audio/SC01_SH02_R02_review.wav'))
     rn.add_argument('--guide', action='store_true', help='Mix without voice WAVs (guide test only)')
     rn.add_argument('--video-only', action='store_true', help='Stop after silent video concat')
     rn.add_argument('--no-burn-subs', action='store_true', help='Skip burning Thai subtitles')

@@ -34,6 +34,23 @@
 - `episodes/EP002/motion/output/contact_sheet/EP002_contact_sheet_20shots.jpg`
 - `episodes/EP002/motion/output/contact_sheet/EP002_contact_sheet.html`
 
+### Full Review R02 บน VM ก่อนอนุมัติ Final
+
+ใช้ Python จาก .venv ที่ติดตั้งแล้ว รันจากราก repo รุ่น work ที่รวม R02 แล้ว
+ใช้เสียงเดิม 22 คิวใน audio/voice และต้นฉบับ audio/SC01_SH02_R02_review.wav ที่ผ่านแล้วเท่านั้น
+ระบบตรวจ SHA-256 ของ WAV ก่อนเรนเดอร์ ตัดหางสำเนาที่ 162 เฟรม และไม่เขียนทับต้นฉบับ
+กราฟิก ซับ และจังหวะ SFX ของ SH02 อิง waveform ที่ผ่านแล้ว ถ้าเปลี่ยนเทคให้ตรวจจังหวะและอัปเดตค่าล็อกพร้อมกัน
+มิกซ์เต็มใช้ sound.py ต้องตรวจระดับเสียงและรอยต่ออีกครั้ง
+
+```bash
+M=episodes/EP002/motion
+node creative/pose_rig/build.mjs &&
+node "$M/validate_ep002_motion.cjs" &&
+.venv/bin/python "$M/render_ep002.py" plan &&
+.venv/bin/python "$M/render_ep002.py" render --workers 8 &&
+ffmpeg -v error -xerror -i "$M/output/540/EP002_master_540p.mp4" -f null -
+```
+
 ### คำสั่งที่ 2 — Full Render 1080p แบบ Parallel + Cache/Resume (รันหลังเจ้าของผ่าน Contact Sheet แล้ว)
 
 ```bash
@@ -41,7 +58,7 @@
 ```
 
 หมายเหตุ:
-- ใช้ไฟล์เสียงจริงที่มีอยู่บน VM (`episodes/EP002/audio/voice/*.wav` ครบ 23 คิว) **ไม่เจนเสียงใหม่และไม่แก้ Timeline**
+- ใช้ไฟล์เสียงจริงที่มีอยู่บน VM (`episodes/EP002/audio/voice/*.wav` 22 คิว กับ R02 อีก 1 คิว) **ไม่เจนเสียงใหม่และไม่แก้ Timeline**
 - มี **SHA-256 Cache/Resume** ต่อช็อตที่ `episodes/EP002/motion/cache/shots_1080/` หากหยุดกลางทางสามารถรันคำสั่งเดิมซ้ำเพื่อต่อจากช็อตที่ค้างได้ทันที
 - ผลลัพธ์สุดท้าย: `episodes/EP002/motion/output/1080/EP002_master_1080p.mp4`, `EP002_captions.srt`, `qa_report.json`, `SHA256SUMS`
 

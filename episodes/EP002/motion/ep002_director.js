@@ -605,15 +605,15 @@
     locationTime: 'กรุงเทพฯ • 17:55 น.',
     stationTag: 'สถานีพร้อมพงษ์ • 17:55 น.',
     disclaimer: 'เหตุการณ์สมมติ',
-    // Default calibrated local frame beats inside SC01_SH02 (0..170f @ 24fps); overridden on VM by waveform pause detector!
+    // Approved R02 waveform beats inside SC01_SH02 (0..170f @ 24fps); overridden on VM by waveform pause detector!
     cues: {
       fWhatIf: 0,     // "ถ้าหากว่า…" (0.00s) — intriguing opening beat
-      fZombie: 22,    // "ซอมบี้" (0.92s) — visual impact accent + micro punch-zoom
-      fThailand: 40,  // "มีจริงในประเทศไทย" (1.67s) — completes premise over station
-      fFiveMin: 74,   // "แค่ห้านาที" (3.08s) — bold time graphic transition
-      fSurge: 96,     // "คนก็ทะลักออกจาก" (4.00s) — crowd surge + 05A head whip
-      fStation: 130,  // "สถานีพร้อมพงษ์แล้วครับ" (5.42s) — clear station location focus
-      fEnd: 164,      // graceful clean fade out before SH03 cut at f=171
+      fZombie: 34,    // "ซอมบี้" (1.42s) — visual impact accent + micro punch-zoom
+      fThailand: 53,  // "มีจริงในประเทศไทย" (2.21s) — completes premise over station
+      fFiveMin: 90,   // "แค่ห้านาที" (3.75s) — bold time graphic transition
+      fSurge: 108,     // "คนก็ทะลักออกจาก" (4.50s) — crowd surge + 05A head whip
+      fStation: 135,  // "สถานีพร้อมพงษ์แล้วครับ" (5.62s) — clear station location focus
+      fEnd: 162,      // graceful clean fade out before SH03 cut at f=171
     },
   };
 
