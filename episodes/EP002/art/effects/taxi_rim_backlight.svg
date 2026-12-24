@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <!-- Red brake-light + amber streetlamp rim backlight through T31 rear/side windows (SC05_SH15, SC05_SH16) -->
+  <!-- Place BELOW T31/far.png (window cutout) or OVER silhouette with screen/lighten blend for mobile visibility -->
+  <defs>
+    <radialGradient id="redTailGlow" cx="62%" cy="38%" r="44%">
+      <stop offset="0%" stop-color="#ff2a2a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#dc2626" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberStreetGlow" cx="28%" cy="34%" r="36%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#ef4444" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#991b1b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rear window red brake light flood (y:400..900 matches T31 window opening) -->
+  <rect x="0" y="340" width="1080" height="680" fill="url(#redTailGlow)"/>
+  <!-- Side window warm amber streetlamp -->
+  <rect x="0" y="320" width="760" height="620" fill="url(#amberStreetGlow)"/>
+  <!-- Subtle horizontal bokeh streaks behind wet glass -->
+  <ellipse cx="640" cy="680" rx="190" ry="34" fill="#ef4444" opacity="0.28"/>
+  <ellipse cx="320" cy="610" rx="140" ry="28" fill="#f59e0b" opacity="0.22"/>
+  <!-- Rim edge guide arc around rear passenger head/shoulder zone (y:620..920) -->
+  <path d="M520 790 C540 660, 690 650, 725 790" fill="none" stroke="url(#rimEdge)" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+</svg>

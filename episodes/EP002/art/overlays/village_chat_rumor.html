@@ -69,19 +69,20 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 24px;
+    gap: 20px;
   }
   .bubble {
     align-self: flex-start;
     max-width: 100%;
-    padding: 24px 36px;
-    border-radius: 32px 32px 32px 8px;
+    padding: 22px 30px;
+    border-radius: 30px 30px 30px 8px;
     background: #1e3a5f;
     border: 4px solid #60a5fa;
     color: #f8fafc;
-    font-size: 62px;
+    font-size: 50px;
     font-weight: 900;
-    line-height: 1.05;
+    line-height: 1.08;
+    white-space: nowrap;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
@@ -113,6 +114,10 @@
     ['b1','b2','b3'].forEach((id, i) => {
       document.getElementById(id).classList.toggle('hidden', i > beat);
     });
+  };
+  window.setProgress = function(t) {
+    const c = Math.max(0, Math.min(1, Number(t) || 0));
+    window.setBeat(c < 0.333 ? 0 : c < 0.667 ? 1 : 2);
   };
 </script>
 </body>
