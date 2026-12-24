@@ -1,5 +1,5 @@
 // Frame-addressable F3 direction. All phases are local to a G3 cut.
-async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
+async function prepare({i,s,assets,signature=false},F3Wardrobe=globalThis.F3Wardrobe) {
  const {sin,cos,PI,atan2,hypot,min,max}=Math
  const canvas=globalThis.document?.createElement('canvas')||{}
  canvas.width=1080;canvas.height=1920
@@ -230,8 +230,24 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
    layers=layers.filter(l=>l!==bag)
    layers.splice(layers.findIndex(l=>l.id==='DAN'),0,bag)
   }
+  // Shot 24 uses Pilot T17's distance projection. The P9 drawing unit is
+  // twice the P3 unit. Keep the camera close before letting the runner go.
+  const follow=signature && i===24
+  const distance=follow?mix(398,1220,e(.12,1)):1
+  const lens=1040/distance
+  const horizon=800, ground=horizon+350*lens
+  const dolly=follow?.44*(1-(1-u)**2):0
+  const pushRow=y=>1/(1-dolly*(y-horizon)/1000)
+  if(follow){
+   const runner=layers.find(l=>l.id==='passenger')
+   layers=layers.filter(l=>l!==runner)
+   const j=layers.findIndex(l=>l.id==='near'||(l.id.startsWith('P7_')&&
+    horizon+(actors[l.id].y-horizon)*pushRow(actors[l.id].y)>ground))
+   layers.splice(j,0,runner)
+  }
   for(const l of layers){
    const id=l.id,key=id.replace(/_(front|back)$/,''),a=actors[key]
+   if(signature && i<=2 && id==='time')continue
    if((i===34&&id==='glasses')||(i===35&&id==='lens'))continue
    g.save()
    if(i===1&&id!=='time'&&id!=='atmosphere'){
@@ -239,7 +255,15 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
     g.translate(540,1310);g.scale(z,z);g.translate(-540,-1310)
    }
    if(i===30&&id==='ST01'){g.translate(784,0);g.scale(-1,1)}
-   if(!['time','atmosphere'].includes(id)){
+   if(follow && id==='route'){
+    // Keep the route board above the nearest runner's head.
+    const zoom=.70+.24*dolly
+    g.translate(540,106-90*dolly);g.scale(zoom,zoom);g.translate(-540,-231)
+   }else if(follow && id!=='atmosphere'){
+    const zoom=a?key==='passenger'?1:pushRow(a.y):1+dolly*(id==='far'?.47:1)
+    g.translate(540-7*sin(t*PI/6),horizon)
+    g.scale(zoom,zoom);g.translate(-540,-horizon)
+   }else if(!['time','atmosphere'].includes(id)){
     const depth=id==='far'?.47:id==='near'?1.2:1
     g.translate(540+pan*depth,960);const scale=1+push*depth+Math.abs(pan)*1.3/540
     g.scale(scale,scale);g.translate(-540,-960)
@@ -254,6 +278,20 @@ async function prepare({i,s,assets},F3Wardrobe=globalThis.F3Wardrobe) {
 
     if((i===27||i===28)&&(key.startsWith('P7')||['Z01','FOCUS','G02'].includes(key))){
      g.beginPath();g.rect(0,0,1080,1304);g.clip()
+    }
+    if(signature && i===24 && key.startsWith('P7_')){
+     // Nearest row clears first as the runner moves down the aisle.
+     const delay=Math.max(0,(1635-a.c.y)/1020)
+     g.translate((a.c.x<540?-1:1)*(a.c.scale*30+max(0,155-Math.abs(a.c.x-540)))*e(delay,delay+.31),0)
+    }
+    if(signature && i===24 && key==='passenger'){
+     const size=2*lens
+     const x=540-18*lens*(1-u), y=ground
+     g.translate(x,y);g.scale(size,size)
+     g.fillStyle='#11182966';g.beginPath();g.ellipse(0,0,42,9,0,0,Math.PI*2);g.fill()
+     const pose=F3Scenes.sample('flee',(t%36)/36,a.c.pair,{face:'fear'})
+     F3Scenes.action(g,pose,180)
+     g.restore();continue
     }
     a.rig.draw(g,a.m,window.expressionAt?.(frame,key,a.emotion)??a.emotion,{x:a.x,y:a.y,scale:a.c.scale,flip:a.c.flip,shadow:false,layer:id===key?'all':id.slice(key.length+1)})
     g.restore();continue
