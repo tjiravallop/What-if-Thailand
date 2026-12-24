@@ -1,38 +1,46 @@
-# EP002 Motion & Blocking Source (03 มูฟ — MOVE)
+# EP002 Full Motion Production (`episodes/EP002/motion/`)
 
-- **Branch**: `wit/ep002/motion` (ฐานจาก `wit/ep002/art @ 6de02c5`, `work @ 3118926`)
-- **เวอร์ชัน**: `motion-blocking-v2` (อัปเดตตาม `audited-final-r4-blocking-fix`)
-- **ขอบเขต**: เฉพาะ `episodes/EP002/motion/` (ไม่แตะ Core Engine และไม่แก้ไฟล์ใน `episodes/EP002/art/`)
-- **ความเข้ากันได้**: F3 Master Rig V5 + P9 8-angle (`creative/pose_rig/p9/scenes/`) · Canvas `1080 × 1920` (24 fps) · Plate `1600 × 1920`
+- **ผู้รับผิดชอบ**: `03 มูฟ (MOVE)` — Lead Animation & Rig Engineer
+- **Branch**: `wit/ep002/motion` | **ฐาน**: `work @ 6b170e6`
+- **Timeline (Locked สูงสุด)**: `episodes/EP002/audio/EP002_timing_locked.csv` — **20 ช็อต · 3,346 เฟรม · 24 fps · 1080×1920 (`139.417` วินาที)**
+- **Engine**: Unified P9 + G5 (`creative/pose_rig/output/{f3-rig,f3-wardrobe,f3-scenes}.js` + `.agents/skills/wit-production/scripts/{sound,qc_checks}.py`) โดยไม่แก้ Core Engine
 
-## ไฟล์ในโฟลเดอร์นี้
+## ไฟล์หลัก
 
-- `EP002_MOTION_BLOCKING.json` — แผน Blocking ครบทั้ง 20 ช็อต (`SC01_SH01` – `SC06_SH20`, 120 วินาที) ระบุ Character ID, Motion ID (เลือกใช้ท่าเดิมใน P9/F3Rig 100%), Expression, Facing/Angle, `ground_y` / `seat_y`, Scale (`char_height_px / 540`), Layering (`near.png`), Prop Attachment, Shot/Reverse-Shot `T32 ↔ T31`, และ `F3Scenes.silhouette()` สำหรับ `SH15–SH16`
-- `validate_ep002_motion.cjs` — สคริปต์ตรวจอัตโนมัติ (Node.js) เทียบ `F3Rig`, `F3Scenes.shots`, `EP002_ART_MANIFEST.json`, path ของ BG/sky_parallax ทุกไฟล์, และกฎล็อกฝั่ง `SC02_SH04` + แยก `T32`/`T31` ใน `SH15–SH16`
-- `preview_ep002_blocking.py` — สคริปต์สร้างภาพ Preview Contact Sheet (`ep002_blocking_preview.jpg`) 8 ช่อง (รวม `SC02_SH04` และคู่ `T32`/`T31`) ซ้อนบน BG จริงเพื่อตรวจสเกลและ Safe Box ก่อน Render เต็ม
+- `ep002_episode_locked.json` — แผน 20 ช็อต 3,346 เฟรมตรง `EP002_timing_locked.csv`, ซับไทย Safe Zone (`MarginR=34`), คิวเสียง 23 คิว, จุดเซนเซอร์ `[ติ๊ด!]` เดียวที่เฟรม `2433–2441` (`8f`), และ SFX จากคลังเดิม
+- `ep002_director.js` + `ep002_stage.html` — Animation ครบ 20 ช็อต (Parallax, Camera Beats ทุก ~3 วิ, Micro-Action, Expression, Prop Attachment, `T32` ครอป `x=360..1440`, `T31` เงา `Z` ตัวเดียว, `SH04` ล็อกเลนถนนซ้าย/ฟุตบาทขวา, ซ่อน `T14/near.png` ใน `SH19`, ไม่ยืด `T34/near.png` และ HTML Overlays ของ 02 Art)
+- `render_ep002.py` — ตัวรันครบ 3 โหมด (`plan`, `contact-sheet`, `render`) พร้อม HTTP server บน `('127.0.0.1', 0)`, Playwright Chromium headless `--disable-gpu`, Parallel `--workers N`, SHA-256 Cache/Resume + Atomic Writes
+- `EP002_MOTION_BLOCKING.json`, `validate_ep002_motion.cjs`, `preview_ep002_blocking.py` — ไฟล์อ้างอิงและตัวตรวจ Blocking
 
-## วิธีตรวจสอบซ้ำ
+---
 
-```sh
-node creative/pose_rig/build.mjs
-node episodes/EP002/motion/validate_ep002_motion.cjs
-python3 episodes/EP002/motion/preview_ep002_blocking.py
+## คำสั่งสำหรับรันบน VM (Ubuntu 24.04 LTS · 32 vCPU / 64 GB RAM)
+
+> ดึงโค้ดล่าสุด ตรวจ SHA และเตรียม `.venv` ด้วย `bash setup.sh` (ถ้ายังไม่ได้ติดตั้ง) ก่อนรัน
+
+### คำสั่งที่ 1 — สร้าง Contact Sheet ครบ 20 ช็อต (29 มุมสำคัญ) เพื่อตรวจก่อน Full Render
+
+```bash
+.venv/bin/python episodes/EP002/motion/render_ep002.py contact-sheet --workers 8
 ```
 
-## ข้อจำกัดและข้อควรระวังสำหรับ 05 คิว (อัปเดต v2 ตาม `6de02c5`)
+ผลลัพธ์สำหรับเจ้าของตรวจ:
+- `episodes/EP002/motion/output/contact_sheet/EP002_contact_sheet_20shots.jpg`
+- `episodes/EP002/motion/output/contact_sheet/EP002_contact_sheet.html`
 
-1. **ห้าม Render เต็มก่อนฟังเสียง TTS จริงครบทุกคิว** (ตามเงื่อนไข G1 v1.4 และ 02 อาร์ต)
-2. **`SC02_SH04` (`T30` ล็อกฝั่งห้ามสลับ)**:
-   - รถแท็กซี่ + `24/24A`: เลนถนนฝั่งซ้าย (`x: 120..560`, `road_y = 1560`, `flip: false` หันขวา)
-   - `01/01A` (ฟ้าใส): ฟุตบาทฝั่งขวา (`x: 640..820`, `ground_y = 1640`, `flip: true` หันซ้ายโบกรถ)
-3. **`SC05_SH15` & `SC05_SH16` (`T32 ↔ T31` Shot/Reverse-Shot)**:
-   - **`T31` เบาะหลังใหญ่ (วางเฉพาะเงา `05/Z05` ตัวเดียว — ห้ามวาง `24/24A` ทับบนเบาะหลัง)**: `standing_ref = 1300 px` (`scale = 2.407`), เห็นลำตัวบน `~760 px`, นั่งเบาะกลาง–ขวา `x: 520..860`, ก้นแตะ `seat_y = 1400`, ศีรษะแตะพนัก `y: 620..800`, ใช้ `F3Scenes.silhouette()` มุม `0°` (`SH16` เปิด `eyes: true` 0.5s)
-   - **`T32` ฝั่งคนขับ + กระจกมองหลัง**: `24/24A` ที่พวงมาลัยขวา (`plate x: 1080..1260` / canvas `x: 820..1000`, `standing_ref = 1100 px`, `scale = 2.037`, ศีรษะ `y: 560..760`), กระจกมองหลังกลาง `plate x: 646..954, y: 416..514`
-   - **ทางเลือกสำรองหากไม่ใช้ `T32`**: pan `T31` ชิดซ้ายสุด (`plate x: 0..1080`) วาง `24/24A` เป็น OTS ขอบซ้าย `x: 0..320`, `standing_ref = 1350 px` (`scale = 2.500`)
-4. **Layering สำคัญอื่น ๆ**:
-   - `SH19` (`T14`): ซ่อน `T14/near.png` (นกบินตอนเย็น)
-   - `SH16`, `SH18` (`T34`): ห้ามยืด `T34/near.png` (`824×960` เป็น prop บานม้วนหน้าร้าน)
-   - `SH02` (`T25`): ฝูงชน `13A/14A` วิ่งผ่านหลังเสา `T25/near.png`
-5. **Prop Attachment**:
-   - `SH12`, `SH14`: ผ้าพันแผล `hero_arm_bandage.svg` ยึด `arm[1].forearm` ของ `hero` (ไม่มีเลือด/แผลเปิด)
-   - `SH13`, `SH17`: ผ้าเช็ดหน้า `wrist_handkerchief.svg` ยึด `arm[0].wrist` ของ `21/21A`
+### คำสั่งที่ 2 — Full Render 1080p แบบ Parallel + Cache/Resume (รันหลังเจ้าของผ่าน Contact Sheet แล้ว)
+
+```bash
+.venv/bin/python episodes/EP002/motion/render_ep002.py render --full --workers 8 --voice-dir episodes/EP002/audio/voice
+```
+
+หมายเหตุ:
+- ใช้ไฟล์เสียงจริงที่มีอยู่บน VM (`episodes/EP002/audio/voice/*.wav` ครบ 23 คิว) **ไม่เจนเสียงใหม่และไม่แก้ Timeline**
+- มี **SHA-256 Cache/Resume** ต่อช็อตที่ `episodes/EP002/motion/cache/shots_1080/` หากหยุดกลางทางสามารถรันคำสั่งเดิมซ้ำเพื่อต่อจากช็อตที่ค้างได้ทันที
+- ผลลัพธ์สุดท้าย: `episodes/EP002/motion/output/1080/EP002_master_1080p.mp4`, `EP002_captions.srt`, `qa_report.json`, `SHA256SUMS`
+
+### ตรวจ Offline (ไม่ต้องเรนเดอร์)
+
+```bash
+python3 episodes/EP002/motion/render_ep002.py plan
+```
