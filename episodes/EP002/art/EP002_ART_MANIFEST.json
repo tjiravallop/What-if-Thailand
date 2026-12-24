@@ -1,0 +1,700 @@
+{
+  "episode": "EP002",
+  "base_commit": "3118926",
+  "branch": "wit/ep002/art",
+  "source_story": "episodes/EP002/EP002_G1_STORY.md",
+  "source_shot_list": "episodes/EP002/EP002_shot_list_g1.csv",
+  "canvas_target": [
+    1080,
+    1920
+  ],
+  "plate_size": [
+    1600,
+    1920
+  ],
+  "safe_box": {
+    "x_min": 120,
+    "x_max": 780,
+    "y_min": 288,
+    "y_max": 1040
+  },
+  "shot_count": 20,
+  "shots": [
+    {
+      "shot_id": "SC01_SH01",
+      "scene": "SC01",
+      "est_start_s": 0.0,
+      "est_end_s": 4.0,
+      "est_dur_s": 4.0,
+      "bg_asset_raw": "T19",
+      "bg_refs": [
+        {
+          "id": "T19",
+          "scene_json": "creative/environments/handoff/T19/scene.json",
+          "has_near": true,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 620,
+            "ground_y": null,
+            "char_height_px": null,
+            "mode": "high_angle"
+          }
+        }
+      ],
+      "characters_p9": "-",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "deadpan",
+      "camera_beat_3s": "0-2s high pan over red taillights | 2-4s fast zoom into junction",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "Hook A locked; no gore/shock",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC01_SH02",
+      "scene": "SC01",
+      "est_start_s": 4.0,
+      "est_end_s": 9.0,
+      "est_dur_s": 5.0,
+      "bg_asset_raw": "T25",
+      "bg_refs": [
+        {
+          "id": "T25",
+          "scene_json": "creative/environments/handoff/T25/scene.json",
+          "has_near": true,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 960,
+            "ground_y": 1380,
+            "char_height_px": 560,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "05/05A (idle); crowd (run/walk)",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "conversational",
+      "camera_beat_3s": "0-2.5s wide crowd rushing past pillar | 2.5-5s pan to 17:55 clock",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "Recap EP001 (5 min after 17:50 Phrom Phong door open); conversational tone",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC01_SH03",
+      "scene": "SC01",
+      "est_start_s": 9.0,
+      "est_end_s": 14.0,
+      "est_dur_s": 5.0,
+      "bg_asset_raw": "T30",
+      "bg_refs": [
+        {
+          "id": "T30",
+          "scene_json": "creative/environments/handoff/T30/scene.json",
+          "has_near": false,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 980,
+            "ground_y": 1410,
+            "road_y": 1460,
+            "char_height_px": 590,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "01/01A; 02/02A; 13/13A; 14/14A (walk/run)",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "deadpan",
+      "camera_beat_3s": "0-2.5s parallax crowd exiting left-to-right | 2.5-5s cut-in 01A checking phone",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "No child cast in crowd",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC02_SH04",
+      "scene": "SC02",
+      "est_start_s": 14.0,
+      "est_end_s": 18.0,
+      "est_dur_s": 4.0,
+      "bg_asset_raw": "T30 + altis_taxi_green_yellow",
+      "bg_refs": [
+        {
+          "id": "T30",
+          "scene_json": "creative/environments/handoff/T30/scene.json",
+          "has_near": false,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 980,
+            "ground_y": 1410,
+            "road_y": 1460,
+            "char_height_px": 590,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "01/01A (worry); 24/24A (sit/deadpan)",
+      "speaker": "ฟ้าใส; แท็กซี่",
+      "voice_id": "Aoede; Fenrir",
+      "emotion": "urgent; deadpan",
+      "camera_beat_3s": "0-2s 01A hails taxi | 2-4s cut-in 24A deadpan then window snaps shut",
+      "props_and_overlays": [
+        "creative/environments/handoff/b01/vehicles_v02/B02_taxi/props/taxi_green_yellow_altis.png"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "Rule-of-Three beat 1 (4s); fictional taxi plate",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC02_SH05",
+      "scene": "SC02",
+      "est_start_s": 18.0,
+      "est_end_s": 22.0,
+      "est_dur_s": 4.0,
+      "bg_asset_raw": "CUSTOM_HTML_RIDE_APP",
+      "bg_refs": [],
+      "characters_p9": "-",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "amused",
+      "camera_beat_3s": "0-1.5s fare 145 THB | 1.5-3s surge 420 THB | 3-4s punch-zoom 690 THB",
+      "props_and_overlays": [
+        "episodes/EP002/art/overlays/ride_th_surge.html"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "Rule-of-Three beat 2 (4s); Amber-Slate fictional UI (almost 5x); WHAT IF label",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC02_SH06",
+      "scene": "SC02",
+      "est_start_s": 22.0,
+      "est_end_s": 26.0,
+      "est_dur_s": 4.0,
+      "bg_asset_raw": "T30",
+      "bg_refs": [
+        {
+          "id": "T30",
+          "scene_json": "creative/environments/handoff/T30/scene.json",
+          "has_near": false,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 980,
+            "ground_y": 1410,
+            "road_y": 1460,
+            "char_height_px": 590,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "07/07A (smirk/ride_moto); crowd",
+      "speaker": "พี่วิน",
+      "voice_id": "Orus",
+      "emotion": "deadpan",
+      "camera_beat_3s": "0-2s crowd whips to win stand | 2-4s push-in 07A pointing helmet",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "Rule-of-Three beat 3 (4s)",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC02_SH07",
+      "scene": "SC02",
+      "est_start_s": 26.0,
+      "est_end_s": 30.0,
+      "est_dur_s": 4.0,
+      "bg_asset_raw": "T30",
+      "bg_refs": [
+        {
+          "id": "T30",
+          "scene_json": "creative/environments/handoff/T30/scene.json",
+          "has_near": false,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 980,
+            "ground_y": 1410,
+            "road_y": 1460,
+            "char_height_px": 590,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "crowd (walk)",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "conversational",
+      "camera_beat_3s": "0-2s wide pan sidewalk overflow | 2-4s tilt up to gridlocking road",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "-",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC03_SH08",
+      "scene": "SC03",
+      "est_start_s": 30.0,
+      "est_end_s": 36.0,
+      "est_dur_s": 6.0,
+      "bg_asset_raw": "T28",
+      "bg_refs": [
+        {
+          "id": "T28",
+          "scene_json": "creative/environments/handoff/T28/scene.json",
+          "has_near": false,
+          "alpha_cutout": "windows",
+          "anchor": {
+            "horizon_y": 940,
+            "ground_y": 1480,
+            "table_y": 1120,
+            "char_height_px": 600,
+            "mode": "seated"
+          }
+        }
+      ],
+      "characters_p9": "10/10A (sit/worry->smirk)",
+      "speaker": "ป้าจิ๋ม",
+      "voice_id": "Gacrux",
+      "emotion": "urgent",
+      "camera_beat_3s": "0-3s side angle 10A adjusting glasses (18:10) | 3-6s cut-in thumb rapid-tapping follow-up alert",
+      "props_and_overlays": [
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_teak_table.png",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_wood_chair.png",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_cabinet_teapot.png"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "18:10 follow-up after EP001 SC11 clip send; safe home setting",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC03_SH09",
+      "scene": "SC03",
+      "est_start_s": 36.0,
+      "est_end_s": 42.0,
+      "est_dur_s": 6.0,
+      "bg_asset_raw": "CUSTOM_HTML_VILLAGE_CHAT",
+      "bg_refs": [],
+      "characters_p9": "-",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "deadpan",
+      "camera_beat_3s": "0-2s huge bubble 'ด่วน!!' | 2-4s huge bubble 'ปิดทางด่วนแล้ว!!' | 4-6s huge bubble 'รีบกลับบ้าน!!' + read spike",
+      "props_and_overlays": [
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "Oversized cartoon bubbles (1-3 words, 1s read) in Safe Box x120-780 y<1050 (clear of TikTok/Reels UI); Slate-Navy fictional UI; WHAT IF banner",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC03_SH10",
+      "scene": "SC03",
+      "est_start_s": 42.0,
+      "est_end_s": 48.0,
+      "est_dur_s": 6.0,
+      "bg_asset_raw": "T30/T34",
+      "bg_refs": [
+        {
+          "id": "T30",
+          "scene_json": "creative/environments/handoff/T30/scene.json",
+          "has_near": false,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 980,
+            "ground_y": 1410,
+            "road_y": 1460,
+            "char_height_px": 590,
+            "mode": "standing"
+          }
+        },
+        {
+          "id": "T34",
+          "scene_json": "creative/environments/handoff/T34/scene.json",
+          "has_near": true,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 960,
+            "ground_y": 1420,
+            "char_height_px": 600,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "01/01A (shock); roadside drivers",
+      "speaker": "ฟ้าใส",
+      "voice_id": "Aoede",
+      "emotion": "shocked",
+      "camera_beat_3s": "0-2s alert pings on 01A phone | 2-4s push-in 01A reading expressway closure rumor | 4-6s surrounding cars honk and cut lanes",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "Consolidated cast: 01A ties directly to Auntie Jim rumor",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC03_SH11",
+      "scene": "SC03",
+      "est_start_s": 48.0,
+      "est_end_s": 53.0,
+      "est_dur_s": 5.0,
+      "bg_asset_raw": "T19",
+      "bg_refs": [
+        {
+          "id": "T19",
+          "scene_json": "creative/environments/handoff/T19/scene.json",
+          "has_near": true,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 620,
+            "ground_y": null,
+            "char_height_px": null,
+            "mode": "high_angle"
+          }
+        }
+      ],
+      "characters_p9": "-",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "deadpan",
+      "camera_beat_3s": "0-2.5s top-down packed lanes | 2.5-5s slow zoom-out endless red taillights",
+      "props_and_overlays": [],
+      "compositing_effects": [],
+      "compliance_note": "Payoff to EP001 end-card 'แชร์ก่อน วิ่งทีหลัง' (gridlock caused by Auntie Jim chat)",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC04_SH12",
+      "scene": "SC04",
+      "est_start_s": 53.0,
+      "est_end_s": 61.0,
+      "est_dur_s": 8.0,
+      "bg_asset_raw": "T44 -> T37",
+      "bg_refs": [
+        {
+          "id": "T37",
+          "scene_json": "creative/environments/handoff/T37/scene.json",
+          "has_near": false,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 920,
+            "ground_y": 1400,
+            "bench_seat_y": 1340,
+            "char_height_px": 580,
+            "mode": "standing_seated"
+          }
+        },
+        {
+          "id": "T44",
+          "scene_json": "creative/environments/handoff/T44/scene.json",
+          "has_near": false,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 1000,
+            "ground_y": 1440,
+            "char_height_px": 500,
+            "mode": "standing_wide"
+          }
+        }
+      ],
+      "characters_p9": "HERO (walk, left arm bandage); 19/19A (worry); crowd (sit)",
+      "speaker": "Charon; พยาบาล",
+      "voice_id": "Charon; Laomedeia",
+      "emotion": "suspense; urgent",
+      "camera_beat_3s": "0-3s T44 HERO enters hospital canopy (18:45) | 3-5.5s cut to T37 pan across crowded waiting room | 5.5-8s medium-close 19A",
+      "props_and_overlays": [
+        "creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_triage_desk.png"
+      ],
+      "compositing_effects": [
+        "HERO_left_arm_clean_bandage"
+      ],
+      "compliance_note": "Cut redundant rain-street shot; clean bandage only; matches H01 18:45",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC04_SH13",
+      "scene": "SC04",
+      "est_start_s": 61.0,
+      "est_end_s": 69.0,
+      "est_dur_s": 8.0,
+      "bg_asset_raw": "T37",
+      "bg_refs": [
+        {
+          "id": "T37",
+          "scene_json": "creative/environments/handoff/T37/scene.json",
+          "has_near": false,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 920,
+            "ground_y": 1400,
+            "bench_seat_y": 1340,
+            "char_height_px": 580,
+            "mode": "standing_seated"
+          }
+        }
+      ],
+      "characters_p9": "21/21A (worry->walk); 02/02B (idle)",
+      "speaker": "พนักงานโรงงาน",
+      "voice_id": "Iapetus",
+      "emotion": "conversational",
+      "camera_beat_3s": "0-2.5s two-shot 21A pressing handkerchief to wrist | 2.5-5.5s cut-in 21A line (หักเบี้ยขยัน) standing up | 5.5-8s pan following 21A out door",
+      "props_and_overlays": [
+        "creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_34.png"
+      ],
+      "compositing_effects": [
+        "21A_wrist_handkerchief"
+      ],
+      "compliance_note": "Dark comedy in Act 2; separate Voice ID Iapetus from Orus; no visible wound",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC04_SH14",
+      "scene": "SC04",
+      "est_start_s": 69.0,
+      "est_end_s": 76.0,
+      "est_dur_s": 7.0,
+      "bg_asset_raw": "T37",
+      "bg_refs": [
+        {
+          "id": "T37",
+          "scene_json": "creative/environments/handoff/T37/scene.json",
+          "has_near": false,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 920,
+            "ground_y": 1400,
+            "bench_seat_y": 1340,
+            "char_height_px": 580,
+            "mode": "standing_seated"
+          }
+        }
+      ],
+      "characters_p9": "HERO (fear)",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "suspense",
+      "camera_beat_3s": "0-2.5s HERO watches exit door | 2.5-5s cut-in left hand trembling slightly | 5-7s slow push-in HERO sweating",
+      "props_and_overlays": [],
+      "compositing_effects": [
+        "HERO_left_arm_clean_bandage",
+        "HERO_subtle_hand_tremble"
+      ],
+      "compliance_note": "Dark comedy + suspense bridge",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC05_SH15",
+      "scene": "SC05",
+      "est_start_s": 76.0,
+      "est_end_s": 84.0,
+      "est_dur_s": 8.0,
+      "bg_asset_raw": "T31",
+      "bg_refs": [
+        {
+          "id": "T31",
+          "scene_json": "creative/environments/handoff/T31/scene.json",
+          "has_near": true,
+          "alpha_cutout": "windows",
+          "anchor": {
+            "horizon_y": 880,
+            "ground_y": 1420,
+            "char_height_px": 640,
+            "rear_char_height_px": 380,
+            "mode": "car_interior"
+          }
+        }
+      ],
+      "characters_p9": "24/24A (sit); Z silhouette (backseat + red/amber rim backlight)",
+      "speaker": "แท็กซี่",
+      "voice_id": "Fenrir",
+      "emotion": "conversational",
+      "camera_beat_3s": "0-3s 24A idling at rain red light (18:55) | 3-5.5s cut-in rearview mirror with red brake-light rim separating silhouette | 5.5-8s slow push-in tilted silhouette",
+      "props_and_overlays": [
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "compositing_effects": [
+        "red_amber_rim_backlight_rear_window",
+        "F3Scenes.silhouette_flat"
+      ],
+      "compliance_note": "Closes taxi logic; mobile visibility via red/amber rear backlight; F3Scenes.silhouette() flat mode",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC05_SH16",
+      "scene": "SC05",
+      "est_start_s": 84.0,
+      "est_end_s": 92.0,
+      "est_dur_s": 8.0,
+      "bg_asset_raw": "T31 -> T34",
+      "bg_refs": [
+        {
+          "id": "T31",
+          "scene_json": "creative/environments/handoff/T31/scene.json",
+          "has_near": true,
+          "alpha_cutout": "windows",
+          "anchor": {
+            "horizon_y": 880,
+            "ground_y": 1420,
+            "char_height_px": 640,
+            "rear_char_height_px": 380,
+            "mode": "car_interior"
+          }
+        },
+        {
+          "id": "T34",
+          "scene_json": "creative/environments/handoff/T34/scene.json",
+          "has_near": true,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 960,
+            "ground_y": 1420,
+            "char_height_px": 600,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "24/24A (shock/run); Z silhouette (white eyes mode)",
+      "speaker": "แท็กซี่",
+      "voice_id": "Fenrir",
+      "emotion": "shocked",
+      "camera_beat_3s": "0-2.5s red light rim flash + faint white eyes snap toward mirror | 2.5-5.5s cut-in 24A recoiling on [ติ๊ด!] | 5.5-8s exterior T34 taxi door bursts open",
+      "props_and_overlays": [],
+      "compositing_effects": [
+        "red_amber_rim_backlight_flash",
+        "F3Scenes.silhouette_white_eyes_0.5s"
+      ],
+      "compliance_note": "Single episode censor split; F3Scenes.silhouette() zombie white-eyes mode for 0.5s mobile readability; no gore",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC05_SH17",
+      "scene": "SC05",
+      "est_start_s": 92.0,
+      "est_end_s": 102.0,
+      "est_dur_s": 10.0,
+      "bg_asset_raw": "T47",
+      "bg_refs": [
+        {
+          "id": "T47",
+          "scene_json": "creative/environments/handoff/T47/scene.json",
+          "has_near": true,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 900,
+            "ground_y": 1420,
+            "char_height_px": 520,
+            "mode": "standing_wide"
+          }
+        }
+      ],
+      "characters_p9": "21/21A (stagger); workers (idle)",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "suspense",
+      "camera_beat_3s": "0-3s wide factory line with 22:30 clock overlay | 3-6.5s tracking pan 21A staggering in | 6.5-10s cut-in badge scan turning green",
+      "props_and_overlays": [
+        "episodes/EP002/art/effects/clock_overlay_2230.html"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "Time shifted to 22:30 (~3h45m after gridlock exit from H01) for travel realism",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC06_SH18",
+      "scene": "SC06",
+      "est_start_s": 102.0,
+      "est_end_s": 110.0,
+      "est_dur_s": 8.0,
+      "bg_asset_raw": "T34 + CUSTOM_HTML_RIDE_SEARCH",
+      "bg_refs": [
+        {
+          "id": "T34",
+          "scene_json": "creative/environments/handoff/T34/scene.json",
+          "has_near": true,
+          "alpha_cutout": "sky",
+          "anchor": {
+            "horizon_y": 960,
+            "ground_y": 1420,
+            "char_height_px": 600,
+            "mode": "standing"
+          }
+        }
+      ],
+      "characters_p9": "01/01A (worry/deadpan)",
+      "speaker": "ฟ้าใส",
+      "voice_id": "Aoede",
+      "emotion": "deadpan",
+      "camera_beat_3s": "0-3s 01A under rain (22:45) as opposite street lights drop | 3-5.5s cut-in phone spinning 'กำลังค้นหาคนขับ (690 ฿)' + 'ส่งต่อข้อความแล้ว 99+' | 5.5-8s 01A deadpan sigh",
+      "props_and_overlays": [
+        "episodes/EP002/art/effects/rain_overlay.svg",
+        "episodes/EP002/art/overlays/ride_th_searching.html"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "Satirical ending; fictional UI in safe zone x120-780 y288-1040; WHAT IF label",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC06_SH19",
+      "scene": "SC06",
+      "est_start_s": 110.0,
+      "est_end_s": 118.0,
+      "est_dur_s": 8.0,
+      "bg_asset_raw": "T14",
+      "bg_refs": [
+        {
+          "id": "T14",
+          "scene_json": "creative/environments/handoff/T14/scene.json",
+          "has_near": true,
+          "alpha_cutout": "none",
+          "anchor": {
+            "horizon_y": 760,
+            "ground_y": null,
+            "char_height_px": null,
+            "mode": "aerial"
+          }
+        }
+      ],
+      "characters_p9": "-",
+      "speaker": "Charon",
+      "voice_id": "Charon",
+      "emotion": "suspense",
+      "camera_beat_3s": "0-3s aerial zoom-out night Bangkok districts darkening | 3-5.5s hold red taillight gridlock | 5.5-8s tiny phone screens glowing inside stopped cars",
+      "props_and_overlays": [],
+      "compositing_effects": [
+        "clean_district_blackout_no_flicker",
+        "taillight_gridlock_glow",
+        "phone_screen_dots"
+      ],
+      "compliance_note": "Avoid >3Hz flicker (clean district blackout)",
+      "status": "ready_for_03"
+    },
+    {
+      "shot_id": "SC06_SH20",
+      "scene": "SC06",
+      "est_start_s": 118.0,
+      "est_end_s": 120.0,
+      "est_dur_s": 2.0,
+      "bg_asset_raw": "TITLE_CARD_BLACK",
+      "bg_refs": [],
+      "characters_p9": "-",
+      "speaker": "-",
+      "voice_id": "-",
+      "emotion": "-",
+      "camera_beat_3s": "Hold 48 frames static: EP003 • คืนที่ไม่มีใครหลับ",
+      "props_and_overlays": [
+        "episodes/EP002/art/overlays/ep003_endcard.html"
+      ],
+      "compositing_effects": [],
+      "compliance_note": "Silent end card",
+      "status": "ready_for_03"
+    }
+  ],
+  "missing_items_handoff": [
+    "HERO_left_arm_clean_bandage (layer prop for SC04_SH12, SH14)",
+    "21A_wrist_handkerchief (layer prop for SC04_SH13)",
+    "SFX pack (window up, chat ping, car horn, power-down, single [ติ๊ด!] beep at SC05_SH16)",
+    "Real TTS audio verification before locking timeline or full render"
+  ]
+}

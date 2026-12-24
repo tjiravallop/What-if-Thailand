@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>RIDE-TH Searching + Chat Alert — EP002 SC06_SH18</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Noto Sans Thai", "IBM Plex Sans Thai", "Sarabun", sans-serif;
+    color: #f8fafc;
+    position: relative;
+  }
+  .whatif-pill {
+    position: absolute;
+    left: 120px;
+    top: 296px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid #f59e0b;
+    color: #fbbf24;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .notif {
+    position: absolute;
+    left: 120px;
+    top: 360px;
+    width: 660px;
+    border-radius: 22px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 2px solid #475569;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .notif-title { font-size: 26px; font-weight: 800; color: #e2e8f0; }
+  .notif-badge {
+    background: #334155;
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .ride-box {
+    position: absolute;
+    left: 120px;
+    top: 472px;
+    width: 660px;
+    border-radius: 28px;
+    background: rgba(24, 30, 38, 0.95);
+    border: 3px solid #f59e0b;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .spinner {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 7px solid #334155;
+    border-top-color: #f59e0b;
+    flex-shrink: 0;
+  }
+  .ride-text { font-size: 32px; font-weight: 800; color: #fef3c7; }
+  .ride-sub { font-size: 24px; font-weight: 700; color: #f59e0b; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="whatif-pill">WHAT IF • เหตุการณ์สมมติ</div>
+  <div class="notif" data-shot="SC06_SH18" data-safe-box="120,288,780,1040">
+    <div class="notif-title">แชตหมู่บ้านของเรา</div>
+    <div class="notif-badge">ส่งต่อข้อความแล้ว 99+</div>
+  </div>
+  <div class="ride-box">
+    <div class="spinner"></div>
+    <div>
+      <div class="ride-text">กำลังค้นหาคนขับ… (690 ฿)</div>
+      <div class="ride-sub">RIDE-TH • 22:45 น.</div>
+    </div>
+  </div>
+</body>
+</html>

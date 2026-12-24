@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>แชตหมู่บ้าน — EP002 SC03_SH09</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 75%, #090e1a 100%);
+    font-family: "Noto Sans Thai", "IBM Plex Sans Thai", "Sarabun", sans-serif;
+    color: #f8fafc;
+    position: relative;
+  }
+  .whatif-pill {
+    position: absolute;
+    left: 120px;
+    top: 296px;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid #94a3b8;
+    color: #e2e8f0;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .chat-frame {
+    position: absolute;
+    left: 120px;
+    top: 368px;
+    width: 660px;
+    height: 660px;
+    border-radius: 36px;
+    background: #0f172a;
+    border: 3px solid #334155;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 16px;
+  }
+  .group-name {
+    font-size: 32px;
+    font-weight: 800;
+    color: #e2e8f0;
+  }
+  .read-count {
+    font-size: 24px;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  .bubbles {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .bubble {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 24px 36px;
+    border-radius: 32px 32px 32px 8px;
+    background: #1e3a5f;
+    border: 4px solid #60a5fa;
+    color: #f8fafc;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.05;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .bubble.urgent {
+    background: #334155;
+    border-color: #fbbf24;
+    color: #fef08a;
+  }
+  .hidden { opacity: 0.12; transform: scale(0.95); }
+</style>
+</head>
+<body>
+  <div class="whatif-pill">WHAT IF • เหตุการณ์สมมติ</div>
+  <div class="chat-frame" data-shot="SC03_SH09" data-safe-box="120,288,780,1040">
+    <div class="chat-header">
+      <div class="group-name">แชตหมู่บ้านของเรา</div>
+      <div class="read-count" id="readCount">อ่านแล้ว 142</div>
+    </div>
+    <div class="bubbles">
+      <div class="bubble urgent" id="b1">ด่วน!!</div>
+      <div class="bubble" id="b2">ปิดทางด่วนแล้ว!!</div>
+      <div class="bubble urgent" id="b3">รีบกลับบ้าน!!</div>
+    </div>
+  </div>
+<script>
+  window.setBeat = function(beat) {
+    const counts = ['อ่านแล้ว 12', 'อ่านแล้ว 68', 'อ่านแล้ว 142'];
+    document.getElementById('readCount').textContent = counts[Math.min(beat, 2)];
+    ['b1','b2','b3'].forEach((id, i) => {
+      document.getElementById(id).classList.toggle('hidden', i > beat);
+    });
+  };
+</script>
+</body>
+</html>

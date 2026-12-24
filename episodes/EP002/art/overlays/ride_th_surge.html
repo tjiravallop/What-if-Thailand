@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>RIDE-TH Surge UI — EP002 SC02_SH05</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #232b36 0%, #0f141a 70%, #090c10 100%);
+    font-family: "Noto Sans Thai", "IBM Plex Sans Thai", "Sarabun", sans-serif;
+    color: #f4f6f8;
+    position: relative;
+  }
+  .whatif-pill {
+    position: absolute;
+    left: 120px;
+    top: 296px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(15, 20, 26, 0.88);
+    border: 2px solid #f59e0b;
+    color: #fbbf24;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .phone-card {
+    position: absolute;
+    left: 120px;
+    top: 372px;
+    width: 660px;
+    height: 640px;
+    border-radius: 38px;
+    background: linear-gradient(180deg, #1b222c 0%, #12171e 100%);
+    border: 3px solid #334155;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #263140;
+    padding-bottom: 20px;
+  }
+  .brand {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #f59e0b;
+  }
+  .route {
+    font-size: 22px;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  .alert-banner {
+    background: rgba(245, 158, 11, 0.16);
+    border: 2px solid #f59e0b;
+    border-radius: 18px;
+    padding: 16px 22px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fcd34d;
+    text-align: center;
+  }
+  .fare-stage {
+    text-align: center;
+    padding: 18px 0;
+  }
+  .fare-label {
+    font-size: 24px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+  }
+  .fare-price {
+    font-size: 112px;
+    font-weight: 900;
+    line-height: 1;
+    color: #fbbf24;
+    text-shadow: 0 8px 28px rgba(245, 158, 11, 0.35);
+  }
+  .fare-badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: #b45309;
+    color: #fffbeb;
+    font-size: 26px;
+    font-weight: 800;
+  }
+  .steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .step {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 16px;
+    background: #1e293b;
+    border: 2px solid #334155;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .step.active {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: #f59e0b;
+    color: #fbbf24;
+  }
+</style>
+</head>
+<body>
+  <div class="whatif-pill">WHAT IF • เหตุการณ์สมมติ</div>
+  <div class="phone-card" data-shot="SC02_SH05" data-safe-box="120,288,780,1040">
+    <div class="header">
+      <div class="brand">RIDE-TH</div>
+      <div class="route">พร้อมพงษ์ → ลาดพร้าว</div>
+    </div>
+    <div class="alert-banner">ความต้องการสูงผิดปกติ</div>
+    <div class="fare-stage">
+      <div class="fare-label">ค่าโดยสารโดยประมาณ</div>
+      <div class="fare-price" id="price">690 ฿</div>
+      <div class="fare-badge" id="mult">เกือบ 5×</div>
+    </div>
+    <div class="steps">
+      <div class="step" id="s1">145 ฿</div>
+      <div class="step" id="s2">420 ฿</div>
+      <div class="step active" id="s3">690 ฿</div>
+    </div>
+  </div>
+<script>
+  // Keyframe API for 03 renderer: setBeat(0 | 1 | 2)
+  window.setBeat = function(beat) {
+    const price = document.getElementById('price');
+    const mult = document.getElementById('mult');
+    const steps = ['s1','s2','s3'].map(id => document.getElementById(id));
+    steps.forEach((el, i) => el.classList.toggle('active', i === beat));
+    if (beat === 0) { price.textContent = '145 ฿'; mult.textContent = 'ราคาปกติ'; }
+    else if (beat === 1) { price.textContent = '420 ฿'; mult.textContent = '2.9×'; }
+    else { price.textContent = '690 ฿'; mult.textContent = 'เกือบ 5×'; }
+  };
+</script>
+</body>
+</html>
