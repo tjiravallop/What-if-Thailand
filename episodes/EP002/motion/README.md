@@ -16,6 +16,7 @@
   - `EP002_R02_before_after.jpg` — เปรียบเทียบ Before (`da3252c`) / After (`R02`) ครบ 12 คู่ (`SH04`, `SH06`, `SH08`, `SH12`, `SH13`, `SH15`, `SH16`, `SH17`)
   - `EP002_R02_taxi_zoom_showcase.jpg` — ภาพขยายฉากแท็กซี่ทั้งภายในและภายนอก (`2160×3966`, `720×1280` ต่อช่อง 9 มุม)
   - `EP002_R02_SH15_SH16_preview_540p.mp4` — Motion Preview 540p (`540×960`, `24fps`, `431` เฟรม / `17.958` วิ) เฉพาะ `SC05_SH15` + `SC05_SH16`
+  - `EP002_opening_r02_{01s,04s,07s}.jpg` + `EP002_opening_r02_triptych_1s_4s_7s.jpg` — ภาพนิ่ง Composition 3 เฟรม (วินาทีที่ 1, 4, 7) ของ `SC01_SH01` (Option B จาก 02 Art) + Title Sequence แบบไร้กล่องบน `SH01`–`SH02` (ใช้ซ้ำต่อใน EP003+ ผ่าน `OPENING_IDENTITY`)
 
 ---
 
