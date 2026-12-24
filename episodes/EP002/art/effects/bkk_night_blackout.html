@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Bangkok Night Blackout + Taillights + Phone Dots — EP002 SC06_SH19</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: transparent; position: relative;
+  }
+  /* Converts T14 dusk skyline into 22:45 night without altering source file; hide T14/near.png (birds) in SH19 */
+  .night-grade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(6, 10, 22, 0.78) 0%, rgba(9, 14, 28, 0.74) 55%, rgba(4, 7, 16, 0.84) 100%);
+  }
+  /* Clean district blackout strips (step transitions, NO flicker > 3Hz) */
+  .blackout-band {
+    position: absolute; left: 0; width: 1080px;
+    background: rgba(2, 4, 10, 0.72);
+    opacity: 0;
+  }
+  #band1 { top: 0; height: 520px; }
+  #band2 { top: 520px; height: 420px; }
+  #band3 { top: 1360px; height: 560px; }
+  svg.lights {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+  }
+</style>
+</head>
+<body>
+  <div class="night-grade" data-shot="SC06_SH19" data-note="Hide T14/near.png (dusk birds) when compositing SH19"></div>
+  <div class="blackout-band" id="band1"></div>
+  <div class="blackout-band" id="band2"></div>
+  <div class="blackout-band" id="band3"></div>
+  <!-- Endless red taillight gridlock along diagonal bridge/road + tiny phone screen dots inside cars -->
+  <svg class="lights" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="8" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <!-- Red taillights along diagonal expressway/bridge path (aligned with T14 y:840..1360) -->
+    <g id="taillights" filter="url(#glowRed)" fill="#ef4444" opacity="0.92">
+      <ellipse cx="90" cy="870" rx="14" ry="5"/><ellipse cx="155" cy="902" rx="14" ry="5"/>
+      <ellipse cx="220" cy="935" rx="15" ry="5"/><ellipse cx="290" cy="970" rx="15" ry="5"/>
+      <ellipse cx="360" cy="1005" rx="16" ry="6"/><ellipse cx="430" cy="1040" rx="16" ry="6"/>
+      <ellipse cx="505" cy="1078" rx="17" ry="6"/><ellipse cx="580" cy="1115" rx="17" ry="6"/>
+      <ellipse cx="660" cy="1155" rx="18" ry="6"/><ellipse cx="740" cy="1195" rx="18" ry="6"/>
+      <ellipse cx="820" cy="1235" rx="19" ry="7"/><ellipse cx="905" cy="1278" rx="19" ry="7"/>
+      <ellipse cx="990" cy="1320" rx="20" ry="7"/>
+      <!-- Second parallel lane -->
+      <ellipse cx="60" cy="940" rx="13" ry="5"/><ellipse cx="135" cy="978" rx="13" ry="5"/>
+      <ellipse cx="215" cy="1018" rx="14" ry="5"/><ellipse cx="295" cy="1058" rx="14" ry="5"/>
+      <ellipse cx="380" cy="1100" rx="15" ry="5"/><ellipse cx="465" cy="1142" rx="15" ry="6"/>
+      <ellipse cx="550" cy="1184" rx="16" ry="6"/><ellipse cx="635" cy="1226" rx="16" ry="6"/>
+      <ellipse cx="725" cy="1272" rx="17" ry="6"/><ellipse cx="815" cy="1318" rx="17" ry="6"/>
+      <ellipse cx="910" cy="1364" rx="18" ry="7"/>
+    </g>
+    <!-- Tiny cool-white/cyan phone screens glowing inside stopped cars (5.5-8s beat) -->
+    <g id="phoneDots" fill="#bae6fd" opacity="0.0">
+      <circle cx="170" cy="895" r="4"/><circle cx="240" cy="930" r="4"/>
+      <circle cx="315" cy="968" r="4.5"/><circle cx="395" cy="1008" r="4.5"/>
+      <circle cx="475" cy="1048" r="5"/><circle cx="555" cy="1090" r="5"/>
+      <circle cx="640" cy="1132" r="5"/><circle cx="725" cy="1174" r="5"/>
+      <circle cx="805" cy="1215" r="5.5"/><circle cx="890" cy="1258" r="5.5"/>
+      <circle cx="235" cy="1012" r="4"/><circle cx="395" cy="1092" r="4.5"/>
+      <circle cx="565" cy="1178" r="5"/><circle cx="740" cy="1265" r="5"/>
+    </g>
+  </svg>
+<script>
+  // Deterministic progress API for 03 renderer: t in [0, 1] (0..0.375 blackout steps, 0.68..1.0 phone dots)
+  window.setProgress = function(t) {
+    const c = Math.max(0, Math.min(1, Number(t) || 0));
+    document.getElementById('band1').style.opacity = c >= 0.12 ? 1 : 0;
+    document.getElementById('band2').style.opacity = c >= 0.25 ? 1 : 0;
+    document.getElementById('band3').style.opacity = c >= 0.36 ? 1 : 0;
+    const pd = c < 0.65 ? 0 : Math.min(1, (c - 0.65) / 0.25);
+    document.getElementById('phoneDots').setAttribute('opacity', pd.toFixed(3));
+  };
+  window.setProgress(1);
+</script>
+</body>
+</html>
