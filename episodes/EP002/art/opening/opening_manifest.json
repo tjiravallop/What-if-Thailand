@@ -1,0 +1,55 @@
+{
+  "episode": "EP002",
+  "shot_id": "SC01_SH01",
+  "replaces": "T19 (code-assembled vehicle composite rejected)",
+  "base_commit": "be2ee04",
+  "branch": "wit/ep002/opening-art",
+  "status": "pending_owner_selection",
+  "master_plate_size": [
+    1600,
+    1920
+  ],
+  "center_crop_1080x1920": {
+    "x_min": 260,
+    "x_max": 1340,
+    "y_min": 0,
+    "y_max": 1920
+  },
+  "opening_typography_safe_zone_in_1600": {
+    "x_min": 380,
+    "x_max": 1220,
+    "y_min": 288,
+    "y_max": 660
+  },
+  "vanishing_point_in_1600": [
+    800,
+    940
+  ],
+  "camera_recommendation_03": {
+    "motion": "Slow Push-in (scale 1.00 -> 1.12 over 0-4s toward vp [800, 940])",
+    "brake_light_overlay": "episodes/EP002/art/opening/brake_light_glow_overlay.svg",
+    "overlay_blend": "screen, gentle 0.35-0.55 opacity breathing (0.4Hz, strictly <3Hz)"
+  },
+  "options": [
+    {
+      "id": "OPTION_A",
+      "file": "episodes/EP002/art/opening/opening_opt_a_1600x1920.png",
+      "title": "Classic Skyline Dusk (Photo 1 + Photo 3)",
+      "strengths": "Widest clean sky headroom for Opening Typography; strong Bangkok CBD skyline (Photo 1) + horizontal BTS viaduct; crisp F3 ink linework."
+    },
+    {
+      "id": "OPTION_B",
+      "file": "episodes/EP002/art/opening/opening_opt_b_1600x1920.png",
+      "title": "Dramatic Twilight & Brake Glow (Photo 3 + Photo 5)",
+      "strengths": "Highest contrast for bright white/gold Opening Typography against deep twilight sky; glowing red brake-light sea on left vs headlights on right; includes tuk-tuk + curved BTS viaduct matching T19."
+    },
+    {
+      "id": "OPTION_C",
+      "file": "episodes/EP002/art/opening/opening_opt_c_1600x1920.png",
+      "title": "Golden Clouds & T19 Continuity (Photo 1 + Photo 3)",
+      "strengths": "Closest sky palette continuity to T19 and Sky_BKK_RainyDusk_1751; vibrant sunset clouds, Thai cream-red & orange buses, curved BTS viaduct."
+    }
+  ],
+  "review_contact_sheet": "episodes/EP002/art/opening/opening_options_review.jpg",
+  "prompt_and_workflow_doc": "episodes/EP002/art/opening/OPENING_ART_BRIEF_AND_WORKFLOW.md"
+}
