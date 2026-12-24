@@ -458,7 +458,6 @@ def stage_voice_wavs(ep, voice_src_dir: Path):
 
 
 def cmd_render(args):
-    from sound import assemble
     from qc_checks import run_all_qc, print_report
 
     ep, total, srt_text, timeline = load_locked_episode()
@@ -539,6 +538,8 @@ def cmd_render(args):
         return
 
     # 2. Mix real voices + locked censor beep (2433..2441) + reusable SFX + -14 LUFS loudnorm via sound.py
+    from sound import assemble
+
     def _local(name):
         p = (MOTION_DIR / name).resolve()
         if not (p.is_relative_to(MOTION_DIR) and p.is_file()):
