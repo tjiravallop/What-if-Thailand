@@ -595,26 +595,31 @@
     ctx.drawImage(im, -20 + panX, 680, 640, 746);
   }
 
-  // Reusable F3 SIGNAL STUDIO Opening Title Sequence (NO blue box / NO card / NO dashboard — pure Title Sequence typography!)
-  // Continuity verified vs EP001 v1.4: outbreak doors open 17:50 น. -> EP002 opens 17:55 น. = "5 นาทีหลังเกิดเหตุ"
-  // Drop-in reusable for EP003+: change only the 5 copy strings below!
+  // Reusable F3 SIGNAL STUDIO Opening Title Sequence — Audio-Synced to SC01_SH02 R02 (6.75s / 162f voice inside 171f shot!)
+  // Continuity verified vs EP001 v1.4 (17:50 -> 17:55 = 5 นาทีหลังเกิดเหตุ). Supports real waveform cues via window.__SH02_R02_CUES!
   const OPENING_IDENTITY = {
     signature: 'ถ้าหากว่า…',
-    premise: 'ซอมบี้มีจริงในประเทศไทย',
+    impactWord: 'ซอมบี้',
+    premiseRest: 'มีจริงในประเทศไทย',
     elapsed: '5 นาทีหลังเกิดเหตุ',
     locationTime: 'กรุงเทพฯ • 17:55 น.',
+    stationTag: 'สถานีพร้อมพงษ์ • 17:55 น.',
     disclaimer: 'เหตุการณ์สมมติ',
-    // Global 24fps windows across SH01 (0..132) -> SH02 (133..303):
-    // 0..71f (0.00s..3.00s): 100% clean Hook (pure Option B Bangkok gridlock, ZERO text overlay)
-    // Stage 1 (72..132f = 3.00s..5.54s on SH01): "ถ้าหากว่า…" + "ซอมบี้มีจริงในประเทศไทย" + "เหตุการณ์สมมติ"
-    // Stage 2 (133..202f = 5.54s..8.42s on SH02): "5 นาทีหลังเกิดเหตุ" + "กรุงเทพฯ • 17:55 น." + "เหตุการณ์สมมติ" (replaces duplicate SH02 badge!)
-    stage1Start: 72,
-    stage1OutStart: 121,
-    stage1End: 133,
-    stage2Start: 135,
-    stage2OutStart: 188,
-    stage2End: 202,
+    // Default calibrated local frame beats inside SC01_SH02 (0..170f @ 24fps); overridden on VM by waveform pause detector!
+    cues: {
+      fWhatIf: 0,     // "ถ้าหากว่า…" (0.00s) — intriguing opening beat
+      fZombie: 22,    // "ซอมบี้" (0.92s) — visual impact accent + micro punch-zoom
+      fThailand: 40,  // "มีจริงในประเทศไทย" (1.67s) — completes premise over station
+      fFiveMin: 74,   // "แค่ห้านาที" (3.08s) — bold time graphic transition
+      fSurge: 96,     // "คนก็ทะลักออกจาก" (4.00s) — crowd surge + 05A head whip
+      fStation: 130,  // "สถานีพร้อมพงษ์แล้วครับ" (5.42s) — clear station location focus
+      fEnd: 164,      // graceful clean fade out before SH03 cut at f=171
+    },
   };
+
+  function getSh02Cues() {
+    return Object.assign({}, OPENING_IDENTITY.cues, window.__SH02_R02_CUES || {});
+  }
 
   function easeOutCubic(t) {
     const c = clamp(t);
@@ -632,14 +637,14 @@
     ctx.font = font;
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
-    ctx.shadowColor = 'rgba(4, 7, 16, 0.92)';
+    ctx.shadowColor = opts.shadowColor || 'rgba(4, 7, 16, 0.94)';
     ctx.shadowBlur = opts.shadowBlur ?? 22;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = opts.shadowY ?? 5;
     if (opts.strokeWidth) {
       ctx.lineJoin = 'round';
       ctx.lineWidth = opts.strokeWidth;
-      ctx.strokeStyle = 'rgba(6, 10, 22, 0.72)';
+      ctx.strokeStyle = 'rgba(6, 10, 22, 0.78)';
       ctx.strokeText(text, x, y);
     }
     ctx.fillStyle = fill;
@@ -647,126 +652,145 @@
     ctx.restore();
   }
 
-  function drawOpeningIdentity(globalF, cfg = OPENING_IDENTITY) {
-    if (globalF < cfg.stage1Start || globalF >= cfg.stage2End) return;
+  // Audio-synced 2-stage box-free Opening Title Sequence running across SC01_SH02 (localF 0..170)
+  function drawOpeningIdentitySH02(localF, cfg = OPENING_IDENTITY) {
+    const c = getSh02Cues();
+    if (localF < c.fWhatIf || localF >= c.fEnd) return;
 
     const THAI_FONT = '"Noto Sans Thai", "Loma", sans-serif';
-    // Facebook Reels Safe Area: left x=124 (clears T25 orange pillar cleanly!), right <= 900 (>=180px clear on right), top y >= 285, bottom <= 565
+    // Facebook Reels Safe Area: left x=124 (clears T25 orange pillar cleanly!), right <= 900, top y >= 285, bottom <= 550 (above EXIT sign!)
     const tx = 124;
 
-    // Determine Stage 1 (SH01 3.0s..5.54s) vs Stage 2 (SH02 5.54s..8.42s) — never dumps all 5 lines at once!
-    const inStage1 = globalF >= cfg.stage1Start && globalF < cfg.stage1End;
-    const inStage2 = globalF >= cfg.stage2Start && globalF < cfg.stage2End;
+    const inStage1 = localF < c.fFiveMin + 4;
+    const inStage2 = localF >= c.fFiveMin - 2;
 
-    let stageAlpha = 0;
-    if (inStage1) {
-      const aIn = easeOutCubic(seg(globalF, cfg.stage1Start, cfg.stage1Start + 10));
-      const aOut = 1 - easeInOutQuad(seg(globalF, cfg.stage1OutStart, cfg.stage1End));
-      stageAlpha = aIn * aOut;
-    } else if (inStage2) {
-      const aIn = easeOutCubic(seg(globalF, cfg.stage2Start, cfg.stage2Start + 10));
-      const aOut = 1 - easeInOutQuad(seg(globalF, cfg.stage2OutStart, cfg.stage2End));
-      stageAlpha = aIn * aOut;
-    }
-    if (stageAlpha <= 0.01) return;
+    const s1In  = easeOutCubic(seg(localF, c.fWhatIf, c.fWhatIf + 8));
+    const s1Out = easeInOutQuad(seg(localF, c.fFiveMin - 8, c.fFiveMin + 2));
+    const s2In  = easeOutCubic(seg(localF, c.fFiveMin - 2, c.fFiveMin + 8));
+    const s2Out = easeInOutQuad(seg(localF, c.fEnd - 12, c.fEnd));
+    const vigAlpha = Math.max(s1In * (1 - s1Out), s2In * (1 - s2Out));
+    if (vigAlpha <= 0.01) return;
 
-    // Seamless borderless top atmospheric gradient ONLY (ZERO blue card, ZERO borders — live scene breathes right through!)
+    // Seamless borderless top atmospheric gradient ONLY (ZERO blue box, ZERO card!)
     ctx.save();
-    const vig = ctx.createLinearGradient(0, 0, 0, 740);
-    vig.addColorStop(0.0, `rgba(5, 9, 20, ${0.46 * stageAlpha})`);
-    vig.addColorStop(0.32, `rgba(5, 9, 20, ${0.68 * stageAlpha})`);
-    vig.addColorStop(0.68, `rgba(5, 9, 20, ${0.42 * stageAlpha})`);
+    const vig = ctx.createLinearGradient(0, 0, 0, 700);
+    vig.addColorStop(0.0, `rgba(5, 9, 20, ${0.50 * vigAlpha})`);
+    vig.addColorStop(0.35, `rgba(5, 9, 20, ${0.70 * vigAlpha})`);
+    vig.addColorStop(0.70, `rgba(5, 9, 20, ${0.38 * vigAlpha})`);
     vig.addColorStop(1.0, 'rgba(5, 9, 20, 0)');
     ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, W, 740);
+    ctx.fillRect(0, 0, W, 700);
     ctx.restore();
 
+    // STAGE 1: "ถ้าหากว่า…" (fWhatIf) -> IMPACT "ซอมบี้" (fZombie) -> "มีจริงในประเทศไทย" (fThailand)
     if (inStage1) {
-      // STAGE 1 (SH01 — ~3.0s..5.5s): "ถ้าหากว่า…" + "ซอมบี้มีจริงในประเทศไทย" + "เหตุการณ์สมมติ"
-      const rIn = easeOutCubic(seg(globalF, cfg.stage1Start, cfg.stage1Start + 9));
-      const l1  = easeOutCubic(seg(globalF, cfg.stage1Start + 2, cfg.stage1Start + 13));
-      const l2  = easeOutCubic(seg(globalF, cfg.stage1Start + 9, cfg.stage1Start + 21));
-      const l3  = easeOutCubic(seg(globalF, cfg.stage1Start + 16, cfg.stage1Start + 26));
-      const out = easeInOutQuad(seg(globalF, cfg.stage1OutStart, cfg.stage1End));
-      const fadeOut = 1 - out;
-      const liftOut = -14 * out;
+      const fadeOut = 1 - s1Out;
+      const liftOut = -14 * s1Out;
+      const lSig   = easeOutCubic(seg(localF, c.fWhatIf, c.fWhatIf + 10));
+      const lZom   = easeOutCubic(seg(localF, c.fZombie, c.fZombie + 7));
+      const zomPop = 1 + 0.09 * Math.sin(clamp(seg(localF, c.fZombie, c.fZombie + 10)) * Math.PI);
+      const lRest  = easeOutCubic(seg(localF, c.fThailand, c.fThailand + 10));
+      const lDisc  = easeOutCubic(seg(localF, c.fThailand + 4, c.fThailand + 14));
 
-      // Subtle warm Amber typographic accent rule (NO box!)
+      // Warm Amber typographic accent rule (NO box!)
       ctx.save();
-      ctx.globalAlpha = rIn * fadeOut;
+      ctx.globalAlpha = lSig * fadeOut;
       ctx.fillStyle = '#f59e0b';
       ctx.shadowColor = 'rgba(245, 158, 11, 0.55)';
       ctx.shadowBlur = 12;
       ctx.beginPath();
-      ctx.roundRect(tx, 312 + liftOut, 76 * rIn, 5, 2.5);
+      ctx.roundRect(tx, 308 + liftOut, 76 * lSig, 5, 2.5);
       ctx.fill();
       ctx.restore();
 
-      // Line 1: "ถ้าหากว่า…" (Signature Amber)
-      if (l1 > 0.01) {
+      // Beat 1: "ถ้าหากว่า…" (intriguing Amber signature)
+      if (lSig > 0.01) {
         ctx.save();
-        ctx.globalAlpha = l1 * fadeOut;
-        drawTitleLine(cfg.signature, tx, 386 + (1 - l1) * 18 + liftOut, `900 58px ${THAI_FONT}`, '#fbbf24', { strokeWidth: 4.5, shadowBlur: 24 });
+        ctx.globalAlpha = lSig * fadeOut;
+        drawTitleLine(cfg.signature, tx, 380 + (1 - lSig) * 16 + liftOut, `900 56px ${THAI_FONT}`, '#fbbf24', { strokeWidth: 4.5, shadowBlur: 24 });
         ctx.restore();
       }
 
-      // Line 2: "ซอมบี้มีจริงในประเทศไทย" (Crisp Luminous White)
-      if (l2 > 0.01) {
+      // Beat 2: "ซอมบี้" (Visual Impact pop + warm amber glow) + Beat 3: "มีจริงในประเทศไทย"
+      if (lZom > 0.01) {
+        const yLine2 = 452 + liftOut;
         ctx.save();
-        ctx.globalAlpha = l2 * fadeOut;
-        drawTitleLine(cfg.premise, tx, 456 + (1 - l2) * 20 + liftOut, `900 54px ${THAI_FONT}`, '#ffffff', { strokeWidth: 5, shadowBlur: 26 });
+        ctx.font = `900 56px ${THAI_FONT}`;
+        const zomW = ctx.measureText(cfg.impactWord).width;
+        // Impact word "ซอมบี้" with subtle punch-scale right on speech beat!
+        ctx.globalAlpha = lZom * fadeOut;
+        ctx.translate(tx, yLine2);
+        ctx.scale(zomPop, zomPop);
+        drawTitleLine(cfg.impactWord, 0, (1 - lZom) * 14, `900 56px ${THAI_FONT}`, '#ffffff', {
+          strokeWidth: 5.5,
+          shadowColor: 'rgba(245, 158, 11, 0.72)',
+          shadowBlur: 28,
+        });
         ctx.restore();
+
+        // Beat 3: "มีจริงในประเทศไทย" seamlessly completing the line right on voice!
+        if (lRest > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = lRest * fadeOut;
+          drawTitleLine(cfg.premiseRest, tx + zomW + 2, yLine2 + (1 - lRest) * 14, `900 52px ${THAI_FONT}`, '#f8fafc', { strokeWidth: 5, shadowBlur: 24 });
+          ctx.restore();
+        }
       }
 
-      // Calm editorial disclaimer: "เหตุการณ์สมมติ" (clean, NO box, NO breaking news!)
-      if (l3 > 0.01) {
+      if (lDisc > 0.01) {
         ctx.save();
-        ctx.globalAlpha = l3 * fadeOut * 0.90;
-        drawTitleLine(cfg.disclaimer, tx, 504 + (1 - l3) * 10 + liftOut, `700 24px ${THAI_FONT}`, '#e2e8f0', { strokeWidth: 3, shadowBlur: 14, shadowY: 3 });
+        ctx.globalAlpha = lDisc * fadeOut * 0.90;
+        drawTitleLine(cfg.disclaimer, tx, 498 + (1 - lDisc) * 8 + liftOut, `700 24px ${THAI_FONT}`, '#e2e8f0', { strokeWidth: 3, shadowBlur: 14, shadowY: 3 });
         ctx.restore();
       }
-    } else if (inStage2) {
-      // STAGE 2 (SH02 — ~5.6s..8.4s): "5 นาทีหลังเกิดเหตุ" + "กรุงเทพฯ • 17:55 น." + "เหตุการณ์สมมติ"
-      const rIn = easeOutCubic(seg(globalF, cfg.stage2Start, cfg.stage2Start + 9));
-      const l1  = easeOutCubic(seg(globalF, cfg.stage2Start + 2, cfg.stage2Start + 13));
-      const l2  = easeOutCubic(seg(globalF, cfg.stage2Start + 8, cfg.stage2Start + 20));
-      const l3  = easeOutCubic(seg(globalF, cfg.stage2Start + 14, cfg.stage2Start + 24));
-      const out = easeInOutQuad(seg(globalF, cfg.stage2OutStart, cfg.stage2End));
-      const fadeOut = 1 - out;
-      const liftOut = -14 * out;
+    }
 
-      // Subtle warm Amber accent rule (same visual language as Stage 1)
+    // STAGE 2: "5 นาทีหลังเกิดเหตุ" (fFiveMin — "แค่ห้านาที") + "กรุงเทพฯ • 17:55 น." -> "สถานีพร้อมพงษ์ • 17:55 น." (fStation)
+    if (inStage2) {
+      const fadeOut = 1 - s2Out;
+      const liftOut = -14 * s2Out;
+      const l5   = easeOutCubic(seg(localF, c.fFiveMin, c.fFiveMin + 9));
+      const pop5 = 1 + 0.07 * Math.sin(clamp(seg(localF, c.fFiveMin, c.fFiveMin + 10)) * Math.PI);
+      const lLoc = easeOutCubic(seg(localF, c.fFiveMin + 6, c.fFiveMin + 16));
+      const toStation = easeInOutQuad(seg(localF, c.fStation - 2, c.fStation + 8));
+
       ctx.save();
-      ctx.globalAlpha = rIn * fadeOut;
+      ctx.globalAlpha = l5 * fadeOut;
       ctx.fillStyle = '#f59e0b';
       ctx.shadowColor = 'rgba(245, 158, 11, 0.55)';
       ctx.shadowBlur = 12;
       ctx.beginPath();
-      ctx.roundRect(tx, 312 + liftOut, 64 * rIn, 5, 2.5);
+      ctx.roundRect(tx, 308 + liftOut, 68 * l5, 5, 2.5);
       ctx.fill();
       ctx.restore();
 
-      // Line 1: "5 นาทีหลังเกิดเหตุ" (Warm Amber — matches narrator "ห้านาทีก่อน...")
-      if (l1 > 0.01) {
+      // Beat 4: "5 นาทีหลังเกิดเหตุ" (Amber number pop on "แค่ห้านาที"!)
+      if (l5 > 0.01) {
         ctx.save();
-        ctx.globalAlpha = l1 * fadeOut;
-        drawTitleLine(cfg.elapsed, tx, 382 + (1 - l1) * 16 + liftOut, `900 50px ${THAI_FONT}`, '#fbbf24', { strokeWidth: 4.5, shadowBlur: 22 });
+        ctx.globalAlpha = l5 * fadeOut;
+        ctx.translate(tx, 382 + liftOut);
+        ctx.scale(pop5, pop5);
+        drawTitleLine(cfg.elapsed, 0, (1 - l5) * 14, `900 52px ${THAI_FONT}`, '#fbbf24', { strokeWidth: 4.5, shadowBlur: 24 });
         ctx.restore();
       }
 
-      // Line 2: "กรุงเทพฯ • 17:55 น." (Crisp Luminous White — replaces duplicate SH02 time badge!)
-      if (l2 > 0.01) {
+      // Location + Clock: smoothly transitions from "กรุงเทพฯ • 17:55 น." to "สถานีพร้อมพงษ์ • 17:55 น." right on "สถานีพร้อมพงษ์"!
+      if (lLoc > 0.01) {
+        if (toStation < 0.99) {
+          ctx.save();
+          ctx.globalAlpha = lLoc * (1 - toStation) * fadeOut;
+          drawTitleLine(cfg.locationTime, tx, 450 + (1 - lLoc) * 14 + liftOut, `900 52px ${THAI_FONT}`, '#ffffff', { strokeWidth: 5, shadowBlur: 24 });
+          ctx.restore();
+        }
+        if (toStation > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = lLoc * toStation * fadeOut;
+          drawTitleLine(cfg.stationTag, tx, 450 + (1 - toStation) * 10 + liftOut, `900 50px ${THAI_FONT}`, '#ffffff', { strokeWidth: 5, shadowBlur: 24 });
+          ctx.restore();
+        }
         ctx.save();
-        ctx.globalAlpha = l2 * fadeOut;
-        drawTitleLine(cfg.locationTime, tx, 450 + (1 - l2) * 18 + liftOut, `900 54px ${THAI_FONT}`, '#ffffff', { strokeWidth: 5, shadowBlur: 24 });
-        ctx.restore();
-      }
-
-      // Calm editorial disclaimer: "เหตุการณ์สมมติ"
-      if (l3 > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = l3 * fadeOut * 0.90;
-        drawTitleLine(cfg.disclaimer, tx, 498 + (1 - l3) * 10 + liftOut, `700 24px ${THAI_FONT}`, '#e2e8f0', { strokeWidth: 3, shadowBlur: 14, shadowY: 3 });
+        ctx.globalAlpha = lLoc * fadeOut * 0.90;
+        drawTitleLine(cfg.disclaimer, tx, 496 + (1 - lLoc) * 8 + liftOut, `700 24px ${THAI_FONT}`, '#e2e8f0', { strokeWidth: 3, shadowBlur: 14, shadowY: 3 });
         ctx.restore();
       }
     }
@@ -787,13 +811,12 @@
 
     switch (shotId) {
       case 'SC01_SH01': {
-        // R02 OPENING REDESIGN: 02 Art Option B (Dramatic Twilight & Red Brake-Light Gridlock, ZERO stacked cars / ZERO bridge pole!)
-        // Slow cinematic push-in toward vanishing point (540, 940) per 02 Art manifest + smooth 0.4Hz breathing brake-light glow (<3Hz)
-        const z = f < 96 ? sLerp(1.0, 1.12, seg(f, 0, 96)) : sLerp(1.12, 1.16, seg(f, 96, totalFrames - 1));
-        const pan = sLerp(-18, 12, u);
+        // R02 OPENING: 02 Art Option B pure Hook (0..5.54s) — slow cinematic push-in toward VP (540,940) + 0.4Hz breathing red brake-light sea!
+        // Punchline zoom accelerates subtly at f=62 ("กรุงเทพฯ ใช้แค่หกโมงเย็นวันศุกร์") to propel cleanly into SH02 ("ถ้าหากว่า…")!
+        const z = f < 62 ? sLerp(1.0, 1.08, seg(f, 0, 62)) : sLerp(1.08, 1.18, seg(f, 62, totalFrames - 1));
+        const pan = sLerp(-20, 14, u);
         const cam = beginCamera(z, 540, 940);
         drawPlate(OPENING_HERO_B, pan);
-        // Subtle 0.4Hz breathing red brake-light sea overlay (screen blend, 0.35..0.55 opacity)
         const glowAlpha = 0.45 + 0.10 * Math.sin((f / 24) * 0.4 * Math.PI * 2);
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
@@ -801,33 +824,47 @@
         ctx.restore();
         ctx.restore();
         applyGrade('street_rush_hour', 0.18);
-        // Box-free Stage 1 Title Sequence enters at 3.00s (globalF=72..132) — 0..3s stays 100% pure Hook!
-        drawOpeningIdentity(f);
         break;
       }
 
       case 'SC01_SH02': {
-        // R02: T25 BTS platform — adults 75-90% of screen-door height at platform depth, staggered cleanly so ZERO merging!
-        const z = f < 95 ? sLerp(1.0, 1.04, seg(f, 0, 95)) : sLerp(1.04, 1.12, seg(f, 95, totalFrames - 1));
-        const pan = f < 95 ? sLerp(-55, 20, seg(f, 0, 95)) : sLerp(20, 35, seg(f, 95, totalFrames - 1));
-        const cam = beginCamera(z, 460, 1280);
+        // R02 AUDIO-SYNCED OPENING (T25 BTS Phrom Phong, 171f):
+        // Synced directly to SC01_SH02_R02_review.wav 6 beats:
+        // fWhatIf ("ถ้าหากว่า…") -> fZombie ("ซอมบี้" impact punch-zoom) -> fThailand -> fFiveMin ("แค่ห้านาที") -> fSurge ("คนก็ทะลัก" crowd burst + 05A whip) -> fStation ("สถานีพร้อมพงษ์")
+        const c = getSh02Cues();
+        const impactZ = 0.045 * easeOutCubic(seg(f, c.fZombie, c.fZombie + 10));
+        const surgeZ  = 0.085 * easeInOutQuad(seg(f, c.fSurge - 4, totalFrames - 1));
+        const z = 1.0 + impactZ + surgeZ;
+        const pan = f < c.fSurge
+          ? sLerp(-45, 5, seg(f, 0, c.fSurge))
+          : sLerp(5, 42, seg(f, c.fSurge, totalFrames - 1));
+        const fx = f < c.fStation ? 460 : sLerp(460, 520, seg(f, c.fStation, totalFrames - 1));
+        const cam = beginCamera(z, fx, 1240);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T25/far.png', pan * 0.4);
         drawProp('creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_exit_1_left.png', 520 + pan * 0.55, 620, 340, null, { anchorX: 0.5, anchorY: 0.5 });
         drawGroundShadow(865 + pan * 0.7, 1540, 80, 14, 0.34);
         drawProp('creative/environments/handoff/props_library/Thai_Props_BTS/bts_info_pillar.png', 865 + pan * 0.7, 1545, 205, null);
-        // Rushing commuters staggered by depth & X-lane BEHIND T25/near.png pillar (never clumping on 05A!)
-        drawP9({ id: 'crowd_14A', pair: '14/14A', motion: 'f3.walkBrisk', face: 'worry', angle: 90, x: lerp(380, 960, u) + pan * 0.52, y: 1345, heightPx: 355, depthLayer: 'far' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: 'crowd_13A', pair: '13/13A', motion: 'f3.runPanic', face: 'fear', angle: 90, x: lerp(140, 840, u) + pan * 0.64, y: 1455, heightPx: 465, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: 'crowd_02A', pair: '02/02A', motion: 'flee', face: 'worry', angle: 90, x: lerp(-180, 560, u) + pan * 0.74, y: 1535, heightPx: 545, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        // Crowd surges explosively right on "คนก็ทะลัก" (fSurge) instead of drifting uniformly from f=0!
+        const earlyWalk = seg(f, c.fThailand, totalFrames - 1);
+        const surgeRun  = easeOutCubic(seg(f, c.fSurge - 6, totalFrames - 1));
+        const surgeFlee = easeOutCubic(seg(f, c.fSurge, totalFrames - 1));
+        drawP9({ id: 'crowd_14A', pair: '14/14A', motion: 'f3.walkBrisk', face: 'worry', angle: 90, x: lerp(340, 1020, earlyWalk) + pan * 0.52, y: 1345, heightPx: 355, depthLayer: 'far', f0: c.fThailand, f1: totalFrames }, f, totalFrames, cam, contacts, qa);
+        if (f >= c.fSurge - 10) {
+          drawP9({ id: 'crowd_13A', pair: '13/13A', motion: 'f3.runPanic', face: 'fear', angle: 90, x: lerp(-60, 960, surgeRun) + pan * 0.64, y: 1455, heightPx: 465, depthLayer: 'mid', f0: c.fSurge - 10, f1: totalFrames }, f, totalFrames, cam, contacts, qa);
+        }
+        if (f >= c.fSurge - 4) {
+          drawP9({ id: 'crowd_02A', pair: '02/02A', motion: 'flee', face: 'worry', angle: 90, x: lerp(-180, 740, surgeFlee) + pan * 0.74, y: 1535, heightPx: 545, depthLayer: 'mid', f0: c.fSurge - 4, f1: totalFrames }, f, totalFrames, cam, contacts, qa);
+        }
         // T25 foreground pillar OVER rushing crowd
         drawPlate('creative/environments/handoff/T25/near.png', pan * 1.0);
-        // 05/05A BTS officer cleanly separated at foreground-left beside pillar
-        drawP9({ id: '05A', pair: '05/05A', motion: f < 80 ? 'freeze' : 'whip', face: 'worry', angle: 45, x: 310 + pan * 0.9, y: 1625, heightPx: 645, depthLayer: 'hero', f0: f < 80 ? 0 : 80, f1: f < 80 ? 80 : totalFrames }, f, totalFrames, cam, contacts, qa);
+        // 05/05A BTS officer frozen during suspense -> whips around right on "คนก็ทะลัก" surge!
+        const whipF = Math.max(20, c.fSurge - 4);
+        drawP9({ id: '05A', pair: '05/05A', motion: f < whipF ? 'freeze' : 'whip', face: f < c.fZombie ? 'worry' : 'shock', angle: 45, x: 310 + pan * 0.9, y: 1625, heightPx: 645, depthLayer: 'hero', f0: f < whipF ? 0 : whipF, f1: f < whipF ? whipF : totalFrames }, f, totalFrames, cam, contacts, qa);
         ctx.restore();
         applyGrade('bts_platform_asok', 0.5);
-        // Seamless continuation of Opening Identity (globalF=133..198) -> settles into single compact F3 timestamp pill (NO duplicate time_badges.html!)
-        drawOpeningIdentity(133 + f);
+        // Box-free 6-beat Audio-Synced Opening Title Sequence (replaces duplicate time_badges.html!)
+        drawOpeningIdentitySH02(f);
         break;
       }
 
