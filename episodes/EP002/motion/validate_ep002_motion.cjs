@@ -51,12 +51,46 @@ for (let i = 0; i < blocking.shots.length; i++) {
   }
   totalDur += shot.est_dur_s;
 
+  // Verify all art manifest BG scene_json and sky_parallax paths exist
+  for (const bg of artShot?.bg_refs || []) {
+    if (bg.scene_json && !fs.existsSync(path.join(REPO_ROOT, bg.scene_json))) {
+      errors.push(`${shot.shot_id}: Missing BG scene_json ${bg.scene_json}`);
+    }
+    if (bg.sky_parallax && !fs.existsSync(path.join(REPO_ROOT, bg.sky_parallax))) {
+      errors.push(`${shot.shot_id}: Missing sky_parallax ${bg.sky_parallax}`);
+    }
+  }
+
   // Safeguard checks
   if (shot.shot_id === 'SC06_SH19' && shot.layer_rules?.show_near !== false) {
     errors.push('SC06_SH19 must hide T14/near.png (evening birds)');
   }
   if (['SC05_SH16', 'SC06_SH18'].includes(shot.shot_id) && !shot.layer_rules?.t34_near_rule) {
     errors.push(`${shot.shot_id} missing T34/near.png non-stretch rule`);
+  }
+  if (shot.shot_id === 'SC02_SH04') {
+    const a24 = (shot.actors || []).find(a => a.character_id === '24/24A');
+    const a01 = (shot.actors || []).find(a => a.character_id === '01/01A');
+    if (!a24 || a24.x_start < 120 || a24.x_start > 560) {
+      errors.push(`SC02_SH04: 24/24A + taxi must be on left road lane x:120..560 (got ${a24?.x_start})`);
+    }
+    if (!a01 || a01.x_start < 640 || a01.x_start > 820) {
+      errors.push(`SC02_SH04: 01/01A must be on right sidewalk x:640..820 (got ${a01?.x_start})`);
+    }
+  }
+  if (['SC05_SH15', 'SC05_SH16'].includes(shot.shot_id)) {
+    const t31Actors = (shot.actors || []).filter(a => a.bg_plate === 'T31');
+    if (t31Actors.some(a => a.character_id === '24/24A')) {
+      errors.push(`${shot.shot_id}: 24/24A MUST NOT be placed on T31 rear bench`);
+    }
+    const zActor = t31Actors.find(a => a.character_id === '05/Z05');
+    if (!zActor || zActor.char_height_px < 1200 || zActor.seat_y !== 1400 || zActor.x_start < 520 || zActor.x_start > 860) {
+      errors.push(`${shot.shot_id}: T31 Z silhouette must have standing_ref~1300px, seat_y=1400, x in 520..860`);
+    }
+    const d24 = (shot.actors || []).find(a => a.character_id === '24/24A' && a.bg_plate === 'T32');
+    if (!d24 || d24.char_height_px < 1050) {
+      errors.push(`${shot.shot_id}: 24/24A on T32 must have standing_ref~1100px`);
+    }
   }
 
   for (const actor of shot.actors || []) {

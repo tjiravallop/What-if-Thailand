@@ -1,9 +1,9 @@
 {
   "episode": "EP002",
-  "version": "motion-blocking-v1",
+  "version": "motion-blocking-v2",
   "owner": "03 มูฟ (MOVE)",
   "base_art_branch": "wit/ep002/art",
-  "base_art_commit": "555d21a",
+  "base_art_commit": "6de02c5",
   "base_work_commit": "3118926",
   "engine_compat": {
     "rig": "F3 Master Rig V5 + P9 8-angle (creative/pose_rig/p9/scenes/)",
@@ -20,6 +20,8 @@
     "no_gore_open_wound": true,
     "hide_t14_near_in_sh19": true,
     "do_not_stretch_t34_near": true,
+    "never_place_24A_on_T31_rear_bench": true,
+    "lock_sh04_left_road_right_sidewalk": true,
     "no_full_render_before_real_tts": true
   },
   "shot_count": 20,
@@ -201,13 +203,32 @@
       "bg_id": "T30",
       "layer_rules": {
         "show_near": false,
-        "taxi_prop": "episodes/EP002/art/props/taxi_green_yellow_clean.png (wheel_y=1560, height=360px)"
+        "taxi_prop": "episodes/EP002/art/props/taxi_green_yellow_clean.png (left road lane x:120..560, road_y=1560, height=360px)",
+        "side_lock": "taxi+24A on left_road_lane (x:120..560, road_y=1560); 01A on right_sidewalk (x:640..820, ground_y=1640)"
       },
       "camera_beats": [
-        { "t0": 0.0, "t1": 2.0, "move": "medium_two_shot", "note": "01A hails taxi on sidewalk" },
-        { "t0": 2.0, "t1": 4.0, "move": "cut_in_driver", "note": "24A deadpan then window snaps shut" }
+        { "t0": 0.0, "t1": 2.0, "move": "medium_two_shot", "note": "01A on right sidewalk hails taxi on left road lane" },
+        { "t0": 2.0, "t1": 4.0, "move": "cut_in_driver", "note": "24A deadpan inside taxi cabin then window snaps shut" }
       ],
       "actors": [
+        {
+          "character_id": "24/24A",
+          "role": "taxi_driver",
+          "motion_id": "drive",
+          "rig_action": "drive",
+          "expr": "neutral",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1560,
+          "char_height_px": 620,
+          "scale": 1.148,
+          "x_range": [120, 560],
+          "x_start": 340,
+          "x_end": 340,
+          "depth": "left_road_lane_inside_taxi",
+          "foot_lock": true,
+          "note": "Inside taxi on left road lane (x:120..560, road_y=1560), facing right toward 01A; window tint slides up at t=3.2-3.6s"
+        },
         {
           "character_id": "01/01A",
           "role": "fasai_hailing",
@@ -215,31 +236,16 @@
           "rig_action": "wave",
           "expr": "worry",
           "angle": 45,
-          "flip": false,
+          "flip": true,
           "ground_y": 1640,
           "char_height_px": 650,
           "scale": 1.204,
-          "x_start": 380,
-          "x_end": 380,
-          "depth": "foreground",
-          "foot_lock": true
-        },
-        {
-          "character_id": "24/24A",
-          "role": "taxi_driver",
-          "motion_id": "drive",
-          "rig_action": "drive",
-          "expr": "neutral",
-          "angle": 0,
-          "flip": false,
-          "ground_y": 1560,
-          "char_height_px": 620,
-          "scale": 1.148,
-          "x_start": 740,
-          "x_end": 740,
-          "depth": "inside_taxi_cabin",
+          "x_range": [640, 820],
+          "x_start": 730,
+          "x_end": 730,
+          "depth": "right_sidewalk",
           "foot_lock": true,
-          "note": "Upper body clipped inside taxi window; window tint slides up at t=3.2-3.6s"
+          "note": "Standing on right sidewalk (x:640..820, ground_y=1640), flip=true facing left toward taxi"
         }
       ]
     },
@@ -491,6 +497,7 @@
         {
           "character_id": "hero",
           "role": "hero_entering",
+          "bg_plate": "T44",
           "motion_id": "f3.walk",
           "rig_action": "walk",
           "expr": "worry",
@@ -513,6 +520,7 @@
         {
           "character_id": "19/19A",
           "role": "nurse_triage",
+          "bg_plate": "T37",
           "motion_id": "talk",
           "rig_action": "talk",
           "expr": "worry",
@@ -531,6 +539,7 @@
         {
           "character_id": "02/02A",
           "role": "waiting_patient_1",
+          "bg_plate": "T37",
           "motion_id": "sit",
           "rig_action": "sit",
           "expr": "worry",
@@ -644,37 +653,52 @@
       "est_start_s": 76.0,
       "est_end_s": 84.0,
       "est_dur_s": 8.0,
-      "bg_id": "T31",
+      "bg_id": "T32 <-> T31",
       "layer_rules": {
         "show_near": true,
-        "rim_backlight": "episodes/EP002/art/effects/taxi_rim_backlight.svg (below rear glass)",
+        "shot_reverse_shot": true,
+        "never_place_24A_on_T31_rear_bench": true,
+        "t32_driver_plate": {
+          "steering_wheel_box_plate1600": [975, 745, 1375, 1165],
+          "rearview_mirror_box_plate1600": [646, 416, 954, 514],
+          "rearview_mirror_box_1080": [386, 416, 694, 514]
+        },
+        "t31_ots_fallback_if_no_t32": "Pan T31 hard-left (plate x:0..1080) and place 24A as foreground OTS at x:0..320, standing_ref=1350px (scale=2.500)",
+        "rim_backlight": "episodes/EP002/art/effects/taxi_rim_backlight.svg (below T31 rear glass)",
         "overlay": "episodes/EP002/art/effects/time_badges.html (18:55 น.) + rain_overlay.svg"
       },
       "camera_beats": [
-        { "t0": 0.0, "t1": 3.0, "move": "interior_wide", "note": "24A idling at rain red light (18:55)" },
-        { "t0": 3.0, "t1": 5.5, "move": "cut_in_mirror", "note": "Rearview mirror with red rim backlight separating silhouette" },
-        { "t0": 5.5, "t1": 8.0, "move": "slow_push_in", "note": "Slow push-in tilted Z silhouette" }
+        { "t0": 0.0, "t1": 3.0, "bg": "T32", "move": "driver_front_T32", "note": "24A idling at rain red light on right-hand wheel (18:55)" },
+        { "t0": 3.0, "t1": 5.5, "bg": "T32", "move": "cut_in_rearview_mirror", "note": "Cut-in T32 rearview mirror (x:646..954, y:416..514 plate) showing Z silhouette + red rim backlight" },
+        { "t0": 5.5, "t1": 8.0, "bg": "T31", "move": "reverse_cut_T31_push_in", "note": "Reverse-cut to T31 rear bench: Z silhouette ALONE, slow push-in tilted head" }
       ],
       "actors": [
         {
           "character_id": "24/24A",
-          "role": "taxi_driver_night",
+          "role": "taxi_driver_night_T32",
+          "bg_plate": "T32",
           "motion_id": "drive",
           "rig_action": "drive",
           "expr": "neutral",
           "angle": 0,
           "flip": false,
-          "ground_y": 1440,
-          "char_height_px": 640,
-          "scale": 1.185,
-          "x_start": 440,
-          "x_end": 440,
-          "depth": "front_seat",
-          "foot_lock": true
+          "ground_y": 1460,
+          "head_y_range": [560, 760],
+          "char_height_px": 1100,
+          "scale": 2.037,
+          "x_plate1600_range": [1080, 1260],
+          "x_start": 910,
+          "x_end": 910,
+          "t0": 0.0,
+          "t1": 3.0,
+          "depth": "T32_front_right_driver_seat",
+          "foot_lock": true,
+          "note": "Right-hand drive in T32 (plate x:1080..1260 -> canvas x:820..1000, head y:560..760, standing_ref=1100px). NEVER place on T31 rear bench."
         },
         {
           "character_id": "05/Z05",
-          "role": "backseat_passenger_silhouette",
+          "role": "backseat_passenger_silhouette_T31",
+          "bg_plate": "T31",
           "motion_id": "twitch",
           "rig_action": "twitch",
           "render_mode": "F3Scenes.silhouette",
@@ -682,13 +706,21 @@
           "expr": "neutral",
           "angle": 0,
           "flip": false,
-          "ground_y": 1340,
-          "char_height_px": 560,
-          "scale": 1.037,
-          "x_start": 560,
-          "x_end": 560,
-          "depth": "backseat_behind_near",
-          "foot_lock": true
+          "ground_y": 1920,
+          "seat_y": 1400,
+          "clip_bottom_y": 1400,
+          "head_y_range": [620, 800],
+          "visible_upper_px": 760,
+          "char_height_px": 1300,
+          "scale": 2.407,
+          "x_range": [520, 860],
+          "x_start": 690,
+          "x_end": 690,
+          "t0": 5.5,
+          "t1": 8.0,
+          "depth": "T31_rear_bench_center_right_alone",
+          "foot_lock": true,
+          "note": "Z silhouette ALONE on T31 large rear bench (~710px backrest): standing_ref=1300px, visible upper ~760px, hip on seat_y=1400, head touching headrest y:620..800, x:520..860. Also reflected inside T32 mirror at t=3.0-5.5s."
         }
       ]
     },
@@ -698,21 +730,29 @@
       "est_start_s": 84.0,
       "est_end_s": 92.0,
       "est_dur_s": 8.0,
-      "bg_id": "T31 -> T34",
+      "bg_id": "T31 -> T32 -> T34",
       "layer_rules": {
         "show_near": true,
+        "shot_reverse_shot": true,
+        "never_place_24A_on_T31_rear_bench": true,
+        "t32_driver_plate": {
+          "steering_wheel_box_plate1600": [975, 745, 1375, 1165],
+          "rearview_mirror_box_plate1600": [646, 416, 954, 514]
+        },
+        "t31_ots_fallback_if_no_t32": "Pan T31 hard-left (plate x:0..1080) and place 24A as foreground OTS at x:0..320, standing_ref=1350px (scale=2.500)",
         "t34_near_rule": "DO NOT STRETCH T34/near.png (824x960 shutter prop at x:240..880, y:680..1760)",
-        "rim_backlight": "episodes/EP002/art/effects/taxi_rim_backlight.svg"
+        "rim_backlight": "episodes/EP002/art/effects/taxi_rim_backlight.svg (below T31 rear glass)"
       },
       "camera_beats": [
-        { "t0": 0.0, "t1": 2.5, "move": "mirror_flash", "note": "Red light rim flash + faint white eyes snap toward mirror (0.5s)" },
-        { "t0": 2.5, "t1": 5.5, "move": "cut_in_24A", "note": "24A recoiling on [ติ๊ด!]" },
-        { "t0": 5.5, "t1": 8.0, "move": "exterior_T34", "note": "Taxi door bursts open, 24A bolts out" }
+        { "t0": 0.0, "t1": 2.5, "bg": "T31", "move": "rear_bench_flash_eyes", "note": "Red light rim flash + faint white eyes snap toward mirror on T31 rear bench (0.5s)" },
+        { "t0": 2.5, "t1": 5.5, "bg": "T32", "move": "cut_in_24A_T32", "note": "Reverse-cut to T32: 24A recoiling at steering wheel on [ติ๊ด!]" },
+        { "t0": 5.5, "t1": 8.0, "bg": "T34", "move": "exterior_T34", "note": "Exterior T34: taxi door bursts open, 24A bolts out" }
       ],
       "actors": [
         {
           "character_id": "05/Z05",
-          "role": "backseat_silhouette_eyes",
+          "role": "backseat_silhouette_eyes_T31",
+          "bg_plate": "T31",
           "motion_id": "alert",
           "rig_action": "alert",
           "render_mode": "F3Scenes.silhouette",
@@ -720,34 +760,63 @@
           "expr": "neutral",
           "angle": 0,
           "flip": false,
-          "ground_y": 1340,
-          "char_height_px": 560,
-          "scale": 1.037,
-          "x_start": 560,
-          "x_end": 560,
+          "ground_y": 1920,
+          "seat_y": 1400,
+          "clip_bottom_y": 1400,
+          "head_y_range": [620, 800],
+          "visible_upper_px": 760,
+          "char_height_px": 1300,
+          "scale": 2.407,
+          "x_range": [520, 860],
+          "x_start": 690,
+          "x_end": 690,
           "t0": 0.0,
           "t1": 2.5,
-          "depth": "backseat_behind_near",
-          "foot_lock": true
+          "depth": "T31_rear_bench_center_right_alone",
+          "foot_lock": true,
+          "note": "Z silhouette ALONE on T31 rear bench (standing_ref=1300px, seat_y=1400, head y:620..800, x:520..860); white eyes visible 0.5s"
         },
         {
           "character_id": "24/24A",
-          "role": "taxi_driver_escape",
+          "role": "taxi_driver_recoil_T32",
+          "bg_plate": "T32",
           "motion_id": "flinch",
           "rig_action": "flinch",
-          "transition_to": { "at_s": 5.5, "motion_id": "flee", "expr": "shock", "angle": 90, "ground_y": 1700, "scale": 1.241 },
           "expr": "shock",
           "angle": 0,
           "flip": false,
-          "ground_y": 1440,
-          "char_height_px": 640,
-          "scale": 1.185,
+          "ground_y": 1460,
+          "head_y_range": [560, 760],
+          "char_height_px": 1100,
+          "scale": 2.037,
+          "x_plate1600_range": [1080, 1260],
+          "x_start": 910,
+          "x_end": 910,
+          "t0": 2.5,
+          "t1": 5.5,
+          "depth": "T32_front_right_driver_seat",
+          "foot_lock": true,
+          "note": "24A recoiling on [ติ๊ด!] in T32 front right seat (head y:560..760, standing_ref=1100px). Separated cleanly from T31 rear bench."
+        },
+        {
+          "character_id": "24/24A",
+          "role": "taxi_driver_escape_T34",
+          "bg_plate": "T34",
+          "motion_id": "flee",
+          "rig_action": "flee",
+          "expr": "shock",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1700,
+          "char_height_px": 670,
+          "scale": 1.241,
           "x_start": 440,
           "x_end": 1020,
-          "t0": 2.5,
+          "t0": 5.5,
           "t1": 8.0,
-          "depth": "front_seat_to_T34_street",
-          "foot_lock": false
+          "depth": "T34_exterior_sidewalk",
+          "foot_lock": false,
+          "note": "Exterior cut to T34: 24A bolts away from taxi (do not stretch T34/near.png)"
         }
       ]
     },
