@@ -228,7 +228,7 @@
     if (contactsOut && fr.cast?.[0]?.m?.leg) {
       const onFloor = fr.cast[0].m.leg.some(l => Math.max(l.heel.y, l.toe.y) > -6);
       const key = (spec.id || spec.pair) + '_' + sceneId;
-      if (onFloor && !floorState[key] && ['flee', 'f3.walk', 'f3.walkBrisk', 'f3.run', 'f3.runPanic', 'lurch', 'sneak'].includes(sceneId)) {
+      if (onFloor && !floorState[key] && ['flee', 'f3.walk', 'f3.walkBrisk', 'f3.walkHeavy', 'f3.hurtStagger', 'f3.run', 'f3.runPanic', 'sneak'].includes(sceneId)) {
         contactsOut.push({ localFrame: f, fx: 'step', actor: key, gain: 0.35 });
       }
       floorState[key] = onFloor;
@@ -675,22 +675,22 @@
         const cam = beginCamera(z, isPush ? 640 : 540, 1320);
         drawPlate(SKY_DUSK, pan * 0.15);
         drawPlate('creative/environments/handoff/T30/far.png', pan * 0.45);
-        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_teal.png', 870 + pan * 0.75, 1610, 260, null);
+        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_teal.png', 900 + pan * 0.75, 1675, 480, null);
         // Crowd whips heads toward win stand
-        drawP9({ id: '02A_win', pair: '02/02A', motion: 'whip', face: 'shock', angle: 45, x: 250 + pan * 0.75, y: 1605, heightPx: 615, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        drawP9({ id: '13A_win', pair: '13/13A', motion: 'whip', face: 'worry', angle: 45, x: 380 + pan * 0.8, y: 1625, heightPx: 625, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        // Phi Win 07/07A + scooter + helmet (suppress built-in rig scooter)
-        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_maroon.png', 590 + pan * 0.9, 1645, 310, null);
+        drawP9({ id: '02A_win', pair: '02/02A', motion: 'whip', face: 'shock', angle: 45, x: 240 + pan * 0.75, y: 1605, heightPx: 615, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        drawP9({ id: '13A_win', pair: '13/13A', motion: 'whip', face: 'worry', angle: 45, x: 370 + pan * 0.8, y: 1625, heightPx: 625, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
+        // Phi Win 07/07A + full-sized scooter + helmet (suppress built-in rig scooter)
+        drawProp('creative/environments/handoff/b01/work/T10/props/scooter_maroon.png', 610 + pan * 0.9, 1720, 560, null);
         drawP9({
           id: '07A_win', pair: '07/07A',
           motion: isPush ? 'point' : 'ride',
           hideBuiltinProps: true,
           face: 'smirk',
           angle: isPush ? 315 : 90,
-          x: 650 + pan * 0.9, y: 1640, heightPx: 650, depthLayer: 'hero',
+          x: 660 + pan * 0.9, y: 1640, heightPx: 650, depthLayer: 'hero',
           f0: isPush ? 42 : 0, f1: isPush ? totalFrames : 42,
         }, f, totalFrames, cam, contacts, qa);
-        drawProp('creative/environments/handoff/b01/work/T10/props/helmet.png', 555 + pan * 0.9, 1465, 68, null, { anchorX: 0.5, anchorY: 0.5 });
+        drawProp('creative/environments/handoff/b01/work/T10/props/helmet.png', 540 + pan * 0.9, 1345, 96, null, { anchorX: 0.5, anchorY: 0.5 });
         ctx.restore();
         applyGrade('street_rush_hour', 0.45);
         break;
@@ -722,7 +722,7 @@
         drawPlate(SKY_SUBURB, 0);
         drawPlate('creative/environments/handoff/T28/far.png', 0);
         drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_cabinet_teapot.png', 220, 1495, 290, null);
-        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_wood_chair.png', 515, 1695, 240, null);
+        drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_wood_chair.png', 505, 1695, 240, null);
         // Pa Jim 10/10A seated on wood chair behind teak table (hide built-in stool)
         drawP9({
           id: '10A_pajim', pair: '10/10A',
@@ -731,18 +731,18 @@
           face: isTap ? 'smirk' : 'worry',
           angle: isTap ? 45 : 90,
           addons: ['phone'],
-          x: 530, y: isTap ? 1640 : 1690, heightPx: 680, depthLayer: 'hero',
+          x: 500, y: isTap ? 1685 : 1695, heightPx: 680, depthLayer: 'hero',
           f0: isTap ? 70 : 0, f1: isTap ? totalFrames : 70,
         }, f, totalFrames, cam, contacts, qa);
         drawProp('creative/environments/handoff/props_library/EP002_Furniture_Props/furn_pajim_teak_table.png', 730, 1760, 490, null);
         // Subtle cool phone glow on Auntie Jim when rapid-tapping
         if (isTap) {
           ctx.save();
-          const g = ctx.createRadialGradient(600, 1180, 10, 600, 1180, 180);
+          const g = ctx.createRadialGradient(580, 1210, 10, 580, 1210, 180);
           g.addColorStop(0, 'rgba(125, 211, 252, 0.25)');
           g.addColorStop(1, 'rgba(125, 211, 252, 0)');
           ctx.fillStyle = g;
-          ctx.fillRect(380, 950, 420, 420);
+          ctx.fillRect(360, 980, 420, 420);
           ctx.restore();
         }
         ctx.restore();
@@ -767,7 +767,7 @@
         const cam = beginCamera(z, 540 + shakeX, 1300);
         drawPlate(SKY_DUSK, 0);
         drawPlate('creative/environments/handoff/T30/far.png', 0);
-        drawProp('creative/environments/handoff/props_library/Thai_Signs_Expressway/thai_exp_bang_na_200m.png', 810, 560, 320, null, { anchorX: 0.5, anchorY: 0.5 });
+        drawProp('creative/environments/handoff/props_library/Thai_Signs_Expressway/thai_exp_bang_na_200m.png', 885, 705, 255, null, { anchorX: 0.5, anchorY: 0.5 });
         // Surrounding roadside cars swerving / cutting lanes at 4-6s
         const cutShift = isHonk ? sLerp(0, 120, seg(f, 96, totalFrames - 1)) : 0;
         drawProp(TAXI_CLEAN, 190 + cutShift, 1555, null, 340);
@@ -1050,22 +1050,29 @@
         // Oblivious night-shift coworkers
         drawP9({ id: '13A_fact', pair: '13/13A', motion: 'freeze', face: 'worry', angle: 315, x: 790 + pan * 0.7, y: 1510, heightPx: 500, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
         drawP9({ id: '02A_fact', pair: '02/02A', motion: 'talk', face: 'worry', angle: 45, x: 640 + pan * 0.7, y: 1500, heightPx: 490, depthLayer: 'mid' }, f, totalFrames, cam, contacts, qa);
-        // 21/21A staggering down yellow walkway (480px -> 600px perspective growth!)
+        // 21/21A human heavy staggering walk down yellow walkway (480px -> 600px perspective growth!)
+        // Uses strictly human motions (f3.walkHeavy -> f3.hurtStagger stumble -> f3.walkHeavy) keeping 21A face & early-infection symptoms
+        const isStumble = f >= 130 && f < 172;
+        const swayX = Math.sin(f * 0.24) * (isStumble ? 12 : 6);
         drawP9({
-          id: '21A_stagger', pair: '21/21A', motion: 'lurch', face: 'strain', angle: 90,
+          id: '21A_stagger', pair: '21/21A',
+          motion: isStumble ? 'f3.hurtStagger' : 'f3.walkHeavy',
+          face: 'strain', angle: 90,
           wristProp: HANDKERCHIEF_SVG,
-          x: sLerp(230, 700, tWalk) + pan * 0.88,
+          x: sLerp(230, 700, tWalk) + swayX + pan * 0.88,
           y: sLerp(1485, 1660, tWalk),
           heightPx: sLerp(480, 600, tWalk),
+          f0: isStumble ? 130 : (f < 130 ? 0 : 172),
+          f1: isStumble ? 172 : (f < 130 ? 130 : totalFrames),
           depthLayer: 'hero',
         }, f, totalFrames, cam, contacts, qa);
         // T47 yellow-black foreground pillar OVER walkway
         drawPlate('creative/environments/handoff/T47/near.png', pan * 1.0);
-        // Badge scanner inset sliding in at 168..258f with GREEN LED turning on at f=205
+        // Badge scanner inset sliding in at 168..258f with GREEN LED turning on at f=205 (clear of 21A head!)
         if (isScan) {
           const slide = sLerp(260, 0, seg(f, 168, 188));
-          const bx = 790 + slide, by = 1130;
-          drawProp(SCANNER_SVG, bx, by, 210, null, { anchorX: 0.5, anchorY: 0.5 });
+          const bx = 815 + slide, by = 850;
+          drawProp(SCANNER_SVG, bx, by, 195, null, { anchorX: 0.5, anchorY: 0.5 });
           if (f >= 205) {
             ctx.save();
             const g = ctx.createRadialGradient(bx, by - 48, 4, bx, by - 48, 65);

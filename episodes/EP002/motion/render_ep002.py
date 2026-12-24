@@ -305,6 +305,46 @@ def cmd_plan(args):
     # Verify T14/near.png is NOT referenced for SH19
     if 'T14/near.png' in refs:
         raise ValueError('T14/near.png must NEVER be loaded in EP002 SH19!')
+    # Automated actor/motion compatibility audit across ALL 20 shots & transition branches against real F3Scenes
+    ensure_rig_bundles()
+    audit_js = r"""
+const fs = require('fs'), vm = require('vm');
+const r = require('./creative/pose_rig/output/f3-rig.js');
+const w = require('./creative/pose_rig/output/f3-wardrobe.js');
+const ctx = {globalThis:{},console,Math,Object,Array,Map,Set,Promise,Number,String,Error,JSON,parseInt,F3Rig:r,F3Wardrobe:w};
+ctx.globalThis = ctx;
+vm.runInNewContext(fs.readFileSync('./creative/pose_rig/output/f3-scenes.js','utf8'), ctx);
+const S = ctx.F3Scenes;
+const code = fs.readFileSync('episodes/EP002/motion/ep002_director.js', 'utf8');
+const calls = [...code.matchAll(/drawP9\(\{([\s\S]*?)\}/g)];
+let checked = 0;
+const errs = [];
+for (const [idx, m] of calls.entries()) {
+  const body = m[1];
+  const pairM = body.match(/pair:\s*'([^']+)'/);
+  if (!pairM) { errs.push(`drawP9 #${idx+1}: missing pair`); continue; }
+  const pair = pairM[1];
+  const isZ = pair.includes('/Z');
+  const motions = [...body.matchAll(/['"]([a-zA-Z0-9_.]+)['"]/g)].map(x=>x[1]).filter(s => S.index[s] || (S.resolveMotion && S.resolveMotion(s)));
+  if (!motions.length) { errs.push(`drawP9 #${idx+1} (${pair}): no motion found`); continue; }
+  for (const mot of [...new Set(motions)]) {
+    const resolved = S.resolveMotion(mot) || mot;
+    for (const ph of [0, 0.5, 1]) {
+      try {
+        const fr = S.sample(resolved, ph, pair, {face: isZ ? undefined : 'worry'});
+        S.project(fr, 90);
+        checked++;
+      } catch (e) {
+        errs.push(`drawP9 #${idx+1} (${pair}, motion=${mot} -> ${resolved}, ph=${ph}): ${e.message}`);
+      }
+    }
+  }
+}
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(`actor_motion_audit: PASS (${calls.length} drawP9 sites, ${checked} sampled frames, 0 errors)`);
+"""
+    audit_out = sp.check_output(['node', '-e', audit_js], cwd=REPO_ROOT, text=True).strip()
+    print(f'[plan] {audit_out}')
     print(f'[plan] PASS: {len(ep["shots"])} shots | {total} frames ({total/24:.3f}s) | {len(refs)} assets verified | 0 missing')
     sub_style = ep['series'].get('subStyle', {})
     report = run_all_qc(srt_text, timeline, ep.get('tracks'), None, sub_style, ep['series'].get('burnSubs', True), width=1080, height=1920, fps=24)
