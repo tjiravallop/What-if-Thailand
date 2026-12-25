@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>EP002 R03 G5 Full Motion Stage (39 Shots · 3,360 Frames)</title>
+<style>
+  @font-face {
+    font-family: "Noto Sans Thai";
+    src: url("/creative/phase_05/f3_v3/art/Thai.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #06090f;
+  }
+  #root {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    transform-origin: 0 0;
+  }
+  #stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <div id="root">
+    <canvas id="stage" width="1080" height="1920"></canvas>
+  </div>
+  <script src="/creative/pose_rig/output/f3-rig.js"></script>
+  <script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+  <script src="/creative/pose_rig/output/f3-scenes.js"></script>
+  <script src="/.agents/skills/wit-production/scripts/camera_scale.js"></script>
+  <script src="/episodes/EP002/r03/motion/r03_director.js"></script>
+</body>
+</html>
