@@ -1,0 +1,350 @@
+{
+  "schema": "wit-sfx-plan/v1",
+  "episode": "EP002_R03",
+  "fps": 24,
+  "total_frames": 3360,
+  "duration_sec": 140.0,
+  "mix_target": {
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "loudness_lufs": -14.0,
+    "true_peak_dbtp": -1.5,
+    "voice_bus_lufs": -14.0,
+    "sfx_bus_db": -12.0,
+    "ambient_bus_db": -24.0,
+    "bgm_bus_db": -22.0,
+    "ducking_under_voice_db": -8.0
+  },
+  "special_cues": [
+    {
+      "id": "CENSOR_BEEP_SH28",
+      "shot": "R03_SC05_SH28",
+      "start_frame": 2288,
+      "frames": 8,
+      "duration_sec": 0.333,
+      "freq_hz": 1000,
+      "note": "Single censor beep [ติ๊ด!] between SH28_L01 (f2..f8) and SH28_L02 (f16..f59); distinct from SH36 card-reader chime"
+    },
+    {
+      "id": "CARD_READER_SH36",
+      "shot": "R03_SC06_SH36",
+      "start_frame": 3048,
+      "end_frame_exclusive": 3120,
+      "note": "First tap fail buzz (low short), second tap green-light chime (high dual-tone); must sound distinct from 1000Hz censor beep"
+    }
+  ],
+  "shots": [
+    {
+      "shot": "R03_SC01_SH01",
+      "start_frame": 0,
+      "end_frame_exclusive": 72,
+      "duration_sec": 3.0,
+      "sfx_note": "ฝนเบา → เบรก",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC01_SH02",
+      "start_frame": 72,
+      "end_frame_exclusive": 144,
+      "duration_sec": 3.0,
+      "sfx_note": "แตรไกล",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC01_SH03",
+      "start_frame": 144,
+      "end_frame_exclusive": 240,
+      "duration_sec": 4.0,
+      "sfx_note": "เมืองอื้อ",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC01_SH04",
+      "start_frame": 240,
+      "end_frame_exclusive": 336,
+      "duration_sec": 4.0,
+      "sfx_note": "เตือนประตู",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC01_SH05",
+      "start_frame": 336,
+      "end_frame_exclusive": 408,
+      "duration_sec": 3.0,
+      "sfx_note": "กระแทกสามครั้ง",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC01_SH06",
+      "start_frame": 408,
+      "end_frame_exclusive": 480,
+      "duration_sec": 3.0,
+      "sfx_note": "เสียงคลิปดับ",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC02_SH07",
+      "start_frame": 480,
+      "end_frame_exclusive": 552,
+      "duration_sec": 3.0,
+      "sfx_note": "แตะสองจุด",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC02_SH08",
+      "start_frame": 552,
+      "end_frame_exclusive": 624,
+      "duration_sec": 3.0,
+      "sfx_note": "มอเตอร์ดังจบประโยค",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC02_SH09",
+      "start_frame": 624,
+      "end_frame_exclusive": 720,
+      "duration_sec": 4.0,
+      "sfx_note": "ไฟเลี้ยว",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC02_SH10",
+      "start_frame": 720,
+      "end_frame_exclusive": 816,
+      "duration_sec": 4.0,
+      "sfx_note": "แอปแล้วเคาะสองที",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC02_SH11",
+      "start_frame": 816,
+      "end_frame_exclusive": 888,
+      "duration_sec": 3.0,
+      "sfx_note": "ปลดล็อก",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC02_SH12",
+      "start_frame": 888,
+      "end_frame_exclusive": 984,
+      "duration_sec": 4.0,
+      "sfx_note": "เสียงฝีเท้า+ประตูปิด",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC03_SH13",
+      "start_frame": 984,
+      "end_frame_exclusive": 1104,
+      "duration_sec": 5.0,
+      "sfx_note": "เสียงส่ง",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC03_SH14",
+      "start_frame": 1104,
+      "end_frame_exclusive": 1176,
+      "duration_sec": 3.0,
+      "sfx_note": "แจ้งเตือนถี่",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC03_SH15",
+      "start_frame": 1176,
+      "end_frame_exclusive": 1272,
+      "duration_sec": 4.0,
+      "sfx_note": "ไฟเลี้ยวถี่",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC03_SH16",
+      "start_frame": 1272,
+      "end_frame_exclusive": 1344,
+      "duration_sec": 3.0,
+      "sfx_note": "เสียงเครื่องยนต์+แตร",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC03_SH17",
+      "start_frame": 1344,
+      "end_frame_exclusive": 1392,
+      "duration_sec": 2.0,
+      "sfx_note": "ไซเรนชัดขึ้น",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC03_SH18",
+      "start_frame": 1392,
+      "end_frame_exclusive": 1440,
+      "duration_sec": 2.0,
+      "sfx_note": "ผ้าตกแล้วเว้น",
+      "ducking_db": 0
+    },
+    {
+      "shot": "R03_SC04_SH19",
+      "start_frame": 1440,
+      "end_frame_exclusive": 1536,
+      "duration_sec": 4.0,
+      "sfx_note": "เสียงประตู",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC04_SH20",
+      "start_frame": 1536,
+      "end_frame_exclusive": 1632,
+      "duration_sec": 4.0,
+      "sfx_note": "ประกาศไกล",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC04_SH21",
+      "start_frame": 1632,
+      "end_frame_exclusive": 1728,
+      "duration_sec": 4.0,
+      "sfx_note": "ขาเก้าอี้ครูด",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC04_SH22",
+      "start_frame": 1728,
+      "end_frame_exclusive": 1848,
+      "duration_sec": 5.0,
+      "sfx_note": "เสียงประตูเลื่อน",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC04_SH23",
+      "start_frame": 1848,
+      "end_frame_exclusive": 1944,
+      "duration_sec": 4.0,
+      "sfx_note": "กระดาษยับ",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC04_SH24",
+      "start_frame": 1944,
+      "end_frame_exclusive": 2016,
+      "duration_sec": 3.0,
+      "sfx_note": "ประกาศต่อเป็นแตร",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH25",
+      "start_frame": 2016,
+      "end_frame_exclusive": 2136,
+      "duration_sec": 5.0,
+      "sfx_note": "แตรสั้น",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH26",
+      "start_frame": 2136,
+      "end_frame_exclusive": 2208,
+      "duration_sec": 3.0,
+      "sfx_note": "หนังเบาะลั่น",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH27",
+      "start_frame": 2208,
+      "end_frame_exclusive": 2280,
+      "duration_sec": 3.0,
+      "sfx_note": "ลดฝนแล้วกระแทก",
+      "ducking_db": 0
+    },
+    {
+      "shot": "R03_SC05_SH28",
+      "start_frame": 2280,
+      "end_frame_exclusive": 2376,
+      "duration_sec": 4.0,
+      "sfx_note": "ติ๊ด 8 เฟรมครั้งเดียว",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH29",
+      "start_frame": 2376,
+      "end_frame_exclusive": 2472,
+      "duration_sec": 4.0,
+      "sfx_note": "แตรจากท้ายแถว",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH30",
+      "start_frame": 2472,
+      "end_frame_exclusive": 2568,
+      "duration_sec": 4.0,
+      "sfx_note": "ฝีเท้าสวนแตร",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH31",
+      "start_frame": 2568,
+      "end_frame_exclusive": 2664,
+      "duration_sec": 4.0,
+      "sfx_note": "ประกาศ 085",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC05_SH32",
+      "start_frame": 2664,
+      "end_frame_exclusive": 2760,
+      "duration_sec": 4.0,
+      "sfx_note": "แตะถอยแล้วเงียบ",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC06_SH33",
+      "start_frame": 2760,
+      "end_frame_exclusive": 2856,
+      "duration_sec": 4.0,
+      "sfx_note": "หยุดเสียงแชต",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC06_SH34",
+      "start_frame": 2856,
+      "end_frame_exclusive": 2952,
+      "duration_sec": 4.0,
+      "sfx_note": "เสียงเครื่องจักรเข้า",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC06_SH35",
+      "start_frame": 2952,
+      "end_frame_exclusive": 3048,
+      "duration_sec": 4.0,
+      "sfx_note": "เครื่องจักร",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC06_SH36",
+      "start_frame": 3048,
+      "end_frame_exclusive": 3120,
+      "duration_sec": 3.0,
+      "sfx_note": "เสียงรับบัตรต่างจากเซนเซอร์",
+      "ducking_db": 0
+    },
+    {
+      "shot": "R03_SC06_SH37",
+      "start_frame": 3120,
+      "end_frame_exclusive": 3216,
+      "duration_sec": 4.0,
+      "sfx_note": "เครื่องจักรเร่ง",
+      "ducking_db": -8
+    },
+    {
+      "shot": "R03_SC06_SH38",
+      "start_frame": 3216,
+      "end_frame_exclusive": 3312,
+      "duration_sec": 4.0,
+      "sfx_note": "สั่นสั้นแล้วเงียบ",
+      "ducking_db": 0
+    },
+    {
+      "shot": "R03_SC06_SH39",
+      "start_frame": 3312,
+      "end_frame_exclusive": 3360,
+      "duration_sec": 2.0,
+      "sfx_note": "เงียบ",
+      "ducking_db": 0
+    }
+  ]
+}
