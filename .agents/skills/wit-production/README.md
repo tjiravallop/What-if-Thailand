@@ -38,7 +38,7 @@ Codex ใช้คู่มือช่วยวางเรื่องแล�
 set -e
 S=.agents/skills/wit-production
 D=$(mktemp -d)
-Z="$D/wit-production-1.4.1.zip"
+Z="$D/wit-production-1.4.2.zip"
 python3 "$S/scripts/bundle.py" "$Z"
 unzip -q "$Z" -d "$D"
 test "$(cat "$D/wit-production/assets/source.txt")" = "$(git rev-parse HEAD)"
@@ -55,6 +55,7 @@ sha256sum "$Z"
 
 ## ประวัติรุ่น
 
+- 1.4.2 — เพิ่มกฎข้อ 6 ใน [camera_scale.md](references/camera_scale.md) (In-Scene Prop Integration: แยก In-World vs Callout, คุมสเกล/Perspective 2.5D/จุดยึด/เงา/สี F3/Occlusion และใช้เลขสมมติที่เป็นกลาง) พร้อม helper ใหม่ใน `scripts/camera_scale.js` (`propScaleAtY`, `projectToVP`, `drawContactShadow`, `sceneTintColor`, `drawCalloutCard`)
 - 1.4.1 — เพิ่ม [กติกาการเล่นมุมกล้องและคุมสเกล F3 2D](references/camera_scale.md) (กฎแกนหลัก 5 ข้อ + สูตรฉายและ Foot-Lock จาก Pilot T15–T17 + 14 ตัวอย่างอ้างอิง) และ helper กลาง `scripts/camera_scale.js` (`scaleAtY`, `invDepthLerp`, `projectPinHole`, `leadLockX`, `minZoomForRoll`, `cameraBob` steady/FPS/3PS, `objectWipeX`, `drawTopDownPerson`, `drawScaleGuide`)
 - 1.4.0 — ผนวกรวม P9 + G5 เป็นระบบเดียว (`f3-scenes.js`, `unified_demo.json`): โหลด T14–T48 และ `props_library` แบบ On-demand, Shot Templates + JS Hook, Multi-series Config, 6 Color Presets + คุม `rimStrength`, Silhouette 2 โหมด, Incremental SHA-256 Cache, `--workers` ขนาน, auto `contacts.json` และ BT.709
 - 1.3.0-rc3 — [สีหน้าตรง R4](references/p9.md) ผ่านแล้ว เพิ่ม 8 อารมณ์ต่อหัวคน 90 รหัส รวมกับ worry เดิมเป็น 810 แบบ พร้อมตัวเทียบมุมเฉียงและส่งออก PNG

@@ -106,18 +106,18 @@ async function frame(n){
  case 16:im(0);for(let x of [98,283,432])arrow(x,760,94,502);break
  case 17:zoom(0,255,700,1.7);box(118,375,300,304,ink,36);box(125,384,286,289,white,28);box(149,422,238,74,ink,14);box(180,362,87,31,'#e44935',8);box(267,362,85,31,'#32b4d7',8);box(245,517,44,123,'#da4632');box(206,558,122,43,'#da4632');break
  case 18:plate('T31');wrap(243,759,-.24,133);arrow(251,547,246,693);break
- case 19:plate('T44');label('18:45    /    โรงพยาบาล');actor('orange',-102,299,452);ticket('112',373,672,.14);break
+ case 19:plate('T44');label('18:45    /    โรงพยาบาล');actor('orange',-102,299,452);ticket('085',373,672,.14);break
  case 20:ward();actor('nurse',201,315,404);actor('rear',-65,316,406);box(270,702,290,188,'#1c4256');box(260,680,300,29,'#719798');label('รอตรวจ   /   2 ชั่วโมง',220);break
  case 21:case 22:ward();actor('rear',n===21?-205:-317,-498,1090);if(n===21)badge(376,656,.81);else arrow(382,579,137,600);break
- case 23:ward();actor('seat',-228,-117,908);ticket('112',387,683,.18);break
- case 24:ward();box(118,613,308,347,'#133945',21);box(99,605,349,56,ink,18);ticket('111',294,424,.37);arrow(254,510,254,583);break
+ case 23:ward();actor('seat',-228,-117,908);ticket('085',387,683,.18);break
+ case 24:ward();box(118,613,308,347,'#133945',21);box(99,605,349,56,ink,18);ticket('084',294,424,.37);arrow(254,510,254,583);break
  case 25:im(19);charm(250,345);break
  case 26:cab(false);fingers(279,660);break
  case 27:cab(true);fingers(279,660);break
  case 28:zoom(23,266,284,1.69);label('[ติ๊ด!]',733);break
  case 29:zoom(24,359,510,1.57);box(377,95,93,244,ink,18);for(let j=0;j<3;j++)disc(423,144+72*j,29,j===2?'#58f392':'#283748');break
  case 30:zoom(24,359,510,1.57);actor('run',25,395,221);actor('driver',-80,384,451);arrow(270,566,316,432);break
- case 31:ward();box(344,80,199,614,'#315560');for(let i=0;i<6;i++)box(345+35*i,95,15,589,'#49737a');box(65,540,259,153,ink,10);box(65,687,280,40,'#627d89');for(let x of [75,314])box(x,726,13,180,ink);ticket('112',301,812,-.12);break
+ case 31:ward();box(344,80,199,614,'#315560');for(let i=0;i<6;i++)box(345+35*i,95,15,589,'#49737a');box(65,540,259,153,ink,10);box(65,687,280,40,'#627d89');for(let x of [75,314])box(x,726,13,180,ink);ticket('085',301,812,-.12);break
  case 32:clipPhone(32);label('ย้อน 1 เฟรม',730);break
  case 33:g.save();g.translate(263,472);g.scale(3.8,3.8);g.translate(-451,-572);clipPhone(115);g.restore();ring(273,395,123,gold,6);label('17:50   /   ย้อน 2 เฟรม');break
  case 34:ward();actor('blue',-182,12,911);badge(383,666,.8);break

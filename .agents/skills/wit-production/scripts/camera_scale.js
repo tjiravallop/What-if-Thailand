@@ -1,5 +1,5 @@
-/* F3 2D Camera & Scale Helpers (Zero-dependency UMD: Node + Browser)
- * Implements the 5 Core Rules in references/camera_scale.md + T15/T17 proven math.
+/* F3 2D Camera, Scale & Prop Integration Helpers (Zero-dependency UMD: Node + Browser)
+ * Implements the 6 Core Rules in references/camera_scale.md + T15/T17 proven math.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -197,6 +197,100 @@
     g.restore();
   }
 
+  /**
+   * Rule 6: Scale an in-world prop from its real-world height (cm) using the same
+   * horizon_y + camRatio + bgZoom plane as actors (baseline adult = 170 cm).
+   */
+  function propScaleAtY(y, horizonY, realHeightCm, opts = {}) {
+    const adultCm = opts.adultCm ?? 170;
+    const personH = scaleAtY(y, horizonY, {
+      camRatio: opts.camRatio ?? 0.94,
+      bgZoom: opts.bgZoom ?? 1.0,
+      poseCrouch: 1.0,
+      minH: opts.minPersonH ?? 24,
+    });
+    return Math.max(opts.minPx ?? 4, personH * (realHeightCm / adultCm));
+  }
+
+  /**
+   * Rule 6: Shift a 2D point along the ray toward vanishing point (vx, vy)
+   * by factor in (-inf, 1) to construct perspective-aligned 2.5D roofs/sides.
+   */
+  function projectToVP(x, y, vx, vy, factor = 0.25) {
+    return [x + (vx - x) * factor, y + (vy - y) * factor];
+  }
+
+  /**
+   * Rule 6: Grounded directional contact shadow beneath in-world props or vehicles.
+   */
+  function drawContactShadow(g, x, y, rx, ry, opts = {}) {
+    const ox = opts.offsetX ?? rx * 0.12;
+    const oy = opts.offsetY ?? ry * 0.15;
+    const alpha = opts.alpha ?? 0.42;
+    const color = opts.color ?? `rgba(11,28,41,${alpha})`;
+    const rot = opts.rotation ?? 0;
+    g.save();
+    g.fillStyle = color;
+    g.beginPath();
+    g.ellipse(x + ox, y + oy, Math.max(1, rx), Math.max(1, ry), rot, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+
+  /**
+   * Rule 6: Blend a raw prop hex color toward the scene's ambient tint color
+   * so white/bright props never look pasted onto night or rainy backgrounds.
+   */
+  function sceneTintColor(hex, tintHex = '#152540', strength = 0.25) {
+    const parse = (h) => {
+      const s = String(h).replace('#', '');
+      const full = s.length === 3 ? s.split('').map((c) => c + c).join('') : s.slice(0, 6);
+      return [parseInt(full.slice(0, 2), 16), parseInt(full.slice(2, 4), 16), parseInt(full.slice(4, 6), 16)];
+    };
+    const [r1, g1, b1] = parse(hex);
+    const [r2, g2, b2] = parse(tintHex);
+    const t = clamp(strength, 0, 1);
+    const mix = (a, b) => Math.round(a + (b - a) * t);
+    const toHex = (n) => n.toString(16).padStart(2, '0');
+    return '#' + toHex(mix(r1, r2)) + toHex(mix(g1, g2)) + toHex(mix(b1, b2));
+  }
+
+  /**
+   * Rule 6: Framed Graphic / Callout Card (distinct from In-World Props),
+   * clamped inside Reels Safe Area (x: 120..780, y: 260..1400 on 1080x1920).
+   */
+  function drawCalloutCard(g, opts = {}) {
+    const w = opts.w ?? 300, h = opts.h ?? 180;
+    const safeMinX = opts.safeMinX ?? 60, safeMaxX = opts.safeMaxX ?? 900;
+    const safeMinY = opts.safeMinY ?? 260, safeMaxY = opts.safeMaxY ?? 1440;
+    const x = clamp(opts.x ?? 120, safeMinX, Math.max(safeMinX, safeMaxX - w));
+    const y = clamp(opts.y ?? 320, safeMinY, Math.max(safeMinY, safeMaxY - h));
+    const r = opts.radius ?? 18;
+    const ink = opts.ink ?? '#0b1c29';
+    const bg = opts.bg ?? '#fff6df';
+    const accent = opts.accent ?? '#ffcb56';
+    g.save();
+    if (opts.pointer) {
+      const [px, py] = opts.pointer;
+      g.strokeStyle = accent; g.lineWidth = opts.pointerWidth ?? 5;
+      g.beginPath(); g.moveTo(x + w / 2, y + h / 2); g.lineTo(px, py); g.stroke();
+      g.fillStyle = accent;
+      g.beginPath(); g.arc(px, py, 7, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = 'rgba(11,28,41,0.55)';
+    g.beginPath(); g.roundRect(x + 8, y + 10, w, h, r); g.fill();
+    g.fillStyle = bg; g.strokeStyle = ink; g.lineWidth = opts.borderWidth ?? 6;
+    g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.stroke();
+    if (opts.badgeText) {
+      g.fillStyle = ink;
+      g.beginPath(); g.roundRect(x + 14, y - 16, Math.min(w - 28, 220), 32, 8); g.fill();
+      g.fillStyle = accent; g.font = 'bold 18px "Noto Sans Thai",sans-serif'; g.textAlign = 'left';
+      g.fillText(opts.badgeText, x + 26, y + 6, w - 52);
+    }
+    g.restore();
+    return { x, y, w, h };
+  }
+
   return {
     POSE_CROUCH,
     clamp,
@@ -211,5 +305,10 @@
     objectWipeX,
     drawTopDownPerson,
     drawScaleGuide,
+    propScaleAtY,
+    projectToVP,
+    drawContactShadow,
+    sceneTintColor,
+    drawCalloutCard,
   };
 });
