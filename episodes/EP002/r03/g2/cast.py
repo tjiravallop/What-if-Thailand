@@ -14,7 +14,7 @@ if __name__=='__main__':
             p.goto(f'http://127.0.0.1:{port}/episodes/EP002/motion/ep002_stage.html')
             p.evaluate('F3Wardrobe.ready')
             for name,pair,pose,angle,face in [
-                ('exit',locked('G03'),'f3.walkHeavy',135,'worry'),('orange',locked('G01'),'freeze',45,'worry'),('cab',locked('G02'),'sit',315,'worry'),('grey',locked('G02'),'freeze',315,'fear'),
+                ('exit',locked('G03'),'f3.walkHeavy',135,'worry'),('orange',locked('G01'),'freeze',45,'worry'),('cab',locked('G02'),'sit',315,'worry'),('grey',locked('G02'),'freeze',315,'fear'),('greyRun',locked('G02'),'flee',270,'fear'),
                 ('blue',locked('G03'),'freeze',315,'worry'),('rear',locked('G03'),'f3.walkHeavy',180,'worry'),
                 ('nurse','19/19A','talk',315,'worry'),('driver','24/24A','flee',180,'shock'),('run','13/13A','flee',180,'fear'),
                 ('shift',locked('G03'),'freeze',180,'worry'),('helper','01/01A','freeze',180,'worry'),

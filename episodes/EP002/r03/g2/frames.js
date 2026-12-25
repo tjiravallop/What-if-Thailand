@@ -3,7 +3,7 @@ async function frame(n){
  const c=document.createElement('canvas');c.width=540;c.height=960
  const g=c.getContext('2d'),images={}
  const ink='#0b1c29',gold='#ffcb56',mint='#74e3c5',white='#fff6df'
- const names=['orange','grey','blue','shadow','whiteEyes','exit','nurse','rear','seat','shift','other','helper','cab','driver','run']
+ const names=['orange','grey','blue','shadow','whiteEyes','exit','nurse','rear','seat','shift','other','helper','cab','driver','run','greyRun']
  const sources=Object.fromEntries(names.map(k=>[k,'cache/'+k+'.png']))
  for(let k of ['31','37','47','44'])sources['T'+k]='../../../../creative/environments/handoff/T'+k+'/far.png'
  const lib='../../../../creative/environments/handoff/props_library/'
@@ -44,6 +44,7 @@ async function frame(n){
   if(k==='rear'||k==='exit'){wrap(310,321,-.15,35);line(280,244,259,281,gold,12)}
   if(k==='orange')wrap(302,354,-.2,37)
   if(k==='grey')wrap(178,394,.56,34)
+  if(k==='greyRun')wrap(116,312,-.78,32)
   if(k==='seat')wrap(346,426,-.82,36)
   g.restore()
  }
@@ -54,6 +55,111 @@ async function frame(n){
  }
  function glow(x,y,r,color){
   let f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,color);f.addColorStop(1,color.slice(0,7)+'00');disc(x,y,r,f)
+ }
+ function topDownLaneCut(){
+  // Top-down 90-deg HTML/Canvas vector map: 3 lanes cutting left into side soi, ambulance trapped center
+  box(0,0,540,960,'#172734')
+  // Sidewalks & urban blocks (left + right)
+  box(0,0,54,960,'#243948');box(486,0,54,960,'#243948')
+  // Side soi exit opening on left (y:270..410)
+  box(0,268,66,144,'#1c2f3e')
+  // Asphalt lanes (left northbound x:54..310, median x:310..332, right southbound x:332..486)
+  box(54,0,256,960,'#1c2f3e');box(332,0,154,960,'#1c2f3e')
+  // Curb edges & yellow median lines
+  line(54,0,54,268,'#6a8492',4);line(54,412,54,960,'#6a8492',4)
+  line(0,268,54,268,'#6a8492',4);line(0,412,54,412,'#6a8492',4)
+  line(486,0,486,960,'#6a8492',4)
+  // Narrow planted concrete median
+  box(310,0,22,960,'#3b5360')
+  for(let y=18;y<960;y+=44){disc(321,y,8,'#2c6b4f');disc(321,y+18,7,'#3a805f')}
+  line(306,0,306,960,'#e2b03a',3);line(336,0,336,960,'#e2b03a',3)
+  // Dashed lane dividers (3 lanes on left: x=138, 222; 2 lanes on right: x=409)
+  g.save();g.setLineDash([22,20])
+  line(138,0,138,960,'#7f98a6aa',3);line(222,0,222,960,'#7f98a6aa',3)
+  line(409,0,409,960,'#7f98a6aa',3)
+  g.restore()
+  // Rooftop edges & tropical trees along sidewalks for F3 Thai context
+  for(const y of [70,175,470,610,770,890]){disc(24,y,22,'#215342');disc(28,y-5,15,'#2e6d56')}
+  for(const y of [90,260,440,640,830]){disc(516,y,20,'#215342');disc(512,y-4,13,'#2e6d56')}
+  // Soi sign badge (fictional, clean)
+  box(6,216,44,44,'#143347',6);text('ซอย',246,16,white,28,38)
+  function topCar(x,y,ang,w,h,body,roof,kind='car',blink=false){
+   g.save();g.translate(x,y);g.rotate(ang)
+   // Ground contact shadow
+   box(-w/2+5,-h/2+6,w,h,'#060d1488',10)
+   // Vehicle body
+   box(-w/2,-h/2,w,h,ink,11);box(-w/2+3,-h/2+3,w-6,h-6,body,9)
+   // Front & rear glass + roof
+   const gw=w-12
+   box(-gw/2,-h/2+15,gw,15,'#1d3647',4)
+   box(-gw/2,h/2-26,gw,12,'#182d3c',4)
+   box(-gw/2+2,-h/2+30,gw-4,h-56,roof,5)
+   if(kind==='taxiGY'){
+    box(-w/2+3,-h/2+3,w-6,22,'#0c7a49',6);box(-w/2+3,h/2-23,w-6,20,'#0c7a49',6)
+    box(-11,-6,22,10,'#fff3cc',3)
+   }else if(kind==='taxiPK'){
+    box(-11,-6,22,10,'#fff3cc',3)
+   }else if(kind==='amb'){
+    box(-w/2+3,-h/2+3,w-6,h-6,'#f4efe2',9)
+    box(-w/2+3,-h/2+14,w-6,16,'#1f394a',3)
+    box(-w/2+3,-h/2+32,w-6,8,'#d63b2f',2)
+    box(-w/2+3,h/2-20,w-6,8,'#d63b2f',2)
+    // Red cross + roof lightbar
+    box(-5,4,10,28,'#d63b2f',2);box(-14,13,28,10,'#d63b2f',2)
+    box(-16,-14,15,8,'#ff3b30',2);box(1,-14,15,8,'#38bdf8',2)
+    glow(-10,-10,44,'#ff3322dd');glow(10,-10,36,'#38bdf8bb')
+   }else if(kind==='bus'){
+    box(-w/2+4,-h/2+18,w-8,12,'#1c3547',3)
+    box(-w/2+8,-h/2+40,w-16,32,'#d99732',4);box(-w/2+8,8,w-16,28,'#d99732',4)
+   }
+   // Headlights (front = -h/2) & red brake lights (rear = +h/2)
+   for(const dx of [-w/2+9,w/2-9]){
+    disc(dx,-h/2+4,4,'#fff8d6')
+    disc(dx,h/2-4,4.5,'#ff3b2f')
+    glow(dx,h/2+2,16,'#ff2a1f88')
+   }
+   if(blink){disc(-w/2+5,-h/2+8,5,'#ffae2b');glow(-w/2+5,-h/2+8,20,'#ffae2bcc')}
+   g.restore()
+  }
+  // Right side (southbound, heading down = Math.PI): packed traffic
+  for(const [x,y,b,r,k] of [
+   [372,110,'#d8dee3','#bfc8cf','car'],[448,145,'#35536b','#294256','car'],
+   [372,255,'#f4d03f','#f4d03f','taxiGY'],[448,300,'#e85a93','#d94580','taxiPK'],
+   [372,415,'#4c5c68','#3d4b56','car'],[448,470,'#eef2f5','#dce3e8','car'],
+   [372,585,'#c85240','#a84132','car'],[448,635,'#2f4858','#233845','car'],
+   [372,745,'#e85a93','#d94580','taxiPK'],[448,805,'#d98d30','#c47922','bus'],
+   [372,895,'#5e7688','#4a5f6f','car']
+  ])topCar(x,y,Math.PI,k==='bus'?56:46,k==='bus'?126:92,b,r,k)
+  // Left side background traffic (northbound = 0): packed above & below the 3-lane cut-in
+  topCar(96,120,0,56,126,'#df8c2d','#c87822','bus')
+  topCar(180,105,0,46,92,'#51697a','#3e5363','car')
+  topCar(264,135,0,46,92,'#e85a93','#d94580','taxiPK')
+  topCar(264,258,0,46,92,'#dce2e6','#c5cdd4','car')
+  // Trapped ambulance in center lane (cannot pass the cutting cars!)
+  topCar(180,580,0,54,116,'#f4efe2','#f4efe2','amb')
+  topCar(96,735,0,46,92,'#445a6b','#354756','car')
+  topCar(180,750,0,46,92,'#f4d03f','#f4d03f','taxiGY')
+  topCar(264,715,0,46,92,'#c74d3b','#a63c2d','car')
+  topCar(96,875,0,46,92,'#dce2e6','#c5cdd4','car')
+  topCar(180,890,0,46,92,'#e85a93','#d94580','taxiPK')
+  topCar(264,865,0,46,92,'#365166','#294052','car')
+  // Curved golden guide paths showing 3 lanes smoothly cutting into left soi
+  g.save();g.strokeStyle=gold;g.lineWidth=5;g.setLineDash([12,10])
+  for(const [sx,sy,cx,cy,ex,ey] of [
+   [96,525,86,415,40,350],
+   [182,455,142,372,44,328],
+   [264,490,196,368,52,304]
+  ]){
+   g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(cx,cy,ex,ey);g.stroke()
+  }
+  g.restore()
+  // 3 Hero cutting vehicles cleanly separated (zero bumper overlap) rotating smoothly into soi!
+  topCar(66,348,-0.98,46,92,'#f4d03f','#f4d03f','taxiGY',true)
+  topCar(156,396,-0.68,46,92,'#3e7ca6','#2e6285','car',true)
+  topCar(246,458,-0.46,46,92,'#e85a93','#d94580','taxiPK',true)
+  // Arrowheads pointing into soi entrance
+  arrow(74,320,30,310)
+  label('มุมบน   /   3 เลนปาดเข้าซอย',96)
  }
  function mirror(eyes=false,close=false){
   zoom(20,270,382,1.43);box(0,0,540,960,'#09142177')
@@ -176,17 +282,12 @@ async function frame(n){
  case 11:clip(0,0,540,465);zoom('old1601',251,473,1.7);g.restore()
   clip(0,475,540,485);zoom(31,183,473,2);woundECU(220,604,3.5);g.restore();break
  case 12:{
-  const z=1.65
-  g.save();g.scale(z,z);g.translate(-24,-242);im(31);charm(78,505,.9)
-  grounded('grey',270,787,484)
-  // Rear door hinges at the B pillar. Keep the lower edge above the shoes.
-  path('M253 552L296 541 294 701 247 718Z','#122532',2)
-  path('M249 523L303 552 320 706 252 733Z','#086544',3)
-  path('M254 532L298 557 305 607 255 594Z','#254254',2)
-  path('M258 538L297 559 261 583Z','#526879')
-  path('M253 597L306 610 310 640 253 631Z','#ecb52e')
-  line(286,619,301,621,ink,4)
-  line(257,723,315,701,'#09372f',4);line(249,524,251,605,'#d7ad52',2)
+  // Revised per owner feedback: no awkward drawn door-open overlay; G02 runs smoothly from right toward waiting taxi
+  const z=1.50
+  g.save();g.scale(z,z);g.translate(0,-196);im(31);charm(78,505,.9)
+  C.drawContactShadow(g,284,768,36,9)
+  grounded('greyRun',284,768,484,1.15)
+  arrow(326,784,230,784)
   g.restore();label('18:01    /    สุขุมวิท');break
  }
  case 13:im(9);break
@@ -194,12 +295,12 @@ async function frame(n){
   zoom(4,168,527,1.6);glow(90,724,89,'#ff9500f5')
   box(44,181,400,101,mint,18);text('ปิดทางด่วนแล้ว!',247,36,ink,244,377);break
  case 14:case 38:
-  im(n===38?27:n===14?9:4);box(0,0,540,960,ink+'da');label(n===38?'22:45   /   กลุ่มกะดึก':'กลุ่มหมู่บ้าน   •   เรื่องสมมติ',190)
+  im(n===38?27:n===14?9:4);box(0,0,540,960,ink+'da');label(n===38?'22:45   /   กลุ่มกะดึก':'18:10   /   กลุ่มหมู่บ้าน',190)
   if(n===38){box(47,300,439,153,white,21);text('พี่ ๆ ใครล็อก',363,37,ink);text('ประตูโรงงาน?',419,41,ink);text('•   •   •',542,42,mint)}
   else{box(42,294,456,105,white,18);text('รีบกลับก่อนเขาปิดทางด่วน',359,32,ink);line(168,370,226,370,'#df5736',5)
     box(93,479,410,102,mint,20);text('ปิดทางด่วนแล้ว!',545,39,ink,298)}
   break
- case 16:im(0);for(let x of [98,283,432])arrow(x,760,94,502);break
+ case 16:topDownLaneCut();break
  case 17:ambulance();break
  case 18:
   plate('T31');C.drawContactShadow(g,92,853,73,13)
@@ -208,7 +309,15 @@ async function frame(n){
  case 19:plate('T44');label('18:45    /    โรงพยาบาล');actor('orange',-102,299,452);ticket('085',278,543,183,638);break
  case 20:ward();actor('nurse',201,315,404);actor('rear',-65,316,406);box(270,702,290,188,'#1c4256');box(260,680,300,29,'#719798');label('รอตรวจ   /   2 ชั่วโมง',220);break
  case 21:ward();actor('rear',-534,-848,1490);badge(344,529,1.04);break
- case 22:ward();actor('exit',-140,-334,740);badge(333,280,.45);arrow(358,663,112,663);break
+ case 22:
+  // Strict camera_scale.js Rule 1 on T37 (horizon=498, camRatio=0.82, walkHeavy=1.12)
+  ward();C.drawContactShadow(g,275,868,62,13);grounded('exit',275,868,498,1.12)
+  // Compact held employee badge hanging below G03's right hand without lanyard poking upward
+  g.save();g.translate(332,648);g.rotate(-.14);g.scale(.32,.32)
+  box(-81,0,162,110,ink,10);box(-74,6,148,97,white,7);box(-74,6,148,22,'#048687')
+  for(let i=0;i<17;i++)box(-59+i*7,48,2+i%4,35,ink)
+  g.restore()
+  arrow(345,882,148,882);break
  case 23:ward();actor('seat',-228,-117,908);ticket('085',50,318,415,563);break
  case 24:ward();fixture('bin',268,868,99);path('M184 634L269 622 354 638 273 653Z',ink,2);ticket('084',156,359,263,636);break
  case 25:im(19);charm(240,238,1.5);break
