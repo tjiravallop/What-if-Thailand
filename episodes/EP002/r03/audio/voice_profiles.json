@@ -1,0 +1,100 @@
+{
+  "schema": "wit-voice-profiles/v1",
+  "notes": "EP002 R03 (แชร์ก่อน วิ่งทีหลัง) character voice overrides mapped to Casting 01-02 registry in MASTER_PROJECT_BIBLE.md. Merged on top of .agents/skills/wit-production/voice_profiles.json without modifying engine defaults.",
+  "pronunciation": {
+    "กรุงเทพฯ": "กรุงเทพ",
+    "รพ.": "โรงพยาบาล",
+    "อโศก": "อะโศก"
+  },
+  "emotions": {
+    "normal": "",
+    "conversational": "Relaxed, natural everyday Bangkok Thai conversational tone.",
+    "suspense": "Subtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.",
+    "deadpan": "Dry deadpan delivery, flatly understated with punchlines delivered casually and a clean beat at pauses.",
+    "urgent": "Slightly faster, grounded urgency while keeping articulation crisp and natural, not theatrical.",
+    "whisper": "Soft, tense low-volume whisper close to the mic, no theatrical hiss.",
+    "amused": "Subtly amused, wry half-smile in the voice without laughing out loud.",
+    "shocked": "Brief caught-off-guard reaction, grounded disbelief and recoil without cartoon screaming."
+  },
+  "characters": {
+    "TAXI": {
+      "voice": "Fenrir",
+      "experimental": false,
+      "casting_ref": "Casting 01 (Fenrir - slightly accented, comedic timing)",
+      "description": "พี่แท็กซี่ (24/24A) เหน่อเล็กน้อย หน้าตาย มีจังหวะตลก",
+      "style": "Native Thai male Bangkok taxi driver in his 40s. Natural spoken Thai with a subtle, authentic upcountry-tinged Bangkok inflection, dry everyday comedic timing, relaxed and grounded. No caricature or exaggerated shouting."
+    },
+    "FASAI": {
+      "voice": "Aoede",
+      "experimental": false,
+      "casting_ref": "Casting 01 (Aoede - natural Bangkok Thai)",
+      "description": "ฟ้าใส (01/01A) สาวออฟฟิศกรุงเทพฯ โบกรถริมถนน",
+      "style": "Native Thai female office worker in her late 20s. Natural conversational Bangkok Thai, grounded and relatable, crisp articulation, everyday commuter realism. Avoid announcer tone and theatrical overacting."
+    },
+    "AUNTIE_JIM": {
+      "voice": "Gacrux",
+      "experimental": false,
+      "casting_ref": "Casting 02 (Gacrux - elderly female, approved)",
+      "description": "ป้าจิ๋ม (10/10A) หญิงสูงวัย ส่งต่อคลิปเข้ากลุ่มครอบครัว",
+      "style": "Natural spoken Thai. Play a 75-year-old Thai grandmother, warm, gently textured, earnest and chatty when warning family members. No caricature."
+    },
+    "SIDE_DRIVER": {
+      "voice": "Orus",
+      "experimental": false,
+      "casting_ref": "Casting 01 (Orus - primary male)",
+      "description": "คนขับรถข้าง ๆ อ่านแชตกลุ่มแม่แล้วรีบเปิดไฟเลี้ยว",
+      "style": "Native Thai male Bangkok commuter in his 30s. Natural everyday Bangkok Thai, candid, slightly startled and practical when reading a group chat warning in traffic. Clear articulation, no caricature."
+    },
+    "NURSE": {
+      "voice": "Laomedeia",
+      "experimental": false,
+      "casting_ref": "Casting 02 (Laomedeia - adult female)",
+      "description": "พยาบาล รพ. (19/19A) สุภาพ ฉับไว รีบเร่ง",
+      "style": "Natural spoken Thai. Adult Thai female hospital triage nurse in her late 20s to early 30s. Polite, brisk, practical and pressed for time in a crowded waiting room. Clear articulation, no caricature."
+    },
+    "G03_WORKER": {
+      "voice": "Autonoe",
+      "experimental": false,
+      "casting_ref": "Casting 02 (Autonoe - adult female, distinct from Aoede & Laomedeia)",
+      "description": "คนลุก / G03 พนักงานหญิงโรงงาน (W16/T16) ใจร้อน กลัวโดนหักเบี้ยขยัน",
+      "style": "Natural spoken Thai. Working-class Thai adult female factory shift worker in her late 20s to early 30s. Tired, practical, slightly impatient, brushing off a minor scratch so she will not lose her attendance bonus. Clear articulation, no caricature."
+    },
+    "HOSPITAL_PA": {
+      "voice": "Sulafat",
+      "experimental": false,
+      "casting_ref": "Casting 02 (Sulafat - approved, distinct from all dialogue roles)",
+      "description": "เสียงประกาศ รพ. โทนประกาศนุ่ม (เรียกคิว 085)",
+      "style": "Natural spoken Thai. Polite, gentle Thai female hospital PA announcer calling queue numbers calmly and clearly over a waiting-room intercom. Soft, unhurried, neutral warmth, no caricature."
+    }
+  },
+  "series": {
+    "what_if_thailand": {
+      "characters": {
+        "NARRATOR": {
+          "inherits": "NARRATOR"
+        },
+        "TAXI": {
+          "inherits": "TAXI"
+        },
+        "FASAI": {
+          "inherits": "FASAI"
+        },
+        "AUNTIE_JIM": {
+          "inherits": "AUNTIE_JIM"
+        },
+        "SIDE_DRIVER": {
+          "inherits": "SIDE_DRIVER"
+        },
+        "NURSE": {
+          "inherits": "NURSE"
+        },
+        "G03_WORKER": {
+          "inherits": "G03_WORKER"
+        },
+        "HOSPITAL_PA": {
+          "inherits": "HOSPITAL_PA"
+        }
+      }
+    }
+  }
+}
