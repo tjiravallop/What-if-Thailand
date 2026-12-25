@@ -1,12 +1,12 @@
-# wit-production v1.3.0-rc3 · เจ้าของผ่านสีหน้าตรง R4
+# wit-production v1.4.1 · กติกาการเล่นมุมกล้องและคุมสเกล F3 2D
 
 Skill สำหรับ Codex ที่รวบรวมวิธีทำคลิปการ์ตูนแนวตั้ง What If Thailand จาก EP001 ถึง G6 R2 เพื่อให้ทีมเริ่มตอนใหม่ได้โดยใช้บทเรียนและเครื่องมือชุดเดิม
 
-[คำสั่งสำหรับ Codex](SKILL.md) · [ติดตั้งและรัน](references/run.md) · [บทเรียนการผลิต G0–G8](references/production.md)
+[คำสั่งสำหรับ Codex](SKILL.md) · [ติดตั้งและรัน](references/run.md) · [บทเรียนการผลิต G0–G8](references/production.md) · [กติกามุมกล้องและสเกล F3 2D](references/camera_scale.md)
 
 ลองสั่ง `$wit-production ทำตอนใหม่เรื่องรถไฟเที่ยวสุดท้าย เริ่มจากบทและสตอรีบอร์ดถึง G3` แล้วระบุความยาวและสิ่งที่อนุมัติไว้ ถ้าทำต่อจากตอนเก่าให้แนบบทหรือสถานะล่าสุดของตอนนั้นด้วย
 
-เพิ่มแนวทาง [Hook 0–3 วินาที และ Signature 3–10 วินาที](references/production.md#opening) พร้อมการตรวจซับและรอยต่อใน G1/G5
+เพิ่มแนวทาง [Hook 0–3 วินาที และ Signature 3–10 วินาที](references/production.md#opening) พร้อมการตรวจซับและรอยต่อใน G1/G5 และเพิ่ม [กติกาการเล่นมุมกล้องและคุมสเกล F3 2D](references/camera_scale.md) พร้อม helper `scripts/camera_scale.js`
 
 ## ขอบเขตรุ่นแรก
 
@@ -18,6 +18,7 @@ Codex ใช้คู่มือช่วยวางเรื่องแล�
 | --- | --- |
 | วิธีเรียก ขอบเขตและลำดับการทำงานของ Codex | SKILL.md |
 | บทเรียนที่ใช้ได้หลายตอน เช่น วิธีแก้มือผิดท่าและจังหวะเสียงติ๊ด | references/production.md |
+| กติกาการเล่นมุมกล้อง คุมสเกล F3 2D, Tracking, FPS/3PS และรอยต่อข้ามคัต | [references/camera_scale.md](references/camera_scale.md) และ `scripts/camera_scale.js` |
 | การติดตั้งและคำสั่งรัน | references/run.md |
 | รูปแบบข้อมูลช็อตและตัวอย่าง | templates/episode.json และ scripts/studio.py |
 | การวางตัวละคร กล้อง และการเคลื่อนที่ | scripts/stage.js |
@@ -37,7 +38,7 @@ Codex ใช้คู่มือช่วยวางเรื่องแล�
 set -e
 S=.agents/skills/wit-production
 D=$(mktemp -d)
-Z="$D/wit-production-1.3.0-rc3.zip"
+Z="$D/wit-production-1.4.1.zip"
 python3 "$S/scripts/bundle.py" "$Z"
 unzip -q "$Z" -d "$D"
 test "$(cat "$D/wit-production/assets/source.txt")" = "$(git rev-parse HEAD)"
@@ -54,6 +55,7 @@ sha256sum "$Z"
 
 ## ประวัติรุ่น
 
+- 1.4.1 — เพิ่ม [กติกาการเล่นมุมกล้องและคุมสเกล F3 2D](references/camera_scale.md) (กฎแกนหลัก 5 ข้อ + สูตรฉายและ Foot-Lock จาก Pilot T15–T17 + 14 ตัวอย่างอ้างอิง) และ helper กลาง `scripts/camera_scale.js` (`scaleAtY`, `invDepthLerp`, `projectPinHole`, `leadLockX`, `minZoomForRoll`, `cameraBob` steady/FPS/3PS, `objectWipeX`, `drawTopDownPerson`, `drawScaleGuide`)
 - 1.4.0 — ผนวกรวม P9 + G5 เป็นระบบเดียว (`f3-scenes.js`, `unified_demo.json`): โหลด T14–T48 และ `props_library` แบบ On-demand, Shot Templates + JS Hook, Multi-series Config, 6 Color Presets + คุม `rimStrength`, Silhouette 2 โหมด, Incremental SHA-256 Cache, `--workers` ขนาน, auto `contacts.json` และ BT.709
 - 1.3.0-rc3 — [สีหน้าตรง R4](references/p9.md) ผ่านแล้ว เพิ่ม 8 อารมณ์ต่อหัวคน 90 รหัส รวมกับ worry เดิมเป็น 810 แบบ พร้อมตัวเทียบมุมเฉียงและส่งออก PNG
 - 1.3.0-rc2 — [หัว P9 R3](references/p9.md) รอรีวิว เพิ่มภาพ 4 มุมต่อรหัสสำหรับหัว 120 รหัส รวม 480 ภาพ เพิ่มโหมดซูมหัวและ PDF เทียบต้นฉบับ คงท่าวิ่ง R2 และชุดเดิม
