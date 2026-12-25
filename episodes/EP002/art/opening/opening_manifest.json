@@ -26,30 +26,35 @@
     940
   ],
   "camera_recommendation_03": {
-    "motion": "Slow Push-in (scale 1.00 -> 1.12 over 0-4s toward vp [800, 940])",
+    "motion": "Slow Push-in (scale 1.00 -> 1.12 over 0-4s toward vp [800, 940]) — now supports multi-plane 2.5D Parallax via layers/layers_manifest.json",
     "brake_light_overlay": "episodes/EP002/art/opening/brake_light_glow_overlay.svg",
-    "overlay_blend": "screen, gentle 0.35-0.55 opacity breathing (0.4Hz, strictly <3Hz)"
+    "overlay_blend": "screen, gentle 0.35-0.55 opacity breathing (0.4Hz, strictly <3Hz)",
+    "parallax_layers_manifest": "episodes/EP002/art/opening/layers/layers_manifest.json"
   },
   "options": [
     {
       "id": "OPTION_A",
       "file": "episodes/EP002/art/opening/opening_opt_a_1600x1920.png",
+      "layers_dir": "episodes/EP002/art/opening/layers/opt_a/",
       "title": "Classic Skyline Dusk (Photo 1 + Photo 3)",
-      "strengths": "Widest clean sky headroom for Opening Typography; strong Bangkok CBD skyline (Photo 1) + horizontal BTS viaduct; crisp F3 ink linework."
+      "strengths": "Widest clean sky headroom for Opening Typography; strong Bangkok CBD skyline (Photo 1) + horizontal BTS viaduct; crisp F3 ink linework; includes 2K upscaled sky plate."
     },
     {
       "id": "OPTION_B",
       "file": "episodes/EP002/art/opening/opening_opt_b_1600x1920.png",
+      "layers_dir": "episodes/EP002/art/opening/layers/opt_b/",
       "title": "Dramatic Twilight & Brake Glow (Photo 3 + Photo 5)",
-      "strengths": "Highest contrast for bright white/gold Opening Typography against deep twilight sky; glowing red brake-light sea on left vs headlights on right; includes tuk-tuk + curved BTS viaduct matching T19."
+      "strengths": "Highest contrast for bright white/gold Opening Typography against deep twilight sky; glowing red brake-light sea on left vs headlights on right; includes tuk-tuk + separate BTS viaduct & train layer."
     },
     {
       "id": "OPTION_C",
       "file": "episodes/EP002/art/opening/opening_opt_c_1600x1920.png",
+      "layers_dir": "episodes/EP002/art/opening/layers/opt_c/",
       "title": "Golden Clouds & T19 Continuity (Photo 1 + Photo 3)",
-      "strengths": "Closest sky palette continuity to T19 and Sky_BKK_RainyDusk_1751; vibrant sunset clouds, Thai cream-red & orange buses, curved BTS viaduct."
+      "strengths": "Closest sky palette continuity to T19 and Sky_BKK_RainyDusk_1751; vibrant sunset clouds, Thai cream-red & orange buses, separate BTS viaduct & train layer."
     }
   ],
   "review_contact_sheet": "episodes/EP002/art/opening/opening_options_review.jpg",
+  "layers_verification_sheet": "episodes/EP002/art/opening/layers/layers_verification_review.jpg",
   "prompt_and_workflow_doc": "episodes/EP002/art/opening/OPENING_ART_BRIEF_AND_WORKFLOW.md"
 }

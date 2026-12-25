@@ -1,0 +1,191 @@
+{
+  "episode": "EP002",
+  "shot_id": "SC01_SH01",
+  "purpose": "Separated RGBA parallax layers for EP002 Opening Hero Traffic Jam (Options A, B, C)",
+  "source_canvas": [1000, 1200],
+  "master_canvas": [1600, 1920],
+  "scale_to_master": 1.6,
+  "vanishing_point_in_1600": [800, 940],
+  "center_crop_1080x1920_in_1600": {
+    "x": 260,
+    "y": 0,
+    "w": 1080,
+    "h": 1920
+  },
+  "verification_sheet": "episodes/EP002/art/opening/layers/layers_verification_review.jpg",
+  "resolution_note": "Raw layers are 1000x1200 base (center crop 675x1200) — sharper than 540p preview; for final 1080p master, upscale the selected option's PNG layers 2x (like opt_a/opening_opt_a_background_2k.jpg) or keep sky/buildings at 1000x1200 with slight depth-of-field softening.",
+  "parallax_recipe_03": {
+    "duration_sec": 4.0,
+    "anchor_origin_in_1600": [800, 940],
+    "rule": "Keep road + foreground traffic coupled closely (diff <= 0.02 scale) so wheels never slide across lane lines; let sky, buildings, and BTS viaduct separate gently for crisp 2.5D depth.",
+    "depth_multipliers": {
+      "background_sky": { "scale_start": 1.00, "scale_end": 1.03, "dy_px": 0 },
+      "midground_buildings": { "scale_start": 1.00, "scale_end": 1.07, "dy_px": 6 },
+      "bts_viaduct_and_train": { "scale_start": 1.00, "scale_end": 1.10, "dy_px": 10, "optional_train_slide": "subtle horizontal parallax along viaduct" },
+      "empty_road": { "scale_start": 1.00, "scale_end": 1.13, "dy_px": 14 },
+      "foreground_traffic": { "scale_start": 1.00, "scale_end": 1.14, "dy_px": 16 }
+    }
+  },
+  "options": {
+    "OPTION_A": {
+      "master_plate": "episodes/EP002/art/opening/opening_opt_a_1600x1920.png",
+      "whole_frame_mae_vs_master": 8.02,
+      "layers": [
+        {
+          "zIndex": 0,
+          "id": "background",
+          "role": "background_sky_skyline_bts",
+          "file": "episodes/EP002/art/opening/layers/opt_a/opening_opt_a_1600x1920_background_v2.png",
+          "file_2k": "episodes/EP002/art/opening/layers/opt_a/opening_opt_a_background_2k.jpg",
+          "raw_size": [1000, 1251],
+          "raw_size_2k": [1598, 2000],
+          "in_1000x1200": { "x": 0, "y": 0, "w": 1000, "h": 1200 },
+          "in_1600x1920": { "x": 0, "y": 0, "w": 1600, "h": 1920 },
+          "depth_group": "background_sky"
+        },
+        {
+          "zIndex": 1,
+          "id": "layer_1",
+          "role": "midground_buildings",
+          "file": "episodes/EP002/art/opening/layers/opt_a/opening_opt_a_1600x1920_layer_1.png",
+          "raw_size": [1000, 788],
+          "in_1000x1200": { "x": 0, "y": 0, "w": 1000, "h": 788 },
+          "in_1600x1920": { "x": 0, "y": 0, "w": 1600, "h": 1261 },
+          "depth_group": "midground_buildings"
+        },
+        {
+          "zIndex": 2,
+          "id": "layer_2",
+          "role": "empty_road_and_trees",
+          "file": "episodes/EP002/art/opening/layers/opt_a/opening_opt_a_1600x1920_layer_2.png",
+          "raw_size": [1000, 691],
+          "in_1000x1200": { "x": 0, "y": 509, "w": 1000, "h": 691 },
+          "in_1600x1920": { "x": 0, "y": 814, "w": 1600, "h": 1106 },
+          "depth_group": "empty_road"
+        },
+        {
+          "zIndex": 3,
+          "id": "layer_3",
+          "role": "foreground_traffic",
+          "file": "episodes/EP002/art/opening/layers/opt_a/opening_opt_a_1600x1920_layer_3.png",
+          "raw_size": [1000, 565],
+          "in_1000x1200": { "x": 0, "y": 635, "w": 1000, "h": 565 },
+          "in_1600x1920": { "x": 0, "y": 1016, "w": 1600, "h": 904 },
+          "depth_group": "foreground_traffic"
+        }
+      ]
+    },
+    "OPTION_B": {
+      "master_plate": "episodes/EP002/art/opening/opening_opt_b_1600x1920.png",
+      "whole_frame_mae_vs_master": 8.10,
+      "layers": [
+        {
+          "zIndex": 0,
+          "id": "background",
+          "role": "background_twilight_sky",
+          "file": "episodes/EP002/art/opening/layers/opt_b/opening_opt_b_1600x1920_background.png",
+          "raw_size": [1000, 1200],
+          "in_1000x1200": { "x": 0, "y": 0, "w": 1000, "h": 1200 },
+          "in_1600x1920": { "x": 0, "y": 0, "w": 1600, "h": 1920 },
+          "depth_group": "background_sky"
+        },
+        {
+          "zIndex": 1,
+          "id": "layer_1",
+          "role": "midground_buildings_and_trees",
+          "file": "episodes/EP002/art/opening/layers/opt_b/opening_opt_b_1600x1920_layer_1.png",
+          "raw_size": [1000, 673],
+          "in_1000x1200": { "x": 0, "y": 145, "w": 1000, "h": 673 },
+          "in_1600x1920": { "x": 0, "y": 232, "w": 1600, "h": 1077 },
+          "depth_group": "midground_buildings"
+        },
+        {
+          "zIndex": 2,
+          "id": "layer_3",
+          "role": "empty_road_and_median",
+          "file": "episodes/EP002/art/opening/layers/opt_b/opening_opt_b_1600x1920_layer_3.png",
+          "raw_size": [1000, 637],
+          "in_1000x1200": { "x": 0, "y": 563, "w": 1000, "h": 637 },
+          "in_1600x1920": { "x": 0, "y": 901, "w": 1600, "h": 1019 },
+          "depth_group": "empty_road"
+        },
+        {
+          "zIndex": 3,
+          "id": "layer_2",
+          "role": "bts_viaduct_and_train",
+          "file": "episodes/EP002/art/opening/layers/opt_b/opening_opt_b_1600x1920_layer_2.png",
+          "raw_size": [648, 383],
+          "in_1000x1200": { "x": 352, "y": 356, "w": 648, "h": 383 },
+          "in_1600x1920": { "x": 563, "y": 570, "w": 1037, "h": 613 },
+          "depth_group": "bts_viaduct_and_train"
+        },
+        {
+          "zIndex": 4,
+          "id": "layer_4",
+          "role": "foreground_traffic",
+          "file": "episodes/EP002/art/opening/layers/opt_b/opening_opt_b_1600x1920_layer_4.png",
+          "raw_size": [1000, 606],
+          "in_1000x1200": { "x": 0, "y": 594, "w": 1000, "h": 606 },
+          "in_1600x1920": { "x": 0, "y": 950, "w": 1600, "h": 970 },
+          "depth_group": "foreground_traffic"
+        }
+      ]
+    },
+    "OPTION_C": {
+      "master_plate": "episodes/EP002/art/opening/opening_opt_c_1600x1920.png",
+      "whole_frame_mae_vs_master": 6.71,
+      "layers": [
+        {
+          "zIndex": 0,
+          "id": "background",
+          "role": "background_golden_clouds",
+          "file": "episodes/EP002/art/opening/layers/opt_c/opening_opt_c_1600x1920_background.png",
+          "raw_size": [1000, 1200],
+          "in_1000x1200": { "x": 0, "y": 0, "w": 1000, "h": 1200 },
+          "in_1600x1920": { "x": 0, "y": 0, "w": 1600, "h": 1920 },
+          "depth_group": "background_sky"
+        },
+        {
+          "zIndex": 1,
+          "id": "layer_1",
+          "role": "midground_buildings",
+          "file": "episodes/EP002/art/opening/layers/opt_c/opening_opt_c_1600x1920_layer_1.png",
+          "raw_size": [1000, 663],
+          "in_1000x1200": { "x": 0, "y": 111, "w": 1000, "h": 663 },
+          "in_1600x1920": { "x": 0, "y": 178, "w": 1600, "h": 1061 },
+          "depth_group": "midground_buildings"
+        },
+        {
+          "zIndex": 2,
+          "id": "layer_3",
+          "role": "empty_road_and_trees",
+          "file": "episodes/EP002/art/opening/layers/opt_c/opening_opt_c_1600x1920_layer_3.png",
+          "raw_size": [1000, 725],
+          "in_1000x1200": { "x": 0, "y": 475, "w": 1000, "h": 725 },
+          "in_1600x1920": { "x": 0, "y": 760, "w": 1600, "h": 1160 },
+          "depth_group": "empty_road"
+        },
+        {
+          "zIndex": 3,
+          "id": "layer_2",
+          "role": "bts_viaduct_and_train",
+          "file": "episodes/EP002/art/opening/layers/opt_c/opening_opt_c_1600x1920_layer_2.png",
+          "raw_size": [649, 415],
+          "in_1000x1200": { "x": 349, "y": 326, "w": 649, "h": 415 },
+          "in_1600x1920": { "x": 558, "y": 522, "w": 1038, "h": 664 },
+          "depth_group": "bts_viaduct_and_train"
+        },
+        {
+          "zIndex": 4,
+          "id": "layer_4",
+          "role": "foreground_traffic",
+          "file": "episodes/EP002/art/opening/layers/opt_c/opening_opt_c_1600x1920_layer_4.png",
+          "raw_size": [1000, 626],
+          "in_1000x1200": { "x": 0, "y": 574, "w": 1000, "h": 626 },
+          "in_1600x1920": { "x": 0, "y": 918, "w": 1600, "h": 1002 },
+          "depth_group": "foreground_traffic"
+        }
+      ]
+    }
+  }
+}

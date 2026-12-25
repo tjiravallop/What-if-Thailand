@@ -31,7 +31,11 @@
 ---
 
 ## 3. แนวทางให้ 03 มูฟนำไปประกอบ (`SC01_SH01`)
-- **Slow Push-in**: ใช้ Master Plate `1600×1920` ที่เจ้าของเลือก ซูมช้าจาก scale `1.00 → 1.12` (0–4 วิ) มุ่งเข้าจุดรวมสายตา `[800, 940]` (overscan ซ้าย–ขวา `260 px` ต่อข้าง รองรับ pan/push-in ไม่หลุดขอบ)
+- **Slow Push-in**: ใช้ Master Plate `1600×1920` หรือชุด **Parallax Layers แยกชั้น** ของตัวเลือกที่เจ้าของเลือก ซูมช้าจาก scale `1.00 → 1.12` (0–4 วิ) มุ่งเข้าจุดรวมสายตา `[800, 940]` (overscan ซ้าย–ขวา `260 px` ต่อข้าง รองรับ pan/push-in ไม่หลุดขอบ)
+- **ชุดไฟล์แยก Layer สำหรับทำ 2.5D Parallax** (`episodes/EP002/art/opening/layers/`):
+  - เก็บครบทั้ง **Option A** (4 ชั้น + `background_2k`), **Option B** (5 ชั้น แยกราง BTS+ขบวนรถ), และ **Option C** (5 ชั้น แยกราง BTS+ขบวนรถ)
+  - ไฟล์ PNG แยกชั้นเป็นแบบครอปพอดีขอบ (tight-crop บนฐาน `1000×1200`) จึงคำนวณพิกัด `(x, y, w, h)` ทั้งในสเกล `1000×1200` และ `1600×1920` พร้อม `zIndex` และค่าความเร็ว Parallax ไว้ใน **[layers/layers_manifest.json](layers/layers_manifest.json)** และตรวจภาพซ้อนเทียบต้นฉบับแล้วใน **[layers/layers_verification_review.jpg](layers/layers_verification_review.jpg)** (MAE `6.7–8.1`)
+  - **ข้อควรระวังสำหรับ 03 มูฟ**: ล็อกอัตราขยายของชั้นถนน (`empty_road`) กับชั้นรถติด (`foreground_traffic`) ให้ใกล้กัน (`1.13` vs `1.14`) เพื่อไม่ให้ล้อรถลื่นไถลออกจากเลน ส่วนชั้นท้องฟ้า (`1.03`), ตึกกลาง (`1.07`) และราง BTS (`1.10`) แยกมิติได้ชัด (สำหรับมาสเตอร์ 1080p แนะนำอัปสเกล 2× เฉพาะตัวเลือกที่เจ้าของเคาะ)
 - **Brake-Light Overlay**: ซ้อน [brake_light_glow_overlay.svg](brake_light_glow_overlay.svg) (`1600×1920`) ด้วยโหมด `screen` ความทึบ `0.30–0.50` หายใจช้าๆ `~0.4 Hz` (ห้าม flicker เกิน `3 Hz`)
 - **Opening Typography Safe Zone**: วางในกรอบฟ้า `x: 120..888, y: 288..660` (เทียบเท่า `x: 380..1220` บน plate `1600×1920`)
 
