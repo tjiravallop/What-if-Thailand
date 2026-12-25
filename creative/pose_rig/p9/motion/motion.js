@@ -29,28 +29,38 @@ globalThis.F3Motion=(()=>{
   return project(angle,key,phase,rig,rig.sample(key,phase),{cycles:a.inPlace?0:u})
  }
  // Project a caller-sampled Master pose too, including IK and paired actors.
- function project(angle,key,phase,rig,m,{cycles=0,elevation}={}){
+ function project(angle,key,phase,rig,m,{cycles=0,elevation,hasTargets=false,shotId=''}={}){
   const profile=m.profileSpec,walk=key==='walk',jump=key==='jump',roll=key==='roll'
-  const running=['run','runPanic','zRunChase','zRunStagger'].includes(key)
-  const zWalk=['zWalkDrag','zWalkLurch'].includes(key)
+  const zk=(m&&m.id&&/^z[A-Z]/.test(m.id))?m.id:key
+  const running=['run','runPanic','zRunChase','zRunStagger'].includes(zk)
+  const zIdle=['zIdleHunch','zIdleTwitch','zIdleStop','zAlertTurn'].includes(zk)||['twitch','alert'].includes(shotId)
+  const zDrag=zk==='zWalkDrag'||shotId==='drag'
+  const zLurch=['zWalkLurch','zRunStagger'].includes(zk)||['lurch','stagger'].includes(shotId)
+  const zChase=zk==='zRunChase'||shotId==='chase'
+  const zLunge=['zBiteLunge','zWalkReach'].includes(zk)||['bite','lunge'].includes(shotId)
+  const zUp=!!(rig.zombie&&!hasTargets&&(zIdle||zDrag||zLurch||zChase||zLunge))
+  const zWalk=zDrag||zk==='zWalkLurch'||shotId==='lurch'
   const hWalk=['walkBrisk','walkHeavy','hurtStagger'].includes(key)
-  const axialLoc=running||zWalk||hWalk
+  const axialLoc=running||zWalk||hWalk||zUp
 
   const yaw=angle*rad,side=sin(yaw),across=cos(yaw),oblique=abs(side),axialK=axialLoc?abs(across):0
+  const ax=zUp?across*across:0
   const width=profile.torsoWidth,w=profile.limbWidth
   const kid=profile.id==='R04',woman=profile.id==='R02',elder=profile.id==='R05'
   const travel=walk?m.cycleTravel*cycles*.5:0
   // An elevated view keeps the feet, hands and torso legible along the
-  // optical axis. Running/zombie walks use gentler pitch + true T17 perspective scale (k).
+  // optical axis. Running/zombie upright modes use gentler pitch + true T17 perspective scale (k).
   const away=(key==='faceDown'&&angle===180)||(key==='faceUp'&&angle===0)
   const basePitch=elevation??(walk?.20:axialLoc?.13:jump?.16:roll?.53:away?.36:.65)*across*across
   const pitch=axialLoc?basePitch*.55:basePitch
   const landing=(key==='faceDown'||key==='faceUp')?ease(.38,.86,phase):0
   const C=cos(pitch),S=sin(pitch)
   const beat=2*PI*phase,runSide=sin(beat-.52)
+  const zNum=rig.zombie?(parseInt(String(rig.head||'').replace(/\D/g,''),10)||1):1
+  const zSide=(zNum%2===1)?-1:1
   const sway=walk?-3.5*width*sin(2*PI*(phase-.035))
    :running?-4.2*width*cos(beat-1.02)
-   :zWalk?(-6.4*width*sin(beat-.35)+(key==='zWalkDrag'?2.8*width:0))
+   :zWalk?(-6.4*width*sin(beat-.35)+(zDrag?2.8*width*zSide:0))
    :hWalk?-(key==='hurtStagger'?5.6:3.8)*width*sin(beat-.2)
    :0
   function project(j,lateral=0,weight=1){
@@ -58,7 +68,7 @@ globalThis.F3Motion=(()=>{
    const z=f*across-x*side
    if(axialLoc&&axialK>.01){
     // T17 perspective foreshortening: advancing knee/hand grows, trailing limb recedes.
-    const focal=running?580:zWalk?610:740
+    const focal=zLunge?560:running?580:zWalk?610:zIdle?680:740
     const k=1/Math.max(.70,Math.min(1.38,1-z*axialK/focal))
     const py=(y*C+z*S+134)*k-134
     return [(x*across+f*side)*k,py,z*C-y*S]
@@ -72,43 +82,104 @@ globalThis.F3Motion=(()=>{
   const pitchAxis=t=>atan2(side*sin(t),C*cos(t)-S*across*sin(t))
   const facing=cos(tilt)*across*C-sin(tilt)*S
   const head=atan2(side*C,facing)
+  const zRear=zUp&&!front
+  // Zombie upright height lift (~93-95% of normal human, feet stay planted on y=0).
+  const zLiftExtra=zLunge?1.85:zChase?1.25:1.0
+  const zNeckLift=(front?13.5:15.5)*w*ax*zLiftExtra
+  const zFaceLift=(front?11.5:10.5)*w*ax*zLiftExtra
+  if(zUp&&ax>.001){
+   hip[1]-=5.5*w*ax*zLiftExtra
+   neck[1]-=zNeckLift
+   face[1]-=zFaceLift
+  }
   const legs=m.leg.map((l,i)=>{
    const s=i?1:-1
-   const zLane=key==='zWalkDrag'?(i?11.8:8.6):10.2
-   const lane=s*(walk?10.5:running?8.8:zWalk?zLane:hWalk?10.2:jump?13:14+landing*(i?6:3))*width
+   const zLane=zDrag?(i?11.8:8.6):10.2
+   const lane=s*(walk?10.5:running?8.8:zWalk?zLane:zUp?10.4:hWalk?10.2:jump?13:14+landing*(i?6:3))*width
    const kneeLane=lane+(running?s*2.6*width*axialK:zWalk?s*(i?2.2:-1.0)*width*axialK:0)
-   return {s,h:project(l.hip,s*(running?9.6:10)*width),knee:project(l.knee,kneeLane,.42),
-    foot:project(l.ankle,lane,0),heel:project(l.heel,lane,0),toe:project(l.toe,lane,0)}
+   const hPt=project(l.hip,s*(running?9.6:10)*width)
+   const kPt=project(l.knee,kneeLane,.42)
+   if(zUp&&ax>.001){
+    hPt[1]-=5.5*w*ax*zLiftExtra
+    kPt[1]-=2.5*w*ax*zLiftExtra
+   }
+   return {s,h:hPt,knee:kPt,foot:project(l.ankle,lane,0),heel:project(l.heel,lane,0),toe:project(l.toe,lane,0)}
   })
   const arms=m.arm.map((l,i)=>{
    const s=i?1:-1
    const brace=key==='faceUp'?ease(.2,.65,phase):key==='faceDown'?ease(.18,.57,phase):0
    const reach=jump?ease(.23,.4,phase)*(1-ease(.6,.8,phase)):0
    const contact=roll?ease(.12,.23,phase)*(1-ease(.42,.56,phase)):brace
-   if(running||zWalk){
-    // T17 running & zombie walk arm drive: dynamic reach + uneven broken-shoulder drop on zombie walks.
+   if(running||zWalk||zUp){
     const rSwing=Math.tanh((l.wrist.x-m.neck.x)/80)
+    const fwd=clamp((l.wrist.x-m.neck.x)/90)
     const isZ=rig.zombie
     const sh=project(l.shoulder,s*20.5*width,.48)
-    const elbow=project(l.elbow,s*((isZ?24:27.5)-(isZ?2.2:4.8)*rSwing)*width,.42)
-    const hand=project(l.wrist,s*((isZ?18.5:22)-(isZ?4.5:9.5)*rSwing)*width,.25)
+    const elbow=project(l.elbow,s*((isZ?24.5:27.5)-(isZ?2.0:4.8)*rSwing)*width,.42)
+    const hand=project(l.wrist,s*((isZ?19.0:22)-(isZ?4.0:9.5)*rSwing)*width,.25)
     sh[0]-=s*rSwing*2.6*width*across
-    if(zWalk){
-     const drop=(i===0?4.8:-2.2)*width*axialK+s*3.0*width*sin(beat)*axialK
+    if(zUp&&ax>.001){
+     sh[1]-=zNeckLift
+     elbow[1]-=zNeckLift*.78
+     hand[1]-=zNeckLift*.62
+    }
+    if(zDrag){
+     const drop=(i===0?4.2:-2.0)*width*axialK*zSide+s*2.6*width*sin(beat)*axialK
      sh[1]+=drop
      elbow[1]+=drop*.85
-     hand[1]+=drop*.7+sin(beat+i*1.9)*3.2*width*axialK
-     hand[0]+=sin(beat+i*1.5)*3.5*width*axialK
-    }else{
+     hand[1]+=drop*.7+sin(beat+i*1.9)*3.0*width*axialK
+     hand[0]+=sin(beat+i*1.5)*3.2*width*axialK
+    }else if(running&&!zUp){
      sh[1]+=s*width*1.7*runSide*axialK
+    }else if(running&&zUp){
+     sh[1]+=s*width*1.5*runSide*axialK
     }
-    // Keep zombie lunge/lurch arms menacing at chest/shoulder height in 0/180 instead of waving by the head.
-    if(isZ&&axialK>.5){
-     const capY=neck[1]+(zWalk?16:10)*width
-     if(hand[1]<capY)hand[1]=capY+(hand[1]-capY)*.15
-     if(elbow[1]<neck[1]+20*width)elbow[1]=neck[1]+20*width+(elbow[1]-(neck[1]+20*width))*.25
+    let handScale=1,forceBehind=false
+    if(zUp&&ax>.001){
+     if(zIdle){
+      if(front)elbow[0]+=s*3*w*ax
+     }else if(zLurch){
+      if(front){
+       elbow[0]+=s*(3+7*fwd)*w*ax
+       handScale=1+.20*fwd*ax
+       const capY=neck[1]+18*w
+       if(hand[1]<capY)hand[1]=capY+(hand[1]-capY)*.15
+      }else{
+       elbow[0]-=s*(4+10*fwd)*w*ax
+       hand[0]-=s*(8+15*fwd)*w*ax
+       if(fwd>.12)forceBehind=true
+      }
+     }else if(zChase){
+      const capY=neck[1]+24*w
+      if(hand[1]<capY)hand[1]=capY
+      if(elbow[1]<sh[1]+18*w)elbow[1]=sh[1]+18*w
+      if(front){
+       elbow[0]+=s*(3+5*fwd)*w*ax
+       handScale=1+.24*fwd*ax
+      }else{
+       elbow[0]-=s*(4+10*fwd)*w*ax
+       hand[0]-=s*(9+15*fwd)*w*ax
+       forceBehind=true
+      }
+     }else if(zLunge){
+      if(front){
+       const minHandY=neck[1]+(22+(1-fwd)*14)*w
+       if(hand[1]<minHandY)hand[1]=minHandY
+       const minElbY=sh[1]+17*w
+       if(elbow[1]<minElbY)elbow[1]=minElbY
+       elbow[0]+=s*(5+6*fwd)*w*ax
+       handScale=1+.26*fwd*ax
+      }else{
+       const minElbY=sh[1]+17*w,minHandY=sh[1]+24*w
+       if(elbow[1]<minElbY)elbow[1]=minElbY
+       if(hand[1]<minHandY)hand[1]=minHandY
+       elbow[0]-=s*(6+11*fwd)*w*ax
+       hand[0]-=s*(11+17*fwd)*w*ax
+       forceBehind=true
+      }
+     }
     }
-    return {s,sh,elbow,hand}
+    return {s,sh,elbow,hand,handScale,forceBehind}
    }
    const shoulder=21.2*width,spread=28*width
    const sh=project(l.shoulder,s*shoulder)
@@ -128,9 +199,18 @@ globalThis.F3Motion=(()=>{
    return {s,sh,elbow,hand}
   })
   const p={yaw,phase,m,rig,key,hip,neck,face,head,legs,arms,travel,floor,pitch,front,limbWidth:w,shift:0}
-  if(running&&axialK>.25)p.headRoll=runSide*.065*across
-  else if(zWalk&&axialK>.25)p.headRoll=((key==='zWalkDrag'?.19:.13)+sin(beat-.6)*.10)*across
-  else if(key==='hurtStagger'&&axialK>.25)p.headRoll=sin(beat-.4)*.11*across
+  if(zUp&&ax>.001){
+   p.zHeadScale=front?1+(zLunge?.09:.085)*ax:1-.04*ax
+   p.zShoulderBoost=1+(front?.065:.04)*ax
+   // Alternating left/right neck tilt per zombie ID (~7-9 deg, capped <=12 deg on drag).
+   const baseTilt=zDrag?.15:.135
+   const zRoll=Math.max(-.205,Math.min(.205,zSide*across*ax*(baseTilt+.03*sin(beat))))
+   p.zHeadRoll=(1-ax)*(pitchAxis(tilt)-tilt)+ax*zRoll
+  }else if(running&&axialK>.25){
+   p.headRoll=runSide*.065*across
+  }else if(key==='hurtStagger'&&axialK>.25){
+   p.headRoll=sin(beat-.4)*.11*across
+  }
   // Shoulder curve and silhouette follow the R7 blocks. A rigid sleeve
   // rotates around the joint instead of following the chest during a reach.
   p.sleeve='M-9 3Q-9 -9 0 -10Q9 -10 9 3L9 26L8 32L10 40L8 44L9 49Q0 52 -9 49L-10 45L-8 39L-9 34Z'
@@ -163,7 +243,7 @@ globalThis.F3Motion=(()=>{
    g.restore()
   }
   p.palm=(g,s,skin)=>{
-   const i=s>0?1:0,l=m.arm[i],{hand,elbow}=arms[i]
+   const i=s>0?1:0,l=m.arm[i],{hand,elbow,handScale=1}=arms[i]
    const glove=['18','20','21','23'].includes(rig.outfit)
    const color=glove?'#343039':skin
    const d=l.hand+PI/2
@@ -181,7 +261,7 @@ globalThis.F3Motion=(()=>{
     return
    }
    g.translate(hand[0],hand[1]);g.rotate(rot)
-   g.scale(w*s*(front?1:-1),w*Math.max(.54,hypot(dx,dy)))
+   g.scale(w*handScale*s*(front?1:-1),w*handScale*Math.max(.54,hypot(dx,dy)))
    const outline=new Path2D('M-4 1Q-7 -5 -7 -10Q-6 -12 -4 -10L-4 -15Q-3 -19 0 -18Q5 -18 5 -14L5 -6L4 1Z')
    g.fillStyle=color;g.fill(outline);g.strokeStyle='#151421';g.lineWidth=1.1;g.stroke(outline)
    g.lineWidth=.75;g.stroke(new Path2D('M-4 -10L-2 -7M-1 -17V-12M2 -17V-12'))
@@ -203,7 +283,9 @@ globalThis.F3Motion=(()=>{
    }
    for(const l of arms){
     const z=l.sh[2]*.32+l.elbow[2]*.38+l.hand[2]*.3
-    if(axialLoc&&oblique<=.3){
+    if(l.forceBehind){
+     put(l.layer??Math.min(trunkZ-4,z),()=>arm(l))
+    }else if(axialLoc&&oblique<=.3){
      // T17 axial depth sort: back-pumping elbow draws OVER torso at 180°, forward arm draws OVER torso at 0°.
      const armZ=l.elbow[2]*.52+l.hand[2]*.48
      put(l.layer??(armZ>=trunkZ?Math.max(trunkZ+3,armZ):Math.min(trunkZ-3,armZ)),()=>arm(l))
@@ -228,7 +310,7 @@ globalThis.F3Motion=(()=>{
    })
    put(face[2]+4,()=>{
     // Roll in screen space, including a reversed sign on left-facing views.
-    g.translate(face[0],face[1]);g.rotate((p.headRoll??pitchAxis(tilt))-tilt)
+    g.translate(face[0],face[1]);g.rotate(p.zHeadRoll!==undefined?p.zHeadRoll:(p.headRoll??pitchAxis(tilt))-tilt)
     if(away)g.scale(1-landing*.09,1-landing*.21)
     g.translate(-face[0],-face[1])
     portrait()

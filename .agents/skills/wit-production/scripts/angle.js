@@ -35,13 +35,25 @@ globalThis.P9=(()=>{
    const k=running?1/(1-depth*Math.abs(cos(yaw))/1080):1
    return [(lateral*cos(yaw)+j.x*.5*sin(yaw))*k,(j.y*.5+134)*k-134,depth]
   }
-  const width=m.profileSpec.torsoWidth
+  const zIdle=['zIdleHunch','zIdleTwitch','zIdleStop','zAlertTurn'].includes(key)
+  const zDrag=key==='zWalkDrag'
+  const zLurch=['zWalkLurch','zRunStagger'].includes(key)
+  const zChase=key==='zRunChase'
+  const zLunge=['zBiteLunge','zWalkReach'].includes(key)
+  const zUp=!!(z&&(zIdle||zDrag||zLurch||zChase||zLunge))
+  const across=cos(yaw),ax=zUp?across*across:0,zFront=across>=0
+  const width=m.profileSpec.torsoWidth,w=m.profileSpec.limbWidth
   // Neutral presentation stance. Vanishes in exact profile, never used for a run.
-  const stand=a.motion==='idle'&&!z?Math.abs(cos(yaw)):0
+  const stand=a.motion==='idle'&&!z?Math.abs(across):0
+  const zLiftExtra=zLunge?1.45:zChase?1.18:1.0
+  const zNeckLift=(zFront?13.5:15.5)*w*ax*zLiftExtra
+  const zFaceLift=(zFront?11.5:10.5)*w*ax*zLiftExtra
   const legs=m.leg.map((l,i)=>{
    const s=i?1:-1,x=s*10*width
    const track=running?x*.86:x+s*width*stand*9
-   return {s,h:project(l.hip,x),knee:project(l.knee,x+stand*s*width*4,.45),foot:project(l.ankle,track,0),
+   const hPt=project(l.hip,x),kPt=project(l.knee,x+stand*s*width*4,.45)
+   if(zUp&&ax>.001){hPt[1]-=5.5*w*ax*zLiftExtra;kPt[1]-=2.5*w*ax*zLiftExtra}
+   return {s,h:hPt,knee:kPt,foot:project(l.ankle,track,0),
            toe:project(l.toe,track,0),heel:project(l.heel,track,0)}
   })
   if(stand>0)for(const leg of legs){
@@ -49,10 +61,13 @@ globalThis.P9=(()=>{
    leg.foot[1]+=dz-4*stand*Math.abs(sin(yaw))*2
    leg.knee[1]+=dz*.45
   }
+  const hip=project(m.hip),neck=project(m.neck,0,.48),face=project(m.ear,0,.25)
+  if(zUp&&ax>.001){hip[1]-=5.5*w*ax*zLiftExtra;neck[1]-=zNeckLift;face[1]-=zFaceLift}
   const arms=m.arm.map((l,i)=>{
    const s=i?1:-1,x=s*(21+stand*3)*width
    // Elbow opens on recovery, fist comes inward on the forward swing.
    const reach=running?Math.tanh((l.wrist.x-m.neck.x)/80):0
+   const fwd=Math.max(0,Math.min(1,(l.wrist.x-m.neck.x)/90))
    const sh=project(l.shoulder,x,.48)
    const elbow=project(l.elbow,x+s*(running?10-3*reach:5),.4)
    const hand=project(l.wrist,x-s*reach*10+s*stand*width*5,.25)
@@ -61,9 +76,40 @@ globalThis.P9=(()=>{
     hand[0]+=clear
     elbow[0]+=clear*.6
    }
-   return {s,sh,elbow,hand}
+   let handScale=1,forceBehind=false
+   if(zUp&&ax>.001){
+    sh[1]-=zNeckLift;elbow[1]-=zNeckLift*.78;hand[1]-=zNeckLift*.62
+    if(zIdle&&zFront)elbow[0]+=s*3*w*ax
+    else if(zLurch){
+     if(zFront){elbow[0]+=s*(3+7*fwd)*w*ax;handScale=1+.20*fwd*ax}
+     else{elbow[0]-=s*(4+10*fwd)*w*ax;hand[0]-=s*(8+15*fwd)*w*ax;if(fwd>.12)forceBehind=true}
+    }else if(zChase){
+     const capY=neck[1]+22*w;if(hand[1]<capY)hand[1]=capY+(hand[1]-capY)*.12
+     if(zFront){elbow[0]+=s*(3+5*fwd)*w*ax;handScale=1+.24*fwd*ax}
+     else{elbow[0]-=s*(4+9*fwd)*w*ax;hand[0]-=s*(8+14*fwd)*w*ax;if(fwd>.12)forceBehind=true}
+    }else if(zLunge){
+     if(zFront){
+      const minH=neck[1]+(22+(1-fwd)*14)*w;if(hand[1]<minH)hand[1]=minH
+      const minE=sh[1]+17*w;if(elbow[1]<minE)elbow[1]=minE
+      elbow[0]+=s*(5+6*fwd)*w*ax;handScale=1+.26*fwd*ax
+     }else{
+      if(elbow[1]<sh[1]+15*w)elbow[1]=sh[1]+15*w
+      if(hand[1]<sh[1]+20*w)hand[1]=sh[1]+20*w
+      elbow[0]-=s*(5+10*fwd)*w*ax;hand[0]-=s*(10+16*fwd)*w*ax;forceBehind=true
+     }
+    }
+   }
+   return {s,sh,elbow,hand,handScale,forceBehind}
   })
-  return {yaw,head:yaw+glance*rad,z,arms,legs,hip:project(m.hip),neck:project(m.neck,0,.48),face:project(m.ear,0,.25),running,shift:0,m,rig,key,phase}
+  const res={yaw,head:yaw+glance*rad,z,arms,legs,hip,neck,face,running,shift:0,m,rig,key,phase}
+  if(zUp&&ax>.001){
+   const zNum=parseInt(String(rig.head||'').replace(/\D/g,''),10)||1
+   const zSide=(zNum%2===1)?-1:1
+   res.zHeadScale=zFront?1+(zLunge?.09:.085)*ax:1-.04*ax
+   res.zShoulderBoost=1+(zFront?.065:.04)*ax
+   res.zHeadRoll=Math.max(-.205,Math.min(.205,zSide*across*ax*((zDrag?.15:.135)+.03*sin(beat))))
+  }
+  return res
  }
  function draw(c,a,t,u,emit){
   const p=pose(a,t,u),{yaw,z}=p
@@ -234,14 +280,15 @@ globalThis.P9=(()=>{
    })
    part('hand'+s,hand,()=>{
     if(moving)return p.palm(c,s,skin)
+    const hs=arms[s>0?1:0].handScale||1
     c.translate(hand[0],hand[1]);c.rotate(Math.atan2(elbow[0]-hand[0],hand[1]-elbow[1]))
-    c.scale(w*s*(front?1:-1),w);handShape(s)
+    c.scale(w*hs*s*(front?1:-1),w*hs);handShape(s)
    })
   }
   function torso(){
    c.translate(...hip.slice(0,2));c.rotate(Math.atan2(neck[0]-hip[0],hip[1]-neck[1]))
    const height=Math.hypot(neck[0]-hip[0],neck[1]-hip[1])
-   c.scale(p.cut?.width??p.m.profileSpec.torsoWidth*(1-.22*oblique),height/80);c.translate(0,-80)
+   c.scale((p.cut?.width??p.m.profileSpec.torsoWidth*(1-.22*oblique))*(p.zShoulderBoost||1),height/80);c.translate(0,-80)
    const waist=senior?25:female?18:20
    const hem=is('06')?112:is('29','W20')?97:79
    const coat=is('06','07','09','15','22','29','W03','W04','W08','W10','W17','W20')
@@ -370,13 +417,13 @@ globalThis.P9=(()=>{
    if(z)path('M-21 24L-6 35L-17 30L-3 50L-20 39Z M20 58L12 71L15 60L6 69Z',fold)
   }
   function portrait(){
-   const id=p.rig.head, facing=cos(p.head), k=p.m.headScale||1
+   const id=p.rig.head, facing=cos(p.head), k=(p.m.headScale||1)*(p.zHeadScale||1)
    // Snap the drawing, never the joint. The ear follows the master even
    // while the head glances independently of the torso.
    c.translate(face[0],face[1])
    // Project the infected hunch onto the screen, reversing tilt on the left.
    const lateral=sin(p.head)
-   c.rotate((p.m.tilt||0)*(z ? lateral : 1))
+   c.rotate(!moving&&p.zHeadRoll!==undefined?p.zHeadRoll:(p.m.tilt||0)*(z ? lateral : 1))
    c.imageSmoothingQuality='high'
    const straight=Math.cos(22.5*rad)
    const useArt=!a.sheetFace&&(z||!a.face||a.face==='worry')
@@ -413,7 +460,7 @@ globalThis.P9=(()=>{
   }
   const order=(a,b)=>(a.foot||a.elbow)[2]-(b.foot||b.elbow)[2]
   legs.sort(order);arms.sort(order);legs.forEach(leg)
-  const behind=b=>p.running?(cos(yaw)<-.85||b.s*side>.35):(!front&&oblique<.38||b.s*side>.35)
+  const behind=b=>b.forceBehind||(p.running?(cos(yaw)<-.85||b.s*side>.35):(!front&&oblique<.38||b.s*side>.35))
   arms.filter(behind).forEach(arm)
   part('torso',hip,torso)
   part('neck',neck,()=>{

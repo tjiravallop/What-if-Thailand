@@ -313,7 +313,7 @@
   const list=cast.map((a,j)=>{
    const {m,rig}=a,angle=(view+a.angle+720)%360
    const feedAngle=feeding&&axial?38:0
-   const p=F3Motion.project(angle+feedAngle,a.key,u,rig,m,{elevation:pitch})
+   const p=F3Motion.project(angle+feedAngle,a.key,u,rig,m,{elevation:pitch,hasTargets:a.targets.length>0||masterPair,shotId:id})
    if(feeding){
     // Stage the pair along a shallow diagonal and keep the victim on the floor.
     p.floor=m.hip.x*.5*c*D
@@ -514,7 +514,8 @@
     const rot=rearDriver?0:p.bat?.rotation??atan2(hand[0]-elbow[0],elbow[1]-hand[1])
     const opts={side:i?'left':'right',view:actualView,width:6.4*size,angle:rot,skin,x:hand[0],y:hand[1]}
     if(pose==='point'||pose==='claw'){
-     g.save();g.translate(hand[0],hand[1]);g.rotate(rot);g.scale(size*(i?1:-1),size)
+     const hs=pose==='claw'?(p.arms[i].handScale||1):1
+     g.save();g.translate(hand[0],hand[1]);g.rotate(rot);g.scale(size*hs*(i?1:-1),size*hs)
      if(pose==='point'){
       box(g,-5,-12,11,13,3,skin,1.1)
       box(g,-5,-24,3.8,16,1.8,skin,1)
