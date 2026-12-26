@@ -1836,12 +1836,6 @@
           ctx.restore();
           drawRainStreaks(f, 0.25);
           ctx.restore();
-          if (isBeep) {
-            // Visual punch card during exact 8-frame beep (f8..16)
-            box(250, 1210, 480, 130, INK, 24);
-            strokeBox(250, 1210, 480, 130, GOLD, 6, 24);
-            text('[ติ๊ด!]', 1296, 72, GOLD, 490, 440);
-          }
         } else if (f < 58) {
           const tTw = seg(f, 16, 28);
           const tRec = seg(f, 28, 58);

@@ -441,10 +441,10 @@ console.log(`actor_motion_audit: PASS (${pairs.length} human pairs + Z01 5-mode,
     audit_out = sp.check_output(['node', '-e', audit_js], cwd=REPO_ROOT, text=True).strip()
     print(f'[plan] {audit_out}')
     print(f'[plan] PASS: 39 shots | {TOTAL_FRAMES} frames ({TOTAL_FRAMES/FPS:.2f}s) | {len(refs)} assets verified | 0 missing')
-    print(f'[plan] Locked silent-speech shots: {sorted(SILENT_SHOTS)} | Censor beep: f2288 (8f)')
+    print(f'[plan] Locked silent-speech shots: {sorted(SILENT_SHOTS)} | SH27 zombie growl + SH28 single panic cue')
 
     sub_style = {'FontSize': 12, 'Bold': -1, 'Outline': 2, 'Shadow': 0, 'MarginV': 54, 'MarginL': 24, 'MarginR': 34}
-    tracks_for_qc = [{'at': 2288, 'beep': 8}]
+    tracks_for_qc = []
     report = run_all_qc(srt_text, timeline, tracks_for_qc, None, sub_style, True, width=1080, height=1920, fps=24)
     print_report(report)
 
@@ -698,7 +698,7 @@ def cmd_render(args):
                     })
             qc_frames.append({**rec, 'heads': heads_box})
         write_atomic_text(out_dir, 'qa.json', json.dumps(qc_frames, separators=(',', ':')))
-        report = run_all_qc(srt_text, timeline, [{'at': 2288, 'beep': 8}], qc_frames, sub_style, burn, width=1080, height=1920, fps=24)
+        report = run_all_qc(srt_text, timeline, [], qc_frames, sub_style, burn, width=1080, height=1920, fps=24)
         write_atomic_text(out_dir, 'qa_report.json', json.dumps(report, ensure_ascii=False, indent=2))
         print_report(report)
         sums = []

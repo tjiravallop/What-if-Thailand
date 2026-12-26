@@ -264,36 +264,13 @@ def assemble_r03_audio(
             # If the previous cue ran slightly past its shot cut (e.g. slower retake on SH02),
             # shift this cue forward by a clean 3-frame (125ms) breath gap so voices never overlap or clip.
             min_pos = prev_end_samp + 3 * SPF
-            if pos < min_pos and cid != 'R03_SC05_SH28_L02':
+            if pos < min_pos:
                 # Only shift as far as still fits inside this shot's end boundary
                 latest_pos = max(pos, (sh_end - start_frame) * SPF - sig_samps)
                 pos = min(min_pos, latest_pos)
             # Never hard-chop a spoken word mid-syllable at sh_end; let natural tail play cleanly.
             _mix_interleaved(voice_bus, tot, sig, pos, 1.0)
             prev_end_samp = max(prev_end_samp, pos + sig_samps)
-            # Optional SH28_L03: taxi driver panicked yell while bursting out the door & running away (f2338..f2376)
-            if cid == 'R03_SC05_SH28_L02':
-                l03_man = voice_dir / 'manual' / 'R03_SC05_SH28_L03.wav'
-                l03_std = voice_dir / 'R03_SC05_SH28_L03.wav'
-                l03_src = l03_man if l03_man.is_file() else l03_std
-                if l03_src.is_file():
-                    s3 = decode_wav_mono_or_stereo(l03_src)
-                    s3_n = len(s3) // 2
-                    # Trim leading and trailing silence for crisp panic attack right on door burst
-                    first_nz = 0
-                    while first_nz < s3_n and max(abs(s3[first_nz * 2]), abs(s3[first_nz * 2 + 1])) < 0.008:
-                        first_nz += 1
-                    last_nz3 = s3_n
-                    while last_nz3 > first_nz and max(abs(s3[(last_nz3 - 1) * 2]), abs(s3[(last_nz3 - 1) * 2 + 1])) < 0.008:
-                        last_nz3 -= 1
-                    if last_nz3 > first_nz:
-                        f0 = max(0, first_nz - int(0.010 * SR))
-                        f1 = min(s3_n, last_nz3 + int(0.025 * SR))
-                        s3 = s3[f0 * 2 : f1 * 2]
-                    s3_samps = len(s3) // 2
-                    pos3 = max((2338 - start_frame) * SPF, prev_end_samp + 2 * SPF)
-                    _mix_interleaved(voice_bus, tot, s3, pos3, 1.08)
-                    prev_end_samp = max(prev_end_samp, pos3 + s3_samps)
         loaded_cues += 1
 
     if missing_cues:
@@ -302,18 +279,7 @@ def assemble_r03_audio(
             '(ensure episodes/EP002/r03/audio/voice/*.wav exist on VM, or pass --guide on Dev)'
         )
 
-    # Locked CENSOR_BEEP_SH28: exact 8 frames at global frame 2288 (1000 Hz)
-    beep_at, beep_frames, beep_hz = 2288, 8, 1000.0
-    if start_frame < beep_at + beep_frames and end_frame > beep_at:
-        beep_pos = (beep_at - start_frame) * SPF
-        # Check zero speech overlap under censor beep
-        chk_s = max(0, beep_pos) * 2
-        chk_e = min(tot, beep_pos + beep_frames * SPF) * 2
-        if chk_e > chk_s:
-            max_v = max(abs(voice_bus[i]) for i in range(chk_s, chk_e, 16))
-            if max_v > 0.04:
-                print(f'[WARN] Speech energy ({max_v:.3f}) detected under censor beep at f{beep_at}', flush=True)
-        _add_sine(voice_bus, tot, beep_pos, beep_frames / FPS, beep_hz, amp=0.24, fade_s=0.005)
+    # Clean mix: censor beep removed (SH28 is now a single panicked fleeing yell after SH27 zombie growl).
 
     # Clean mix: constant synthetic white-noise rain bed and 8-bit sine bass BGM removed
     # (keep voice + punctual SFX crisp until a real licensed BGM track is provided).
