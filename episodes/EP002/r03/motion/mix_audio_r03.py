@@ -274,25 +274,8 @@ def assemble_r03_audio(
                 print(f'[WARN] Speech energy ({max_v:.3f}) detected under censor beep at f{beep_at}', flush=True)
         _add_sine(voice_bus, tot, beep_pos, beep_frames / FPS, beep_hz, amp=0.24, fade_s=0.005)
 
-    # Ambient rain bed (f0..3312; dead silent on SH39)
-    rain_end = min(tot, max(0, (3312 - start_frame) * SPF))
-    if rain_end > 0:
-        _add_noise(bed_bus, tot, 0, rain_end / SR, amp=0.028, alpha_lp=0.09, seed=42)
-
-    # Subtle suspense bass pulse every 0.75s (muted in SH18, SH27, SH38, SH39)
-    notes = [73.42, 87.31, 82.41, 73.42, 65.41, 73.42, 98.0, 82.41]
-    t0_s = start_frame / FPS
-    t1_s = end_frame / FPS
-    b_idx = int(t0_s / 0.75)
-    while b_idx * 0.75 < t1_s:
-        bt = b_idx * 0.75
-        gf = int(round(bt * FPS))
-        if not ((1392 <= gf < 1440) or (2208 <= gf < 2280) or (3216 <= gf < 3360)):
-            pos = int(round((bt - t0_s) * SR))
-            freq = notes[b_idx % len(notes)]
-            w1 = 2.0 * math.pi * freq / SR
-            _add_mono(bed_bus, tot, pos, lambda i, m, w=w1: (0.75 * math.sin(w * i) + 0.25 * math.sin(2.0 * w * i)) * math.exp(-3.8 * i / SR), int(0.62 * SR), 0.032)
-        b_idx += 1
+    # Clean mix: constant synthetic white-noise rain bed and 8-bit sine bass BGM removed
+    # (keep voice + punctual SFX crisp until a real licensed BGM track is provided).
 
     # Helper to place SFX at global frame
     def at_f(gf: float) -> int:
