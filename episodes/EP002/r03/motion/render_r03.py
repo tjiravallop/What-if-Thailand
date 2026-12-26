@@ -682,8 +682,23 @@ def cmd_render(args):
 
     if is_whole_ep:
         write_atomic_text(out_dir, 'timeline.json', json.dumps(timeline, indent=2))
-        write_atomic_text(out_dir, 'qa.json', json.dumps(all_qa, separators=(',', ':')))
-        report = run_all_qc(srt_text, timeline, [{'at': 2288, 'beep': 8}], all_qa, sub_style, burn, width=1080, height=1920, fps=24)
+        qc_frames = []
+        for rec in all_qa:
+            heads_box = []
+            for h in rec.get('heads', []):
+                if 'x0' in h and 'x1' in h and 'y0' in h and 'y1' in h:
+                    heads_box.append(h)
+                else:
+                    cx, cy, r = h.get('x', 0), h.get('y', 0), h.get('r', 16)
+                    heads_box.append({
+                        'actor': h.get('actor') or h.get('id', '?'),
+                        'layer': h.get('layer', 'hero'),
+                        'sil': bool(h.get('sil', False)),
+                        'x0': cx - r, 'x1': cx + r, 'y0': cy - r, 'y1': cy + r,
+                    })
+            qc_frames.append({**rec, 'heads': heads_box})
+        write_atomic_text(out_dir, 'qa.json', json.dumps(qc_frames, separators=(',', ':')))
+        report = run_all_qc(srt_text, timeline, [{'at': 2288, 'beep': 8}], qc_frames, sub_style, burn, width=1080, height=1920, fps=24)
         write_atomic_text(out_dir, 'qa_report.json', json.dumps(report, ensure_ascii=False, indent=2))
         print_report(report)
         sums = []
