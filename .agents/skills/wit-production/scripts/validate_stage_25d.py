@@ -34,6 +34,54 @@ def token(v, path, pattern=r"[A-Za-z0-9_-]+"):
     require(isinstance(v, str) and re.fullmatch(pattern, v), path)
 
 
+def camera_preset(c, n, ids):
+    fields(c, "camera", "preset target", "framing yaw fovY side shake trigger arc from to shoulder roll")
+    kind = c["preset"]
+    require(kind in ("tracking", "dolly", "orbit", "ots", "closeup", "fps", "3ps"), "camera.preset")
+    token(c["target"], "camera.target")
+    require(c["target"] in ids, "camera.target")
+    require(c.get("framing", "medium") in ("full", "medium", "close"), "camera.framing")
+    side = c.get("side", "center")
+    require(side in ("center", "left", "right") or (kind == "tracking" and side == "auto"), "camera.side")
+    if kind == "ots":
+        token(c.get("shoulder"), "camera.shoulder")
+        require(side != "center" and c["shoulder"] in ids - {c["target"]}, "camera.shoulder/side")
+    require(c.get("shake", "steady") in ("steady", "walk", "run", "shock", "gait"), "camera.shake")
+    trigger = c.get("trigger", 0)
+    require(type(trigger) is int and 0 <= trigger < n, "camera.trigger")
+    for key in ("fovY", "yaw", "arc", "from", "to", "roll"):
+        require(number(c.get(key, 0)), "camera." + key)
+    require(20 <= c.get("fovY", 40) <= 75 and abs(c.get("roll", 0)) <= 45, "camera.fovY/roll")
+    require(abs(c.get("arc", 0)) <= 360 and min(c.get("from", 1), c.get("to", 1)) > 0, "camera.arc/from/to")
+
+
+def validate_path(a, n, ids, p):
+    if "faceTarget" in a:
+        token(a["faceTarget"], p + ".faceTarget")
+        require(a["faceTarget"] in ids - {a["id"]}, p + ".faceTarget")
+    if "waypoints" not in a:
+        require("strideM" not in a, p + ".strideM needs waypoints")
+        return
+    require(a["rig"] == "p9" and "/Z" not in a["pair"] and a["motion"] in ("walk", "run"), p + ".motion")
+    require(isinstance(a["waypoints"], list), p + ".waypoints")
+    stride = a.get("strideM", 1)
+    require(number(stride) and stride > 0, p + ".strideM")
+    prev, pos, total = 0, a["at"], 0
+    for key in a["waypoints"]:
+        fields(key, p + ".waypoints", "f at")
+        f, at = key["f"], key["at"]
+        require(type(f) is int and prev < f < n, p + ".waypoints.f")
+        vector(at, p + ".waypoints.at")
+        require(at[1] == 0, p + ".waypoints.floor")
+        distance = math.dist(pos, at)
+        if "strideM" in a:
+            limit = .42 if a["motion"] == "walk" else .34
+            require(distance / (f - prev) / stride < limit, p + ".undersampled gait")
+        total += distance
+        prev, pos = f, at
+    require(math.isfinite(total) and total > 0, p + ".travel")
+
+
 def validate_shot(q):
     """Validate one expanded stage shot. studio.py owns common cue semantics."""
     fields(q, "shot", "id frames mode stage actors",
@@ -54,25 +102,26 @@ def validate_shot(q):
     require(number(fog["near"]) and number(fog["far"]) and
             0 <= fog["near"] < fog["far"], "fog.near/far")
     keys = s["camera"]
-    require(isinstance(keys, list) and len(keys) >= 2, "camera")
-    prev = -1
-    for i, key in enumerate(keys):
-        p = f"camera[{i}]"
-        fields(key, p, "f eye target fovY", "ease")
-        require(key.get("ease", "smoothstep") in ("linear", "smoothstep"), p + ".ease")
-        f = key["f"]
-        require(type(f) is int and prev < f < n and (i or f == 0), p + ".f")
-        prev = f
-        vector(key["eye"], p + ".eye")
-        vector(key["target"], p + ".target")
-        require(key["eye"][1] > 0 and key["eye"][::2] != key["target"][::2], p + ".eye")
-        require(number(key["fovY"]) and 0 < key["fovY"] < 180, p + ".fovY")
-    require(prev == n - 1, "camera last frame")
+    if not isinstance(keys, dict):
+        require(isinstance(keys, list) and len(keys) >= 2, "camera")
+        prev = -1
+        for i, key in enumerate(keys):
+            p = f"camera[{i}]"
+            fields(key, p, "f eye target fovY", "ease")
+            require(key.get("ease", "smoothstep") in ("linear", "smoothstep"), p + ".ease")
+            f = key["f"]
+            require(type(f) is int and prev < f < n and (i or f == 0), p + ".f")
+            prev = f
+            vector(key["eye"], p + ".eye")
+            vector(key["target"], p + ".target")
+            require(key["eye"][1] > 0 and key["eye"][::2] != key["target"][::2], p + ".eye")
+            require(number(key["fovY"]) and 0 < key["fovY"] < 180, p + ".fovY")
+        require(prev == n - 1, "camera last frame")
     require(isinstance(q["actors"], list), "actors")
     ids = set()
     for i, a in enumerate(q["actors"]):
         p = f"actors[{i}]"
-        fields(a, p, "id pair rig motion at yaw height", "face phase0")
+        fields(a, p, "id pair rig motion at yaw height", "face phase0 faceTarget waypoints strideM")
         require(a.get("face", "worry") in FACES, p + ".face")
         phase = a.get("phase0", 0)
         require(number(phase) and 0 <= phase < 1, p + ".phase0")
@@ -86,6 +135,11 @@ def validate_shot(q):
         require(a["at"][1] == 0, p + ".at floor")
         require(number(a["yaw"]) and 0 <= a["yaw"] < 360, p + ".yaw")
         require(number(a["height"]) and a["height"] > 0, p + ".height")
+    for i, a in enumerate(q["actors"]):
+        validate_path(a, n, ids, f"actors[{i}]")
+    if isinstance(keys, dict):
+        require(s.get("shake", "steady") == "steady", "use camera.shake")
+        camera_preset(keys, n, ids)
 
 
 def validate_episode(ep):

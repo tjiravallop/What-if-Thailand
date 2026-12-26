@@ -3,7 +3,7 @@
 Architecture contract against work 69ac24b. Phase 2 implements corridor_v1 with P9 performers on wit/engine/stage-25d.
 The offline schema accepts future adapters. studio.py currently rejects master and scenes
 for stage shots, pending separate shadow validation. Supported in-place P9 actions are
-idle, look, lookBack, walk, run and sprint. Actor roots stay fixed even during gait.
+idle, look, lookBack, walk, run and sprint. Actor roots stay fixed unless the shot uses the waypoint extension below.
 See [local fixture and benchmark](../creative/stage_25d_demo/README.md).
 
 ## Guardrails
@@ -64,7 +64,7 @@ must already be expanded. Validate before rendering, before any cache lookup.
         "preset":{"const":"corridor_v1"},
         "shake":{"enum":["steady","fps","3ps"],"default":"steady"},
         "colorPreset":{"enum":["street_d7_chaos", "street_rush_hour", "office_d1", "bts_platform_asok", "bts_interior", "clean_neutral"]},
-        "camera":{"type":"array","minItems":2,"items":{"$ref":"#/$defs/key"}},
+        "camera":{"oneOf":[{"type":"array","minItems":2,"items":{"$ref":"#/$defs/key"}},{"$ref":"#/$defs/preset"}]},
         "style":{"const":{"material":"unlit","ink":"#0B1C29"}},
         "fog":{
           "type":"object","additionalProperties":false,"required":["near","far","color"],
@@ -89,12 +89,33 @@ must already be expanded. Validate before rendering, before any cache lookup.
         "fovY":{"type":"number","exclusiveMinimum":0,"exclusiveMaximum":180}
       }
     },
+    "preset":{
+      "type":"object","additionalProperties":false,"required":["preset","target"],
+      "properties":{
+        "preset":{"enum":["tracking","dolly","orbit","ots","closeup","fps","3ps"]},
+        "target":{"$ref":"#/$defs/id"},"shoulder":{"$ref":"#/$defs/id"},
+        "framing":{"enum":["full","medium","close"]},
+        "side":{"enum":["auto","left","center","right"]},
+        "shake":{"enum":["steady","gait","walk","run","shock"]},
+        "trigger":{"type":"integer","minimum":0},
+        "yaw":{"type":"number"},"arc":{"type":"number","minimum":-360,"maximum":360},
+        "fovY":{"type":"number","minimum":20,"maximum":75},
+        "roll":{"type":"number","minimum":-45,"maximum":45},
+        "from":{"type":"number","exclusiveMinimum":0},"to":{"type":"number","exclusiveMinimum":0}
+      }
+    },
+    "waypoint":{
+      "type":"object","additionalProperties":false,"required":["at","f"],
+      "properties":{"f":{"type":"integer","minimum":1},"at":{"$ref":"#/$defs/vec","prefixItems":[true,{"const":0}]}}
+    },
     "actor":{
       "type":"object","additionalProperties":false,
       "required":["id","pair","rig","motion","at","yaw","height"],
       "properties":{
         "id":{"$ref":"#/$defs/id"},
         "face":{"enum":["shock", "fear", "anger", "worry", "cry", "smirk", "happy", "laugh", "strain", "infected"]},
+        "waypoints":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/waypoint"}},
+        "faceTarget":{"$ref":"#/$defs/id"},"strideM":{"type":"number","exclusiveMinimum":0},
         "phase0":{"type":"number","minimum":0,"exclusiveMaximum":1,"default":0},
         "pair":{"type":"string","pattern":"^[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$"},
         "rig":{"enum":["master","p9","scenes"]},
@@ -125,8 +146,27 @@ Additional invariants:
   coincident eye/target XZ at keys and preflight all evaluated frames in Phase 2.
 - Phase 2 branches in studio.validate before the 2D actor x/y test. Retain catalog,
   timeline, captions, tracks and voice checks. Verify pair, motion and compatibility
-  against loaded libraries. V1 supports solo in-place actions only. Reject coupled casts,
+  against loaded libraries. V1 supports individually sampled actors. Reject coupled casts,
   baked scenery, unsupported root travel and missing views before queueing.
+
+## Phase 3B + 4B · Stage motion extension
+
+The [motion demo](../creative/stage_motion_demo/episode.json) exercises the extended contract.
+Without waypoints, retain Phase 2 in-place sampling. Human P9 walk/run accept strictly
+increasing shot-local waypoint frames from 1 to frames−1. Start at actor.at, repeat
+a position to pause, hold after the final key. At least one segment must travel.
+strideM overrides the calibrated full two-step cycle. The offline planner rejects
+undersampled steps. faceTarget names another actor and applies at rest. Heading
+changes snap to the nearest available costume view. Feet use eye rays to the
+billboard plane with bounded corrections for foreshortening. This is a stage
+adapter over P9 projection and its motion painter. The master rig stays unchanged.
+
+stage.camera also accepts a single [camera preset](CAMERA_MOTION.md). Keep
+stage.shake steady and use camera.shake. The target must exist. OTS needs a
+different shoulder and left/right side. Only tracking accepts auto. FPS omits
+the owner from drawing and head telemetry but retains footsteps. Apply roll
+in the perspective camera, before rasterization. Two-plate transitions are
+outside this schema. Stage cache keys cover all planner scripts.
 
 ## Phase 2 adapter boundary
 

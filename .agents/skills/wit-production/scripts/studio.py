@@ -304,11 +304,13 @@ def _render_worker(job):
             contacts = json.loads(contacts_cache.read_text(encoding='utf-8'))
             qa_data = json.loads(qa_cache.read_text(encoding='utf-8')) if qa_cache.exists() else []
             if stage_job:
+                camera = q['stage']['camera']
+                visible = len(q['actors']) - int(isinstance(camera, dict) and camera['preset'] == 'fps')
                 required(isinstance(contacts, list) and isinstance(qa_data, list)
                          and len(qa_data) == hi - lo and all(
                              isinstance(rec, dict) and rec.get('localFrame') == i
-                             and len(rec.get('heads', [])) == len(q['actors'])
-                             and len(rec.get('poses', [])) == len(q['actors'])
+                             and len(rec.get('heads', [])) == visible
+                             and len(rec.get('poses', [])) == visible
                              for i, rec in enumerate(qa_data, lo)), 'stage telemetry')
             return q['id'], name, contacts, qa_data, 0.0, True
         except (ValueError, sp.CalledProcessError, KeyError, json.JSONDecodeError):
@@ -327,6 +329,8 @@ def _render_worker(job):
             if stage_job:
                 page.route('**/*', lambda route: route.abort())
                 page.add_script_tag(path=str(diorama.THREE))
+                for planner in diorama.PLANNERS:
+                    page.add_script_tag(path=str(planner))
                 stage_path = diorama.SCRIPT
             for lib in lib_paths:
                 page.add_script_tag(path=lib)
