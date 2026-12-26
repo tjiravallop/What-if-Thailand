@@ -443,7 +443,7 @@ console.log(`actor_motion_audit: PASS (${pairs.length} human pairs + Z01 5-mode,
     print(f'[plan] PASS: 39 shots | {TOTAL_FRAMES} frames ({TOTAL_FRAMES/FPS:.2f}s) | {len(refs)} assets verified | 0 missing')
     print(f'[plan] Locked silent-speech shots: {sorted(SILENT_SHOTS)} | Censor beep: f2288 (8f)')
 
-    sub_style = {'FontSize': 13, 'Bold': -1, 'Outline': 2, 'Shadow': 0, 'MarginV': 54, 'MarginL': 18, 'MarginR': 34}
+    sub_style = {'FontSize': 12, 'Bold': -1, 'Outline': 2, 'Shadow': 0, 'MarginV': 54, 'MarginL': 24, 'MarginR': 34}
     tracks_for_qc = [{'at': 2288, 'beep': 8}]
     report = run_all_qc(srt_text, timeline, tracks_for_qc, None, sub_style, True, width=1080, height=1920, fps=24)
     print_report(report)
@@ -652,7 +652,7 @@ def cmd_render(args):
 
     # Burn Thai subtitles + encode final H.264 BT.709 + AAC 48kHz + faststart
     burn = not args.no_burn_subs
-    sub_style = {'FontSize': 13, 'Bold': -1, 'Outline': 2, 'Shadow': 0, 'MarginV': 54, 'MarginL': 18, 'MarginR': 34}
+    sub_style = {'FontSize': 12, 'Bold': -1, 'Outline': 2, 'Shadow': 0, 'MarginV': 54, 'MarginL': 24, 'MarginR': 34}
     out_mp4_name = f'{clip_tag}_{"guide_" if args.guide else ""}{w}p.mp4'
     final_mp4 = out_dir / out_mp4_name
 

@@ -252,6 +252,14 @@ def assemble_r03_audio(
                 missing_cues.append(cid)
                 continue
             sig = decode_wav_mono_or_stereo(src)
+            # Trim trailing near-silence (< -42 dB) leaving 25ms natural pad so padded TTS tails don't trigger overlaps
+            sig_n = len(sig) // 2
+            last_nz = sig_n
+            while last_nz > 0 and max(abs(sig[(last_nz - 1) * 2]), abs(sig[(last_nz - 1) * 2 + 1])) < 0.008:
+                last_nz -= 1
+            if 0 < last_nz < sig_n:
+                trim_n = min(sig_n, last_nz + int(0.025 * SR))
+                sig = sig[: trim_n * 2]
             sig_samps = len(sig) // 2
             # If the previous cue ran slightly past its shot cut (e.g. slower retake on SH02),
             # shift this cue forward by a clean 3-frame (125ms) breath gap so voices never overlap or clip.
@@ -263,6 +271,29 @@ def assemble_r03_audio(
             # Never hard-chop a spoken word mid-syllable at sh_end; let natural tail play cleanly.
             _mix_interleaved(voice_bus, tot, sig, pos, 1.0)
             prev_end_samp = max(prev_end_samp, pos + sig_samps)
+            # Optional SH28_L03: taxi driver panicked yell while bursting out the door & running away (f2338..f2376)
+            if cid == 'R03_SC05_SH28_L02':
+                l03_man = voice_dir / 'manual' / 'R03_SC05_SH28_L03.wav'
+                l03_std = voice_dir / 'R03_SC05_SH28_L03.wav'
+                l03_src = l03_man if l03_man.is_file() else l03_std
+                if l03_src.is_file():
+                    s3 = decode_wav_mono_or_stereo(l03_src)
+                    s3_n = len(s3) // 2
+                    # Trim leading and trailing silence for crisp panic attack right on door burst
+                    first_nz = 0
+                    while first_nz < s3_n and max(abs(s3[first_nz * 2]), abs(s3[first_nz * 2 + 1])) < 0.008:
+                        first_nz += 1
+                    last_nz3 = s3_n
+                    while last_nz3 > first_nz and max(abs(s3[(last_nz3 - 1) * 2]), abs(s3[(last_nz3 - 1) * 2 + 1])) < 0.008:
+                        last_nz3 -= 1
+                    if last_nz3 > first_nz:
+                        f0 = max(0, first_nz - int(0.010 * SR))
+                        f1 = min(s3_n, last_nz3 + int(0.025 * SR))
+                        s3 = s3[f0 * 2 : f1 * 2]
+                    s3_samps = len(s3) // 2
+                    pos3 = max((2338 - start_frame) * SPF, prev_end_samp + 2 * SPF)
+                    _mix_interleaved(voice_bus, tot, s3, pos3, 1.08)
+                    prev_end_samp = max(prev_end_samp, pos3 + s3_samps)
         loaded_cues += 1
 
     if missing_cues:
@@ -301,7 +332,7 @@ def assemble_r03_audio(
     if has_win(72, 144):
         _add_horn(bed_bus, tot, at_f(92), 0.65, 392, 0.13)
     if has_win(144, 240):
-        _add_noise(bed_bus, tot, at_f(148), 3.6, 0.055, alpha_lp=0.06, seed=3)
+        pass  # Clean SH03 (no synthetic white-noise static hiss)
     if has_win(240, 336):
         for k in range(3):
             _add_sine(bed_bus, tot, at_f(246 + k * 7), 0.16, 1318.5, 0.16)
@@ -339,7 +370,6 @@ def assemble_r03_audio(
         for k in range(7):
             _add_sine(bed_bus, tot, at_f(1186 + k * 11), 0.035, 1650, 0.16)
     if has_win(1272, 1344):
-        _add_noise(bed_bus, tot, at_f(1274), 2.8, 0.07, alpha_lp=0.07, seed=16)
         _add_horn(bed_bus, tot, at_f(1300), 0.42, 440, 0.20)
         _add_horn(bed_bus, tot, at_f(1322), 0.35, 370, 0.18)
     if has_win(1344, 1392):
@@ -365,9 +395,34 @@ def assemble_r03_audio(
     if has_win(2136, 2208):
         _add_sweep(bed_bus, tot, at_f(2162), 0.48, 165, 120, 0.18)
     if has_win(2208, 2280):
-        # SH27 silent suspense -> horror sub hit right on white-eye reveal (f42 = global 2250!)
-        _add_impact(bed_bus, tot, at_f(2250), 0.85, 58, 0.56, seed=27)
-        _add_sweep(bed_bus, tot, at_f(2250), 0.65, 520, 190, 0.18)
+        # SH27 white-eye reveal (f42 = global 2250): low horror sub hit + real zombie growl WAV (no sci-fi whistle)
+        _add_impact(bed_bus, tot, at_f(2248), 0.55, 55, 0.36, seed=27)
+        if not guide:
+            z_man = voice_dir / 'manual' / 'R03_SC05_SH27_ZOMBIE.wav'
+            z_std = voice_dir / 'R03_SC05_SH27_ZOMBIE.wav'
+            z_src = z_man if z_man.is_file() else z_std
+            if z_src.is_file():
+                zs = decode_wav_mono_or_stereo(z_src)
+                zn = len(zs) // 2
+                zf0 = 0
+                while zf0 < zn and max(abs(zs[zf0 * 2]), abs(zs[zf0 * 2 + 1])) < 0.008:
+                    zf0 += 1
+                zf1 = zn
+                while zf1 > zf0 and max(abs(zs[(zf1 - 1) * 2]), abs(zs[(zf1 - 1) * 2 + 1])) < 0.008:
+                    zf1 -= 1
+                if zf1 > zf0:
+                    zs = zs[max(0, zf0 - int(0.01 * SR)) * 2 : min(zn, zf1 + int(0.02 * SR)) * 2]
+                # Cap cleanly to <= 1.30s (finishes strictly before SH28 at f2280) with 40ms soft fade-out
+                max_z = int(1.30 * SR)
+                if len(zs) // 2 > max_z:
+                    zs = zs[: max_z * 2]
+                    fade_n = min(int(0.04 * SR), max_z)
+                    for k in range(fade_n):
+                        g = 1.0 - (k / float(fade_n))
+                        idx = (max_z - fade_n + k) * 2
+                        zs[idx] *= g
+                        zs[idx + 1] *= g
+                _mix_interleaved(bed_bus, tot, zs, at_f(2246), 1.20)
     if has_win(2280, 2376):
         _add_impact(bed_bus, tot, at_f(2338), 0.28, 95, 0.38, seed=28)
         for k in range(4):
