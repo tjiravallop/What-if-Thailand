@@ -14,7 +14,8 @@
     "urgent": "Slightly faster, grounded urgency while keeping articulation crisp and natural, not theatrical.",
     "whisper": "Soft, tense low-volume whisper close to the mic, no theatrical hiss.",
     "amused": "Subtly amused, wry half-smile in the voice without laughing out loud.",
-    "shocked": "Brief caught-off-guard reaction, grounded disbelief and recoil without cartoon screaming."
+    "shocked": "Brief caught-off-guard reaction, grounded disbelief and recoil without cartoon screaming.",
+    "panicked": "Sudden raw panicked yell while fleeing in terror, loud, breathless, urgent, very short (under 1.2 seconds)."
   },
   "characters": {
     "TAXI": {
@@ -65,6 +66,13 @@
       "casting_ref": "Casting 02 (Sulafat - approved, distinct from all dialogue roles)",
       "description": "เสียงประกาศ รพ. โทนประกาศนุ่ม (เรียกคิว 085)",
       "style": "Natural spoken Thai. Polite, gentle Thai female hospital PA announcer calling queue numbers calmly and clearly over a waiting-room intercom. Soft, unhurried, neutral warmth, no caricature."
+    },
+    "ZOMBIE": {
+      "voice": "Algenib",
+      "experimental": false,
+      "casting_ref": "SFX Vocal (Algenib - deep gravelly growl)",
+      "description": "เสียงคำรามซอมบี้ (SH27 เฉลยตาขาวในกระจกมองหลัง)",
+      "style": "Raw, low, gravelly, guttural zombie snarl/growl from deep in the throat. Menacing and animalistic, very short (under 1.0 second), no human dialogue."
     }
   },
   "series": {
@@ -93,6 +101,9 @@
         },
         "HOSPITAL_PA": {
           "inherits": "HOSPITAL_PA"
+        },
+        "ZOMBIE": {
+          "inherits": "ZOMBIE"
         }
       }
     }
