@@ -185,24 +185,32 @@
   }
 
   function beginCamera(zoom = 1.0, fx = W / 2, fy = H / 2, rollDeg = 0) {
-    const safeZoom = Math.max(zoom, C.minZoomForRoll(rollDeg, W, H, 1.02));
+    // Inverse-rotated viewport bounds in world space, including sub-degree roll.
+    const rad = rollDeg * Math.PI / 180;
+    const c = Math.abs(Math.cos(rad)), s = Math.abs(Math.sin(rad));
+    const spanX = W * c + H * s, spanY = H * c + W * s;
+    const safeZoom = Math.max(zoom, spanX / W, spanY / H, C.minZoomForRoll(rollDeg, W, H, 1.02));
+    const rx = spanX / (2 * safeZoom), ry = spanY / (2 * safeZoom);
+    fx = clamp(fx, rx, W - rx);
+    fy = clamp(fy, ry, H - ry);
     ctx.save();
     ctx.translate(W / 2, H / 2);
     if (rollDeg) ctx.rotate(rollDeg * Math.PI / 180);
     ctx.scale(safeZoom, safeZoom);
     ctx.translate(-fx, -fy);
-    return { zoom: safeZoom, fx, fy, rollDeg };
+    return { zoom: safeZoom, fx, fy, rollDeg, matrix: ctx.getTransform() };
   }
 
   function drawPlate(relPath, panX = 0, cropX0 = null, alpha = 1) {
     const im = img(relPath);
     if (!im) return;
-    const scaleH = H / im.height;
-    const drawW = im.width * scaleH;
-    const baseX = cropX0 === null ? (W - drawW) / 2 : -(cropX0 * scaleH);
+    const scale = Math.max(W / im.width, H / im.height);
+    const drawW = im.width * scale, drawH = im.height * scale;
+    const baseX = cropX0 === null ? (W - drawW) / 2 : -cropX0 * scale;
+    const left = clamp(baseX + panX, W - drawW, 0);
     ctx.save();
     ctx.globalAlpha *= alpha;
-    ctx.drawImage(im, baseX + panX, 0, drawW, H);
+    ctx.drawImage(im, left, (H - drawH) / 2, drawW, drawH);
     ctx.restore();
   }
 
@@ -497,16 +505,25 @@
     ctx.restore();
   }
 
-  function drawQueueTicket(id, x, y, px, py, scalePop = 1) {
+  function ticketHand(frame, x, y, height) {
+    const { origin, p } = F3Scenes.project(frame, 45).list[0];
+    const { hand } = p.arms.find(a => a.s === -1);
+    const sc = height / F3_SCENE_UNIT_H;
+    return [x + (origin[0] + hand[0]) * sc, y + (origin[1] + hand[1]) * sc];
+  }
+
+  function drawQueueTicket(cam, id, x, y, px, py, scalePop = 1) {
     if (scalePop <= 0.01) return;
     ctx.save();
     const cx = x + 157, cy = y + 99;
     ctx.translate(cx, cy);
     ctx.scale(scalePop, scalePop);
     ctx.translate(-cx, -cy);
+    const target = ctx.getTransform().inverse().multiply(cam.matrix).transformPoint({ x: px, y: py });
     const card = C.drawCalloutCard(ctx, {
       x, y, w: 314, h: 198,
-      pointer: [px, py],
+      // Cancel the badge pop only for the world-locked leader endpoint.
+      pointer: [target.x, target.y],
       badgeText: 'คิวตรวจ',
       ink: INK, bg: WHITE, accent: GOLD,
     });
@@ -857,7 +874,7 @@
     ctx.scale(2, 2); // Map logical 540x960 plate geometry to crisp 1080x1920
     ctx.translate(251, 449);
     ctx.scale(z, z);
-    ctx.translate(-370, -759);
+    ctx.translate(-370, -Math.min(759, 960 - (960 - 449) / z));
 
     // Base Option B plate (drawn at 540x960 logical fit)
     drawImageFit(OPEN_B, -130, 0, 800, 960);
@@ -901,28 +918,28 @@
   }
 
   // Wound ECU (G02 right bandaged hand close-up using REAL F3 P9 rig — obeys Rule 6: no primitive anatomy!)
-  function drawWoundHandECU(f, totalFrames, cam, x, y, scMult = 1.0, rotRad = -0.35) {
+  function drawWoundHandECU(x, y, tilt) {
+    // Render only the right arm through the P9 wardrobe painter. Keep the
+    // elbow beyond the left crop even at full extension on the glass.
     const fr = F3Scenes.sample('freeze', 0.32, G02, { face: 'fear' });
-    const proj = F3Scenes.project(fr, 315);
-    const v = proj?.list?.[0];
-    const rArm = v?.p?.arms?.find(a => a.s === -1) || v?.p?.arms?.[0];
-    if (!v || !rArm) return;
-    const baseSc = 6.2 * scMult;
-    const hx = (v.origin[0] + rArm.hand[0]) * baseSc;
-    const hy = (v.origin[1] + rArm.hand[1]) * baseSc;
+    const { p } = F3Scenes.project(fr, 315).list[0];
+    const right = p.arms.find(a => a.s === -1);
+    const reach = 48 * p.limbWidth;
+    const arm = { ...right, sh: [-2 * reach, 0], elbow: [-reach, 0], hand: [0, 0] };
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(rotRad);
-    // Soft circular/rounded-capsule mask isolating forearm + bandaged right hand cleanly
-    ctx.beginPath();
-    ctx.ellipse(-40 * scMult, 0, 230 * scMult, 118 * scMult, 0, 0, Math.PI * 2);
-    ctx.clip();
-    drawP9({
-      id: 'G02_wound_ecu', pair: G02, motion: 'freeze', face: 'fear',
-      angle: 315, fixedPhase: 0.32, wound: 'G02',
-      x: -hx, y: -hy, scale: baseSc, shadow: false,
-    }, f, totalFrames, cam, null, null);
+    ctx.rotate(tilt);
+    const scale = 16 / p.limbWidth;
+    ctx.scale(scale, scale);
+    P9.drawPart(ctx, {}, {
+      ...p,
+      paint: (g, parts) => parts.arm(arm),
+      palm: (g, sign, skin) => F3Hands.draw(g, 'fist', {
+        side: 'right', view: 315, angle: Math.PI / 2, width: 6.4 * p.limbWidth, skin,
+      }),
+    }, 'motion');
     ctx.restore();
+    drawBandageWrap(x - 38 * Math.cos(tilt), y - 38 * Math.sin(tilt), tilt, 194, 168);
   }
 
   // Per-shot asset preloading manifest
@@ -1060,7 +1077,7 @@
         // 5 minutes earlier: Phrom Phong BTS doors slide open -> EP001 crowd continuity (cleanly cropped above old EP001 sub!)
         const z = sLerp(1.24, 1.38, u);
         const cam = beginCamera(z, 540, 690);
-        drawImageFit(EP001_F2450, 0, 120, W, H);
+        drawImageFit(EP001_F2450, 0, 0, W, H);
         // Subtle platform floor gradient masking bottom edge cleanly (zero old EP001 captions!)
         const bgGrad = ctx.createLinearGradient(0, 1480, 0, H);
         bgGrad.addColorStop(0, 'rgba(11, 24, 38, 0)');
@@ -1261,7 +1278,8 @@
 
       case 'R03_SC02_SH10': {
         // Ride-hailing surge 690 THB Callout Card + G02 bandaged right hand knocking twice on taxi window!
-        const cam = beginCamera(sLerp(1.0, 1.06, u), 480, 1180);
+        const push = smooth(seg(f, 36, 55));
+        beginCamera(sLerp(1.0, 1.06, u) + push * 0.84, lerp(480, 515, push), lerp(1180, 1016, push));
         drawPlate(SKY_DUSK, 0);
         drawPlate(T30_FAR, 0);
         const taxiX = 210, roadY = 1615, taxiH = 660;
@@ -1286,12 +1304,12 @@
           const knock1 = Math.exp(-Math.pow((f - 56) / 3.2, 2));
           const knock2 = Math.exp(-Math.pow((f - 72) / 3.2, 2));
           const kx = (knock1 + knock2) * 26;
-          drawWoundHandECU(f, totalFrames, cam, lerp(-120, 290, handIn) + kx, 1180, 1.35, -0.18);
+          drawWoundHandECU(lerp(-320, 290, handIn) + kx, 1160, -0.18);
           for (const kf of [56, 72]) {
             if (f >= kf && f < kf + 14) {
               const kr = seg(f, kf, kf + 14);
               ctx.save(); ctx.globalAlpha = 1 - kr;
-              ring(425, 1140, 30 + kr * 130, WHITE, 8);
+              ring(507, 1130, 30 + kr * 130, WHITE, 8);
               ctx.restore();
             }
           }
@@ -1317,17 +1335,18 @@
 
         ctx.save();
         ctx.beginPath(); ctx.rect(0, 950, W, 970); ctx.clip();
-        const zBot = sLerp(1.42, 1.56, u);
-        const camB = beginCamera(zBot, 380, 1380);
+        const zBot = sLerp(1.90, 2.04, u);
+        beginCamera(zBot, 427, 970);
         drawPlate(SKY_DUSK, 0);
         drawPlate(T30_FAR, 0);
         drawProp(TAXI_CLEAN, 195, 1605, null, 660, { anchorX: 0.5, anchorY: 1.0 });
         ctx.restore();
-        drawWoundHandECU(f, totalFrames, camB, 460 + Math.sin(f * 0.14) * 8, 1270, 1.75, -0.22);
+        const knock = Math.exp(-Math.pow((f - 46) / 3.2, 2));
+        drawWoundHandECU(408 + knock * 40, 1270, -0.22);
         if (f >= 46 && f < 60) {
           const ua = 1 - seg(f, 46, 60);
           ctx.save(); ctx.globalAlpha = ua * 0.8;
-          ring(560, 1240, 40 + (1 - ua) * 150, MINT, 10);
+          ring(638, 1228, 40 + (1 - ua) * 150, MINT, 10);
           ctx.restore();
         }
         ctx.restore();
@@ -1514,7 +1533,7 @@
         const gx = sLerp(160, 420, seg(f, 0, 72));
         const gy = sLerp(1660, 1690, seg(f, 0, 72));
         const gH = C.scaleAtY(gy, 1020, { camRatio: 0.85, poseCrouch: 1.12 });
-        drawP9({
+        const pose = drawP9({
           id: 'G01_SH19', pair: G01,
           motion: f < 72 ? 'f3.walkHeavy' : 'freeze',
           face: 'worry', angle: 45, wound: 'G01',
@@ -1525,7 +1544,7 @@
 
         labelPill('18:45   •   โรงพยาบาล', 215, GOLD);
         const tPop = smooth(seg(f, 44, 58));
-        drawQueueTicket('085', 556, 1040, gx + 75, gy - gH * 0.42, tPop);
+        drawQueueTicket(cam, '085', 556, 1040, ...ticketHand(pose, gx + pan * 0.6, gy, gH), tPop);
         drawVignette(0.26);
         break;
       }
@@ -1613,14 +1632,14 @@
         // Real grounded hospital chair under G01 (no floating builtin stool!)
         C.drawContactShadow(ctx, 430, 1810, 210, 34, { alpha: 0.38 });
         drawProp(PROP_CHAIR_HOSP, 430, 1815, null, 720, { filter: 'saturate(75%) brightness(92%)' });
-        drawP9({
+        const pose = drawP9({
           id: 'G01_SH23_sit', pair: G01, motion: 'sit', hideBuiltinProps: true, face: 'worry',
           angle: 45, fixedPhase: 0.88 + Math.sin(f * 0.14) * 0.015, wound: 'G01',
           x: 470, y: 1805, heightPx: 1480, shadow: false,
         }, f, totalFrames, cam, null, qa);
         ctx.restore();
         const tremor = Math.sin(f * 0.9) * 3;
-        drawQueueTicket('085', 86 + tremor, 820, 620, 1260, smooth(seg(f, 6, 18)));
+        drawQueueTicket(cam, '085', 86 + tremor, 820, ...ticketHand(pose, 470, 1805, 1480), smooth(seg(f, 6, 18)));
         drawVignette(0.28);
         break;
       }
@@ -1641,9 +1660,9 @@
 
         // Falling white queue paper fluttering into bin (f6..38)
         const fall = smooth(seg(f, 6, 38));
+        const px = 536 + Math.sin(fall * Math.PI * 2.5) * 38 * (1 - fall);
+        const py = lerp(890, 1280, fall * fall);
         if (fall < 0.98) {
-          const px = 536 + Math.sin(fall * Math.PI * 2.5) * 38 * (1 - fall);
-          const py = lerp(890, 1280, fall * fall);
           ctx.save();
           ctx.translate(px, py);
           ctx.rotate(Math.sin(fall * 8) * 0.35);
@@ -1652,7 +1671,7 @@
           ctx.restore();
         }
         ctx.restore();
-        drawQueueTicket('084', 312, 700, 536, 1272, smooth(seg(f, 16, 28)));
+        drawQueueTicket(cam, '084', 312, 650, px, py, smooth(seg(f, 16, 28)));
         break;
       }
 
@@ -1889,7 +1908,7 @@
         box(476, 1676, 54, 34, WHITE, 6);
         strokeBox(476, 1676, 54, 34, INK, 3, 6);
         ctx.restore();
-        drawQueueTicket('085', 556, 940, 488, 1684, smooth(seg(f, 12, 26)));
+        drawQueueTicket(cam, '085', 556, 940, 476 + 54 / 2, 1676 + 34 / 2, smooth(seg(f, 12, 26)));
         drawVignette(0.30);
         break;
       }
