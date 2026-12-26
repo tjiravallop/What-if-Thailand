@@ -1,3 +1,20 @@
+## SH02 Signature v1 · รอเจนและฟังเทคใหม่
+
+คงล็อก 72–144 (ไม่รวม 144) ที่ 24 fps รวมตอน 3360f ใช้ Charon เดิม “ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย” คิวอื่นคงเดิม การอนุมัติด้านล่างเป็นของเทคก่อนแก้ คิว 2 ใน SRT ใช้กรอบช็อตชั่วคราว ช่องจบเสียงและระยะเวลาใน CSV รอวัดจาก WAV
+
+รันจากราก repo โดยใช้ GEMINI_API_KEY ใน environment ของ VM เท่านั้น ใช้ WAV เดิมที่ voice/R03_SC01_SH02.wav หรือเพิ่ม --reference ตามด้วยพาธ WAV เดิม ห้ามรันแบบทั้งตอน
+
+```bash
+python3 episodes/EP002/r03/audio/signature.py
+python3 episodes/EP002/r03/audio/signature.py --execute
+```
+
+สคริปต์ใช้ tts.py เดิม เฉพาะ SH02 จำกัด 1 request ไม่ retry เก็บเทคใน voice/signature_v1/ แยกจากไฟล์เดิม ถ้ามีเทคแล้วจะวัดซ้ำโดยไม่ขอเสียงใหม่ ถ้าเกิน 3 วินาทีให้พักเทคและปรับจังหวะในคิวเดิมโดยไม่ตัดคำ
+
+ฟัง review.wav เทียบต้นฉบับ ตรวจจังหวะ 0.30 วินาทีหลัง “ว่า” ด้วยหูและรูปคลื่น ค่า silence เป็นเพียงตัวช่วย ปรับเป้า +3 LU จาก WAV เดิม จำกัด true peak ที่ −1.5 dBTP เมื่อผ่านให้ใช้ review.wav เป็น voice/manual/R03_SC01_SH02.wav สำหรับ sound.py และปรับเวลาจบเสียงใน CSV/SRT ตามจริง ห้ามบวก gain ซ้ำ
+
+มี impact เดิมใน episode.json เฟรม 72 ยาว 0.46 วินาที gain 0.30 ลด Ambient รวม 12 dB เฉพาะ 3–6 วินาทีตาม sfx_plan.json ตอนมิกซ์แทร็กบรรยากาศแยก ค่านี้ไม่ได้ถูกใช้โดย sound.py อัตโนมัติ ตรวจ true peak ของมิกซ์อีกครั้ง
+
 # EP002 R03 · G3 Audio Lock, SFX Plan & SRT
 
 **สถานะ:** **G3_TIMELINE_LOCKED** — เจ้าของรันเจนเสียงจริงครบ 36 คิวและฟังผ่านทั้งหมดแล้ว ล็อก Timeline ที่ **3,360 เฟรม (140.00 วินาที @ 24 fps)**  
@@ -43,10 +60,3 @@
   4. `R03_SC04_SH20` (`Laomedeia`) ← R02 `SC04_SH12_L02`: *“คิวตรวจเบื้องต้นรอประมาณสองชั่วโมงนะคะคุณพี่”*
 - **Reuse ไม่ได้ (1 คิว — คำตรง 100% แต่เปลี่ยนตัวละคร/Voice ID):**
   5. `R03_SC03_SH15` (`Orus`, คนขับรถข้าง ๆ) ← R02 `SC03_SH10` (`Aoede`, ฟ้าใส): *“เดี๋ยวนะ… ในกลุ่มแม่บอกปิดทางด่วนแล้ว!”* — ต้องเจนใหม่ด้วย `Orus`
-
-## ผล Dry-Run Offline และคำสั่งรันจริงสำหรับเจ้าของ
-- **ผล Dry-Run:** `39 shots 3360 frames 140.0 seconds` · `selected=36 pending=36 generated=0` · **est = `$0.027554`** (เรต 2026; หากเรต 2027 ~$0.0551) · ไม่มี Error
-- **คำสั่งรันเดียวบน VM สำหรับเจ้าของ (หลังตั้ง `GEMINI_API_KEY` แล้ว):**
-```bash
-python3 .agents/skills/wit-production/scripts/studio.py tts episodes/EP002/r03/audio --execute --max-requests 40 --max-cost-usd 0.30
-```

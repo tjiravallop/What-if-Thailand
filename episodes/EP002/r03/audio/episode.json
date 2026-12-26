@@ -41,16 +41,18 @@
       "target_start_frame": 72,
       "target_end_frame_exclusive": 144,
       "frames": 72,
-      "sfx_note": "แตรไกล",
+      "sfx_note": "แตรไกลเบาลง · ลด Ambient 12 dB · impact เบาที่เฟรม 72",
       "character": "NARRATOR",
-      "emotion": "conversational",
-      "speech": "ถ้าเกิดซอมบี้ระบาดในประเทศไทย <short pause>",
-      "text": "ถ้าเกิดซอมบี้ระบาดในประเทศไทย…",
+      "voice": "Charon",
+      "emotion": "normal",
+      "style": "Deep, cinematic, confident Thai male narrator. Deliver ถ้าเกิดว่า slowly and distinctly with strong emphasis, followed by a dramatic 0.3-second pause. Continue naturally with a mysterious tone. No shouting, no exaggerated acting. Fit the complete line within 3 seconds.",
+      "speech": "ถ้าเกิดว่า <short pause> ซอมบี้ระบาดในประเทศไทย",
+      "text": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย",
       "captions": [
         [
           0,
           72,
-          "ถ้าเกิดซอมบี้ระบาดในประเทศไทย…"
+          "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย"
         ]
       ]
     },
@@ -820,6 +822,7 @@
     }
   ],
   "tracks": [
+    {"at": 72, "fx": "impact", "gain": 0.3, "note": "SH02 signature"},
     {
       "at": 2288,
       "fx": "beep",
