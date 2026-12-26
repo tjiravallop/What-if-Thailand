@@ -5,7 +5,7 @@ description: Produce and revise Thai vertical F3 cartoon reels from script to ch
 
 # What If Thailand • Production
 
-ทุกตอนตรวจ [Hook และ Signature](references/production.md#opening) ใน G1 และ G5 โดยดู 10 วินาทีแรกทั้งเปิดและปิดเสียง
+ทุกตอนตรวจ [Hook, จังหวะภาพ-เพลง และสีหน้าอารมณ์](references/production.md#opening) ใน G1–G2 และ G5–G6 โดยดู 10 วินาทีแรกทั้งเปิดและปิดเสียง (ต้องมี motion ชัดใน 0–3 วิ, สลับ MCU/CU สีหน้าอารมณ์, Overlay/แชตไม่บังตัวละคร และเปลี่ยนอารมณ์เพลง 3–4 ช่วง)
 ตัวละครตาม Character Sheet ใช้ pair จาก catalog และตรวจรหัสในคู่มือ P9 ก่อน งานหลายมุม หันตัว วิ่งตามหลัง หรือสร้าง Rig แยกชิ้น ให้อ่าน [P9 และกติกาสร้าง Asset ตามทิศ](references/p9.md) แล้วใช้ templates/p9.json
 งานจัดมุมกล้อง คุมสเกลตัวละครเทียบฉาก การวาด/ประกอบพร็อพเฉพาะช็อตให้กลืนกับ BG, Tracking/FPS/3PS และรอยต่อข้ามคัต ให้อ่าน [กติกาการเล่นมุมกล้อง คุมสเกล และวาดพร็อพ F3 2D](references/camera_scale.md) และใช้ `scripts/camera_scale.js`
 ดู [ขอบเขตและวิธีอัปเดต Skill](README.md) เมื่อต้องปรับเครื่องมือหรือออกเวอร์ชันใหม่
