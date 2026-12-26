@@ -1,0 +1,225 @@
+{
+  "version": 2,
+  "title": "โรงพยาบาล • คิวถัดไป",
+  "duration_ms": 24000,
+  "fps": 24,
+  "voice": [
+    {
+      "id": "H01",
+      "start": 0,
+      "end": 3000,
+      "emotion": "hook",
+      "left": "ถ้าหากว่า",
+      "right": "ซอมบี้เข้าโรงพยาบาล",
+      "emphasis": "ถ้าหากว่า",
+      "pacing": "slow then natural",
+      "pause_ms": 400,
+      "link": "เปิดต่ำ เน้น ว่า แล้วส่งคำถามต่อ"
+    },
+    {
+      "id": "H02",
+      "start": 3000,
+      "end": 6000,
+      "emotion": "curiosity",
+      "left": "คุณว่า",
+      "right": "มันจะไปไหนก่อน",
+      "emphasis": "ไหนก่อน",
+      "pacing": "flowing",
+      "pause_ms": 180,
+      "link": "ต่อคำถามทันที ไม่ขึ้นเสียงใหม่"
+    },
+    {
+      "id": "H03",
+      "start": 6000,
+      "end": 9000,
+      "emotion": "comedy",
+      "left": "มันเดินไป",
+      "right": "กดบัตรคิวครับ",
+      "emphasis": "บัตรคิว",
+      "pacing": "even",
+      "pause_ms": 450,
+      "link": "เฉลยเหมือนเรื่องปกติ"
+    },
+    {
+      "id": "H04",
+      "start": 9000,
+      "end": 12500,
+      "emotion": "tension",
+      "left": "พอจอดัง",
+      "right": "ทุกคนก็ถอย",
+      "emphasis": "ถอย",
+      "pacing": "brisk then held",
+      "pause_ms": 380,
+      "link": "เสียงจอมาก่อนคำว่า ทุกคน"
+    },
+    {
+      "id": "H05",
+      "start": 12500,
+      "end": 16000,
+      "emotion": "realization",
+      "left": "แต่ยายข้างหน้า",
+      "right": "ยังนั่งอยู่",
+      "emphasis": "ยาย",
+      "pacing": "ease out",
+      "pause_ms": 360,
+      "link": "เปลี่ยนสายตาไปที่ยาย"
+    },
+    {
+      "id": "H06",
+      "start": 16000,
+      "end": 20500,
+      "emotion": "emotional",
+      "left": "ยายค่อย ๆ ลุก",
+      "right": "ให้มันนั่งแทน",
+      "emphasis": "นั่งแทน",
+      "pacing": "warm and unhurried",
+      "pause_ms": 400,
+      "link": "ผ่อนท้ายแล้วปล่อยภาพเก้าอี้"
+    },
+    {
+      "id": "H07",
+      "start": 21000,
+      "end": 23750,
+      "emotion": "payoff",
+      "left": "ก็เห็นว่า",
+      "right": "มันยืนไม่ไหวแล้ว",
+      "emphasis": "ยืนไม่ไหว",
+      "pacing": "dry and measured",
+      "pause_ms": 500,
+      "link": "ลงท้ายต่ำ ไม่หัวเราะ"
+    }
+  ],
+  "events": [
+    {
+      "layer": "Ambience",
+      "id": "room",
+      "asset": "waiting_room",
+      "start": 0,
+      "end": 24000,
+      "gain_db": -26,
+      "fade_in": 240,
+      "fade_out": 300,
+      "duck_db": -6,
+      "source": "missing"
+    },
+    {
+      "layer": "Foley",
+      "id": "foot",
+      "asset": "step",
+      "start": 5700,
+      "end": 5910,
+      "gain_db": -16,
+      "fade_in": 5,
+      "fade_out": 20,
+      "duck_db": -3,
+      "source": "wit"
+    },
+    {
+      "layer": "Foley",
+      "id": "ticket",
+      "asset": "ticket_printer",
+      "start": 7820,
+      "end": 8350,
+      "gain_db": -18,
+      "fade_in": 8,
+      "fade_out": 60,
+      "duck_db": -4,
+      "source": "missing"
+    },
+    {
+      "layer": "Foley",
+      "id": "display",
+      "asset": "ping",
+      "start": 9760,
+      "end": 10420,
+      "gain_db": -20,
+      "fade_in": 5,
+      "fade_out": 50,
+      "duck_db": -4,
+      "source": "wit"
+    },
+    {
+      "layer": "Foley",
+      "id": "chair",
+      "asset": "chair_slide",
+      "start": 17700,
+      "end": 18200,
+      "gain_db": -19,
+      "fade_in": 20,
+      "fade_out": 80,
+      "duck_db": -4,
+      "source": "missing"
+    },
+    {
+      "layer": "Transition SFX",
+      "id": "entrance",
+      "asset": "impact",
+      "start": 0,
+      "end": 460,
+      "gain_db": -17,
+      "fade_in": 4,
+      "fade_out": 80,
+      "duck_db": -3,
+      "source": "wit"
+    },
+    {
+      "layer": "Transition SFX",
+      "id": "turn",
+      "asset": "rush",
+      "start": 11900,
+      "end": 12790,
+      "gain_db": -24,
+      "fade_in": 25,
+      "fade_out": 130,
+      "duck_db": -4,
+      "source": "wit"
+    },
+    {
+      "layer": "BGM",
+      "id": "unease",
+      "asset": "tense_drone",
+      "start": 8700,
+      "end": 14000,
+      "gain_db": -24,
+      "fade_in": 600,
+      "fade_out": 1500,
+      "duck_db": -9,
+      "source": "p8"
+    },
+    {
+      "layer": "BGM",
+      "id": "warm",
+      "asset": "warm_pad",
+      "start": 12500,
+      "end": 20500,
+      "gain_db": -25,
+      "fade_in": 1500,
+      "fade_out": 520,
+      "duck_db": -8,
+      "source": "missing"
+    },
+    {
+      "layer": "BGM",
+      "id": "close",
+      "asset": "end_stinger",
+      "start": 23600,
+      "end": 24000,
+      "gain_db": -22,
+      "fade_in": 15,
+      "fade_out": 180,
+      "duck_db": -7,
+      "source": "p8"
+    }
+  ],
+  "silence": [
+    {
+      "start": 20500,
+      "end": 21000,
+      "ramp_ms": 80
+    }
+  ],
+  "duck": {
+    "attack_ms": 60,
+    "release_ms": 200
+  }
+}
