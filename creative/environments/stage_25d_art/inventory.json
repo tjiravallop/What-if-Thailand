@@ -1,0 +1,2113 @@
+{
+  "base": "a455418b1b70eb469b08414e6002be2380f43813",
+  "schema": "H01-audit-1",
+  "units": "W H D metres; plates = nominal framing plane. UV top left. See README.md for assumptions.",
+  "rights": "scene approval per scene.json only; no independent license determination",
+  "counts": {
+    "sources": 53,
+    "by_layer": {
+      "FAR": 15,
+      "NEAR": 9,
+      "MID": 21,
+      "Close-up": 7,
+      "Interactive Prop": 1
+    },
+    "by_status": {
+      "locked view": 19,
+      "fixed view": 28,
+      "reference only": 4,
+      "fit required": 2
+    },
+    "procedural": 9
+  },
+  "sources": [
+    {
+      "id": "T33_sky_parallax",
+      "path": "creative/environments/handoff/sky_parallax/Backdrop_BKK_CitySkyline_RainyDusk.png",
+      "sha256": "15bffd93d11d4a474180c9f1a0c3139b991710c3bfa004a4acfa6b18af8fa6e7",
+      "layer": "FAR",
+      "whd_m": [
+        5.0,
+        4,
+        0
+      ],
+      "support": "sky",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind far",
+      "status": "locked view",
+      "notes": "Rescue / First-Aid Base Room (Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T33/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "ep002_furniture"
+        ]
+      },
+      "canvas_px": [
+        2400,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        2400,
+        1920
+      ],
+      "alpha": false,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T33_far",
+      "path": "creative/environments/handoff/T33/far.png",
+      "sha256": "57b86abb063f990f17bfcfcc4db23a7048047e4707109bf76d75f2fc207b68d1",
+      "layer": "FAR",
+      "whd_m": [
+        3.333,
+        4,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Rescue / First-Aid Base Room (Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T33/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "ep002_furniture"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T35_far",
+      "path": "creative/environments/handoff/T35/far.png",
+      "sha256": "a7f58eceb5f56250c93bfc48b9829b33f8368e4472a64e76abe206d46c9bf3cc",
+      "layer": "FAR",
+      "whd_m": [
+        3.333,
+        4,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Triage Praew Side (18:45, Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T35/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "ep002_furniture",
+          "prop_h01_vital_monitor_cart.png",
+          "prop_h01_stanchion_barrier.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T36_far",
+      "path": "creative/environments/handoff/T36/far.png",
+      "sha256": "7f20f8d0b3cbd40f367ebdfe15bf0f63939396654bfc8298fc1e007789a389b0",
+      "layer": "FAR",
+      "whd_m": [
+        3.333,
+        4,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Triage Reverse P01 Side (18:45, Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T36/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "ep002_furniture",
+          "prop_h01_privacy_curtain.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T37_far",
+      "path": "creative/environments/handoff/T37/far.png",
+      "sha256": "2fa45fb4341b95c567e7ee535be8e08577e66908367bce0366a68bbc0b755f9c",
+      "layer": "FAR",
+      "whd_m": [
+        5.833,
+        7,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Main Waiting Room Wide",
+      "scene": {
+        "path": "creative/environments/handoff/T37/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_waiting_bench_4seat.png",
+          "prop_h01_stretcher_gurney.png",
+          "prop_h01_wheelchair.png",
+          "prop_h01_water_cup_desk.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T38_far",
+      "path": "creative/environments/handoff/T38/far.png",
+      "sha256": "6e5a4e1acd546cd8086adef987e1026ae01505c50d9e8dbdb32bee3e0d859ec0",
+      "layer": "FAR",
+      "whd_m": [
+        2.5,
+        3,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Document Counter 3/4 (Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T38/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_t38_doc_counter.png",
+          "prop_h01_desk_folder_stack.png",
+          "prop_h01_water_cup_desk.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T38_near",
+      "path": "creative/environments/handoff/T38/near.png",
+      "sha256": "ea276e674d9fbe8fa6e2328b542e7fb8e3201fb90d71c7b86932fa14c615a5c0",
+      "layer": "NEAR",
+      "whd_m": [
+        2.5,
+        3,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above actor; register with far",
+      "status": "locked view",
+      "notes": "Hospital H01 Document Counter 3/4 (Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T38/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_t38_doc_counter.png",
+          "prop_h01_desk_folder_stack.png",
+          "prop_h01_water_cup_desk.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        551,
+        854,
+        1600,
+        1873
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T39_far",
+      "path": "creative/environments/handoff/T39/far.png",
+      "sha256": "d6399d68026f07fd54d7eeb5183b361f508f0ac0f2aec9c9a876075a6abff32a",
+      "layer": "FAR",
+      "whd_m": [
+        0.667,
+        0.8,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Desk Surface Top-Down",
+      "scene": {
+        "path": "creative/environments/handoff/T39/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_patient_folder_topdown.png",
+          "prop_h01_clipboard_pen_topdown.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T40_far",
+      "path": "creative/environments/handoff/T40/far.png",
+      "sha256": "b6c3d523990032bf508ececc651b53d4c03d5b256f742c78eb7b685b31e31674",
+      "layer": "FAR",
+      "whd_m": [
+        3.333,
+        4,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Exam Room A OTS",
+      "scene": {
+        "path": "creative/environments/handoff/T40/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_exam_bed.png",
+          "prop_h01_doctor_stool.png",
+          "prop_h01_iv_stand.png",
+          "prop_h01_privacy_curtain.png",
+          "prop_h01_med_trolley.png",
+          "prop_h01_biohazard_bin.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T41_far",
+      "path": "creative/environments/handoff/T41/far.png",
+      "sha256": "c2d5debdb06d4dd3e03082129ba4801eb4be595f9a008fc49fd61d1e747dd513",
+      "layer": "FAR",
+      "whd_m": [
+        3.333,
+        4,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Exam Room B Alt Angle",
+      "scene": {
+        "path": "creative/environments/handoff/T41/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_exam_bed.png",
+          "prop_h01_doctor_stool.png",
+          "prop_h01_vital_monitor_cart.png",
+          "prop_h01_med_trolley.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T42_far",
+      "path": "creative/environments/handoff/T42/far.png",
+      "sha256": "6f15d16b4082783f0f0f60316247cc3d0b776d9cb0ad8b8b8b7a05498fa9ab99",
+      "layer": "FAR",
+      "whd_m": [
+        4.167,
+        5,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Triage Side Angle",
+      "scene": {
+        "path": "creative/environments/handoff/T42/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_stanchion_barrier.png",
+          "prop_h01_stretcher_gurney.png",
+          "prop_h01_med_trolley.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T42_near",
+      "path": "creative/environments/handoff/T42/near.png",
+      "sha256": "cdc47a50603efaa912467548aa08f33544a20d15066d61c0d3a8d62a4ef3cc29",
+      "layer": "NEAR",
+      "whd_m": [
+        4.167,
+        5,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above actor; register with far",
+      "status": "locked view",
+      "notes": "Hospital H01 Triage Side Angle",
+      "scene": {
+        "path": "creative/environments/handoff/T42/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_stanchion_barrier.png",
+          "prop_h01_stretcher_gurney.png",
+          "prop_h01_med_trolley.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        727,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T43_far",
+      "path": "creative/environments/handoff/T43/far.png",
+      "sha256": "6ad8afcf59dc6c2252f309b20da2eb34dbbf41bf320ca799ca5119ee0f938884",
+      "layer": "FAR",
+      "whd_m": [
+        5.0,
+        6,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Observation Corridor & Open Doorway",
+      "scene": {
+        "path": "creative/environments/handoff/T43/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_iv_stand.png",
+          "prop_h01_stretcher_gurney.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T43_near",
+      "path": "creative/environments/handoff/T43/near.png",
+      "sha256": "ff46de87e758829813cd4b82d103ae634859405519f2ed2ebb1937272f41a0f6",
+      "layer": "NEAR",
+      "whd_m": [
+        5.0,
+        6,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "door leaf over room; actor on corridor side in front",
+      "status": "locked view",
+      "notes": "Door plate; retain canvas registration. Threshold crossing needs separate hinge geometry.",
+      "scene": {
+        "path": "creative/environments/handoff/T43/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_iv_stand.png",
+          "prop_h01_stretcher_gurney.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        750,
+        338,
+        1350,
+        1438
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T44_sky_parallax",
+      "path": "creative/environments/handoff/sky_parallax/Sky_BKK_RainyDusk_1751.png",
+      "sha256": "f2388b3189e6612a205f39d1a932e61cb663394d89987aabcbb397790dde008d",
+      "layer": "FAR",
+      "whd_m": [
+        12.5,
+        10,
+        0
+      ],
+      "support": "sky",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind far",
+      "status": "locked view",
+      "notes": "Hospital H01 Exterior Entrance & Canopy",
+      "scene": {
+        "path": "creative/environments/handoff/T44/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_wheelchair.png"
+        ]
+      },
+      "canvas_px": [
+        2400,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        2400,
+        1920
+      ],
+      "alpha": false,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T44_far",
+      "path": "creative/environments/handoff/T44/far.png",
+      "sha256": "c59dcf30be0693884c9438e615a07286aadd5d5d5c75d74ece5ffc92aa22edfc",
+      "layer": "FAR",
+      "whd_m": [
+        8.333,
+        10,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Exterior Entrance & Canopy",
+      "scene": {
+        "path": "creative/environments/handoff/T44/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_wheelchair.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T45_far",
+      "path": "creative/environments/handoff/T45/far.png",
+      "sha256": "85c245fe32b82326c79271b26d256930ddcedb340495366b6abb54bb1621bfed",
+      "layer": "FAR",
+      "whd_m": [
+        5.0,
+        6,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Injury Waiting Zone",
+      "scene": {
+        "path": "creative/environments/handoff/T45/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_waiting_bench_side.png",
+          "prop_h01_wheelchair.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T46_far",
+      "path": "creative/environments/handoff/T46/far.png",
+      "sha256": "ddc1152c17473b060ce7adb4126902c6a3647da3775a51af0371fb17e9dfecb7",
+      "layer": "FAR",
+      "whd_m": [
+        2.5,
+        3,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind action",
+      "status": "locked view",
+      "notes": "Hospital H01 Coordinator Desk OTS (Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T46/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_desk_folder_stack.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "T46_near",
+      "path": "creative/environments/handoff/T46/near.png",
+      "sha256": "2d74a909b97ac9b2ed60bd7d7d29eb064e1fa903c4d6760882fc2f30a5ed1341",
+      "layer": "NEAR",
+      "whd_m": [
+        2.5,
+        3,
+        0
+      ],
+      "support": "frame",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above actor; register with far",
+      "status": "locked view",
+      "notes": "Hospital H01 Coordinator Desk OTS (Bare Shell)",
+      "scene": {
+        "path": "creative/environments/handoff/T46/scene.json",
+        "status": "OWNER_APPROVED",
+        "props": [
+          "prop_h01_desk_folder_stack.png"
+        ]
+      },
+      "canvas_px": [
+        1600,
+        1920
+      ],
+      "bbox32_xyxy": [
+        563,
+        685,
+        1600,
+        1920
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "furn_hospital_patient_chair_34",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_34.png",
+      "sha256": "36915640b90be2d342b0134790c260218c8094285648f7fc9d83e6e32e76e34d",
+      "layer": "MID",
+      "whd_m": [
+        0.56,
+        0.87,
+        0.6
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9815
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        303,
+        433
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        295,
+        425
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "furn_hospital_patient_chair_front",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_patient_chair_front.png",
+      "sha256": "539b3c745cf3c654c4f0130aa801e9a36e7b0c9f1c499bb3ea5847eb165a44ab",
+      "layer": "MID",
+      "whd_m": [
+        0.56,
+        0.87,
+        0.6
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9821
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        296,
+        448
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        288,
+        440
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "furn_hospital_privacy_curtain",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_privacy_curtain.png",
+      "sha256": "ad4749dcfb97b19e30f8179341d820c02cd95331c31d1461816035f5f8e6b01a",
+      "layer": "NEAR",
+      "whd_m": [
+        1.8,
+        1.8,
+        0.48
+      ],
+      "support": "track",
+      "pivot_uv": [
+        0.5,
+        0.0171
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        350,
+        467
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        342,
+        459
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "none; suspend above floor"
+    },
+    {
+      "id": "furn_hospital_triage_desk",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_hospital_triage_desk.png",
+      "sha256": "9b15d8e7b450b0b973e3e9158760a847fb69b740b1c3aec3c7ec2a7281c1257f",
+      "layer": "NEAR",
+      "whd_m": [
+        1.6,
+        0.77,
+        0.75
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9831
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        475,
+        473
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        467,
+        465
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "furn_rescue_corkboard_vest",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_rescue_corkboard_vest.png",
+      "sha256": "5a4d8b74a1e2d74afdd66242e00c4ee2d6695f0a815c1dac02c40790d08a1e15",
+      "layer": "MID",
+      "whd_m": [
+        1.4,
+        1,
+        0.22
+      ],
+      "support": "wall",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind staff",
+      "status": "fixed view",
+      "notes": "T33 support",
+      "scene": null,
+      "canvas_px": [
+        409,
+        353
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        401,
+        345
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; mount"
+    },
+    {
+      "id": "furn_rescue_dispatch_desk",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_rescue_dispatch_desk.png",
+      "sha256": "02cbaf888a8528ac35cb843bbab99931362aa4dfbf4d90ad6b1529a869d4e149",
+      "layer": "MID",
+      "whd_m": [
+        1.7,
+        0.78,
+        0.8
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9783
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "T33 support",
+      "scene": null,
+      "canvas_px": [
+        530,
+        368
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        522,
+        360
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "furn_vhf_radio_desk_lamp",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_vhf_radio_desk_lamp.png",
+      "sha256": "23761549eba23bf19ad5ab56d9192cd172f0720beb92b27487651d79a0138137",
+      "layer": "Close-up",
+      "whd_m": [
+        0.65,
+        0.53,
+        0.32
+      ],
+      "support": "table",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above desk, under fingers",
+      "status": "fixed view",
+      "notes": "T33 support",
+      "scene": null,
+      "canvas_px": [
+        367,
+        412
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        359,
+        404
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; use top surface"
+    },
+    {
+      "id": "topdown_ambulance_rescue",
+      "path": "creative/environments/handoff/props_library/T14_TopDown_Vehicles/topdown_ambulance_rescue.png",
+      "sha256": "c4fca2afa86ab40d71796814d3068b064382ffcf8a3a4fe5862dc3390ffb3ed0",
+      "layer": "MID",
+      "whd_m": [
+        2,
+        2.55,
+        5.4
+      ],
+      "support": "road",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "behind foreground traffic",
+      "status": "fixed view",
+      "notes": "exterior only; match encoded camera",
+      "scene": null,
+      "canvas_px": [
+        267,
+        546
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        259,
+        538
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "road plane, tire patches"
+    },
+    {
+      "id": "t19_front_ambulance_rescue",
+      "path": "creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_ambulance_rescue.png",
+      "sha256": "eaeb4d769230165fe5dbbe30abd9172490aa3dfe1d6d256061e0ab16cdcfb0a1",
+      "layer": "MID",
+      "whd_m": [
+        2,
+        2.55,
+        5.4
+      ],
+      "support": "road",
+      "pivot_uv": [
+        0.5,
+        0.9754
+      ],
+      "occlusion": "behind foreground traffic",
+      "status": "fixed view",
+      "notes": "exterior only; match encoded camera",
+      "scene": null,
+      "canvas_px": [
+        242,
+        366
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        234,
+        357
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "road plane, tire patches"
+    },
+    {
+      "id": "t19_rear_ambulance_rescue",
+      "path": "creative/environments/handoff/props_library/T19_HighAngle_Rear/t19_rear_ambulance_rescue.png",
+      "sha256": "90e5245c8c7b1962a33937a1973603330dae9654e0f78b18e0dbd2955035f67c",
+      "layer": "MID",
+      "whd_m": [
+        2,
+        2.55,
+        5.4
+      ],
+      "support": "road",
+      "pivot_uv": [
+        0.5,
+        0.9791
+      ],
+      "occlusion": "behind foreground traffic",
+      "status": "fixed view",
+      "notes": "exterior only; match encoded camera",
+      "scene": null,
+      "canvas_px": [
+        219,
+        382
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        211,
+        374
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "road plane, tire patches"
+    },
+    {
+      "id": "t19_side_ambulance_rescue",
+      "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_ambulance_rescue.png",
+      "sha256": "f6f763bc3f8e8e4af0a059a59143ebb48705c7d7660b3c69d49a6302460a905e",
+      "layer": "MID",
+      "whd_m": [
+        2,
+        2.55,
+        5.4
+      ],
+      "support": "road",
+      "pivot_uv": [
+        0.5,
+        0.9672
+      ],
+      "occlusion": "behind foreground traffic",
+      "status": "fixed view",
+      "notes": "exterior only; match encoded camera",
+      "scene": null,
+      "canvas_px": [
+        377,
+        244
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        369,
+        236
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "road plane, tire patches"
+    },
+    {
+      "id": "bts_sign_exit_1_left",
+      "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_exit_1_left.png",
+      "sha256": "40b1219c3cbc1a762a5a678a59e71789c714fdac998fce68b875ccad0665a20e",
+      "layer": "MID",
+      "whd_m": [
+        1.2,
+        0.36,
+        0.05
+      ],
+      "support": "wall",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above heads",
+      "status": "reference only",
+      "notes": "BTS branding",
+      "scene": null,
+      "canvas_px": [
+        499,
+        248
+      ],
+      "bbox32_xyxy": [
+        8,
+        8,
+        491,
+        240
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; mount"
+    },
+    {
+      "id": "prop_h01_biohazard_bin",
+      "path": "creative/environments/handoff/props_library/prop_h01_biohazard_bin.png",
+      "sha256": "c67403b53dc7cfff93bdea66bcd1cbbbf600cb01c14c28f4e858cfa7c0cbf5cd",
+      "layer": "MID",
+      "whd_m": [
+        0.39,
+        0.62,
+        0.4
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9709
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        307,
+        413
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        295,
+        401
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_clipboard_pen_topdown",
+      "path": "creative/environments/handoff/props_library/prop_h01_clipboard_pen_topdown.png",
+      "sha256": "dceb63b5fec8448f03160ba0fba9ef1a03e94fa49a29fb480e3a2c4ef50c4753",
+      "layer": "Close-up",
+      "whd_m": [
+        0.24,
+        0.03,
+        0.33
+      ],
+      "support": "table",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above desk, under fingers",
+      "status": "fixed view",
+      "notes": "pen baked, desk insert only",
+      "scene": null,
+      "canvas_px": [
+        314,
+        408
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        302,
+        396
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; use top surface"
+    },
+    {
+      "id": "prop_h01_desk_folder_stack",
+      "path": "creative/environments/handoff/props_library/prop_h01_desk_folder_stack.png",
+      "sha256": "231d55d639feffb985ca25cd19beee920d39b66639ba77f57a70735a9bea05f6",
+      "layer": "Close-up",
+      "whd_m": [
+        0.34,
+        0.12,
+        0.25
+      ],
+      "support": "table",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above desk, under fingers",
+      "status": "fixed view",
+      "notes": "phone baked in",
+      "scene": null,
+      "canvas_px": [
+        471,
+        383
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        459,
+        371
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; use top surface"
+    },
+    {
+      "id": "prop_h01_doctor_stool",
+      "path": "creative/environments/handoff/props_library/prop_h01_doctor_stool.png",
+      "sha256": "8267dbfec1e9875148bf9fd9b802c611cc48621c3da0927c33d1366fb5034a5b",
+      "layer": "MID",
+      "whd_m": [
+        0.48,
+        0.55,
+        0.48
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9674
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        259,
+        368
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        247,
+        356
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_exam_bed",
+      "path": "creative/environments/handoff/props_library/prop_h01_exam_bed.png",
+      "sha256": "be4dcd72aa4b1d5b1b21a4be790c257d83a41415c5a4f19e469e3a649ea631d9",
+      "layer": "MID",
+      "whd_m": [
+        0.8,
+        0.85,
+        2
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9732
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        483,
+        448
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        471,
+        436
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_iv_stand",
+      "path": "creative/environments/handoff/props_library/prop_h01_iv_stand.png",
+      "sha256": "a8f7997ed49d141928cddc063b519999aa25b062102d5176dfcb3b1de8cc08a8",
+      "layer": "MID",
+      "whd_m": [
+        0.55,
+        2,
+        0.55
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.976
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "parked only; wheels baked",
+      "scene": null,
+      "canvas_px": [
+        200,
+        500
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        188,
+        488
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_med_trolley",
+      "path": "creative/environments/handoff/props_library/prop_h01_med_trolley.png",
+      "sha256": "938213284c5a07c5edefe7dd8e9bf0610a5e5a17b0ba136f90c892d39a074765",
+      "layer": "MID",
+      "whd_m": [
+        0.8,
+        0.98,
+        0.52
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9733
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "parked only; wheels baked",
+      "scene": null,
+      "canvas_px": [
+        387,
+        449
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        375,
+        437
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_patient_folder_topdown",
+      "path": "creative/environments/handoff/props_library/prop_h01_patient_folder_topdown.png",
+      "sha256": "d7ed7a91ba3769461ebcc73afb51556670c15b54e76d199e5e49148325017563",
+      "layer": "Close-up",
+      "whd_m": [
+        0.25,
+        0.02,
+        0.33
+      ],
+      "support": "table",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above desk, under fingers",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        484,
+        319
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        472,
+        307
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; use top surface"
+    },
+    {
+      "id": "prop_h01_privacy_curtain",
+      "path": "creative/environments/handoff/props_library/prop_h01_privacy_curtain.png",
+      "sha256": "cd67217bf69c69c597251da160bd77f220e0296008b00bf57c8562d181b54daf",
+      "layer": "NEAR",
+      "whd_m": [
+        1,
+        1.8,
+        0.12
+      ],
+      "support": "track",
+      "pivot_uv": [
+        0.5,
+        0.0253
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        259,
+        474
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        247,
+        462
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "none; suspend above floor"
+    },
+    {
+      "id": "prop_h01_stanchion_barrier",
+      "path": "creative/environments/handoff/props_library/prop_h01_stanchion_barrier.png",
+      "sha256": "21e711637fe7d41610ff37d62b64d7316ecd08779731ab65417f26ade7082ec1",
+      "layer": "NEAR",
+      "whd_m": [
+        1.9,
+        0.94,
+        0.35
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.972
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        452,
+        429
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        440,
+        417
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_stretcher_gurney",
+      "path": "creative/environments/handoff/props_library/prop_h01_stretcher_gurney.png",
+      "sha256": "07fb5bdbc5c4f32202a00c3a7a9b4c5a07cb832b4fd827b97f82fb000819d8de",
+      "layer": "MID",
+      "whd_m": [
+        0.73,
+        1.02,
+        2.1
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9695
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "parked only; wheels baked",
+      "scene": null,
+      "canvas_px": [
+        488,
+        393
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        476,
+        381
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_vital_monitor_cart",
+      "path": "creative/environments/handoff/props_library/prop_h01_vital_monitor_cart.png",
+      "sha256": "d3fd4926cb2db07f65ba1cfeefac0c437ee8a27eab6c7b025276290e7332cf31",
+      "layer": "MID",
+      "whd_m": [
+        0.53,
+        1.45,
+        0.52
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9755
+      ],
+      "occlusion": "screen insert below bezel, above cyan fill",
+      "status": "fixed view",
+      "notes": "parked only; wheels baked",
+      "scene": null,
+      "canvas_px": [
+        218,
+        490
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        206,
+        478
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_waiting_bench_4seat",
+      "path": "creative/environments/handoff/props_library/prop_h01_waiting_bench_4seat.png",
+      "sha256": "b4cbcf8ff596242eb98b7cea3acd3f46a917a06a06eb1ba6cdd529f859c5e2e5",
+      "layer": "MID",
+      "whd_m": [
+        2.3,
+        0.83,
+        0.62
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9636
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        480,
+        330
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        468,
+        318
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_waiting_bench_side",
+      "path": "creative/environments/handoff/props_library/prop_h01_waiting_bench_side.png",
+      "sha256": "a63c12488748ed48bb40dec4a3d5020ccb8143f8e945d067afa7088eea11bcdc",
+      "layer": "MID",
+      "whd_m": [
+        1.75,
+        0.83,
+        0.62
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9632
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "three seats; do not reverse-cut with four-seat version",
+      "scene": null,
+      "canvas_px": [
+        457,
+        326
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        445,
+        314
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_h01_water_cup_desk",
+      "path": "creative/environments/handoff/props_library/prop_h01_water_cup_desk.png",
+      "sha256": "f0e319e725963719ff0e7f0a7ef9a1fad13f9fedb87253cb6a1d8b0485627986",
+      "layer": "Close-up",
+      "whd_m": [
+        0.08,
+        0.12,
+        0.08
+      ],
+      "support": "table",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "above desk, under fingers",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        253,
+        353
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        241,
+        341
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "no; use top surface"
+    },
+    {
+      "id": "prop_h01_wheelchair",
+      "path": "creative/environments/handoff/props_library/prop_h01_wheelchair.png",
+      "sha256": "7217a5f9381db08c47872bd2dbdd8c451d711ba23723c24df097c12eb72645a7",
+      "layer": "MID",
+      "whd_m": [
+        0.67,
+        0.96,
+        1.1
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9723
+      ],
+      "occlusion": "split seat and front rail for occupant",
+      "status": "fixed view",
+      "notes": "parked only; wheels baked",
+      "scene": null,
+      "canvas_px": [
+        426,
+        433
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        414,
+        421
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "prop_t38_doc_counter",
+      "path": "creative/environments/handoff/props_library/prop_t38_doc_counter.png",
+      "sha256": "43cff33f58e867aaa7aba67ca28d30867a6ef17b02c922c273a09a81ccd7d826",
+      "layer": "NEAR",
+      "whd_m": [
+        2.4,
+        1.1,
+        0.8
+      ],
+      "support": "floor",
+      "pivot_uv": [
+        0.5,
+        0.9793
+      ],
+      "occlusion": "mask lower body behind opaque surfaces; preserve gaps",
+      "status": "fixed view",
+      "notes": "flat cutout; no orbit",
+      "scene": null,
+      "canvas_px": [
+        602,
+        580
+      ],
+      "bbox32_xyxy": [
+        12,
+        12,
+        590,
+        568
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "<810 px",
+      "floor_contact": "y=0, lowest feet or casters"
+    },
+    {
+      "id": "EP1_ambulance",
+      "path": "episodes/EP001/v1.4/g4/shots/SC02_SH03/ambulance.webp",
+      "sha256": "ff1c3a2bebcb2595f9bd74dd3229c33da1342609649a043b00d37fe1e9e68250",
+      "layer": "MID",
+      "whd_m": [
+        2,
+        2.55,
+        5.4
+      ],
+      "support": "registered to paired shot layer",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "shadow under ambulance",
+      "status": "reference only",
+      "notes": "shot transform; do not duplicate",
+      "scene": null,
+      "canvas_px": [
+        172,
+        288
+      ],
+      "bbox32_xyxy": [
+        0,
+        1,
+        172,
+        287
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "EP1_ambulance_shadow",
+      "path": "episodes/EP001/v1.4/g4/shots/SC02_SH03/ambulance_shadow.webp",
+      "sha256": "f35d9424b0de8efee6ebcd54ed1c5d41c8971d2ef7a8873bf33e25830ae28c20",
+      "layer": "MID",
+      "whd_m": [
+        2,
+        0,
+        5.4
+      ],
+      "support": "registered to paired shot layer",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "shadow under ambulance",
+      "status": "reference only",
+      "notes": "shot transform; do not duplicate",
+      "scene": null,
+      "canvas_px": [
+        176,
+        34
+      ],
+      "bbox32_xyxy": [
+        0,
+        0,
+        176,
+        34
+      ],
+      "alpha": true,
+      "source": "bitmap",
+      "limit": "locked plate",
+      "floor_contact": "none; registered image"
+    },
+    {
+      "id": "factory_badge_scanner",
+      "path": "episodes/EP002/art/props/factory_badge_scanner.svg",
+      "sha256": "dec1ce0330050fe7fb0d06be4fd28fa25f9a41cd2eb2aa10c9c08977153bfae7",
+      "layer": "Interactive Prop",
+      "whd_m": [
+        0.18,
+        0.27,
+        0.08
+      ],
+      "support": "wall",
+      "pivot_uv": [
+        0.5,
+        0.4445
+      ],
+      "occlusion": "card already embedded",
+      "status": "reference only",
+      "notes": "F01 text; no H01 use as-is",
+      "scene": null,
+      "canvas_px": [
+        480,
+        640
+      ],
+      "bbox32_xyxy": [
+        86,
+        56,
+        394,
+        513
+      ],
+      "alpha": true,
+      "source": "SVG",
+      "limit": "vector: inspect drawing",
+      "floor_contact": "no; mount"
+    },
+    {
+      "id": "hero_arm_bandage",
+      "path": "episodes/EP002/art/props/hero_arm_bandage.svg",
+      "sha256": "41677b7352cf68fab81440e7a5e30188647133e2d827c4d1cdbbe0f6a433b3f2",
+      "layer": "Close-up",
+      "whd_m": [
+        0.22,
+        0.13,
+        0.09
+      ],
+      "support": "arm",
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "occlusion": "mask around wrist; behind hand",
+      "status": "fit required",
+      "notes": "align to limb",
+      "scene": null,
+      "canvas_px": [
+        240,
+        240
+      ],
+      "bbox32_xyxy": [
+        50,
+        43,
+        190,
+        197
+      ],
+      "alpha": true,
+      "source": "SVG",
+      "limit": "vector: inspect drawing",
+      "floor_contact": "no; limb local"
+    },
+    {
+      "id": "wrist_handkerchief",
+      "path": "episodes/EP002/art/props/wrist_handkerchief.svg",
+      "sha256": "9ea8b70cb90293c426b28fbf27a7d2f350908ffbb25517a3f4c4d84df0ad81d6",
+      "layer": "Close-up",
+      "whd_m": [
+        0.22,
+        0.13,
+        0.09
+      ],
+      "support": "arm",
+      "pivot_uv": [
+        0.5146,
+        0.5271
+      ],
+      "occlusion": "mask around wrist; behind hand",
+      "status": "fit required",
+      "notes": "align to limb",
+      "scene": null,
+      "canvas_px": [
+        240,
+        240
+      ],
+      "bbox32_xyxy": [
+        45,
+        72,
+        202,
+        181
+      ],
+      "alpha": true,
+      "source": "SVG",
+      "limit": "vector: inspect drawing",
+      "floor_contact": "no; limb local"
+    }
+  ],
+  "corridor_v1": [
+    {
+      "id": "ER01_shell",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "FAR",
+      "whd_m": [
+        6,
+        3.6,
+        28
+      ],
+      "pivot": "0,0,-6",
+      "floor_contact": "y=0",
+      "occlusion": "end wall at z=-20; behind cast",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_ceiling_light",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "FAR",
+      "whd_m": [
+        1.32,
+        0.09,
+        0.47
+      ],
+      "pivot": "centre y=3.55",
+      "floor_contact": "none",
+      "occlusion": "ceiling fixture above cast",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_window",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "MID",
+      "whd_m": [
+        1.7,
+        1.06,
+        0.08
+      ],
+      "pivot": "centre y=1.97",
+      "floor_contact": "none",
+      "occlusion": "opaque panes on wall",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_rail",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "MID",
+      "whd_m": [
+        2.3,
+        0.11,
+        0.15
+      ],
+      "pivot": "centre y=.96",
+      "floor_contact": "none",
+      "occlusion": "on wall behind chairs",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_door",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "Interactive Prop",
+      "whd_m": [
+        0.77,
+        2.44,
+        0.07
+      ],
+      "pivot": "proposed outer edge y=0 at z=3-4j +/- .775",
+      "floor_contact": "y=0",
+      "occlusion": "solid wall behind leaf; no passage",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_handle",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "Interactive Prop",
+      "whd_m": [
+        0.045,
+        0.35,
+        0.04
+      ],
+      "pivot": "centre y=1.06",
+      "floor_contact": "none",
+      "occlusion": "in front of door, under fingers",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_seat",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "MID",
+      "whd_m": [
+        0.55,
+        0.98,
+        0.56
+      ],
+      "pivot": "post x=-2.43 y=0",
+      "floor_contact": "y=0",
+      "occlusion": "seat top .505; back behind torso",
+      "status": "static assembly",
+      "limit": "geometry; wide/medium only"
+    },
+    {
+      "id": "ER01_room_sign",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "MID",
+      "whd_m": [
+        1.5,
+        0.34,
+        0
+      ],
+      "pivot": "centre y=2.79",
+      "floor_contact": "none",
+      "occlusion": "flush above door",
+      "status": "static assembly",
+      "limit": "1024x232 text; CU sampling only"
+    },
+    {
+      "id": "ER01_ER_sign",
+      "path": ".agents/skills/wit-production/scripts/stage_25d.js",
+      "function": "corridor",
+      "layer": "MID",
+      "whd_m": [
+        2.63,
+        0.61,
+        0.09
+      ],
+      "pivot": "centre y=2.95",
+      "floor_contact": "suspended",
+      "occlusion": "near board hides far board",
+      "status": "static assembly",
+      "limit": "1024x224 text; CU sampling only"
+    }
+  ]
+}
