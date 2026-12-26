@@ -507,9 +507,12 @@ def extract_cues(
             speaker_hint = cfg.get('speaker') or (q.get('speaker') if is_multi else None)
             char_id, char_prof = _resolve_character_profile(profiles, series_prof, char_hint, speaker_hint)
 
+            # A named character must never silently inherit the default narrator.
+            explicit_voice = cfg.get('voice') or (q.get('voice') if is_multi else None)
+            if char_hint and not (char_prof.get('voice') or explicit_voice):
+                raise TTSError(f'{cid}: missing voice for character {char_hint}. Check the episode voice_profiles.json and --profiles.')
             voice = (
-                cfg.get('voice')
-                or (q.get('voice') if is_multi else None)
+                explicit_voice
                 or char_prof.get('voice')
                 or (speaker_hint if speaker_hint and speaker_hint not in ('', char_id) else None)
                 or defaults.get('voice', 'Charon')
@@ -581,7 +584,28 @@ def extract_cues(
             cue['cache_key'] = compute_cache_key(cue)
             cues.append(cue)
         shot_start += n
+    if 'tts_lock' in ep:
+        check_cast_lock(ep['tts_lock'], cues)
     return cues
+
+
+def check_cast_lock(lock: dict, cues: list[dict]) -> None:
+    """Validate the complete plan before filtering --only-cue or accessing TTS."""
+    if not isinstance(lock, dict) or not isinstance(lock.get('cues'), dict):
+        raise TTSError('Invalid tts_lock.cues')
+    expected = lock['cues']
+    allowed = lock.get('allow_generate')
+    if not isinstance(allowed, list) or not all(isinstance(i, str) and i in expected for i in allowed):
+        raise TTSError('Invalid tts_lock.allow_generate')
+    diff = set(expected).symmetric_difference(c['id'] for c in cues)
+    if diff:
+        raise TTSError(f'TTS lock ID mismatch: {sorted(diff)}')
+    for cue in cues:
+        cid = cue['id']
+        row = expected[cid]
+        for key in ('character', 'voice', 'cache_key'):
+            if not isinstance(row, dict) or row.get(key) != cue[key]:
+                raise TTSError(f'{cid}: locked {key} changed. Review the episode profile and casting before generation.')
 
 
 def build_interactions_payload(cue: dict) -> dict:
@@ -1119,6 +1143,8 @@ def run_tts(
     manual_kept = 0
     skipped_empty = 0
 
+    allowed = set(ep['tts_lock']['allow_generate']) if 'tts_lock' in ep else None
+    blocked = []
     for c in selected:
         if c['text_meta'].get('split_censor_warning'):
             print(f"[WARN] CENSOR_SPLIT: {c['id']} has [ติ๊ด!] between words; split into separate cues before/after beep.")
@@ -1135,6 +1161,9 @@ def run_tts(
             cache_to_apply.append((c, wav_cache))
             est_in, est_out = estimate_tokens(c['speech_text'], c['style'])
             plan_rows.append({'id': c['id'], 'action': 'cache_hit', 'voice': c['voice'], 'cache_key': c['cache_key'][:12], 'est_usd': 0.0, 'est_in': est_in, 'est_out': est_out})
+        elif allowed is not None and c['id'] not in allowed:
+            blocked.append(c['id'])
+            plan_rows.append({'id': c['id'], 'action': 'restore_locked_take', 'voice': c['voice']})
         else:
             est_in, est_out = estimate_tokens(c['speech_text'], c['style'])
             est_usd = estimate_cost_usd(est_in, est_out, pricing)
@@ -1169,6 +1198,14 @@ def run_tts(
         'cache_dir': str(eff_cache),
     }
 
+    if allowed is not None:
+        run_stats['blocked_api_cues'] = blocked
+        if effective_execute and blocked:
+            raise TTSError(f'Locked takes missing from cache or forced: {blocked}. Restore approved takes or select only allowed cues.')
+        if effective_execute:
+            for c in selected:
+                if c['id'] in allowed and c['manual_reason'] in ('existing_untracked_wav', 'existing_modified_wav'):
+                    raise TTSError(f"{c['id']}: unverified WAV in revised slot. Use a clean folder or an explicit manual take.")
     if not effective_execute:
         timing = check_timeline(D, ep, series, shots, profiles, fps=fps, model_override=model_override)
         write_atomic_text(voice_dir, 'tts_timing_report.json', json.dumps(timing, ensure_ascii=False, indent=2))
@@ -1330,6 +1367,8 @@ def print_tts_summary(result: dict) -> None:
         f"cache={run['cache_hits']} manual={run['manual_kept']} pending={run['pending_api_calls']} "
         f"generated={run['generated']} est=${run['estimated_cost_usd']:.6f} actual=${run['cost_usd']:.6f}"
     )
+    if run.get('blocked_api_cues'):
+        print(f"[LOCK] {len(run['blocked_api_cues'])} cache misses cannot be sent for synthesis: {run['blocked_api_cues']}")
     if run.get('mode') == 'dry_run':
         for row in result.get('plan', []):
             extra = f" est=${row.get('est_usd', 0):.6f}" if row['action'] == 'generate' else ''

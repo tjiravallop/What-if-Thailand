@@ -28,14 +28,10 @@ def validate(ep, series, shots, cat):
     for q in filter(enabled, shots):
         for a in q['actors']:
             infected = '/Z' in a['pair']
-            motion = a['motion']
-            if a['rig'] != 'p9' or a['pair'] not in cat['pairs']:
+            if a['pair'] not in cat['pairs']:
                 raise ValueError(f"{q['id']}: stage needs a catalog P9 pair: {a['id']}")
             if ('face' in a and (a['face'] == 'infected') != infected):
                 raise ValueError(f"{q['id']}: actor/face mismatch")
-            # In-place P9 samples supply the gait. Stage owns root travel.
-            if motion not in ('idle', 'look', 'walk', 'run', 'sprint', 'lookBack'):
-                raise ValueError(f"{q['id']}: unsupported stage motion {motion}")
 
 
 @functools.lru_cache(maxsize=1)

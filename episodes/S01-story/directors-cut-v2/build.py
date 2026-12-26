@@ -3,6 +3,8 @@ import argparse
 import csv
 import json
 import re
+import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -102,10 +104,11 @@ def timings(k, n, r, src):
 
 def export(k, rows, out):
     src = source(EP/'EP001/v1.4/g6/r2/EP001-G6-R2-TH.srt' if k==1 else AUDIO/'EP002_R03.srt')
-    captions, voice = [], []
+    captions, voice, ranges = [], [], []
     last = 0
     for n, r in enumerate(rows,1):
         parts = timings(k,n,r,src)
+        ranges.append([(a,b,t.replace('/', '\n')) for a,b,t in parts])
         for a,b,txt in parts:
             check(last<=a and r['start']<=a<b<=r['end'] and txt.count('/')<2,
                   (k,n,last,a,b,txt))
@@ -123,7 +126,7 @@ def export(k, rows, out):
     print(f'EP00{k} • {len(rows)} cues • {last}/{TOTAL[k]} last caption / frames • '
           f'{len(voice)} voice ({sum(v[5]=="ใหม่" for v in voice)} new) • {len(captions)} captions')
     if out:
-        (out/f'EP00{k}.srt').write_text('\n'.join(captions))
+        (out/f'EP00{k}.srt').write_text('\n'.join(captions)+'\n')
         with (out/f'EP00{k}-voice.csv').open('w',encoding='utf-8-sig',newline='') as f:
             w = csv.writer(f,lineterminator='\n')
             w.writerow('cue in_frame out_exclusive role voice source_srt speech_before censor speech_after delivery'.split())
@@ -132,10 +135,31 @@ def export(k, rows, out):
             w = csv.DictWriter(f, fieldnames=rows[0], lineterminator='\n')
             w.writeheader()
             w.writerows(rows)
+    return ranges
 
 
-def audio_draft(rows, out):
-    src2 = source(AUDIO/'EP002_R03.srt')
+def validate_cast(episode):
+    # Compare only the synthesis inputs, independently of existing VM wave files.
+    scripts = str(EP.parent/'.agents/skills/wit-production/scripts')
+    sys.path.insert(0, scripts)
+    try:
+        import tts
+    finally:
+        sys.path.remove(scripts)
+    profiles = tts.load_profiles(AUDIO/'voice_profiles.json')
+    with tempfile.TemporaryDirectory() as tmp:
+        def keys(data):
+            cues = tts.extract_cues(Path(tmp),data,data['series'],data['shots'],profiles)
+            return {c['id']:c['cache_key'] for c in cues}
+        before = keys(json.loads((AUDIO/'episode.json').read_text()))
+        after = keys(episode)
+    allowed = {'R03_SC01_SH01', 'R03_SC01_SH04'}
+    check(before.keys()==after.keys() and len(after)==36, 'EP002 TTS cue IDs')
+    check({cid for cid in before if before[cid]!=after[cid]}==allowed, 'EP002 unexpected cache drift')
+    check(set(episode['tts_lock']['allow_generate'])==allowed, 'EP002 generation list')
+
+
+def audio_draft(rows, ranges, out):
     episode = json.loads((AUDIO/'episode.json').read_text())
     plan = json.loads((AUDIO/'sfx_plan.json').read_text())
     check(len(episode['shots'])==len(plan['shots'])==39, 'R03 shot count')
@@ -150,14 +174,16 @@ def audio_draft(rows, out):
         s['sfx_note']=p['sfx_note']=' • '.join(q['fx'] for q in group)
         if i in (1,4):
             words = r['text'].replace('/',' ')
-            s.update(text=words,speech=words,captions=[[0,s['frames'],r['text'].replace('/','\n')]])
+            s.update(text=words,speech=words)
             if i==1:
                 s.update(character='TAXI',emotion='normal',
                          style='Casual Bangkok taxi driver announcing arrival. Unaware of danger. Finish within 2.5 seconds.')
             else:
                 s['title']='ย้อน 17:50 พร้อมพงษ์'
-        if i in (18,27,28,36,37,38):
-            s['captions']=[[a-r['start'],b-r['start'],t] for a,b,t in timings(2,i+1,r,src2)]
+        # One source for SRT and Studio. SH08 joins two independent dialogue windows.
+        parts = ranges[7:9] if i==8 else [ranges[i-1 if i<8 else i]]
+        s['captions'] = [[a-r['start'],b-r['start'],text] for span in parts for a,b,text in span]
+        check(all(0<=a<b<=s['frames'] for a,b,_ in s['captions']), s['id'])
     episode['tracks']=[t for t in episode['tracks'] if (t['at'],t['fx'])!=(2288,'beep')]
     plan['special_cues']=[c for c in plan['special_cues'] if c['id']!='CENSOR_BEEP_SH28']
     question,growl,yell=episode['shots'][25:28]
@@ -167,9 +193,20 @@ def audio_draft(rows, out):
     check(growl['lines'][0]['delay']==38 and growl['lines'][0]['character']=='ZOMBIE','SH27')
     check(not any(t['fx']=='beep' and 2280<=t['at']<2376 for t in episode['tracks']), 'SH28')
     check(any(t['id']=='CARD_READER_SH36' for t in plan['special_cues']), 'SH36')
+    episode['series'].setdefault('subStyle', {}).update(MarginL=32, MarginR=32)
+    episode['tts_lock'] = json.loads((HERE/'EP002-tts-lock.json').read_text())
+    validate_cast(episode)
     if out:
+        bundle = out/'EP002'
+        bundle.mkdir(exist_ok=True)
+        check(bundle.resolve()!=AUDIO.resolve(), 'Do not overwrite R03')
+        profile = (AUDIO/'voice_profiles.json').read_bytes()
+        (bundle/'voice_profiles.json').write_bytes(profile)
+        (bundle/'captions.srt').write_bytes((out/'EP002.srt').read_bytes())
         for name,data in [('episode',episode),('sfx_plan',plan)]:
-            (out/f'EP002-{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+            text = json.dumps(data,ensure_ascii=False,indent=2)+'\n'
+            (bundle/f'{name}.json').write_text(text)
+            (out/f'EP002-{name}.json').write_text(text)
 
 
 if __name__=='__main__':
@@ -181,11 +218,11 @@ if __name__=='__main__':
     review=[]
     for k in TOTAL:
         rows=table(k)
-        export(k,rows,out)
+        ranges=export(k,rows,out)
         header=(HERE/f'EP00{k}.md').read_text().splitlines()
         review.append([header[0][2:],header[4],rows])
         if k==2:
-            audio_draft(rows,out)
+            audio_draft(rows,ranges,out)
         if k==3:
             with (EP/'EP003/r04/script.psv').open() as f:
                 check([int(r['end']) for r in csv.DictReader(f,delimiter='|')]==[r['end'] for r in rows],'R04')

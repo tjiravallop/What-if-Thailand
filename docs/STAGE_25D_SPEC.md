@@ -1,10 +1,16 @@
 # Optional F3 stage_25d · v1
 
 Architecture contract against work 69ac24b. Phase 2 implements corridor_v1 with P9 performers on wit/engine/stage-25d.
-The offline schema accepts future adapters. studio.py currently rejects master and scenes
+The default validator checks runtime support. Use --schema-only for future adapters. Studio rejects master and scenes
 for stage shots, pending separate shadow validation. Supported in-place P9 actions are
 idle, look, lookBack, walk, run and sprint. Actor roots stay fixed unless the shot uses the waypoint extension below.
 See [local fixture and benchmark](../creative/stage_25d_demo/README.md).
+
+Run `python3 .agents/skills/wit-production/scripts/validate_stage_25d.py --capabilities` before boarding.
+Use human P9 walk/run only for waypoints. Keep zWalkLurch, flee and prop contact in separate 2D shots.
+For corridor_v1 the default preflight checks each root and straight segment against the waiting seats
+and the floor bounds. It cannot guarantee limb clearance or prevent actors from colliding.
+Studio plan additionally checks the actual catalog. See [the shared pilot](../production/pilots/hospital_queue/README.md).
 
 ## Guardrails
 

@@ -111,6 +111,9 @@ def test():
     plan = read('hospital_24s.json')
     validate(plan)
     require(plan['duration_ms'] * plan['fps'] == 576000, 'duration')
+    require(plan['voice'][0]['start']==0 and plan['voice'][0]['end']==3000, 'cold open')
+    require(plan['voice'][1]['start']==3000 and plan['voice'][1]['left']=='ถ้าเกิดว่า'
+            and plan['voice'][2]['end']==10000, 'signature')
     profiles = tts.load_profiles(HERE / 'voice_profile_v2.json')
     lines = list(shots(plan, profiles))
     require(sum(q['frames'] for q in lines) == 576, 'TTS timeline')

@@ -9,7 +9,7 @@ description: Produce and revise Thai vertical F3 cartoon reels from script to ch
 
 เปิด [คู่มือแบ่งงานและตรวจรวม](references/direction.md) เมื่อวางแผนหรือส่งต่อ เลือกอ่านตามงานที่ทำเท่านั้น
 - 01/04 กำกับบทและเสียงอ่านตาม [จังหวะผู้บรรยาย](references/narrative_direction.md)
-- 02/03 วางภาพและจังหวะเฉลยตาม [การกำกับกล้อง](references/camera_direction.md)
+- 02/03 วางภาพและจังหวะเฉลยตาม [การกำกับกล้อง](references/camera_direction.md) ก่อนเลือก Stage 2.5D ตรวจ `python3 scripts/validate_stage_25d.py --capabilities` จากโฟลเดอร์สกิล แล้วตรวจช็อตกับ Studio plan เก็บท่าเฉพาะซอมบี้และการจับพร็อพไว้ใน F3 2D
 - 04/05 จัดเสียงเด่นและตรวจคิวตาม [การกำกับเสียง](references/sound_direction.md)
 - 06 หรือ 00 ตรวจภาพปิดเสียง เสียงล้วน และงานรวมตาม [ตัวอย่างตรวจ](references/direction.md)
 

@@ -55,6 +55,40 @@ def camera_preset(c, n, ids):
     require(abs(c.get("arc", 0)) <= 360 and min(c.get("from", 1), c.get("to", 1)) > 0, "camera.arc/from/to")
 
 
+# Runtime subset of the portable schema. Keep 2D F3/P9 routes explicit.
+IN_PLACE = ('idle', 'look', 'lookBack', 'walk', 'run', 'sprint')
+TRAVEL = ('walk', 'run')
+
+
+def hits_box(start, end, bounds):
+    """Intersect a root segment with a closed XZ rectangle, including endpoints."""
+    lo, hi = 0., 1.
+    for axis, (left, right) in zip((0, 2), bounds):
+        origin = start[axis]
+        delta = end[axis] - origin
+        if not delta:
+            if not left <= origin <= right:
+                return False
+            continue
+        enter, leave = sorted(((left-origin)/delta, (right-origin)/delta))
+        lo, hi = max(lo, enter), min(hi, leave)
+        if lo > hi:
+            return False
+    return True
+
+
+def check_corridor(actor, label):
+    # corridor_v1 only: visible floor, wall rails and orange seat row in stage_25d.js.
+    # This is a root-path check, not a swept-body or actor/actor collision solver.
+    previous = actor['at']
+    for current in [previous] + [k['at'] for k in actor.get('waypoints', [])]:
+        x, _, z = current
+        require(abs(x) < 2.70 and -20 < z < 8, label + ' outside corridor_v1 walkable floor')
+        require(not hits_box(previous, current, ((-2.73, -2.15), (-2.025, -.255))),
+                label + ' crosses corridor_v1 waiting chairs')
+        previous = current
+
+
 def validate_path(a, n, ids, p):
     if "faceTarget" in a:
         token(a["faceTarget"], p + ".faceTarget")
@@ -62,7 +96,8 @@ def validate_path(a, n, ids, p):
     if "waypoints" not in a:
         require("strideM" not in a, p + ".strideM needs waypoints")
         return
-    require(a["rig"] == "p9" and "/Z" not in a["pair"] and a["motion"] in ("walk", "run"), p + ".motion")
+    require(a["rig"] == "p9" and "/Z" not in a["pair"] and a["motion"] in TRAVEL,
+            p + ".motion: waypoints require human P9 walk/run")
     require(isinstance(a["waypoints"], list), p + ".waypoints")
     stride = a.get("strideM", 1)
     require(number(stride) and stride > 0, p + ".strideM")
@@ -142,7 +177,7 @@ def validate_shot(q):
         camera_preset(keys, n, ids)
 
 
-def validate_episode(ep):
+def validate_episode(ep, *, schema_only=False):
     require(isinstance(ep, dict) and isinstance(ep.get("shots"), list) and ep["shots"], "shots")
     count = 0
     for i, q in enumerate(ep["shots"]):
@@ -152,6 +187,13 @@ def validate_episode(ep):
             continue
         try:
             validate_shot(q)
+            if not schema_only:
+                for actor in q['actors']:
+                    label = f"{q['id']} / {actor['id']}"
+                    require(actor['rig'] == 'p9', label + ': stage requires p9')
+                    require(actor['motion'] in IN_PLACE,
+                            f"{label}: {actor['motion']} unsupported on Stage. Plan a separate 2D shot.")
+                    check_corridor(actor, label)
         except ValueError as exc:
             raise ValueError(f"shots[{i}].{exc}") from exc
         count += 1
@@ -201,15 +243,21 @@ def self_test():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     group = cli.add_mutually_exclusive_group(required=True)
+    cli.add_argument("--schema-only", action="store_true", help="Allow future adapters, skip runtime checks")
+    group.add_argument("--capabilities", action="store_true")
     group.add_argument("--self-test", action="store_true")
     group.add_argument("episode", nargs="?", type=Path)
     args = cli.parse_args()
     try:
-        if args.self_test:
+        if args.capabilities:
+            print(json.dumps(dict(stage="corridor_v1", rig="p9", in_place=IN_PLACE,
+                                  human_waypoints=TRAVEL, props=False), indent=2))
+        elif args.self_test:
             self_test()
             print("PASS stage_25d self-test")
         else:
             data = json.loads(args.episode.read_text(encoding="utf-8-sig"))
-            print(f"PASS stage_25d shots: {validate_episode(data)}")
+            scope = "schema only" if args.schema_only else "runtime preflight without catalog"
+            print(f"PASS stage_25d shots: {validate_episode(data, schema_only=args.schema_only)} ({scope})")
     except (ValueError, OSError, OverflowError) as err:
         cli.error(str(err))

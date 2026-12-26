@@ -21,7 +21,11 @@ node "$S/test_camera_motion.cjs"
 node "$D/scripts/compare_follow.cjs" "$S"
 ~~~
 
-### ภาพรวมที่ตรวจได้ ณ รุ่นอ้างอิง
+### สาขารวม P0
+
+เมื่อ checkout มี stage-motion-integration fa502a1 พร้อมตัวตรวจ P0 ให้เรียก `python3 "$S/validate_stage_25d.py" --capabilities` จาก root รุ่นนี้เชื่อม World และ Camera กับตัวเรนเดอร์แล้ว ใช้ tracking, dolly, orbit, ots, closeup, fps และ 3ps ได้ใน corridor_v1 การเปลี่ยนตำแหน่งตาม waypoint ใช้คน P9 เดินหรือวิ่งเท่านั้น ตรวจเส้นทางกับเก้าอี้และผนังด้วยตัวตรวจปกติ ตามด้วย Studio plan และดูเฟรมจริงโดยเฉพาะแขนขาที่อาจทะลุฉาก
+
+### ภาพรวมที่ตรวจได้ ณ รุ่นอ้างอิงก่อนรวม
 
 - work a78a750 มี docs/STAGE_25D_SPEC.md, creative/stage_25d_demo และ stage_25d.js/.py เป็นทางเลือกต่อช็อต corridor_v1 ใช้กล้อง perspective, fog, P9 บนแผ่นตั้งหันเข้ากล้อง ระยะตัวอิงความสูงตอนยืน ยึดเท้า เงา และตรวจหัว รุ่นนี้อ่านตำแหน่งตั้งต้นครั้งเดียว วิ่งอยู่กับที่ได้ การเดินทางจริงต้องตรวจ adapter เพิ่ม
 - wit/engine/camera-motion 8003111 มี docs/WORLD_MOTION.md และ CAMERA_MOTION.md ตัว World.compile ส่ง at, yaw, phase, feet, contacts จาก waypoint และระยะก้าว ตัว Camera.compile ใช้ผลนั้นพร้อม height เป็นเมตร ออก key, effects, head, adjusted และ hideActor กรณี FPS เอกสารรุ่นนี้ระบุ planner แยกจาก renderer ตรวจการเชื่อมรุ่นใหม่ในเครื่องจริง
