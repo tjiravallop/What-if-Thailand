@@ -1,5 +1,10 @@
 # Phase 4A.1 · Camera planning at 24 fps
 
+Stage integration is documented in [Phase 3B + 4B](STAGE_25D_SPEC.md).
+See the [corridor demo](../creative/stage_motion_demo/README.md) for episode input.
+The standalone API below uses planner arguments directly.
+
+
 Standalone `camera_motion.js` exports `compile`, `project` and `safe` in Node,
 or `F3CameraMotion` in a browser (load camera_scale.js first). No renderer or network required. Run the
 following example from the repository root.

@@ -119,7 +119,7 @@ async ({shot, series, width}) => {
   }
   corridor()
 
-  const W=1024, X=512, Y=920, density=2.65
+  const W=1024, X=512, density=2.65
   const vec = (a,b,c) => new T.Vector3(a,b,c)
   function viewOf(yaw,dx,dz) {
     if (Math.hypot(dx,dz)<1e-6) throw Error('Undefined standee bearing')
@@ -159,7 +159,49 @@ async ({shot, series, width}) => {
     if(top<=0 || bottom>=W-1 || top>bottom) throw Error('P9 texture bounds')
     return {top,bottom}
   }
+  // Project a world sole onto the vertical billboard along the actual eye ray.
+  // Both the shadow and the shoe then land on the same pixel, even on a dolly.
+  function gaitPose(attrs, state, view, f, eye, scale) {
+    const a={...attrs,angle:view,cycles:0,phase:state.phase}
+    const gait=P9.pose(a,0,0)
+    const m=gait.m, k=state.rest
+    if(k>0) {
+      const idle=P9.pose({...a,motion:'idle',cycles:undefined,phase:0},f/24,0).m
+      const mix=(o,b,keys)=>{
+        for(const key of keys) o[key]+=(b[key]-o[key])*k
+      }
+      mix(m,idle,['lean','tilt'])
+      for(const key of ['hip','neck','ear']) mix(m[key],idle[key],['x','y'])
+      for(const [group,keys] of [['arm',['shoulder','elbow','wrist']],['leg',['hip','knee','ankle']]]) {
+        m[group].forEach((limb,i)=>{
+          for(const key of keys) mix(limb[key],idle[group][i][key],['x','y'])
+        })
+      }
+    }
+    const p=F3Motion.project(view,k===1?'idleBreath':gait.key,state.phase,gait.rig,m,{elevation:0})
+    const [x,,z]=state.at, dx=eye[0]-x, dz=eye[2]-z, d=Math.hypot(dx,dz)
+    p.legs.forEach((leg,i)=>{
+      const foot=state.feet[i], [sx,sy,sz]=foot.at
+      const across=((sx-x)*dz-(sz-z)*dx)/d
+      const depth=((sx-x)*dx+(sz-z)*dz)/d
+      // Very near POV cuts can place a shoe behind the lens. Limit the
+      // correction there to keep the offscreen leg inside the texture.
+      const ratio=d/Math.max(d-depth,d*.5)
+      const tx=across*ratio/scale
+      const ty=((eye[1]-sy)*ratio-eye[1])/scale-10.7*p.limbWidth
+      const clamp=(n,r)=>Math.max(-r,Math.min(r,n))
+      const deltaX=clamp(tx-leg.foot[0],46)
+      const deltaY=clamp(Math.min(ty,54)-leg.foot[1],66)
+      leg.foot[0]+=deltaX
+      leg.foot[1]+=deltaY
+      leg.knee[0]+=deltaX*.48
+      leg.knee[1]+=deltaY*.48
+      if(foot.planted) m.leg[i].angle=0
+    })
+    return p
+  }
   function bindStandee(actor,frames) {
+    const Y=actor.waypoints?816:920
     const src=document.createElement('canvas')
     src.width=src.height=W
     const g=src.getContext('2d',{alpha:true,willReadFrequently:true})
@@ -183,12 +225,13 @@ async ({shot, series, width}) => {
       return e
     })
     const attrs={...actor,phase:actor.phase0||0,turn:0}
-    function paint(a,t,u) {
+    function paint(a,t,u,pose) {
       g.setTransform(1,0,0,1,0,0)
       g.clearRect(0,0,W,W)
       g.setTransform(density,0,0,density,X,Y)
       g.lineJoin=g.lineCap='round'
-      P9.draw(g,a,t,u)
+      if(pose) P9.drawPart(g,a,pose,'motion')
+      else P9.draw(g,a,t,u)
       const image=g.getImageData(0,0,W,W)
       const bounds=bleed(image)
       texture.image=image
@@ -199,19 +242,40 @@ async ({shot, series, width}) => {
     const metresPerPx=actor.height/(ref.bottom-ref.top+1)
     const scale=metresPerPx*density
     stand.scale.setScalar(metresPerPx*W)
-    const [x,,z]=actor.at
+    const path={...actor,motion:actor.waypoints?actor.motion:'idle'}
+    if(actor.waypoints && !actor.strideM) {
+      const rig=F3Wardrobe.bind(...actor.pair.split('/'))
+      path.strideM=F3WorldMotion.strideFromRig(rig,actor.motion,scale*.5)
+    }
     function poseAt(f,angle) {
       return P9.pose({...attrs,angle},f/24,f/(frames-1))
     }
     const planted=l=>Math.max(l.heel.y,l.toe.y)>-6
-    function capture(f,eye) {
+    function capture(f,eye,state,hidden) {
+      stand.visible=!hidden
+      if(hidden) {
+        shadows.forEach(e=>e.visible=false)
+        return {heads:[],poses:[],contacts:state.contacts}
+      }
+      const [x,,z]=state.at
       const dx=eye[0]-x,dz=eye[2]-z
-      const view=viewOf(actor.yaw,dx,dz), pose=poseAt(f,view)
-      const bounds=paint({...attrs,angle:view},f/24,f/(frames-1))
+      const view=viewOf(state.yaw,dx,dz)
+      const moving=!!actor.waypoints
+      const pose=moving?gaitPose(attrs,state,view,f,eye,scale):poseAt(f,view)
+      const bounds=paint({...attrs,angle:view},f/24,f/(frames-1),moving?pose:null)
       const floor=pose.m.leg.some(planted)
-      const anchor=floor?bounds.bottom+1:Y
+      const anchor=!moving&&floor?bounds.bottom+1:Y
       stand.rotation.y=Math.atan2(dx,dz)
       stand.position.set(x,0,z)
+      if(moving) {
+        // A near foot projects below the root on a flat billboard. Shift the
+        // plane along eye rays so the floor depth test cannot cut off toes.
+        // Uniform scaling about the eye preserves every projected pixel.
+        const below=Math.max(0,bounds.bottom+1-anchor)*metresPerPx
+        const factor=eye[1]/(eye[1]+below)
+        stand.position.lerp(vec(...eye),1-factor)
+        stand.scale.setScalar(metresPerPx*W*factor)
+      }
       const vertices=stand.geometry.attributes.position
       for(let i=0;i<4;i++) vertices.setY(i,anchor/W-(i>=2?1:0))
       vertices.needsUpdate=true
@@ -220,8 +284,15 @@ async ({shot, series, width}) => {
       const right=vec(Math.cos(stand.rotation.y),0,-Math.sin(stand.rotation.y))
       pose.legs.forEach((l,i)=>{
         const e=shadows[i]
-        e.visible=planted(pose.m.leg[i])
+        e.visible=moving?state.feet[i].planted:planted(pose.m.leg[i])
         if(!e.visible) return
+        e.scale.set(.12,.065,1)
+        e.rotation.order='YXZ'
+        e.rotation.y=stand.rotation.y
+        if(moving) {
+          e.position.set(...state.feet[i].at)
+          return
+        }
         // The painted far shoe can sit higher than its near counterpart. Cast
         // a ray through its visible sole rather than dropping both at the pivot.
         const centre=Math.round(X+l.foot[0]*density)
@@ -233,12 +304,9 @@ async ({shot, series, width}) => {
         if(eye[1]<=rise) throw Error('Camera below support point')
         e.position.copy(point).lerp(vec(...eye),-rise/(eye[1]-rise))
         e.position.y=0
-        e.scale.set(.12,.065,1)
-        e.rotation.order='YXZ'
-        e.rotation.y=stand.rotation.y
       })
-      const contacts=[]
-      if(floor && ['walk','run','sprint','chase'].includes(actor.motion)) {
+      const contacts=moving?state.contacts:[]
+      if(!moving && floor && ['walk','run','sprint','chase'].includes(actor.motion)) {
         const prev=f?poseAt(f-1,view):null
         pose.m.leg.forEach((l,i)=>{
           if(planted(l)&&(!prev||!planted(prev.m.leg[i]))) contacts.push({frame:f,actor:actor.id,fx:'step'})
@@ -257,10 +325,26 @@ async ({shot, series, width}) => {
       return {texture,anchorPx:[X,anchor],metresPerPx,view,heads:[head],
         poses:[{...common,angles:angles(pose.m)}],contacts}
     }
-    return {capture,dispose(){texture.dispose()}}
+    return {path,capture,dispose(){texture.dispose()}}
   }
   const actors=shot.actors.map(a=>bindStandee(a,shot.frames))
+  const sample=F3WorldMotion.compile({frames:shot.frames,actors:actors.map(a=>a.path)})
+  const states=Array.from({length:shot.frames},(_,f)=>
+    sample(f).map((a,i)=>({...a,height:shot.actors[i].height})))
+  const plan=Array.isArray(stage.camera)?null:
+    F3CameraMotion.compile({frames:shot.frames,camera:stage.camera},f=>states[f])
   function cameraAt(f) {
+    if(plan) {
+      const {key,effects,hideActor}=plan(f)
+      camera.position.set(...key.eye)
+      camera.fov=key.fovY
+      camera.lookAt(...key.target)
+      // Rotate in 3D before rasterisation: no cropped corners or second zoom.
+      camera.rotateZ(effects.rollDeg*Math.PI/180)
+      camera.updateProjectionMatrix()
+      camera.updateMatrixWorld()
+      return {eye:key.eye,hideActor}
+    }
     const keys=stage.camera
     let i=1
     while(keys[i].f<f) i++
@@ -278,15 +362,15 @@ async ({shot, series, width}) => {
     camera.lookAt(target)
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
-    return eye.toArray()
+    return {eye:eye.toArray()}
   }
   for(let f=0;f<shot.frames;f++) {
-    const [x,,z]=cameraAt(f)
-    for(const a of shot.actors) viewOf(a.yaw,x-a.at[0],z-a.at[2])
+    const {eye:[x,,z],hideActor}=cameraAt(f)
+    for(const a of states[f]) if(a.id!==hideActor) viewOf(a.yaw,x-a.at[0],z-a.at[2])
   }
   window.frameAt=f=>{
-    const eye=cameraAt(f)
-    const samples=actors.map(a=>a.capture(f,eye))
+    const {eye,hideActor}=cameraAt(f)
+    const samples=actors.map((a,i)=>a.capture(f,eye,states[f][i],a.path.id===hideActor))
     renderer.render(world,camera)
     if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR) throw Error('WebGL failed at frame '+f)
     ctx.drawImage(canvas,0,0)

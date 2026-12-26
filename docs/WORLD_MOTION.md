@@ -1,5 +1,10 @@
 # World motion · Phase 3A
 
+Stage integration is documented in [Phase 3B + 4B](STAGE_25D_SPEC.md).
+See the [corridor demo](../creative/stage_motion_demo/README.md) for episode input.
+The standalone API below uses planner arguments directly.
+
+
 Standalone planner at `.agents/skills/wit-production/scripts/world_motion.js`.
 Node exports and browser global `F3WorldMotion` expose the same two functions.
 No DOM, Three.js, Chromium or render job required. Phase 2 episode validation and
