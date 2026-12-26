@@ -1,0 +1,21 @@
+{
+  "series":{"width":1080,"height":1920,"fps":24,"font":"Noto Sans Thai","burnSubs":true},
+  "tracks":[{"at":6,"fx":"ping","gain":0.25}],
+  "shots":[{
+    "id":"ER01","frames":72,"mode":"stage_25d",
+    "stage":{
+      "preset":"corridor_v1","colorPreset":"clean_neutral","shake":"3ps",
+      "style":{"material":"unlit","ink":"#0B1C29"},
+      "fog":{"near":5.6,"far":28,"color":"#9ac1c5"},
+      "camera":[
+        {"f":0,"eye":[-0.68,1.43,5.5],"target":[0,1.26,0],"fovY":40,"ease":"smoothstep"},
+        {"f":71,"eye":[0.66,1.32,3.95],"target":[0.075,1.18,0],"fovY":39}
+      ]
+    },
+    "actors":[
+      {"id":"patient","rig":"p9","pair":"01/01A","motion":"look","at":[-0.39,0,0],"height":1.75,"yaw":35,"face":"worry"},
+      {"id":"nurse","rig":"p9","pair":"19/19A","motion":"idle","at":[0.44,0,-0.32],"height":1.64,"yaw":325,"phase0":0.3,"face":"worry"}
+    ],
+    "captions":[[12,60,"ได้ยินเสียงไหม"]]
+  }]
+}

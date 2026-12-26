@@ -22,14 +22,15 @@
       "frames": 72,
       "sfx_note": "ฝนเบา → เบรก",
       "character": "NARRATOR",
-      "emotion": "suspense",
-      "speech": "คนขับยังไม่รู้ครับ <short pause> ว่ารับอะไรขึ้นรถมา",
-      "text": "คนขับยังไม่รู้ครับ… ว่ารับอะไรขึ้นรถมา",
+      "emotion": "urgent",
+      "style": "Speak briskly, tightly, and punchily like a viral short-form hook in one continuous breath, finishing cleanly under 2.5 seconds with no long pauses.",
+      "speech": "คนขับไม่รู้เลยครับ ว่าเบาะหลังไม่ใช่คนปกติ",
+      "text": "คนขับไม่รู้เลยครับ… ว่าเบาะหลังไม่ใช่คนปกติ",
       "captions": [
         [
           0,
           72,
-          "คนขับยังไม่รู้ครับ… ว่ารับอะไรขึ้นรถมา"
+          "คนขับไม่รู้เลยครับ… ว่าเบาะหลังไม่ใช่คนปกติ"
         ]
       ]
     },
@@ -43,14 +44,15 @@
       "frames": 72,
       "sfx_note": "แตรไกล",
       "character": "NARRATOR",
-      "emotion": "conversational",
-      "speech": "ถ้าเกิดซอมบี้ระบาดในประเทศไทย <short pause>",
-      "text": "ถ้าเกิดซอมบี้ระบาดในประเทศไทย…",
+      "emotion": "normal",
+      "style": "Deliver the opening phrase 'ถ้าเกิดว่า' noticeably slower, louder, stronger, and with crystal-clear deliberate emphasis on every syllable, hold a clear dramatic beat, then deliver 'ซอมบี้ระบาดในประเทศไทย' firmly and clearly with grounded presence. Not whispered, not rushed.",
+      "speech": "ถ้าเกิดว่า… <pause> ซอมบี้ระบาดในประเทศไทย",
+      "text": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย",
       "captions": [
         [
           0,
           72,
-          "ถ้าเกิดซอมบี้ระบาดในประเทศไทย…"
+          "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย"
         ]
       ]
     },
@@ -574,8 +576,22 @@
       "target_start_frame": 2208,
       "target_end_frame_exclusive": 2280,
       "frames": 72,
-      "sfx_note": "ลดฝนแล้วกระแทก",
-      "silent_speech": true
+      "sfx_note": "ลดฝนแล้วเสียงซอมบี้คำราม",
+      "silent_speech": true,
+      "lines": [
+        {
+          "id": "R03_SC05_SH27_ZOMBIE",
+          "character": "ZOMBIE",
+          "emotion": "normal",
+          "style": "Single short, raw, guttural zombie snarl/growl from deep in the throat, raspy and menacing, finishing cleanly in under 1.0 second. No human words.",
+          "speech": "แฮร่!!",
+          "text": "",
+          "delay": 38,
+          "gap": 0,
+          "gain": 1.0
+        }
+      ],
+      "captions": []
     },
     {
       "id": "R03_SC05_SH28",
@@ -607,6 +623,17 @@
           "delay": 16,
           "gap": 2,
           "gain": 1.0
+        },
+        {
+          "id": "R03_SC05_SH28_L03",
+          "character": "TAXI",
+          "emotion": "panicked",
+          "style": "Sudden raw panicked yell while scrambling out of a car door and running away in terror. Loud, breathless, urgent, very short — finish cleanly under 1.2 seconds.",
+          "speech": "อ๊ากก! ช่วยด้วย!",
+          "text": "อ๊ากก! ช่วยด้วย!",
+          "delay": 58,
+          "gap": 2,
+          "gain": 1.05
         }
       ],
       "captions": [
@@ -786,13 +813,13 @@
       "sfx_note": "เครื่องจักรเร่ง",
       "character": "NARRATOR",
       "emotion": "deadpan",
-      "speech": "เบี้ยขยันเดือนนี้ <short pause> พี่เขาได้ครบครับ",
-      "text": "เบี้ยขยันเดือนนี้… พี่เขาได้ครบครับ",
+      "speech": "เบี้ยขยันเดือนนี้ พี่เขาได้ครบครับ <short pause> แต่เพื่อนทั้งกะ อาจไม่ได้กลับบ้าน",
+      "text": "เบี้ยขยันเดือนนี้ พี่เขาได้ครบครับ… แต่เพื่อนทั้งกะ อาจไม่ได้กลับบ้าน",
       "captions": [
         [
           0,
           96,
-          "เบี้ยขยันเดือนนี้… พี่เขาได้ครบครับ"
+          "เบี้ยขยันเดือนนี้ พี่เขาได้ครบครับ…\nแต่เพื่อนทั้งกะ อาจไม่ได้กลับบ้าน"
         ]
       ]
     },
