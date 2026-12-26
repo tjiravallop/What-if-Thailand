@@ -226,6 +226,7 @@ def assemble_r03_audio(
 
     loaded_cues = 0
     missing_cues = []
+    prev_end_samp = 0
     for row in rows:
         shot_id = row['shot'].strip()
         cid = row['cue_id'].strip()
@@ -240,7 +241,9 @@ def assemble_r03_audio(
             continue
         pos = (vs - start_frame) * SPF
         if guide:
-            _add_guide_voice(voice_bus, tot, pos, max(0.15, float(row['voice_duration_sec'])), row['character'].strip())
+            dur_s = max(0.15, float(row['voice_duration_sec']))
+            _add_guide_voice(voice_bus, tot, pos, dur_s, row['character'].strip())
+            prev_end_samp = max(prev_end_samp, pos + int(dur_s * SR))
         else:
             p_man = voice_dir / 'manual' / f'{cid}.wav'
             p_std = voice_dir / f'{cid}.wav'
@@ -249,10 +252,17 @@ def assemble_r03_audio(
                 missing_cues.append(cid)
                 continue
             sig = decode_wav_mono_or_stereo(src)
-            max_samps = (sh_end - vs) * SPF
-            if len(sig) // 2 > max_samps + 4000:
-                sig = sig[:max_samps * 2]
+            sig_samps = len(sig) // 2
+            # If the previous cue ran slightly past its shot cut (e.g. slower retake on SH02),
+            # shift this cue forward by a clean 3-frame (125ms) breath gap so voices never overlap or clip.
+            min_pos = prev_end_samp + 3 * SPF
+            if pos < min_pos and cid != 'R03_SC05_SH28_L02':
+                # Only shift as far as still fits inside this shot's end boundary
+                latest_pos = max(pos, (sh_end - start_frame) * SPF - sig_samps)
+                pos = min(min_pos, latest_pos)
+            # Never hard-chop a spoken word mid-syllable at sh_end; let natural tail play cleanly.
             _mix_interleaved(voice_bus, tot, sig, pos, 1.0)
+            prev_end_samp = max(prev_end_samp, pos + sig_samps)
         loaded_cues += 1
 
     if missing_cues:
@@ -378,9 +388,9 @@ def assemble_r03_audio(
     if has_win(2760, 2856):
         _add_impact(bed_bus, tot, at_f(2804), 0.32, 82, 0.34, seed=33)
     if has_win(2856, 2952):
-        _add_noise(bed_bus, tot, at_f(2912), 1.6, 0.08, alpha_lp=0.06, seed=34)
+        pass  # Clean factory entry (no synthetic white-noise static hiss)
     if has_win(2952, 3048):
-        _add_noise(bed_bus, tot, at_f(2952), 3.9, 0.075, alpha_lp=0.06, seed=35)
+        pass  # Clean factory walk (no synthetic white-noise static hiss)
     if has_win(3048, 3120):
         # CARD_READER_SH36: low fail buzz (f20=3068) + distinct high dual-tone green chime (f48=3096)
         _add_sine(bed_bus, tot, at_f(3068), 0.18, 220.0, 0.26)
@@ -388,7 +398,7 @@ def assemble_r03_audio(
         _add_sine(bed_bus, tot, at_f(3096), 0.14, 1760.0, 0.26)
         _add_sine(bed_bus, tot, at_f(3100), 0.24, 2349.3, 0.28)
     if has_win(3120, 3216):
-        _add_noise(bed_bus, tot, at_f(3120), 3.9, 0.095, alpha_lp=0.07, seed=37)
+        pass  # Clean factory shift queue (no synthetic white-noise static hiss)
     if has_win(3216, 3312):
         _add_sine(bed_bus, tot, at_f(3222), 0.18, 145.0, 0.22)
         _add_sine(bed_bus, tot, at_f(3228), 0.14, 145.0, 0.18)
