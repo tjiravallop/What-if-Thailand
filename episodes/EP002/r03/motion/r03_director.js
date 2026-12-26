@@ -917,29 +917,31 @@
     ctx.restore();
   }
 
-  // Wound ECU (G02 right bandaged hand close-up using REAL F3 P9 rig — obeys Rule 6: no primitive anatomy!)
-  function drawWoundHandECU(x, y, tilt) {
-    // Render only the right arm through the P9 wardrobe painter. Keep the
-    // elbow beyond the left crop even at full extension on the glass.
+  // Wound ECU (G02 right bandaged hand close-up entering from RIGHT sidewalk side — Rule 6: real P9 rig, realistic scale)
+  function drawWoundHandECU(x, y, tilt = 0.16, scaleMult = 1.0) {
     const fr = F3Scenes.sample('freeze', 0.32, G02, { face: 'fear' });
-    const { p } = F3Scenes.project(fr, 315).list[0];
-    const right = p.arms.find(a => a.s === -1);
-    const reach = 48 * p.limbWidth;
-    const arm = { ...right, sh: [-2 * reach, 0], elbow: [-reach, 0], hand: [0, 0] };
+    const { p } = F3Scenes.project(fr, 135).list[0];
+    const right = p.arms.find(a => a.s === -1) || p.arms[0];
+    const reach = 52 * p.limbWidth;
+    // Arm enters from RIGHT off-screen toward hand at (0, 0) pointing LEFT onto the taxi glass
+    const arm = { ...right, sh: [2.2 * reach, 0], elbow: [1.1 * reach, 0], hand: [0, 0] };
+    const scale = (9.6 * scaleMult) / p.limbWidth;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(tilt);
-    const scale = 16 / p.limbWidth;
     ctx.scale(scale, scale);
     P9.drawPart(ctx, {}, {
       ...p,
       paint: (g, parts) => parts.arm(arm),
       palm: (g, sign, skin) => F3Hands.draw(g, 'fist', {
-        side: 'right', view: 315, angle: Math.PI / 2, width: 6.4 * p.limbWidth, skin,
+        side: 'right', view: 135, angle: -Math.PI / 2, width: 5.6 * p.limbWidth, skin,
       }),
     }, 'motion');
     ctx.restore();
-    drawBandageWrap(x - 38 * Math.cos(tilt), y - 38 * Math.sin(tilt), tilt, 194, 168);
+    // Bandage wrapped neatly on the BACK OF THE RIGHT HAND (not oversized on sleeve)
+    const bx = x - 6 * scaleMult * Math.cos(tilt);
+    const by = y - 6 * scaleMult * Math.sin(tilt);
+    drawBandageWrap(bx, by, tilt, 58 * scaleMult, 52 * scaleMult);
   }
 
   // Per-shot asset preloading manifest
@@ -1074,17 +1076,17 @@
       }
 
       case 'R03_SC01_SH04': {
-        // 5 minutes earlier: Phrom Phong BTS doors slide open -> EP001 crowd continuity (cleanly cropped above old EP001 sub!)
-        const z = sLerp(1.24, 1.38, u);
-        const cam = beginCamera(z, 540, 690);
+        // 5 minutes earlier: Phrom Phong BTS doors slide open -> EP001 crowd continuity (100% cropped above old EP001 sub!)
+        const z = sLerp(1.38, 1.48, u);
+        const cam = beginCamera(z, 540, 695);
         drawImageFit(EP001_F2450, 0, 0, W, H);
         // Subtle platform floor gradient masking bottom edge cleanly (zero old EP001 captions!)
-        const bgGrad = ctx.createLinearGradient(0, 1480, 0, H);
+        const bgGrad = ctx.createLinearGradient(0, 1320, 0, 1460);
         bgGrad.addColorStop(0, 'rgba(11, 24, 38, 0)');
-        bgGrad.addColorStop(0.55, 'rgba(11, 24, 38, 0.92)');
+        bgGrad.addColorStop(0.65, 'rgba(11, 24, 38, 0.88)');
         bgGrad.addColorStop(1, 'rgba(8, 16, 28, 1)');
         ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 1480, W, H - 1480);
+        ctx.fillRect(0, 1320, W, H - 1320);
         // Animated BTS glass train doors sliding apart (f0..28)
         const doorOpen = smooth(seg(f, 2, 28));
         const doorShift = doorOpen * 580;
@@ -1277,9 +1279,9 @@
       }
 
       case 'R03_SC02_SH10': {
-        // Ride-hailing surge 690 THB Callout Card + G02 bandaged right hand knocking twice on taxi window!
+        // Ride-hailing surge 690 THB Callout Card + closer zoom onto taxi side window as G02's right bandaged hand knocks from RIGHT!
         const push = smooth(seg(f, 36, 55));
-        beginCamera(sLerp(1.0, 1.06, u) + push * 0.84, lerp(480, 515, push), lerp(1180, 1016, push));
+        beginCamera(sLerp(1.0, 1.06, u) + push * 1.18, lerp(480, 445, push), lerp(1180, 1135, push));
         drawPlate(SKY_DUSK, 0);
         drawPlate(T30_FAR, 0);
         const taxiX = 210, roadY = 1615, taxiH = 660;
@@ -1298,18 +1300,20 @@
         text('ลาดพร้าว  •  รถว่าง 1 คัน', card.y + 115, 38, MINT, card.x + card.w / 2, 680);
         text(priceStep, card.y + 265, 134, priceColor, card.x + card.w / 2, 680);
 
-        // Focus shifts down-left: G02's bandaged right hand (REAL P9 rig) knocks twice on glass (f56 & f72)
+        // Focus shifts to passenger side window: G02's bandaged right hand enters from RIGHT (sidewalk) & knocks twice (f56 & f72)
         const handIn = smooth(seg(f, 42, 54));
         if (handIn > 0.01) {
           const knock1 = Math.exp(-Math.pow((f - 56) / 3.2, 2));
           const knock2 = Math.exp(-Math.pow((f - 72) / 3.2, 2));
-          const kx = (knock1 + knock2) * 26;
-          drawWoundHandECU(lerp(-320, 290, handIn) + kx, 1160, -0.18);
+          const kx = (knock1 + knock2) * 24;
+          const hx = lerp(W + 220, 665, handIn) - kx;
+          const hy = 995;
+          drawWoundHandECU(hx, hy, 0.14, 1.0);
           for (const kf of [56, 72]) {
             if (f >= kf && f < kf + 14) {
               const kr = seg(f, kf, kf + 14);
               ctx.save(); ctx.globalAlpha = 1 - kr;
-              ring(507, 1130, 30 + kr * 130, WHITE, 8);
+              ring(585, hy - 10, 24 + kr * 115, WHITE, 8);
               ctx.restore();
             }
           }
@@ -1319,15 +1323,15 @@
       }
 
       case 'R03_SC02_SH11': {
-        // Split-screen comparison: Top = EP001 flashback (f1601) | Bottom = exact same bandaged right hand at taxi window
+        // Split-screen comparison: Top = EP001 flashback (f1601 framed onto G02's bitten right arm/hand, above old sub) | Bottom = bandaged right hand knocking from RIGHT on taxi window
         ctx.save();
         ctx.beginPath(); ctx.rect(0, 0, W, 930); ctx.clip();
-        const zTop = sLerp(1.38, 1.52, u);
+        const zTop = sLerp(1.36, 1.48, u);
         ctx.save();
-        ctx.translate(W / 2, 465); ctx.scale(zTop, zTop); ctx.translate(-W / 2, -520);
+        ctx.translate(W / 2, 465); ctx.scale(zTop, zTop); ctx.translate(-510, -875);
         drawImageFit(EP001_F1601, 0, 0, W, H);
         ctx.restore();
-        labelPill('17:50  •  บนขบวนรถไฟฟ้า', 175, GOLD);
+        labelPill('17:50  •  บนขบวนรถไฟฟ้า', 100, GOLD);
         ctx.restore();
 
         box(0, 930, W, 20, INK);
@@ -1335,18 +1339,20 @@
 
         ctx.save();
         ctx.beginPath(); ctx.rect(0, 950, W, 970); ctx.clip();
-        const zBot = sLerp(1.90, 2.04, u);
-        beginCamera(zBot, 427, 970);
+        const zBot = sLerp(2.22, 2.38, u);
+        beginCamera(zBot, 445, 995);
         drawPlate(SKY_DUSK, 0);
         drawPlate(T30_FAR, 0);
-        drawProp(TAXI_CLEAN, 195, 1605, null, 660, { anchorX: 0.5, anchorY: 1.0 });
+        drawProp(TAXI_CLEAN, 210, 1615, null, 660, { anchorX: 0.5, anchorY: 1.0 });
         ctx.restore();
         const knock = Math.exp(-Math.pow((f - 46) / 3.2, 2));
-        drawWoundHandECU(408 + knock * 40, 1270, -0.22);
+        const hx = 680 - knock * 32;
+        const hy = 1235;
+        drawWoundHandECU(hx, hy, 0.16, 1.08);
         if (f >= 46 && f < 60) {
           const ua = 1 - seg(f, 46, 60);
           ctx.save(); ctx.globalAlpha = ua * 0.8;
-          ring(638, 1228, 40 + (1 - ua) * 150, MINT, 10);
+          ring(590, hy - 12, 30 + (1 - ua) * 130, MINT, 10);
           ctx.restore();
         }
         ctx.restore();
@@ -1525,12 +1531,12 @@
       }
 
       case 'R03_SC04_SH19': {
-        // Hospital entrance T44: G01 (26/26A orange + left forearm bandage) walks in -> receives ticket 085
+        // Hospital entrance T44: G01 (26/26A orange + left forearm bandage) walks in -> receives ticket 085 in RIGHT hand
         const pan = sLerp(-45, 35, u);
         const cam = beginCamera(sLerp(1.0, 1.08, u), 540, 1280);
         drawPlate(SKY_DUSK, pan * 0.2);
         drawPlate(T44_FAR, pan * 0.5);
-        const gx = sLerp(160, 420, seg(f, 0, 72));
+        const gx = sLerp(340, 560, seg(f, 0, 72));
         const gy = sLerp(1660, 1690, seg(f, 0, 72));
         const gH = C.scaleAtY(gy, 1020, { camRatio: 0.85, poseCrouch: 1.12 });
         const pose = drawP9({
@@ -1540,11 +1546,22 @@
           x: gx + pan * 0.6, y: gy, heightPx: gH,
           f0: f < 72 ? 0 : 72, f1: f < 72 ? 72 : totalFrames,
         }, f, totalFrames, cam, contacts, qa);
+        const [thx, thy] = ticketHand(pose, gx + pan * 0.6, gy, gH);
+        // Small white queue paper stub visibly held in G01's right hand once received
+        if (f >= 44) {
+          ctx.save();
+          ctx.translate(thx, thy + 8);
+          ctx.rotate(-0.18);
+          box(-16, -11, 32, 22, WHITE, 3);
+          strokeBox(-16, -11, 32, 22, INK, 2.5, 3);
+          ctx.restore();
+        }
         ctx.restore();
 
         labelPill('18:45   •   โรงพยาบาล', 215, GOLD);
         const tPop = smooth(seg(f, 44, 58));
-        drawQueueTicket(cam, '085', 556, 1040, ...ticketHand(pose, gx + pan * 0.6, gy, gH), tPop);
+        // Place 085 Callout Card cleanly on LEFT side matching G01's right hand (zero line crossing torso/left bandage!)
+        drawQueueTicket(cam, '085', 84, 1040, thx, thy + 8, tPop);
         drawVignette(0.26);
         break;
       }
