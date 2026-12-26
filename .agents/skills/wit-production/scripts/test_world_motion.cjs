@@ -104,3 +104,20 @@ test('real F3 walk/run phase, lead and stance across two wardrobe pairs',()=>{
     }
   }
 })
+
+test('fractional strides select the same outgoing corner for swing and touchdown',()=>{
+  let seed=123
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+  for(let i=0;i<2000;i++){
+    const strideM=Math.round(80+rand()*60)/100, phase0=Math.round(rand()*99)/100
+    const d=Math.round((1-phase0)*strideM*10000)/10000
+    const at=compile({frames:81,actors:[{...walker,strideM,phase0,
+      waypoints:[{f:40,at:[0,0,d]},{f:80,at:[1,0,d]}]}]})
+    const prev=at(39)[0].feet[0], land=at(40)[0].feet[0]
+    assert.ok(!prev.planted && land.planted)
+    near(land.at[0],76/276*strideM)
+    near(land.at[2],d+.085)
+    assert.ok(Math.hypot(...prev.at.map((v,j)=>v-land.at[j]))<.02)
+    assert.deepEqual(land,at(41)[0].feet[0])
+  }
+})

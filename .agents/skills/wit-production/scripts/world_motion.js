@@ -89,8 +89,11 @@
 
     // Determine a foot's world anchor at its *touchdown* distance. Extrapolate
     // the end tangents for strides that cross either shot boundary.
-    function placement(d, side) {
-      const s = heading(d)
+    function placement(cycle, leg, side) {
+      // Derive swing destination and subsequent plant from the same cycle.
+      // Match cyclesAt's tolerance when touchdown coincides with a turn.
+      const d = (cycle-leg*.5-phase0)*strideM
+      const s = heading(d+strideM*1e-10)
       const point = lerp(s.from,s.to,(d-s.distance)/s.len)
       const a = s.yaw*RAD
       const lead = gait[motion].lead * strideM
@@ -115,11 +118,10 @@
       const {stance,lift} = gait[motion]
       const cycle = Math.floor(cycles+leg*.5)
       const phase = cycles+leg*.5-cycle
-      const d = (cycle-leg*.5-phase0)*strideM
-      const at = placement(d,side)
+      const at = placement(cycle,leg,side)
       if (phase <= stance) return {planted:true, at}
       const u = (phase-stance)/(1-stance)
-      const swing = lerp(at,placement(d+strideM,side),u*u*(3-2*u))
+      const swing = lerp(at,placement(cycle+1,leg,side),u*u*(3-2*u))
       swing[1] = Math.sin(Math.PI*u)*strideM*lift*(1-rest)
       return {planted:rest===1, at:swing}
     }
