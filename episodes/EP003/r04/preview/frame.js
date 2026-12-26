@@ -167,6 +167,7 @@ function conveyor(y){
   for(let x=-315;x<382;x+=52)el(x+22,112,7,7,ink)
  })
 }
+let redCaller='แม่'
 function carton(x,y,z,angle=0,mode=0){
  at(x,y,angle,z,()=>{
   el(0,94,172,35,'#07151e79')
@@ -176,7 +177,7 @@ function carton(x,y,z,angle=0,mode=0){
   poly('#b36a37',154,-132,94,-89,94,77,154,71)
   if(mode){
    phone(6,-51,.29,-1.5,red,mode===2?'#2fa59c':'#112a36',()=>{
-    if(mode===2)at(0,0,1.5,1,()=>{type('แม่',-40,37,104,ink);el(120,4,41,41,'#94f1b7')})
+    if(mode===2)at(0,0,1.5,1,()=>{type(redCaller,redCaller==='แม่'?-40:0,37,104,ink,redCaller==='แม่'?480:315);if(redCaller==='แม่')el(120,4,41,41,'#94f1b7')})
    })
    if(mode===2){fx(3,-60,1.69)}
   }
@@ -416,6 +417,7 @@ const titles=['ล็อกจากด้านใน','ข้อโซ่ / �
 'มือที่แก้กล่อง','หยุดสายพาน','ทั้งไลน์เงียบ','สองคนหันตาม','สายแรกจากแม่','ส่งสองข้อความ','ถึงแค่ข้อความแรก','แม่ฝากญาติ','เดี๋ยวโทร','สายเข้าอีกแล้ว',
 'โต๊ะสเตนเลส','เครื่องแรกตก','ปิดทางออก','ชี้ไปที่กล่อง','เร่งเสียงสุด','ช่องไปห้องโหลด','ถ้าดังเร็วไปล่ะ','ขอให้แม่โทรกลับ','กล่องคาช่อง','แตะมุมเดิม',
 'ดังอีกฝั่ง','เลื่อนบานปิด','ตามหลัง 180°','เปิดทางคนเดิน','ยืมเครื่องยาม','ลูก อีกเบอร์','รถคันเดิม','เสียงใต้พื้น','มองกระจก','ตอนต่อไป']
+let sheetBrand='WHAT IF THAILAND    /    EP003    +    R04'
 function sheet(numbers,cols,w,section){
  const k=w/288,h=512,gap=16,l=44,t=165,rows=numbers.length/cols
  const W=l*2+cols*(288+gap)-gap,H=t+rows*598+54
@@ -423,7 +425,7 @@ function sheet(numbers,cols,w,section){
  g=c.getContext('2d');g.scale(k,k)
  g.imageSmoothingQuality='high';box(0,0,W,H,'#091724')
  box(l,37,7,85,amber)
- type('WHAT IF THAILAND    /    EP003    +    R04',l+24,60,19,aqua,680,'left')
+ type(sheetBrand,l+24,60,19,aqua,680,'left')
  type('คืนที่ไม่มีใครหลับ',l+20,122,52,paper,650,'left')
  type(section,W-l,75,27,paper,530,'right')
  type('CONTACT SHEET     •     9 : 16     /     G1 PREVIEW',W-l,112,16,'#a8bcbf',502,'right')
