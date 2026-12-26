@@ -107,3 +107,104 @@ test('bad config, ambiguous actor, impossible OTS and bad frames fail closed',()
   assert.throws(()=>plan({preset:'ots',side:'right',shoulder:'friend'},
     ()=>[people[0],{...people[1],at:[0,0,0]}])(0),/separated actors/)
 })
+
+test('tracking leads the projected travel, with explicit overrides and yaw fallback',()=>{
+  for(const dir of [-1,1]){
+    const sample=f=>[{...people[0],at:[dir*f/24,0,0]}]
+    const at=plan({preset:'tracking'},sample)
+    for(const f of [0,24,72]){
+      const x=540-dir*129.6
+      near(at(f).eyePx[0],x)
+      near(C.project(at(f).key,[dir*f/24,1.65*.91,0])[0],x)
+    }
+    near(plan({preset:'tracking',yaw:180},sample)(24).eyePx[0],540+dir*129.6)
+    near(plan({preset:'tracking',side:'center'},sample)(24).eyePx[0],510)
+    const facing=plan({preset:'tracking'},()=>[{...people[0],yaw:90*dir}])
+    near(facing(0).eyePx[0],540-dir*129.6)
+  }
+  const turn=plan({preset:'tracking'},f=>[{...people[0],at:[-Math.abs(f-36),0,0]}])
+  near(turn(36).eyePx[0],510)
+  for(let f=33;f<=40;f++){
+    const delta=turn(f).eyePx[0]-turn(f-1).eyePx[0]
+    assert.ok(delta>0 && delta<=40)
+  }
+})
+
+test('FPS uses eye position and actor heading, 3PS follows from behind',()=>{
+  for(const yaw of [0,45,90,135,180,225,270,315]){
+    const read=f=>[{...people[0],yaw,eyes:[0,1.5,0]}]
+    const fps=plan({preset:'fps'},read)(0)
+    assert.equal(fps.hideActor,'hero')
+    assert.equal(fps.head,null)
+    near(fps.key.eye[1],1.5)
+    const a=yaw*Math.PI/180
+    near(fps.key.target[0],Math.sin(a))
+    near(fps.key.target[2],Math.cos(a))
+    const follow=plan({preset:'3ps'},read)(0)
+    near(follow.eyePx[0],1080*.34)
+    near(follow.eyePx[1],700)
+    assert.ok(follow.key.eye[0]*Math.sin(a)+follow.key.eye[2]*Math.cos(a)<0)
+    safety(follow)
+  }
+})
+
+test('phase-driven bob uses distance, pauses, delayed wrap and random seeks',()=>{
+  const move=World.compile({frames:73,actors:[{id:'hero',motion:'walk',strideM:1,
+    at:[0,0,0],waypoints:[{f:48,at:[0,0,2]}]}]})
+  const read=f=>[{...move(f)[0],height:1.7}]
+  const fps=plan({preset:'fps',shake:'gait'},read)
+  const third=plan({preset:'3ps',shake:'walk'},read)
+  near(fps(6).effects.rollDeg,2.1)
+  near(fps(18).effects.rollDeg,-2.1)
+  near(fps(60).effects.rollDeg,0)
+  near(third(28).effects.rollDeg,Math.sin((28-3.84)*Math.PI/12))
+  near(third(60).effects.rollDeg,0)
+  const seq=Array.from({length:73},(_,i)=>third(i))
+  for(let f=72;f>=0;f--){
+    assert.deepEqual(third(f),seq[f])
+    assert.ok(Math.abs(seq[f].effects.rollDeg)<=1.000001)
+    safety(seq[f])
+  }
+  assert.throws(()=>plan({preset:'tracking',shake:'gait'})(1),/phase/)
+})
+
+test('rolled screen corners have overscan and projected faces remain on mark',()=>{
+  for(let roll=-45;roll<=45;roll++){
+    const r=plan({preset:'tracking',side:roll>0?'left':'right',roll,framing:'full'})(0)
+    const {minZoom,rollDeg}=r.effects
+    const a=roll*Math.PI/180
+    for(const x of [-540,540]) for(const y of [-960,960]){
+      assert.ok(Math.abs(x*Math.cos(a)+y*Math.sin(a))<=540*minZoom+1e-7)
+      assert.ok(Math.abs(y*Math.cos(a)-x*Math.sin(a))<=960*minZoom+1e-7)
+    }
+    if(roll) assert.ok(minZoom>=(Math.abs(roll)>=30?1.45:1.12))
+    const p=C.project(r.key,[0,.91*1.65,0],rollDeg)
+    near(p[0],r.eyePx[0]); near(p[1],r.eyePx[1])
+    const foot=C.project(r.key,people[0].at,rollDeg)
+    assert.ok(foot[0]>=59.99 && foot[0]<=1020.01 && foot[1]<=1860.01)
+    safety(r)
+  }
+})
+
+test('transition cues cover the cut, switch plates, overshoot and blink',()=>{
+  const read=()=>[{...people[0],yaw:0}]
+  const run=(type,dir=1)=>plan({preset:'fps',transition:{type,cut:36,dir}},read)
+  for(const dir of [-1,1]){
+    const wipe=run('wipe',dir), whip=run('whip',dir), impact=run('impact',dir)
+    assert.equal(wipe(30).effects.transition,null)
+    near(wipe(36).effects.transition.x,540)
+    assert.ok(wipe(36).effects.transition.width>=1080)
+    assert.ok((wipe(31).effects.transition.x-wipe(41).effects.transition.x)*dir>2200)
+    assert.equal(whip(35).effects.transition.plate,'outgoing')
+    assert.equal(whip(36).effects.transition.plate,'incoming')
+    assert.equal(whip(35).effects.extraX,354)
+    assert.equal(whip(37).effects.transition.yawDelta,dir*186)
+    assert.equal(whip(38).effects.transition.yawDelta,dir*180)
+    assert.equal(whip(39).effects.transition,null)
+    near(impact(35).effects.rollDeg,38*dir)
+    assert.ok(impact(35).effects.minZoom>=1.45)
+    assert.deepEqual([34,35,36,37].map(i=>impact(i).effects.transition.blink),[false,true,true,false])
+  }
+  assert.throws(()=>plan({preset:'fps',transition:{type:'wipe',cut:0}}),/cut/)
+  assert.throws(()=>plan({preset:'tracking',roll:46}),/roll/)
+})
