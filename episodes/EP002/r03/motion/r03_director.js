@@ -296,7 +296,7 @@
     ctx.restore();
   }
 
-  function drawWoundAndLanyard(v, x, y, sc, kind) {
+  function drawWoundAndLanyard(v, x, y, sc, kind, badge) {
     if (!v || !v.p || !v.p.arms) return;
     const ox = v.origin[0], oy = v.origin[1];
     const toScreen = pt => [x + (ox + pt[0]) * sc, y + (oy + pt[1]) * sc];
@@ -321,7 +321,21 @@
       const mx = lerp(sh[0], el[0], 0.48), my = lerp(sh[1], el[1], 0.48);
       const ang = Math.atan2(el[1] - sh[1], el[0] - sh[0]);
       drawBandageWrap(mx, my, ang, 16 * sc, 11 * sc);
-      if (v.p.neck) {
+      if (badge) {
+        const [nx, ny] = toScreen(v.p.neck);
+        const [hx, hy] = toScreen(v.p.hip);
+        const bx = lerp(nx, hx, 0.5) + badge.swing;
+        const by = lerp(ny, hy, badge.drop);
+        for (const side of [-1, 1]) {
+          const sx = nx + side * 8 * sc;
+          line(sx, ny + 6 * sc, bx, by, INK, 2.2 * sc);
+          if (side === -1) {
+            line(lerp(sx, bx, 0.24), lerp(ny + 6 * sc, by, 0.24),
+              lerp(sx, bx, 0.65), lerp(ny + 6 * sc, by, 0.65), GOLD, 4 * sc);
+          }
+        }
+        drawCompactHeldBadge(bx, by, badge.size, -badge.swing / 160);
+      } else if (v.p.neck) {
         const nk = toScreen(v.p.neck);
         const strapEnd = [lerp(nk[0], sh[0], 0.55), lerp(nk[1], el[1], 0.65)];
         line(nk[0], nk[1], strapEnd[0], strapEnd[1], INK, Math.max(2.5, 3.2 * sc));
@@ -417,7 +431,7 @@
 
         if (spec.wound) {
           const proj = F3Scenes.project(fr, angle);
-          drawWoundAndLanyard(proj?.list?.[0], x, y, sc, spec.wound);
+          drawWoundAndLanyard(proj?.list?.[0], x, y, sc, spec.wound, spec.badge);
         }
       }
     } finally {
@@ -676,7 +690,7 @@
       drawP9({
         id: 'G03_clip', pair: G03, motion: 'freeze', face: 'worry', angle: 315,
         fixedPhase: 0.30, wound: 'G03',
-        x: 920 + xShift * 0.5, y: 1470, heightPx: 1020, shadow: false,
+        badge: opts.badge, x: 920 + xShift * 0.5, y: 1470, heightPx: 1020, shadow: false,
       }, f, totalFrames, cam, null, null);
     }
 
@@ -692,7 +706,7 @@
     ctx.restore(); // end screen clip
 
     // Phone HUD bar
-    text('17:50   /   พร้อมพงษ์', 270, 50, WHITE, 540, 820);
+    if (!opts.badge) text('17:50   /   พร้อมพงษ์', 270, 50, WHITE, 540, 820);
     box(138, 1588, 778, 10, '#577076', 5);
     box(138, 1588, Math.max(16, 778 * clamp(barFrac)), 10, MINT, 5);
     disc(138 + 778 * clamp(barFrac), 1593, 14, WHITE);
@@ -1022,7 +1036,7 @@
       }
 
       case 'R03_SC01_SH02': {
-        // Opening 3-6s: Option B dusk gridlock + pulsing brake glow + Signature "ถ้าเกิด…"
+        // Opening 3-6s: Option B dusk gridlock + pulsing brake glow + Signature "ถ้าเกิดว่า…"
         const z = sLerp(1.10, 1.01, u);
         const cam = beginCamera(z, 540, 960);
         drawPlate(OPEN_B, sLerp(-20, 16, u));
@@ -1035,15 +1049,37 @@
         tg.addColorStop(1, 'rgba(6, 12, 22, 0)');
         ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 720);
 
-        const a1 = smooth(seg(f, 4, 16));
-        const a2 = smooth(seg(f, 14, 28));
-        ctx.save(); ctx.globalAlpha = a1;
-        labelPill('WHAT IF THAILAND', 216, GOLD);
-        ctx.restore();
-        ctx.save(); ctx.globalAlpha = a2;
-        textShadow('ถ้าเกิด…', 456 + lerp(24, 0, a2), 118, WHITE, 540, 880);
-        ctx.restore();
+        // Local frames 0–18 opening, 19–25 breath, 26–71 premise (04 VO cue).
         drawVignette(0.32);
+        if (f < 19) {
+          ctx.save();
+          ctx.translate(520, 492 + 24 * (1 - smooth(seg(f, 0, 5))));
+          ctx.font = '900 174px "Noto Sans Thai", sans-serif';
+          ctx.textBaseline = 'alphabetic';
+          const start = -ctx.measureText('ถ้าเกิดว่า…').width / 2;
+          ctx.shadowColor = '#071426';
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 8;
+          ctx.fillStyle = '#fff';
+          ctx.lineWidth = 4;
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.strokeText('ถ้าเกิด', start, 0);
+          ctx.fillText('ถ้าเกิด', start, 0);
+          ctx.fillStyle = '#ffbc39';
+          const accentX = start + ctx.measureText('ถ้าเกิด').width;
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.strokeText('ว่า…', accentX, 0);
+          ctx.fillText('ว่า…', accentX, 0);
+          ctx.restore();
+        } else if (f >= 26) {
+          const reveal = smooth(seg(f, 25, 30));
+          ctx.save();
+          ctx.globalAlpha = reveal;
+          textShadow('ซอมบี้ระบาด', 390 + 24 * (1 - reveal), 142, '#fff', 516, 908);
+          textShadow('ในประเทศไทย', 552, 116, '#ffbc39', 516, 910);
+          ctx.restore();
+        }
         break;
       }
 
@@ -1346,13 +1382,13 @@
         drawProp(TAXI_CLEAN, 210, 1615, null, 660, { anchorX: 0.5, anchorY: 1.0 });
         ctx.restore();
         const knock = Math.exp(-Math.pow((f - 46) / 3.2, 2));
-        const hx = 680 - knock * 32;
+        const hx = 704 - knock * 56;
         const hy = 1235;
-        drawWoundHandECU(hx, hy, 0.16, 1.08);
+        drawWoundHandECU(hx, hy, 0.20 - knock * 0.04, 1.08);
         if (f >= 46 && f < 60) {
           const ua = 1 - seg(f, 46, 60);
           ctx.save(); ctx.globalAlpha = ua * 0.8;
-          ring(590, hy - 12, 30 + (1 - ua) * 130, MINT, 10);
+          ring(hx - 105, hy - 17, 30 + (1 - ua) * 130, MINT, 10);
           ctx.restore();
         }
         ctx.restore();
@@ -1373,15 +1409,15 @@
 
         if (f < 68) {
           const tRun = seg(f, 0, 66);
-          const gx = lerp(960, 385, tRun);
-          const gy = lerp(1655, 1615, tRun);
-          const gH = C.scaleAtY(gy, 1020, { camRatio: 0.85, poseCrouch: 1.18 });
+          const gx = lerp(1040, 402, tRun);
+          const gy = lerp(1645, 1578, tRun);
+          const gH = C.scaleAtY(gy, 1020, { camRatio: 0.82, poseCrouch: 1.18 });
           const alphaEnter = f > 58 ? 1 - seg(f, 58, 68) : 1;
           ctx.save();
           ctx.globalAlpha = alphaEnter;
           drawP9({
             id: 'G02_run_SH12', pair: G02, motion: 'flee', face: 'fear', angle: 270,
-            wound: 'G02', x: gx, y: gy, heightPx: gH, f0: 0, f1: 68,
+            wound: 'G02', x: gx, y: gy, heightPx: gH, f0: 0, f1: 68, cycles: 1.12,
           }, f, totalFrames, cam, contacts, qa);
           ctx.restore();
         }
@@ -1414,13 +1450,13 @@
           angle: 45,
           addons: ['phone'],
           fixedPhase: 0.88 + Math.sin(f * 0.16) * 0.015,
-          x: 520, y: 1715, heightPx: 1040, shadow: false,
+          x: 509, y: 1710, heightPx: 1150, shadow: false,
         }, f, totalFrames, cam, null, qa);
         C.drawContactShadow(ctx, 560, 1805, 240, 26, { alpha: 0.36 });
         drawProp(PROP_TABLE_TEAK, 560, 1812, 560, null);
         if (f >= 72 && f < 102) {
           const pa = Math.sin(seg(f, 72, 102) * Math.PI);
-          glow(610, 1290, 140, `rgba(116, 227, 197, ${(0.55 * pa).toFixed(2)})`);
+          glow(550, 1230, 140, `rgba(116, 227, 197, ${(0.55 * pa).toFixed(2)})`);
         }
         ctx.restore();
         labelPill('18:10   •   บ้านป้าจิ๋ม', 215, GOLD);
@@ -1506,15 +1542,15 @@
         // Dark seated G02 silhouette upper-right (face completely shadowed, NO white eyes)
         drawP9({
           id: 'G02_SH18_dark', pair: G02, motion: 'sit', hideBuiltinProps: true,
-          fixedPhase: 0.92, angle: 315, x: 820, y: 1860, heightPx: 1680,
+          fixedPhase: 0.92, angle: 300, x: 765, y: 1812, heightPx: 1710,
           silhouette: 'flat', silhouetteColor: '#121520', alpha: 0.96, canvasSize: 2200,
         }, f, totalFrames, cam, null, null);
         drawPlate(T31_NEAR, 0);
 
         // Bandage cloth falling from right hand (f4..24) and settling on rear floor mat
         const dropT = smooth(seg(f, 4, 24));
-        const bx = lerp(290, 184, dropT) + Math.sin(dropT * Math.PI * 2) * 18 * (1 - dropT);
-        const by = lerp(1280, 1706, dropT * dropT);
+        const bx = lerp(404, 184, dropT) + Math.sin(dropT * Math.PI * 2) * 18 * (1 - dropT);
+        const by = lerp(1220, 1706, dropT * dropT);
         const brot = lerp(-0.55, 0.0, dropT);
         C.drawContactShadow(ctx, 184, 1708, 140 * (0.4 + 0.6 * dropT), 24, { alpha: 0.18 + 0.34 * dropT });
         ctx.save();
@@ -1595,21 +1631,18 @@
       }
 
       case 'R03_SC04_SH21': {
-        // Close pan on G03 rising from chair (cropped above shoulders/back turned — NO face!), yellow-taped badge swings naturally!
+        // Close pan on G03 rising from chair (framed below chin — NO face!), yellow-taped badge swings naturally!
         const panX = sLerp(40, -60, u);
         const cam = beginCamera(sLerp(1.0, 1.08, u), 540, 960);
         drawPlate(T37_FAR, panX * 0.4);
         applyTint('rgba(6, 41, 55, 0.22)');
         drawP9({
           id: 'G03_SH21_cu', pair: G03, motion: 'f3.walkHeavy', face: 'worry',
-          angle: 180, fixedPhase: lerp(0.18, 0.46, u), wound: 'G03',
-          x: 410 + panX, y: 2420 - u * 90, heightPx: 2650, shadow: false,
+          angle: 0, fixedPhase: lerp(0.18, 0.46, u), wound: 'G03',
+          badge: { swing: 14 * Math.sin(f * 0.14), drop: 0.43, size: 0.88 },
+          x: 470 + panX, y: 2200 - u * 50, heightPx: 2960, shadow: false,
         }, f, totalFrames, cam, null, null);
         // Compact yellow-taped employee badge hanging from right shoulder/hand without giant detached straps
-        const bx21 = 605 + panX * 0.8, by21 = 1045 - u * 45;
-        line(bx21 - 55, by21 - 245, bx21 - 8, by21, INK, 16);
-        line(bx21 - 44, by21 - 195, bx21 - 18, by21 - 88, GOLD, 26);
-        drawCompactHeldBadge(bx21, by21, 0.72, -0.14 + Math.sin(f * 0.22) * 0.10);
         ctx.restore();
         drawVignette(0.30);
         break;
@@ -1670,15 +1703,25 @@
         const binH = C.propScaleAtY(1736, 996, 99, { camRatio: 0.82 });
         const binIm = img(PROP_BIN);
         const binW = binIm ? binH * (binIm.width / binIm.height) : 340;
-        C.drawContactShadow(ctx, 536, 1736, binW * 0.44, binW * 0.085);
-        drawProp(PROP_BIN, 536, 1736, binW, binH, { filter: 'saturate(70%) brightness(90%)' });
-        // Dark bin mouth opening
-        drawPath('M368 1268 L538 1244 L708 1276 L546 1306 Z', INK, 4);
+        // The 307x413 source has a 12px transparent border below the pedal.
+        const baseY = 1736;
+        const top = baseY - binH * 401 / 413;
+        C.drawContactShadow(ctx, 536, baseY - 16, binW * 0.47, binW * 0.106,
+          { offsetX: 0, offsetY: 0, alpha: 0.46 });
+        drawProp(PROP_BIN, 536, baseY, binW, binH, {
+          anchorY: 401 / 413, filter: 'saturate(70%) brightness(90%)',
+        });
+        const mouthY = top + binH * 0.112;
+        ctx.save();
+        ctx.translate(536, mouthY);
+        ctx.scale(binW / 307, binH / 413);
+        drawPath('M-122 4 L-29 -25 L121 -7 L46 24 Z', INK, 2);
+        ctx.restore();
 
         // Falling white queue paper fluttering into bin (f6..38)
         const fall = smooth(seg(f, 6, 38));
         const px = 536 + Math.sin(fall * Math.PI * 2.5) * 38 * (1 - fall);
-        const py = lerp(890, 1280, fall * fall);
+        const py = lerp(890, mouthY, fall * fall);
         if (fall < 0.98) {
           ctx.save();
           ctx.translate(px, py);
@@ -1802,17 +1845,33 @@
         } else if (f < 58) {
           const tTw = seg(f, 16, 28);
           const tRec = seg(f, 28, 58);
-          const twistAng = f <= 28 ? sLerp(182, 216, tTw) : sLerp(216, 226, tRec);
-          const twistPh = f <= 28 ? sLerp(0.08, 0.34, tTw) : sLerp(0.34, 0.40, tRec);
+          const twistAng = 180 + 28 * smooth(tTw) - 8 * smooth(tRec);
+          const look = 82 * smooth(seg(f, 16, 26)) - 18 * smooth(tRec);
           const cam = beginCamera(1.04, 540 + Math.sin(f * 2.1) * 4, 960);
           drawPlate(SKY_BOKEH, 0);
           drawPlate(T32_FAR, 0, 360);
-          drawP9({
-            id: '24A_SH28_recoil', pair: '24/24A', motion: 'whip', hideBuiltinProps: true,
-            fixedPhase: twistPh, face: 'shock', angle: twistAng,
-            x: sLerp(860, 895, tRec), y: 2375, heightPx: 1840, shadow: false,
-            clipRect: [430, 300, 650, 1580],
-          }, f, totalFrames, cam, null, qa);
+          // Keep pelvis on the cushion. Turn the head before the shoulders,
+          // with both forearms reaching forward behind the steering wheel.
+          const driver = F3Scenes.sample('sit', 0.92, '24/24A', { face: 'shock' });
+          driver.cast[0].look = look;
+          const { p, a } = F3Scenes.project(driver, twistAng).list[0];
+          for (const arm of p.arms) {
+            arm.elbow[0] = arm.sh[0] - 4;
+            arm.elbow[1] = arm.sh[1] + 38;
+            arm.hand[0] = arm.s * -22 - 19;
+            arm.hand[1] = -164;
+            arm.layer = -200;
+          }
+          ctx.save();
+          const seatX = 901, seatY = 2015, scale = 6.5;
+          ctx.translate(seatX, seatY);
+          ctx.scale(scale, scale);
+          P9.drawPart(ctx, { face: a.face }, p, 'motion');
+          const head = ctx.getTransform().transformPoint({ x: p.face[0], y: p.face[1] });
+          const id = '24A_SH28_recoil';
+          qa.heads.push({ id, x: Math.round(head.x), y: Math.round(head.y), r: Math.round(16 * scale * cam.zoom) });
+          qa.poses.push({ id, x: seatX, y: seatY, h: scale * F3_SCENE_UNIT_H });
+          ctx.restore();
           drawPlate(T32_NEAR, 0, 360);
           drawRainStreaks(f, 0.30);
           ctx.restore();
@@ -1822,7 +1881,7 @@
           drawPlate(SKY_DUSK, 0);
           drawPlate(T34_FAR, 0);
           drawT34Shutter(0);
-          C.drawContactShadow(ctx, 955, 1726, 425, 38, { alpha: 0.52 });
+          C.drawContactShadow(ctx, 955, 1696, 425, 38, { alpha: 0.52 });
           drawProp(TAXI_CLEAN, 955, 1745, null, 660);
           const fy = sLerp(1685, 1765, tRun);
           const fH = C.scaleAtY(fy, 1100, { camRatio: 0.90, poseCrouch: 1.18 });
@@ -1844,7 +1903,7 @@
         drawPlate(SKY_DUSK, 0);
         drawPlate(T34_FAR, 0);
         drawT34Shutter(0);
-        C.drawContactShadow(ctx, 840, 1745, 420, 38, { alpha: 0.52 });
+        C.drawContactShadow(ctx, 840, 1711, 420, 38, { alpha: 0.46 });
         drawProp(TAXI_CLEAN, 840, 1760, null, 660);
         drawRainStreaks(f, 0.30);
         ctx.restore();
@@ -1898,8 +1957,8 @@
         }
 
         // Abandoned green-yellow taxi foreground right (partially occludes right foreground)
-        C.drawContactShadow(ctx, 892, 1846, 342, 48, { alpha: 0.54 });
-        drawProp(TAXI_CLEAN, 980, 1910, 902, 606);
+        C.drawContactShadow(ctx, 952, 1846, 425, 42, { alpha: 0.46 });
+        drawProp(TAXI_CLEAN, 1080, 1900, null, 784);
         drawRainStreaks(f, 0.34);
         ctx.restore();
         drawVignette(0.30);
@@ -1950,10 +2009,10 @@
 
       case 'R03_SC06_SH33': {
         // Digital zoom into right edge of phone clip -> golden ring snaps onto G03's yellow-taped lanyard!
-        const z = sLerp(1.06, 3.15, smooth(seg(f, 0, 52)));
-        const cam = beginCamera(z, sLerp(580, 880, smooth(seg(f, 0, 52))), sLerp(920, 990, smooth(seg(f, 0, 52))));
+        const z = sLerp(1.06, 4.48, smooth(seg(f, 0, 52)));
+        const cam = beginCamera(z, sLerp(580, 886, smooth(seg(f, 0, 52))), sLerp(920, 844, smooth(seg(f, 0, 52))));
         drawPhoneClip(f, totalFrames, cam, {
-          thumbOff: 320,
+          thumbOff: 440, badge: { swing: 0, drop: 0.44, size: 0.34 },
           showG03: true,
           freeze: true,
           clipPhase: 0.24,
@@ -1964,10 +2023,10 @@
         const rA = smooth(seg(f, 44, 58));
         if (rA > 0.01) {
           ctx.save(); ctx.globalAlpha = rA;
-          ring(552, 790, 210 * (1.28 - 0.28 * rA), GOLD, 14);
+          ring(640, 736, 222 * (1.28 - 0.28 * rA), GOLD, 14);
           ctx.restore();
         }
-        labelPill('17:50   •   ย้อน 2 เฟรม', 215, GOLD);
+        labelPill('17:50   •   ย้อน 2 เฟรม', 215, GOLD, 1 - smooth(seg(f, 22, 38)));
         break;
       }
 
