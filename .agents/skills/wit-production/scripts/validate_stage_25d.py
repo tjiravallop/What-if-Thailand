@@ -1,9 +1,13 @@
-"""Offline Phase 1 contract. No render, catalog, assets or network required."""
+"""Offline shot contract. No render, catalog, assets or network required."""
 import argparse
 import json
 import math
 import re
 from pathlib import Path
+
+
+FACES = ('shock', 'fear', 'anger', 'worry', 'cry', 'smirk', 'happy', 'laugh', 'strain', 'infected')
+PRESETS = ('street_d7_chaos', 'street_rush_hour', 'office_d1', 'bts_platform_asok', 'bts_interior', 'clean_neutral')
 
 
 def require(ok, path):
@@ -39,7 +43,9 @@ def validate_shot(q):
     require(type(n) is int and n >= 2, "frames")
     require(q["mode"] == "stage_25d", "mode")
     s = q["stage"]
-    fields(s, "stage", "preset camera style fog")
+    fields(s, "stage", "preset camera style fog", "colorPreset shake")
+    require(s.get("colorPreset", "clean_neutral") in PRESETS, "stage.colorPreset")
+    require(s.get("shake", "steady") in ("steady", "fps", "3ps"), "stage.shake")
     require(s["preset"] == "corridor_v1", "stage.preset")
     require(s["style"] == {"material": "unlit", "ink": "#0B1C29"}, "stage.style")
     fog = s["fog"]
@@ -52,7 +58,8 @@ def validate_shot(q):
     prev = -1
     for i, key in enumerate(keys):
         p = f"camera[{i}]"
-        fields(key, p, "f eye target fovY")
+        fields(key, p, "f eye target fovY", "ease")
+        require(key.get("ease", "smoothstep") in ("linear", "smoothstep"), p + ".ease")
         f = key["f"]
         require(type(f) is int and prev < f < n and (i or f == 0), p + ".f")
         prev = f
@@ -65,7 +72,10 @@ def validate_shot(q):
     ids = set()
     for i, a in enumerate(q["actors"]):
         p = f"actors[{i}]"
-        fields(a, p, "id pair rig motion at yaw height")
+        fields(a, p, "id pair rig motion at yaw height", "face phase0")
+        require(a.get("face", "worry") in FACES, p + ".face")
+        phase = a.get("phase0", 0)
+        require(number(phase) and 0 <= phase < 1, p + ".phase0")
         token(a["id"], p + ".id")
         require(a["id"] not in ids, p + ".id duplicate")
         ids.add(a["id"])
@@ -110,6 +120,8 @@ def self_test():
     require(validate_episode(ep) == 1, "mixed episode")
     require(validate_episode({"shots": ep["shots"][:1]}) == 0, "legacy")
     for path, bad in [
+        ("actors.0.face", "sad"), ("actors.0.phase0", 1), ("actors.0.phase0", -0.01),
+        ("stage.shake", "jolt"), ("stage.camera.0.ease", "quad"), ("stage.colorPreset", "missing"),
         ("mode", "stage25d"), ("frames", True), ("stage.preset", "../file"),
         ("stage.style.material", "glossy"), ("stage.style.ink", "#FFFFFF"),
         ("stage.fog.far", 0), ("stage.camera.0.f", 1), ("stage.camera.1.f", 0),

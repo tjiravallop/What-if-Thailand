@@ -1,6 +1,7 @@
 """Unified WIT episode composer & parallel P8-compatible renderer. Run with --help."""
 import argparse, base64, concurrent.futures as cf, hashlib, json, mimetypes, os, re, shutil, subprocess as sp, tempfile, time
 from pathlib import Path
+import stage_25d as diorama
 from bundle import S, scenes, g4, rig, catalog, resolve_env, resolve_prop
 
 A = S / 'assets'
@@ -73,6 +74,8 @@ def load_episode(D):
             merged = json.loads(json.dumps(templates[tpl_name]))
             merged.update(q)
             q = merged
+        if diorama.enabled(q):
+            q.pop("template", None)
         actors = []
         for a in q.get('actors', []):
             ac = dict(a)
@@ -172,6 +175,7 @@ def validate(D, ep, series, shots):
     fps = series.get('fps', ep.get('fps', 24))
     required(fps == 24 and shots, '24 fps, non-empty shots required')
     cat = json.loads((A / 'catalog.json').read_bytes() if A.exists() else catalog())
+    diorama.validate(ep, series, shots, cat)
     valid_scene_shots = set(cat.get('sceneShots', []))
     valid_aliases = set(cat.get('motionAliases', {}).keys())
     alias_presets = cat.get('colorPresetAliases', [])
@@ -202,6 +206,8 @@ def validate(D, ep, series, shots):
         if scene_meta and scene_meta.get('color_preset'):
             required(is_valid_preset(scene_meta['color_preset']), f'{k}: unknown scene color_preset {scene_meta["color_preset"]}')
         for a in q.get('actors', []):
+            if diorama.enabled(q):
+                continue  # world-space actors validated separately
             mname = a['motion']
             is_scene = a.get('rig') == 'scenes' or (a.get('rig') is None and (mname in valid_scene_shots or mname in valid_aliases))
             is_p9 = a.get('rig') == 'p9' or (a.get('rig') is None and mname in ('walk', 'walkSlow'))
@@ -291,11 +297,19 @@ def _render_worker(job):
     qa_cache = O / qa_name
     t0 = time.perf_counter()
 
-    if cache.exists() and contacts_cache.exists():
+    stage_job = diorama.enabled(q)
+    if cache.exists() and contacts_cache.exists() and (not stage_job or qa_cache.exists()):
         try:
             verify(cache, hi - lo, w, h_px)
             contacts = json.loads(contacts_cache.read_text(encoding='utf-8'))
             qa_data = json.loads(qa_cache.read_text(encoding='utf-8')) if qa_cache.exists() else []
+            if stage_job:
+                required(isinstance(contacts, list) and isinstance(qa_data, list)
+                         and len(qa_data) == hi - lo and all(
+                             isinstance(rec, dict) and rec.get('localFrame') == i
+                             and len(rec.get('heads', [])) == len(q['actors'])
+                             and len(rec.get('poses', [])) == len(q['actors'])
+                             for i, rec in enumerate(qa_data, lo)), 'stage telemetry')
             return q['id'], name, contacts, qa_data, 0.0, True
         except (ValueError, sp.CalledProcessError, KeyError, json.JSONDecodeError):
             pass
@@ -307,8 +321,13 @@ def _render_worker(job):
     with tempfile.TemporaryDirectory(dir=O) as tmp:
         T = Path(tmp)
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True, args=['--disable-gpu'], executable_path=chrome)
+            flags = diorama.FLAGS if stage_job else ['--disable-gpu']
+            browser = pw.chromium.launch(headless=True, args=flags, executable_path=chrome)
             page = browser.new_page()
+            if stage_job:
+                page.route('**/*', lambda route: route.abort())
+                page.add_script_tag(path=str(diorama.THREE))
+                stage_path = diorama.SCRIPT
             for lib in lib_paths:
                 page.add_script_tag(path=lib)
             page.evaluate(Path(stage_path).read_text(encoding='utf-8'), dict(
@@ -354,6 +373,8 @@ def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_ha
             continue
         _, layer_specs, _, asset_files, scene_meta = resolve_shot_assets(D, q)
         vis = {k: q[k] for k in ('frames', 'actors', 'bg', 'front', 'props', 'zoom', 'focus', 'pan', 'colorPreset', 'rimStrength', 'rimColor', 'silhouettePalette', 'hook') if k in q}
+        if diorama.enabled(q):
+            vis.update(diorama.visual(q))
         scene_vis = _scene_vis_payload(layer_specs, scene_meta)
         digest = base_hash.copy()
         digest.update(json.dumps([series_vis, vis, scene_vis, w, h_px, lo, hi], sort_keys=True).encode())
@@ -417,7 +438,7 @@ def video(D, O, ep, series, shots, total, w, h_px, args, libs, stage_js, base_ha
 
 def movie_name(base_hash, series_vis, shots, D, args):
     key = base_hash.copy()
-    vis_shots = [_visual_shot(q) for q in shots]
+    vis_shots = [_visual_shot(q) | (diorama.visual(q) if diorama.enabled(q) else {}) for q in shots]
     key.update(json.dumps([series_vis, vis_shots], sort_keys=True).encode())
     for q in shots:
         _, layer_specs, _, files, scene_meta = resolve_shot_assets(D, q)
@@ -439,6 +460,7 @@ def finish(D, O, ep, series, shots, total, w, h_px, args, movie):
         T = Path(tmp)
         assemble(D, ep, lambda name: local(D, name), T / 'mix.wav', total, args.guide, contacts=contacts, shots=shots)
         vf = []
+        encode_dir = O
         if burn and (O / 'captions.srt').stat().st_size:
             required(font_name in sp.check_output(['fc-list', ':lang=th', 'family'], text=True), f'Install {font_name}')
             style_parts = [f'FontName={font_name}'] + [
@@ -448,13 +470,17 @@ def finish(D, O, ep, series, shots, total, w, h_px, args, movie):
                 if ck in sub_style and str(sub_style[ck]).startswith('&H'):
                     style_parts.append(f'{ck}={sub_style[ck]}')
             vf = ['-vf', f"subtitles=captions.srt:force_style='{','.join(style_parts)}'"]
+            if any(map(diorama.enabled, shots)):
+                vf[1] = diorama.subtitle_filter(O, T, shots, font_name, vf[1], w)
+                encode_dir = T
+                movie = str((O / movie).resolve())
         review = 'guide.mp4' if args.guide else 'review.mp4'
         sp.run([
             'ffmpeg', '-v', 'error', '-i', movie, '-i', str(T / 'mix.wav'), *vf,
             '-c:v', 'libx264', '-crf', '17', '-preset', 'fast', '-pix_fmt', 'yuv420p',
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
             '-c:a', 'aac', '-b:a', '224k', '-movflags', '+faststart', str(T / review),
-        ], cwd=O, check=True)
+        ], cwd=encode_dir, check=True)
         verify(T / review, total, w, h_px, True)
         (T / 'mix.wav').replace(O / ('guide.wav' if args.guide else 'mix.wav'))
         (T / review).replace(O / review)
@@ -556,6 +582,10 @@ if __name__ == '__main__':
     review = 'guide.mp4' if args.guide else 'review.mp4'
     burn = series.get('burnSubs', True) if args.burn_subs is None else args.burn_subs
     sub_style = _sub_style(series)
+    if all(map(diorama.enabled, shots)):
+        # Equivalent safety margins in qc_checks' 384x288 logical coordinates.
+        # The exact ASS glyph mask is checked during finish.
+        sub_style.update(MarginL=43, MarginR=107, MarginV=105, FontSize=10)
     timeline_data = json.loads(timeline_text)
 
     if args.command == 'plan':

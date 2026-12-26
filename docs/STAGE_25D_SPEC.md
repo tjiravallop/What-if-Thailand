@@ -1,13 +1,16 @@
 # Optional F3 stage_25d · v1
 
-Architecture contract against work 69ac24b. Phase 1 only validates data. Phase 2 may add
-a perspective set with existing 2D performers. Current studio.py cannot render this mode.
+Architecture contract against work 69ac24b. Phase 2 implements corridor_v1 with P9 performers on wit/engine/stage-25d.
+The offline schema accepts future adapters. studio.py currently rejects master and scenes
+for stage shots, pending separate shadow validation. Supported in-place P9 actions are
+idle, look, lookBack, walk, run and sprint. Actor roots stay fixed even during gait.
+See [local fixture and benchmark](../creative/stage_25d_demo/README.md).
 
 ## Guardrails
 
 - Opt in per shot only. Keep main, work, wit/ep002/r03-g5-motion, PROJECT_STATUS.md,
   EP001–EP003, 2D Parallax workers/renderers, F3Rig/P9 core poses and sound.py untouched.
-  Phase 2 uses a separate branch, additive dispatch and synthetic fixtures outside episodes.
+  Phase 2 continues on the audited feature branch, additive dispatch and synthetic fixtures outside episodes.
 - No Blender, Python 3D packages, CDN, telemetry uploads, runtime installs, heavy bundler,
   material lights, glossy/PBR surfaces, bloom or automatic exposure. No remote shot code.
 - Fail closed on bad stage data, missing local assets, unsupported poses, WebGL failure or
@@ -33,7 +36,7 @@ Example expanded episode. The first shot stays on the legacy path.
        "style":{"material":"unlit","ink":"#0B1C29"},
        "fog":{"near":8,"far":24,"color":"#8899AA"}
      },
-     "actors":[{"id":"a","pair":"01/01A","rig":"scenes","motion":"freeze",
+     "actors":[{"id":"a","pair":"01/01A","rig":"p9","motion":"look",
                 "at":[0,0,0],"yaw":0,"height":1.72}],
      "text":"เกิดอะไรขึ้น"}
   ]
@@ -59,6 +62,8 @@ must already be expanded. Validate before rendering, before any cache lookup.
       "required":["preset","camera","style","fog"],
       "properties":{
         "preset":{"const":"corridor_v1"},
+        "shake":{"enum":["steady","fps","3ps"],"default":"steady"},
+        "colorPreset":{"enum":["street_d7_chaos", "street_rush_hour", "office_d1", "bts_platform_asok", "bts_interior", "clean_neutral"]},
         "camera":{"type":"array","minItems":2,"items":{"$ref":"#/$defs/key"}},
         "style":{"const":{"material":"unlit","ink":"#0B1C29"}},
         "fog":{
@@ -77,6 +82,7 @@ must already be expanded. Validate before rendering, before any cache lookup.
     "key":{
       "type":"object","additionalProperties":false,"required":["f","eye","target","fovY"],
       "properties":{
+        "ease":{"enum":["linear","smoothstep"],"default":"smoothstep"},
         "f":{"type":"integer","minimum":0},
         "eye":{"$ref":"#/$defs/vec","prefixItems":[true,{"exclusiveMinimum":0}]},
         "target":{"$ref":"#/$defs/vec"},
@@ -88,6 +94,8 @@ must already be expanded. Validate before rendering, before any cache lookup.
       "required":["id","pair","rig","motion","at","yaw","height"],
       "properties":{
         "id":{"$ref":"#/$defs/id"},
+        "face":{"enum":["shock", "fear", "anger", "worry", "cry", "smirk", "happy", "laugh", "strain", "infected"]},
+        "phase0":{"type":"number","minimum":0,"exclusiveMaximum":1,"default":0},
         "pair":{"type":"string","pattern":"^[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$"},
         "rig":{"enum":["master","p9","scenes"]},
         "motion":{"type":"string","pattern":"^[A-Za-z0-9_][A-Za-z0-9_.-]*$"},
@@ -100,6 +108,10 @@ must already be expanded. Validate before rendering, before any cache lookup.
 }
 ```
 
+Phase 2 uses the six canonical F3 presets (stage overrides series, then street_rush_hour).
+The default face is worry for humans and infected for zombies. phase0 offsets the sampled
+action in cycles. Shake uses absolute shot time after interpolation, steady by default.
+
 Additional invariants:
 
 - Finite numbers, integer frame tokens, unique shot IDs across episode and actor IDs per shot.
@@ -109,7 +121,7 @@ Additional invariants:
   corridor_v1 is a local fixed set with floor y=0, walls x=±3, rear z=−20, open toward +Z.
   Linear fog in camera depth, near < far. Use perspective vertical degrees, near/far
   clipping 0.05/100 m. Key f is shot-local, strictly increasing from 0 through frames−1.
-  Linearly interpolate eye, target and fovY per frame, then lookAt with +Y up. Reject
+  Use outgoing key ease (linear or default smoothstep t²(3−2t)) for eye, target and fovY, then lookAt with +Y up. Reject
   coincident eye/target XZ at keys and preflight all evaluated frames in Phase 2.
 - Phase 2 branches in studio.validate before the 2D actor x/y test. Retain catalog,
   timeline, captions, tracks and voice checks. Verify pair, motion and compatibility
@@ -129,7 +141,7 @@ interface Standee {
   capture(f:number, eye:[number,number,number]):Sample
   dispose():void
 }
-declare function bindStandee(actor:Actor, frames:number, series:Series):Promise<Standee>
+declare function bindStandee(actor:Actor, frames:number):Standee // after awaiting wardrobe
 declare function frameAt(f:number):{png:string,contacts:Contact[],qa:{heads:Head[],poses:Pose[]}}
 ```
 
