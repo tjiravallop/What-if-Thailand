@@ -6,6 +6,7 @@
 | --- | --- |
 | ผลิตคลิป F3 ตั้งแต่บทถึงตรวจไฟล์ พร้อมตัวอย่างรันได้ | [wit-production](wit-production/SKILL.md) · [วิธีอัปเดต](wit-production/README.md) |
 | ตรวจมาสเตอร์หลัง P8 ทำซับ ปรับเสียง และส่งออก | [ffmpeg-skill](ffmpeg-skill/SKILL.md) |
+| กำกับข้ามแนว บท ภาพ Motion ตัวละคร เสียงและตอนจบ มีตารางตรวจเวลาข้ามคัตและโปรไฟล์ WIT 2.5D | [wit-reel-direction](wit-reel-direction/SKILL.md) |
 | วิเคราะห์คลิปอ้างอิง จังหวะฮุก เสียง และภาพ | [thai-reference-reel](thai-reference-reel/SKILL.md) |
 | วางช็อตและเล่าเรื่องการ์ตูนแนวตั้ง | [night-shift-cartoon-reel](night-shift-cartoon-reel/SKILL.md) |
 | เพิ่มชีวิตให้ฉากด้วยโมชั่นเฉพาะจุด | [ink-neon-cinemagraph-reel](ink-neon-cinemagraph-reel/SKILL.md) |
