@@ -1,5 +1,7 @@
 """Combine clean P1-B plates and P1-C audio, burn the pilot overlays once."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -38,7 +40,33 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return ass
 
 
-def compose(video, dest, takes):
+def apply_sync(ep, report, dest, config):
+    captions = []
+    for q in ep['shots']:
+        line, = q['lines']
+        cid = line['id']
+        w = report['voice'][cid]
+        timing = config['takes'][cid]
+        wav = dest/'voice'/(cid+'.wav')
+        p.require(hashlib.sha256(wav.read_bytes()).hexdigest()==timing['sha256'],cid+' take mismatch')
+        a,b,c,d = [timing[k] for k in ('delay','first_end','second','end')]
+        p.require(0<=a<b<=c<d<=w['end']-w['start'],cid+' caption range')
+        p.require(w['samples']+a*p.SPF<=w['max_samples'],cid+' delay overflow')
+        line.update(delay=a,gain=10**(timing['gain_db']/20))
+        w['mix_start'] = w['start']+a
+        for sub,(lo,hi) in zip(q['captions'],[(a,b),(c,d)]):
+            sub[:2]=[lo,hi]
+            times = ' --> '.join(p.studio.stamp(w['start']+v) for v in (lo,hi))
+            captions.append(f'{len(captions)+1}\n{times}\n{sub[2]}\n')
+    for tr in ep['tracks']:
+        tr['gain'] *= 10**(config['bed_db'][Path(tr['file']).stem]/20)
+    p.save(dest/'episode.json',ep)
+    report['preview']='VOICE_REVIEW'
+    p.save(dest/'sources.json',report)
+    (dest/'pilot.srt').write_text('\n'.join(captions)+'\n',encoding='utf8')
+
+
+def compose(video, dest, takes, sync=None):
     p.studio.verify(video,576,540)
     ep, report = p.build(dest,preview=True,takes=takes)
     track = dest/'bed_only.wav'
@@ -48,8 +76,19 @@ def compose(video, dest, takes):
         (dest/'voice').mkdir()
         for cid in report['voice']:
             shutil.copyfile(takes/(cid+'.wav'),dest/'voice'/(cid+'.wav'))
+        if sync:
+            apply_sync(ep, report, dest, json.loads(sync.read_text()))
         track = dest/'mix.wav'
         p.sound.assemble(dest,ep,lambda path:p.studio.local(dest,path),track,576)
+        # Resampling in loudnorm can place 1 LSB of pre-ringing just
+        # before H07. Only clear quantization noise at the rest boundary.
+        rate, pcm = p.wavfile.read(track)
+        rest = pcm[p.REST[0]*p.SPF:p.REST[1]*p.SPF]
+        if rest.any():
+            p.require(not rest[:-32].any() and rest.min() >= -1 and rest.max() <= 1,
+                      'unexpected audio in dramatic silence')
+            rest[:] = 0
+            p.wavfile.write(track, rate, pcm)
         p.inspect_pcm(track,1152000,master=True)
         name = 'Hospital-VO-review.mp4'
     (dest/'pilot.ass').write_text(overlays(ep), encoding='utf8')
@@ -66,5 +105,8 @@ if __name__=='__main__':
     parser.add_argument('video',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--takes',type=Path)
+    parser.add_argument('--sync',type=Path)
     args=parser.parse_args()
-    compose(args.video.resolve(),args.out.resolve(),args.takes)
+    if args.sync and not args.takes:
+        parser.error('--sync requires --takes')
+    compose(args.video.resolve(),args.out.resolve(),args.takes,args.sync)
