@@ -118,7 +118,8 @@ async ({shot, series, width}) => {
     }
   }
   const bts=stage.preset.startsWith('bts_')
-  const animate=bts?buildBtsStage({T,world,material,stage,library:window.btsLibrary}):null
+  const art=bts&&stage.materials?await btsMaps(T,world,material,window.btsBundle):null
+  const animate=bts?buildBtsStage({T,world,material,stage,library:window.btsLibrary,art}):null
   if(!bts) corridor()
 
   const W=1024, X=512, density=2.65
@@ -218,7 +219,7 @@ async ({shot, series, width}) => {
     world.add(stand)
     const shadows=[0,1].map(()=>{
       const e=new T.Mesh(new T.CircleGeometry(1,32),material({
-        color:ink,transparent:true,opacity:.38,depthWrite:false,polygonOffset:true,
+        color:ink,transparent:true,opacity:art ? .60 : .38,depthWrite:false,polygonOffset:true,
         polygonOffsetFactor:-2,polygonOffsetUnits:-2
       }))
       e.rotation.x=-Math.PI/2
@@ -288,7 +289,7 @@ async ({shot, series, width}) => {
         const e=shadows[i]
         e.visible=moving?state.feet[i].planted:planted(pose.m.leg[i])
         if(!e.visible) return
-        e.scale.set(.12,.065,1)
+        e.scale.set(art ? .155 : .12,art ? .08 : .065,1)
         e.rotation.order='YXZ'
         e.rotation.y=stand.rotation.y
         if(moving) {

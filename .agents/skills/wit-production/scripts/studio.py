@@ -332,7 +332,7 @@ def _render_worker(job):
                 for planner in diorama.PLANNERS:
                     page.add_script_tag(path=str(planner))
                 if diorama.bts(q):
-                    diorama.load_bts(page)
+                    diorama.load_bts(page, q)
                 stage_path = diorama.SCRIPT
             for lib in lib_paths:
                 page.add_script_tag(path=lib)

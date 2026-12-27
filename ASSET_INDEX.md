@@ -21,7 +21,8 @@
 ### ตัวละคร ฉาก และเอนจิน 2.5D (Visual & Engine Bank)
 | รายการ | ตำแหน่งใน Repo | การใช้งาน |
 | :--- | :--- | :--- |
-| **BTS 2.5D P3-B · Pilot รอรีวิว** | [Demo + Material Contract](creative/bts_25d_demo/README.md) · [P3-A Material Library](creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json) | ภายในรถ ประตู และชานชาลา 1 หน่วย = 1 ม. ใช้สีทดลอง รอ Texture จาก 02 |
+| **P3-D · BTS Visual Integration** | [เดโมและภาพเทียบ](creative/bts_visual_demo/README.md) · [Material Bindings](creative/bts_visual_demo/BINDINGS.md) | P3-C.1 บน Stage จริง ใช้ภายใน รอ 00 ตรวจภาพและสิทธิ์ |
+| **BTS 2.5D P3-B · ผ่าน Architecture Review** | [Demo + Material Contract](creative/bts_25d_demo/README.md) · [P3-A Material Library](creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json) | ภายในรถ ประตู และชานชาลา 1 หน่วย = 1 ม. เก็บสีทดลองเป็นภาพก่อนติดตั้ง P3-C |
 | **Stage 2.5D (HD-2D)** | [docs/STAGE_25D_SPEC.md](docs/STAGE_25D_SPEC.md) · [creative/stage_motion_demo/](creative/stage_motion_demo/README.md) | Three.js + SwiftShader + world-space gait + 7 camera presets (`"mode": "stage_25d"`) |
 | **Rig P9 & คลังตัวละคร F3** | [creative/pose_rig/](creative/pose_rig/README.md) · [creative/phase_05/cast_f3/](creative/phase_05/cast_f3/README.md) | P9 เชื่อมครบ 50 ชุด × 90 หัว × 9 สีหน้า + ซอมบี้ `Z01–Z30` |
 | **คลังฉาก T14–T48 & Props 166 ชิ้น** | [HANDOFF_INDEX.json](creative/environments/handoff/HANDOFF_INDEX.json) · [props manifest](creative/environments/handoff/props_library/manifest.json) | 35 ฉาก TRUE F3 + 166 พร็อพพื้นใส (เช็กของเดิมก่อนเจนใหม่เสมอ) |

@@ -4,9 +4,14 @@
 
 ---
 
-## P3-B · BTS 2.5D · รอ 00 ตรวจ
+## P3-D · BTS Visual Integration · รอ 00 ตรวจภาพ
 
-- **03 มูฟ** · `wit/p3/bts-geometry` จาก work `9fd0698` อ้างอิง P3-A `dff77ea` · [Pilot 4 ช็อต](creative/bts_25d_demo/README.md) · [ผลตรวจ](creative/bts_25d_demo/REPORT.md) · ภายในรถ ประตู และชานใช้พิกัดร่วมกัน วัสดุทดสอบรอ 02 อาร์ต ยังไม่มีท่านั่งและจับราวใน Stage P9 ไม่ใช้กับตอนจริงจนกว่าจะผ่านรีวิว
+- **03 มูฟ** · `wit/p3/bts-integration` · work `9fd0698` + P3-B `62a9b64` + P3-C `4f0c74b` · [เดโม 4 ช็อต](creative/bts_visual_demo/README.md) · [ภาพเทียบ 8 คู่](creative/bts_visual_demo/before_after.jpg) · [ผลตรวจ](creative/bts_visual_demo/REPORT.md)
+- ใช้ภายในเท่านั้น วัสดุ P3-C.1 รอตรวจสิทธิ์ ยังไม่เปิด P3-E ไม่แก้ตอนจริง
+
+## P3-B · BTS 2.5D · ผ่าน Architecture Review
+
+- **03 มูฟ** · `wit/p3/bts-geometry` จาก work `9fd0698` อ้างอิง P3-A `dff77ea` · [Pilot 4 ช็อต](creative/bts_25d_demo/README.md) · [ผลตรวจ](creative/bts_25d_demo/REPORT.md) · ภายในรถ ประตู และชานใช้พิกัดร่วมกัน เก็บสีทดสอบไว้เทียบ P3-D ยังไม่มีท่านั่งและจับราวใน Stage P9 ไม่ใช้กับตอนจริงจนกว่าจะผ่านรีวิว
 
 ## 1. สถานะสาย P2 & โครงสร้าง 2.5D (ฐาน `wit/p2/integration @ 6a075ab` · ดู [docs/P2_NEXT.md](docs/P2_NEXT.md))
 
@@ -27,7 +32,7 @@
 ## 3. เอนจิน สกิล Rig และคลัง Asset (สถานะใช้งาน)
 
 - **02 P3-A · ผ่าน Architecture Review** [แบบ BTS และภาพเทียบ P9 สามมุม](creative/environments/stage_25d_art/p3/README.md) · ตรวจคลัง 239 ไฟล์ เสนอ 20 ชุดประกอบ ส่งต่อ 03 ตรวจรอยต่อ ยังไม่เรนเดอร์ BTS หรือเปิดผลิตจริง
-- **02 P3-C · รอ 00 ตรวจ** [วัสดุ BTS](creative/environments/stage_25d_art/p3c/MATERIAL_QC.md) ครบ 20 kits ส่ง 03 ทดลอง UV และแสง ค้างตรวจสิทธิ์และ Stage จริง
+- **02 P3-C · ผ่าน Architecture Review รอตรวจสิทธิ์** [วัสดุ BTS](creative/environments/stage_25d_art/p3c/MATERIAL_QC.md) ครบ 20 kits ส่ง 03 ทดลอง UV และแสง ค้างตรวจสิทธิ์และ Stage จริง
 
 - **Stage 2.5D (HD-2D):** ผ่าน Benchmark CPU VM แล้ว (`docs/STAGE_25D_SPEC.md`) พร้อมใช้ opt-in `"mode": "stage_25d"` + `rig: "p9"`
 - **สกิล `wit-reel-direction`:** รวมแนวทาง 9 สกิลเดิมพร้อมโปรไฟล์ WIT 2.5D (`AUDIT.md` ผ่านแล้ว) · รอเจ้าของรีวิวและทดสอบบน renderer ล่าสุด

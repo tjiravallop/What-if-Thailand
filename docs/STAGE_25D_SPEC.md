@@ -299,3 +299,13 @@ V=.agents/skills/wit-production/scripts/validate_stage_25d.py
 python3 "$V" --self-test
 python3 "$V" path/to/expanded/episode.json
 ```
+
+### P3-D · opt-in BTS maps for internal review
+
+Only BTS stages accept `"materials": "P3-C.1"` inside `stage`.
+Omit the field for P3-B palette rendering. The material pack is local and fixed,
+with no paths or URLs in shots. See [pilot](../creative/bts_visual_demo/episode.json),
+[worker bindings](../creative/bts_visual_demo/BINDINGS.md) and
+[art contract](../creative/environments/stage_25d_art/p3c/HANDOFF_03.md).
+This supersedes the proposed single map per material in the P3-B handoff.
+Do not distribute pending-review assets or outputs.
