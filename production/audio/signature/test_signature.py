@@ -48,6 +48,9 @@ class Library(unittest.TestCase):
         with patch('urllib.request.urlopen',side_effect=AssertionError('network')):
             self.assertEqual(self.compare(),'AB_REVIEW_ONLY')
         self.assertEqual(before,[s.digest(p) for p in (self.a,self.ep)])
+        report = json.loads((self.out/'review.json').read_text())
+        self.assertEqual(report['default'], 'A')  # No automatic B on other cues.
+        self.assertEqual(s.digest(self.out/'A.wav'), before[0])
         for tag in 'BA':
             q = json.loads((self.out/f'review-{tag}.json').read_text())['shots'][0]
             path = sound._resolve_audio_path(self.out,lambda x:self.out/x,'Test',q['lines'][0])

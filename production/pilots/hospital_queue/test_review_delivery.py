@@ -12,6 +12,21 @@ from scipy.io import wavfile
 
 from compose import apply_sync, overlays, p
 import review_delivery as qa
+from production.audio.signature import signature
+
+
+class PilotSignature(unittest.TestCase):
+    def test_h02_registry(self):
+        spec = signature.SPEC
+        self.assertEqual((spec['baseline'], spec['owner_choice']), ('A', 'B'))
+        self.assertEqual(spec['source_sha256'], qa.sig.R03)
+        self.assertEqual(spec['sample_rate'], qa.sig.RATE)
+        self.assertEqual(spec['samples'], qa.sig.WINDOW)
+        self.assertEqual(spec['fade_samples'], qa.sig.RATE // 50)
+        shot = qa.plan()['shots'][1]
+        self.assertEqual((shot['id'],shot['lines'][0]['id']), ('HQ02','H02'))
+        self.assertEqual(shot['captions'][0][2], spec['phrase']+'…')
+        self.assertEqual(qa.sig.START,p.CUTS[1]*p.SPF)
 
 
 def digest(path):
