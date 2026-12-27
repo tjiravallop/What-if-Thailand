@@ -26,6 +26,9 @@
 
 ## 3. เอนจิน สกิล Rig และคลัง Asset (สถานะใช้งาน)
 
+- **02 P3-A · ผ่าน Architecture Review** [แบบ BTS และภาพเทียบ P9 สามมุม](creative/environments/stage_25d_art/p3/README.md) · ตรวจคลัง 239 ไฟล์ เสนอ 20 ชุดประกอบ ส่งต่อ 03 ตรวจรอยต่อ ยังไม่เรนเดอร์ BTS หรือเปิดผลิตจริง
+- **02 P3-C · รอ 00 ตรวจ** [วัสดุ BTS](creative/environments/stage_25d_art/p3c/MATERIAL_QC.md) ครบ 20 kits ส่ง 03 ทดลอง UV และแสง ค้างตรวจสิทธิ์และ Stage จริง
+
 - **Stage 2.5D (HD-2D):** ผ่าน Benchmark CPU VM แล้ว (`docs/STAGE_25D_SPEC.md`) พร้อมใช้ opt-in `"mode": "stage_25d"` + `rig: "p9"`
 - **สกิล `wit-reel-direction`:** รวมแนวทาง 9 สกิลเดิมพร้อมโปรไฟล์ WIT 2.5D (`AUDIT.md` ผ่านแล้ว) · รอเจ้าของรีวิวและทดสอบบน renderer ล่าสุด
 - **Rig P9 & Casting:** `eatDrink` รอบใหม่ + Master Rig 96 ท่า × 8 มุม รอรีวิว · Gemini TTS Casting 01–02 (ผ่านชายสูงวัย 3, หญิงสูงวัย 3, เด็กชาย 2) เหลือเลือกคิว 09–12 และเด็กหญิงยังว่าง
