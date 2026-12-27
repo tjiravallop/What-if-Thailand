@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · [Pilot P1-D Charon](production/pilots/hospital_queue/PILOT.md)** wit/p1/pilot · ซิงก์เสียงจริงครบ 7 เทค 14 ซับ ภาพ 540p 576f เสียง AAC −14.7 LUFS-I / −1.8 dBTP · รอเจ้าของรีวิวบนมือถือ
+**00 ต้น · [Pilot P1-D Charon](production/pilots/hospital_queue/PILOT.md)** wit/p1/pilot · ซิงก์เสียงจริงครบ 7 เทค 14 ซับ ภาพ 540p 576f เสียง AAC −14.7 LUFS-I / −1.8 dBTP · 7eb5641 เจ้าของดูตัวเต็มแล้ว ชอบมุกและส่วนที่เหลือ รอ WAV จาก VM เพื่อเทียบเฉพาะ “ถ้าเกิดว่า…” ใน H02 กับ EP002 R03 เทค R03_SC01_SH02
 
 **00 ต้น · [รวม P0](docs/P0_INTEGRATION.md)** wit/integration/p0 ฐาน work a455418 รวม 5 สาขา P0 2056db9 · [แผนกลางรับช่วง P1/P2](docs/P1_P2_HANDOFF.md) · รอรีวิวแยกจากงานเดิม · EP002 DC ตรวจแผน 3,360f และซับ 41 คิวผ่าน รอตรวจเทค VM หลัง G1 · [Pilot คิวถัดไป](production/pilots/hospital_queue/README.md) บอร์ด 576f ทดสอบกล้อง HQ02 72f เท่านั้น
 
