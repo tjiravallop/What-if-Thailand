@@ -32,11 +32,13 @@ class Library(unittest.TestCase):
         s.save(self.ep, dict(series={'fps':24},shots=[dict(id='NEW',frames=60,lines=[
             dict(id='Test',character='NARRATOR',voice='Charon',delay=2,
                  speech='ถ้าเกิดว่า <short pause> ไฟดับทั้งเมือง')])]))
-        with patch.dict(s.SPEC, source_sha256=s.digest(self.src)):
-            self.key = s.register(self.src,self.lib,'fixture only')
-        self.spec = patch.dict(s.SPEC, source_sha256=s.digest(self.src))
+        fixture = self.root/'fixture.wav'
+        wavfile.write(fixture,48000,s.pcm(self.src)[:s.N])
+        self.spec = patch.dict(s.SPEC, source_sha256=s.digest(self.src),
+                               phrase_sha256=s.digest(fixture))
         self.spec.start()
         self.addCleanup(self.spec.stop)
+        self.key = s.register(self.src,self.lib,'fixture only')
 
     def compare(self):
         return s.compare(self.lib,self.key,self.ep,'Test',self.a,self.out)

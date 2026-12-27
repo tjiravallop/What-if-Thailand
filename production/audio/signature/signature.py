@@ -58,9 +58,13 @@ def register(source, library, rights):
     phrase = pcm(source)[:N].copy()
     check(len(phrase) == N and rms(phrase) > 60 and quiet(phrase[-PAD:]), 'R03 pause')
     phrase[-PAD:] = np.rint(phrase[-PAD:] * (1-np.linspace(0, 1, PAD)[:, None]))
-    library.mkdir(parents=True)
-    path = library/'Signature-R03.wav'
-    wavfile.write(path, 48000, phrase)
+    with tempfile.TemporaryDirectory() as tmp:
+        rendered = Path(tmp)/'Signature-R03.wav'
+        wavfile.write(rendered, 48000, phrase)
+        check(digest(rendered)==SPEC['phrase_sha256'], 'different from approved B')
+        library.mkdir(parents=True)
+        path = library/rendered.name
+        shutil.copyfile(rendered, path)
     save(library/'entry.json', dict(SPEC, phrase_sha256=digest(path),
                                      rights_reference=rights, rights='operator_attested'))
     return digest(path)
@@ -73,7 +77,7 @@ def read_library(library, checksum):
         check(entry[k] == SPEC[k], 'wrong library version: '+k)
     check(entry['rights']=='operator_attested' and entry['rights_reference'].strip(), 'rights')
     path = library/'Signature-R03.wav'
-    check(digest(path) == entry['phrase_sha256'] == checksum, 'phrase checksum')
+    check(digest(path) == entry['phrase_sha256'] == checksum == SPEC['phrase_sha256'], 'phrase checksum')
     x = pcm(path)
     check(len(x) == N and quiet(x[-PAD:]) and rms(x)>60, 'invalid phrase')
     return x
@@ -107,7 +111,7 @@ def compare(library, checksum, episode, cue_id, take, out):
     check(len(a) <= (shot['frames']-(cue['delay'] or 0))*2000, 'take overflow')
     info = dict(cue=cue_id, shot=shot['id'], episode_sha256=digest(episode),
                 original_sha256=digest(take), signature=SPEC['id'], version=SPEC['version'],
-                phrase_sha256=checksum, samples=len(a), default='A', release=False)
+                phrase_sha256=checksum, samples=len(a), default='A', approved_reference='B', release=False)
     out.mkdir(parents=True)
 
     def keep(reason):
@@ -150,6 +154,8 @@ def compare(library, checksum, episode, cue_id, take, out):
         check(rc==run['requests_made']==run['generated']==0 and run['manual_kept']==1,
               'manual dry run failed')
         save(out/('review-'+tag+'.json'), review)
+    if cue_id=='H02' and shot['id']=='HQ02':
+        info['default'] = SPEC['owner_choice']
     save(out/'review.json', dict(info, result='AB_REVIEW_ONLY', gain_db=20*np.log10(gain),
          pause_rms=[rms(a[N-PAD:N]), rms(a[N:N+PAD])], b_sha256=digest(out/'B.wav'),
          restore={'manual_audio':original.get('manual_audio'), 'present':'manual_audio' in original}))
