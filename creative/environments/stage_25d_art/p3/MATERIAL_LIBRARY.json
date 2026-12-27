@@ -1,0 +1,157 @@
+{
+  "version": "P3-A.1",
+  "proposed": true,
+  "space": "sRGB",
+  "shader": "unlit",
+  "ink": "#0B1C29",
+  "rgba": "straight source, 8px RGB extrusion inside atlas gutter, 16px at 2K, retain opacity",
+  "maskCutoff": 0.45,
+  "glassAlpha": 0.14,
+  "fxAlpha": 0.1,
+  "materials": {
+    "panel": {
+      "stops": [
+        "#E1DFD2",
+        "#98A5AD",
+        "#46586A"
+      ],
+      "mode": "opaque",
+      "px": [
+        1024,
+        1024
+      ]
+    },
+    "floor": {
+      "stops": [
+        "#95A5AA",
+        "#667D88",
+        "#394C5A"
+      ],
+      "mode": "repeat",
+      "px": [
+        1024,
+        1024
+      ]
+    },
+    "seat": {
+      "stops": [
+        "#FFB75E",
+        "#DC762B",
+        "#884128"
+      ],
+      "mode": "opaque",
+      "px": [
+        512,
+        512
+      ]
+    },
+    "glass": {
+      "stops": [
+        "#BDD1CE",
+        "#809FA7",
+        "#405262"
+      ],
+      "mode": "blend",
+      "px": [
+        256,
+        256
+      ]
+    },
+    "metal": {
+      "stops": [
+        "#D9DBD1",
+        "#87959D",
+        "#364957"
+      ],
+      "mode": "opaque",
+      "px": [
+        512,
+        512
+      ]
+    },
+    "grip": {
+      "stops": [
+        "#FFD175",
+        "#E69F31",
+        "#8C532D"
+      ],
+      "mode": "opaque",
+      "px": [
+        256,
+        256
+      ]
+    },
+    "sign": {
+      "stops": [
+        "#F9F2DF",
+        "#286957",
+        "#19364A"
+      ],
+      "mode": "mask",
+      "px": [
+        1024,
+        256
+      ]
+    },
+    "concrete": {
+      "stops": [
+        "#D7CDBD",
+        "#929697",
+        "#525966"
+      ],
+      "mode": "repeat",
+      "px": [
+        1024,
+        1024
+      ]
+    },
+    "warning": {
+      "stops": [
+        "#FFDA61",
+        "#E7AD28",
+        "#885820"
+      ],
+      "mode": "repeat",
+      "px": [
+        512,
+        512
+      ]
+    },
+    "light": {
+      "stops": [
+        "#FFF6DA",
+        "#EED39C",
+        "#867561"
+      ],
+      "mode": "opaque",
+      "px": [
+        256,
+        256
+      ]
+    },
+    "city": {
+      "stops": [
+        "#FCB583",
+        "#A58F9E",
+        "#525978"
+      ],
+      "mode": "opaque",
+      "px": [
+        2048,
+        1024
+      ]
+    },
+    "fx": {
+      "stops": [
+        "#FFE6B8",
+        "#FFB96D",
+        "#A37968"
+      ],
+      "mode": "blend",
+      "px": [
+        256,
+        256
+      ]
+    }
+  }
+}

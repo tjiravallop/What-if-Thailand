@@ -1,0 +1,15 @@
+{
+  "id": "G",
+  "name": "Lighting & Atmosphere",
+  "master": "Signal Studio F3 mask pass. {mood}. Isolated {shape} light mask from {source}. Two stepped values, feathered outer edge on black. Grayscale only, omit ink.",
+  "negative": "photorealism, PBR, glossy plastic, low-poly blocks, cyan rim, neon wash, crushed blacks, letters, logos, watermark, people, baked grain, geometry, flare, grain, particles, bloom, crushed edges",
+  "variables": {
+    "shape": "trapezoidal",
+    "source": "platform opening at sunset",
+    "mood": "Warm late sun from platform side, dry Bangkok dusk"
+  },
+  "reference": "T09.far / T44.far",
+  "output": "256² grayscale PNG white = spill",
+  "qc": "Sweep opacity zero to .10, clip at sill and preserve ink.",
+  "example": "Signal Studio F3 mask pass. Warm late sun from platform side, dry Bangkok dusk. Isolated trapezoidal light mask from platform opening at sunset. Two stepped values, feathered outer edge on black. Grayscale only, omit ink."
+}
