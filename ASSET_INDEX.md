@@ -25,6 +25,7 @@
 | **Rig P9 & คลังตัวละคร F3** | [creative/pose_rig/](creative/pose_rig/README.md) · [creative/phase_05/cast_f3/](creative/phase_05/cast_f3/README.md) | P9 เชื่อมครบ 50 ชุด × 90 หัว × 9 สีหน้า + ซอมบี้ `Z01–Z30` |
 | **คลังฉาก T14–T48 & Props 166 ชิ้น** | [HANDOFF_INDEX.json](creative/environments/handoff/HANDOFF_INDEX.json) · [props manifest](creative/environments/handoff/props_library/manifest.json) | 35 ฉาก TRUE F3 + 166 พร็อพพื้นใส (เช็กของเดิมก่อนเจนใหม่เสมอ) |
 | **ฉาก 2.5D Corridor (H01 Audit)** | [creative/environments/stage_25d_art/](creative/environments/stage_25d_art/README.md) | สเปกและการจัดฉากทางเดิน 2.5D + ข้อจำกัดช็อตใกล้ |
+| **P2-I ซ้อมตัดต่อ 12 วิ** | [ชุดทดสอบและแหล่งไฟล์](.agents/skills/wit-production/references/run.md#p2-i) | EP002 R03 SH19–21 เปลี่ยนเสียงพยาบาลด้วยไฟล์เดิม เก็บสื่อแยกจาก Git |
 | **แผนที่สาขาและ P2 CI** | [docs/P2_NEXT.md](docs/P2_NEXT.md) · [tools/ci/README.md](tools/ci/README.md) | คิว P2-I และคำสั่งรัน CI (`tools/ci/run_ci.py`) |
 
 ---
