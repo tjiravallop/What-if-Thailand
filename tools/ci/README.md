@@ -16,7 +16,6 @@ python -B tools/ci/run_ci.py --out ci-pilot --only pilot
 | locks | สร้าง EP002 DC และ Pilot ใหม่ในโฟลเดอร์ชั่วคราว เทียบซับเป็นเฟรม (41 + 14 วรรค) และนักพากย์ 36 คิวกับ [baseline.json](baseline.json) |
 | frames | เรนเดอร์ Stage 7 กล้อง × f11/เฟรมท้าย ด้วย Chromium ของ Playwright + SwiftShader seek ไป-กลับ แล้วเทียบ hash พิกเซลกับ [ภาพฐาน](baseline_frames/) ถ้าต่างเก็บ diff.png |
 | mutations | สร้างกรณีผิดชั่วคราว ต้องจับได้ครบ: เปลี่ยนเสียง TAXI, เลื่อนซับ SH03 หนึ่งเฟรม, พยาบาลเดินทะลุเก้าอี้ HQ02 จากนั้นชุดดีต้องผ่าน |
-
 | pilot | รัน `test_audio.py`, `test_voice_vm.py` และ `test_delivery.py` ด้วยไฟล์ชั่วคราว ตรวจคิวและช่วงเงียบ จำลองเสียง 7 คิวและใช้แคชซ้ำ ตรวจคัต ภาพเปลี่ยน และเสียงแทรกใน MP4 จำลอง |
 
 ชุด env ตรวจทั้งรุ่นและการเปิด Chrome จริงผ่าน Playwright เมื่อผิดพลาดจะบันทึก FAIL แล้วหยุดก่อนทำงานต่อ ลองตั้ง `CHROME=/path/that/does/not/exist` แล้วเรียก `--only env,pilot` ต้องเห็น env ล้มเพียงชุดเดียว
