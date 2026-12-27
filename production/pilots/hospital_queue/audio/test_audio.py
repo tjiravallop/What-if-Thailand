@@ -21,8 +21,8 @@ class Pilot(unittest.TestCase):
             out = root/'preview'
             ep, report = p.build(out, preview=True)
             self.assertEqual(ep, dry)
-            self.assertEqual(len(report['missing']), 4)
-            self.assertEqual([t['at'] for t in ep['tracks']], [137, 240, 0, 286, 209, 566])
+            self.assertEqual(len(report['missing']), 0)
+            self.assertEqual([t['at'] for t in ep['tracks']], [0, 137, 188, 240, 425, 0, 286, 209, 300, 566])
             self.assertEqual(report['samples'], 1152000)
             self.assertEqual(report['voice']['H06']['end'], 492)
             self.assertEqual(report['voice']['H07']['end'], 570)

@@ -21,6 +21,7 @@ from offline_mock import require, tts
 import studio
 import sound
 import effects
+import hospital_fx
 from production.lib.audio import _synth_cue
 
 SPF = 2000
@@ -30,7 +31,7 @@ CUTS = [0, 72, 144, 240, 300, 384, 504, TOTAL]
 SOURCES = {
     'wit': ('.agents/skills/wit-production/scripts/effects.py', {'impact', 'step', 'ping', 'rush'}),
     'p8': ('production/lib/audio.py', {'tense_drone', 'end_stinger'}),
-    'missing': (None, {'waiting_room', 'ticket_printer', 'chair_slide', 'warm_pad'}),
+    'hospital': ('production/pilots/hospital_queue/audio/hospital_fx.py', {'waiting_room', 'ticket_printer', 'chair_slide', 'warm_pad'}),
 }
 
 
@@ -107,7 +108,12 @@ def events(plan, ep, out, preview):
         if not preview:
             continue
         # Keep native WIT tails. A rounded end is a marker, never trim PCM to fit it.
-        x = (effects.effect(asset) if src == 'wit' else _synth_cue(asset, (b-a)*SPF, {}))
+        if src == 'hospital':
+            x = hospital_fx.render(asset, (b-a)*SPF)
+        elif src == 'wit':
+            x = effects.effect(asset)
+        else:
+            x = _synth_cue(asset, (b-a)*SPF, {})
         if x.shape[1] == 1:
             x = np.repeat(x, 2, axis=1)
         limit = max((b-a)*SPF, (e['end']-e['start'])*48)
@@ -121,6 +127,10 @@ def events(plan, ep, out, preview):
         for distance, ms in ((t, e['fade_in']), (n-1-t, e['fade_out'])):
             if ms:
                 x *= np.minimum(1, distance[:, None]/(ms*48))
+        for gap in plan['silence']:
+            offset = t + a*SPF
+            outside = np.maximum(gap['start']*48-offset, offset-gap['end']*48+1)
+            x *= np.clip(outside/max(1,gap['ramp_ms']*48),0,1)[:,None]
         require(np.max(np.abs(x)) <= 1, 'source clipping')
         wavfile.write(out/name, 48000, np.rint(x*32767).astype('<i2'))
         item['samples'] = inspect_pcm(out/name, n)
@@ -177,7 +187,7 @@ def build(out, preview=False, takes=None):
         dest = out/'bed_only.wav'
         sound.assemble(out, ep, lambda name: studio.local(out, name), dest, TOTAL, draft=True)
         report['samples'] = inspect_pcm(dest, TOTAL*SPF, master=True)
-        report['preview'] = 'NO_VOICE_PARTIAL_BED'
+        report['preview'] = 'NO_VOICE_COMPLETE_BED'
     save(out/'sources.json', report)
     print('PASS 576f | locked 7 Charon | requests 0 |', report['preview'],
           '| missing:', report['missing'], report['missing_vo'])
