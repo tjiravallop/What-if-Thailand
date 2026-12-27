@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · [Pilot P2-G](production/pilots/hospital_queue/PILOT.md#p2-g) และ [แผน P2](docs/P2_NEXT.md)** `wit/p2/delivery` ต่อจาก P2-F dcf9e8b · เจมส์เลือก B วลี “ถ้าเกิดว่า…” จาก R03 เฉพาะ H02 เก็บ A ไว้เทียบ · ทดสอบ Pilot จำลองในเครื่อง 4/4 · รอ 06 ตรวจโฟลเดอร์ compose A และผล B จริงด้วย review_delivery.py แล้วฟังบนมือถือ ยังไม่อนุมัติ Master
+**00 ต้น · [Pilot P2-G/H](production/pilots/hospital_queue/PILOT.md#p2-h)** `wit/p2/integration` รวม 788e7c3 + b23538c ที่ ee94c52 · 4bd4ebd ตรวจ Pilot local 5/5 ชุด · B สำหรับ H02 คง A ย้อนกลับ · ไฟล์ 64bc181 SHA ตรง 5/5 ภาพ B 576f ตรงแฮชเดิม · 06 รอตรวจชุด compose A เต็มกับ B และฟังบนมือถือ · รอตรวจสิทธิ์ก่อนเผยแพร่
 
 **00 ต้น · [รวม P0](docs/P0_INTEGRATION.md)** wit/integration/p0 ฐาน work a455418 รวม 5 สาขา P0 2056db9 · [แผนกลางรับช่วง P1/P2](docs/P1_P2_HANDOFF.md) · รอรีวิวแยกจากงานเดิม · EP002 DC ตรวจแผน 3,360f และซับ 41 คิวผ่าน รอตรวจเทค VM หลัง G1 · [Pilot คิวถัดไป](production/pilots/hospital_queue/README.md) บอร์ด 576f ทดสอบกล้อง HQ02 72f เท่านั้น
 
