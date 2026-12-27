@@ -1,3 +1,1 @@
-อ่าน [AGENTS.md](AGENTS.md) และ [PROJECT_STATUS.md](PROJECT_STATUS.md) ก่อนทำงาน ใช้ภาษาไทย เปิด [MASTER_PROJECT_BIBLE.md](MASTER_PROJECT_BIBLE.md) เฉพาะหัวข้อที่เกี่ยวข้อง
-
-งาน Rig ทุกเฟสต้องอ่านและเพิ่มบันทึกส่งต่อใน [RIG_ROADMAP.md](RIG_ROADMAP.md) ก่อนส่งงาน
+อ่าน [AGENTS.md](AGENTS.md) และ [PROJECT_STATUS.md](PROJECT_STATUS.md) ก่อนทำงาน ใช้ภาษาไทย เปิด [ASSET_INDEX.md](ASSET_INDEX.md), [MASTER_PROJECT_BIBLE.md](MASTER_PROJECT_BIBLE.md) และสกิลใน `.agents/skills/` เฉพาะหัวข้อที่เกี่ยวข้อง (ห้ามอ่าน `docs/archive/` โดยไม่จำเป็น; งานแก้ Rig ให้อ่านเฉพาะ `tail -n 15 RIG_ROADMAP.md` แล้วเพิ่มแถวต่อท้าย)

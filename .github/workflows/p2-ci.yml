@@ -1,0 +1,69 @@
+name: P2-E CI
+# ตรวจ P0 แบบออฟไลน์ + ล็อกซับ/นักพากย์ + hash เฟรม Stage + กรณีผิด
+# อ่าน repo อย่างเดียว ไม่ใช้คีย์ TTS ไม่มี WAV ส่วนตัว ไม่อัปเดตภาพฐานอัตโนมัติ
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.agents/skills/**'
+      - 'creative/pose_rig/**'
+      - 'creative/stage_motion_demo/**'
+      - 'creative/environments/stage_25d_art/**'
+      - 'episodes/S01-story/directors-cut-v2/**'
+      - 'episodes/EP002/r03/audio/**'
+      - 'episodes/EP003/r04/**'
+      - 'production/audio/narrative_v2/**'
+      - 'production/audio/signature/**'
+      - 'production/pilots/**'
+      - 'tools/ci/**'
+      - 'tools/test_p0_integration.py'
+      - 'requirements.txt'
+      - 'setup.sh'
+      - '.github/workflows/p2-ci.yml'
+  pull_request:
+    paths:
+      - '.agents/skills/**'
+      - 'creative/pose_rig/**'
+      - 'creative/stage_motion_demo/**'
+      - 'creative/environments/stage_25d_art/**'
+      - 'episodes/S01-story/directors-cut-v2/**'
+      - 'episodes/EP002/r03/audio/**'
+      - 'episodes/EP003/r04/**'
+      - 'production/audio/narrative_v2/**'
+      - 'production/audio/signature/**'
+      - 'production/pilots/**'
+      - 'tools/ci/**'
+      - 'tools/test_p0_integration.py'
+      - 'requirements.txt'
+      - 'setup.sh'
+      - '.github/workflows/p2-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p2-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install (setup.sh · Python 3.12, FFmpeg, Noto Thai, Playwright Chromium)
+        run: bash setup.sh
+      - name: Run P2-E checks
+        run: |
+          source .venv/bin/activate
+          python -B tools/ci/run_ci.py --out ci-out
+      - name: Upload QA report, frames and diffs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p2-ci-${{ github.sha }}
+          path: ci-out
+          retention-days: 14

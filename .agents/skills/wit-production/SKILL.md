@@ -5,7 +5,14 @@ description: Produce and revise Thai vertical F3 cartoon reels from script to ch
 
 # What If Thailand • Production
 
-ทุกตอนตรวจ [Hook และ Signature](references/production.md#opening) ใน G1 และ G5 โดยดู 10 วินาทีแรกทั้งเปิดและปิดเสียง
+ทุกตอนตรวจ [Hook, Signature และจังหวะภาพกับเสียง](references/production.md#opening) ใน G1–G2 และ G5–G6 ดู 10 วินาทีแรกทั้งเปิดและปิดเสียง ตรวจ motion ตั้งแต่เฟรม 0 สีหน้า MCU/CU ข้อความไม่บังตัวละคร และอารมณ์เพลง 3–4 ช่วงสำหรับตอน 120–150 วินาที
+
+เปิด [คู่มือแบ่งงานและตรวจรวม](references/direction.md) เมื่อวางแผนหรือส่งต่อ เลือกอ่านตามงานที่ทำเท่านั้น
+- 01/04 กำกับบทและเสียงอ่านตาม [จังหวะผู้บรรยาย](references/narrative_direction.md)
+- 02/03 วางภาพและจังหวะเฉลยตาม [การกำกับกล้อง](references/camera_direction.md) ก่อนเลือก Stage 2.5D ตรวจ `python3 scripts/validate_stage_25d.py --capabilities` จากโฟลเดอร์สกิล แล้วตรวจช็อตกับ Studio plan เก็บท่าเฉพาะซอมบี้และการจับพร็อพไว้ใน F3 2D
+- 04/05 จัดเสียงเด่นและตรวจคิวตาม [การกำกับเสียง](references/sound_direction.md)
+- 06 หรือ 00 ตรวจภาพปิดเสียง เสียงล้วน และงานรวมตาม [ตัวอย่างตรวจ](references/direction.md)
+
 ตัวละครตาม Character Sheet ใช้ pair จาก catalog และตรวจรหัสในคู่มือ P9 ก่อน งานหลายมุม หันตัว วิ่งตามหลัง หรือสร้าง Rig แยกชิ้น ให้อ่าน [P9 และกติกาสร้าง Asset ตามทิศ](references/p9.md) แล้วใช้ templates/p9.json
 งานจัดมุมกล้อง คุมสเกลตัวละครเทียบฉาก การวาด/ประกอบพร็อพเฉพาะช็อตให้กลืนกับ BG, Tracking/FPS/3PS และรอยต่อข้ามคัต ให้อ่าน [กติกาการเล่นมุมกล้อง คุมสเกล และวาดพร็อพ F3 2D](references/camera_scale.md) และใช้ `scripts/camera_scale.js`
 ดู [ขอบเขตและวิธีอัปเดต Skill](README.md) เมื่อต้องปรับเครื่องมือหรือออกเวอร์ชันใหม่

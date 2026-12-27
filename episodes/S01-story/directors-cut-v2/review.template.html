@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>กรุงเทพฯ วันแรก · Director’s Cut V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18272c;background:#f1f1eb;font:16px/1.63 "Noto Sans Thai",Tahoma,sans-serif}
+header{background:#142e36;color:#fff;padding:28px 5vw}main,header div,nav div{max-width:980px;margin:auto}
+header span{font:bold 12px monospace;letter-spacing:2px;color:#fbc08d}h1{font-size:clamp(1.65rem,4vw,2.4rem);margin:5px 0}small{font-size:14px}
+nav{padding:11px 5vw;background:white;border-bottom:1px solid #ccd4d5;position:sticky;top:0}
+nav div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{background:white;color:#16363b;border:1px solid #b2c4c3;font:600 14px/1.6 inherit;font-family:inherit;font-size:14px;border-radius:6px;padding:8px 12px}
+button{cursor:pointer}button[aria-pressed=true]{color:white;background:#12645c;border-color:#12645c}select{margin-left:auto}
+main{width:90%;padding-bottom:64px}h2{margin:22px 0 3px;font-size:23px}p{margin:5px 0}article{margin-top:15px;padding:17px 20px;border:1px solid #dce2df;border-left:4px solid #296962;border-radius:7px;background:white}
+article.new{border-left-color:#bd5617}b{color:#135d55}time{font:bold 14px monospace}em{display:inline-block;color:#98501d;font:inherit;font-size:14px}
+h3{font-size:21px;line-height:1.5;margin:10px 0}section{display:grid;gap:22px;grid-template-columns:1.5fr 1fr;font-size:15px;color:#344950;border-top:1px solid #e3e8e7;margin-top:11px;padding-top:10px}
+@media(max-width:630px){section{grid-template-columns:1fr;gap:5px}article{padding:13px}select{width:100%}button{flex:1}}@media print{nav{display:none}article{break-inside:avoid}}
+</style>
+<header><div><span>WHAT IF THAILAND　 /　 DIRECTOR’S CUT V2</span><h1>กรุงเทพฯ วันแรก</h1>
+<small>บทกำกับ G1 รอรีวิว　•　เวลาเป้าหมาย 24 fps　•　เหตุการณ์สมมติ</small></div></header>
+<nav><div><button>EP001</button><button>EP002</button><button>EP003</button><select aria-label="แสดงคิว"><option>บทกำกับทั้งหมด</option><option>อ่านเฉพาะบทพูด</option><option>คิวอัดใหม่</option><option>ภาพและเสียงที่เว้นคำพูด</option></select></div></nav>
+<main></main>
+<script>
+const episodes=/*DATA*/[];
+let active=0;
+const buttons=[...document.querySelectorAll('button')], menu=document.querySelector('select');
+const mode={B:'เล่า',C:'ลดเสียง',D:'หน้าตาย',E:'เร่ง',F:'ทิ้งท้าย',FX:'เว้นคำพูด',CARD:'การ์ด'};
+const clock=f=>[Math.floor(f/1440),Math.floor(f/24)%60,f%24].map(v=>String(v).padStart(2,'0')).join(':');
+function show(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+ const [title,question,shots]=episodes[active],m=menu.selectedIndex;
+ const rows=shots.filter(s=>[true,s.take!='—',s.take=='ใหม่',s.take=='—'][m]);
+ const html=rows.map(s=>{
+ const narrator=['B','C','D','E','F'].includes(s.role);
+ const name=(narrator?'Charon · ':'')+(mode[s.role]||s.role);
+ const src=s.take=='ใหม่'?'อัดใหม่':s.take=='—'?'':'เทียบซับ '+s.take;
+ return `<article class="${s.take=='ใหม่'?'new':''}"><time>${s.cue}　${clock(s.start)}–${clock(s.end)}</time>　<b>${name}</b>　<em>${src}</em>
+ <h3>${s.text=='—'?'':s.text.replaceAll('/','<br>')}</h3>
+ <p>${s.delivery}</p>${m==1?'':`<section><div><b>${s.art}</b>　${s.picture}</div><div><b>เสียง</b>　${s.fx}</div></section>`}</article>`;
+ }).join('');
+ document.querySelector('main').innerHTML=`<h2>${title}</h2><p>${question}</p><small>${rows.length} คิว · นาที : วินาที : เฟรม · แถบส้มคือคิวอัดใหม่</small>${html}`;
+ scrollTo(0,0)
+}
+buttons.forEach((b,i)=>b.onclick=()=>{active=i;show()});menu.onchange=show;show()
+</script></html>

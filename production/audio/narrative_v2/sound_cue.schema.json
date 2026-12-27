@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WIT Sound Cue V2 • milliseconds, half-open intervals, relative dB",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "fps": {
+      "const": 24
+    },
+    "voice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400000
+          },
+          "emotion": {
+            "enum": [
+              "hook",
+              "curiosity",
+              "comedy",
+              "tension",
+              "realization",
+              "emotional",
+              "payoff"
+            ]
+          },
+          "left": {
+            "type": "string",
+            "minLength": 1
+          },
+          "right": {
+            "type": "string",
+            "minLength": 1
+          },
+          "emphasis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pacing": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pause_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 800
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "end",
+          "emotion",
+          "left",
+          "right",
+          "emphasis",
+          "pacing",
+          "pause_ms",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "enum": [
+              "Ambience",
+              "Foley",
+              "Transition SFX",
+              "BGM"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400000
+          },
+          "gain_db": {
+            "type": "integer",
+            "minimum": -96,
+            "maximum": 0
+          },
+          "fade_in": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "fade_out": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "duck_db": {
+            "type": "integer",
+            "minimum": -96,
+            "maximum": 0
+          },
+          "source": {
+            "enum": [
+              "wit",
+              "p8",
+              "hospital",
+              "missing"
+            ]
+          }
+        },
+        "required": [
+          "layer",
+          "id",
+          "asset",
+          "start",
+          "end",
+          "gain_db",
+          "fade_in",
+          "fade_out",
+          "duck_db",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "silence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400000
+          },
+          "ramp_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400000
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "ramp_ms"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "duck": {
+      "type": "object",
+      "properties": {
+        "attack_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        },
+        "release_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        }
+      },
+      "required": [
+        "attack_ms",
+        "release_ms"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "duration_ms",
+    "fps",
+    "voice",
+    "events",
+    "silence",
+    "duck"
+  ],
+  "additionalProperties": false
+}

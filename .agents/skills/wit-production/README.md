@@ -16,6 +16,7 @@ Codex ใช้คู่มือช่วยวางเรื่องแล�
 
 | สิ่งที่เปลี่ยน | ไฟล์ต้นทาง |
 | --- | --- |
+| จังหวะภาพ พากย์และมิกซ์ใน Gate เดิม | [แบ่งงานและตรวจรวม](references/direction.md) · [กล้อง](references/camera_direction.md) · [พากย์](references/narrative_direction.md) · [เสียงประกอบ](references/sound_direction.md) |
 | วิธีเรียก ขอบเขตและลำดับการทำงานของ Codex | SKILL.md |
 | บทเรียนที่ใช้ได้หลายตอน เช่น วิธีแก้มือผิดท่าและจังหวะเสียงติ๊ด | references/production.md |
 | กติกาการเล่นมุมกล้อง คุมสเกล F3 2D, Tracking, FPS/3PS และรอยต่อข้ามคัต | [references/camera_scale.md](references/camera_scale.md) และ `scripts/camera_scale.js` |
@@ -54,6 +55,8 @@ sha256sum "$Z"
 5. ตรวจรายการใน ZIP ก่อนส่ง เก็บ ZIP รุ่นเก่ากับ checksum ไว้ย้อนกลับ ผู้ใช้ที่เคยติดตั้งจาก ZIP ต้องเปลี่ยนโฟลเดอร์ Skill เป็นรุ่นใหม่แล้วเปิดเซสชันใหม่ งานตอนเดิมเก็บแยกไว้ตามเดิม
 
 ## ประวัติรุ่น
+
+- เอกสารหลัง 1.4.2 — เพิ่มคู่มือกำกับและตัวอย่าง 24 วินาทีสำหรับตรวจจังหวะร่วมกัน ไม่มีการเปลี่ยนสคริปต์ รูปแบบข้อมูล หรือออก ZIP ใหม่
 
 - 1.4.2 — เพิ่มกฎข้อ 6 ใน [camera_scale.md](references/camera_scale.md) (In-Scene Prop Integration: แยก In-World vs Callout, คุมสเกล/Perspective 2.5D/จุดยึด/เงา/สี F3/Occlusion และใช้เลขสมมติที่เป็นกลาง) พร้อม helper ใหม่ใน `scripts/camera_scale.js` (`propScaleAtY`, `projectToVP`, `drawContactShadow`, `sceneTintColor`, `drawCalloutCard`)
 - 1.4.1 — เพิ่ม [กติกาการเล่นมุมกล้องและคุมสเกล F3 2D](references/camera_scale.md) (กฎแกนหลัก 5 ข้อ + สูตรฉายและ Foot-Lock จาก Pilot T15–T17 + 14 ตัวอย่างอ้างอิง) และ helper กลาง `scripts/camera_scale.js` (`scaleAtY`, `invDepthLerp`, `projectPinHole`, `leadLockX`, `minZoomForRoll`, `cameraBob` steady/FPS/3PS, `objectWipeX`, `drawTopDownPerson`, `drawScaleGuide`)

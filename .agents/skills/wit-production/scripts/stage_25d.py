@@ -11,6 +11,7 @@ from validate_stage_25d import validate_episode
 
 ROOT = Path(__file__).resolve().parent
 SCRIPT = ROOT / 'stage_25d.js'
+PLANNERS = tuple(ROOT / name for name in ('camera_scale.js', 'world_motion.js', 'camera_motion.js'))
 THREE = ROOT / 'vendor/three.min.js'
 SHA = '170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa'
 FLAGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
@@ -27,14 +28,10 @@ def validate(ep, series, shots, cat):
     for q in filter(enabled, shots):
         for a in q['actors']:
             infected = '/Z' in a['pair']
-            motion = a['motion']
-            if a['rig'] != 'p9' or a['pair'] not in cat['pairs']:
+            if a['pair'] not in cat['pairs']:
                 raise ValueError(f"{q['id']}: stage needs a catalog P9 pair: {a['id']}")
             if ('face' in a and (a['face'] == 'infected') != infected):
                 raise ValueError(f"{q['id']}: actor/face mismatch")
-            # Only in-place samples with a fixed root and separate feet are supported.
-            if motion not in ('idle', 'look', 'walk', 'run', 'sprint', 'lookBack'):
-                raise ValueError(f"{q['id']}: unsupported stage motion {motion}")
 
 
 @functools.lru_cache(maxsize=1)
@@ -47,7 +44,7 @@ def runtime_key():
         with sync_playwright() as pw:
             chrome = pw.chromium.executable_path
     version = sp.check_output([chrome, '--version'], text=True).strip()
-    return [SHA, hashlib.sha256(SCRIPT.read_bytes()).hexdigest(), FLAGS, version]
+    return [SHA, *(hashlib.sha256(p.read_bytes()).hexdigest() for p in (SCRIPT, *PLANNERS)), FLAGS, version]
 
 
 def visual(q):

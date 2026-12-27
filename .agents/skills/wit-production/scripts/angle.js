@@ -286,6 +286,7 @@ globalThis.P9=(()=>{
    })
   }
   function torso(){
+   if(skirt && p.drawSkirt){c.save();p.drawSkirt(c,p);c.restore()}
    c.translate(...hip.slice(0,2));c.rotate(Math.atan2(neck[0]-hip[0],hip[1]-neck[1]))
    const height=Math.hypot(neck[0]-hip[0],neck[1]-hip[1])
    c.scale((p.cut?.width??p.m.profileSpec.torsoWidth*(1-.22*oblique))*(p.zShoulderBoost||1),height/80);c.translate(0,-80)
@@ -295,7 +296,7 @@ globalThis.P9=(()=>{
    const strap=is('01','04','09','11','13','14','W04','W10','W13','W15','W16','W18','W19')
    const pack=is('04','11','23','W13','W19')
    // Clothing falls from the waist. A longer hem widens as the knees separate.
-   if(skirt){
+   if(skirt && !p.drawSkirt){
     const spread=Math.min(19,Math.abs(legs[0].knee[0]-legs[1].knee[0])*.27)
     const end=is('10','W01','W14','W20')?174:is('08')?138:126
     c.save();c.translate(0,65);c.scale(1,(end-65)/60)
