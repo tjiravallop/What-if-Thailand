@@ -1,0 +1,26 @@
+{
+  "id": "onescene_template",
+  "enclosure": "indoor",
+  "nightMode": true,
+  "totalFrames": 240,
+  "fps": 24,
+  "textures": {},
+  "glbProps": [],
+  "fx": {
+    "rain": {"count": 400, "splashCount": 200, "groundY": 0.015, "bounds": [-3.8, 3.8, 0.0, 9.0, -18.5, -3.4]},
+    "pendulumLamp": {"pivot": [0, 3.55, -0.8], "ampDeg": 18, "freqHz": 0.65}
+  },
+  "actors": [],
+  "beats": [
+    {"id": "b1", "f0": 0, "f1": 239, "cam": "push", "params": {"eye0": [0, 1.5, 2.2], "eye1": [0, 1.5, 1.0], "tgt0": [0, 1.4, -2.5], "tgt1": [0, 1.4, -2.5], "fov0": 46, "fov1": 42}}
+  ],
+  "subtitles": [
+    {"f0": 12, "f1": 120, "text": "ตัวอย่างซับไทย Safe-Zone", "style": {"yFrac": 0.72}}
+  ],
+  "audio": {
+    "seed": 42,
+    "duckDb": -8.0,
+    "cues": [{"type": "rain", "f0": 0, "f1": 240, "amp": 0.20}]
+  },
+  "tts": {"enabled": false}
+}
