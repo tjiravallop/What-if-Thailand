@@ -1,6 +1,6 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · [Pilot P1-D](production/pilots/hospital_queue/PILOT.md) และ [แผน P2-F–I](docs/P2_NEXT.md)** wit/p1/pilot · f1f395d ตัวเลือก B ใช้ “ถ้าเกิดว่า…” จาก R03 ภาพตรง A 576/576 เฟรม รอเจ้าของเลือกเสียง · ถัดไป 00 + 06 รวมฐานทดสอบกับ wit/p2/ci @ 6244f57 บนสาขาแยก
+**00 ต้น · [Pilot P1-D](production/pilots/hospital_queue/PILOT.md) และ [แผน P2-F–I](docs/P2_NEXT.md)** wit/p1/pilot · f1f395d ตัวเลือก B ใช้ “ถ้าเกิดว่า…” จาก R03 ภาพตรง A 576/576 เฟรม เจ้าของเลือก [B พร้อมไฟล์จริง](production/pilots/hospital_queue/reference/README.md) · ถัดไป 00 + 06 รวมฐานทดสอบกับ wit/p2/ci @ 6244f57 บนสาขาแยก
 
 **00 ต้น · [รวม P0](docs/P0_INTEGRATION.md)** wit/integration/p0 ฐาน work a455418 รวม 5 สาขา P0 2056db9 · [แผนกลางรับช่วง P1/P2](docs/P1_P2_HANDOFF.md) · รอรีวิวแยกจากงานเดิม · EP002 DC ตรวจแผน 3,360f และซับ 41 คิวผ่าน รอตรวจเทค VM หลัง G1 · [Pilot คิวถัดไป](production/pilots/hospital_queue/README.md) บอร์ด 576f ทดสอบกล้อง HQ02 72f เท่านั้น
 
