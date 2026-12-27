@@ -77,7 +77,19 @@ def scan(path,cuts,picks):
     return images, flags, count
 
 
-def check(path, episode, out, extra=(), quiet=(), reference=None):
+def sheet(path, centers, images):
+    board = Image.new('RGB',(558,350*len(centers)),'#112931')
+    pen = ImageDraw.Draw(board)
+    for row,f in enumerate(sorted(centers)):
+        for col,j in enumerate((f-1,f,f+1)):
+            if j in images:
+                x,y=col*186+3,row*350+3
+                board.paste(images[j],(x,y))
+                pen.text((x+8,y+325),f'f{j}',fill='#ffbf58' if j==f else 'white')
+    board.save(path,quality=92)
+
+
+def inspect_delivery(path, episode, out, extra=(), quiet=(), reference=None, *, inspect=()):
     fps = episode.get('series', {}).get('fps', episode.get('fps', 24))
     if fps != 24 or not episode['shots']:
         raise ValueError('Expected 24 fps, non-empty Studio shots')
@@ -88,7 +100,7 @@ def check(path, episode, out, extra=(), quiet=(), reference=None):
     cuts = set(np.cumsum(lengths)[:-1].tolist()) | set(extra)
     if not all(0<f<n for f in cuts):
         raise ValueError('Invalid cut')
-    picks = {j for f in cuts for j in (f-1,f,f+1) if j<n}
+    picks = {j for f in cuts | set(inspect) for j in (f-1,f,f+1) if j<n}
     check_clock(path, fps, bool(quiet))
     images, flags, count = scan(path,cuts,picks)
     if count!=n:
@@ -117,22 +129,24 @@ def check(path, episode, out, extra=(), quiet=(), reference=None):
             peak=float(np.max(np.abs(pcm[start:end])))
             if not np.isfinite(peak) or peak>0.001:
                 errors.append(f'audio in [{a},{b})')
-            report['quiet'].append(dict(start=a,end=b,peak=peak))
+            levels = np.abs(pcm[start:end]).reshape(b-a,-1).max(axis=1)
+            bad = np.flatnonzero(~np.isfinite(levels) | (levels > .001)) + a
+            report['quiet'].append(dict(start=a,end=b,peak=peak,bad_frames=bad.tolist(),
+                                        peak_dbfs=float(20*np.log10(peak)) if peak else None))
     out.mkdir(parents=True,exist_ok=True)
     if cuts:
-        board = Image.new('RGB',(558,350*len(cuts)),'#112931')
-        pen = ImageDraw.Draw(board)
-        for row,f in enumerate(sorted(cuts)):
-            for col,j in enumerate((f-1,f,f+1)):
-                if j in images:
-                    x,y=col*186+3,row*350+3
-                    board.paste(images[j],(x,y))
-                    pen.text((x+8,y+325),f'f{j}',fill='#ffbf58' if j==f else 'white')
-        board.save(out/'joins.jpg',quality=92)
+        sheet(out/'joins.jpg', cuts, images)
+    if inspect:
+        sheet(out/'poses.jpg', inspect, images)
     report['errors']=errors
+    return report
+
+
+def check(path, episode, out, extra=(), quiet=(), reference=None):
+    report = inspect_delivery(path, episode, out, extra, quiet, reference)
     (out/'delivery.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
-    return int(bool(errors))
+    return int(bool(report['errors']))
 
 
 if __name__=='__main__':

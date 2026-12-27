@@ -1,10 +1,10 @@
 # What If Thailand · EP001 v1.4 · คิวผลิตปัจจุบัน
 
-**00 ต้น · [Pilot P1-D](production/pilots/hospital_queue/PILOT.md) และ [แผน P2-F–I](docs/P2_NEXT.md)** wit/p1/pilot · f1f395d ตัวเลือก B ใช้ “ถ้าเกิดว่า…” จาก R03 ภาพตรง A 576/576 เฟรม รอเจ้าของเลือกเสียง · ถัดไป 00 + 06 รวมฐานทดสอบกับ wit/p2/ci @ 6244f57 บนสาขาแยก
+**00 ต้น · [Pilot P2-G](production/pilots/hospital_queue/PILOT.md#p2-g) และ [แผน P2](docs/P2_NEXT.md)** `wit/p2/delivery` ต่อจาก P2-F dcf9e8b · เจมส์เลือก B วลี “ถ้าเกิดว่า…” จาก R03 เฉพาะ H02 เก็บ A ไว้เทียบ · ทดสอบ Pilot จำลองในเครื่อง 4/4 · รอ 06 ตรวจโฟลเดอร์ compose A และผล B จริงด้วย review_delivery.py แล้วฟังบนมือถือ ยังไม่อนุมัติ Master
 
 **00 ต้น · [รวม P0](docs/P0_INTEGRATION.md)** wit/integration/p0 ฐาน work a455418 รวม 5 สาขา P0 2056db9 · [แผนกลางรับช่วง P1/P2](docs/P1_P2_HANDOFF.md) · รอรีวิวแยกจากงานเดิม · EP002 DC ตรวจแผน 3,360f และซับ 41 คิวผ่าน รอตรวจเทค VM หลัง G1 · [Pilot คิวถัดไป](production/pilots/hospital_queue/README.md) บอร์ด 576f ทดสอบกล้อง HQ02 72f เท่านั้น
 
-**P2-F · [CI Pilot ออฟไลน์](tools/ci/README.md)** `wit/p2/integration` รวม Pilot 38f2505 (มี f1f395d) กับ CI 6244f57 ที่ b1ea069 · ก่อนแก้ local 5/5 ภาพตรง 14/14 · เพิ่มชุด pilot จำลอง ตรวจเปิด Chrome จริง และสร้าง rig เมื่อเลือกชุดย่อย · local e9a3570 ผ่าน 6/6 (288.9s รวมเวลาชุด, ภาพ 14/14, mutations 3/3, pilot 3/3) · ยังไม่มีผล Actions ของ P2-F · รอเจ้าของฟัง H02 A/B ไม่มีการเปลี่ยนเทคหรือภาพฐาน
+**P2-F · [CI Pilot ออฟไลน์](tools/ci/README.md)** `wit/p2/integration` รวม Pilot 38f2505 (มี f1f395d) กับ CI 6244f57 ที่ b1ea069 · ก่อนแก้ local 5/5 ภาพตรง 14/14 · เพิ่มชุด pilot จำลอง ตรวจเปิด Chrome จริง และสร้าง rig เมื่อเลือกชุดย่อย · local e9a3570 ผ่าน 6/6 (288.9s รวมเวลาชุด, ภาพ 14/14, mutations 3/3, pilot 3/3) · ยังไม่มีผล Actions ของ P2-F · ระหว่าง P2-F ยังไม่มีการเปลี่ยนเทคหรือภาพฐาน
 
 **P2-E · [CI อัตโนมัติ](tools/ci/README.md)** `wit/p2/ci` ฐาน `wit/integration/p0 @ 5ed85bd` · งาน `0520492` · เพิ่ม [p2-ci.yml](.github/workflows/p2-ci.yml) (คง `rig-log.yml`, read-only, ไม่ใช้คีย์ TTS/WAV) + [run_ci.py](tools/ci/run_ci.py) + ภาพฐาน `fp 88b93d476d4b26d8` (14 เฟรม 7 กล้อง × f11/ท้าย) · Local ผ่าน 5/5 (`153s`) · GitHub Actions รันจริง [52039960276](https://github.com/tjiravallop/What-if-Thailand/actions/runs/52039960276) ผ่าน 5/5 (`2m29s`, `fp 88b93d476d4b26d8` ตรงฐาน 14/14, กรณีผิดจับครบ 3/3 + ชุดดีผ่าน, artifact `p2-ci-83921e5...`, `rig-log.yml` ผ่าน, ทดสอบ `workflow_dispatch` ที่ [52040272099](https://github.com/tjiravallop/What-if-Thailand/actions/runs/52040272099)) · รอเพิ่มชุด A–D เมื่อ P1 ผ่านรีวิว
 

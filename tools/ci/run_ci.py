@@ -49,6 +49,7 @@ PILOT_COMMANDS = [
     ('pilot-audio', [*PY, PILOT / 'audio/test_audio.py']),
     ('pilot-voice-vm', [*PY, PILOT / 'audio/test_voice_vm.py']),
     ('pilot-delivery', [*PY, S / 'test_delivery.py']),
+    ('pilot-review', [*PY, PILOT / 'test_review_delivery.py']),
 ]
 
 

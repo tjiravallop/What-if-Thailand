@@ -31,11 +31,14 @@ class DeliveryTest(unittest.TestCase):
 
     def test_cuts_and_picture_change(self):
         src = self.movie('a.mp4', 2)
-        changed = self.movie('b.mp4', 3)
+        changed = self.movie('b.mp4', -1)
         self.assertEqual(check(src, self.episode, self.out, [7], [(2, 4)]), 0)
         self.assertEqual(self.report()['inspect_flash'], [2])
         self.assertTrue((self.out / 'joins.jpg').is_file())
         self.assertEqual(check(changed, self.episode, self.out, [7], reference=src), 1)
+        self.assertEqual(self.report()['reference']['changed_frames'], [2])
+        shifted = self.movie('shifted.mp4', 3)
+        self.assertEqual(check(shifted, self.episode, self.out, [7], reference=src), 1)
         self.assertEqual(self.report()['reference']['changed_frames'], [2, 3])
 
     def test_audio_only(self):
@@ -45,6 +48,7 @@ class DeliveryTest(unittest.TestCase):
                         '-i', 'sine=f=440:d=0.5:r=48000', '-map', '0:v', '-map', '1:a',
                         '-c:v', 'copy', '-c:a', 'aac', edited], check=True)
         self.assertEqual(check(edited, self.episode, self.out, [7], [(2, 4)], src), 1)
+        self.assertEqual(self.report()['quiet'][0]['bad_frames'], [2, 3])
         self.assertEqual(self.report()['errors'], ['audio in [2,4)'])
         self.assertEqual(self.report()['reference'], {'same_format': True, 'changed_frames': []})
 

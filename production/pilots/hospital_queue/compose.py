@@ -63,12 +63,14 @@ def apply_sync(ep, report, dest, config):
     p.save(dest/'episode.json',ep)
     report['preview']='VOICE_REVIEW'
     p.save(dest/'sources.json',report)
-    (dest/'pilot.srt').write_text('\n'.join(captions)+'\n',encoding='utf8')
+    (dest/'pilot-sync.srt').write_text('\n'.join(captions)+'\n',encoding='utf8')
+    shutil.copyfile(dest/'pilot-sync.srt', dest/'pilot.srt')
 
 
 def compose(video, dest, takes, sync=None):
     p.studio.verify(video,576,540)
     ep, report = p.build(dest,preview=True,takes=takes)
+    shutil.copyfile(dest/'pilot.srt', dest/'pilot-plan.srt')
     track = dest/'bed_only.wav'
     name = 'Hospital-noVO.mp4'
     if takes:
