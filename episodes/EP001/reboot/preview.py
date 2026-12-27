@@ -47,7 +47,8 @@ def shot(n,frames):
             a=b=cam(0,2.3,6.3,0,1.25,-4,51)
         if n==7:
             actors=[person('WIN',-.38,1.35,0,'look')]
-            a=b=cam(-.42,1.33,4.12,-.34,1.07,1)
+            actors[0]['scooter']=True
+            a=b=cam(-.38,1.18,4.42,-.38,1.0,1.35)
     elif n in (24,25):
         a=b=cam(0,1.34,2.92,0,1.02,-1,45)
         actors=[person('TON',0,0,180,'run','fear')]
@@ -74,19 +75,28 @@ def shot(n,frames):
     elif n in (11,27,28,29,30,31,32,33):
         name='platform'
         a=b=cam(.05,1.45,4.55,0,1.32)
-        if n in (11,27,28,29):
-            actors=[person('TON',-.35,-1.04,0,'look','shock'),person('WIN',.44,-.2,180),
-                    person('G02',.21,-1.5,0),person('FAH',-.28,.69,180)]
-            if n==11:
-                actors=[person('TON',.13,.12,135,'walk'),person('G01',-.57,-1.35,135),
-                        person('G03',.45,-.68,180)]
+        if n==11:
+            a=cam(6.5,2.1,7.4,0,1.17,-15.7,44)
+            b=cam(5.08,1.37,7.4,0,.94,-1.57,49)
+        elif n in (27,28,29):
+            inside=[person('TON',-.405,-3.38,0,'look','shock'),
+                    person('G02',.405,-3.59,0,'idle','shock')]
+            waiting=[person('WIN',.68,-.35,180),person('FAH',-.69,-.08,180)]
+            actors=inside+waiting
             if n==27:
-                actors=actors[1::2]
+                a=cam(.35,1.51,4.69,0,1.5,-2.22,50)
+                b=cam(.09,1.49,3.99,0,1.36,-2.22,50)
             if n==28:
-                actors=actors[::2]
-                a=b=cam(-.36,1.6,1.54,-.19,1.32,-1)
+                actors=inside
+                a=cam(0,1.45,.06,0,1.31,-3.3,44)
+                b=cam(0,1.45,-.56,0,1.27,-3.3,44)
             if n==29:
-                a=b=cam(.95,2.53,3.43,0,1.13)
+                a=cam(.15,1.83,3.49,0,1.24,-2.42,51)
+                b=cam(.25,1.97,3.98,0,1.15,-1.8,51)
+                for i,actor in enumerate(inside):
+                    x,_,z=actor['at']
+                    actor.update(motion='walk',waypoints=[dict(f=22+5*i,at=[x,0,z]),
+                                                         dict(f=frames-1,at=[x,0,-.98-.25*i])])
         elif n in (30,31):
             actors=[person('ST01',.03,0,315,'look','shock'),person('TON',-.49,-1.4,0),
                     person('WIN',.58,-1.22,315)]
@@ -98,7 +108,7 @@ def shot(n,frames):
                 a=b=cam(.08,1.61,2.17,-.15,1.33)
     elif n in (38,39):
         name='taxi'
-        a=b=cam(-.22,1.16,1.74,-.27,1.06,.05) if n==38 else cam(0,1.03,4.97,0,1.04)
+        a=b=cam(-.22,1.04,1.84,-.22,1.04,.24) if n==38 else cam(0,1.03,6.22,0,1.04)
     elif n in (12,13,14,15,16,19,20,21,22,23,26):
         actors=[person('G01',-.36,-.56,45),person('G02',.46,-1.56,315),
                 person('TON',0,0,0,'look','shock'),person('G03',.5,-.31),
@@ -146,7 +156,8 @@ def shot(n,frames):
     return dict(id=f'Q{n:02}',number=n,location=name,frames=frames,actors=actors,
                 stage=dict(camera=keys,shake=shake,colorPreset='clean_neutral',
                            style=dict(ink='#172435',material='unlit'),
-                           fog=dict(near=4,far=24,color='#ffd29f' if name=='road' else '#93afb7')))
+                           fog=dict(near=11 if n==11 else 4,far=51 if n==11 else 24,
+                                    color='#ffd29f' if name=='road' or n==11 else '#93afb7')))
 
 def worker():
     src=stage.SCRIPT.read_text()
@@ -166,6 +177,31 @@ def load(page):
     # Bind the variants only in this isolated episode page. Never mutate the rig.
     src=(RIG/'f3-scenes.js').read_text()
     for key,patch in [
+        # The scooter and wrists share one local coordinate system. Composite
+        # between torso and forearms to keep fingers in front of both grips.
+        ("const res={yaw,head:yaw+glance", """if(a.scooter){
+    for(const leg of legs){
+      leg.knee[0]=leg.s*33
+      for(const pt of [leg.foot,leg.toe,leg.heel])pt[0]=leg.s*38
+    }
+    for(const arm of arms){
+      arm.elbow[0]=arm.s*44
+      arm.elbow[1]=arm.sh[1]+40
+      arm.hand[0]=arm.s*40
+      arm.hand[1]=-139
+      m.arm[arm.s<0?0:1].fist=true
+    }
+   }
+   const res={yaw,head:yaw+glance"""),
+        ("part('torso',hip,torso)", """part('torso',hip,torso)
+   if(a.scooter)c.drawImage(window.fleet.scooter.image,-62,-183,124,186)"""),
+        ("part('head',face,portrait)", """if(a.scooter){
+     const image=window.fleet.scooter.image
+     for(const x of [0,126]){
+       c.drawImage(image,x,0,55,56,-62+124*x/181,-183,124*55/181,186*56/271)
+     }
+   }
+   part('head',face,portrait)"""),
         ("const is=(...ids)=>ids.includes(id)", """const is=(...ids)=>ids.includes(id)
   const episodeShirt=({26:'#ed751c',W08:'#737986',W16:'#318aca'})[id]||o.shirt"""),
         ("?paper:o.shirt","?paper:episodeShirt"),
@@ -203,7 +239,42 @@ def load(page):
         assert src.count(key)==1, key
         src=src.replace(key,patch)
     page.add_script_tag(content=src)
+    page.add_script_tag(path=str(HERE/'rail.js'))
     page.add_script_tag(path=str(HERE/'sets.js'))
+
+
+# Native RGBA plates. No mirroring (Thai plates and the taxi roof sign).
+VEHICLES = ROOT/'creative/environments/handoff/b01/vehicles_v02'
+FLEET = {
+    'scooter': ROOT/'creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_scooter_red.png',
+    'taxi': 'B02_taxi/props/taxi_green_yellow_altis.png',
+    'red': 'B01_premium_sedan/props/mazda_3.png',
+    'silver': 'B01_premium_sedan/props/honda_civic.png',
+    'blue': 'B01_premium_sedan/props/bmw_3_series.png',
+    'white': 'B03_chinese_ev/props/neta_x.png',
+    'pink': 'B02_taxi/props/taxi_pink_vios.png',
+    'lime': 'B03_chinese_ev/props/deepal_s07.png',
+}
+
+def load_vehicles(page):
+    images = {}
+    for key, name in FLEET.items():
+        path = VEHICLES/name
+        with Image.open(path) as image:
+            alpha = image.getchannel('A')
+            # Use the opaque silhouette to size the car, excluding soft shadow padding.
+            x0, y0, x1, y1 = alpha.point(lambda a: 255 if a>190 else 0).getbbox()
+            images[key] = dict(bounds=[x0,y0,x1,y1],
+                               png=base64.b64encode(path.read_bytes()).decode('ascii'))
+    page.evaluate("""async images => {
+        window.fleet = {}
+        await Promise.all(Object.entries(images).map(async ([key, {png,bounds}]) => {
+            const image = new Image()
+            image.src = 'data:image/png;base64,' + png
+            await image.decode()
+            window.fleet[key] = {image,bounds}
+        }))
+    }""", images)
 
 def render(args):
     args.out.mkdir(exist_ok=True,parents=True)
@@ -215,6 +286,8 @@ def render(args):
                                    executable_path=os.getenv('CHROME') or shutil.which('chromium'))
         page=browser.new_page()
         load(page)
+        if not args.cues or set(args.cues) & {2,3,4,6,7,39}:
+            load_vehicles(page)
         for n in args.cues or range(1,41):
             row=rows[n-1]
             length=int(row['end'])-int(row['start'])

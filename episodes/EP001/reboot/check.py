@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 from preview import CAST, ROOT, shot
+from cuts import LIVE, REELS, spans
 
 script, board, frames = map(Path, sys.argv[1:])
 rows = list(csv.DictReader((script/'EP001-shots.csv').open(encoding='utf-8-sig')))
@@ -26,18 +27,27 @@ for n,row in enumerate(rows,1):
         assert {a['id'] for a in actors if a['bandage']}=={'G01','G02','G03'}
     if n==25:
         assert actors[0]['yaw']==180 and actors[0]['waypoints'][0]['at'][2]<actors[0]['at'][2]
-    if n in (1,2,3,24,25):
+    if n==29:
+        moving=[a for a in actors if 'waypoints' in a]
+        assert {a['id'] for a in moving}=={'TON','G02'}
+        for a in moving:
+            hold,exit_point=a['waypoints']
+            assert hold['f']>=22 and hold['at']==a['at']
+            assert hold['at'][2]<-2.57<exit_point['at'][2]
+    if n in LIVE:
         assert all((frames/f'{cue}-{f:03}.jpg').stat().st_size>0 for f in range(length))
         assert (frames/f'{cue}-{length//2:03}.jpg').read_bytes()==image
         live += length
-assert live==420
+assert live==780
+counts={name:sum(b-a for a,b in spans(rows,name)) for name in REELS}
+assert counts=={'motion':live,'transport':984}
 report = list(csv.DictReader((board/'voice-audit.csv').open(encoding='utf-8-sig')))
 gaps = [r['cue'] for r in report if int(r['guide_samples'])==0]
 assert len(report)==37 and set(gaps)<={'Q03','Q08','Q09','Q18'}
 assert all(0<=int(r['guide_samples'])<=int(r['end_exclusive'])-int(r['start_sample']) for r in report)
 subs = (board/'review.ass').read_text()
 assert subs.count(',Main,,')==67 and subs.count('[ติ๊ด!]')==4
-for name,count in [('G1',3552),('motion',live)]:
+for name,count in {'G1':3552,**counts}.items():
     path=board/f'EP001-Reboot-{name}.mp4'
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',path]))
     v,a=info['streams']

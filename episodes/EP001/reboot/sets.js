@@ -33,24 +33,6 @@ function epSet({T,world,block:B,material,shot,ink}) {
       }
     }
   }
-  function platform() {
-    const asok=n===11
-    B(0,-.09,0,16,.18,14,'#8297a1')
-    for(let i=-6;i<=6;i++)B(i,0,0,.012,.003,14,dark,false)
-    B(0,.01,-1.8,15,.02,.28,gold)
-    B(0,1.45,-3.12,16,3,.2,'#cad8d5')
-    for(let i=-3;i<=3;i++){
-      const x=i*1.44
-      B(x,1.1,-3,1.42,2.2,.1,'#8799a1')
-      B(x,1.43,-2.91,1.19,1.12,.05,dark)
-      panel(x,1.43,-2.87,1.09,1,ink,skyline)
-      B(x,1,-2.85,1.43,.12,.03,teal)
-    }
-    B(0,2.5,-2.9,13,.58,.25,teal)
-    sign(0,2.52,-2.74,3.25,.44,teal,asok?'E4    อโศก    ASOK':'E5    พร้อมพงษ์    PHROM PHONG')
-    B(0,2.23,-2.72,14,.054,.05,'#90d54c')
-    for(const s of [-1,1])B(s*2.44,1.6,-2.12,.43,3.2,.51,'#e9dec6')
-  }
   function train() {
     B(0,-.08,-4,3.3,.16,21,'#667a88')
     B(0,2.52,-4,3.3,.14,21,'#d5dcd2')
@@ -86,29 +68,28 @@ function epSet({T,world,block:B,material,shot,ink}) {
     sign(0,2.15,-3.84,1.55,.26,dark,'→  พร้อมพงษ์    E5',gold)
   }
   if(shot.location==='train') train()
-  if(shot.location==='platform') platform()
-  function taxi(x,z,paint,roof) {
-    const body=(dx,y,dz,w,h,d,c)=>B(x+dx,y,z+dz,w,h,d,c)
-    body(0,.51,0,1.78,.58,3.91,paint)
-    body(0,.84,0,1.79,.11,3.91,roof)
-    body(0,1.14,-.15,1.56,.52,2.26,'#23364a')
-    body(0,1.42,-.15,1.64,.1,2.34,roof)
-    body(0,.47,1.965,1.8,.13,.04,'#425062')
-    body(0,.63,1.976,.74,.2,.03,ink)
-    body(0,.38,2,.49,.13,.02,gold)
-    for(const s of [-1,1]){
-      body(s*.63,.67,1.97,.38,.14,.06,cream)
-      body(s*.79,1.16,-.08,.04,.51,.15,paint)
-      body(s*.93,1.01,.84,.2,.13,.18,paint)
-      for(const d of [-1.24,1.24]){
-        const wheel=new T.Mesh(new T.CylinderGeometry(.31,.31,.23,18),material({color:ink}))
-        wheel.position.set(x+s*.81,.31,z+d);wheel.rotation.z=1.571;world.add(wheel)
-      }
-    }
-    if(paint==='#06765c'){
-      body(0,1.56,.4,.7,.2,.29,cream)
-      sign(x,1.56,z+.552,.69,.18,cream,'TAXI-METER',dark)
-      sign(x-.43,1.04,z+.994,.45,.18,'#a92c40','ว่าง')
+  if(shot.location==='platform') updates.push(railExterior({T,world,B,material,panel,sign,skyline,ink,shot}))
+  // These painted three-quarter views keep a fixed orientation in world space.
+  // The camera passes real depth layers without turning the plates to follow it.
+  function car(id,x,z,height){
+    const {image,bounds:[l,t,r,b]}=window.fleet[id]
+    const unit=height/(b-t), width=(r-l)*unit
+    const map=new T.Texture(image)
+    map.colorSpace=T.SRGBColorSpace
+    map.needsUpdate=true
+    const mesh=new T.Mesh(new T.PlaneGeometry(image.width*unit,image.height*unit),
+      material({map,alphaTest:.44}))
+    mesh.position.set(x+(image.width-l-r)*unit/2,(b-image.height/2)*unit,z)
+    world.add(mesh)
+    // Tuck the contact shadow under the near tyre, not under the PNG margin.
+    for(const [size,opacity] of [[1,.19],[.84,.36]]){
+      const shadow=new T.Mesh(new T.CircleGeometry(1,40),
+        material({color:'#13182a',transparent:true,depthWrite:false,opacity}))
+      shadow.rotation.x=-Math.PI/2
+      shadow.scale.set(width*.51*size,.9*size,1)
+      shadow.position.set(x,.016,z-.06)
+      shadow.renderOrder=-2
+      world.add(shadow)
     }
   }
   function road(){
@@ -116,7 +97,7 @@ function epSet({T,world,block:B,material,shot,ink}) {
     B(0,-.1,-6,22,.2,43,'#4a5160')
     panel(0,7.2,-18,34,17,cream,skyline)
     for(let i=0;i<14;i++)B(0,.004,5-2.3*i,.086,.008,1,cream,false)
-    for(let i=-4;i<=4;i++)B(i*.83,.005,-5,.44,.01,2.4,'#d2c8b8',false)
+    for(let i=-4;i<=4;i++)B(i*.83,.005,-7.25,.44,.01,2.4,'#d2c8b8',false)
     for(const s of [-1,1]){
       B(s*5,.14,-5,2.44,.28,33,'#a6a6a0')
       B(s*3.74,.02,-5,.15,.04,33,gold)
@@ -147,11 +128,19 @@ function epSet({T,world,block:B,material,shot,ink}) {
     B(.02,3.42,-6,.82,1.26,.2,ink)
     sign(.02,3.68,-5.88,.75,.48,ink,busy?'99':'07',busy?'#ff6842':'#54ffab')
     sign(.02,3.17,-5.88,.75,.46,ink,'●',busy?'#ff6842':'#54ffab')
-    taxi(-2.17,-1.06,'#06765c',gold)
-    taxi(2.44,-3.71,'#ad4d49','#d16a50')
-    if(busy)for(let j=0;j<4;j++){
-      taxi(1.03,-.78-j*4.4,j%2?teal:'#e47143',cream)
-      taxi(-1.66,-5.57-j*4.4,'#335985','#537aa3')
+    if(busy){
+      // Offset the two queues to preserve a narrow motorcycle lane at centre.
+      car('blue',-1.61,.25,1.48)
+      car('silver',1.14,-.4,1.49)
+      car('pink',-1.55,-4.04,1.59)
+      car('red',1.63,-5.31,1.48)
+      car('white',-1.43,-8.92,1.68)
+      car('taxi',1.39,-10.16,1.63)
+      car('lime',-1.52,-13.94,1.66)
+      car('blue',1.51,-15.01,1.48)
+    }else{
+      car('taxi',-1.82,-2.61,1.63)
+      car('red',1.72,-4.43,1.48)
     }
   }
   if(shot.location==='road') road()
@@ -207,20 +196,53 @@ function epSet({T,world,block:B,material,shot,ink}) {
   }
   if(['home','office'].includes(shot.location))inside(shot.location==='home')
   if(shot.location==='taxi'){
-    B(0,-.06,0,20,.12,20,'#304357')
-    panel(0,2,-4,10,5,ink,skyline)
-    taxi(0,-2.05,'#06765c',gold)
+    B(0,-.06,0,20,.12,20,'#384259')
+    panel(0,2.91,-6,14,7,ink,skyline)
+    for(let i=-7;i<=7;i++)
+      B(i*.62,.107,-2.34,.61,.214,.38,i%2?'#b74845':'#fff1cf')
+    B(0,.09,-3.57,15,.18,2.08,'#827983')
+    B(0,.004,1.1,12,.008,.066,gold,false)
+    for(const s of [-1,1]){
+      B(s*1.96,1.35,-3.7,.085,2.7,.085,dark)
+      B(s*1.96,2.68,-3.7,.31,.23,.31,cream)
+      B(s*1.96,2.84,-3.7,.37,.07,.37,dark)
+    }
+    if(n===39) car('taxi',0,0,1.63)
     if(n===38){
-      B(-.35,1.15,.1,1.54,.94,.1,'#1a3141')
-      B(-.32,.79,.18,1.58,.25,.1,gold)
-      // Right hand with wrapped knuckles, in silhouette against the belt line.
-      panel(-.22,1.12,.25,.79,.77,'#1a3141',(g,W,H)=>{
-        g.fillStyle=gold;g.fillRect(0,790,W,240)
+      // Matching passenger door insert. The opaque glass masks the passenger.
+      panel(-.22,1.04,.24,1.02,1.34,ink,(g,W,H)=>{
+        const gradient=(top,bottom,...colors)=>{
+          const ramp=g.createLinearGradient(0,top,0,bottom)
+          colors.forEach((c,i)=>ramp.addColorStop(i/(colors.length-1),c))
+          return ramp
+        }
+        const fill=(d,c)=>{g.fillStyle=c;g.fill(new Path2D(d))}
+        g.fillStyle=gradient(0,690,'#768597','#243953','#101d33')
+        g.fillRect(0,0,W,H)
+        fill('M0 358L129 358V215H280V460H384V305H593V516H1024V755H0Z','#131e32aa')
+        fill('M0 0H412L0 571ZM501 0H565L0 731V652Z','#ffd59721')
+        fill('M0 0H68L183 783H0Z',ink)
+        fill('M0 733L1024 673V1346H0Z',gradient(700,917,'#ffec74','#ffbc09','#cc730d'))
+        fill('M0 920L1024 847V1346H0Z',gradient(887,H,'#13834f','#006844','#063f37'))
+        fill('M0 720L1024 661V698L0 758Z','#0e1b2a')
+        fill('M0 751L1024 691V700L0 760Z','#cee5ee')
+        fill('M0 785L1024 721V731L0 802Z','#ffefa6')
+        fill('M0 924L1024 850V860L0 934Z','#055034')
+        fill('M90 0L194 713L211 1346H204L182 713L64 0Z','#112634')
+        g.save();g.translate(335,982);g.rotate(-.073)
+        g.fillStyle='#073a35';g.beginPath();g.ellipse(0,8,102,46,0,0,7);g.fill()
+        g.beginPath();g.roundRect(-132,-25,260,51,22)
+        g.fillStyle=gradient(-24,26,'#b3e7da','#13845d','#003b31')
+        g.fill();g.lineWidth=5;g.strokeStyle=ink;g.stroke();g.restore()
+        // Extend the arm out of frame and cast a short shadow on the top trim.
+        g.translate(110,17);g.scale(.94,.864)
+        g.shadowColor='#09111d77';g.shadowOffsetY=14;g.shadowBlur=9
         const draw=(path,fill)=>{
           const p=new Path2D(path)
           g.lineWidth=13;g.strokeStyle='#101b29';g.fillStyle=fill;g.fill(p);g.stroke(p)
         }
         draw('M1024 208L596 522Q377 540 287 635L179 764Q155 817 214 813L298 772L287 868Q306 922 363 893Q385 931 446 896Q484 927 525 884Q588 890 605 852L744 741L1024 603Z','#cf8a63')
+        g.shadowColor='transparent'
         draw('M307 629Q454 534 605 501L747 740L610 848Q498 742 245 722Z','#eadbc0')
         draw('M287 689L564 525L625 552L379 759Z','#fff2dc')
         draw('M358 615Q530 625 681 785L624 841Q560 735 261 702Z','#f6ebd6')

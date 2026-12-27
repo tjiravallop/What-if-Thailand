@@ -1,4 +1,5 @@
 """Assemble review media from rendered stills, motion frames and an offline speech stem."""
+from cuts import LIVE, REELS, spans
 import csv,sys,subprocess as sp
 from pathlib import Path
 import numpy as np
@@ -6,7 +7,7 @@ from scipy.io import wavfile
 from scipy.signal import butter,sosfilt
 script,folder,motion=map(lambda x:Path(x).resolve(),sys.argv[1:])
 shots=list(csv.DictReader((script/'EP001-shots.csv').open(encoding='utf-8-sig')))
-live={'Q01','Q02','Q03','Q24','Q25'}
+live={f'Q{n:02}' for n in LIVE}
 def clock(seconds):
     val=round(seconds*100)
     return f'0:{val//6000:02}:{val//100%60:02}.{val%100:02}'
@@ -79,10 +80,17 @@ for t in [2.7,58,60.2,79,101.89,146.48]:
     effect(t,.078,.028,(210,2780))
 for t in np.arange(85,92.4,.295):
     effect(t,.129,.047,(82,390))
-for t in [94.7,102.7,139.58]:
+for t in [94.7,139.58]:
     effect(t,.46,.03,(1510,4310))
 for t in [106.27,106.75]:
     effect(t,.31,.048,(2440,2590))
+# Train approaching E4 and pneumatic opening over Q29 local frames 4–22.
+effect(35,4,.017,(60,241))
+for t in [35.45,35.92,36.49,37.18,38.04]:
+    effect(t,.12,.026,(96,438))
+effect(37.98,.84,.009,(1255,1323))
+effect((2472+4)/24,18/24,.025,(690,3310))
+effect((2472+22)/24,.12,.045,(78,360))
 mix=vo.astype(float)/32768+fx
 wavfile.write(folder/'scratch.wav',rate,(mix*(30200/max(1,np.abs(mix).max()))).astype('int16'))
 dest='EP001-Reboot-G1.mp4'
@@ -98,11 +106,16 @@ with sp.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-framerate','24','-
     proc.stdin.close()
     if proc.wait():raise RuntimeError('review encode failed')
 
-# Two complete motion sections. 240 + 180 frames at 24 fps.
-sp.run(['ffmpeg','-v','error','-y','-i',dest,'-filter_complex',
-        '[0:v]trim=end_frame=240,setpts=PTS-STARTPTS[v0];[0:a]atrim=end=10,asetpts=PTS-STARTPTS[a0];'
-        '[0:v]trim=start_frame=2040:end_frame=2220,setpts=PTS-STARTPTS[v1];'
-        '[0:a]atrim=start=85:end=92.5,asetpts=PTS-STARTPTS[a1];'
-        '[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]',
-        '-map','[v]','-map','[a]','-c:v','libx264','-threads','4','-crf','16','-preset','veryfast',
-        '-c:a','aac','-b:a','144k','-movflags','+faststart','EP001-Reboot-motion.mp4'],cwd=folder,check=True)
+# Keep both audio and video cuts on the original 24 fps boundaries.
+for name in REELS:
+    sections=spans(shots,name)
+    filters=[]
+    pairs=[]
+    for i,(start,end) in enumerate(sections):
+        filters.append(f'[0:v]trim=start_frame={start}:end_frame={end},setpts=PTS-STARTPTS[v{i}]')
+        filters.append(f'[0:a]atrim=start_sample={start*2000}:end_sample={end*2000},asetpts=PTS-STARTPTS[a{i}]')
+        pairs.append(f'[v{i}][a{i}]')
+    filters.append(''.join(pairs)+f'concat=n={len(pairs)}:v=1:a=1[v][a]')
+    sp.run(['ffmpeg','-v','error','-y','-i',dest,'-filter_complex',';'.join(filters),
+            '-map','[v]','-map','[a]','-c:v','libx264','-threads','4','-crf','16','-preset','veryfast',
+            '-c:a','aac','-b:a','144k','-movflags','+faststart',f'EP001-Reboot-{name}.mp4'],cwd=folder,check=True)
