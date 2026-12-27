@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+BANK = ROOT/'creative/stage_library/bangkok'
 RIG = ROOT/'creative/pose_rig/output'
 sys.path.insert(0, str(ROOT/'.agents/skills/wit-production/scripts'))
 import stage_25d as stage
@@ -239,42 +240,24 @@ def load(page):
         assert src.count(key)==1, key
         src=src.replace(key,patch)
     page.add_script_tag(content=src)
-    page.add_script_tag(path=str(HERE/'rail.js'))
-    page.add_script_tag(path=str(HERE/'sets.js'))
+    page.add_script_tag(path=str(BANK/'skies.js'))
+    page.add_script_tag(path=str(BANK/'rail.js'))
+    page.add_script_tag(path=str(BANK/'sets.js'))
 
-
-# Native RGBA plates. No mirroring (Thai plates and the taxi roof sign).
-VEHICLES = ROOT/'creative/environments/handoff/b01/vehicles_v02'
-FLEET = {
-    'scooter': ROOT/'creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_scooter_red.png',
-    'taxi': 'B02_taxi/props/taxi_green_yellow_altis.png',
-    'red': 'B01_premium_sedan/props/mazda_3.png',
-    'silver': 'B01_premium_sedan/props/honda_civic.png',
-    'blue': 'B01_premium_sedan/props/bmw_3_series.png',
-    'white': 'B03_chinese_ev/props/neta_x.png',
-    'pink': 'B02_taxi/props/taxi_pink_vios.png',
-    'lime': 'B03_chinese_ev/props/deepal_s07.png',
-}
 
 def load_vehicles(page):
-    images = {}
-    for key, name in FLEET.items():
-        path = VEHICLES/name
-        with Image.open(path) as image:
-            alpha = image.getchannel('A')
-            # Use the opaque silhouette to size the car, excluding soft shadow padding.
-            x0, y0, x1, y1 = alpha.point(lambda a: 255 if a>190 else 0).getbbox()
-            images[key] = dict(bounds=[x0,y0,x1,y1],
-                               png=base64.b64encode(path.read_bytes()).decode('ascii'))
-    page.evaluate("""async images => {
-        window.fleet = {}
-        await Promise.all(Object.entries(images).map(async ([key, {png,bounds}]) => {
-            const image = new Image()
-            image.src = 'data:image/png;base64,' + png
-            await image.decode()
-            window.fleet[key] = {image,bounds}
-        }))
-    }""", images)
+    page.add_script_tag(path=str(BANK/'cars.js'))
+    scooter=ROOT/'creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_scooter_red.png'
+    page.evaluate("""async png=>{
+        window.fleet={}
+        for(const id of ['taxi','red','blue','silver','pink','white','lime'])
+            window.fleet[id]=drawCar(id,'front')
+        window.fleet.hero=drawCar('taxi')
+        const image=new Image()
+        image.src='data:image/png;base64,'+png
+        await image.decode()
+        window.fleet.scooter={image}
+    }""",base64.b64encode(scooter.read_bytes()).decode('ascii'))
 
 def render(args):
     args.out.mkdir(exist_ok=True,parents=True)

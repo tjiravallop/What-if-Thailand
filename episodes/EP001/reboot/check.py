@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from PIL import Image, ImageChops, ImageStat
 from preview import CAST, ROOT, shot
 from cuts import LIVE, REELS, spans
 
@@ -38,6 +39,13 @@ for n,row in enumerate(rows,1):
         assert all((frames/f'{cue}-{f:03}.jpg').stat().st_size>0 for f in range(length))
         assert (frames/f'{cue}-{length//2:03}.jpg').read_bytes()==image
         live += length
+# Q25 has a locked lens. Both outer windows must move independently of TON.
+with Image.open(frames/'Q25-000.jpg') as first, Image.open(frames/'Q25-032.jpg') as later:
+    w,h=first.size
+    delta=ImageChops.difference(first,later)
+    for x in [0,w-w//8]:
+        window=delta.crop((x,h*34//100,x+w//8,h*54//100))
+        assert sum(ImageStat.Stat(window).mean)>3, 'frozen window'
 assert live==780
 counts={name:sum(b-a for a,b in spans(rows,name)) for name in REELS}
 assert counts=={'motion':live,'transport':984}

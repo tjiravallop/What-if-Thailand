@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangkok • คลังฉากและรถ</title>
+<style>body{color:#fff1d5;background:#122538;font:17px sans-serif;max-width:860px;margin:3vh auto;padding:0 16px}h2{font-size:24px}canvas{width:100%;border-radius:12px}label{display:inline-block;margin:8px 10px 0 0}select{display:block;background:#214159;color:#fff;border:1px solid #689198;border-radius:7px;font:inherit;padding:8px}small{color:#77dace;letter-spacing:2px}</style>
+<small>WHAT IF THAILAND　 /　 BANGKOK</small><h2>ลองมุมรถและแสงของฉาก</h2>
+<canvas width="1080" height="850"></canvas>
+<label>รถ<select id="model"></select></label>
+<label>มุมกล้อง<select id="view"><option value="front">หน้าตรง</option><option value="quarter">หน้าเฉียง</option></select></label>
+<label>ท้องฟ้า<select id="sky"></select></label>
+<script src="cars.js"></script><script src="skies.js"></script>
+<script>
+const [model,view,sky]=document.querySelectorAll('select')
+function options(el,labels){
+  for(const [id,name] of Object.entries(labels))el.add(new Option(name,id))
+}
+options(model,{taxi:'เขียวเหลือง',pink:'ชมพู',red:'แดง',silver:'เงิน',blue:'น้ำเงิน',white:'ขาว',lime:'เขียว'})
+options(sky,{morning:'เช้าวันแรก',haze:'อโศกวันที่ 7',office:'ออฟฟิศ',rail:'ทางยกระดับ',station:'สถานี',home:'บ้าน',dusk:'พลบค่ำ'})
+const g=document.querySelector('canvas').getContext('2d')
+function paint(){
+  citySky(g,1080,740,sky.value)
+  g.fillStyle='#414657';g.fillRect(0,620,1080,230)
+  g.fillStyle='#ffbf45';g.fillRect(0,791,1080,9)
+  g.fillStyle='#1e283a';g.beginPath();g.ellipse(540,721,393,49,0,0,7);g.fill()
+  g.drawImage(drawCar(model.value,view.value).image,120,195,840,560)
+}
+document.addEventListener('change',paint);paint()
+</script></html>

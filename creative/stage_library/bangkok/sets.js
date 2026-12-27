@@ -20,20 +20,60 @@ function epSet({T,world,block:B,material,shot,ink}) {
       g.textAlign='center';g.textBaseline='middle';g.fillText(text,W/2,H*.54,W*.92)
     },angle)
   }
-  function skyline(g,W,H) {
-    const sky=g.createLinearGradient(0,0,0,H)
-    for(const [p,c] of [[0,'#7787a9'],[.47,'#f89e71'],[.68,'#ffcf84'],[1,'#a65656']])sky.addColorStop(p,c)
-    g.fillStyle=sky;g.fillRect(0,0,W,H)
-    g.fillStyle='#fff6bc';g.beginPath();g.arc(W*.61,H*.55,H*.16,0,7);g.fill()
-    for(let i=0;i<24;i++){
-      const y=(.38+.36*Math.abs(Math.sin(i*4.9)))*H
-      g.fillStyle=i%2?'#364a61':'#485977';g.fillRect(i*44,y,49,H)
-      for(let j=0;j<9;j++) {
-        g.fillStyle=(j+i)%3?'#ffcc7e':'#748595';g.fillRect(i*44+6,y+6+j*15,29,5)
-      }
-    }
+  const skyKey=shot.skyKey||({road:n<=4?'haze':'morning',platform:'station',train:'rail',
+    taxi:'dusk',office:'office',home:n===5?'haze':'home'})[shot.location]
+  const skyline=(g,w,h)=>citySky(g,w,h,skyKey)
+  if(shot.location==='road'){
+    const cv=document.createElement('canvas')
+    cv.width=720;cv.height=1280
+    citySky(cv.getContext('2d'),720,1280,skyKey)
+    world.background=new T.CanvasTexture(cv)
+    world.background.colorSpace=T.SRGBColorSpace
+    world.fog.color.set(n<=4?'#deae98':'#bde1f4')
+    window.addEventListener('pagehide',()=>world.background.dispose(),{once:true})
   }
   function train() {
+    // One continuous strip per side. Distances follow the same world Z axis.
+    function windows(s){
+      const cv=document.createElement('canvas')
+      cv.width=3072;cv.height=180
+      const g=cv.getContext('2d'),atlas=new T.CanvasTexture(cv),maps=[]
+      const sky=g.createLinearGradient(0,0,0,180)
+      sky.addColorStop(0,'#8383ad');sky.addColorStop(.42,'#ff9e70');sky.addColorStop(1,'#ffe194')
+      updates.push(f=>{
+        const time=({1:0,24:85,25:89.5}[n]||0)+f/24
+        g.fillStyle=sky;g.fillRect(0,0,3072,180)
+        g.fillStyle='#fff4b9'
+        if(s===1){g.beginPath();g.arc(2070,65,32,0,7);g.fill()}
+        function repeat(width,speed,fn){
+          const shift=time*speed*s
+          const start=Math.floor(-shift/width)
+          for(let i=start;i<=start+3072/width+1;i++)fn(i*width+shift,i)
+        }
+        repeat(306,4,x=>{g.fillStyle='#ffe7bc88';g.fillRect(x,34,124,3)})
+        for(const [size,speed,base,color] of [[57,31,81,'#856780'],[91,126,121,'#394868']]){
+          repeat(size,speed,(x,i)=>{
+            const y=base+Math.sin(i*13.42+s)*39
+            g.fillStyle=color;g.fillRect(x,y,size-2,180)
+            g.fillStyle='#ffcd82'
+            for(let j=0;j<6;j++)g.fillRect(x+7,y+8+j*13,size*.55,4)
+          })
+        }
+        g.fillStyle='#25354c';g.fillRect(0,158,3072,8)
+        repeat(870,680,x=>{g.fillRect(x,0,17,180);g.fillRect(x-8,38,34,17)})
+        for(const texture of maps)texture.needsUpdate=true
+      })
+      return (mesh,j)=>{
+        const map=atlas.clone()
+        map.colorSpace=T.SRGBColorSpace
+        map.repeat.x=1.82/16.8
+        map.offset.x=((s>0?7-j:j)+.067)/8
+        mesh.material.map.dispose()
+        mesh.material.map=map;maps.push(map)
+
+      }
+    }
+
     B(0,-.08,-4,3.3,.16,21,'#667a88')
     B(0,2.52,-4,3.3,.14,21,'#d5dcd2')
     B(0,1.25,-12.7,3.2,2.5,.2,'#bdcbc9')
@@ -46,10 +86,11 @@ function epSet({T,world,block:B,material,shot,ink}) {
       B(s*.73,2.41,-4,.27,.09,20,'#ffffe9')
       B(s*.52,2.24,-4,.042,.042,20,'#536979')
       B(s*.81,.003,-4,.065,.005,20,'#f9b853',false)
+      const glassView=windows(s)
       for(let j=0;j<8;j++){
         let z=3-2.1*j
         B(s*1.46,1.37,z,.08,1.05,1.94,dark)
-        panel(s*1.412,1.37,z,1.82,.91,teal,skyline,-s*Math.PI/2)
+        glassView(panel(s*1.412,1.37,z,1.82,.91,teal,skyline,-s*Math.PI/2),j)
         sign(s*1.41,2.13,z,1.88,.23,teal,j%2?'E4  ●  อโศก    →    E5  ●  พร้อมพงษ์':'รถไฟฟ้า   •   สายสุขุมวิท',cream,-s*Math.PI/2)
         B(s*1.29,.48,z,.53,.17,2.08,'#27648b')
         B(s*1.39,.77,z,.12,.5,2.08,'#538aba')
@@ -69,7 +110,7 @@ function epSet({T,world,block:B,material,shot,ink}) {
   }
   if(shot.location==='train') train()
   if(shot.location==='platform') updates.push(railExterior({T,world,B,material,panel,sign,skyline,ink,shot}))
-  // These painted three-quarter views keep a fixed orientation in world space.
+  // These painted front and three-quarter views keep a fixed orientation in world space.
   // The camera passes real depth layers without turning the plates to follow it.
   function car(id,x,z,height){
     const {image,bounds:[l,t,r,b]}=window.fleet[id]
@@ -95,7 +136,7 @@ function epSet({T,world,block:B,material,shot,ink}) {
   function road(){
     const busy=n===6||n===7
     B(0,-.1,-6,22,.2,43,'#4a5160')
-    panel(0,7.2,-18,34,17,cream,skyline)
+    panel(0,1.6,-18,34,6,cream,skyline)
     for(let i=0;i<14;i++)B(0,.004,5-2.3*i,.086,.008,1,cream,false)
     for(let i=-4;i<=4;i++)B(i*.83,.005,-7.25,.44,.01,2.4,'#d2c8b8',false)
     for(const s of [-1,1]){
@@ -207,7 +248,7 @@ function epSet({T,world,block:B,material,shot,ink}) {
       B(s*1.96,2.68,-3.7,.31,.23,.31,cream)
       B(s*1.96,2.84,-3.7,.37,.07,.37,dark)
     }
-    if(n===39) car('taxi',0,0,1.63)
+    if(n===39) car('hero',0,0,1.63)
     if(n===38){
       // Matching passenger door insert. The opaque glass masks the passenger.
       panel(-.22,1.04,.24,1.02,1.34,ink,(g,W,H)=>{
