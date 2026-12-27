@@ -15,7 +15,7 @@
 
 ## 2. คิวผลิตตอน (EP001 2.5D Reboot · EP002 · EP003 · Pilot)
 
-- **EP001 (รีบูต 2.5D ใหม่ทั้งหมด):** ไม่ต่อยอดภาพจาก EP001 2D เดิม — ดึงเฉพาะเสียง/Signature B/Casting และคลัง P9 + `T14–T48` ที่ใช้ซ้ำได้จาก [ASSET_INDEX.md](ASSET_INDEX.md) เริ่มวางแผนใหม่บน Stage 2.5D + `wit-reel-direction`
+- **[EP001 Reboot 2.5D • G1 รอรีวิว](episodes/EP001/reboot/README.md)** (`wit/ep001/reboot-25d` จาก `work @ 29d9f00`) บอร์ดใหม่ 40 คิว 148 วิ ทดสอบโมชั่น Q01–03 และ Q24–25 รวม 420f บน Stage 2.5D + P9 เสียงไกด์ 33/37 คิว ขาด Q03/08/09/18 · รอเจ้าของดูฮุก ระยะวิ่ง และตัวละคร Q32 ก่อนทำท่าสัมผัส ฝูงชนและเสียงจริง
 - **Pilot P1 คิวถัดไป ([PILOT.md](production/pilots/hospital_queue/PILOT.md)):** P1-D เจ้าของเลือกเสียง B ภาพตรง A 576/576f · **ค้าง:** P1-A/B (ภาพ 6 ช็อต + คลิปเงียบ 540p) รอรีวิวเจ้าของ, P1-C ขาด VO จริง 7 คิว และ SFX 4 รายการ (`waiting_room`, `ticket_printer`, `chair_slide`, `warm_pad`) รอตรวจสิทธิ์
 - **EP002 R03 (`wit/ep002/r03-g5-motion` @ `569fb40`, แยกอยู่นอกสาขานี้):** R03 G1 ผ่านแล้ว · **ค้าง:** R03 G2 (39 ช็อต 140 วิ) รอรีวิว/ล็อกเวลาหลังฟังเสียงจริง, คลิป `EP002_R03` บน Drive รอตรวจ QA และสิทธิ์ SFX ก่อนรวมเข้า `work`
 - **S01 & EP003 Story:** [S01 Director’s Cut V2](episodes/S01-story/directors-cut-v2/README.md) (EP001–003, 120 คิว) และ [EP003 G1 R04/R05](episodes/EP003/r04/README.md) (40 คิว, 149 วิ) รอเจ้าของรีวิว G1 และทดสอบเวลาเสียงจริง
