@@ -76,7 +76,7 @@ def card(index):
 pages=[]
 for i,title in enumerate(chapters):
     pages.append(f"""<section><header><div><small>WHAT IF THAILAND　/　EP 001　　+　　2.5D</small>
-    <h1>{title}</h1></div><b>G1　/　รอรีวิว　　 {i+1:02}　—　05</b></header>
+    <h1>{title}</h1></div><b>G1　/　ผ่านภาพ · รอเรื่อง เสียง บท　　 {i+1:02}　—　05</b></header>
     <div class="grid">{''.join(card(j) for j in range(i*8,i*8+8))}</div>
     <footer><span>ภาพทดสอบกลางคิว　•　ข้อความใต้บทเป็นแนวกำกับขั้นถัดไป</span>
     <span>เหตุการณ์สมมติ　　 24 FPS　 /　 02:28</span></footer></section>""")
