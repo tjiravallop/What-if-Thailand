@@ -322,6 +322,7 @@ async ({shot, series, width}) => {
       const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1])
       const common={actor:actor.id,layer:'hero',sil:false,cx:centre[0],cy:centre[1]}
       const head={...common,x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}
+      globalThis.inspectStage?.({f,head,pose,x,z,right,scale,ground:(anchor-Y)*metresPerPx})
       return {texture,anchorPx:[X,anchor],metresPerPx,view,heads:[head],
         poses:[{...common,angles:angles(pose.m)}],contacts}
     }

@@ -8,6 +8,8 @@ parser=argparse.ArgumentParser()
 parser.add_argument('out',type=Path)
 parser.add_argument('frames',nargs='*',type=int)
 parser.add_argument('--width',type=int,choices=[540,1080],default=540)
+parser.add_argument('--audit',action='store_true')
+parser.add_argument('--all-f3',action='store_true')
 args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 with (here.parent/'board.csv').open() as file:
@@ -24,7 +26,11 @@ with sync_playwright() as pw:
         page.add_script_tag(url=url)
     page.evaluate('async data=>{window.cast=data; await F3Wardrobe.ready}',cast)
     page.add_script_tag(path=str(here/'visual.js'))
-    for f in args.frames or [0,44,71,144,179,187,188,209,239,240,299,300,344,383,384,430,483,503,504,530,531,549,570,575]:
+    if args.audit:
+        page.add_script_tag(path=str(here/'checks.js'))
+        print(page.evaluate("auditF3()"),flush=True)
+    frames = [*range(72),*range(144,576)] if args.all_f3 else args.frames
+    for f in frames or [0,44,71,144,179,187,188,209,239,240,299,300,344,383,384,430,483,503,504,530,531,549,570,575]:
         shot,data=page.evaluate('f=>[paint(f),canvas.toDataURL()]',f)
         (args.out/f'{shot}-{f:03}.png').write_bytes(base64.b64decode(data.split(',')[1]))
     browser.close()
