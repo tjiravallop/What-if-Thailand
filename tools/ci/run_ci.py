@@ -1,4 +1,4 @@
-"""P2-E CI · ตรวจ P0 แบบออฟไลน์ ล็อกซับ/นักพากย์ เทียบ hash เฟรม Stage และพิสูจน์ด้วยกรณีผิด
+"""P2-F CI · ตรวจ P0 และ Pilot ออฟไลน์ ล็อกซับ/นักพากย์ เทียบเฟรม Stage และพิสูจน์ด้วยกรณีผิด
 
 ใช้ได้ทั้งในเครื่องและ GitHub Actions ไม่เรียก TTS ไม่ใช้คีย์ ไม่อ่าน WAV ส่วนตัว ไม่แก้ไฟล์ใน repo
 ยกเว้นเมื่อสั่ง --write-baseline ด้วยมือ (ห้ามใน CI)
@@ -29,12 +29,13 @@ PILOT = ROOT / 'production/pilots/hospital_queue'
 DEMO = ROOT / 'creative/stage_motion_demo'
 BASELINE = Path(__file__).resolve().parent / 'baseline.json'
 FPS = 24
-STEPS = ('env', 'p0', 'locks', 'frames', 'mutations')
+STEPS = ('env', 'p0', 'locks', 'frames', 'mutations', 'pilot')
 sys.path.insert(0, str(S))
 
 PY = [sys.executable, '-B']
+RIG_BUILD = ['node', 'creative/pose_rig/build.mjs']
 P0_COMMANDS = [
-    ('rig-build', ['node', 'creative/pose_rig/build.mjs']),
+    ('rig-build', RIG_BUILD),
     ('p0-integration', [*PY, 'tools/test_p0_integration.py']),
     ('narrative-v2-mock', [*PY, 'production/audio/narrative_v2/offline_mock.py']),
     ('tts', [*PY, f'{S}/test_tts.py']),
@@ -43,6 +44,11 @@ P0_COMMANDS = [
     ('stage-motion-pixels', [*PY, f'{S}/test_stage_motion.py', '--pixels']),
     ('camera-world-motion', ['node', '--test', f'{S}/test_camera_motion.cjs', f'{S}/test_world_motion.cjs']),
     ('reel-direction', [*PY, '.agents/skills/wit-reel-direction/scripts/test_skill.py']),
+]
+PILOT_COMMANDS = [
+    ('pilot-audio', [*PY, PILOT / 'audio/test_audio.py']),
+    ('pilot-voice-vm', [*PY, PILOT / 'audio/test_voice_vm.py']),
+    ('pilot-delivery', [*PY, S / 'test_delivery.py']),
 ]
 
 
@@ -82,9 +88,10 @@ def chrome_path():
 
 def first_line(argv):
     try:
-        out = subprocess.run(argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout
+        out = subprocess.run(argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             check=True, timeout=10).stdout
         return out.strip().splitlines()[0] if out.strip() else ''
-    except OSError as exc:
+    except (OSError, subprocess.SubprocessError) as exc:
         return f'missing ({exc.__class__.__name__})'
 
 
@@ -110,6 +117,22 @@ def environment():
     env['fingerprint'] = sha256(json.dumps(
         [env['chromium'], pkgs['playwright'], env['stage_flags'], env['three_sha'], env['machine']]).encode())[:16]
     return env
+
+
+def check_env(env):
+    from playwright.sync_api import sync_playwright, Error
+    chrome = env['chromium_path']
+    version = env['chromium']
+    require(version and not version.startswith('missing'), f'Chrome --version failed: {chrome} ({version})')
+    # A working --version alone does not prove that the selected binary can launch.
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=chrome, timeout=15000,
+                                         args=['--disable-gpu', *env['stage_flags']])
+            browser.close()
+    except Error as exc:
+        raise CheckFailed(f'Chrome launch failed: {chrome}: {str(exc)[:500]}') from exc
+    return f"{env['runner']} · {version} · Python {env['python']} · {env['node']} · fp {env['fingerprint']}"
 
 
 # ---------------------------------------------------------------- locks
@@ -333,16 +356,16 @@ def check_mutations(baseline, out_dir):
 
 # ---------------------------------------------------------------- p0
 
-def check_p0(out_dir, env_vars):
+def check_commands(suite, commands, out_dir, env_vars):
     rows, failed = [], []
-    for i, (name, argv) in enumerate(P0_COMMANDS, 1):
+    for i, (name, argv) in enumerate(commands, 1):
         code, secs, _ = run(argv, log=out_dir / 'logs' / f'{i:02}-{name}.log', env=env_vars)
         rows.append(dict(name=name, code=code, seconds=secs, cmd=' '.join(str(a) for a in argv)))
         if code:
             failed.append(name)
-    (out_dir / 'p0.json').write_text(json.dumps(rows, indent=1), encoding='utf8')
-    require(not failed, f'คำสั่ง P0 ล้ม: {failed} (ดู logs/)')
-    return f'{len(rows)}/{len(rows)} คำสั่งใน P0_INTEGRATION.md ผ่าน'
+    (out_dir / f'{suite}.json').write_text(json.dumps(rows, indent=1), encoding='utf8')
+    require(not failed, f'คำสั่ง {suite} ล้ม: {failed} (ดู logs/)')
+    return f'{len(rows)}/{len(rows)} คำสั่ง {suite} ผ่าน'
 
 
 # ---------------------------------------------------------------- baseline
@@ -384,22 +407,29 @@ def main():
         write_baseline(args.note, out_dir)
         return 0
     steps = [s.strip() for s in args.only.split(',') if s.strip()]
-    require(set(steps) <= set(STEPS), f'--only ต้องเป็น {STEPS}')
+    require(steps and set(steps) <= set(STEPS), f'--only ต้องเป็น {STEPS}')
     baseline = json.loads(BASELINE.read_text(encoding='utf8'))
     env = environment()
     (out_dir / 'env.json').write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding='utf8')
     child_env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
-    jobs = dict(env=lambda: f"{env['runner']} · {env['chromium']} · Python {env['python']} · {env['node']} · fp {env['fingerprint']}",
-                p0=lambda: check_p0(out_dir, child_env),
+    jobs = dict(env=lambda: check_env(env),
+                p0=lambda: check_commands('p0', P0_COMMANDS, out_dir, child_env),
+                pilot=lambda: check_commands('pilot', PILOT_COMMANDS, out_dir, child_env),
                 locks=lambda: check_locks(baseline, out_dir),
                 frames=lambda: check_frames(baseline, env, out_dir),
                 mutations=lambda: check_mutations(baseline, out_dir))
     report = []
+    # P0 already builds the rig first. Partial runs need that same prerequisite once.
+    rig_step = None if 'p0' in steps else next(
+        (s for s in ('locks', 'frames', 'mutations') if s in steps), None)
     for step in STEPS:
         if step not in steps:
             continue
         t0 = time.monotonic()
         try:
+            if step == rig_step:
+                code, _, _ = run(RIG_BUILD, log=out_dir / 'logs/01-rig-build.log', env=child_env)
+                require(code == 0, 'rig-build failed (ดู logs/01-rig-build.log)')
             report.append(dict(step=step, ok=True, detail=jobs[step]()))
         except CheckFailed as exc:
             report.append(dict(step=step, ok=False, detail=str(exc)))
@@ -407,10 +437,12 @@ def main():
             report.append(dict(step=step, ok=False, detail=f'{exc.__class__.__name__}: {exc}'))
         report[-1]['seconds'] = round(time.monotonic() - t0, 1)
         print(f"[{'PASS' if report[-1]['ok'] else 'FAIL'}] {step} ({report[-1]['seconds']}s) {report[-1]['detail']}", flush=True)
+        if not report[-1]['ok'] and step == 'env':
+            break
     ok = all(r['ok'] for r in report)
     summary = dict(ok=ok, git_sha=env['git_sha'], runner=env['runner'], fingerprint=env['fingerprint'], steps=report)
     (out_dir / 'report.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf8')
-    md = [f"## P2-E CI · {'ผ่าน' if ok else 'ไม่ผ่าน'} · `{env['git_sha'][:7]}` · {env['runner']}", '',
+    md = [f"## P2-F CI · {'ผ่าน' if ok else 'ไม่ผ่าน'} · `{env['git_sha'][:7]}` · {env['runner']}", '',
           '| ชุด | ผล | เวลา | รายละเอียด |', '|---|---|---|---|']
     md += [f"| {r['step']} | {'✅' if r['ok'] else '❌'} | {r['seconds']}s | {r['detail'].replace(chr(10), '<br>')} |" for r in report]
     (out_dir / 'report.md').write_text('\n'.join(md) + '\n', encoding='utf8')
