@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP001-S010 — BTS Sardine Hero Gag (Custom HTML Prototype)</title>
+<style>
+@font-face {
+  font-family: 'WitThai';
+  src: url('/creative/phase_05/f3_v3/art/Thai.ttf') format('truetype');
+  font-weight: 100 900;
+}
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c1822; }
+#stage { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('stage');
+const ctx = cv.getContext('2d');
+
+window.SHOT_READY = (async () => {
+  await document.fonts.ready;
+  await document.fonts.load("900 58px 'WitThai'");
+  return true;
+})();
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const smoothstep = t => { const c = clamp(t, 0, 1); return c * c * (3 - 2 * c); };
+
+function rrect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+
+window.renderFrame = function(frameIdx, totalFrames) {
+  const W = 1080, H = 1920;
+  const u = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 0;
+  const squeeze = smoothstep(Math.sin(u * Math.PI * 2.5) * 0.5 + 0.5);
+
+  // Graphic comedy background
+  const bg = ctx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.48, 1080);
+  bg.addColorStop(0, '#234a5c');
+  bg.addColorStop(0.55, '#122634');
+  bg.addColorStop(1, '#081119');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Comic speed rays
+  ctx.save();
+  ctx.translate(W * 0.5, H * 0.47);
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2 + u * 0.35;
+    ctx.strokeStyle = i % 2 === 0 ? 'rgba(78, 226, 212, 0.26)' : 'rgba(255, 190, 79, 0.18)';
+    ctx.lineWidth = i % 3 === 0 ? 6 : 2.5;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * 300, Math.sin(a) * 300);
+    ctx.lineTo(Math.cos(a) * 1160, Math.sin(a) * 1160);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Top retro Thai canned-fish label header
+  rrect(150, 290, 780, 150, 26);
+  ctx.fillStyle = '#4ee2d4'; ctx.fill();
+  rrect(138, 278, 780, 150, 26);
+  ctx.fillStyle = '#b92b27'; ctx.fill();
+  ctx.strokeStyle = '#ffbe4f'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff5dc';
+  ctx.font = "900 54px 'WitThai', sans-serif";
+  ctx.fillText('ปลากระป๋องสายสุขุมวิท', 528, 336);
+  ctx.fillStyle = '#ffd166';
+  ctx.font = "700 30px 'WitThai', sans-serif";
+  ctx.fillText('บรรจุแน่นพิเศษ · อโศก → พร้อมพงษ์ (17:45)', 528, 392);
+
+  // Giant metallic sardine can morphing like a BTS carriage
+  const tinW = 900 - squeeze * 70;
+  const tinH = 560 + squeeze * 28;
+  const tinX = (W - tinW) / 2;
+  const tinY = 560 - squeeze * 12;
+
+  // Cyan offset shadow
+  rrect(tinX + 20, tinY + 22, tinW, tinH, 74);
+  ctx.fillStyle = '#4ee2d4'; ctx.fill();
+
+  // Can exterior
+  rrect(tinX, tinY, tinW, tinH, 74);
+  const metal = ctx.createLinearGradient(tinX, tinY, tinX, tinY + tinH);
+  metal.addColorStop(0, '#f5dea9');
+  metal.addColorStop(0.5, '#d19242');
+  metal.addColorStop(1, '#8d4822');
+  ctx.fillStyle = metal; ctx.fill();
+  ctx.strokeStyle = '#141522'; ctx.lineWidth = 10; ctx.stroke();
+
+  // Rolled lid curl on right
+  ctx.fillStyle = '#e7c384';
+  ctx.beginPath();
+  ctx.ellipse(tinX + tinW - 14, tinY + tinH * 0.5, 42, tinH * 0.42, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+
+  // Inner dark train-tin compartment
+  rrect(tinX + 36, tinY + 36, tinW - 96, tinH - 72, 48);
+  ctx.fillStyle = '#152734'; ctx.fill(); ctx.stroke();
+
+  // Packed commuters (Ton in teal #155a5c right in the middle!)
+  const colors = ['#302f35', '#f2a214', '#c54b24', '#be6092', '#155a5c', '#146867', '#5e95cf', '#176a5b', '#293e83'];
+  const n = colors.length;
+  const ix = tinX + 56, iw = tinW - 136, step = iw / n;
+  for (let i = 0; i < n; i++) {
+    const isTon = i === 4;
+    const cx = ix + step * (i + 0.5);
+    const bob = Math.sin(u * Math.PI * 6 + i * 0.8) * (isTon ? 14 : 8);
+    const cy = tinY + tinH * 0.55 + bob;
+    const rw = step * (isTon ? 0.48 : 0.43);
+
+    // Body capsule
+    ctx.fillStyle = colors[i];
+    ctx.beginPath(); ctx.ellipse(cx, cy, rw, 150, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#141522'; ctx.lineWidth = isTon ? 7 : 5; ctx.stroke();
+
+    // Head
+    ctx.fillStyle = '#ffa74c';
+    ctx.beginPath(); ctx.arc(cx, cy - 122, isTon ? 40 : 33, 0, Math.PI * 2); ctx.fill();
+    ctx.stroke();
+
+    // Hair
+    ctx.fillStyle = '#161624';
+    ctx.beginPath(); ctx.arc(cx, cy - 130, isTon ? 40 : 33, Math.PI, Math.PI * 2); ctx.fill();
+
+    // Ton deadpan eyes + squished cheeks
+    if (isTon) {
+      ctx.fillStyle = '#141522';
+      ctx.fillRect(cx - 18, cy - 124, 12, 4);
+      ctx.fillRect(cx + 6, cy - 124, 12, 4);
+      ctx.beginPath(); ctx.arc(cx, cy - 106, 8, Math.PI, Math.PI * 2); ctx.stroke();
+      // Highlight arrow above Ton
+      ctx.fillStyle = '#ffbe4f';
+      ctx.font = "800 30px 'WitThai', sans-serif";
+      ctx.fillText('ต้น ↓', cx, tinY + 18);
+    }
+  }
+
+  // Comic punchline bubble when Ton speaks (second half of shot)
+  if (u > 0.35) {
+    const pop = smoothstep((u - 0.35) / 0.12);
+    ctx.save();
+    ctx.translate(W * 0.5, 1270);
+    ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop);
+    rrect(-410, -78, 820, 156, 30);
+    ctx.fillStyle = '#4ee2d4'; ctx.fill();
+    rrect(-420, -88, 820, 156, 30);
+    ctx.fillStyle = '#fff7e2'; ctx.fill();
+    ctx.strokeStyle = '#141522'; ctx.lineWidth = 8; ctx.stroke();
+    ctx.fillStyle = '#141522';
+    ctx.font = "900 48px 'WitThai', sans-serif";
+    ctx.fillText('“ปลายังมีที่ว่างกว่ากูเลย!”', -10, -10);
+    ctx.restore();
+  }
+
+  return true;
+};
+</script>
+</body>
+</html>

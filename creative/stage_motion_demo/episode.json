@@ -1,0 +1,249 @@
+{
+  "series": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "font": "Noto Sans Thai",
+    "burnSubs": true
+  },
+  "shots": [
+    {
+      "id": "tracking",
+      "mode": "stage_25d",
+      "frames": 48,
+      "stage": {
+        "preset": "corridor_v1",
+        "colorPreset": "clean_neutral",
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 5.6,
+          "far": 28,
+          "color": "#9ac1c5"
+        },
+        "camera": {
+          "preset": "tracking",
+          "target": "visitor",
+          "framing": "full",
+          "yaw": 27,
+          "shake": "gait"
+        }
+      },
+      "actors": [
+        {
+          "id": "visitor",
+          "pair": "01/01A",
+          "rig": "p9",
+          "at": [
+            -0.25,
+            0,
+            -10
+          ],
+          "yaw": 0,
+          "height": 1.75,
+          "face": "worry",
+          "motion": "run",
+          "waypoints": [
+            {
+              "f": 47,
+              "at": [
+                -0.25,
+                0,
+                -5.65
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dolly",
+      "mode": "stage_25d",
+      "frames": 48,
+      "stage": {
+        "preset": "corridor_v1",
+        "colorPreset": "clean_neutral",
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 5.6,
+          "far": 28,
+          "color": "#9ac1c5"
+        },
+        "camera": {
+          "preset": "dolly",
+          "target": "visitor",
+          "framing": "full",
+          "yaw": -25,
+          "from": 1.1,
+          "to": 0.84
+        }
+      },
+      "actors": [
+        {
+          "id": "visitor",
+          "pair": "01/01A",
+          "rig": "p9",
+          "at": [
+            -0.25,
+            0,
+            -5.65
+          ],
+          "yaw": 0,
+          "height": 1.75,
+          "face": "worry",
+          "motion": "walk",
+          "faceTarget": "staff",
+          "waypoints": [
+            {
+              "f": 36,
+              "at": [
+                -0.25,
+                0,
+                -4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "staff",
+          "pair": "19/19A",
+          "rig": "p9",
+          "at": [
+            0.22,
+            0,
+            -2.3
+          ],
+          "yaw": 180,
+          "height": 1.64,
+          "face": "worry",
+          "motion": "idle",
+          "faceTarget": "visitor"
+        }
+      ]
+    },
+    {
+      "id": "ots",
+      "mode": "stage_25d",
+      "frames": 40,
+      "stage": {
+        "preset": "corridor_v1",
+        "colorPreset": "clean_neutral",
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 5.6,
+          "far": 28,
+          "color": "#9ac1c5"
+        },
+        "camera": {
+          "preset": "ots",
+          "target": "visitor",
+          "shoulder": "staff",
+          "side": "right",
+          "framing": "medium"
+        }
+      },
+      "actors": [
+        {
+          "id": "visitor",
+          "pair": "01/01A",
+          "rig": "p9",
+          "at": [
+            -0.25,
+            0,
+            -4
+          ],
+          "yaw": 0,
+          "height": 1.75,
+          "face": "worry",
+          "motion": "idle",
+          "faceTarget": "staff"
+        },
+        {
+          "id": "staff",
+          "pair": "19/19A",
+          "rig": "p9",
+          "at": [
+            0.22,
+            0,
+            -2.3
+          ],
+          "yaw": 180,
+          "height": 1.64,
+          "face": "worry",
+          "motion": "idle",
+          "faceTarget": "visitor"
+        }
+      ],
+      "captions": [
+        [
+          3,
+          36,
+          "ทางนี้ครับ"
+        ]
+      ]
+    },
+    {
+      "id": "closeup",
+      "mode": "stage_25d",
+      "frames": 36,
+      "stage": {
+        "preset": "corridor_v1",
+        "colorPreset": "clean_neutral",
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 5.6,
+          "far": 28,
+          "color": "#9ac1c5"
+        },
+        "camera": {
+          "preset": "closeup",
+          "target": "staff",
+          "yaw": 195
+        }
+      },
+      "actors": [
+        {
+          "id": "visitor",
+          "pair": "01/01A",
+          "rig": "p9",
+          "at": [
+            -0.25,
+            0,
+            -4
+          ],
+          "yaw": 0,
+          "height": 1.75,
+          "face": "worry",
+          "motion": "idle",
+          "faceTarget": "staff"
+        },
+        {
+          "id": "staff",
+          "pair": "19/19A",
+          "rig": "p9",
+          "at": [
+            0.22,
+            0,
+            -2.3
+          ],
+          "yaw": 180,
+          "height": 1.64,
+          "face": "worry",
+          "motion": "idle",
+          "faceTarget": "visitor"
+        }
+      ]
+    }
+  ]
+}

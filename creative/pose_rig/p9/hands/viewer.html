@@ -1,0 +1,101 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · ท่ามือ R6.1</title>
+<style>
+*{box-sizing:border-box}body{background:#102b30;color:#fff6e4;font:16px system-ui,sans-serif;max-width:950px;margin:auto;padding:18px}
+header,.controls,.footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header,.footer{justify-content:space-between}
+h1{font-size:22px;margin:4px 0}small{color:#98dac8}button,select,input{border:0;border-radius:7px;color:inherit;background:#23484a;font:inherit;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true],#save{background:#ffce76;color:#102b30;font-weight:700}button:focus-visible,select:focus-visible{outline:3px solid #9af5da}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}nav button{padding:6px 2px}
+nav canvas{display:block;margin:0 auto 3px;max-width:75px;width:88%}#stage{display:block;width:100%;border-radius:10px;background:#faf3e2}
+.controls{margin:16px 0}#color{height:40px;width:49px;padding:3px}#who{flex:1}
+.footer{border-top:1px solid #355458;padding-top:14px}#link{margin-right:auto}button:disabled{opacity:.45;cursor:default}
+@media(max-width:620px){body{padding:10px;font-size:14px}nav{grid-template-columns:repeat(4,1fr);gap:5px}nav canvas{width:48px}h1{font-size:19px}#who{flex-basis:100%}button{padding:7px 10px}}
+#views{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px auto}#views button{padding:6px 0}
+#handle{margin-bottom:10px;border:1px solid #658780}
+[hidden]{display:none!important}
+#status{font-size:14px;color:#a6d0c8;margin:4px auto}
+@media(max-width:530px){nav{margin:9px auto}#views{gap:3px;font-size:13px}.controls{margin:9px 0;gap:4px}}
+</style>
+<header><h1>F3 &nbsp; / &nbsp; ท่ามือ</h1><small>P9 &nbsp; R6.1 &nbsp; · &nbsp; รอรีวิว</small></header>
+<nav aria-label="เลือกท่ามือ"></nav>
+<div id="views" aria-label="องศา"></div>
+<button id="handle" hidden>ลองสอดด้าม</button>
+<canvas id="stage" width="1540" height="810"></canvas>
+<p id="status"></p><div class="controls">
+<select id="who" aria-label="ตัวละคร"><option>01A · สาวออฟฟิศ</option><option>02A · ชายวัยทำงาน</option><option>03A · ผู้สูงอายุ</option><option>04A · เด็กนักเรียน</option></select>
+<button id="left">มือซ้าย</button><button id="right">มือขวา</button>
+<button id="link">เกี่ยวก้อยคู่</button>
+</div>
+<div class="footer"><label for="color">สีไฟล์มือ</label><input type="color" id="color"><small id="note">ภาพตัวละครใช้สีผิวประจำตัว</small>
+<button id="svg">SVG</button><button id="save">PNG โปร่งใส</button></div>
+<!--LIBS-->
+<script>
+const $=id=>document.getElementById(id),lib=F3Hands,rig=bodyStudy(false,{frontShoulders:true,handLibrary:lib})
+const pairs=['01/01A','02/02A','03/03A','04/04A'],tones=['#ffb461','#fca04b','#edaf6c','#fca04b']
+let pose='horns',side='left',pairMode=false,view=0,handle=false
+const angles=lib.views.map(v=>{
+ const button=document.createElement('button')
+ button.textContent=v+'°'
+ button.onclick=()=>{view=v;refresh()}
+ $('views').append(button)
+ return button
+})
+$('handle').onclick=()=>{handle=!handle;refresh()}
+const icons=lib.poses.map(name=>{
+ const btn=document.createElement('button'),icon=document.createElement('canvas')
+ icon.width=icon.height=160;lib.draw(icon.getContext('2d'),name,{x:80,y:146,width:35})
+ btn.append(icon,lib.names[name]);btn.id=name
+ btn.onclick=()=>{pose=name;pairMode=false;refresh()}
+ document.querySelector('nav').append(btn);return btn
+})
+function demo(g,i,name,hand,x,y,k,yaw=0,rod=false){
+ const a={pair:pairs[i],motion:'idle',angle:yaw,gestures:{[hand]:name},handle:rod}
+ g.save();g.translate(x,y-k*rig.pose(a).neck[1]);g.scale(k,k)
+ rig.draw(g,a);g.restore()
+}
+function refresh(){
+ const i=$('who').selectedIndex,c=$('stage'),g=c.getContext('2d'),skin=$('color').value
+ const rod=pose==='grip'&&handle
+ $('handle').hidden=pose!=='grip'
+ $('handle').setAttribute('aria-pressed',rod)
+ $('handle').textContent=rod?'ถอดด้ามออก':'ลองสอดด้าม'
+ for(let j=0;j<angles.length;j++)angles[j].setAttribute('aria-pressed',view===lib.views[j])
+ for(const id of ['who','left','right'])$(id).disabled=pairMode
+ const far=(side==='left'?1:-1)*Math.sin(view*Math.PI/180)>.25
+ $('status').textContent=pairMode?'แสดงมือคู่ที่ '+view+'° · สีที่เลือกใช้กับมือแรก':far?'มือที่เลือกอยู่ไกลกล้อง ลำตัวอาจบังบางส่วน':'มุม '+view+'°  ·  ซ้ายและขวานับจากตัวละคร'
+ for(const b of icons)b.setAttribute('aria-pressed',b.id===pose)
+ for(const key of ['left','right'])$(key).setAttribute('aria-pressed',side===key)
+ $('link').setAttribute('aria-pressed',pairMode)
+ g.fillStyle='#f9f2df';g.fillRect(0,0,c.width,c.height)
+ if(pairMode){
+  lib.draw(g,'linked',{x:770,y:688,width:245,skin,view})
+ }else{
+  g.fillStyle='#efe6d3';g.fillRect(770,0,770,810)
+  const shift=(side==='left'?1:-1)*Math.cos(view*Math.PI/180)+Math.sin(view*Math.PI/180)*.58
+  demo(g,i,pose,side,385-66*shift,326,i===3?6.1:5.5,view,rod)
+  lib.draw(g,pose,{side,skin,view,handle:rod,x:1155,y:['fist','grip'].includes(pose)?540:pose==='pinky'?578:pose==='horns'?616:688,width:rod?155:165})
+ }
+ g.fillStyle='#133637';g.font='bold 34px system-ui';g.textAlign='center'
+ if(pairMode)g.fillText('เกี่ยวก้อยคู่',770,78)
+ else g.fillText(lib.names[pose]+'   /   '+(side==='left'?'มือซ้าย':'มือขวา'),1155,764)
+}
+function setActor(){$('color').value=tones[$('who').selectedIndex];refresh()}
+$('who').onchange=setActor
+$('color').oninput=refresh
+for(const key of ['left','right'])$(key).onclick=()=>{side=key;pairMode=false;refresh()}
+$('link').onclick=()=>{pose='pinky';pairMode=!pairMode;refresh()}
+function cutout(name,opts){
+ const canvas=document.createElement('canvas'),linked=name==='linked'
+ canvas.width=linked?1472:1152;canvas.height=linked?832:1200
+ lib.draw(canvas.getContext('2d'),name,{...opts,x:canvas.width/2,y:linked?720:1088,width:272})
+ return canvas
+}
+function download(format){
+ const a=document.createElement('a'),name=pairMode?'linked':pose,opts={side,skin:$('color').value,view,handle:pose==='grip'&&handle}
+ a.download='F3-'+name+(pairMode?'':'-'+side)+'-'+view+(opts.handle?'-handle':'')+'.'+format
+ a.href=format==='png'?cutout(name,opts).toDataURL():'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(lib.svg(name,opts))
+ a.click()
+}
+$('save').onclick=()=>download('png');$('svg').onclick=()=>download('svg')
+F3Wardrobe.ready.then(setActor)
+</script></html>

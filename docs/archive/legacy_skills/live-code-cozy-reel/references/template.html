@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live-Code Cozy Reel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #090807;
+      color: #d6cec4;
+      font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root {
+      width: 1080px;
+      height: 1920px;
+      display: flex;
+      flex-direction: column;
+      background: #090807;
+    }
+    /* Zone 1: Top Timer Bar (~4%) */
+    .topbar {
+      height: 76px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #070606;
+      border-bottom: 1px solid #1b1714;
+      font-size: 21px;
+      letter-spacing: 0.04em;
+      color: #c7bdb1;
+    }
+    .dot-amber {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e5a54b;
+      box-shadow: 0 0 8px rgba(229, 165, 75, 0.7);
+    }
+
+    /* Zone 2: Main Pixel/Shader Viewport (~62%) */
+    .viewport-wrap {
+      position: relative;
+      width: 1080px;
+      height: 1190px;
+      background: #0c0a08;
+      overflow: hidden;
+    }
+    #scene-canvas {
+      width: 1080px;
+      height: 1190px;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .viewport-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 52%, rgba(6,5,4,0.68) 100%),
+        linear-gradient(to bottom, rgba(7,6,6,0.28) 0%, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 78%, rgba(7,6,6,0.92) 100%);
+    }
+    .hud-overlay {
+      position: absolute;
+      left: 26px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 20px;
+      color: #bfb5a8;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    .hud-handle {
+      color: #e6ddd2;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .hud-metrics {
+      display: flex;
+      gap: 34px;
+      color: #8f857a;
+    }
+    .hud-metrics strong {
+      color: #dfd6ca;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+
+    /* Zone 3: Editor Status Bar (~3.5%) */
+    .statusbar {
+      height: 68px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0f0d0b;
+      border-top: 1px solid #241e1a;
+      border-bottom: 1px solid #1e1916;
+      font-size: 21px;
+      color: #d6cec4;
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #9e9488;
+    }
+    .dot-green {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #77c485;
+      box-shadow: 0 0 8px rgba(119, 196, 133, 0.6);
+    }
+
+    /* Zone 4: Auto-Scrolling Real Source Code Pane (~30.5%) */
+    .code-pane {
+      position: relative;
+      flex: 1;
+      background: #0b0a09;
+      overflow: hidden;
+      padding: 16px 26px;
+    }
+    .code-fade-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: linear-gradient(to bottom, #0b0a09 0%, rgba(11,10,9,0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .code-fade-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(to top, #0b0a09 0%, rgba(11,10,9,0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    #code-track {
+      will-change: transform;
+      font-size: 19px;
+      line-height: 1.62;
+      white-space: pre;
+    }
+    .code-line {
+      display: flex;
+      gap: 24px;
+    }
+    .ln {
+      width: 44px;
+      text-align: right;
+      color: #4f4841;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .tok-comment { color: #677d66; }
+    .tok-kw { color: #d89b66; }
+    .tok-num { color: #c7b278; }
+    .tok-str { color: #9ab88f; }
+    .tok-fn { color: #e2d5c1; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="live-code-cozy-reel" data-duration="20" data-width="1080" data-height="1920" data-fps="30">
+    <div class="topbar">
+      <span class="dot-amber"></span>
+      <span id="timer-text">t 00.00s</span>
+    </div>
+
+    <div class="viewport-wrap">
+      <canvas id="scene-canvas" width="1080" height="1190"></canvas>
+      <div class="viewport-vignette"></div>
+      <div class="hud-overlay">
+        <div class="hud-handle" id="hud-handle"></div>
+        <div class="hud-metrics">
+          <span><span id="m1-label">lights</span><strong id="m1-val">0</strong></span>
+          <span><span id="m2-label">glow</span><strong id="m2-val">0.00</strong></span>
+          <span><span id="m3-label">flakes</span><strong id="m3-val">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <div id="status-file">scene.js</div>
+      <div class="status-right">
+        <span class="dot-green"></span>
+        <span>running · 30 fps</span>
+      </div>
+    </div>
+
+    <div class="code-pane">
+      <div class="code-fade-top"></div>
+      <div id="code-track"></div>
+      <div class="code-fade-bottom"></div>
+    </div>
+  </div>
+
+  <!-- Real Scene Code: executed AND displayed in the scrolling code pane -->
+  <script id="scene-code">
+    // Cozy Live-Code Scene (replace with topic-specific procedural scene)
+    const CONFIG = {
+      duration: 20.0,
+      fps: 30,
+      gridW: 108,
+      gridH: 120,
+      filename: "cozy_night.js",
+      handle: "",
+      labels: ["lights", "glow", "sparks"],
+    };
+
+    // Deterministic hash for repeatable stars, sparks, and flicker
+    function hash2(x, y) {
+      const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+      return s - Math.floor(s);
+    }
+
+    function clamp(v, lo, hi) {
+      return v < lo ? lo : v > hi ? hi : v;
+    }
+
+    function renderPixelScene(buf, W, H, t) {
+      // Dynamic light sources: moonlight (cool) + lantern/fire (warm flicker)
+      const flicker = 0.86 + 0.08 * Math.sin(t * 7.3) + 0.06 * Math.sin(t * 15.1);
+      const moonX = 76, moonY = 22;
+      const fireX = 54 + Math.sin(t * 0.9) * 3, fireY = 82;
+
+      let activeLights = 0;
+      let sparks = 0;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          let r = 0.05, g = 0.05, b = 0.09;
+
+          // Sky gradient & moon
+          if (y < 72) {
+            const sky = y / 72;
+            r = 0.04 + 0.05 * sky;
+            g = 0.06 + 0.07 * sky;
+            b = 0.14 + 0.12 * sky;
+            const dm = Math.hypot(x - moonX, y - moonY);
+            if (dm < 5.2) { r = 0.96; g = 0.96; b = 0.88; }
+            else {
+              const halo = Math.exp(-dm * 0.14) * 0.35;
+              r += halo * 0.6; g += halo * 0.72; b += halo;
+            }
+            // Twinkling stars
+            const h = hash2(x, y);
+            if (h > 0.986 && dm > 8) {
+              const tw = 0.55 + 0.45 * Math.sin(t * 3.5 + h * 90);
+              r += tw * 0.7; g += tw * 0.75; b += tw * 0.9;
+              activeLights++;
+            }
+          } else {
+            // Water / floor reflection
+            const wave = Math.sin(y * 0.65 - t * 3.2 + x * 0.15) * 0.5 + 0.5;
+            r = 0.04 + 0.03 * wave;
+            g = 0.05 + 0.04 * wave;
+            b = 0.10 + 0.06 * wave;
+          }
+
+          // Warm focal lantern glow with inverse-square falloff
+          const df = Math.hypot(x - fireX, (y - fireY) * 1.15);
+          const falloff = (flicker * 18.0) / (df * df + 12.0);
+          r += falloff * 1.05;
+          g += falloff * 0.58;
+          b += falloff * 0.18;
+
+          // Floating warm embers / fireflies
+          const sy = (y + Math.floor(t * 9)) % H;
+          const sh = hash2(x, sy);
+          if (sh > 0.993 && y > 18 && y < 98) {
+            r += 0.95; g += 0.72; b += 0.25;
+            sparks++;
+          }
+
+          const idx = (y * W + x) * 4;
+          buf[idx]     = clamp(Math.floor(r * 255), 0, 255);
+          buf[idx + 1] = clamp(Math.floor(g * 255), 0, 255);
+          buf[idx + 2] = clamp(Math.floor(b * 255), 0, 255);
+          buf[idx + 3] = 255;
+        }
+      }
+
+      return {
+        m1: String(activeLights),
+        m2: flicker.toFixed(2),
+        m3: String(sparks),
+      };
+    }
+  </script>
+
+  <!-- Engine Harness: Pixel Upscaler + Bloom + Code Scroller + HyperFrames hf-seek -->
+  <script>
+    (function () {
+      const canvas = document.getElementById("scene-canvas");
+      const ctx = canvas.getContext("2d");
+      const off = document.createElement("canvas");
+      off.width = CONFIG.gridW;
+      off.height = CONFIG.gridH;
+      const offCtx = off.getContext("2d");
+      const imgData = offCtx.createImageData(CONFIG.gridW, CONFIG.gridH);
+
+      // Populate UI metadata
+      document.getElementById("status-file").textContent = CONFIG.filename;
+      const handleBadge = document.getElementById("hud-handle");
+      handleBadge.textContent = CONFIG.handle;
+      handleBadge.hidden = !CONFIG.handle;
+      document.getElementById("m1-label").textContent = CONFIG.labels[0];
+      document.getElementById("m2-label").textContent = CONFIG.labels[1];
+      document.getElementById("m3-label").textContent = CONFIG.labels[2];
+
+      // Build syntax-highlighted scrolling code track from #scene-code
+      function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function highlightLine(raw) {
+        const escaped = escapeHtml(raw);
+        if (/^\s*\/\//.test(raw)) {
+          return `<span class="tok-comment">${escaped}</span>`;
+        }
+        return escaped
+          .replace(/(".*?"|'.*?')/g, '<span class="tok-str">$1</span>')
+          .replace(/\b(const|let|var|function|return|if|else|for|while|new)\b/g, '<span class="tok-kw">$1</span>')
+          .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+      }
+
+      const sceneScriptEl = document.getElementById("scene-code");
+      const rawSource = sceneScriptEl && sceneScriptEl.textContent.trim()
+        ? sceneScriptEl.textContent.trim()
+        : [
+            `// ${CONFIG.filename} — live deterministic pixel shader`,
+            `const CONFIG = ${JSON.stringify(CONFIG, null, 2)};`,
+            "",
+            hash2.toString(),
+            "",
+            clamp.toString(),
+            "",
+            renderPixelScene.toString(),
+          ].join("\n");
+      const rawLines = rawSource.split("\n");
+      const codeTrack = document.getElementById("code-track");
+      codeTrack.innerHTML = rawLines
+        .map((line, i) => `<div class="code-line"><span class="ln">${i + 1}</span><span>${highlightLine(line)}</span></div>`)
+        .join("");
+
+      const lineHeightPx = 30.8;
+      const totalScrollPx = Math.max(0, rawLines.length * lineHeightPx - 480);
+
+      function renderAt(t) {
+        const clampedT = Math.max(0, Math.min(CONFIG.duration, t));
+        const metrics = renderPixelScene(imgData.data, CONFIG.gridW, CONFIG.gridH, clampedT);
+        offCtx.putImageData(imgData, 0, 0);
+
+        // Crisp nearest-neighbor base pass
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.filter = "none";
+        ctx.globalCompositeOperation = "source-over";
+        ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+
+        // Subtle warm bloom pass for cozy CRT/glow feel
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.globalCompositeOperation = "screen";
+        ctx.globalAlpha = 0.28;
+        ctx.filter = "blur(14px)";
+        ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+
+        // Update timer + HUD
+        document.getElementById("timer-text").textContent = `t ${clampedT.toFixed(2).padStart(5, "0")}s`;
+        document.getElementById("m1-val").textContent = metrics.m1;
+        document.getElementById("m2-val").textContent = metrics.m2;
+        document.getElementById("m3-val").textContent = metrics.m3;
+
+        // Smooth deterministic code scroll
+        const progress = clampedT / Math.max(0.01, CONFIG.duration);
+        const scrollY = progress * totalScrollPx;
+        codeTrack.style.transform = `translateY(-${scrollY.toFixed(2)}px)`;
+      }
+
+      // Register HyperFrames timeline & seek hook
+      const rootEl = document.getElementById("root");
+      const compId = rootEl.getAttribute("data-composition-id") || "live-code-cozy-reel";
+      let currentT = 0;
+      const timelineApi = {
+        seek: (t) => { currentT = typeof t === "number" ? t : 0; renderAt(currentT); return timelineApi; },
+        time: (t) => { if (typeof t === "number") { currentT = t; renderAt(currentT); return timelineApi; } return currentT; },
+        progress: (p) => { if (typeof p === "number") { currentT = p * CONFIG.duration; renderAt(currentT); return timelineApi; } return currentT / CONFIG.duration; },
+        pause: () => timelineApi,
+        play: () => timelineApi,
+        paused: () => true,
+        duration: () => CONFIG.duration,
+        totalDuration: () => CONFIG.duration,
+      };
+      window.__timelines = window.__timelines || {};
+      window.__timelines[compId] = timelineApi;
+      window.addEventListener("hf-seek", (e) => {
+        const t = e && e.detail && typeof e.detail.time === "number" ? e.detail.time : 0;
+        currentT = t;
+        renderAt(t);
+      });
+
+      // Initial preview frame
+      renderAt(0);
+    })();
+  </script>
+</body>
+</html>

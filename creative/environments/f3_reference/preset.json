@@ -1,0 +1,41 @@
+{
+  "name": "TRUE F3 / EP001 (Phase B R2)",
+  "palette": {
+    "ink": "#141724",
+    "navy": "#15243C",
+    "shade": "#275067",
+    "teal": "#13746F",
+    "rim": "#7DF4DA",
+    "amber": "#FFAE4A",
+    "paper": "#FFE4B1",
+    "signal": "#F15635"
+  },
+  "style": "TRUE F3 Signal Puppet, angular planar silhouettes, precise dark navy ink, two hard cel shadow planes, readable value groups, clean flat color",
+  "lighting": "muted teal fill, warm amber illumination from upper left, cool right fill shadow",
+  "positive": "TRUE F3 Signal Puppet, angular planar silhouettes, precise dark navy ink, two hard cel shadow planes, muted teal fill, warm amber illumination from upper left, readable value groups, clean flat color",
+  "negative": "text, Thai glyphs, letters, digits, captions, logos, watermarks, brands, people, grain, paper noise, baked LUT, blur, bloom, soft painterly edges, photorealism, glossy 3D, fisheye, warped verticals, duplicate objects, clipped edges, checkerboard, cast shadow baked into cutout",
+  "layers": {
+    "SKY": "wide continuous sky only, no skyline, landscape-clean horizon",
+    "FAR": "Thai everyday architecture, static architecture and floor only, blank apertures, blank sign faces, no props or moving objects, portrait-safe composition",
+    "MID": "isolated fixed structure, blank sign faces, transparent surroundings",
+    "NEAR": "isolated edge occluder, open centre, transparent background, portrait-safe composition",
+    "PROPS": "one intact isolated object, neutral matte for extraction, no ground plane, no background, no architecture",
+    "FX": "isolated static light shape, no background or grade"
+  },
+  "negative_by_category": {
+    "SKY": "buildings, skyline, towers, trees, wires, clouds clutter, sun disc icon, birds, vehicles, people",
+    "FAR": "people, crowds, pedestrians, vehicles, cars, motorcycles, motorbikes, scooters, riders, helmets, furniture, loose props, floating key, brass key, decorative icon, clutter, open shop merchandise",
+    "MID": "people, vehicles, background wall, sky, floor plane, floating key, clutter, duplicate posts",
+    "NEAR": "rolling shutter, metal shutter door, padlock, closed wall blocking centre, full-frame facade, people, vehicles, floating key, clutter",
+    "PROPS": "building, house, architecture, facade, room, interior, wall, floor, street, road, pavement, skyline, background scenery, people, hands, floating key, brass key, sun icon, duplicate objects, clutter",
+    "FX": "architecture, buildings, people, vehicles, solid opaque background, floating key, text"
+  },
+  "negative_by_asset": {
+    "F3_SOI": "floating key, brass key, hanging key, padlock, motorcycle, car, people, vendors, trash bins, stools",
+    "F3_HOME": "hanging key, floating key, brass key, framed poster, furniture, chairs, shoes, people, motorcycle",
+    "F3_BTS": "motorcycle, motorbike, scooter, rider, helmet, motorcycle taxi, parked bikes, cars, vehicles, people, crowd, passengers, benches, vendors",
+    "F3_SEDAN": "building, house, office facade, glass building, street, road, pavement, background, taxi, taxi roof sign, roof light, sun icon, emblem, license text, people, driver",
+    "F3_RACK": "chair, stool, bench, table, seat, backrest, shoes, footwear, slippers, sandals, sneakers, boxes, clutter, floating key, brass key, floor, wall, background",
+    "F3_SOI_NEAR": "rolling shutter, shutter door, corrugated metal door, padlock, lock, closed wall, opaque background, awning covering centre, people, vehicles"
+  }
+}

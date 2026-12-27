@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1920" viewBox="0 0 1600 1920">
+  <!-- Subtle red brake-light pulse glow & cool headlight accent for EP002 SH01 Slow Push-in -->
+  <!-- Aligned to 1600x1920 Master Plate (center crop x:260..1340); composite with screen/lighten at 0.25-0.55 opacity -->
+  <defs>
+    <radialGradient id="redSeaLeft" cx="35%" cy="68%" r="42%">
+      <stop offset="0%" stop-color="#ff2a2a" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#f15635" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f15635" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redVanish" cx="46%" cy="54%" r="18%">
+      <stop offset="0%" stop-color="#ff3b30" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#ef4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="whiteHeadRight" cx="68%" cy="68%" r="36%">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#e0f2fe" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <!-- Left lane crimson brake-light wash -->
+  <polygon points="0,1920 770,1920 792,940 740,940 0,1360" fill="url(#redSeaLeft)"/>
+  <ellipse cx="735" cy="1060" rx="120" ry="180" fill="url(#redVanish)"/>
+  <!-- Individual brake-light accent hotspots along left lanes (no flicker > 3Hz; animate smooth sine 0.4Hz) -->
+  <g filter="url(#softGlow)" fill="#ff3333" opacity="0.58">
+    <ellipse cx="445" cy="1775" rx="34" ry="14"/><ellipse cx="640" cy="1595" rx="28" ry="12"/>
+    <ellipse cx="480" cy="1430" rx="26" ry="11"/><ellipse cx="665" cy="1350" rx="22" ry="10"/>
+    <ellipse cx="535" cy="1270" rx="20" ry="9"/><ellipse cx="685" cy="1200" rx="18" ry="8"/>
+    <ellipse cx="620" cy="1130" rx="16" ry="7"/><ellipse cx="715" cy="1065" rx="14" ry="6"/>
+  </g>
+  <!-- Right lane crisp white headlight subtle glow -->
+  <polygon points="830,1920 1600,1920 1600,1360 855,940 808,940" fill="url(#whiteHeadRight)"/>
+</svg>

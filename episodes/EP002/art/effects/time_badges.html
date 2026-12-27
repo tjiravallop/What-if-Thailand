@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>EP002 Timestamp Badge Overlay</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+    font-family: "Noto Sans Thai", "IBM Plex Sans Thai", "Sarabun", sans-serif;
+    position: relative;
+  }
+  .time-badge {
+    position: absolute; left: 120px; top: 300px;
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 12px 26px; border-radius: 16px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 3px solid #f59e0b;
+    color: #f8fafc;
+    font-size: 38px; font-weight: 900; letter-spacing: 0.04em;
+  }
+  .loc {
+    font-size: 24px; font-weight: 700; color: #cbd5e1;
+  }
+</style>
+</head>
+<body>
+  <div class="time-badge" id="badge" data-safe-box="120,288,780,1040">
+    <span id="timeText">17:55 น.</span>
+    <span class="loc" id="locText">พร้อมพงษ์</span>
+  </div>
+<script>
+  // Reusable for SH02 (17:55 น.), SH08 (18:10 น.), SH12 (18:45 น.), SH15 (18:55 น.), SH17 (22:30 น.), SH18 (22:45 น.)
+  window.setTimestamp = function(timeStr, locStr, borderHex) {
+    document.getElementById('timeText').textContent = timeStr || '17:55 น.';
+    const loc = document.getElementById('locText');
+    loc.textContent = locStr || '';
+    loc.style.display = locStr ? 'inline' : 'none';
+    if (borderHex) document.getElementById('badge').style.borderColor = borderHex;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "id": "T11",
+  "version": 6,
+  "camera": "STREET",
+  "style": "STYLE_04.png",
+  "status": "DRAFT_ONLY_REFERENCE_PENDING",
+  "references": [
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Asoke_Pier_of_Khlong_Saen_Saep_Express_boat.jpg",
+      "photoDate": "2023-10-14",
+      "author": "Suikotei",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dateEvidence": "Summary 2023-10-14 17:40:18; EXIF generation 17:40 same date; upload 2023-10-15.",
+      "downloadURL": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Asoke_Pier_of_Khlong_Saen_Saep_Express_boat.jpg",
+      "visualInspected": true,
+      "notes": "Viewed actual image: corrugated canopy, reddish steel columns, concrete pier edge with tires, life ring in background. View from boat, not from head of pier; draft differs in canopy/geometry; reference candidate, rights hold."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Asoke_Pier_(Khlong_Saen_Saep).jpg",
+      "photoDate": "2017-07-09",
+      "author": "Thanapas.som",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dateEvidence": "Summary 2017-07-09 16:36:56; EXIF 16:36; upload 2021-11-06.",
+      "visualInspected": false,
+      "notes": "Historical metadata candidate, heading 306.18° in source; not used as drawing source."
+    }
+  ],
+  "direction": "EP002 — ท่าเรืออโศก คลองแสนแสบ จากหัวท่าตามแนวคลองไปโป๊ะ; มุมสมมติที่รีวิวแล้ว ไม่ยืนยันผังจริง",
+  "changes": "คงภาพ Clean F3 ล่าสุด; ห่วงยาง กล่องอุปกรณ์ ยางกันกระแทก เสาผูกเรือ เชือก แยก PNG/SVG; เรือเป็น optional prop ไม่รวมใน default เพื่อไม่บังทางลงโป๊ะ; ราวกันตกเป็นโครงสร้างถาวรใน far; ขอบ overscan สะท้อนแถบแคบ ไม่ยืดภาพ; v05 เปลี่ยนเฉพาะเรือเป็น PNG ภาพวาดใหม่ ลำเรือยาว หลังคาผ้าใบ แผงกันน้ำ ราวและที่นั่ง; แยกเปิดปิดได้ใน Viewer | v06: ขยายเรือ 3.1 เท่าในแนวกว้างก่อนหมุน จัดตำแหน่งขนานท่า หัวเรือออกเฟรมโดยตั้งใจ ใช้ dock occlusion mask ให้โป๊ะและราวอยู่ด้านหน้า; ไม่เปลี่ยนสเกลคนหรือพร็อพอื่น",
+  "anchor": "คนยืน 170 ซม.; ประมาณจากราวโป๊ะสูง 1.0 ม. (สมมติ) ที่พื้น y≈1146 วัดราวประมาณ 168 px ให้คน ~286 px; horizon y≈900, กล้อง 1.6 ม.; h≈(footY−900)×1.7/1.6; เฉพาะทางเดินราบ ไม่ลงเรือหรือน้ำ; ค่าประมาณจากภาพวาด ไม่ใช่ผลวัดสถานที่จริง",
+  "travel": [
+    24,
+    27,
+    42
+  ],
+  "marks": [
+    [
+      1085,
+      945,
+      197,
+      865,
+      1010
+    ],
+    [
+      1390,
+      785,
+      521,
+      580,
+      1000
+    ],
+    [
+      1780,
+      620,
+      935,
+      260,
+      1010
+    ]
+  ],
+  "inputFile": "QA/native_far.png",
+  "propManifest": "props/manifest.json",
+  "optionalBoat": {
+    "file": "boat_optional.png",
+    "travel": 24,
+    "defaultVisible": false,
+    "placement": [
+      -780,
+      930
+    ],
+    "master": "props/canal_boat_full.png",
+    "rotationCCW": 11,
+    "renderSize": [
+      1659,
+      1026
+    ],
+    "occlusionMask": "props/dock_occlusion_mask.png",
+    "scaleBasis": "Visual scale against existing dock rail, passenger seats and 170 cm hero; dimensions are estimates, not measured."
+  }
+}

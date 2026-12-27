@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP001-S028 — Aunt Jim Phone Share UI (Custom HTML Prototype)</title>
+<style>
+@font-face {
+  font-family: 'WitThai';
+  src: url('/creative/phase_05/f3_v3/art/Thai.ttf') format('truetype');
+  font-weight: 100 900;
+}
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #14222c; }
+#stage { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script>
+const cv = document.getElementById('stage');
+const ctx = cv.getContext('2d');
+
+window.SHOT_READY = (async () => {
+  await document.fonts.ready;
+  await document.fonts.load("800 44px 'WitThai'");
+  return true;
+})();
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const smoothstep = t => { const c = clamp(t, 0, 1); return c * c * (3 - 2 * c); };
+
+function rrect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+
+window.renderFrame = function(frameIdx, totalFrames) {
+  const W = 1080, H = 1920;
+  const u = totalFrames > 1 ? frameIdx / (totalFrames - 1) : 0;
+
+  // Warm Bangkok home living room backdrop (dusk lamp glow)
+  const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 120, W * 0.5, H * 0.5, 1100);
+  bg.addColorStop(0, '#3a4952');
+  bg.addColorStop(0.55, '#1d2b35');
+  bg.addColorStop(1, '#0e161d');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle living room table & warm lamp silhouette
+  ctx.fillStyle = '#252124';
+  ctx.fillRect(0, 1460, W, 460);
+
+  // Smartphone frame (generic fictional UI — OPEN-54 scope neutral!)
+  const px = 195, py = 240, pw = 690, ph = 1230;
+  // Cyan offset shadow
+  rrect(px + 18, py + 20, pw, ph, 64);
+  ctx.fillStyle = '#4ee2d4'; ctx.fill();
+
+  // Phone casing
+  rrect(px, py, pw, ph, 64);
+  ctx.fillStyle = '#101620'; ctx.fill();
+  ctx.strokeStyle = '#2f4552'; ctx.lineWidth = 8; ctx.stroke();
+
+  // Inner screen
+  const sx = px + 26, sy = py + 58, sw = pw - 52, sh = ph - 116;
+  rrect(sx, sy, sw, sh, 38);
+  ctx.fillStyle = '#15232e'; ctx.fill();
+
+  // Generic fictional chat header
+  ctx.fillStyle = '#1d3746';
+  ctx.fillRect(sx, sy, sw, 108);
+  ctx.fillStyle = '#fff5dc';
+  ctx.font = "800 36px 'WitThai', sans-serif";
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('กลุ่มหมู่บ้านสุขใจ (48)', sx + 32, sy + 54);
+  ctx.fillStyle = '#7bf5e9';
+  ctx.font = "600 24px 'WitThai', sans-serif";
+  ctx.textAlign = 'right';
+  ctx.fillText('18:04', sx + sw - 28, sy + 54);
+
+  // Embedded video thumbnail preview of Fahsai's train clip (S015 approved clip slot)
+  const vx = sx + 28, vy = sy + 136, vw = sw - 56, vh = 470;
+  rrect(vx, vy, vw, vh, 24);
+  ctx.fillStyle = '#1b313e'; ctx.fill();
+  ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 4; ctx.stroke();
+
+  // Stylized animated clip playback inside phone screen (handrail + slow Z01 silhouette + panic)
+  const jitter = Math.sin(frameIdx * 1.1) * 6;
+  ctx.save();
+  ctx.beginPath(); rrect(vx + 4, vy + 4, vw - 8, vh - 8, 20); ctx.clip();
+  ctx.fillStyle = '#253f4e'; ctx.fillRect(vx, vy, vw, vh);
+  // Train window strip
+  ctx.fillStyle = '#e59a56'; ctx.fillRect(vx, vy + 60, vw, 130);
+  // Z01 hunched silhouette moving slowly
+  const zx = vx + 220 + u * 65 + jitter;
+  ctx.fillStyle = '#141724';
+  ctx.beginPath(); ctx.arc(zx, vy + 185, 42, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(zx - 46, vy + 225, 92, 185);
+  // Orange shirt commuter silhouette recoiling
+  const ox = vx + 410 + u * 30;
+  ctx.fillStyle = '#f2a214';
+  ctx.beginPath(); ctx.arc(ox, vy + 195, 36, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(ox - 38, vy + 230, 76, 175);
+  // Foreground handrail
+  ctx.fillStyle = '#bdeae6';
+  ctx.fillRect(vx + 120, vy, 16, vh);
+  // REC / timestamp badge
+  ctx.fillStyle = 'rgba(200, 36, 30, 0.9)';
+  rrect(vx + 22, vy + 20, 176, 44, 10); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = "800 24px 'WitThai', sans-serif";
+  ctx.textAlign = 'center';
+  ctx.fillText('● CLIP · BTS', vx + 110, vy + 43);
+  ctx.restore();
+
+  // ONE clear readable Thai message line (per Storyboard v1.3 S028 spec!)
+  rrect(sx + 28, vy + vh + 32, sw - 56, 150, 24);
+  ctx.fillStyle = '#223d4d'; ctx.fill();
+  ctx.strokeStyle = '#4ee2d4'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#ffbe4f';
+  ctx.font = "800 32px 'WitThai', sans-serif";
+  ctx.textAlign = 'left';
+  ctx.fillText('ป้าจิ๋ม:', sx + 54, vy + vh + 76);
+  ctx.fillStyle = '#fff8e8';
+  ctx.font = "800 40px 'WitThai', sans-serif";
+  ctx.fillText('แชร์ด่วน! มีคนกัดกันบนรถไฟฟ้า!', sx + 54, vy + vh + 132);
+
+  // Big Forward / Share button tapped at u = 0.55
+  const tapped = u >= 0.55;
+  const pulse = tapped ? 1.0 : (1.0 + 0.04 * Math.sin(frameIdx * 0.6));
+  ctx.save();
+  ctx.translate(sx + sw * 0.5, vy + vh + 278);
+  ctx.scale(pulse, pulse);
+  rrect(-230, -52, 460, 104, 52);
+  ctx.fillStyle = tapped ? '#29a36a' : '#ff8c32';
+  ctx.fill();
+  ctx.strokeStyle = '#101620'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = '#fff9eb';
+  ctx.font = "900 40px 'WitThai', sans-serif";
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(tapped ? '✓ ส่งเข้า 5 กลุ่มแล้ว!' : 'ส่งต่อเข้ากลุ่มหมู่บ้าน ➤', 0, 0);
+  ctx.restore();
+
+  // Aunt Jim's thumb tapping the Share button
+  const tapP = smoothstep((u - 0.42) / 0.14);
+  const thumbX = 760 - tapP * 125;
+  const thumbY = 1360 - tapP * 115;
+  ctx.save();
+  ctx.translate(thumbX, thumbY);
+  ctx.rotate(-0.45);
+  rrect(-52, -40, 240, 96, 48);
+  ctx.fillStyle = '#ffa74c'; ctx.fill();
+  ctx.strokeStyle = '#141522'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.restore();
+
+  // Notification pop ripples after share
+  if (tapped) {
+    const dt = smoothstep((u - 0.55) / 0.25);
+    ctx.save();
+    ctx.globalAlpha = 1 - dt * 0.35;
+    rrect(210, 140 - dt * 20, 660, 74, 18);
+    ctx.fillStyle = '#102430'; ctx.fill();
+    ctx.strokeStyle = '#5cf0e2'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#a8fff2';
+    ctx.font = "700 28px 'WitThai', sans-serif";
+    ctx.textAlign = 'center';
+    ctx.fillText('🔔 ส่งต่อคลิปไปยัง 5 กลุ่ม (214 คนเห็นแล้ว)', 540, 178 - dt * 20);
+    ctx.restore();
+  }
+
+  return true;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{
+  "git": {
+    "head": "2763fd1",
+    "branch": "work",
+    "dirty_count": 4,
+    "baseline_ref": "2763fd1",
+    "core_engine_touched": false,
+    "core_engine_diff_files": []
+  },
+  "tests": {
+    "AT01": {
+      "status": "PASS",
+      "expected": "288 decoded frames, 24/1 CFR, 1080x1920, 3 producers, silent intermediates",
+      "observed": {
+        "qc_passed": true,
+        "video": {
+          "decoded_frames": 288,
+          "expected_frames": 288,
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "pix_fmt": "yuv420p",
+          "color_space": "bt709",
+          "color_range": "tv",
+          "null_decode_ok": true
+        },
+        "producer_counts": {
+          "f3_rig": 1,
+          "custom_html": 1,
+          "media_asset": 1
+        },
+        "intermediates": [
+          {
+            "shot_id": "TEST-A",
+            "producer": "f3_rig",
+            "audio_streams": 0,
+            "decoded_frames": 120
+          },
+          {
+            "shot_id": "TEST-B",
+            "producer": "custom_html",
+            "audio_streams": 0,
+            "decoded_frames": 72
+          },
+          {
+            "shot_id": "TEST-C",
+            "producer": "media_asset",
+            "audio_streams": 0,
+            "decoded_frames": 96
+          }
+        ],
+        "total_wall_ms": 132268.46
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at01_cold/P8_Integration_12s_master.mp4",
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at01_cold/build_report.json"
+      ]
+    },
+    "AT02": {
+      "status": "PASS",
+      "expected": "Same pipeline builds 12s (288f) and 155s (3720f) with exact frame/sample counts",
+      "observed": {
+        "short_frames": 288,
+        "long_frames": 3720,
+        "long_duration_s": 155.0,
+        "long_audio_samples": 7440000,
+        "long_qc_passed": true,
+        "long_wall_ms": 322307.81
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at02_155s/AT02_Var155s_master.mp4",
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at02_155s/build_report.json"
+      ]
+    },
+    "AT03": {
+      "status": "PASS",
+      "expected": "Cold 3 miss; warm 3 hit; edit B -> A/C hit B miss; edit sub -> A/B/C all hit + master rebuilt",
+      "observed": {
+        "cold_wall_ms": 132268.46,
+        "warm_wall_ms": 57776.63,
+        "warm_cache": {
+          "hits": 3,
+          "misses": 0,
+          "hit_rate": 1.0
+        },
+        "edit_b_statuses": {
+          "TEST-A": "HIT",
+          "TEST-B": "MISS",
+          "TEST-C": "HIT"
+        },
+        "edit_b_wall_ms": 75568.59,
+        "edit_sub_statuses": {
+          "TEST-A": "HIT",
+          "TEST-B": "HIT",
+          "TEST-C": "HIT"
+        },
+        "edit_sub_wall_ms": 56634.01,
+        "master_changed_on_sub_edit": true,
+        "edit_b_test_b_render_ms": 19399.77
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at03_warm/build_report.json",
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at03_edit_b_fresh/build_report.json",
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at03_edit_sub/build_report.json"
+      ]
+    },
+    "AT04": {
+      "status": "PASS",
+      "expected": "Asset edit invalidates TEST-B only; deterministic re-render max RGB diff <= 1",
+      "observed": {
+        "dep_invalidation_statuses": {
+          "TEST-A": "HIT",
+          "TEST-B": "MISS",
+          "TEST-C": "HIT"
+        },
+        "determinism_max_rgb_diff": 0,
+        "determinism_mean_rgb_diff": 0.0,
+        "determinism_intermediate_byte_identical": false
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at04_dep/build_report.json"
+      ]
+    },
+    "AT05": {
+      "status": "PASS",
+      "expected": "Delayed asset loads before frame 0; missing asset fails fast; Thai font renders cleanly",
+      "observed": {
+        "delayed_qc_passed": true,
+        "frame0_preloaded_label_gold_pixels": 697,
+        "missing_asset_rejected": true,
+        "missing_asset_error": "Page.evaluate: Error: Image naturalWidth=0: http://127.0.0.1:38791/episodes/integration_12s/assets/does_not_exist_404.png\n    at http://127.0.0.1:38791/episodes/integration_12s/custom/sardine_gag.html?missing_asset=1:52:39"
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at05_frame0_thai.png",
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at05_delayed/AT05_Delayed_master.mp4"
+      ]
+    },
+    "AT06": {
+      "status": "PASS",
+      "expected": "Source 1 kHz tone stripped (-an); 576,000 samples/ch pre-encode; decoded sync <= 1 frame (41.67ms)",
+      "observed": {
+        "source_1khz_fft_ratio": 256.62,
+        "master_test_c_1khz_fft_ratio": 6.1,
+        "pre_encode_samples_per_channel": 576000,
+        "decoded_audio_qc": {
+          "present": true,
+          "codec_name": "aac",
+          "sample_rate": 48000,
+          "channels": 2,
+          "duration_seconds": 12.0,
+          "start_time_seconds": 0.0,
+          "video_duration_seconds": 12.0,
+          "duration_delta_ms": 0.0,
+          "one_frame_ms": 41.67,
+          "within_one_frame": true,
+          "pre_encode_samples_per_channel": 576000
+        }
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at01_cold/P8_Integration_12s_master.mp4"
+      ]
+    },
+    "AT07": {
+      "status": "PASS",
+      "expected": "Planned fade passes; undeclared black fails; undeclared static fails; declared freeze passes",
+      "observed": {
+        "planned_fade_black_ranges": [
+          [
+            284,
+            288
+          ]
+        ],
+        "planned_fade_passed": true,
+        "undeclared_black_passed": false,
+        "undeclared_black_defects": [
+          "Undeclared black frame(s) detected at ranges: [[284, 288]]"
+        ],
+        "undeclared_static_passed": false,
+        "undeclared_static_defects": [
+          "Unexpected static/stuck frame run(s) (>=18 frames) at ranges: [[0, 24]]"
+        ],
+        "declared_freeze_passed": true
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at01_cold/build_report.json"
+      ]
+    },
+    "AT08": {
+      "status": "PASS",
+      "expected": "Pinned approved_footage builds cleanly; mismatched hash rejected",
+      "observed": {
+        "approved_sha256": "2291869b8b7fbd0c4853ba9b9aef9c2ed7a50105ef444dfc240bf3ddb144f31e",
+        "valid_build_qc_passed": true,
+        "bad_hash_rejected": true,
+        "bad_hash_error": "Approved footage SHA-256 mismatch vs manifest pin for TEST-APPROVED-CLIP@v1: actual=2291869b8b7fbd0c4853ba9b9aef9c2ed7a50105ef444dfc240bf3ddb144f31e != expected=00000000000000000000000000000000000000000000000000000000000"
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/at08_approved/AT08_Approved_master.mp4"
+      ]
+    },
+    "AT09": {
+      "status": "PASS",
+      "expected": "Zombie run rejected; DRAFT_ONLY rejected in release & warned in draft; UNVERIFIED blocked; human run + slow zombie + lip_sync pass",
+      "observed": {
+        "zombie_run_ok": false,
+        "zombie_run_errors": [
+          "[CANON] S1 actor[0]: zombie action 'zRunChase' violates Season 01 ZR-01 (classic slow zombie only)"
+        ],
+        "draft_only_in_release_ok": false,
+        "draft_only_in_release_errors": [
+          "[RELEASE-PREFLIGHT] shot S1: provenance status 'DRAFT_ONLY' is not cleared for release (allowed: ['APPROVED', 'CLEARED', 'OWN_ORIGINAL'])"
+        ],
+        "draft_only_in_draft_ok": true,
+        "draft_only_in_draft_warnings": [
+          "[DRAFT-PREFLIGHT] shot S1: using non-release asset (DRAFT_ONLY)"
+        ],
+        "unverified_in_draft_ok": false,
+        "human_run_slow_zombie_lipsync_release_ok": true
+      },
+      "artifacts": []
+    },
+    "AT10": {
+      "status": "PASS",
+      "expected": "Compare lossless FFV1 vs lossy High444 CRF12 vs 420 CRF14 on Cyan shadow/line art/Thai text & lock cache format",
+      "observed": {
+        "metrics": {
+          "ffv1": {
+            "lossless": true,
+            "intermediate_total_bytes": 18421373,
+            "intermediate_mb_per_sec": 17.57,
+            "render_ms": 8432.98,
+            "intermediate_decode_ms": 1300.02,
+            "assembly_ms": 4508.12,
+            "master_mp4_bytes": 545215,
+            "vs_ffv1_intermediate_psnr_db": "INF (lossless ref)",
+            "vs_ffv1_intermediate_max_rgb_diff": 0,
+            "vs_ffv1_final420_psnr_db": "INF (ref)",
+            "vs_ffv1_final420_max_rgb_diff": 0
+          },
+          "h264_444_crf12": {
+            "lossless": false,
+            "intermediate_total_bytes": 841611,
+            "intermediate_mb_per_sec": 0.8,
+            "render_ms": 11606.15,
+            "intermediate_decode_ms": 522.34,
+            "assembly_ms": 3253.98,
+            "master_mp4_bytes": 548161,
+            "vs_ffv1_intermediate_psnr_db": 46.04,
+            "vs_ffv1_intermediate_max_rgb_diff": 51,
+            "vs_ffv1_final420_psnr_db": 41.88,
+            "vs_ffv1_final420_max_rgb_diff": 51
+          },
+          "h264_420_crf14": {
+            "lossless": false,
+            "intermediate_total_bytes": 772608,
+            "intermediate_mb_per_sec": 0.74,
+            "render_ms": 9643.35,
+            "intermediate_decode_ms": 462.02,
+            "assembly_ms": 2843.79,
+            "master_mp4_bytes": 545988,
+            "vs_ffv1_intermediate_psnr_db": 36.6,
+            "vs_ffv1_intermediate_max_rgb_diff": 121,
+            "vs_ffv1_final420_psnr_db": 41.54,
+            "vs_ffv1_final420_max_rgb_diff": 57
+          }
+        },
+        "locked_default_codec": "ffv1",
+        "rationale": "Locked ffv1 (bgr0, mathematically lossless, 0 generation loss, full-RGB overlay compositing) as default shot cache codec. h264_444_crf12 is verified lossy (non-zero RGB diff vs lossless ref) and kept as optional --codec fallback for disk-constrained runs."
+      },
+      "artifacts": [
+        "/home/antigravity/tjiravallop/Waht-if-Thailand/exports/acceptance_tests/AT10_intermediate_compare.png"
+      ]
+    },
+    "AT11": {
+      "status": "PASS",
+      "expected": "All 7 P1–P5 JS test suites pass, check_rig_log passes, core_engine_touched=false",
+      "observed": {
+        "js_suite_rc": 0,
+        "js_suite_tail": [
+          "│ slide   │ 0.00008041585169848986 │ 'fall R03 7.958333333333333'      │ 0.22   │",
+          "│ pivot   │ 0.19425428742533768    │ 'fall R07 5.4'                    │ 0.22   │",
+          "│ cut     │ 0.00028905830737421177 │ 'escape R07 8.06 9'               │ 0.01   │",
+          "└─────────┴────────────────────────┴───────────────────────────────────┴────────┘",
+          "26904 samples OK",
+          "Pickup, grip, release and layer checks OK",
+          "P5 coverage, allowed swaps and state isolation OK, 12050 P4 samples",
+          "Portrait-specific fit and shared pose isolation OK"
+        ],
+        "check_rig_log_rc": 0,
+        "check_rig_log_out": "",
+        "core_engine_touched": false
+      },
+      "artifacts": []
+    }
+  },
+  "benchmarks": {
+    "frame_generation_time_ms": {
+      "test_a_120f_piped_ms": 35205.39,
+      "test_b_72f_piped_ms": 20919.34,
+      "combined_browser_shots_192f_ms": 56124.73,
+      "note": "Chromium canvas render + PNG serialization piped concurrently with FFmpeg"
+    },
+    "intermediate_encoding_time_ms": {
+      "test_a_120f_isolated_ffv1_ms": 11133.34,
+      "test_c_96f_media_asset_ffv1_ms": 5128.19,
+      "estimated_total_288f_ffv1_ms": 22941.54
+    },
+    "master_assembly_time_ms": {
+      "integration_12s_288f_ms": 33360.24,
+      "variable_155s_3720f_ms": 146877.66
+    },
+    "cold_render_time_ms": 132268.46,
+    "cached_render_time_ms": 57776.63,
+    "single_shot_replacement_time_ms": 75568.59,
+    "subtitle_only_rebuild_time_ms": 56634.01,
+    "total_acceptance_test_time_ms": 903847.64
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "canvas": [
+    1600,
+    1920
+  ],
+  "props": {
+    "lifebuoy": {
+      "file": "lifebuoy.png",
+      "source": "lifebuoy.svg",
+      "x": 1104,
+      "y": 968,
+      "layer": "mid",
+      "foot": [
+        1145,
+        1090
+      ],
+      "defaultVisible": true,
+      "art": "Original F3 stylized draft; dimensions and design not surveyed"
+    },
+    "mooring_bollard": {
+      "file": "mooring_bollard.png",
+      "source": "mooring_bollard.svg",
+      "x": 391,
+      "y": 1407,
+      "layer": "near",
+      "foot": [
+        446,
+        1561
+      ],
+      "defaultVisible": true,
+      "art": "Original F3 stylized draft; dimensions and design not surveyed"
+    },
+    "rope_coil": {
+      "file": "rope_coil.png",
+      "source": "rope_coil.svg",
+      "x": 500,
+      "y": 1502,
+      "layer": "near",
+      "foot": [
+        570,
+        1578
+      ],
+      "defaultVisible": true,
+      "art": "Original F3 stylized draft; dimensions and design not surveyed"
+    },
+    "canal_boat": {
+      "file": "canal_boat.png",
+      "source": "canal_boat_master.png",
+      "x": -780,
+      "y": 930,
+      "layer": "mid",
+      "foot": [
+        500,
+        1430
+      ],
+      "defaultVisible": false,
+      "art": "Image-generated F3-style original raster, based on generic Saen Saep boat visual research; 2026 fleet and scale not verified",
+      "master": "canal_boat_full.png",
+      "sceneLayer": "../boat_optional.png",
+      "rotationCCW": 11,
+      "travel": 24,
+      "size": [
+        1659,
+        1026
+      ],
+      "notes": "Independent full sprite, negative x intentional; boat_optional.png includes static dock occlusion mask. For moving boat use full sprite and recompute occlusion each frame.",
+      "occlusionMask": "dock_occlusion_mask.png"
+    },
+    "safety_box": {
+      "file": "safety_box.png",
+      "source": "safety_box.svg",
+      "x": 1255,
+      "y": 1130,
+      "layer": "mid",
+      "foot": [
+        1310,
+        1230
+      ],
+      "defaultVisible": true,
+      "art": "Original F3 stylized draft; dimensions and design not surveyed"
+    },
+    "rubber_fender": {
+      "file": "rubber_fender.png",
+      "source": "rubber_fender.svg",
+      "x": 588,
+      "y": 1138,
+      "layer": "mid",
+      "foot": [
+        625,
+        1180
+      ],
+      "defaultVisible": true,
+      "art": "Original F3 stylized draft; dimensions and design not surveyed"
+    }
+  },
+  "notes": "Boat optional standalone asset; toggled separately in REVIEW.html, excluded from default mid/near. Other props unchanged."
+}

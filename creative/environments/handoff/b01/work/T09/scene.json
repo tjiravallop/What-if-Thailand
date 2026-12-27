@@ -1,0 +1,53 @@
+{
+  "id": "T09",
+  "version": 6,
+  "camera": "STREET",
+  "style": "STYLE_01.png",
+  "status": "DRAFT_ONLY_REFERENCE_PENDING",
+  "references": [
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:BTS_EMU-A2_Interior.jpg",
+      "photoDate": "2020-07-31",
+      "author": "Oum13928",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "dateEvidence": "Wikimedia Summary: 31 July 2020 14:23:57; EXIF data generation 14:23 same date. Rechecked 2026-12-16.",
+      "downloadURL": "https://upload.wikimedia.org/wikipedia/commons/8/80/BTS_EMU-A2_Interior.jpg",
+      "visualInspected": false,
+      "notes": "2020 test reference, no matching 2026 interior verified. Image not visually re-inspected in this revision; rights gate remains pending."
+    }
+  ],
+  "direction": "EP001 95–113 s; from aisle obliquely toward side doors; 18:00 stylized Bangkok light.",
+  "changes": "v05: far unchanged byte-for-byte; hand-traced alpha masks isolate approved illustrated triangular straps (3), overhead rail, branching stainless pole and door grab. Separate reusable RGBA PNGs in props/. Mid = door grab, near = branching pole + rail + straps for occlusion of distant actors. Conservative differential pan for fixed hardware. Approved image is illustration, not proof of real rolling stock. v06: only middle QA actor height updated (562→618 px); layers and props unchanged.",
+  "anchor": "Assumed 1.6 m eye height and 2.0 m door; estimated image horizon at y=327 in 700px preview. Height = (footY − horizonY) × 1.7/1.6. Marks are approximate, not real train measurements. v06: middle actor height visually adjusted from 562 to 618 px (+10.0%) following seat-scale review; foot anchor and near/far marks unchanged. This is an artistic calibration, not a measured dimension.",
+  "travel": [
+    24,
+    25,
+    27
+  ],
+  "marks": [
+    [
+      1125,
+      965,
+      242,
+      888,
+      1061
+    ],
+    [
+      1426,
+      883,
+      618,
+      690,
+      1061
+    ],
+    [
+      1728,
+      649,
+      883,
+      416,
+      1047
+    ]
+  ],
+  "inputFile": "QA/native_far.png",
+  "propManifest": "props/manifest.json"
+}

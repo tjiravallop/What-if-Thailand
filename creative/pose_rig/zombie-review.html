@@ -1,0 +1,418 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 • Zombie Motion Rig (18 ท่าเฉพาะซอมบี้ • แยกจากท่าคน)</title>
+<style>
+@font-face{font-family:Thai;src:url(../phase_05/f3_v3/art/Thai.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#0f1714;color:#f4f0e2;font:15px Thai,system-ui,-apple-system,sans-serif;line-height:1.4}
+main{max-width:1180px;margin:auto;padding:18px}
+header,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #243930}
+header strong{font:900 18px Arial,sans-serif;background:#d94f2b;color:#fff7e6;padding:6px 10px;border-radius:5px;letter-spacing:.6px}
+header .brand{font:700 13px Arial,sans-serif;letter-spacing:1.6px;color:#f4f0e2}
+header .sub{margin-left:auto;color:#a8c95a;font-weight:600;font-size:14px}
+
+[hidden]{display:none !important}
+.cast-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cast-card{display:flex;align-items:center;gap:10px;text-align:left;background:#15221d;border:2px solid #253c33;border-radius:10px;padding:7px 10px;color:#f4f0e2;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}
+.cast-card:hover{background:#1b2c25;border-color:#446853}
+.cast-card[aria-pressed=true]{background:#1f3229 !important;color:#f4f0e2 !important;border-color:#a8c95a;box-shadow:0 0 0 1px #a8c95a66}
+.cast-card canvas{width:46px;height:46px;border-radius:7px;background:#ece6d4;flex-shrink:0}
+.cast-meta{min-width:0;flex:1}
+.cast-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px;color:#f4f0e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cast-badge{font:700 10px monospace;background:#a8c95a;color:#0f1714;padding:1px 5px;border-radius:4px;flex-shrink:0}
+.cast-badge.base{background:#d94f2b;color:#fff7e6}
+.cast-role{font-size:11px;color:#9dbb86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.subbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;background:#15221d;border:1px solid #243a31;border-radius:8px;margin-bottom:12px;font-size:14px}
+.subbar .sep{width:1px;height:22px;background:#2b463b;margin:0 2px}
+.subbar label{color:#c9d6be;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.cast-desc{margin-left:auto;font-size:13px;color:#a5be9c}
+
+button,select{font:inherit;font-weight:600;background:#1b2e26;color:#f4f0e2;border:none;padding:8px 13px;border-radius:6px;cursor:pointer;max-width:100%}
+button:hover{background:#254035}
+button[aria-pressed=true],#play{background:#a8c95a;color:#0f1714}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+nav button{flex:0 1 auto;white-space:nowrap}
+#groups{gap:6px 10px;margin:2px 0 8px}
+#groups button{background:none;border-radius:0;color:#9eb59c;padding:5px 8px;border-bottom:2px solid #273e34;font-size:14px}
+#groups button[aria-pressed=true]{color:#f5a362;border-color:#d94f2b}
+#modes{gap:6px}
+#modes button{padding:6px 11px;font-size:13.5px}
+#mark{color:#f5bd80}
+
+.stage-wrap{display:grid;grid-template-columns:1fr 220px;gap:12px;margin:12px 0;align-items:stretch}
+.stage-wrap.no-ref{grid-template-columns:1fr}
+#stage{border-radius:9px;overflow:hidden;background:#f1ecdd;position:relative;border:1px solid #2b4439}
+#scene{display:block;width:100%;max-height:58vh;object-fit:contain}
+.ref-panel{background:#15221d;border:1px solid #263d33;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.stage-wrap.no-ref .ref-panel{display:none}
+.ref-panel h3{margin:0;font-size:13px;color:#a8c95a;display:flex;justify-content:space-between;align-items:center}
+.ref-panel h3 span{font:700 11px monospace;color:#f5a362}
+#refCanvas{width:100%;height:260px;background:#f1ecdd;border-radius:6px;display:block;object-fit:contain}
+.parts-list{font-size:12px;color:#c2d2bc;display:grid;gap:4px;border-top:1px solid #243b31;padding-top:8px}
+.parts-list b{color:#e9e3a8}
+
+input[type=range]{accent-color:#d94f2b;vertical-align:middle;cursor:pointer}
+input[type=checkbox]{accent-color:#a8c95a;cursor:pointer}
+#phase{flex:1;min-width:90px}
+#clock{font:13px monospace;color:#eae1b0;min-width:96px;text-align:right}
+footer{margin-top:10px;color:#bac9b7;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+footer label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+#help{color:#a8c95a;margin:10px 0 0;min-height:22px;font-size:14px}
+
+@media(max-width:860px){
+ .stage-wrap{grid-template-columns:1fr}
+ .ref-panel{flex-direction:row;align-items:center;min-width:0}
+ #refCanvas{width:104px;height:175px;flex-shrink:0}
+ .cast-desc{margin-left:0;width:100%}
+}
+@media(max-width:560px){
+ main{padding:10px}
+ header .sub{margin-left:0;font-size:12px}
+ .cast-bar{grid-template-columns:1fr;gap:6px}
+ .cast-card{padding:6px 8px;min-width:0}
+ .cast-card canvas{width:44px;height:44px}
+ .subbar{padding:8px;gap:6px;font-size:13px}
+ .subbar .sep{display:none}
+ #groups button{font-size:13px;padding:5px 4px;flex:0 1 auto}
+ #modes button{flex-basis:45%}
+ button,select{padding:7px 9px;font-size:13px}
+ #clock{min-width:auto;font-size:12px}
+}
+</style>
+<main>
+<header>
+ <strong>ZOMBIE ONLY</strong>
+ <div class="brand">WHAT IF THAILAND • ZOMBIE MOTION RIG (แยกจากท่าคน)</div>
+ <span class="sub">18 ท่าเฉพาะซอมบี้ (4 หมวด) • Z01–Z05 + ต้นแบบ F3 • R08 Infected</span>
+</header>
+
+<section class="cast-bar" id="castBar" aria-label="เลือกซอมบี้"></section>
+
+<div class="subbar">
+ <label>โครงผู้ติดเชื้อ:
+  <select id="profileSelect" aria-label="เลือกโครงพื้นฐานผู้ติดเชื้อ R08"></select>
+ </label>
+ <span class="sep"></span>
+ <label><input type="checkbox" id="refCompare"> เทียบชีตซอมบี้ 1:1</label>
+ <label><input type="checkbox" id="lineupMode"> ดู 5 ซอมบี้พร้อมกัน (Z01–Z05)</label>
+ <label><input type="checkbox" id="profilesMode"> เทียบ 7 โครงผู้ติดเชื้อ (R08×R01–R07)</label>
+ <label><input type="checkbox" id="showRef" checked> แผงชีตซอมบี้</label>
+ <span class="cast-desc" id="castDesc"></span>
+</div>
+
+<nav id="groups" aria-label="หมวดท่าซอมบี้"></nav>
+<nav id="modes" aria-label="ท่าซอมบี้"></nav>
+
+<div class="stage-wrap" id="stageWrap">
+ <div id="stage"><canvas width="1600" height="1120" id="scene"></canvas></div>
+ <aside class="ref-panel" aria-label="เทียบชีตซอมบี้ต้นฉบับ infected-01">
+  <h3>ชีตซอมบี้ <span id="refTag">Z01</span></h3>
+  <canvas width="260" height="480" id="refCanvas"></canvas>
+  <div class="parts-list" id="partsInfo"></div>
+ </aside>
+</div>
+
+<div class="row">
+ <button id="play">เล่น</button>
+ <input type="range" id="phase" min="0" max="1000" value="0" aria-label="เวลาของท่า" step="1">
+ <span id="clock"></span>
+ <select id="rate" aria-label="ความเร็ว"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+ <button id="mark">ท่าหลัก</button>
+ <button id="last">ท่าจบ</button>
+</div>
+
+<footer>
+ <div class="row">
+  <label><input type="checkbox" id="headZoom"> ขยายหัว–คอ</label>
+  <label><input type="checkbox" id="hands"> ขยายมือ</label>
+  <label><input type="checkbox" id="legZoom"> ขยายเข่า–รองเท้า</label>
+  <label><input type="checkbox" id="bones"> เส้นข้อต่อ</label>
+  <label><input type="checkbox" id="flip"> กลับด้าน</label>
+  <label><input type="checkbox" id="props" checked> รอยตะปบ/เอฟเฟกต์</label>
+  <label><input type="checkbox" id="repeat" checked> เล่นซ้ำ</label>
+ </div>
+ <div class="row">
+  <button id="png">บันทึก PNG</button>
+  <button id="json">ข้อต่อ JSON</button>
+  <button id="track">ทั้งท่า 24 fps</button>
+ </div>
+</footer>
+<p id="help"></p>
+</main>
+<script src="output/f3-rig.js"></script>
+<script>
+const $=id=>document.getElementById(id), R=F3Rig
+const previewOrder=['Z01','Z02','Z03','Z04','Z05','zbase']
+let charId='Z01', baseOverride='auto'
+let id='zWalkReach', u=0, selected=false, raf, live=false, before=0, pose
+const canvas=$('scene'), ctx=canvas.getContext('2d')
+const refCanvas=$('refCanvas'), refCtx=refCanvas.getContext('2d')
+
+const groups=new Map()
+for(const [key,a] of Object.entries(R.zombieActions)){
+ if(!groups.has(a.group))groups.set(a.group,[])
+ groups.get(a.group).push(key)
+}
+const cue={
+ zIdleHunch:'ยืนก้มหน้านิ่ง/โยก (M086–087) • หลังค่อมคอตก แขนห้อยไร้แรง โยกตัวเนิบช้าวนลูป',
+ zIdleTwitch:'ยืนกระตุกคอ/ชักเกร็ง (M088) • ยืนนิ่งสลับหัวกระตุกชักเกร็งและไหล่สะดุ้งเป็นจังหวะ',
+ zAlertTurn:'หันตามเสียง/คำราม (M089) • ก้มนิ่งก่อนสะดุ้งแหงนหน้าอ้าปากคำราม แล้วก้มล็อกเป้า',
+ zIdleStop:'หยุดชะงักก่อนพุ่ง (M100) • ชะงักหยุดกลางจังหวะก้าว เอียงคอจ้องเหยื่อ',
+ zWalkDrag:'เดินลากขา (M090) • ขาข้างหนึ่งเดินนำ ขาเสียอีกข้างลากตามต่ำไม่พ้นพื้น สะโพกทรุด',
+ zWalkReach:'เดินยื่นแขน (M091) • สองแขนเหยียดยื่นไปข้างหน้า ข้อมือห้อยกรงเล็บ โยกตัวตามจังหวะเดินซอมบี้คลาสสิก',
+ zWalkLurch:'เดินเซ/แขนเดียวเอื้อม (M092) • เดินโซเซไม่สมมาตร แขนนำยื่นคว้าไกล แขนหลังเหวี่ยงถ่วง',
+ zRunChase:'วิ่งไล่ล่า (M093) • โน้มตัวพุ่งเต็มแรง แขนตะกุยหน้า–บน ลอยตัวช่วงสั้น อ้าปากงับ',
+ zRunStagger:'วิ่งเซผิดจังหวะ (M094) • สลับก้าวยาวพุ่งและก้าวสะดุด หัว–แขนแกว่งผิดจังหวะ',
+ zCrawlDrag:'คลานลากตัวตาม (M096) • อกและสะโพกราบต่ำติดพื้น ลากขาเหยียดตาม ใช้สองแขนตะกายดึงตัว (ไม่พลิกข้อศอก)',
+ zAttackClaw:'ตะปบกรงเล็บมือเดียว • เงื้อมือขวาขึ้นสูงเหนือหัวแล้วฟาดตะปบลงเฉียงหน้าพร้อมรอยกรงเล็บ',
+ zAttackDouble:'ฟาดตะปบสองมือ • ยกสองแขนขึ้นเหนือศีรษะพร้อมกันแล้วทุบตะปบลงด้านหน้าเต็มแรง',
+ zBiteLunge:'พุ่งคว้ากัด (M095) • สองมือยื่นคว้า ง้างคอแหงนเปิดปากกว้าง แล้วพุ่งกัดลงหน้าตรงจังหวะ 0.56',
+ zCrowdPush:'เบียดฝูงเอื้อมคว้า (M099) • ดันไหล่กระแทกฝูงเป็นคลื่นพร้อมเอื้อมมือสลับซ้าย–ขวาไม่หยุด',
+ zHurtRecoil:'โดนยิง/ชะงักถอย • เซผงะถอยหลัง คอกระชากขึ้น มือหดป้องอกแล้วยืนโงนเงนกลับ',
+ zDeathBack:'ล้มหงายตาย • สะบัดแขนหงายหลัง สะโพกกระแทกพื้นก่อน แล้วนอนหงายราบสนิทบนพื้น y=0',
+ zDeathForward:'ทรุดเข่าล้มคว่ำตาย • ทรุดลงบนสองเข่าก่อน แล้วหน้าคว่ำมือฟุบพับราบลงพื้น y=0',
+ zRiseUnnatural:'ลุกผิดธรรมชาติ (M097–098) • ค่อย ๆ ดันหลังแอ่นขึ้นจากพื้นโดยหัวยังห้อยต่ำ แล้วสะดุดเกร็งก่อนเงยยืนค่อม'
+}
+const partNotes={
+ Z01:'<div><b>ฐานโครง:</b> R08(R02) ผู้หญิง • เขียวมะกอกซีด</div><div><b>ต้นฉบับ:</b> หัวซอมบี้ Z01 จาก infected-01 + ชุดเชิ้ตครีมสแล็คขาด</div>',
+ Z02:'<div><b>ฐานโครง:</b> R08(R01) ชายวัยทำงาน • เขียวมะกอกซีด</div><div><b>ต้นฉบับ:</b> หัวซอมบี้ Z02 จาก infected-01 + โปโลเขียวชิโนกากี</div>',
+ Z03:'<div><b>ฐานโครง:</b> R08(R05) ชายสูงวัย • หลังค่อมลึก + โซเซ</div><div><b>ต้นฉบับ:</b> หัวซอมบี้ Z03 (แว่นร้าว/หนวดขาว) + เชิ้ตสก็อตแดง</div>',
+ Z04:'<div><b>ฐานโครง:</b> R08(R04) เด็กนักเรียน • 72% + วิ่ง/คลานคล่อง</div><div><b>ต้นฉบับ:</b> หัวซอมบี้ Z04 + ชุดนักเรียนเป้เหลืองเข่าเปลือย</div>',
+ Z05:'<div><b>ฐานโครง:</b> R08(R06) รปภ. ร่างใหญ่ • แขนกว้างทรงพลัง</div><div><b>ต้นฉบับ:</b> หัวซอมบี้ Z05 หมวกแก๊ป + เสื้อกั๊กสะท้อนแสง</div>',
+ zbase:'<div><b>ฐานโครง:</b> R08(R01) ซอมบี้ต้นแบบ F3 เดิม</div><div><b>ต้นฉบับ:</b> ลำตัวเสื้อขาด + หัวซอมบี้จาก infected.png</div>'
+}
+
+const thumbCanvases={}
+for(const cid of previewOrder){
+ const info=R.zombieCharacters[cid]
+ const btn=document.createElement('button')
+ btn.className='cast-card';btn.dataset.char=cid;btn.setAttribute('aria-pressed',String(cid===charId))
+ const cv=document.createElement('canvas');cv.width=108;cv.height=108;thumbCanvases[cid]=cv
+ const meta=document.createElement('div');meta.className='cast-meta'
+ const badgeCls=cid==='zbase'?'cast-badge base':'cast-badge'
+ const badgeTxt=cid==='zbase'?'F3 BASE':cid+'·'+info.baseProfile
+ meta.innerHTML=`<div class="cast-title"><span class="${badgeCls}">${badgeTxt}</span>${info.name}</div><div class="cast-role">${info.role}</div>`
+ btn.append(cv,meta);btn.onclick=()=>selectChar(cid);$('castBar').append(btn)
+}
+
+{
+ const autoOpt=document.createElement('option');autoOpt.value='auto';autoOpt.textContent='อัตโนมัติ (R08 ตามซอมบี้)'
+ $('profileSelect').append(autoOpt)
+ for(const pid of ['R01','R02','R03','R04','R05','R06','R07']){
+  const opt=document.createElement('option');opt.value=pid;opt.textContent=`R08(${pid}) ${R.profiles[pid].name}ติดเชื้อ`
+  $('profileSelect').append(opt)
+ }
+}
+
+function activeBase(cid=charId){
+ return baseOverride==='auto'?(R.zombieCharacters[cid]?.baseProfile||'R01'):baseOverride
+}
+function sampleFor(actionId,phase,cid=charId,overrideBase=null){
+ return R.sampleZombie(actionId,phase,{profile:'R08',baseProfile:overrideBase||activeBase(cid)})
+}
+
+function drawThumbs(){
+ for(const cid of previewOrder){
+  const cv=thumbCanvases[cid],c=cv.getContext('2d')
+  c.clearRect(0,0,108,108);c.fillStyle='#ece6d4';c.fillRect(0,0,108,108)
+  if(cid==='zbase'){
+   const p0=R.sampleZombie('zIdleHunch',0,{profile:'R08',baseProfile:'R01'})
+   c.save();c.beginPath();c.rect(0,0,108,108);c.clip()
+   R.draw(c,p0,{x:50-0.95*p0.ear.x,y:66-0.95*p0.ear.y,scale:0.95,shadow:false,character:'zbase'})
+   c.restore()
+  }else{
+   R.drawZombieHead(c,cid,0,0,108)
+  }
+ }
+}
+
+function drawRefPanel(){
+ $('refTag').textContent=charId==='zbase'?'Z-BASE':charId
+ $('partsInfo').innerHTML=partNotes[charId]||''
+ refCtx.clearRect(0,0,260,480);refCtx.fillStyle='#f1ecdd';refCtx.fillRect(0,0,260,480)
+ if(charId==='zbase'){
+  const p0=R.sampleZombie('zWalkReach',0.25,{profile:'R08',baseProfile:'R01'})
+  R.draw(refCtx,p0,{x:130,y:446,scale:0.82,shadow:true,character:'zbase'})
+ }else{
+  R.drawZombieRef(refCtx,charId,10,12,240,330)
+  refCtx.fillStyle='#e1dac4';refCtx.fillRect(10,352,240,118)
+  R.drawZombieHead(refCtx,charId,74,356,112)
+  refCtx.fillStyle='#1f3229';refCtx.font='bold 14px Thai';refCtx.fillText('หัวซอมบี้: '+charId,18,374)
+ }
+}
+
+function selectChar(cid){
+ charId=cid
+ const info=R.zombieCharacters[cid]
+ for(const btn of $('castBar').children)btn.setAttribute('aria-pressed',String(btn.dataset.char===cid))
+ $('castDesc').textContent=info.summary
+ if(cid==='zbase'&&$('refCompare').checked)$('refCompare').checked=false
+ drawThumbs();drawRefPanel();paint()
+}
+
+function stop(){cancelAnimationFrame(raf);live=false;$('play').textContent='เล่น'}
+function duration(){return R.zombieActions[id].seconds}
+function frameAt(t){return R.atTimeZombie(id,t,{profile:'R08',baseProfile:activeBase()})}
+
+function paint(){
+ pose=sampleFor(id,u,charId)
+ const flip=$('flip').checked,closeHands=$('hands').checked,closeHead=$('headZoom').checked,closeLegs=$('legZoom').checked
+ const refCmp=$('refCompare').checked&&charId!=='zbase'&&!closeHands&&!closeHead&&!closeLegs
+ const lineup=$('lineupMode').checked&&!closeHands&&!closeHead&&!closeLegs&&!refCmp
+ const profCmp=$('profilesMode').checked&&!closeHands&&!closeHead&&!closeLegs&&!refCmp&&!lineup
+ const showBones=$('bones').checked,showProps=$('props').checked
+ const view=R.zombieActions[id]
+ let scale=view.scale||1,cx=view.center||0,y=view.ground??524
+
+ if(closeHead){scale=2.55;cx=pose.ear.x;y=275-scale*(pose.ear.y+36)}
+ else if(closeHands){
+  const [a,b]=pose.arm
+  scale=Math.min(4.5,680/(110+Math.abs(a.wrist.x-b.wrist.x)),490/(110+Math.abs(a.wrist.y-b.wrist.y)))
+  cx=0;y=280
+  for(const arm of pose.arm){const ang=arm.hand+Math.PI/2;cx+=(arm.wrist.x+16*Math.cos(ang))/2;y-=scale*(arm.wrist.y+16*Math.sin(ang))/2}
+ }else if(closeLegs){
+  const l0=pose.leg[0],l1=pose.leg[1]
+  const xs=[l0.knee.x,l0.ankle.x,l0.toe.x,l1.knee.x,l1.ankle.x,l1.toe.x]
+  const ys=[l0.knee.y,l0.ankle.y,l0.toe.y,l1.knee.y,l1.ankle.y,l1.toe.y]
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys)
+  scale=Math.min(2.6,640/Math.max(120,maxX-minX+120),440/Math.max(120,maxY-minY+100))
+  cx=(minX+maxX)/2;y=305-scale*((minY+maxY)/2)
+ }
+
+ ctx.setTransform(2,0,0,2,0,0)
+ ctx.fillStyle='#f1ecdd';ctx.fillRect(0,0,800,560)
+ ctx.fillStyle='#d9d8c7'
+ for(let xx=0;xx<800;xx+=25)for(let yy=15;yy<(profCmp?530:Math.min(560,y));yy+=25)ctx.fillRect(xx,yy,1.6,1.6)
+ if(!profCmp){
+  ctx.fillStyle='#d6dbc9';ctx.fillRect(0,y,800,560)
+  ctx.fillStyle='#5c7464';ctx.fillRect(0,y-1,800,1)
+  if(pose.groundOffset!==undefined&&!refCmp&&!lineup){
+   const tickW=pose.cycleTravel?pose.cycleTravel/Math.max(1,Math.round(pose.cycleTravel/100)):100
+   const stepPx=tickW*scale,off=(((flip?1:-1)*pose.groundOffset*scale)%stepPx+stepPx)%stepPx
+   ctx.fillStyle='#728c7a'
+   for(let gx=off-stepPx;gx<=800+stepPx;gx+=stepPx)ctx.fillRect(gx,y,2,10)
+  }
+ }
+
+ if(refCmp){
+  const refScale={'Z01':0.985,'Z02':1.0,'Z03':0.937,'Z04':0.761,'Z05':1.015}[charId]||1.0
+  const k=Math.min(scale*0.86,0.86),refH=496*k*refScale
+  R.drawZombieRef(ctx,charId,110,y-refH,200,refH)
+  ctx.fillStyle='#3b5443';ctx.font='bold 14px Thai';ctx.textAlign='center'
+  ctx.fillText('ชีตซอมบี้ ('+charId+')',210,546)
+  ctx.strokeStyle='#c0c9b4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(320,82);ctx.lineTo(320,y);ctx.stroke()
+  R.draw(ctx,pose,{x:540+k*(flip?cx:-cx),y,scale:k,flip,bones:showBones,props:showProps,character:charId})
+  ctx.fillStyle='#1f3229';ctx.fillText('Zombie Rig ('+charId+' • R08/'+pose.baseProfile+')'+(flip?' • ซ้าย':''),540,546)
+  ctx.textAlign='left'
+ }else if(lineup){
+  const k=Math.min(scale*0.55,0.55),slots=['Z01','Z02','Z03','Z04','Z05'],xs=[96,248,400,552,704]
+  for(let i=0;i<5;i++){
+   const cid=slots[i],lp=sampleFor(id,u,cid)
+   if(lp.groundOffset!==undefined){
+    const tickW=lp.cycleTravel?lp.cycleTravel/Math.max(1,Math.round(lp.cycleTravel/100)):100
+    const sp=tickW*k,off=(((flip?1:-1)*lp.groundOffset*k)%sp+sp)%sp
+    ctx.save();ctx.beginPath();ctx.rect(xs[i]-70,y,140,12);ctx.clip();ctx.fillStyle='#728c7a'
+    const m0=Math.floor(-70/sp)-1,m1=Math.ceil(70/sp)+1
+    for(let m=m0;m<=m1;m++)ctx.fillRect(xs[i]+m*sp+off,y,2,8)
+    ctx.restore()
+   }
+   R.draw(ctx,lp,{x:xs[i]+k*(flip?cx:-cx),y,scale:k,flip,bones:showBones,props:showProps,character:cid})
+   ctx.fillStyle='#1f3229';ctx.font='bold 12px Thai';ctx.textAlign='center'
+   ctx.fillText(cid+' '+R.zombieCharacters[cid].name,xs[i],546)
+  }
+  ctx.textAlign='left'
+ }else if(profCmp){
+  const pids=['R01','R02','R03','R04','R05','R06','R07'],cols=[104,301,499,696],rowsY=[272,532]
+  const k=Math.min(scale*0.42,0.42)
+  for(const gy of rowsY){ctx.fillStyle='#d6dbc9';ctx.fillRect(0,gy,800,28);ctx.fillStyle='#5c7464';ctx.fillRect(0,gy-1,800,1)}
+  for(let pi=0;pi<pids.length;pi++){
+   const pid=pids[pi],r=Math.floor(pi/4),c=pi%4,gx=cols[c],gy=rowsY[r]
+   const mp=sampleFor(id,u,charId,pid)
+   R.draw(ctx,mp,{x:gx+k*(flip?cx:-cx),y:gy,scale:k,flip,bones:showBones,props:showProps,character:charId})
+   ctx.fillStyle='#1f3229';ctx.font='bold 12px Thai';ctx.textAlign='center'
+   ctx.fillText(`R08(${pid}) ${R.profiles[pid].name}`,gx,gy+19)
+  }
+  ctx.textAlign='left'
+ }else{
+  R.draw(ctx,pose,{x:400+scale*(flip?cx:-cx),y,scale,flip,bones:showBones,props:showProps,character:charId})
+ }
+
+ if(closeHead||closeHands||closeLegs||profCmp){ctx.fillStyle='#f1ecddde';ctx.fillRect(10,10,305,62)}
+ ctx.fillStyle='#1f3229';ctx.font='bold 18px Thai'
+ const actorTag=profCmp?`เทียบ 7 โครงผู้ติดเชื้อ (${charId})`:lineup?'เทียบ 5 ซอมบี้ (Z01–Z05)':refCmp?`เทียบชีต 1:1 • ${charId}`:`${R.zombieCharacters[charId].name} (R08/${pose.baseProfile})`
+ ctx.fillText(view.label,18,32)
+ ctx.font='bold 13px Thai';ctx.fillStyle='#3f5d47'
+ const extra=pose.rootSpeed!==undefined?' • '+Math.round(pose.rootSpeed)+' u/s'+(pose.flightRatio?' • ลอย '+Math.round(pose.flightRatio*100)+'%':''):''
+ ctx.fillText(actorTag+' • '+pose.id+(flip?' • ซ้าย':'')+extra,18,54)
+ ctx.fillStyle='#d94f2b';ctx.fillRect(18,62,40,4)
+
+ $('clock').textContent=(u*duration()).toFixed(2)+' / '+duration().toFixed(2)+' s'
+ $('phase').value=Math.round(u*1000)
+}
+
+function select(name){
+ stop();id=name
+ const def=R.zombieActions[id]
+ u=def.mark??1;selected=true
+ $('mark').hidden=def.mark===undefined
+ for(const bt of $('groups').children)bt.setAttribute('aria-pressed',String(bt.textContent===def.group))
+ for(const bt of $('modes').children)bt.hidden=!groups.get(def.group).includes(bt.id)
+ for(const bt of $('modes').children)bt.setAttribute('aria-pressed',String(bt.id===name))
+ $('help').textContent=cue[id]||''
+ $('props').disabled=!def.prop
+ paint()
+}
+
+for(const [group,ids] of groups){
+ const bt=document.createElement('button');bt.textContent=group
+ bt.onclick=()=>select(ids[0]);$('groups').append(bt)
+}
+for(const key of Object.keys(R.zombieActions)){
+ const bt=document.createElement('button');bt.textContent=R.zombieActions[key].label;bt.id=key
+ bt.onclick=()=>select(key);$('modes').append(bt)
+}
+
+function tick(now){
+ if(!live)return
+ const d=R.zombieActions[id];u+=(now-before)*parseFloat($('rate').value)/(duration()*1000);before=now
+ if(u>=1){if($('repeat').checked||d.loop)u%=1;else{stop();u=1}}
+ paint();if(live)raf=requestAnimationFrame(tick)
+}
+
+$('profileSelect').onchange=()=>{baseOverride=$('profileSelect').value;paint()}
+$('showRef').onchange=()=>{$('stageWrap').classList.toggle('no-ref',!$('showRef').checked)}
+const viewToggles=['refCompare','lineupMode','profilesMode','headZoom','hands','legZoom']
+for(const tid of viewToggles)$(tid).onchange=()=>{if($(tid).checked)for(const oid of viewToggles)if(oid!==tid)$(oid).checked=false;paint()}
+$('play').onclick=()=>{if(live)return stop();if(selected||u>=1)u=0;selected=false;before=performance.now();live=true;$('play').textContent='หยุด';raf=requestAnimationFrame(tick)}
+$('phase').oninput=()=>{stop();selected=false;u=$('phase').value/1000;paint()}
+$('mark').onclick=()=>select(id)
+$('last').onclick=()=>{stop();u=1;paint()}
+for(const key of ['flip','bones','props'])$(key).onchange=paint
+
+function save(url,ext){
+ const link=document.createElement('a');link.href=url;link.download='F3_'+charId+'_R08'+pose.baseProfile+'_'+pose.id+'_'+Math.round(pose.u*1000)+'.'+ext;link.click()
+}
+$('png').onclick=()=>{
+ const frame=document.createElement('canvas');frame.width=1600;frame.height=1120
+ const flip=$('flip').checked,view=R.zombieActions[id],scale=2*(view.scale||1)
+ R.draw(frame.getContext('2d'),pose,{x:800+scale*view.center*(flip?1:-1),y:2*(view.ground??524),scale,flip,shadow:false,props:$('props').checked,character:charId})
+ save(frame.toDataURL(),'png')
+}
+$('json').onclick=()=>save('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({domain:'zombie',zombieId:charId,profile:'R08',baseProfile:pose.baseProfile,pose,view:{flip:$('flip').checked,props:$('props').checked}},null,2)),'json')
+$('track').onclick=()=>{
+ const fps=24,seconds=duration(),{loop=false}=R.zombieActions[id],frames=[]
+ for(let i=0;i<seconds*fps;i++)frames.push(frameAt(i/fps))
+ if(!loop)frames.push(frameAt(seconds))
+ const view={domain:'zombie',zombieId:charId,profile:'R08',baseProfile:activeBase(),flip:$('flip').checked,props:$('props').checked}
+ const url=URL.createObjectURL(new Blob([JSON.stringify({id,domain:'zombie',fps,seconds,loop,view,frames})],{type:'application/json'}))
+ const link=document.createElement('a');link.href=url;link.download='F3_'+charId+'_'+id+'_24fps.json';link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+
+selectChar('Z01')
+select('zWalkReach')
+Promise.all([document.fonts.ready,R.ready]).then(()=>{drawThumbs();drawRefPanel();paint()})
+</script></html>

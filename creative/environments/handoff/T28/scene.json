@@ -1,0 +1,46 @@
+﻿{
+    "id":  "T28",
+    "episode":  "EP002",
+    "brief_code":  "BG04",
+    "title":  "Auntie Jim House Dining Table Angle (Bare Shell)",
+    "version":  1,
+    "style":  "TRUE_F3",
+    "status":  "OWNER_APPROVED",
+    "canvas_target":  [
+                          1080,
+                          1920
+                      ],
+    "plate_size":  [
+                       1600,
+                       1920
+                   ],
+    "overscan_x_px":  520,
+    "source_far_file":  "T28_PaJim_House_Table_far.png",
+    "source_near_file":  null,
+    "has_near":  false,
+    "alpha_cutout":  "windows",
+    "recommended_sky_parallax":  "../sky_parallax/Backdrop_Thai_SuburbRainyNight_Window.png",
+    "layers":  [
+                   {
+                       "path":  "../sky_parallax/Backdrop_Thai_SuburbRainyNight_Window.png",
+                       "size":  [
+                                    2400,
+                                    1920
+                                ],
+                       "role":  "sky_parallax"
+                   },
+                   {
+                       "path":  "far.png",
+                       "alpha_cutout":  "windows",
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "far"
+                   }
+               ],
+    "recommended_props":  [
+                              "ep002_furniture"
+                          ],
+    "clean_plate_verified":  true
+}

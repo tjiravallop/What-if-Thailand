@@ -1,0 +1,56 @@
+﻿{
+    "id":  "T34",
+    "episode":  "EP002",
+    "brief_code":  "BG10",
+    "title":  "Bangkok Street Shopfront (Rainy Evening)",
+    "version":  1,
+    "style":  "TRUE_F3",
+    "status":  "OWNER_APPROVED",
+    "canvas_target":  [
+                          1080,
+                          1920
+                      ],
+    "plate_size":  [
+                       1600,
+                       1920
+                   ],
+    "overscan_x_px":  520,
+    "source_far_file":  "T34_Street_Shopfront_far.png",
+    "source_near_file":  "T34_Street_Shopfront_near_shutter.png",
+    "has_near":  true,
+    "alpha_cutout":  "sky",
+    "recommended_sky_parallax":  "../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+    "layers":  [
+                   {
+                       "path":  "../sky_parallax/Sky_BKK_RainyDusk_1751.png",
+                       "size":  [
+                                    2400,
+                                    1920
+                                ],
+                       "role":  "sky_parallax"
+                   },
+                   {
+                       "path":  "far.png",
+                       "alpha_cutout":  "sky",
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "far"
+                   },
+                   {
+                       "path":  "near.png",
+                       "transparent":  true,
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "near"
+                   }
+               ],
+    "recommended_props":  [
+                              "prop_t34_rolling_shutter.png",
+                              "street_props"
+                          ],
+    "clean_plate_verified":  true
+}

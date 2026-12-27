@@ -1,0 +1,55 @@
+﻿{
+    "id":  "T31",
+    "episode":  "EP002",
+    "brief_code":  "BG07",
+    "title":  "Car Interior Looking Toward Rear Seat",
+    "version":  1,
+    "style":  "TRUE_F3",
+    "status":  "OWNER_APPROVED",
+    "canvas_target":  [
+                          1080,
+                          1920
+                      ],
+    "plate_size":  [
+                       1600,
+                       1920
+                   ],
+    "overscan_x_px":  520,
+    "source_far_file":  "T31_CarInterior_ToRearSeat_far.png",
+    "source_near_file":  "T31_CarInterior_ToRearSeat_near.png",
+    "has_near":  true,
+    "alpha_cutout":  "windows",
+    "recommended_sky_parallax":  "../sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
+    "layers":  [
+                   {
+                       "path":  "../sky_parallax/Backdrop_BKK_TrafficBokeh_RainyNight.png",
+                       "size":  [
+                                    2400,
+                                    1920
+                                ],
+                       "role":  "sky_parallax"
+                   },
+                   {
+                       "path":  "far.png",
+                       "alpha_cutout":  "windows",
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "far"
+                   },
+                   {
+                       "path":  "near.png",
+                       "transparent":  true,
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "near"
+                   }
+               ],
+    "recommended_props":  [
+
+                          ],
+    "clean_plate_verified":  true
+}

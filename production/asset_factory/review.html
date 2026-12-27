@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · Asset review</title><link rel="stylesheet" href="/review.css">
+<header><strong>SIGNAL STUDIO　/　F3</strong><a href="/decisions.json" download>ส่งออก JSON ↓</a></header>
+<main><h1>ตรวจภาพ</h1><p id="summary"></p>
+<div id="board"></div></main>
+<template id="card"><article>
+<h2></h2><p class="details"></p>
+<div class="pictures"><img alt="ภาพทดสอบ"><img alt="ภาพอ้างอิง"></div>
+<nav><select aria-label="พื้นหลัง"><option value="image">ชิ้นงานจริง</option><option value="black">พื้นดำ</option><option value="white">พื้นขาว</option><option value="alpha">เฟรมโปร่งใส</option></select><span>ภาพอ้างอิง ↑</span></nav>
+<p class="qc"></p><label>เวลาแก้ (นาที) <input type="number" min="0" max="10000" step="0.1"></label>
+<label>สิ่งที่ติดมาจากภาพอ้างอิง <input maxlength="500" placeholder="จดรายละเอียดหรือระบุว่าไม่มี"></label>
+<footer><button>Approve</button><button>Reject</button><button>Regen</button><button>Undo</button></footer>
+</article></template>
+<script src="/review.js"></script></html>

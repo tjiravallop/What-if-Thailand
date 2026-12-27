@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP001 · G5 P0 | ตรวจการเคลื่อนไหว</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151b;color:#f3edda;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:940px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4vw;padding:3vh 4vw}
+video{height:94vh;max-width:49vw;aspect-ratio:9/16;background:#080b0e}
+small,output{color:#7cd9cf;font-variant-numeric:tabular-nums}h1{margin:.35em 0;font-size:1.7rem}
+button{font:inherit;background:#222e3a;color:inherit;border:1px solid #485668;padding:.48em .78em;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#88e0d1;color:#122421}button:hover{border-color:#f5ac69}
+nav{display:flex;gap:.42em;flex-wrap:wrap;margin:.7em 0}input{width:100%;accent-color:#ffa661}p{color:#b9c3cc}
+@media(max-width:720px){main{display:block;padding:1.2vh 4vw}video{display:block;margin:auto;height:54vh;max-width:100%}h1{font-size:1.15rem}nav{margin:.4em 0}button{font-size:14px}}
+</style>
+<main>
+<video id="v" src="EP001-G5-P0-1224-1464.mp4" playsinline muted controls preload="auto"></video>
+<section>
+<small>SIGNAL STUDIO · EP001 / G5 P0 · DRAFT</small>
+<h1>ตรวจการเคลื่อนไหว T09</h1>
+<nav><button id="main" aria-pressed="true">ภาพหลัก</button><button id="phone" aria-pressed="false">มือถือฟ้าใส</button></nav>
+<output id="readout"></output>
+<input id="frame" aria-label="เฟรม G3" type="range" min="1224" max="1463" value="1224">
+<nav><button id="prev">−1 เฟรม</button><button id="next">+1 เฟรม</button>
+<button id="normal" aria-pressed="true">1×</button><button id="slow" aria-pressed="false">0.25×</button></nav>
+<nav><button data-f="1224">ยื่นมือ</button><button data-f="1316">คว้าแขน</button><button data-f="1371">ผงะ</button><button data-f="1398">กุมแขน</button></nav>
+<p>ใช้ลูกศรซ้ายและขวาดูทีละเฟรม สลับมุมในช่วง 1320–1370 เพื่อเทียบจุดปากและตา</p>
+<small>24 fps · ภาพทดลองไม่มีเสียงและซับ · รอตรวจสิทธิ์</small>
+</section>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const video=byId('v'), slider=byId('frame')
+let first=1224,last=1463,rate=1
+function current(){return Math.min(last,first+Math.floor(video.currentTime*24+.0001))}
+function update(){
+  const f=current()
+  slider.value=f
+  byId('readout').textContent=(f<1320?'SC05 SH03':f<1371?'SC06 SH01':'SC06 SH02')+' · เฟรม '+f
+}
+function seek(f){
+  video.pause()
+  video.currentTime=(Math.min(last,Math.max(first,f))-first+.25)/24
+  update()
+}
+function camera(phone,f=current()){
+  if(phone && (f<1320 || f>=1371))f=1320
+  first=phone?1320:1224
+  last=phone?1370:1463
+  slider.min=first
+  slider.max=last
+  byId('phone').setAttribute('aria-pressed',phone)
+  byId('main').setAttribute('aria-pressed',!phone)
+  video.onloadedmetadata=()=>{video.playbackRate=rate;seek(f)}
+  video.src=phone?'FAH-POV-1320-1371.mp4':'EP001-G5-P0-1224-1464.mp4'
+}
+byId('main').onclick=()=>camera(false)
+byId('phone').onclick=()=>camera(true)
+for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>{
+  const f=Number(b.dataset.f)
+  if(first===1320)camera(false,f)
+  else seek(f)
+}
+for(const [id,speed] of [['normal',1],['slow',.25]])byId(id).onclick=()=>{
+  rate=speed
+  video.playbackRate=rate
+  byId('normal').setAttribute('aria-pressed',rate===1)
+  byId('slow').setAttribute('aria-pressed',rate===.25)
+}
+byId('prev').onclick=()=>seek(current()-1)
+byId('next').onclick=()=>seek(current()+1)
+slider.oninput=()=>seek(Number(slider.value))
+document.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    seek(current()+(e.key==='ArrowRight'?1:-1))
+  }
+}
+function tick(){update();requestAnimationFrame(tick)}
+tick()
+</script>
+</html>

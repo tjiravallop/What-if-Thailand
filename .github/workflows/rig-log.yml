@@ -1,0 +1,23 @@
+name: Rig handoff
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  rig-log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify phase log
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ "$BASE" =~ ^0+$ ]]; then BASE=$(git merge-base origin/main "$TIP"); fi
+          BASE=$(git merge-base "$BASE" "$TIP")
+          if git cat-file -e "$BASE:RIG_ROADMAP.md" 2>/dev/null; then
+            python3 tools/check_rig_log.py "$BASE" "$TIP"
+          else
+            echo 'Initial rollout of the roadmap'
+          fi

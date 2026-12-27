@@ -1,0 +1,65 @@
+{
+  "canon_id": "WIT-S01-v1.8",
+  "source": "WIT_S01_SERIES_BIBLE_v1.8.md §4 (ZR-01 to ZR-12)",
+  "rules": {
+    "ZR-01": "Classic Zombie เดินช้า ไม่วิ่ง; อันตรายเมื่อคนติดในพื้นที่จำกัด ถูกล้อม หรือไม่ทันระวัง",
+    "ZR-02": "สติปัญญาต่ำ มองเห็นการเคลื่อนไหว ไวต่อเสียง มีกลิ่นบ้างแต่ไม่แม่นยำ",
+    "ZR-03": "เปิดประตูไม่เป็น ปีนบันไดได้ช้า ปีนกำแพงและว่ายน้ำไม่ได้",
+    "ZR-04": "ไม่ตอบสนองความเจ็บปวดแบบมนุษย์",
+    "ZR-05": "การกัดเป็นช่องทางติดเชื้อหลัก; ช่องทางอื่น TBD ไม่สมมติว่าแพร่ทางอากาศหรือทำให้ทุกคนติดโดยอัตโนมัติ",
+    "ZR-06": "ระยะเปลี่ยนสภาพหลายสิบนาทีถึงหลายชั่วโมง แตกต่างตามบุคคล; เวลาที่แน่นอนของแต่ละคนบันทึกใน Infection Tracker เมื่ออนุมัติ",
+    "ZR-07": "ยังไม่ทราบแน่ชัดว่าผู้ติดเชื้อเสียชีวิตแล้วฟื้นหรือยังมีชีวิตอยู่; ความจริงภายในจักรวาลยัง TBD ห้ามเฉลยเอง",
+    "ZR-08": "ไม่จดจำคนเดิมอย่างมีสติในช่วงต้น; อาจมีท่าทางเดิมที่ไม่สื่อความฉลาดอย่างชัดเจน",
+    "ZR-09": "ไม่มีสัตว์ติดเชื้อใน Season 1",
+    "ZR-10": "ต้นกำเนิดปริศนา ไม่เฉลยใน Season 1; ทิ้งเบาะแสที่ตรวจสอบความต่อเนื่องได้",
+    "ZR-11": "โลกนี้มีหนังและเกมซอมบี้อยู่แล้ว บางคนเชื่อทันที บางคนไม่เชื่อ",
+    "ZR-12": "ช่วงท้าย: การรวมฝูงผิดปกติ พฤติกรรมคล้ายชีวิตเดิม และการสังเกตมนุษย์ (33C+D+F); ยังไม่เพิ่มความเร็ว การเปิดประตู หรือซอมบี้สัตว์เป็น canon"
+  },
+  "machine_checks": {
+    "zombie_banned_actions": [
+      "zRunChase",
+      "zRunStagger",
+      "run",
+      "runPanic",
+      "runClassic",
+      "jogLight",
+      "dash",
+      "leap",
+      "leapVault",
+      "vaultOver",
+      "ladderClimb"
+    ],
+    "zombie_banned_tags": [
+      "zombie_run",
+      "zombie_open_door",
+      "zombie_climb_wall",
+      "zombie_swim",
+      "infected_animal"
+    ],
+    "zombie_allowed_slow_actions": [
+      "zIdleHunch",
+      "zIdleTwitch",
+      "zAlertTurn",
+      "zIdleStop",
+      "zWalkDrag",
+      "zWalkReach",
+      "zWalkLurch",
+      "zCrawlDrag",
+      "zAttackClaw",
+      "zAttackDouble",
+      "zBiteLunge",
+      "zCrowdPush",
+      "zHurtRecoil",
+      "zDeathBack",
+      "zDeathForward",
+      "zRiseUnnatural"
+    ],
+    "allow_human_running": true,
+    "allow_optional_lip_sync": true,
+    "locked_ep001_injuries": {
+      "INF-001": { "character": "EP001-G01", "side": "anatomical_left_forearm", "phone_hand": "anatomical_right", "human_at_ep001_end": true },
+      "INF-002": { "character": "EP001-G02", "side": "anatomical_right_hand_dorsum", "human_at_ep001_end": true },
+      "INF-003": { "character": "EP001-G03", "side": "anatomical_right_upper_arm", "human_at_ep001_end": true }
+    }
+  }
+}

@@ -1,0 +1,953 @@
+{
+  "episode": "EP002",
+  "version": "motion-blocking-v2",
+  "owner": "03 มูฟ (MOVE)",
+  "base_art_branch": "wit/ep002/art",
+  "base_art_commit": "6de02c5",
+  "base_work_commit": "3118926",
+  "engine_compat": {
+    "rig": "F3 Master Rig V5 + P9 8-angle (creative/pose_rig/p9/scenes/)",
+    "canvas": [1080, 1920],
+    "plate": [1600, 1920],
+    "fps": 24,
+    "rig_unit_height_px": 540,
+    "scale_formula": "char_height_px / 540",
+    "zombie_side_angle_note": "90°/270° ใช้มุมทดแทนตามมติ 00 ต้น (EP002 ใช้ Z เฉพาะ silhouette ใน SH15-SH16)"
+  },
+  "safeguards": {
+    "no_child_cast": true,
+    "forbidden_cast_ids": ["04", "04A", "04B", "28", "28A", "28B"],
+    "no_gore_open_wound": true,
+    "hide_t14_near_in_sh19": true,
+    "do_not_stretch_t34_near": true,
+    "never_place_24A_on_T31_rear_bench": true,
+    "lock_sh04_left_road_right_sidewalk": true,
+    "no_full_render_before_real_tts": true
+  },
+  "shot_count": 20,
+  "total_est_dur_s": 120,
+  "shots": [
+    {
+      "shot_id": "SC01_SH01",
+      "scene": "SC01",
+      "est_start_s": 0.0,
+      "est_end_s": 4.0,
+      "est_dur_s": 4.0,
+      "bg_id": "T19",
+      "layer_rules": {
+        "show_near": true,
+        "vehicles_below_near": true
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "pan_high", "note": "High pan over red taillights" },
+        { "t0": 2.0, "t1": 4.0, "move": "zoom_in_fast", "note": "Fast zoom into gridlocked junction" }
+      ],
+      "actors": [],
+      "props_motion": [
+        { "prop": "T19_HighAngle_Rear + B05/altis_taxi_green_yellow.png", "road_y_range": [820, 1400], "motion": "static_gridlock_taillight_glow" }
+      ]
+    },
+    {
+      "shot_id": "SC01_SH02",
+      "scene": "SC01",
+      "est_start_s": 4.0,
+      "est_end_s": 9.0,
+      "est_dur_s": 5.0,
+      "bg_id": "T25",
+      "layer_rules": {
+        "show_near": true,
+        "crowd_behind_near_pillar": true,
+        "overlay": "episodes/EP002/art/effects/time_badges.html (17:55 น.)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.5, "move": "wide_hold", "note": "Crowd rushing past BTS pillar" },
+        { "t0": 2.5, "t1": 5.0, "move": "pan_to_clock", "note": "Pan to 17:55 time badge" }
+      ],
+      "actors": [
+        {
+          "character_id": "05/05A",
+          "role": "bystander_pillar",
+          "motion_id": "f3.idleBreath",
+          "rig_action": "idleBreath",
+          "expr": "worry",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1580,
+          "char_height_px": 590,
+          "scale": 1.093,
+          "x_start": 420,
+          "x_end": 420,
+          "depth": "foreground",
+          "foot_lock": true
+        },
+        {
+          "character_id": "13/13A",
+          "role": "crowd_runner_1",
+          "motion_id": "f3.runPanic",
+          "rig_action": "runPanic",
+          "expr": "fear",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1440,
+          "char_height_px": 430,
+          "scale": 0.796,
+          "x_start": 180,
+          "x_end": 1220,
+          "depth": "mid_behind_pillar",
+          "foot_lock": false
+        },
+        {
+          "character_id": "14/14A",
+          "role": "crowd_runner_2",
+          "motion_id": "f3.walkBrisk",
+          "rig_action": "walkBrisk",
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1380,
+          "char_height_px": 390,
+          "scale": 0.722,
+          "x_start": 80,
+          "x_end": 940,
+          "depth": "deep_behind_pillar",
+          "foot_lock": false
+        }
+      ]
+    },
+    {
+      "shot_id": "SC01_SH03",
+      "scene": "SC01",
+      "est_start_s": 9.0,
+      "est_end_s": 14.0,
+      "est_dur_s": 5.0,
+      "bg_id": "T30",
+      "layer_rules": { "show_near": false },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.5, "move": "parallax_wide", "note": "Crowd exiting left-to-right" },
+        { "t0": 2.5, "t1": 5.0, "move": "cut_in_medium", "note": "Cut-in 01A checking phone" }
+      ],
+      "actors": [
+        {
+          "character_id": "01/01A",
+          "role": "fasai",
+          "motion_id": "f3.walkBrisk",
+          "rig_action": "walkBrisk",
+          "transition_to": { "at_s": 2.5, "motion_id": "scroll", "expr": "worry", "angle": 45 },
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1640,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_start": 320,
+          "x_end": 620,
+          "depth": "foreground",
+          "foot_lock": false
+        },
+        {
+          "character_id": "02/02A",
+          "role": "crowd_office_1",
+          "motion_id": "f3.walkBrisk",
+          "rig_action": "walkBrisk",
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1600,
+          "char_height_px": 620,
+          "scale": 1.148,
+          "x_start": 160,
+          "x_end": 960,
+          "depth": "mid",
+          "foot_lock": false
+        },
+        {
+          "character_id": "13/13A",
+          "role": "crowd_runner_3",
+          "motion_id": "f3.run",
+          "rig_action": "run",
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1570,
+          "char_height_px": 590,
+          "scale": 1.093,
+          "x_start": 60,
+          "x_end": 1180,
+          "depth": "mid_back",
+          "foot_lock": false
+        },
+        {
+          "character_id": "14/14A",
+          "role": "crowd_office_2",
+          "motion_id": "f3.walk",
+          "rig_action": "walk",
+          "expr": "neutral",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1560,
+          "char_height_px": 580,
+          "scale": 1.074,
+          "x_start": 500,
+          "x_end": 1120,
+          "depth": "mid_back",
+          "foot_lock": false
+        }
+      ]
+    },
+    {
+      "shot_id": "SC02_SH04",
+      "scene": "SC02",
+      "est_start_s": 14.0,
+      "est_end_s": 18.0,
+      "est_dur_s": 4.0,
+      "bg_id": "T30",
+      "layer_rules": {
+        "show_near": false,
+        "taxi_prop": "episodes/EP002/art/props/taxi_green_yellow_clean.png (left road lane x:120..560, road_y=1560, height=360px)",
+        "side_lock": "taxi+24A on left_road_lane (x:120..560, road_y=1560); 01A on right_sidewalk (x:640..820, ground_y=1640)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "medium_two_shot", "note": "01A on right sidewalk hails taxi on left road lane" },
+        { "t0": 2.0, "t1": 4.0, "move": "cut_in_driver", "note": "24A deadpan inside taxi cabin then window snaps shut" }
+      ],
+      "actors": [
+        {
+          "character_id": "24/24A",
+          "role": "taxi_driver",
+          "motion_id": "drive",
+          "rig_action": "drive",
+          "expr": "neutral",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1560,
+          "char_height_px": 620,
+          "scale": 1.148,
+          "x_range": [120, 560],
+          "x_start": 340,
+          "x_end": 340,
+          "depth": "left_road_lane_inside_taxi",
+          "foot_lock": true,
+          "note": "Inside taxi on left road lane (x:120..560, road_y=1560), facing right toward 01A; window tint slides up at t=3.2-3.6s"
+        },
+        {
+          "character_id": "01/01A",
+          "role": "fasai_hailing",
+          "motion_id": "wave",
+          "rig_action": "wave",
+          "expr": "worry",
+          "angle": 45,
+          "flip": true,
+          "ground_y": 1640,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_range": [640, 820],
+          "x_start": 730,
+          "x_end": 730,
+          "depth": "right_sidewalk",
+          "foot_lock": true,
+          "note": "Standing on right sidewalk (x:640..820, ground_y=1640), flip=true facing left toward taxi"
+        }
+      ]
+    },
+    {
+      "shot_id": "SC02_SH05",
+      "scene": "SC02",
+      "est_start_s": 18.0,
+      "est_end_s": 22.0,
+      "est_dur_s": 4.0,
+      "bg_id": "CUSTOM_HTML_RIDE_APP",
+      "layer_rules": {
+        "overlay": "episodes/EP002/art/overlays/ride_th_surge.html",
+        "safe_box": [120, 780, 288, 1040]
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 1.5, "move": "ui_beat_1", "note": "window.setBeat(1) — 145 THB" },
+        { "t0": 1.5, "t1": 3.0, "move": "ui_beat_2", "note": "window.setBeat(2) — 420 THB" },
+        { "t0": 3.0, "t1": 4.0, "move": "punch_zoom", "note": "window.setBeat(3) — 690 THB" }
+      ],
+      "actors": []
+    },
+    {
+      "shot_id": "SC02_SH06",
+      "scene": "SC02",
+      "est_start_s": 22.0,
+      "est_end_s": 26.0,
+      "est_dur_s": 4.0,
+      "bg_id": "T30",
+      "layer_rules": {
+        "show_near": false,
+        "props": [
+          "creative/environments/handoff/b01/work/T10/props/scooter_maroon.png",
+          "creative/environments/handoff/b01/work/T10/props/helmet.png (soft scale on wide/mid)"
+        ]
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "whip_pan_to_win", "note": "Crowd whips to win stand" },
+        { "t0": 2.0, "t1": 4.0, "move": "push_in_07A", "note": "Push-in 07A pointing helmet" }
+      ],
+      "actors": [
+        {
+          "character_id": "07/07A",
+          "role": "phi_win",
+          "motion_id": "ride",
+          "rig_action": "ride",
+          "transition_to": { "at_s": 2.0, "motion_id": "point", "expr": "smirk", "angle": 45 },
+          "expr": "smirk",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1640,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_start": 620,
+          "x_end": 620,
+          "depth": "foreground",
+          "foot_lock": true
+        },
+        {
+          "character_id": "02/02A",
+          "role": "crowd_win_1",
+          "motion_id": "whip",
+          "rig_action": "whip",
+          "expr": "shock",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1600,
+          "char_height_px": 620,
+          "scale": 1.148,
+          "x_start": 320,
+          "x_end": 320,
+          "depth": "mid",
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC02_SH07",
+      "scene": "SC02",
+      "est_start_s": 26.0,
+      "est_end_s": 30.0,
+      "est_dur_s": 4.0,
+      "bg_id": "T30",
+      "layer_rules": { "show_near": false },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "wide_pan", "note": "Sidewalk overflow" },
+        { "t0": 2.0, "t1": 4.0, "move": "tilt_up", "note": "Tilt up to gridlocking road" }
+      ],
+      "actors": [
+        {
+          "character_id": "05/05A",
+          "role": "crowd_walk_1",
+          "motion_id": "f3.walk",
+          "rig_action": "walk",
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1660,
+          "char_height_px": 660,
+          "scale": 1.222,
+          "x_start": 200,
+          "x_end": 640,
+          "depth": "foreground",
+          "foot_lock": false
+        },
+        {
+          "character_id": "13/13A",
+          "role": "crowd_walk_2",
+          "motion_id": "f3.walk",
+          "rig_action": "walk",
+          "expr": "neutral",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1620,
+          "char_height_px": 620,
+          "scale": 1.148,
+          "x_start": 440,
+          "x_end": 860,
+          "depth": "mid",
+          "foot_lock": false
+        }
+      ]
+    },
+    {
+      "shot_id": "SC03_SH08",
+      "scene": "SC03",
+      "est_start_s": 30.0,
+      "est_end_s": 36.0,
+      "est_dur_s": 6.0,
+      "bg_id": "T28",
+      "layer_rules": {
+        "show_near": false,
+        "props": ["furn_pajim_teak_table.png", "furn_pajim_wood_chair.png"],
+        "overlay": "episodes/EP002/art/effects/time_badges.html (18:10 น.)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 3.0, "move": "side_medium", "note": "10A seated adjusting glasses (18:10)" },
+        { "t0": 3.0, "t1": 6.0, "move": "cut_in_phone", "note": "10A rapid-tapping follow-up alert" }
+      ],
+      "actors": [
+        {
+          "character_id": "10/10A",
+          "role": "pa_jim",
+          "motion_id": "sit",
+          "rig_action": "sit",
+          "transition_to": { "at_s": 3.0, "motion_id": "scroll", "expr": "smirk", "angle": 45 },
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1700,
+          "char_height_px": 680,
+          "scale": 1.259,
+          "x_start": 560,
+          "x_end": 560,
+          "depth": "seated_at_table",
+          "foot_lock": true,
+          "note": "Seated head target y≈780-860; hip aligned to furn_pajim_wood_chair seat"
+        }
+      ]
+    },
+    {
+      "shot_id": "SC03_SH09",
+      "scene": "SC03",
+      "est_start_s": 36.0,
+      "est_end_s": 42.0,
+      "est_dur_s": 6.0,
+      "bg_id": "CUSTOM_HTML_VILLAGE_CHAT",
+      "layer_rules": {
+        "overlay": "episodes/EP002/art/overlays/village_chat_rumor.html",
+        "safe_box": [120, 780, 288, 1040]
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "ui_beat_1", "note": "window.setBeat(1) — ด่วน!!" },
+        { "t0": 2.0, "t1": 4.0, "move": "ui_beat_2", "note": "window.setBeat(2) — ปิดทางด่วนแล้ว!!" },
+        { "t0": 4.0, "t1": 6.0, "move": "ui_beat_3", "note": "window.setBeat(3) — รีบกลับบ้าน!! + read spike" }
+      ],
+      "actors": []
+    },
+    {
+      "shot_id": "SC03_SH10",
+      "scene": "SC03",
+      "est_start_s": 42.0,
+      "est_end_s": 48.0,
+      "est_dur_s": 6.0,
+      "bg_id": "T30",
+      "layer_rules": {
+        "show_near": false,
+        "overlay": "episodes/EP002/art/overlays/phone_rumor_alert_sh10.html"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "medium_01A", "note": "Alert pings on 01A phone" },
+        { "t0": 2.0, "t1": 4.0, "move": "push_in_01A", "note": "01A reading expressway closure rumor" },
+        { "t0": 4.0, "t1": 6.0, "move": "wide_road", "note": "Surrounding cars honk and cut lanes" }
+      ],
+      "actors": [
+        {
+          "character_id": "01/01A",
+          "role": "fasai_shock",
+          "motion_id": "scroll",
+          "rig_action": "scroll",
+          "transition_to": { "at_s": 2.0, "motion_id": "flinch", "expr": "shock", "angle": 0 },
+          "expr": "shock",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1640,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_start": 500,
+          "x_end": 500,
+          "depth": "foreground",
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC03_SH11",
+      "scene": "SC03",
+      "est_start_s": 48.0,
+      "est_end_s": 53.0,
+      "est_dur_s": 5.0,
+      "bg_id": "T19",
+      "layer_rules": {
+        "show_near": true,
+        "vehicles_below_near": true
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.5, "move": "top_down_hold", "note": "Packed lanes" },
+        { "t0": 2.5, "t1": 5.0, "move": "slow_zoom_out", "note": "Endless red taillights" }
+      ],
+      "actors": []
+    },
+    {
+      "shot_id": "SC04_SH12",
+      "scene": "SC04",
+      "est_start_s": 53.0,
+      "est_end_s": 61.0,
+      "est_dur_s": 8.0,
+      "bg_id": "T44 -> T37",
+      "layer_rules": {
+        "show_near": false,
+        "overlay": "episodes/EP002/art/effects/time_badges.html (18:45 น.) + rain_overlay.svg (0-3s)",
+        "prop_attach": "episodes/EP002/art/props/hero_arm_bandage.svg on HERO left forearm (clean bandage, no blood)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 3.0, "move": "exterior_T44", "note": "HERO enters hospital canopy (18:45)" },
+        { "t0": 3.0, "t1": 5.5, "move": "interior_T37_pan", "note": "Pan across crowded waiting room" },
+        { "t0": 5.5, "t1": 8.0, "move": "medium_close_19A", "note": "Nurse 19A urgent triage" }
+      ],
+      "actors": [
+        {
+          "character_id": "hero",
+          "role": "hero_entering",
+          "bg_plate": "T44",
+          "motion_id": "f3.walk",
+          "rig_action": "walk",
+          "expr": "worry",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1560,
+          "ground_y_end": 1400,
+          "char_height_px": 480,
+          "char_height_px_end": 400,
+          "scale": 0.889,
+          "scale_end": 0.741,
+          "x_start": 340,
+          "x_end": 620,
+          "t0": 0.0,
+          "t1": 3.0,
+          "depth": "T44_canopy_approach",
+          "prop_attach": { "file": "episodes/EP002/art/props/hero_arm_bandage.svg", "bone": "arm[1].forearm" },
+          "foot_lock": false
+        },
+        {
+          "character_id": "19/19A",
+          "role": "nurse_triage",
+          "bg_plate": "T37",
+          "motion_id": "talk",
+          "rig_action": "talk",
+          "expr": "worry",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1620,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_start": 620,
+          "x_end": 620,
+          "t0": 3.0,
+          "t1": 8.0,
+          "depth": "T37_foreground",
+          "foot_lock": true
+        },
+        {
+          "character_id": "02/02A",
+          "role": "waiting_patient_1",
+          "bg_plate": "T37",
+          "motion_id": "sit",
+          "rig_action": "sit",
+          "expr": "worry",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1400,
+          "char_height_px": 460,
+          "scale": 0.852,
+          "x_start": 380,
+          "x_end": 380,
+          "t0": 3.0,
+          "t1": 5.5,
+          "depth": "T37_bench_row",
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC04_SH13",
+      "scene": "SC04",
+      "est_start_s": 61.0,
+      "est_end_s": 69.0,
+      "est_dur_s": 8.0,
+      "bg_id": "T37",
+      "layer_rules": {
+        "show_near": false,
+        "prop_attach": "episodes/EP002/art/props/wrist_handkerchief.svg on 21A wrist (clean, no wound)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.5, "move": "two_shot", "note": "21A pressing handkerchief to wrist next to 02B" },
+        { "t0": 2.5, "t1": 5.5, "move": "cut_in_21A", "note": "21A stands up (หักเบี้ยขยัน)" },
+        { "t0": 5.5, "t1": 8.0, "move": "pan_follow", "note": "Pan following 21A out door" }
+      ],
+      "actors": [
+        {
+          "character_id": "21/21A",
+          "role": "factory_worker",
+          "motion_id": "sit",
+          "rig_action": "sit",
+          "transition_to": { "at_s": 2.5, "motion_id": "talk", "expr": "worry", "angle": 45 },
+          "transition_to_2": { "at_s": 5.5, "motion_id": "f3.walk", "expr": "strain", "angle": 90 },
+          "expr": "worry",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1620,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_start": 460,
+          "x_end": 920,
+          "depth": "foreground",
+          "prop_attach": { "file": "episodes/EP002/art/props/wrist_handkerchief.svg", "bone": "arm[0].wrist" },
+          "foot_lock": false
+        },
+        {
+          "character_id": "02/02B",
+          "role": "bystander_waiting",
+          "motion_id": "f3.idleBreath",
+          "rig_action": "idleBreath",
+          "expr": "neutral",
+          "angle": 45,
+          "flip": true,
+          "ground_y": 1620,
+          "char_height_px": 640,
+          "scale": 1.185,
+          "x_start": 760,
+          "x_end": 760,
+          "depth": "foreground",
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC04_SH14",
+      "scene": "SC04",
+      "est_start_s": 69.0,
+      "est_end_s": 76.0,
+      "est_dur_s": 7.0,
+      "bg_id": "T37",
+      "layer_rules": {
+        "show_near": false,
+        "prop_attach": "episodes/EP002/art/props/hero_arm_bandage.svg"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.5, "move": "medium_hero", "note": "HERO watches exit door" },
+        { "t0": 2.5, "t1": 5.0, "move": "cut_in_hand", "note": "Left hand trembling slightly" },
+        { "t0": 5.0, "t1": 7.0, "move": "slow_push_in", "note": "HERO sweating in fear" }
+      ],
+      "actors": [
+        {
+          "character_id": "hero",
+          "role": "hero_waiting",
+          "motion_id": "shake",
+          "rig_action": "shake",
+          "expr": "fear",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1620,
+          "char_height_px": 650,
+          "scale": 1.204,
+          "x_start": 540,
+          "x_end": 540,
+          "depth": "foreground",
+          "prop_attach": { "file": "episodes/EP002/art/props/hero_arm_bandage.svg", "bone": "arm[1].forearm" },
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC05_SH15",
+      "scene": "SC05",
+      "est_start_s": 76.0,
+      "est_end_s": 84.0,
+      "est_dur_s": 8.0,
+      "bg_id": "T32 <-> T31",
+      "layer_rules": {
+        "show_near": true,
+        "shot_reverse_shot": true,
+        "never_place_24A_on_T31_rear_bench": true,
+        "t32_driver_plate": {
+          "steering_wheel_box_plate1600": [975, 745, 1375, 1165],
+          "rearview_mirror_box_plate1600": [646, 416, 954, 514],
+          "rearview_mirror_box_1080": [386, 416, 694, 514]
+        },
+        "t31_ots_fallback_if_no_t32": "Pan T31 hard-left (plate x:0..1080) and place 24A as foreground OTS at x:0..320, standing_ref=1350px (scale=2.500)",
+        "rim_backlight": "episodes/EP002/art/effects/taxi_rim_backlight.svg (below T31 rear glass)",
+        "overlay": "episodes/EP002/art/effects/time_badges.html (18:55 น.) + rain_overlay.svg"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 3.0, "bg": "T32", "move": "driver_front_T32", "note": "24A idling at rain red light on right-hand wheel (18:55)" },
+        { "t0": 3.0, "t1": 5.5, "bg": "T32", "move": "cut_in_rearview_mirror", "note": "Cut-in T32 rearview mirror (x:646..954, y:416..514 plate) showing Z silhouette + red rim backlight" },
+        { "t0": 5.5, "t1": 8.0, "bg": "T31", "move": "reverse_cut_T31_push_in", "note": "Reverse-cut to T31 rear bench: Z silhouette ALONE, slow push-in tilted head" }
+      ],
+      "actors": [
+        {
+          "character_id": "24/24A",
+          "role": "taxi_driver_night_T32",
+          "bg_plate": "T32",
+          "motion_id": "drive",
+          "rig_action": "drive",
+          "expr": "neutral",
+          "angle": 0,
+          "flip": false,
+          "ground_y": 1460,
+          "head_y_range": [560, 760],
+          "char_height_px": 1100,
+          "scale": 2.037,
+          "x_plate1600_range": [1080, 1260],
+          "x_start": 910,
+          "x_end": 910,
+          "t0": 0.0,
+          "t1": 3.0,
+          "depth": "T32_front_right_driver_seat",
+          "foot_lock": true,
+          "note": "Right-hand drive in T32 (plate x:1080..1260 -> canvas x:820..1000, head y:560..760, standing_ref=1100px). NEVER place on T31 rear bench."
+        },
+        {
+          "character_id": "05/Z05",
+          "role": "backseat_passenger_silhouette_T31",
+          "bg_plate": "T31",
+          "motion_id": "twitch",
+          "rig_action": "twitch",
+          "render_mode": "F3Scenes.silhouette",
+          "silhouette_opts": { "color": "#2a2033", "alpha": 0.92, "eyes": false },
+          "expr": "neutral",
+          "angle": 0,
+          "flip": false,
+          "ground_y": 1920,
+          "seat_y": 1400,
+          "clip_bottom_y": 1400,
+          "head_y_range": [620, 800],
+          "visible_upper_px": 760,
+          "char_height_px": 1300,
+          "scale": 2.407,
+          "x_range": [520, 860],
+          "x_start": 690,
+          "x_end": 690,
+          "t0": 5.5,
+          "t1": 8.0,
+          "depth": "T31_rear_bench_center_right_alone",
+          "foot_lock": true,
+          "note": "Z silhouette ALONE on T31 large rear bench (~710px backrest): standing_ref=1300px, visible upper ~760px, hip on seat_y=1400, head touching headrest y:620..800, x:520..860. Also reflected inside T32 mirror at t=3.0-5.5s."
+        }
+      ]
+    },
+    {
+      "shot_id": "SC05_SH16",
+      "scene": "SC05",
+      "est_start_s": 84.0,
+      "est_end_s": 92.0,
+      "est_dur_s": 8.0,
+      "bg_id": "T31 -> T32 -> T34",
+      "layer_rules": {
+        "show_near": true,
+        "shot_reverse_shot": true,
+        "never_place_24A_on_T31_rear_bench": true,
+        "t32_driver_plate": {
+          "steering_wheel_box_plate1600": [975, 745, 1375, 1165],
+          "rearview_mirror_box_plate1600": [646, 416, 954, 514]
+        },
+        "t31_ots_fallback_if_no_t32": "Pan T31 hard-left (plate x:0..1080) and place 24A as foreground OTS at x:0..320, standing_ref=1350px (scale=2.500)",
+        "t34_near_rule": "DO NOT STRETCH T34/near.png (824x960 shutter prop at x:240..880, y:680..1760)",
+        "rim_backlight": "episodes/EP002/art/effects/taxi_rim_backlight.svg (below T31 rear glass)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.5, "bg": "T31", "move": "rear_bench_flash_eyes", "note": "Red light rim flash + faint white eyes snap toward mirror on T31 rear bench (0.5s)" },
+        { "t0": 2.5, "t1": 5.5, "bg": "T32", "move": "cut_in_24A_T32", "note": "Reverse-cut to T32: 24A recoiling at steering wheel on [ติ๊ด!]" },
+        { "t0": 5.5, "t1": 8.0, "bg": "T34", "move": "exterior_T34", "note": "Exterior T34: taxi door bursts open, 24A bolts out" }
+      ],
+      "actors": [
+        {
+          "character_id": "05/Z05",
+          "role": "backseat_silhouette_eyes_T31",
+          "bg_plate": "T31",
+          "motion_id": "alert",
+          "rig_action": "alert",
+          "render_mode": "F3Scenes.silhouette",
+          "silhouette_opts": { "color": "#2a2033", "alpha": 0.95, "eyes": true, "eyeColor": "#f2f7c8" },
+          "expr": "neutral",
+          "angle": 0,
+          "flip": false,
+          "ground_y": 1920,
+          "seat_y": 1400,
+          "clip_bottom_y": 1400,
+          "head_y_range": [620, 800],
+          "visible_upper_px": 760,
+          "char_height_px": 1300,
+          "scale": 2.407,
+          "x_range": [520, 860],
+          "x_start": 690,
+          "x_end": 690,
+          "t0": 0.0,
+          "t1": 2.5,
+          "depth": "T31_rear_bench_center_right_alone",
+          "foot_lock": true,
+          "note": "Z silhouette ALONE on T31 rear bench (standing_ref=1300px, seat_y=1400, head y:620..800, x:520..860); white eyes visible 0.5s"
+        },
+        {
+          "character_id": "24/24A",
+          "role": "taxi_driver_recoil_T32",
+          "bg_plate": "T32",
+          "motion_id": "flinch",
+          "rig_action": "flinch",
+          "expr": "shock",
+          "angle": 0,
+          "flip": false,
+          "ground_y": 1460,
+          "head_y_range": [560, 760],
+          "char_height_px": 1100,
+          "scale": 2.037,
+          "x_plate1600_range": [1080, 1260],
+          "x_start": 910,
+          "x_end": 910,
+          "t0": 2.5,
+          "t1": 5.5,
+          "depth": "T32_front_right_driver_seat",
+          "foot_lock": true,
+          "note": "24A recoiling on [ติ๊ด!] in T32 front right seat (head y:560..760, standing_ref=1100px). Separated cleanly from T31 rear bench."
+        },
+        {
+          "character_id": "24/24A",
+          "role": "taxi_driver_escape_T34",
+          "bg_plate": "T34",
+          "motion_id": "flee",
+          "rig_action": "flee",
+          "expr": "shock",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1700,
+          "char_height_px": 670,
+          "scale": 1.241,
+          "x_start": 440,
+          "x_end": 1020,
+          "t0": 5.5,
+          "t1": 8.0,
+          "depth": "T34_exterior_sidewalk",
+          "foot_lock": false,
+          "note": "Exterior cut to T34: 24A bolts away from taxi (do not stretch T34/near.png)"
+        }
+      ]
+    },
+    {
+      "shot_id": "SC05_SH17",
+      "scene": "SC05",
+      "est_start_s": 92.0,
+      "est_end_s": 102.0,
+      "est_dur_s": 10.0,
+      "bg_id": "T47",
+      "layer_rules": {
+        "show_near": true,
+        "overlay": "episodes/EP002/art/effects/clock_overlay_2230.html",
+        "prop": "episodes/EP002/art/props/factory_badge_scanner.svg"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 3.0, "move": "wide_factory", "note": "Factory line with 22:30 clock overlay" },
+        { "t0": 3.0, "t1": 6.5, "move": "tracking_pan", "note": "21A staggering along yellow walkway" },
+        { "t0": 6.5, "t1": 10.0, "move": "cut_in_scanner", "note": "Badge scan turning green" }
+      ],
+      "actors": [
+        {
+          "character_id": "21/21A",
+          "role": "factory_worker_stagger",
+          "motion_id": "f3.hurtStagger",
+          "rig_action": "hurtStagger",
+          "expr": "strain",
+          "angle": 90,
+          "flip": false,
+          "ground_y": 1480,
+          "ground_y_end": 1660,
+          "char_height_px": 480,
+          "char_height_px_end": 600,
+          "scale": 0.889,
+          "scale_end": 1.111,
+          "x_start": 280,
+          "x_end": 740,
+          "depth": "walkway_behind_right_pillar",
+          "prop_attach": { "file": "episodes/EP002/art/props/wrist_handkerchief.svg", "bone": "arm[0].wrist" },
+          "foot_lock": false
+        },
+        {
+          "character_id": "13/13A",
+          "role": "factory_line_worker",
+          "motion_id": "f3.idleBreath",
+          "rig_action": "idleBreath",
+          "expr": "neutral",
+          "angle": 45,
+          "flip": true,
+          "ground_y": 1500,
+          "char_height_px": 500,
+          "scale": 0.926,
+          "x_start": 820,
+          "x_end": 820,
+          "depth": "mid_line",
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC06_SH18",
+      "scene": "SC06",
+      "est_start_s": 102.0,
+      "est_end_s": 110.0,
+      "est_dur_s": 8.0,
+      "bg_id": "T34",
+      "layer_rules": {
+        "show_near": true,
+        "t34_near_rule": "DO NOT STRETCH T34/near.png (824x960 shutter prop at x:240..880, y:680..1760)",
+        "overlay": "episodes/EP002/art/overlays/ride_th_searching.html (y:288-720) + rain_overlay.svg + time_badges.html (22:45 น.)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 3.0, "move": "medium_01A_rain", "note": "01A under rain (22:45) as opposite street lights drop (single step)" },
+        { "t0": 3.0, "t1": 5.5, "move": "cut_in_phone", "note": "Phone spinning 'กำลังค้นหาคนขับ (690 ฿)' + 'ส่งต่อข้อความแล้ว 99+'" },
+        { "t0": 5.5, "t1": 8.0, "move": "hold_deadpan", "note": "01A deadpan sigh" }
+      ],
+      "actors": [
+        {
+          "character_id": "01/01A",
+          "role": "fasai_ending",
+          "motion_id": "scroll",
+          "rig_action": "scroll",
+          "transition_to": { "at_s": 5.5, "motion_id": "f3.idleBreath", "expr": "neutral", "angle": 0 },
+          "expr": "worry",
+          "angle": 45,
+          "flip": false,
+          "ground_y": 1700,
+          "char_height_px": 670,
+          "scale": 1.241,
+          "x_start": 540,
+          "x_end": 540,
+          "depth": "foreground_sidewalk",
+          "foot_lock": true
+        }
+      ]
+    },
+    {
+      "shot_id": "SC06_SH19",
+      "scene": "SC06",
+      "est_start_s": 110.0,
+      "est_end_s": 118.0,
+      "est_dur_s": 8.0,
+      "bg_id": "T14",
+      "layer_rules": {
+        "show_near": false,
+        "hide_t14_near_reason": "T14/near.png is evening flying birds; must be hidden at 22:45 night",
+        "overlay": "episodes/EP002/art/effects/bkk_night_blackout.html (3 clean step blackouts, <3Hz)"
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 3.0, "move": "aerial_zoom_out", "note": "Bangkok districts darkening (clean steps)" },
+        { "t0": 3.0, "t1": 5.5, "move": "hold_gridlock", "note": "Red taillight gridlock" },
+        { "t0": 5.5, "t1": 8.0, "move": "hold_phone_glow", "note": "Tiny phone screens glowing inside stopped cars" }
+      ],
+      "actors": []
+    },
+    {
+      "shot_id": "SC06_SH20",
+      "scene": "SC06",
+      "est_start_s": 118.0,
+      "est_end_s": 120.0,
+      "est_dur_s": 2.0,
+      "bg_id": "TITLE_CARD_BLACK",
+      "layer_rules": {
+        "overlay": "episodes/EP002/art/overlays/ep003_endcard.html",
+        "hold_frames": 48,
+        "silent": true
+      },
+      "camera_beats": [
+        { "t0": 0.0, "t1": 2.0, "move": "static_hold", "note": "48 frames static silent end card" }
+      ],
+      "actors": []
+    }
+  ]
+}

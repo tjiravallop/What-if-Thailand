@@ -1,0 +1,99 @@
+{
+  "id": "T12",
+  "version": 6,
+  "camera": "BRIDGE",
+  "style": "STYLE_03.png",
+  "status": "DRAFT_ONLY_REFERENCE_PENDING",
+  "references": [
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:Sukhumwit_Road_with_BTS_Asok_and_Asok_Montri_Rd.jpg",
+      "photoDate": "2019-07-23",
+      "author": "Chainwit.",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dateEvidence": "Summary Date + EXIF 2019-07-23 18:29",
+      "downloadURL": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Sukhumwit_Road_with_BTS_Asok_and_Asok_Montri_Rd.jpg",
+      "visualInspected": true,
+      "notes": "รางรถไฟฟ้า/สกายวอล์กซ้าย Terminal 21 ขวา และแนวรถใต้ราง; ทิศ 265.18° จากพิกัดต้นทาง; ตัดคนและโฆษณา; ภาพเก่า ไม่ยืนยันทางเท้าขวาในปัจจุบัน; current session rechecked source metadata and preview image."
+    },
+    {
+      "page": "https://commons.wikimedia.org/wiki/File:ถนนสุขุมวิท_ช่วงเทอร์มินอล_แยกอโศก_เงียบ_Sukhumwit_Road_at_Asok_Intersection.jpg",
+      "photoDate": "2021-04-05",
+      "author": "Chainwit.",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "dateEvidence": "Summary 5 April 2021 17:22:52; EXIF 17:22 on same date; upload 17 May 2021; heading 282.18°.",
+      "visualInspected": true,
+      "downloadURL": "https://upload.wikimedia.org/wikipedia/commons/0/0c/ถนนสุขุมวิท_ช่วงเทอร์มินอล_แยกอโศก_เงียบ_Sukhumwit_Road_at_Asok_Intersection.jpg",
+      "notes": "Newer historical candidate; preview inspected: elevated viaduct with pedestrian walkway directly beneath at left, rounded mall at right, crossing at junction. The draft lacks the continuous left skywalk and simplifies intersection geometry; photo not downloaded or traced. Not a 2026 photo; rights review required."
+    }
+  ],
+  "direction": "EP003 — สุขุมวิทใต้ BTS อโศก มองจากทางเชื่อมไปตามแนวรถถึงแยก เก็บทางเท้าขวา; ภาพเป็นมุมประมาณการ ไม่ยืนยันผังจริง",
+  "changes": "วาดฐานใหม่ลดความรกและมองก้มมากขึ้นตาม STYLE_03; รถทั้งหมดแยกเป็น optional traffic; แผงบอกทางเว้นข้อความและราวสะพานเป็น mid/near; ไม่ใส่คนใน asset; ขอบเสริม 31px ต่อข้างโดยสะท้อนแถบแคบ; ยังไม่ยืนยันความสูงกล้องจริง; v04 changes vehicle props only, six model-inspired raster designs; nonvehicle layers, marks and travel unchanged.; v05: reused 36 library masters; selectable traffic presets, original nonvehicle layers and marks unchanged. | REVISION: Replaced 30 low-angle instances with true elevated-front B05/B06 masters, proportional resize; no 3/4 active. Preset counts {'mixed': 17, 'public_transport': 14, 'ev_premium': 18, 'ev_variants': 18, 'ev_alternate': 18}. EV-labeled legacy presets are fallback traffic, not EV-only; retain names for compatibility. Rail end post added at x587..606 of rail sprite; near actor x1010→995. Blank sign unchanged. Continuous left skywalk and exact intersection remain unverified; base retained. No new model variants claimed.",
+  "anchor": "ประมาณจากความกว้างเลน 3.25 ม. กับรถกว้าง 1.75 ม. และกล้องสะพานสมมติสูง 6.5 ม. horizon≈735px; คนสูง 1.7 ม. ใช้ h≈(footY−735)×1.7/6.5 ลดเล็กน้อยตามมุมก้ม; ทดสอบเฉพาะทางเท้าขวา ไม่ใช่สเกลวัดจริง; ตัวละครด้านข้างใช้เป็นตัวเทียบเท่านั้น",
+  "travel": [
+    24,
+    35,
+    65
+  ],
+  "marks": [
+    [
+      1050,
+      890,
+      81,
+      855,
+      930
+    ],
+    [
+      1390,
+      960,
+      165,
+      920,
+      1010
+    ],
+    [
+      1720,
+      995,
+      244,
+      975,
+      1050
+    ]
+  ],
+  "inputFile": "QA/native_far.png",
+  "propManifest": "props/manifest.json",
+  "optionalTraffic": "traffic_optional.png",
+  "trafficTravel": 24,
+  "vehicleResearch": "references/VEHICLE_RESEARCH.md",
+  "trafficPresets": {
+    "mixed": "traffic_mixed.png",
+    "public_transport": "traffic_public_transport.png",
+    "ev_premium": "traffic_ev_premium.png",
+    "ev_variants": "traffic_ev_variants.png",
+    "ev_alternate": "traffic_ev_alternate.png"
+  },
+  "referenceUseAudit": "references/REFERENCE_AUDIT.json",
+  "reviewStatus": "DRAFT_ONLY — edit review; no production approval",
+  "walkQA": [
+    [
+      1050,
+      890,
+      81,
+      855,
+      930
+    ],
+    [
+      1390,
+      960,
+      165,
+      920,
+      1010
+    ],
+    [
+      1720,
+      995,
+      244,
+      975,
+      1050
+    ]
+  ]
+}

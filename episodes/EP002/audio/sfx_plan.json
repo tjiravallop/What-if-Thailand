@@ -1,0 +1,246 @@
+{
+  "schema": "wit-ep002-sfx-plan/v1",
+  "episode": "EP002",
+  "title": "EP002 · แชร์ก่อน วิ่งทีหลัง — SFX & Ambience Inventory",
+  "timeline_locked": false,
+  "note": "All timestamps are G1 v1.4 draft estimates. Final SFX alignment and commercial rights clearance happen in G6 after voice timing is locked.",
+  "reusable_repo_inventory": [
+    {
+      "id": "REPO_BEEP_1010HZ",
+      "source": ".agents/skills/wit-production/scripts/sound.py",
+      "symbol": "tracks[].beep (1010 Hz sine + smooth ramp)",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC05_SH16 single censor [ติ๊ด!] between SC05_SH16_L01 and SC05_SH16_L02 (~0.33s / 8f)"
+    },
+    {
+      "id": "REPO_FX_STEP",
+      "source": ".agents/skills/wit-production/scripts/effects.py",
+      "symbol": "effect('step')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC01_SH02-03 crowd footsteps, SC04_SH12-13 hospital walk, SC05_SH17 stagger footsteps (via contacts.json)"
+    },
+    {
+      "id": "REPO_FX_RUSH",
+      "source": ".agents/skills/wit-production/scripts/effects.py",
+      "symbol": "effect('rush')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC01_SH01 fast zoom transition, SC01_SH02 crowd exiting train surge"
+    },
+    {
+      "id": "REPO_FX_IMPACT",
+      "source": ".agents/skills/wit-production/scripts/effects.py",
+      "symbol": "effect('impact')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC02_SH05 690 THB punch-zoom accent, SC05_SH16 taxi door burst open low thump layer"
+    },
+    {
+      "id": "REPO_FX_PULSE",
+      "source": ".agents/skills/wit-production/scripts/effects.py",
+      "symbol": "effect('pulse')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC04_SH14 trembling hand suspense beat, SC05_SH16 white-eyes flash sting, SC06_SH19 closing tension"
+    },
+    {
+      "id": "REPO_FX_SIREN",
+      "source": ".agents/skills/wit-production/scripts/effects.py",
+      "symbol": "effect('siren')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC03_SH11 / SC06_SH19 distant city siren bed (low gain)"
+    },
+    {
+      "id": "REPO_FX_PING",
+      "source": ".agents/skills/wit-production/scripts/effects.py",
+      "symbol": "effect('ping') (749 Hz + 1122 Hz)",
+      "status": "CONDITIONAL_REUSE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "Can be used as draft UI ping for SC02_SH05 surge / SC03_SH09 chat, BUT verify pitch separation from 1010 Hz censor beep (prefer softer woodblock/pop tone in G6 final mix)."
+    },
+    {
+      "id": "REPO_P8_CROWD_RUMBLE",
+      "source": "production/lib/audio.py",
+      "symbol": "_synth_cue('crowd_rumble')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC01_SH02-03, SC02_SH07 crowd murmur bed"
+    },
+    {
+      "id": "REPO_P8_TENSE_DRONE",
+      "source": "production/lib/audio.py",
+      "symbol": "_synth_cue('tense_drone')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC04_SH12-14, SC05_SH15-17, SC06_SH19 subtle suspense bed under Charon (C)"
+    },
+    {
+      "id": "REPO_P8_PHONE_BUZZ",
+      "source": "production/lib/audio.py",
+      "symbol": "_synth_cue('phone_buzz')",
+      "status": "READY_REUSABLE",
+      "rights": "Original procedural synthesis in repo (commercial safe)",
+      "ep002_use": "SC03_SH10 phone vibration before Fasai reads village chat"
+    }
+  ],
+  "shot_sfx_list": [
+    {
+      "shot_id": "SC01_SH01",
+      "draft_time": "00:00-00:04",
+      "items": [
+        {"sfx": "Bangkok Friday evening traffic rumble + distant horns", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Fast zoom whoosh accent", "reuse_id": "REPO_FX_RUSH", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC01_SH02",
+      "draft_time": "00:04-00:09",
+      "items": [
+        {"sfx": "Platform crowd rushing / footsteps bed", "reuse_id": "REPO_P8_CROWD_RUMBLE", "status": "REUSE_EXISTING", "rights_needed": false},
+        {"sfx": "Footsteps accents", "reuse_id": "REPO_FX_STEP", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC01_SH03",
+      "draft_time": "00:09-00:14",
+      "items": [
+        {"sfx": "Sukhumvit roadside traffic + crowd chatter", "reuse_id": "REPO_P8_CROWD_RUMBLE", "status": "PARTIAL_REUSE_LAYER_TRAFFIC", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC02_SH04",
+      "draft_time": "00:14-00:18",
+      "items": [
+        {"sfx": "Taxi power window rolling up sharply (snap shut)", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Taxi engine idle + brief brake stop", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC02_SH05",
+      "draft_time": "00:18-00:22",
+      "items": [
+        {"sfx": "UI fare surge ticks (145 -> 420 -> 690 THB)", "reuse_id": "REPO_FX_PING", "status": "CONDITIONAL_REUSE", "rights_needed": false},
+        {"sfx": "690 THB punch-zoom thump", "reuse_id": "REPO_FX_IMPACT", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC02_SH06",
+      "draft_time": "00:22-00:26",
+      "items": [
+        {"sfx": "Motorcycle idle / light throttle rev", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC02_SH07",
+      "draft_time": "00:26-00:30",
+      "items": [
+        {"sfx": "Swelling sidewalk crowd + honking gridlock build", "reuse_id": "REPO_P8_CROWD_RUMBLE", "status": "PARTIAL_REUSE_LAYER_TRAFFIC", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC03_SH08",
+      "draft_time": "00:30-00:36",
+      "items": [
+        {"sfx": "Soft phone keyboard rapid tapping", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Quiet home dining room ambience", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC03_SH09",
+      "draft_time": "00:36-00:42",
+      "items": [
+        {"sfx": "Rapid fictional chat pop/bubble notifications (non-branded, distinct pitch from 1010 Hz censor beep)", "reuse_id": "REPO_FX_PING", "status": "NEW_PREFERRED_G6", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC03_SH10",
+      "draft_time": "00:42-00:48",
+      "items": [
+        {"sfx": "Phone buzz + chat alert ping", "reuse_id": "REPO_P8_PHONE_BUZZ", "status": "REUSE_EXISTING", "rights_needed": false},
+        {"sfx": "Sudden chorus of car horns & lane-cutting tires", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC03_SH11",
+      "draft_time": "00:48-00:53",
+      "items": [
+        {"sfx": "Dense Bangkok gridlock horns + distant siren", "reuse_id": "REPO_FX_SIREN", "status": "PARTIAL_REUSE_LAYER_HORNS", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC04_SH12",
+      "draft_time": "00:53-01:01",
+      "items": [
+        {"sfx": "Hospital waiting room murmur + subtle PA/queue chime (low)", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Low suspense drone transition", "reuse_id": "REPO_P8_TENSE_DRONE", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC04_SH13",
+      "draft_time": "01:01-01:09",
+      "items": [
+        {"sfx": "Chair scrape / bag grab / footsteps exiting door", "reuse_id": "REPO_FX_STEP", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC04_SH14",
+      "draft_time": "01:09-01:16",
+      "items": [
+        {"sfx": "Low heartbeat/pulse suspense sting", "reuse_id": "REPO_FX_PULSE", "status": "REUSE_EXISTING", "rights_needed": false},
+        {"sfx": "Tense drone sustain", "reuse_id": "REPO_P8_TENSE_DRONE", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC05_SH15",
+      "draft_time": "01:16-01:24",
+      "items": [
+        {"sfx": "Taxi interior rain on windshield + muffled wiper & idling engine", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Subtle tense drone underneath silence", "reuse_id": "REPO_P8_TENSE_DRONE", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC05_SH16",
+      "draft_time": "01:24-01:32",
+      "items": [
+        {"sfx": "Channel standard censor beep [ติ๊ด!] (1010 Hz, ~0.33s / 8f, isolated between L01 and L02)", "reuse_id": "REPO_BEEP_1010HZ", "status": "REUSE_EXISTING", "rights_needed": false},
+        {"sfx": "Short suspense hit on white-eyes snap", "reuse_id": "REPO_FX_PULSE", "status": "REUSE_EXISTING", "rights_needed": false},
+        {"sfx": "Taxi door bursting open + exterior gridlock horn chorus", "reuse_id": "REPO_FX_IMPACT", "status": "PARTIAL_REUSE_LAYER_DOOR_HORNS", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC05_SH17",
+      "draft_time": "01:32-01:42",
+      "items": [
+        {"sfx": "Night-shift factory hum / machinery ambience", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "RFID badge scan green confirmation beep (distinct short chime, not 1010 Hz)", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Stagger footsteps", "reuse_id": "REPO_FX_STEP", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC06_SH18",
+      "draft_time": "01:42-01:50",
+      "items": [
+        {"sfx": "Light roadside rain ambience", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true},
+        {"sfx": "Streetlight power-outage heavy electrical drop/hum cut", "reuse_id": null, "status": "NEW_NEEDED_G6", "rights_needed": true}
+      ]
+    },
+    {
+      "shot_id": "SC06_SH19",
+      "draft_time": "01:50-01:58",
+      "items": [
+        {"sfx": "District blackout power-down hums + distant city rain/siren", "reuse_id": "REPO_FX_SIREN", "status": "PARTIAL_REUSE_LAYER_POWER_DROP", "rights_needed": true},
+        {"sfx": "Closing low suspense drone", "reuse_id": "REPO_P8_TENSE_DRONE", "status": "REUSE_EXISTING", "rights_needed": false}
+      ]
+    },
+    {
+      "shot_id": "SC06_SH20",
+      "draft_time": "01:58-02:00",
+      "items": [
+        {"sfx": "Clean silence on end card (per G1 v1.4)", "reuse_id": null, "status": "SILENT", "rights_needed": false}
+      ]
+    }
+  ]
+}

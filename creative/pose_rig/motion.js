@@ -126,11 +126,13 @@
    const raise=step(.14,.43,u)*(1-step(.7,.94,u))
    for(let i=0;i<2;i++){
     if(lift&&!i){
-     const r=mix(0,kick?8:48,f)
-     const ankle=restFoot(74,0,r).ankle
+     const snap=kick?C(0,0,.4,0,.54,1,.62,.98,.76,0,1,0):f
+     const baseR=kick?14*raise:mix(0,48,f)
+     const r=kick?mix(baseR,-40,snap):baseR
+     const ankle=restFoot(74,0,baseR).ankle
      const ready=add(m.hip,102,39)
      const target=kick?add(m.hip,215,-100):add(m.hip,47,12)
-     const foot=lerpPoint(lerpPoint(ankle,ready,raise),target,kick?C(0,0,.4,0,.54,1,.62,.98,.76,0,1,0):f)
+     const foot=lerpPoint(lerpPoint(ankle,ready,raise),target,snap)
      legTo(m,footAt(foot,r*R))
     }else legTo(m,restFoot(i?-67:84))
     const a=i?19:33,b=i?150:147

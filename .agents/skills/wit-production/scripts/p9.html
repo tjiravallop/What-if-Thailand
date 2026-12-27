@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F3 / P9 • ตรวจสีหน้าตรง</title>
+<style>
+*{box-sizing:border-box}body{background:#112d30;color:#fff3d8;font:16px system-ui,sans-serif;margin:0 auto;max-width:1260px;padding:2%}
+header,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #46605d;margin-bottom:20px}
+h1{font:700 22px monospace;letter-spacing:2px}b{color:#ffc469}
+select,button{font:inherit;padding:8px 12px;border:0;background:#254a4b;color:white;border-radius:6px;cursor:pointer}
+button{color:#102e30;background:#ffcf75;font-weight:600}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+label{display:grid;gap:5px;color:#96d1b8;font-size:14px}section{align-items:end}
+canvas{width:100%;display:block;margin:20px 0 8px;border-radius:9px}p{color:#bbd7c8;font-size:14px}input{accent-color:#ffbb48;width:100%}
+</style>
+<header><h1>F3 / P9 &nbsp; FRONT EXPRESSIONS &nbsp; 04</h1><b>รอรีวิว</b></header>
+<section>
+<label>หัวตามชีต<select id="who"></select></label>
+<label>ชุดที่เข้าคู่ได้<select id="suit"></select></label>
+<label>สีหน้า<select id="face"></select></label>
+<label>ท่าทาง<select id="action"></select></label>
+<label>มุมมอง<select id="view"><option value="grid">เทียบ 9 อารมณ์</option><option value="all">ครบ 8 มุม</option></select></label>
+<label>ระยะภาพ<select id="zoom"><option value="head">ซูมหัว</option><option value="full">เต็มตัว</option></select></label>
+<button id="play">เล่น</button><button id="step">+1 เฟรม</button>
+</section>
+<canvas width="1600" height="960"></canvas>
+<input type="range" id="seek" min="0" max="47" value="0" aria-label="เฟรม">
+<p id="info"></p>
+<script src="../assets/f3-rig.js"></script><script src="../assets/f3-wardrobe.js"></script><script src="angle.js"></script><script>
+const c=document.querySelector('canvas').getContext('2d'),a={pair:'07/07A',motion:'idle'}
+const el=id=>document.getElementById(id)
+const pairs=[...F3Wardrobe.pairs,...F3Wardrobe.undead]
+const menu=(id,key,label)=>el(id).add(new Option(label,key))
+const thai={shock:'ตกใจ',fear:'กลัว',anger:'โกรธ',worry:'กังวล',cry:'ร้องไห้',smirk:'ยิ้มมุมปาก',happy:'ดีใจ',laugh:'หัวเราะ',strain:'ออกแรง',infected:'ติดเชื้อ'}
+for(const id of [...F3Wardrobe.heads,...F3Wardrobe.undead.map(x=>x.head)])menu('who',id,id)
+for(let i=0;i<360;i+=45)menu('view',i,i+'°')
+el('who').value='07A'
+let paused=true,frame=0,last=0
+function grid(){
+ const id=el('who').value
+ c.fillStyle='#112d30';c.fillRect(0,0,1600,960)
+ for(const [index,face] of F3Wardrobe.expressions.entries()){
+  const x=index%3*1600/3,y=Math.floor(index/3)*320
+  c.save();c.translate(x,y)
+  c.fillStyle='#f6efde';c.fillRect(4,4,525,312)
+  c.fillStyle='#214649';c.fillRect(4,4,192,312)
+  c.fillStyle='#ffd684';c.font='bold 28px system-ui';c.textAlign='center'
+  c.fillText(thai[face],100,52,179)
+  c.fillStyle='#cce2d8';c.font='20px monospace'
+  c.fillText(face,100,84);c.fillText('P5   /   45°',100,289)
+  c.save();c.translate(100,179);c.scale(3.55,3.55)
+  F3Wardrobe.sheetHead(c,id,face);c.restore()
+  c.translate(362,191);c.scale(5.22,5.22)
+  F3Wardrobe.portrait(c,id,0,face)
+  c.restore()
+ }
+ el('info').textContent=id+'    /    ภาพเล็กคือมุมเฉียงเดิม ภาพใหญ่คือหน้าตรง กดภาพเพื่อดูอารมณ์นั้นกับท่าที่เลือก'
+}
+function show(t){
+ if(el('view').value==='grid')return grid()
+ const selection=el('view').value, all=selection==='all'
+ c.fillStyle='#112d30';c.fillRect(0,0,1600,960)
+ for(let i=0;i<(all?8:1);i++){
+  const angle=all?i*45:Number(selection)
+  const w=all?400:1600,h=all?480:960
+  c.save();c.translate(i%4*w,Math.floor(i/4)*h)
+  c.beginPath();c.rect(3,3,w-6,h-6);c.clip()
+  c.fillStyle=i%2?'#eae4d5':'#f5efdf';c.fillRect(0,0,w,h)
+  c.fillStyle='#1e4446';c.font='bold 23px monospace';c.fillText(angle+'°',22,36)
+  c.fillStyle='#122c3022';c.fillRect(20,h-32,w-40,2)
+  const u=t%2/2
+  if(el('zoom').value==='head'){
+   const {face}=P9.pose({...a,angle},t,u)
+   const k=Math.min(w/89,h/95)
+   c.translate(w/2,h*.55);c.scale(k,k);c.translate(-face[0],-face[1])
+  }else{
+   c.translate(w/2,h-32)
+   const moving=!['idle','look','turn'].includes(a.motion)
+   const k=Math.min((h-80)/265, moving?w/300:w/245)
+   if(a.pair.includes('/Z')&&a.motion!=='turn')c.translate(-36*k*Math.sin(angle*Math.PI/180),0)
+   c.scale(k,k)
+  }
+  P9.draw(c,{...a,angle},t,u)
+  c.restore()
+ }
+ el('info').textContent=a.pair+'    /    '+a.motion+'    •    '+(frame%48+1)+' / 48    •    24 fps'
+}
+function update(){
+ const compare=el('view').value==='grid'
+ if(compare)pause(true)
+ for(const id of ['play','step','seek','zoom','suit'])el(id).disabled=compare
+ c.canvas.style.cursor=compare?'pointer':'default'
+ a.face=el('face').value
+ a.pair=el('suit').value+'/'+el('who').value;a.motion=el('action').value
+ el('seek').value=frame%48;show(frame/24)
+}
+function switchHead(){
+ const id=el('who').value,prev=el('suit').value,action=el('action').value
+ const z=id.startsWith('Z'),oldFace=el('face').value
+ el('view').options[0].disabled=z
+ if(z&&el('view').value==='grid')el('view').value='0'
+ el('face').replaceChildren()
+ for(const key of z?['infected']:F3Wardrobe.expressions)menu('face',key,thai[key]+' · '+key)
+ el('face').value=z?'infected':F3Wardrobe.expressions.includes(oldFace)?oldFace:'worry'
+ el('suit').replaceChildren();el('action').replaceChildren()
+ const fits=pairs.filter(p=>p.head===id)
+ for(const q of fits)menu('suit',q.outfit,q.outfit+' · '+F3Wardrobe.outfits.find(x=>x.id===q.outfit).label)
+ if(fits.some(x=>x.outfit===prev))el('suit').value=prev
+ for(const m of P9.motions)if(id.startsWith('Z')||!['stagger','chase','lunge'].includes(m))menu('action',m,m)
+ if([...el('action').options].some(o=>o.value===action))el('action').value=action
+ update()
+}
+function pause(state){paused=state;el('play').textContent=state?'เล่น':'หยุด';last=performance.now()}
+el('who').onchange=switchHead
+el('face').onchange=()=>{
+ if(el('view').value==='grid')el('view').value='0'
+ update()
+}
+c.canvas.onclick=e=>{
+ if(el('view').value!=='grid')return
+ const box=c.canvas.getBoundingClientRect()
+ const i=Math.floor(3*(e.clientX-box.left)/box.width)+3*Math.floor(3*(e.clientY-box.top)/box.height)
+ el('face').value=F3Wardrobe.expressions[i]
+ el('face').onchange()
+}
+el('suit').onchange=el('action').onchange=el('view').onchange=el('zoom').onchange=update
+el('step').onclick=()=>{pause(true);frame=(frame+1)%48;update()}
+el('seek').oninput=()=>{pause(true);frame=+el('seek').value;update()}
+el('play').onclick=()=>pause(!paused)
+let elapsed=0
+function tick(ms){
+ if(!paused){
+  elapsed+=Math.max(0,Math.min(ms-last,120))*.024
+  const n=Math.floor(elapsed);elapsed-=n
+  if(n){frame+=n;el('seek').value=frame%48;show(frame/24)}
+ }
+ last=ms;requestAnimationFrame(tick)
+}
+F3Wardrobe.ready.then(()=>{switchHead();requestAnimationFrame(tick)})
+</script></html>

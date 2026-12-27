@@ -1,0 +1,8 @@
+# T12 — reference_pending / rights_hold
+ไม่พบภาพปี 2026 ที่ยืนยันวันถ่ายและสิทธิ์ CC0/PD/CC BY 4.0 ตรงมุมตามใบงานในรอบค้นนี้ ไม่แจกภาพต้นทาง; ลิงก์เท่านั้น
+
+- https://commons.wikimedia.org/wiki/File:Sukhumwit_Road_with_BTS_Asok_and_Asok_Montri_Rd.jpg — Chainwit., Summary Date + EXIF 2019-07-23 18:29; CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; รางรถไฟฟ้า/สกายวอล์กซ้าย Terminal 21 ขวา และแนวรถใต้ราง; ทิศ 265.18° จากพิกัดต้นทาง; ตัดคนและโฆษณา; ภาพเก่า ไม่ยืนยันทางเท้าขวาในปัจจุบัน; current session rechecked source metadata and preview image. https://upload.wikimedia.org/wikipedia/commons/a/ac/Sukhumwit_Road_with_BTS_Asok_and_Asok_Montri_Rd.jpg
+
+- https://commons.wikimedia.org/wiki/File:ถนนสุขุมวิท_ช่วงเทอร์มินอล_แยกอโศก_เงียบ_Sukhumwit_Road_at_Asok_Intersection.jpg — Chainwit., Summary 5 April 2021 17:22:52; EXIF 17:22 on same date; upload 17 May 2021; heading 282.18°.; CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; Newer historical candidate; preview inspected: elevated viaduct with pedestrian walkway directly beneath at left, rounded mall at right, crossing at junction. The draft lacks the continuous left skywalk and simplifies intersection geometry; photo not downloaded or traced. Not a 2026 photo; rights review required. https://upload.wikimedia.org/wikipedia/commons/0/0c/ถนนสุขุมวิท_ช่วงเทอร์มินอล_แยกอโศก_เงียบ_Sukhumwit_Road_at_Asok_Intersection.jpg
+
+Artwork uses earlier draft context and STYLE_03; viaduct, curved mall mass and right sidewalk are depicted, but exact alignment and dimensions are not verified. Simplified advertising and window detail. No source photo bytes in package.

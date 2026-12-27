@@ -1,0 +1,20 @@
+{
+  "project":"P8_FULL_TEST_01","revision":"R01","seed":831,
+  "cast":{
+    "commuter":{"pair":"02/02A","infection":"human","injury":"none","hand":"empty"},
+    "caller":{"pair":"W13/T13","infection":"human","hand":"phone_right"},
+    "runner":{"pair":"F3/hero","infection":"human","hand":"empty"},
+    "guard":{"pair":"23/Z23","infection":"zombie"},
+    "other":{"pair":"09/09A","infection":"human"}
+  },
+  "shots":[
+    {"id":"S01","title":"ก่อนถึงสถานี","line":"ก่อนค่ำ กรุงเทพฯ ยังเดินทางเหมือนทุกวัน","bg":"T14","camera":{"kind":"pan","pan_from":-1,"pan_to":1,"zoom_to":1.06},"props":["boat"],"sound":"เสียงเรือและรถบนสะพาน"},
+    {"id":"S02","title":"สวนกันหน้าเครื่องแตะบัตร","line":"ผู้โดยสารเดินสวนกันที่สถานีอโศก","bg":"T16","camera":{"kind":"tilt","zoom_from":1.1,"zoom_to":1.1,"y_from":-50,"y_to":65,"pan_from":-0.5,"pan_to":0.5},"actors":[{"who":"commuter","mark":0,"crossing":true,"x":-54,"action":"walk","lockStride":true,"speed":0.79},{"who":"other","mark":1,"crossing":true,"x":1134,"flip":true,"action":"walk","speed":0.56,"lockStride":true}],"sound":"แตะบัตรสั้นสองครั้ง"},
+    {"id":"S03","title":"ยี่สิบเอ็ดคนบนชานชาลา","line":"ในฝูงชน มีใครบางคนเริ่มกระตุกผิดจังหวะ","bg":"T15","camera":{"kind":"push_in","zoom_to":1.08,"x_to":39},"actors":[{"who":"commuter","x":365,"y":1630,"scale":2.05,"action":"idleBreath","expression":"worry"},{"who":"caller","x":554,"y":1580,"scale":1.87,"action":"idleBreath","props":["phone_right"]},{"who":"guard","x":900,"y":1540,"scale":1.86,"flip":true,"action":"zIdleTwitch"}],"crowd":{"count":18,"mode":"commute_dense","exclude_outfits":["02","23","W13"],"slots":[[816,1044,0.60],[878,1056,0.63],[935,1068,0.67],[751,1072,0.68],[795,1110,0.76],[860,1125,0.81],[933,1143,0.85],[737,1155,0.88],[690,1190,0.97],[802,1198,1.0],[909,1218,1.04],[630,1238,1.11],[580,1304,1.27],[700,1309,1.27],[849,1337,1.35],[517,1433,1.56],[760,1459,1.62],[565,1482,1.69]]},"sound":"เสียงผู้โดยสารและขบวนรถ"},
+    {"id":"S04","title":"เห็นภัยแล้วกลับตัว","line":"คนแรกที่มองเห็นมัน หยุดแล้วหันกลับทันที","bg":"T15","template":"P6.A","offset":1.65,"roles":["commuter","caller","guard"],"camera":{"kind":"static"},"sound":"เสียงรองเท้าเบรก"},
+    {"id":"S05","title":"วิ่งขนานขบวน","line":"ชายเสื้อส้มวิ่งไปตามแนวชานชาลา","bg":"T15","template":"TRACK","roles":["runner"],"camera":{"kind":"tracking","direction":1},"sound":"ฝีเท้าเร่งผ่านเสา"},
+    {"id":"S06","title":"ทางเดินกลางตู้","line":"เขาวิ่งผ่านเบาะตรงไปยังช่องเชื่อมตู้","bg":"T17","template":"REAR","roles":["runner"],"camera":{"kind":"rear_follow"},"sound":"ฝีเท้าก้องในตู้"},
+    {"id":"S07","title":"เสียหลักตรงขั้นสุดท้าย","line":"อีกฝั่งหนึ่ง ผู้โดยสารสะดุดตรงปลายบันได","bg":"P6-C","template":"P6.C","offset":1.2,"roles":["commuter","other"],"camera":{"kind":"static"},"sound":"รองเท้าครูดและมือแตะพื้น"},
+    {"id":"S08","title":"ข้อความที่มาช้าไป","line":"โทรศัพท์แจ้งเตือนว่า ให้หลีกเลี่ยงสถานีอโศก","bg":"T16","template":"PHONE","roles":["commuter"],"change":{"commuter":{"hand":"phone_right","reason":"หยิบโทรศัพท์หลังลุกขึ้น"}},"camera":{"kind":"push_in","zoom_from":1,"zoom_to":1.24},"props":["phone_right"],"sound":"เสียงสั่นและข้อความเข้า"}
+  ]
+}

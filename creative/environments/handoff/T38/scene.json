@@ -1,0 +1,49 @@
+﻿{
+    "id":  "T38",
+    "episode":  "EP003",
+    "brief_code":  "B04",
+    "title":  "Hospital H01 Document Counter 3/4 (Bare Shell)",
+    "version":  1,
+    "style":  "TRUE_F3",
+    "status":  "OWNER_APPROVED",
+    "canvas_target":  [
+                          1080,
+                          1920
+                      ],
+    "plate_size":  [
+                       1600,
+                       1920
+                   ],
+    "overscan_x_px":  520,
+    "source_far_file":  "T38_H01_DocCounter_34_far.png",
+    "source_near_file":  "T38_H01_DocCounter_34_near.png",
+    "has_near":  true,
+    "alpha_cutout":  "none",
+    "recommended_sky_parallax":  null,
+    "layers":  [
+                   {
+                       "path":  "far.png",
+                       "alpha_cutout":  "none",
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "far"
+                   },
+                   {
+                       "path":  "near.png",
+                       "transparent":  true,
+                       "size":  [
+                                    1600,
+                                    1920
+                                ],
+                       "role":  "near"
+                   }
+               ],
+    "recommended_props":  [
+                              "prop_t38_doc_counter.png",
+                              "prop_h01_desk_folder_stack.png",
+                              "prop_h01_water_cup_desk.png"
+                          ],
+    "clean_plate_verified":  true
+}

@@ -1,0 +1,172 @@
+{
+  "episode_id": "P8_Integration_12s",
+  "title": "P8 Minimal Integration Sample (12s / 288 frames)",
+  "build_mode": "draft",
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "provenance_note": "Pipeline integration test sample (not EP001 canon or publishable clip). Own-original procedural placeholders + verified P5 cast.",
+  "shots": [
+    {
+      "shot_id": "TEST-A",
+      "producer": "f3_rig",
+      "duration_frames": 120,
+      "seed": 101,
+      "provenance": { "status": "OWN_ORIGINAL", "source": "F3Rig + F3Wardrobe + procedural platform placeholder" },
+      "params": {
+        "scene": {
+          "preset": "bts_platform_asok",
+          "clock_text": "17:45  ·  ชานชาลา 1 (TEST-A)",
+          "train_present": true
+        },
+        "camera": { "x_from": -28, "x_to": 28, "zoom_from": 1.0, "zoom_to": 1.04 },
+        "actors": [
+          {
+            "id": "ton_test",
+            "outfit": "02",
+            "head": "02A",
+            "expression": "worry",
+            "x": 360,
+            "y": 1520,
+            "scale": 1.28,
+            "props": ["phone_right"],
+            "sequence": {
+              "duration": 5.0,
+              "timeline": [
+                { "time": 0.0, "motion": "walk", "advance": 160, "emotion": "worry" },
+                { "time": 2.4, "motion": "stop", "item": "phone", "hand": 1, "look": "down", "emotion": "worry" },
+                { "time": 3.8, "motion": "stop", "look": "forward", "emotion": "shock" }
+              ]
+            }
+          },
+          {
+            "id": "commuter_bg",
+            "outfit": "01",
+            "head": "01A",
+            "expression": "worry",
+            "action": "idleBreath",
+            "x": 790,
+            "y": 1440,
+            "scale": 1.12,
+            "flip": true
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "TEST-B",
+      "producer": "custom_html",
+      "duration_frames": 72,
+      "seed": 202,
+      "provenance": { "status": "OWN_ORIGINAL", "source": "episodes/integration_12s/custom/sardine_gag.html" },
+      "params": {
+        "html": "episodes/integration_12s/custom/sardine_gag.html",
+        "assets": ["episodes/integration_12s/assets/sardine_label.png"],
+        "headline": "ขบวนปลากระป๋องสายสุขุมวิท",
+        "accent_color": "#4ee2d4"
+      }
+    },
+    {
+      "shot_id": "TEST-C",
+      "producer": "media_asset",
+      "duration_frames": 96,
+      "seed": 303,
+      "provenance": { "status": "OWN_ORIGINAL", "source": "episodes/integration_12s/assets/test_c_source_with_1khz.mp4" },
+      "params": {
+        "source_type": "video",
+        "path": "episodes/integration_12s/assets/test_c_source_with_1khz.mp4",
+        "trim_in_frames": 0
+      }
+    }
+  ],
+  "overlays": {
+    "draft_banner": "DRAFT PREVIEW — PIPELINE TEST ONLY",
+    "disclaimer": "เรื่องสมมติเพื่อการทดสอบระบบ",
+    "show_shot_stamp": true,
+    "safe_bottom_px": 270,
+    "opening_title": {
+      "start_frame": 0,
+      "end_frame": 72,
+      "title": "WHAT IF: THAILAND",
+      "subtitle": "เมื่อซอมบี้บุกประเทศไทย"
+    },
+    "time_badges": [
+      { "start_frame": 0, "end_frame": 288, "day": "DAY 1", "time": "17:45", "loc": "สถานีอโศก (TEST)" }
+    ]
+  },
+  "subtitles": [
+    {
+      "shot_id": "TEST-A",
+      "offset_frames": 0,
+      "duration_frames": 115,
+      "text": "เย็นวันอังคาร 17:45 รถไฟฟ้าอโศกแน่นจนเหมือนปลากระป๋อง"
+    },
+    {
+      "shot_id": "TEST-B",
+      "offset_frames": 0,
+      "duration_frames": 72,
+      "text": "แต่ในความเบียดเสียดนี้ มีบางอย่างผิดปกติซ่อนอยู่"
+    },
+    {
+      "shot_id": "TEST-C",
+      "offset_frames": 0,
+      "duration_frames": 68,
+      "text": "และขบวนนี้… กำลังจะเปลี่ยนทั้งกรุงเทพฯ"
+    }
+  ],
+  "audio": {
+    "bed_duck_db": -10.0,
+    "fade_out_frames": 24,
+    "cues": [
+      {
+        "id": "narr_hook",
+        "stem": "narration",
+        "shot_id": "TEST-A",
+        "offset_frames": 4,
+        "path": "episodes/integration_12s/assets/test_voice_hook.wav",
+        "gain_db": 0.0,
+        "provenance": { "status": "OWN_ORIGINAL", "source": "offline espeak-ng scratch VO" }
+      },
+      {
+        "id": "sfx_bts_chime",
+        "stem": "sfx",
+        "shot_id": "TEST-B",
+        "offset_frames": 0,
+        "synth": "bts_chime",
+        "duration_frames": 24,
+        "gain_db": -8.0,
+        "provenance": { "status": "OWN_ORIGINAL", "source": "procedural audio.py synth" }
+      },
+      {
+        "id": "amb_transit",
+        "stem": "ambience",
+        "start_frame": 0,
+        "synth": "crowd_rumble",
+        "duration_frames": 288,
+        "gain_db": -18.0,
+        "provenance": { "status": "OWN_ORIGINAL", "source": "procedural audio.py synth" }
+      },
+      {
+        "id": "sfx_end_stinger",
+        "stem": "sfx",
+        "shot_id": "TEST-C",
+        "offset_frames": 48,
+        "synth": "end_stinger",
+        "duration_frames": 48,
+        "gain_db": -9.0,
+        "provenance": { "status": "OWN_ORIGINAL", "source": "procedural audio.py synth" }
+      }
+    ]
+  },
+  "qc": {
+    "intentional_black_ranges": [
+      {
+        "start_frame": 264,
+        "end_frame": 288,
+        "apply_fade": true,
+        "fade_type": "out",
+        "reason": "Planned 1-second master fade to black over frames [264,288) per AT07"
+      }
+    ],
+    "allow_static_ranges": []
+  }
+}

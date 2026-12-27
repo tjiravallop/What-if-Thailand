@@ -1,0 +1,77 @@
+{
+  "id": "B02_EP02_SHOPS_ALLEY_DAY",
+  "episode": "EP002",
+  "series": "SHARED",
+  "brief_code": "batch_02_S3",
+  "title": "B02_EP02_SHOPS_ALLEY_DAY (batch_02 S3, NATURAL)",
+  "version": 1,
+  "style": "TRUE_F3",
+  "color_preset": "NATURAL",
+  "status": "OWNER_SHORTLISTED",
+  "canvas_target": [
+    1080,
+    1920
+  ],
+  "plate_size": [
+    1600,
+    1920
+  ],
+  "overscan_x_px": 520,
+  "source_batch": "batch_02",
+  "source_slot": "S3",
+  "source_seed": 247014801647178,
+  "source_key": "cb5f1e0beb7be6d48c3028218b2851c9dff339d5cc88c8b549c32b1d4e73f695",
+  "far_sha256": "0253e96507ac1f51cd585eeca1c38824e62511605e17c0c95f3d57942f788654",
+  "has_mid": true,
+  "has_near": true,
+  "alpha_cutout": "none",
+  "layers": [
+    {
+      "path": "far.png",
+      "size": [
+        1600,
+        1920
+      ],
+      "role": "far",
+      "pan_factor": 1.0
+    },
+    {
+      "path": "mid.png",
+      "transparent": true,
+      "size": [
+        1600,
+        1920
+      ],
+      "role": "mid",
+      "pan_factor": 1.05
+    },
+    {
+      "path": "near.png",
+      "transparent": true,
+      "size": [
+        1600,
+        1920
+      ],
+      "role": "near",
+      "pan_factor": 1.25
+    }
+  ],
+  "clean_plate_verified": true,
+  "mid_sha256": "d9df76c230a9d606d74de505629a843754291b4ee953fba24f2fbf2431e8f67c",
+  "near_sha256": "7b9331ec8bad9a531360419dc64edfa27fa675ad6d30d38e7d81add4648c6db1",
+  "parallax_pilot": {
+    "max_camera_pan_x_px": 180,
+    "actor_floor_y": 1540,
+    "actor_zone_x": [
+      380,
+      1220
+    ],
+    "sources_used": [
+      "creative/environments/handoff/props_library/Thai_Props_Utility/thai_street_elec_box.png",
+      "creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_bma_trash_bins.png",
+      "creative/environments/handoff/props_library/Thai_Props_Utility/thai_cables_span_horizontal.png",
+      "creative/environments/handoff/props_library/Thai_Props_Utility/thai_pole_streetlight.png"
+    ],
+    "preview_composite": "preview_composite.png"
+  }
+}

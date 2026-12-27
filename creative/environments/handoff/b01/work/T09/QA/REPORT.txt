@@ -1,0 +1,23 @@
+T09 v06 — middle actor visual calibration
+Only middle mark height changed: 562 to 618 px (+9.96%). Foot anchor (883,1426), walking range and far/near marks unchanged. All production PNGs, props, pan settings unchanged. This is a visual adjustment, not a physical measurement. See MID_SCALE_REVIEW.jpg.
+
+--- v05 historical record (prior tests) ---
+WHAT IF THAILAND — T09 / v05 | REVIEW DRAFT ONLY
+Scope: T09 exclusively. START.txt, RESEARCH.txt, DRAW.txt, DELIVERY.md, SCALE.md and B01 T09 reread. No changes to other shots.
+
+ART / PRODUCTION
+Far: exact v04 clean F3 plate (identical bytes). User-approved latest assembled illustration is the source for props only, not pasted as a full background. Source retained at T09/QA/approved_prop_design.png. Hand-traced vector alpha masks isolate actual illustrated pixels (including triangular openings), rather than redraw flat generic loops. Three rounded triangular hanging handles, black straps, overhead rail, branching stainless-steel pole with mounting flange and floor foot, and door-jamb rail. Six individual reusable transparent PNG sprites plus SVG masks and manifest. Mid = wall grab. Near = pole, overhead rail and 3 hanging grips. Pole floor shadow on near; right branch extended to overscan with matching texture. Scene placement in props/manifest.json. Pole placed in near to occlude far/mid QA actor, which avoids prior incorrect layering; for arbitrary actor movement engine should depth-sort independent pole sprite using foot contact. No people/rain/advertisements baked into production layers. Original clean plate was resized proportionally in v04 with mirrored narrow edges; no new resizing of far this revision.
+
+SCALE / CAMERA
+STREET, original approximate three marks retained, height assumption 1.6 m eye and 1.7 m actor; door assumption 2 m. Real car dimensions unverified. Pole foot at about (1140,1600) on 1600 canvas, not an actual survey. Pan travel [24,25,27] deliberately small differential to prevent fixture drift. Branch and grips share near layer. Independently rendered PNGs 1600 x 1920. Actual viewing crop 1080 x 1920.
+
+RESEARCH GATE
+Rechecked Wikimedia file BTS EMU-A2 Interior.jpg on 2026-12-16. Oum13928; date 2020-07-31 14:23:57 (summary; EXIF 14:23); uploaded 2021-02-24; CC BY-SA 3.0. Search of EMU-A2 and rolling stock categories plus 2026 sources did not establish qualifying 2026 interior. Original photo not downloaded or visually re-inspected in this revision. Source link and license preserved. No claim exact current model or physical measurements. CC BY-SA is outside automatic rights whitelist. The 2026 exterior at Mo Chit does not establish interior geometry. Illustration accepted by user for visual style only. Reference_pending and separate rights review remain.
+
+QC PERFORMED
+Independent structural checks: all 3 PNGs 1600x1920, far alpha opaque across three crops, mid/near and 6 sprites have actual 0/255 alpha; far identical to v04. Composited and opened actual preview, tested three pan positions and three hero marks; no visible edge holes, attachments remain aligned at conservative pan. Contact sheet and individual images in QA. Minor hand-mask edge and material highlights may differ from the simpler base. Static near pole may occlude an actor at wrong depth for arbitrary gameplay placement; use independent pole sprite and engine depth sort. Real scale and F3 final acceptance pending. Chromium: direct file:// blocked by administrator; tested same self-contained HTML via page.set_content. Pan distinct, toggles restore baseline, hero distances, exported review JSON version 5, desktop/mobile (390px width no overflow), zero JS errors. Actual local opening on recipient PC unverified. Original review.py check(T09) returned FIX: check photo date separately. Rights also not whitelisted. Unmodified original batch gate not bypassed, full B01 pack not invoked as scope is T09 only. This custom single-scene review includes blocked work intentionally, not official pass.
+
+DISPOSITION: READY FOR VISUAL REVIEW; DRAFT ONLY, NOT PRODUCTION READY. No GitHub push.
+
+
+V06 RETEST: Chromium set_content: mid mark 618 px, selected middle actor, exported review version 6, desktop/mobile screenshot, no JS errors and no mobile horizontal overflow. All prop files and three production layers unchanged. Near/far QA renders unchanged. Local file opening and real-world geometry not verified. Research gate unchanged.

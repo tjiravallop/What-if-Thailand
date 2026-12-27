@@ -1,0 +1,93 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · ตรวจรับฉาก</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b161e;color:#f9ece1;font:16px/1.5 system-ui,sans-serif}
+main{display:flex;align-items:center;gap:4vw;padding:22px;max-width:1100px;margin:auto}
+canvas{width:min(46vw,52vh);background:#152c3d}
+section{flex:1;min-width:0}nav,.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+button,textarea,select{font:inherit;border:1px solid #365361;background:#172c3c;color:#fff1d9;padding:7px 10px;border-radius:7px}
+button{cursor:pointer}button[aria-pressed=true],#save{background:#efac68;color:#131c28}
+h1{font-size:25px;margin:12px 0}p{margin:6px 0;color:#bcd0d9}
+a,small{color:#89dfd6}input{accent-color:#f6af60}
+input[type=range]{flex:1}textarea{display:block;width:100%;resize:vertical}
+@media(max-width:740px){main{display:block;padding:12px}canvas{width:min(100%,29vh);display:block;margin:auto}}
+</style>
+<main><canvas width="1080" height="1920"></canvas><section>
+<small id="batch"></small><nav></nav><h1></h1>
+<div class="row"><button id="start">เล่น</button> ซ้าย<input id="pan" type="range" min="-100" max="100" value="0">ขวา</div>
+<div class="row"><label><input id="mid" type="checkbox" checked>กลาง</label><label><input id="near" type="checkbox" checked>หน้า</label>
+<select id="size" aria-label="เทียบสเกล"><option value="">ฉากเปล่า</option><option value="0">ไกล</option><option value="1">กลาง</option><option value="2">ใกล้</option></select></div>
+<p id="anchor"></p><p id="notes"></p><div id="refs"></div>
+<div class="row"><select id="verdict" aria-label="ผลตรวจ"><option>ยังไม่ตรวจ</option><option>รับ</option><option>แก้</option><option>รอหลักฐาน</option></select><button id="save">ดาวน์โหลดผลตรวจ</button></div>
+<textarea rows="2" placeholder="ระบุจุดที่ต้องแก้ แล้วดาวน์โหลดผลก่อนปิดหน้า"></textarea>
+</section></main>
+<script>
+const data=/*DATA*/
+const $=q=>document.querySelector(q)
+const c=$('canvas').getContext('2d')
+let idx=0,frames=[],active=false,time=0,last=0,request=0
+const results=data.items.map(({scene})=>({id:scene.id,version:scene.version,status:'ยังไม่ตรวจ',note:''}))
+async function decode(src){const i=new Image();i.src=src;await i.decode();return i}
+let actor
+function draw(){
+  if(!frames.length)return
+  const s=data.items[idx].scene,p=Number($('#pan').value)/100
+  c.clearRect(0,0,1080,1920)
+  const layer=i=>c.drawImage(frames[i],-260-p*s.travel[i],0)
+  layer(0)
+  if($('#mid').checked)layer(1)
+  const k=$('#size').value
+  if(k!==''&&s.marks.length){
+    const [y,x,h,l,r]=s.marks[Number(k)],z=h/1003,dx=-p*s.travel[0]
+    c.drawImage(actor,x+dx-z*405,y-z*1620,1080*z,1920*z)
+    c.fillStyle='#55ebdb';c.fillRect(l+dx,y,r-l,3)
+  }
+  if($('#near').checked)layer(2)
+}
+function play(on){active=on;$('#start').textContent=on?'หยุด':'เล่น'}
+async function choose(i){
+ const token=++request
+ const item=data.items[i]
+ const images=await Promise.all([...item.images,data.hero].map(decode))
+ if(token!==request)return
+ idx=i;actor=images.pop();frames=images
+ play(false);time=0;$('#pan').value=0
+ const {scene:s,job:j}=item
+ $('h1').textContent=j.id+' · '+j.title
+ $('#anchor').textContent='สเกลโดยประมาณจาก '+s.anchor
+ $('#notes').textContent=s.direction+' · '+s.changes
+ $('#refs').replaceChildren()
+ for(const r of s.references){
+   const a=document.createElement('a')
+   a.href=r.page;a.target='_blank';a.rel='noopener noreferrer'
+   a.textContent=r.photoDate+' · '+r.author+' · '+r.license+' ↗'
+   $('#refs').append(a,document.createElement('br'))
+ }
+ $('#size').disabled=!s.marks.length;$('#size').value=''
+ $('#verdict').value=results[i].status;$('textarea').value=results[i].note
+ document.querySelectorAll('nav button').forEach((el,n)=>el.setAttribute('aria-pressed',i===n))
+ draw()
+}
+$('#batch').textContent='WHAT IF THAILAND  /  '+data.batch+'  ·  '+results.length+' / 8'
+data.items.forEach(({job},i)=>{
+ const el=document.createElement('button');el.textContent=job.id
+ el.onclick=()=>choose(i);$('nav').append(el)
+})
+$('#pan').oninput=()=>{play(false);draw()}
+$('#start').onclick=()=>{time=Math.asin(Number($('#pan').value)/100);play(!active)}
+for(const id of ['#size','#mid','#near'])$(id).onchange=draw
+$('#verdict').onchange=e=>results[idx].status=e.target.value
+$('textarea').oninput=e=>results[idx].note=e.target.value
+$('#save').onclick=()=>{
+ const a=document.createElement('a')
+ a.download=data.batch+'_review.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function tick(t){
+ if(active){time+=Math.min(.05,(t-last)/1000);$('#pan').value=Math.sin(time)*100;draw()}
+ last=t;requestAnimationFrame(tick)
+}
+if(results.length){choose(0);requestAnimationFrame(tick)}
+else{document.querySelector('main').textContent='ยังไม่มีฉากที่ผ่านการตรวจไฟล์ ดู REPORT.txt'}
+</script></html>
