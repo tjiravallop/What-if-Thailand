@@ -67,7 +67,10 @@ must already be expanded. Validate before rendering, before any cache lookup.
       "type":"object","additionalProperties":false,
       "required":["preset","camera","style","fog"],
       "properties":{
-        "preset":{"const":"corridor_v1"},
+        "preset":{"enum":["corridor_v1","bts_interior_v1","bts_door_v1","bts_platform_v1"]},
+        "doors":{"type":"object","additionalProperties":false,"properties":{
+          "trainL":{"$ref":"#/$defs/leaf"},"trainR":{"$ref":"#/$defs/leaf"},
+          "barrierL":{"$ref":"#/$defs/leaf"},"barrierR":{"$ref":"#/$defs/leaf"}}},
         "shake":{"enum":["steady","fps","3ps"],"default":"steady"},
         "colorPreset":{"enum":["street_d7_chaos", "street_rush_hour", "office_d1", "bts_platform_asok", "bts_interior", "clean_neutral"]},
         "camera":{"oneOf":[{"type":"array","minItems":2,"items":{"$ref":"#/$defs/key"}},{"$ref":"#/$defs/preset"}]},
@@ -110,6 +113,12 @@ must already be expanded. Validate before rendering, before any cache lookup.
         "from":{"type":"number","exclusiveMinimum":0},"to":{"type":"number","exclusiveMinimum":0}
       }
     },
+    "leaf":{
+      "type":"array","minItems":1,"items":{
+        "type":"object","additionalProperties":false,"required":["f","open"],
+        "properties":{"f":{"type":"integer","minimum":0},"open":{"type":"number","minimum":0,"maximum":1}}
+      }
+    },
     "waypoint":{
       "type":"object","additionalProperties":false,"required":["at","f"],
       "properties":{"f":{"type":"integer","minimum":1},"at":{"$ref":"#/$defs/vec","prefixItems":[true,{"const":0}]}}
@@ -120,6 +129,8 @@ must already be expanded. Validate before rendering, before any cache lookup.
       "properties":{
         "id":{"$ref":"#/$defs/id"},
         "face":{"enum":["shock", "fear", "anger", "worry", "cry", "smirk", "happy", "laugh", "strain", "infected"]},
+        "radius":{"type":"number","exclusiveMinimum":0,"default":0.26},
+        "luggage":{"type":"number","minimum":0,"default":0},
         "waypoints":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/waypoint"}},
         "faceTarget":{"$ref":"#/$defs/id"},"strideM":{"type":"number","exclusiveMinimum":0},
         "phase0":{"type":"number","minimum":0,"exclusiveMaximum":1,"default":0},
@@ -173,6 +184,21 @@ different shoulder and left/right side. Only tracking accepts auto. FPS omits
 the owner from drawing and head telemetry but retains footsteps. Apply roll
 in the perspective camera, before rasterization. Two-plate transitions are
 outside this schema. Stage cache keys cover all planner scripts.
+
+## P3-B · BTS pilot
+
+The three BTS preset names select the same connected metre-scale set. See
+[shot examples, limitations and material slots](../creative/bts_25d_demo/README.md).
+BTS alone accepts actor radius, additive luggage clearance and stage.doors.
+Each optional leaf track starts at local f=0, has strictly increasing frames
+and holds its last value. Omitted tracks are closed. Keep L on negative Z
+and R on positive Z on both sides of the cut.
+
+Runtime validation uses Node for BTS swept root checks. The renderer performs
+the final P9-calibrated foot, camera and angle checks before emitting frames.
+An invalid path fails the shot. The renderer never moves an actor or retimes a
+door to get around a collision. Door clearance uses a conservative expanded box.
+The supplied stage material IDs are placeholders awaiting art review.
 
 ## Phase 2 adapter boundary
 

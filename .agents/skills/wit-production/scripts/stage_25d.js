@@ -117,7 +117,9 @@ async ({shot, series, width}) => {
       label(0,2.95,z+.05,2.58,.565,0,'ห้องฉุกเฉิน     ↑','EMERGENCY   /   ER     02','#143a50','#ffbf60')
     }
   }
-  corridor()
+  const bts=stage.preset.startsWith('bts_')
+  const animate=bts?buildBtsStage({T,world,material,stage,library:window.btsLibrary}):null
+  if(!bts) corridor()
 
   const W=1024, X=512, density=2.65
   const vec = (a,b,c) => new T.Vector3(a,b,c)
@@ -365,14 +367,25 @@ async ({shot, series, width}) => {
     camera.updateMatrixWorld()
     return {eye:eye.toArray()}
   }
+  let priorEye
+  const priorView=new Map()
   for(let f=0;f<shot.frames;f++) {
-    const {eye:[x,,z],hideActor}=cameraAt(f)
-    for(const a of states[f]) if(a.id!==hideActor) viewOf(a.yaw,x-a.at[0],z-a.at[2])
+    const {eye,hideActor}=cameraAt(f)
+    if(bts) F3BtsLayout.check(shot,states,f,eye,priorEye,hideActor)
+    priorEye=eye
+    for(const a of states[f]) if(a.id!==hideActor) {
+      const v=viewOf(a.yaw,eye[0]-a.at[0],eye[2]-a.at[2])
+      const change=Math.abs(v-(priorView.get(a.id)??v))
+      if(bts && Math.min(change,360-change)>45) throw Error(shot.id+' P9 view jump '+a.id+' f'+f)
+      priorView.set(a.id,v)
+    }
   }
   window.frameAt=f=>{
     const {eye,hideActor}=cameraAt(f)
+    animate?.(f)
     const samples=actors.map((a,i)=>a.capture(f,eye,states[f][i],a.path.id===hideActor))
     renderer.render(world,camera)
+    if(bts) window.btsDrawCalls=renderer.info.render.calls
     if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR) throw Error('WebGL failed at frame '+f)
     ctx.drawImage(canvas,0,0)
     F3Scenes.applyColorPreset(ctx,preset,width,height)

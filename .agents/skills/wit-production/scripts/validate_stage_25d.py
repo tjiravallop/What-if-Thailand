@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import re
+import subprocess
 from pathlib import Path
 
 
@@ -117,6 +118,22 @@ def validate_path(a, n, ids, p):
     require(math.isfinite(total) and total > 0, p + ".travel")
 
 
+BTS = ("bts_interior_v1", "bts_door_v1", "bts_platform_v1")
+
+
+def door_tracks(tracks, frames):
+    fields(tracks, "doors", "", "trainL trainR barrierL barrierR")
+    for name, keys in tracks.items():
+        require(isinstance(keys, list) and keys, name)
+        prev = -1
+        for key in keys:
+            fields(key, name, "f open")
+            f, u = key["f"], key["open"]
+            require(type(f) is int and prev < f < frames and (prev >= 0 or f == 0), name + ".f")
+            require(number(u) and 0 <= u <= 1, name + ".open")
+            prev = f
+
+
 def validate_shot(q):
     """Validate one expanded stage shot. studio.py owns common cue semantics."""
     fields(q, "shot", "id frames mode stage actors",
@@ -126,10 +143,13 @@ def validate_shot(q):
     require(type(n) is int and n >= 2, "frames")
     require(q["mode"] == "stage_25d", "mode")
     s = q["stage"]
-    fields(s, "stage", "preset camera style fog", "colorPreset shake")
+    bts = isinstance(s, dict) and s.get("preset") in BTS
+    fields(s, "stage", "preset camera style fog", "colorPreset shake" + (" doors" if bts else ""))
+    if bts:
+        door_tracks(s.get("doors", {}), n)
     require(s.get("colorPreset", "clean_neutral") in PRESETS, "stage.colorPreset")
     require(s.get("shake", "steady") in ("steady", "fps", "3ps"), "stage.shake")
-    require(s["preset"] == "corridor_v1", "stage.preset")
+    require(bts or s["preset"] == "corridor_v1", "stage.preset")
     require(s["style"] == {"material": "unlit", "ink": "#0B1C29"}, "stage.style")
     fog = s["fog"]
     fields(fog, "fog", "near far color")
@@ -156,7 +176,11 @@ def validate_shot(q):
     ids = set()
     for i, a in enumerate(q["actors"]):
         p = f"actors[{i}]"
-        fields(a, p, "id pair rig motion at yaw height", "face phase0 faceTarget waypoints strideM")
+        fields(a, p, "id pair rig motion at yaw height", "face phase0 faceTarget waypoints strideM" +
+               (" radius luggage" if bts else ""))
+        if bts:
+            r, bag = a.get("radius", .26), a.get("luggage", 0)
+            require(number(r) and r > 0 and number(bag) and bag >= 0, p + ".radius/luggage")
         require(a.get("face", "worry") in FACES, p + ".face")
         phase = a.get("phase0", 0)
         require(number(phase) and 0 <= phase < 1, p + ".phase0")
@@ -193,7 +217,12 @@ def validate_episode(ep, *, schema_only=False):
                     require(actor['rig'] == 'p9', label + ': stage requires p9')
                     require(actor['motion'] in IN_PLACE,
                             f"{label}: {actor['motion']} unsupported on Stage. Plan a separate 2D shot.")
-                    check_corridor(actor, label)
+                    if q["stage"]["preset"] == "corridor_v1":
+                        check_corridor(actor, label)
+                if q["stage"]["preset"] in BTS:
+                    job = subprocess.run(["node", str(Path(__file__).with_name("bts_preflight.cjs"))],
+                                         input=json.dumps(q), text=True, capture_output=True)
+                    require(job.returncode == 0, job.stderr.strip())
         except ValueError as exc:
             raise ValueError(f"shots[{i}].{exc}") from exc
         count += 1
@@ -250,7 +279,7 @@ if __name__ == "__main__":
     args = cli.parse_args()
     try:
         if args.capabilities:
-            print(json.dumps(dict(stage="corridor_v1", rig="p9", in_place=IN_PLACE,
+            print(json.dumps(dict(stage="corridor_v1", presets=["corridor_v1", *BTS], rig="p9", in_place=IN_PLACE,
                                   human_waypoints=TRAVEL, props=False), indent=2))
         elif args.self_test:
             self_test()

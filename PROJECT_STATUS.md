@@ -4,6 +4,10 @@
 
 ---
 
+## P3-B · BTS 2.5D · รอ 00 ตรวจ
+
+- **03 มูฟ** · `wit/p3/bts-geometry` จาก work `9fd0698` อ้างอิง P3-A `dff77ea` · [Pilot 4 ช็อต](creative/bts_25d_demo/README.md) · [ผลตรวจ](creative/bts_25d_demo/REPORT.md) · ภายในรถ ประตู และชานใช้พิกัดร่วมกัน วัสดุทดสอบรอ 02 อาร์ต ยังไม่มีท่านั่งและจับราวใน Stage P9 ไม่ใช้กับตอนจริงจนกว่าจะผ่านรีวิว
+
 ## 1. สถานะสาย P2 & โครงสร้าง 2.5D (ฐาน `wit/p2/integration @ 6a075ab` · ดู [docs/P2_NEXT.md](docs/P2_NEXT.md))
 
 - **จัดระเบียบลด Usage (`wit/p2/slim-25d`, แตกจาก `wit/p2/integration @ 6a075ab`):** ลด `.agents/skills/` เหลือ 4 สกิล Active (ย้าย 7 สกิล AIhubSkill เก่าไป `docs/archive/legacy_skills/`), ย่อเอกสาร Always-On (`AGENTS.md`, `PROJECT_STATUS.md`), แยก [docs/RENDER_NODE.md](docs/RENDER_NODE.md), เพิ่ม `wit-handoff` และ [ASSET_INDEX.md](ASSET_INDEX.md)

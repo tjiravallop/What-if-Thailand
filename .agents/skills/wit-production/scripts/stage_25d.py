@@ -47,8 +47,25 @@ def runtime_key():
     return [SHA, *(hashlib.sha256(p.read_bytes()).hexdigest() for p in (SCRIPT, *PLANNERS)), FLAGS, version]
 
 
+BTS_LIBRARY = ROOT.parents[3] / 'creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json'
+BTS_LIBS = (ROOT / 'bts_layout.js', ROOT / 'bts_stage.js')
+
+
+def bts(q):
+    return q['stage']['preset'].startswith('bts_')
+
+
+def load_bts(page):
+    for lib in BTS_LIBS:
+        page.add_script_tag(path=str(lib))
+    page.evaluate('library => {window.btsLibrary = library}', json.loads(BTS_LIBRARY.read_text()))
+
+
 def visual(q):
-    return dict(mode=q['mode'], stage=q['stage'], runtime=runtime_key())
+    key = dict(mode=q['mode'], stage=q['stage'], runtime=runtime_key())
+    if bts(q):
+        key['bts'] = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (*BTS_LIBS, BTS_LIBRARY)]
+    return key
 
 
 def subtitle_filter(folder, tmp, shots, font, legacy, width):
