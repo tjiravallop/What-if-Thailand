@@ -284,18 +284,19 @@ def main():
     # Determine target frame subset (full vs --beats / --frames)
     frames_dir = out_dir / f'frames_{tag}'
     frames_dir.mkdir(parents=True, exist_ok=True)
+    step = max(1, 24 // fps)
     if args.frames:
         a, b = map(int, args.frames.split(':'))
-        target_frames = list(range(a, b + 1))
+        target_frames = list(range(a, b + 1, step))
     elif args.beats:
         wanted = set(args.beats.split(','))
-        target_frames = []
+        raw_frames = []
         for bt in scene['beats']:
             if str(bt.get('id')) in wanted:
-                target_frames.extend(range(bt['f0'], bt['f1'] + 1))
-        target_frames = sorted(set(target_frames))
+                raw_frames.extend(range(bt['f0'], bt['f1'] + 1))
+        raw_frames = sorted(set(raw_frames))
+        target_frames = raw_frames[::step]
     else:
-        step = max(1, 24 // fps)
         target_frames = list(range(0, total, step))
 
     # Multi-worker parallel chunk render
