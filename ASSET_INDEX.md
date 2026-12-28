@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+**02 · P3-E.2.1** · [Master Prompt V2.1, ทะเบียน A/C และสัญญาวัสดุ](creative/environments/stage_25d_art/p3e/README.md) · ภายในเท่านั้น รอตรวจสิทธิ์
+
 สารบัญ Ref กลางจุดเดียวสำหรับ **Antigravity ↔ Codex** ใช้หยิบ **เสียง/Rig/ฉากที่ใช้ซ้ำได้** (รวมถึงสำหรับรีบูต **EP001 2.5D**) และหา File ID บน Google Drive โดยไม่ต้องอ่านประวัติเก่าใน `docs/archive/`
 
 - **GitHub Repo (Source of Truth งานโค้ด/สกิล/สเปก/สถานะ):** ยึดฐานล่าสุดสาย **`wit/p2/integration` / `wit/p2/slim-25d` / `work`** *(อย่าทำงานจาก `main` เก่า)*

@@ -1,0 +1,24 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTS • Mockup E.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1150px;background:#0b1c29;color:#f1eddf;font:16px/1.5 sans-serif}h1,h2,p{margin:6px 0}h2{font-size:18px}small,b{color:#ffc174}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,510px),1fr));gap:30px 18px}section{border-top:1px solid #567182;padding-top:10px}figure{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}svg{width:100%;display:block}header{margin-bottom:25px}p{color:#bdd2db}button{background:#ffc174;color:#0b1c29;border:0;padding:9px 16px;border-radius:6px;font:inherit;cursor:pointer}body.hide g{visibility:hidden}
+</style>
+<header><small>SIGNAL STUDIO　/　02 ART　 •　INTERNAL</small><h1>ช่องแสงที่ประตู E5</h1>
+<p>P3-D → Mockup E.2　·　17:50　·　ภาพขวาเป็นแผนวาดทับเพื่อกำกับภาพ รอตรวจ runtime</p>
+<button onclick="document.body.classList.toggle('hide');this.textContent=document.body.classList.contains('hide')?'แสดงแนวทาง':'ซ่อนแนวทาง'">ซ่อนแนวทาง</button></header><main></main>
+<script>
+const studies=[
+['P0　01 / SH03 · f49','ทางออก',1130,2118,'ตัดแสงอุ่นตามช่องเปิด เว้นส่วนเท้าคนไว้ด้านหน้า ตรวจเทียบตอนปิดที่ f0',
+`<path fill="#ffd297" opacity=".45" d="M82 717H196V732L232 736L241 725L245 717H451L540 898H0V854Z"/><path d="M84 717L0 854M451 717L540 898" fill="none" stroke="#ffbc69" stroke-width="4"/>`],
+['P0　02 / SH01 · f36','พื้นกับผนัง',10,1113,'แยกแนวฐานเบาะจากพื้นยาง เพิ่มรอยต่อผนังเฉพาะช่วงแผงเรียบ',
+`<path fill="#223f57" opacity=".42" d="M0 701L99 607L125 607L0 767ZM540 718L420 607H395L540 794Z"/><path stroke="#334d60" stroke-width="3" fill="none" d="M0 428H67V560M540 428H475V560M0 495H67M475 495H540"/><path fill="#39607a" opacity=".22" d="M0 812L540 812V960H0Z"/>`],
+['P0　03 / SH02 · f09','คนกับกระจก',570,108,'ลดความเด่นของวิวหลังศีรษะ เก็บซีลทึบและสีผิวเดิม ตรวจการบังที่ f13 อีกครั้ง',
+`<path fill="#97c4d6" opacity=".46" d="M310 305L343 290V477H310ZM368 282L453 249V476H368Z"/><path fill="#eff8f7" opacity=".34" d="M405 272L425 265L370 405V349ZM335 297L342 294L311 391V352Z"/>`],
+['P1　04 / SH04 · f50','เมืองและเงาทอด',1690,2118,'ตัวอย่าง silhouette ตามเท้าและแนวหลังคา ภาพนี้แสดงมุมเดียว ต้องตรวจวงเมืองจริงครบ 360°',
+`<path fill="#716d85" d="M0 185V57H55V37H72V52H132V75H181V40H222V18H230V40H275V60H342V48H394V26H403V48H438V75H481V32H540V185Z"/><path stroke="#c39f96" stroke-width="6" stroke-dasharray="10 9" d="M0 84H540M0 110H540M0 136H540M0 162H540M0 69H130M183 56H268M484 50H540"/><path fill="#152944" opacity=".46" d="M286 731L321 731L246 681L230 656L264 674L363 701L390 698L301 649L242 612L191 594L154 597L131 584L97 589L92 606L130 616L153 638L186 651Z"/>`]
+]
+for(const [label,title,x,y,note,overlay] of studies){
+const view=layer=>`<svg viewBox="0 0 540 960" role="img" aria-label="${title} ${layer?'Mockup':'P3-D'}"><image x="-${x}" y="-${y}" width="2240" height="3130" href="../../../bts_visual_demo/contact_sheet.jpg"/><g>${layer}</g></svg>`
+document.querySelector('main').insertAdjacentHTML('beforeend',`<section><small>${label}</small><h2>${title}</h2><figure><span>ก่อน · P3-D</span><b>หลัง · Mockup</b>${view('')}${view(overlay)}</figure><p>${note}</p></section>`)
+}
+</script></html>
