@@ -351,7 +351,47 @@
       face: a.face || 'worry',
       u,
       visible: a.visible !== false,
+      lookAt: a.lookAt ?? null,
+      blink: a.blink ?? null,
+      mouthOpen: a.mouthOpen ?? null,
+      speak: a.speak ?? null,
     }
+  }
+
+  function wrapDeg(d) {
+    let x = ((d + 180) % 360 + 360) % 360 - 180
+    return x
+  }
+
+  // Deterministic lip-sync & micro-expression envelope evaluator (real WAV RMS -> speakCues -> idle)
+  function evalSpeakEnvelope(cfg, f, fps = 24, voiceEnvelopes = {}, st = {}) {
+    if (st.mouthOpen !== null && st.mouthOpen !== undefined) {
+      return {mouthOpen: clamp(st.mouthOpen), faceOverride: null}
+    }
+    const wavEnv = voiceEnvelopes && cfg?.id && voiceEnvelopes[cfg.id]
+    if (wavEnv && f >= 0 && f < wavEnv.length && wavEnv[f] > 0.01) {
+      return {mouthOpen: clamp(wavEnv[f]), faceOverride: null}
+    }
+    for (const sc of (cfg?.speakCues || [])) {
+      if (f >= sc.f0 && f <= sc.f1) {
+        const t = f / fps
+        const env = 0.5 + 0.5 * Math.sin(t * 21.0 + Math.sin(t * 6.5) * 1.6) * (0.65 + 0.35 * Math.cos(t * 9.2))
+        const edge = Math.min(1, (f - sc.f0 + 1) / 3, (sc.f1 - f + 1) / 3)
+        return {
+          mouthOpen: clamp(env * (sc.intensity ?? 0.85) * edge),
+          faceOverride: sc.face || null,
+        }
+      }
+    }
+    return {mouthOpen: 0, faceOverride: null}
+  }
+
+  function evalAutoBlink(cfg, f, fps = 24, st = {}) {
+    if (st.blink !== null && st.blink !== undefined) return Boolean(st.blink)
+    const idSeed = String(cfg?.id || 'actor').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0)
+    const period = 74 + (idSeed % 29)
+    const phase = (f + (idSeed * 7) % period) % period
+    return phase >= 0 && phase <= 2
   }
 
   // ---- Multi-Adapter Character Standee Binder (supports P9 F3 AND generic 2D PNG cutout!) ----
@@ -447,20 +487,126 @@
 
     const isZombie = Boolean(cfg.zombie || String(cfg.pair || '').includes('/Z'))
     let lastKey = '', lastBounds = null
-    function paint(motion, view, face, t, u) {
+
+    function sampleCheekSkin(candidates) {
+      for (const [px, py] of candidates) {
+        const cx = Math.max(0, Math.min(W - 1, Math.round(px)))
+        const cy = Math.max(0, Math.min(W - 1, Math.round(py)))
+        const d = g.getImageData(cx, cy, 1, 1).data
+        if (d[3] > 200 && d[0] > 125 && d[0] > d[2]) return `rgb(${d[0]},${d[1]},${d[2]})`
+      }
+      return '#e8a264'
+    }
+
+    function paint(motion, view, face, t, u, expr = {}) {
       const uB = Math.round(clamp(u) * 24)
       const tB = Math.round(t * 24)
-      const key = `${motion}|${view}|${face}|${tB}|${uB}`
+      const mouthOpen = clamp(expr.mouthOpen || 0)
+      const mouthB = Math.round(mouthOpen * 8)
+      const blinkFlag = expr.blink ? 1 : 0
+      const key = `${motion}|${view}|${face}|${tB}|${uB}|${mouthB}|${blinkFlag}`
       if (key === lastKey && lastBounds) return lastBounds
       lastKey = key
       g.setTransform(1, 0, 0, 1, 0, 0)
       g.clearRect(0, 0, W, W)
       g.setTransform(density, 0, 0, density, X, Y)
       g.lineJoin = g.lineCap = 'round'
-      P9.draw(g, {
+      const drawCfg = {
         pair: cfg.pair, rig: 'p9', motion, angle: view,
         face: isZombie ? 'infected' : face, phase: cfg.phase || 0, turn: 0, zombie: isZombie,
-      }, t, clamp(u))
+      }
+      let headPt = null
+      P9.draw(g, drawCfg, t, clamp(u), (partName, pt) => {
+        if (partName === 'head') headPt = pt
+      })
+
+      // Deterministic Eye-Blink & 3-Stage Lip-Sync Mouth overlays matched to P9 portrait() branching & measured rig coords
+      const straight = Math.cos((22.5 * Math.PI) / 180)
+      const obliqueMin = Math.sin((22.5 * Math.PI) / 180)
+      if (!isZombie && headPt && (mouthOpen > 0.14 || blinkFlag)) {
+        const p = P9.pose(drawCfg, t, clamp(u))
+        const facing = Math.cos(p.head)
+        const lateral = Math.sin(p.head)
+        const k = (p.m.headScale || 1) * (p.zHeadScale || 1)
+        const headRoll = (p.m.tilt || 0) * 1.0
+        if (facing > obliqueMin && (view === 0 || view === 45 || view === 315)) {
+          const isFront = facing >= straight
+          const dir = (!isFront && lateral < 0) ? -1 : 1
+          const hx = headPt[0], hy = headPt[1]
+          const skinCol = isFront
+            ? sampleCheekSkin([
+                [X + (hx - 5.2 * k) * density, Y + (hy + 4.2 * k) * density],
+                [X + (hx + 5.2 * k) * density, Y + (hy + 4.2 * k) * density],
+              ])
+            : sampleCheekSkin([
+                [X + (hx + dir * 7.5 * k) * density, Y + (hy + 4.2 * k) * density],
+                [X + (hx + dir * 5.0 * k) * density, Y + (hy + 4.8 * k) * density],
+              ])
+
+          g.save()
+          g.translate(hx, hy)
+          g.rotate(headRoll)
+          g.scale(dir * k, k)
+
+          // Natural closed-eye blink (skip on wide-eyed shock/fear)
+          if (blinkFlag && face !== 'shock' && face !== 'fear') {
+            const eyes = isFront
+              ? [{ex: -5.2, ey: -0.9, rx: 3.5, ry: 2.6}, {ex: 5.8, ey: -0.9, rx: 3.5, ry: 2.6}]
+              : [{ex: 5.4, ey: -0.6, rx: 3.3, ry: 2.5}, {ex: 13.0, ey: -0.4, rx: 2.3, ry: 2.3}]
+            g.fillStyle = skinCol
+            g.strokeStyle = '#151421'
+            g.lineWidth = 1.45
+            for (const {ex, ey, rx, ry} of eyes) {
+              g.beginPath()
+              g.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2)
+              g.fill()
+              g.beginPath()
+              g.moveTo(ex - rx * 0.85, ey + 0.3)
+              g.quadraticCurveTo(ex, ey + 1.9, ex + rx * 0.85, ey + 0.3)
+              g.stroke()
+            }
+          }
+
+          // 3-Stage F3 Anime Speaking Mouth (narrow / mid + teeth / wide + teeth & tongue)
+          if (mouthOpen > 0.14) {
+            const mx = isFront ? 0.2 : 11.4
+            const my = isFront ? 7.7 : 8.0
+            const mw = isFront ? (1.7 + mouthOpen * 1.45) : (1.45 + mouthOpen * 1.15)
+            const mh = isFront ? (0.72 + mouthOpen * 1.65) : (0.68 + mouthOpen * 1.55)
+            // Skin patch covering static closed mouth line (extra right margin clears worry mouth corner dot)
+            const patchX = isFront ? (mx + 0.65) : mx
+            const patchY = isFront ? (my + 0.45) : my
+            const patchRx = isFront ? Math.max(4.4, mw * 1.32 + 1.2) : (mw * 1.25 + 0.8)
+            const patchRy = isFront ? Math.max(2.9, mh * 1.18 + 0.55) : Math.max(1.9, mh * 1.12 + 0.4)
+            g.fillStyle = skinCol
+            g.beginPath()
+            g.ellipse(patchX, patchY, patchRx, patchRy, 0, 0, Math.PI * 2)
+            g.fill()
+            // Dark oral cavity
+            g.fillStyle = '#3b141a'
+            g.strokeStyle = '#151421'
+            g.lineWidth = 0.95
+            g.beginPath()
+            g.ellipse(mx, my, mw, mh, 0, 0, Math.PI * 2)
+            g.fill()
+            if (mouthOpen > 0.38) {
+              g.fillStyle = '#fff5e4'
+              g.fillRect(mx - mw * 0.62, my - mh * 0.78, mw * 1.24, mh * 0.38)
+            }
+            if (mouthOpen > 0.66) {
+              g.fillStyle = '#e06c6e'
+              g.beginPath()
+              g.ellipse(mx, my + mh * 0.42, mw * 0.54, mh * 0.34, 0, 0, Math.PI * 2)
+              g.fill()
+            }
+            g.beginPath()
+            g.ellipse(mx, my, mw, mh, 0, 0, Math.PI * 2)
+            g.stroke()
+          }
+          g.restore()
+        }
+      }
+
       const img = g.getImageData(0, 0, W, W)
       lastBounds = bleedAlpha(img, W)
       tex.image = img
@@ -472,12 +618,33 @@
 
     return {
       name, mesh: stand, mat,
-      update(f, eye, st) {
+      update(f, eye, st, runtimeCtx = {}) {
         stand.visible = st.visible; sh.visible = st.visible
         if (!st.visible) return
         const dx = eye[0] - st.at[0], dz = eye[2] - st.at[2]
         const view = viewOf(st.yaw, dx, dz)
-        const bounds = paint(st.motion, view, st.face || 'worry', f / 24, st.u || 0)
+
+        let effMotion = st.motion
+        let effU = st.u || 0
+        if (!isZombie && st.lookAtPos && (st.motion === 'idle' || st.motion === 'look')) {
+          const lx = st.lookAtPos[0] - st.at[0]
+          const lz = st.lookAtPos[2] - st.at[2]
+          if (Math.hypot(lx, lz) > 0.08) {
+            const targetYawDeg = (Math.atan2(lx, lz) * 180) / Math.PI
+            const deltaDeg = clamp(wrapDeg(targetYawDeg - (st.yaw || 0)), -55, 55)
+            effMotion = 'look'
+            effU = ((Math.asin(clamp(deltaDeg / 55, -1, 1)) / (2 * Math.PI)) + 1) % 1
+          }
+        }
+
+        const sp = evalSpeakEnvelope(cfg, f, runtimeCtx.fps || 24, runtimeCtx.voiceEnvelopes || {}, st)
+        const effFace = sp.faceOverride || st.face || 'worry'
+        const blink = !isZombie && evalAutoBlink(cfg, f, runtimeCtx.fps || 24, st)
+
+        const bounds = paint(effMotion, view, effFace, f / (runtimeCtx.fps || 24), effU, {
+          mouthOpen: sp.mouthOpen,
+          blink,
+        })
         // Smart Standee orientation
         const camAngle = Math.atan2(dx, dz)
         const baseRad = ((st.yaw || 0) * Math.PI) / 180

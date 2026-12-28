@@ -18,11 +18,15 @@ Top-level keys:
   - `factoryState`: `{loadingDoor?, loadingDoorAt?, boxSlide?, boxSlideAt?, snagDeg?, machineStopFrame?, tableVibrateRange?, phoneFallFrame?, scannerRejectFrames?, scannerPassFrame?}`
   - `gatehouseState`: `{pedestrianDoor?, pedestrianDoorAt?, gateShakeFrames?, reverseLights?}`
   - `shuttleState`: `{floorKnockFrames?, luggageHatch?, luggageHatchAt?, reverseLights?}`
+  - `volumetricShafts`: `Array<{origin, target, radiusTop?, radiusBottom?, color?, intensity?, dustCount?, dustSize?, seed?}>` — fluted volumetric God Rays + 3D floating dust motes (`role: light_halo`).
+  - `waterReflection`: `{planeY?, center?, size?, reflectivity?, roughness?, rippleAmp?, puddleNoise?, tint?}` — real-time half-res planar reflection distorted by rain ripples + vertical neon smear blur.
   - `lightningFrames`: `int[]`
-- `actors`: `Array<{id, type: "p9"|"cutout", pair?, height, zombie?, imageKey?, shadowRadius?, shadowOpacity?, waypoints: [{frame, at: [x,y,z], yaw?, motion?, face?, visible?}]}>`
+- `impacts`: `Array<{frame, duration?, strength?, rollDeg?, fovPunch?, freezeFrames?, flashStyle?: "white_black"|"flash_chroma"|"invert_punch"}>` — hitstop freeze-frame, decaying trauma shake, FOV punch, anime B&W/chromatic micro impact-frame.
+- `depthOfField`: `Array<{frame, focusDist?, focusTarget?, focusRange?, falloff?, maxBlurPx?, bokehBoost?}>` — true 3D hardware Depth-Buffer Vogel-disk Bokeh DoF (supersedes 2D `rackFocus` when present; `focusTarget` accepts `[x,y,z]` or `"actor:<id>"`).
+- `actors`: `Array<{id, type: "p9"|"cutout", pair?, height, zombie?, imageKey?, shadowRadius?, shadowOpacity?, speakCues?: [{f0, f1, intensity?, face?}], waypoints: [{frame, at: [x,y,z], yaw?, motion?, face?, visible?, lookAt?: "camera"|"actor:<id>"|[x,y,z], blink?, mouthOpen?}]}>`
 - `beats`: `Array<{id, f0, f1, type?: "3d"|"2d_insert", cam?: "push"|"peek"|"handheld_pov"|"dolly_zoom"|"crane_drop", params?, insert?}>`
-- `rackFocus`: `Array<{frame, amount, blurPx, focalX, focalY, innerR, outerR}>`
+- `rackFocus`: `Array<{frame, amount, blurPx, focalX, focalY, innerR, outerR}>` (2D radial fallback when `depthOfField` is omitted)
 - `subtitles`: `Array<{f0, f1, text, style?: {yFrac, fontFrac, maxWidthFrac, accentColor}}>`
 - `keyframes`: `Array<{f, label}>` for contact sheets and `--dump-layout`.
-- `audio`: `{seed, duckDb, cues: [...], voiceCues?: [{frame, wav, gain}]}`
+- `audio`: `{seed, duckDb, cues: [...], voiceCues?: [{frame, wav, actorId?, gain?}]}` (`actorId` drives automatic WAV RMS lip-sync envelope).
 - `tts`: `{enabled: false}` (opt-in paid TTS; never called without `--tts`).

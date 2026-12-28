@@ -14,12 +14,15 @@ from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import time
+import wave
 
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
@@ -63,6 +66,60 @@ def load_scene_assets(scene_path: Path, scene: dict):
         p = resolve_asset(scene_dir, gp['path'])
         glbs[gp['id']] = base64.b64encode(p.read_bytes()).decode('ascii')
     return textures, glbs
+
+
+def extract_audio_envelopes(scene_path: Path, scene: dict, total_frames: int, fps: int) -> dict:
+    """Extract normalized per-frame RMS amplitude [0..1] per actorId from PCM WAV voiceCues."""
+    scene_dir = scene_path.parent
+    raw_env = {}
+    for vc in ((scene.get('audio') or {}).get('voiceCues') or []):
+        actor_id = vc.get('actorId')
+        wav_rel = vc.get('wav')
+        if not actor_id or not wav_rel:
+            continue
+        p = resolve_asset(scene_dir, wav_rel)
+        if not p.is_file():
+            continue
+        with wave.open(str(p), 'rb') as wf:
+            ch = wf.getnchannels()
+            sw = wf.getsampwidth()
+            sr = wf.getframerate()
+            nframes = wf.getnframes()
+            if sw != 2 or sr <= 0:
+                continue
+            raw = wf.readframes(nframes)
+        samples = struct.unpack(f'<{len(raw) // 2}h', raw)
+        if ch > 1:
+            mono = [sum(samples[i:i + ch]) / ch for i in range(0, len(samples), ch)]
+        else:
+            mono = samples
+        gain = float(vc.get('gain', 1.0))
+        start_f = int(vc.get('frame', 0))
+        spf = max(1, int(round(sr / max(1, fps))))
+        arr = raw_env.setdefault(actor_id, [0.0] * total_frames)
+        num_f = math.ceil(len(mono) / spf)
+        for k in range(num_f):
+            f_idx = start_f + k
+            if f_idx < 0 or f_idx >= total_frames:
+                continue
+            seg = mono[k * spf:(k + 1) * spf]
+            if not seg:
+                continue
+            rms = math.sqrt(sum(s * s for s in seg) / len(seg)) / 32768.0
+            arr[f_idx] = max(arr[f_idx], rms * gain)
+
+    out = {}
+    for aid, vals in raw_env.items():
+        nz = sorted(v for v in vals if v > 1e-4)
+        peak = nz[min(len(nz) - 1, int(len(nz) * 0.95))] if nz else 1.0
+        norm = [min(1.0, v / max(1e-4, peak)) for v in vals]
+        sm = []
+        prev = 0.0
+        for v in norm:
+            prev = 0.35 * prev + 0.65 * v
+            sm.append(round(prev, 4))
+        out[aid] = sm
+    return out
 
 
 def lint_scene(scene_path: Path, scene: dict) -> dict:
@@ -131,11 +188,13 @@ def _render_chunk_worker(args):
     scene_path, width, fps, frames_list, frames_dir = args
     scene = json.loads(Path(scene_path).read_text(encoding='utf8'))
     textures, glbs = load_scene_assets(Path(scene_path), scene)
+    envelopes = extract_audio_envelopes(Path(scene_path), scene, int(scene['totalFrames']), fps)
     out_dir = Path(frames_dir)
     with sync_playwright() as pw:
         browser, page = _open_page(pw)
         page.evaluate('(p) => window.initOneScene(p)', dict(
-            scene=scene, width=width, totalFrames=scene['totalFrames'], fps=fps, textures=textures, glbs=glbs,
+            scene=scene, width=width, totalFrames=scene['totalFrames'], fps=fps,
+            textures=textures, glbs=glbs, voiceEnvelopes=envelopes,
         ))
         for f in frames_list:
             png = base64.b64decode(page.evaluate(f'window.frameAt({f})')['png'])
@@ -243,11 +302,13 @@ def main():
         print('  [TTS] --tts flag provided: hook ready for explicit external voice WAV generation.', flush=True)
 
     textures, glbs = load_scene_assets(args.scene, scene)
+    envelopes = extract_audio_envelopes(args.scene, scene, total, fps)
     with sync_playwright() as pw:
         browser, page = _open_page(pw)
         page.on('pageerror', lambda e: print(f'PAGE ERROR: {e}', flush=True))
         meta = page.evaluate('(p) => window.initOneScene(p)', dict(
-            scene=scene, width=width, totalFrames=total, fps=fps, textures=textures, glbs=glbs,
+            scene=scene, width=width, totalFrames=total, fps=fps,
+            textures=textures, glbs=glbs, voiceEnvelopes=envelopes,
         ))
         if args.dump_layout:
             kfs = [int(k['f']) for k in (scene.get('keyframes') or [{'f': 0}])]

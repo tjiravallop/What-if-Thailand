@@ -1614,6 +1614,297 @@
     }
   }
 
+  /**
+   * Multi-layer fluted Volumetric God Rays + deterministic 3D floating dust motes.
+   * All cones and points carry userData.role = 'light_halo' for Gate 2 compliance.
+   */
+  function createVolumetricLightShaft(T, {
+    origin = [0, 3.4, -0.8],
+    target = [0, 0.2, -0.8],
+    radiusTop = 0.14,
+    radiusBottom = 1.45,
+    color = '#ffd27a',
+    intensity = 0.85,
+    dustCount = 110,
+    dustSize = 0.045,
+    seed = 707,
+    fps = 24,
+  } = {}) {
+    const group = new T.Group()
+    group.name = 'volumetric_god_ray'
+    const oV = new T.Vector3(...origin)
+    const tV = new T.Vector3(...target)
+    const dir = tV.clone().sub(oV)
+    const len = Math.max(0.2, dir.length())
+    group.position.copy(oV)
+    group.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), dir.normalize())
+
+    function makeRayStreakTex(seedOff) {
+      const cv = document.createElement('canvas')
+      cv.width = 128; cv.height = 256
+      const g = cv.getContext('2d')
+      const img = g.createImageData(128, 256)
+      const d = img.data
+      for (let y = 0; y < 256; y++) {
+        const v = y / 255 // 0 = apex (top), 1 = base (bottom)
+        const vFade = Math.pow(1 - v, 1.55) * (0.35 + 0.65 * Math.min(1, v * 8.0))
+        for (let x = 0; x < 128; x++) {
+          const u = (x / 128) * Math.PI * 2
+          const streak = 0.42
+            + 0.28 * Math.sin(u * 5.0 + seedOff)
+            + 0.20 * Math.cos(u * 11.0 - seedOff * 1.4)
+            + 0.10 * Math.sin(u * 19.0 + seedOff * 0.7)
+          const a = Math.max(0, Math.min(1, vFade * streak * 0.78))
+          const i = (y * 128 + x) * 4
+          d[i] = 255; d[i + 1] = 250; d[i + 2] = 238; d[i + 3] = Math.round(a * 255)
+        }
+      }
+      g.putImageData(img, 0, 0)
+      const tex = new T.CanvasTexture(cv)
+      tex.colorSpace = T.SRGBColorSpace
+      tex.wrapS = T.RepeatWrapping
+      tex.wrapT = T.ClampToEdgeWrapping
+      return tex
+    }
+
+    const rayTex1 = makeRayStreakTex(0.6)
+    const rayTex2 = makeRayStreakTex(2.9)
+    const mat1 = new T.MeshBasicMaterial({
+      map: rayTex1, color, transparent: true, opacity: 0.42 * intensity,
+      depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+    })
+    const mat2 = new T.MeshBasicMaterial({
+      map: rayTex2, color, transparent: true, opacity: 0.34 * intensity,
+      depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+    })
+    const outerCone = new T.Mesh(new T.CylinderGeometry(radiusTop, radiusBottom, len, 20, 1, true), mat1)
+    outerCone.position.y = -len * 0.5
+    outerCone.renderOrder = 6
+    outerCone.userData.role = 'light_halo'
+    group.add(outerCone)
+
+    const innerCone = new T.Mesh(new T.CylinderGeometry(radiusTop * 0.55, radiusBottom * 0.58, len * 0.94, 16, 1, true), mat2)
+    innerCone.position.y = -len * 0.47
+    innerCone.renderOrder = 6
+    innerCone.userData.role = 'light_halo'
+    group.add(innerCone)
+
+    // 3D floating dust motes glowing softly inside cone frustum
+    const rng = seeded(seed)
+    const motes = Array.from({length: dustCount}, () => ({
+      u: 0.06 + rng() * 0.89,
+      rFrac: Math.sqrt(rng()) * 0.88,
+      ang: rng() * Math.PI * 2,
+      driftSpd: 0.28 + rng() * 0.45,
+      twinkleSpd: 1.5 + rng() * 2.8,
+      phase: rng() * Math.PI * 2,
+      lift: 0.04 + rng() * 0.09,
+    }))
+    const dotCv = document.createElement('canvas')
+    dotCv.width = 64; dotCv.height = 64
+    const dg = dotCv.getContext('2d')
+    const dGrad = dg.createRadialGradient(32, 32, 2, 32, 32, 30)
+    dGrad.addColorStop(0.0, 'rgba(255,252,240,1.0)')
+    dGrad.addColorStop(0.38, 'rgba(255,235,190,0.65)')
+    dGrad.addColorStop(1.0, 'rgba(255,220,160,0.0)')
+    dg.fillStyle = dGrad; dg.fillRect(0, 0, 64, 64)
+    const dotTex = new T.CanvasTexture(dotCv)
+    dotTex.colorSpace = T.SRGBColorSpace
+
+    const pPos = new Float32Array(dustCount * 3)
+    const pCol = new Float32Array(dustCount * 3)
+    const pGeo = new T.BufferGeometry()
+    pGeo.setAttribute('position', new T.BufferAttribute(pPos, 3))
+    pGeo.setAttribute('color', new T.BufferAttribute(pCol, 3))
+    const pMat = new T.PointsMaterial({
+      map: dotTex, size: dustSize, vertexColors: true, transparent: true, opacity: 0.92,
+      blending: T.AdditiveBlending, depthTest: true, depthWrite: false, sizeAttenuation: true,
+    })
+    const dustPts = new T.Points(pGeo, pMat)
+    dustPts.renderOrder = 6
+    dustPts.frustumCulled = false
+    dustPts.userData.role = 'light_halo'
+    group.add(dustPts)
+
+    const tintCol = new T.Color(color)
+    return {
+      group,
+      update(f, mult = 1.0) {
+        const t = f / fps
+        const shim = (0.90 + 0.10 * Math.sin(t * 1.4)) * mult
+        mat1.opacity = 0.42 * intensity * shim
+        mat2.opacity = 0.34 * intensity * shim
+        rayTex1.offset.x = (t * 0.025) % 1
+        rayTex2.offset.x = -(t * 0.018) % 1
+
+        for (let i = 0; i < dustCount; i++) {
+          const m = motes[i]
+          const u = 0.06 + (((m.u - t * 0.015 * m.driftSpd) % 0.89) + 0.89) % 0.89
+          const rAtU = lerp(radiusTop, radiusBottom, u) * m.rFrac
+          const ang = m.ang + Math.sin(t * m.driftSpd + m.phase) * 0.35
+          const dx = Math.sin(t * 0.7 + m.phase) * m.lift
+          const dy = Math.cos(t * 0.55 + m.phase) * m.lift
+          const dz = Math.cos(t * 0.62 + m.phase * 1.3) * m.lift
+          const idx = i * 3
+          pPos[idx] = Math.cos(ang) * rAtU + dx
+          pPos[idx + 1] = -u * len + dy
+          pPos[idx + 2] = Math.sin(ang) * rAtU + dz
+          const edgeFade = Math.sin(Math.min(1, u / 0.89) * Math.PI) * (1.0 - m.rFrac * 0.35)
+          const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * m.twinkleSpd + m.phase))
+          const br = edgeFade * tw * Math.min(1.2, intensity * mult)
+          pCol[idx] = tintCol.r * br
+          pCol[idx + 1] = tintCol.g * br
+          pCol[idx + 2] = tintCol.b * br
+        }
+        pGeo.attributes.position.needsUpdate = true
+        pGeo.attributes.color.needsUpdate = true
+      },
+    }
+  }
+
+  /**
+   * Real-time half-res planar water/wet-floor reflection shader with multi-ring rain ripple
+   * distortion, 7-tap vertical glossy smear blur, organic puddle noise, and Fresnel grazing boost.
+   */
+  function createPlanarReflection(T, {
+    width = 540,
+    height = 960,
+    planeY = 0.012,
+    center = [0, -10.0],
+    size = [9.0, 20.0],
+    reflectivity = 0.52,
+    roughness = 0.008,
+    rippleAmp = 0.009,
+    puddleNoise = 0.55,
+    tint = '#8cbce0',
+    fps = 24,
+  } = {}) {
+    const rw = Math.max(128, Math.round(width * 0.5))
+    const rh = Math.max(170, Math.round(height * 0.5))
+    const reflRT = new T.WebGLRenderTarget(rw, rh, {
+      minFilter: T.LinearFilter, magFilter: T.LinearFilter, type: T.UnsignedByteType,
+    })
+    const reflCam = new T.PerspectiveCamera(44, width / height, 0.05, 115)
+    const uniforms = {
+      tReflection: {value: reflRT.texture},
+      uRes: {value: new T.Vector2(width, height)},
+      uTime: {value: 0},
+      uReflectivity: {value: reflectivity},
+      uRoughness: {value: roughness},
+      uRippleAmp: {value: rippleAmp},
+      uPuddleNoise: {value: puddleNoise},
+      uTint: {value: new T.Color(tint)},
+    }
+    const mat = new T.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthTest: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vWorldXZ;
+        varying vec3 vViewDir;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldXZ = wp.xz;
+          vViewDir = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D tReflection;
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform float uReflectivity;
+        uniform float uRoughness;
+        uniform float uRippleAmp;
+        uniform float uPuddleNoise;
+        uniform vec3 uTint;
+        varying vec2 vWorldXZ;
+        varying vec3 vViewDir;
+
+        float puddleMask(vec2 p) {
+          float n = 0.5 + 0.25 * sin(p.x * 1.15 + 0.4) * cos(p.y * 0.62 - 0.8)
+                  + 0.16 * sin(p.x * 2.4 - p.y * 1.3 + 1.1)
+                  + 0.09 * cos(p.x * 3.8 + p.y * 2.1);
+          return smoothstep(0.24, 0.72, n);
+        }
+
+        void main() {
+          vec2 uv = vec2(gl_FragCoord.x / uRes.x, 1.0 - gl_FragCoord.y / uRes.y);
+          // Multi-ring deterministic rain ripple waves in world space
+          float r1 = sin(length(vWorldXZ - vec2(-0.8, -6.5)) * 18.0 - uTime * 9.5);
+          float r2 = sin(length(vWorldXZ - vec2(1.1, -9.2)) * 15.0 - uTime * 8.2 + 1.7);
+          float r3 = sin(length(vWorldXZ - vec2(-0.2, -12.6)) * 16.5 - uTime * 10.1 + 3.4);
+          float shimmerX = sin(vWorldXZ.y * 9.0 + uTime * 4.5) * 0.45 + (r1 + r2 + r3) * 0.24;
+          float shimmerY = cos(vWorldXZ.x * 7.5 - uTime * 3.8) * 0.35 + (r1 - r2) * 0.20;
+          vec2 dUv = vec2(shimmerX, shimmerY) * uRippleAmp;
+
+          // 7-tap vertical/radial glossy blur smearing neon signs & headlights on wet street
+          vec3 col = vec3(0.0);
+          float wSum = 0.0;
+          for (int k = -3; k <= 3; k++) {
+            float fk = float(k);
+            float w = 1.0 - abs(fk) * 0.20;
+            vec2 off = vec2(fk * uRoughness * 0.32, fk * uRoughness * 1.45);
+            vec2 suv = clamp(uv + dUv + off, vec2(0.002), vec2(0.998));
+            col += texture2D(tReflection, suv).rgb * w;
+            wSum += w;
+          }
+          col /= max(0.0001, wSum);
+
+          float pm = mix(1.0, mix(0.32, 1.0, puddleMask(vWorldXZ)), uPuddleNoise);
+          float fresnel = mix(0.55, 1.0, pow(1.0 - clamp(abs(vViewDir.y), 0.0, 1.0), 2.0));
+          float alpha = clamp(uReflectivity * pm * fresnel, 0.0, 0.88);
+          gl_FragColor = vec4(col * uTint, alpha);
+          #include <colorspace_fragment>
+        }
+      `,
+    })
+    const mesh = new T.Mesh(new T.PlaneGeometry(size[0], size[1]), mat)
+    mesh.rotation.x = -Math.PI / 2
+    mesh.position.set(center[0], planeY, center[1])
+    mesh.renderOrder = 2
+    mesh.userData.role = 'wet_reflection'
+
+    const HIDE_ROLES = new Set(['indoor_floor', 'ground_surface', 'puddle_fx', 'wet_reflection', 'contact_ao'])
+    return {
+      mesh,
+      uniforms,
+      render(renderer, world, mainCam, pose, f) {
+        reflCam.fov = mainCam.fov
+        reflCam.aspect = mainCam.aspect
+        reflCam.near = mainCam.near
+        reflCam.far = mainCam.far
+        reflCam.position.set(pose.eye[0], 2 * planeY - pose.eye[1], pose.eye[2])
+        reflCam.up.set(0, 1, 0)
+        reflCam.lookAt(pose.tgt[0], 2 * planeY - pose.tgt[1], pose.tgt[2])
+        if (pose.rollDeg) reflCam.rotateZ((-pose.rollDeg * Math.PI) / 180)
+        reflCam.updateProjectionMatrix()
+        reflCam.updateMatrixWorld()
+
+        const saved = []
+        world.traverse((obj) => {
+          if (obj.isMesh && HIDE_ROLES.has(obj.userData?.role)) {
+            saved.push([obj, obj.visible])
+            obj.visible = false
+          }
+        })
+        const prevRT = renderer.getRenderTarget()
+        renderer.setRenderTarget(reflRT)
+        renderer.clear()
+        renderer.render(world, reflCam)
+        renderer.setRenderTarget(prevRT)
+        for (const [obj, vis] of saved) obj.visible = vis
+        uniforms.uTime.value = f / fps
+      },
+      dispose() {
+        reflRT.dispose()
+        mat.dispose()
+        mesh.geometry.dispose()
+      },
+    }
+  }
+
   root.OneScenePhysics = {
     seeded,
     eulerNormal,
@@ -1628,5 +1919,7 @@
     createSparkAndSmokeSystem,
     createSteamPlume,
     createLiquidPour,
+    createVolumetricLightShaft,
+    createPlanarReflection,
   }
 })(typeof window !== 'undefined' ? window : globalThis)

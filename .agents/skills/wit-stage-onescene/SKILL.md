@@ -17,6 +17,16 @@ Reusable, theme-agnostic One-Scene 2.5D engine driven by declarative `scene.json
 7. **Verlet Soft-Body Cloth & 100% Determinism:** Falling papers/leaves MUST use pre-simulated deterministic Verlet soft-body cloth (`simulateClothSheet`), never rigid flat cards. Zero `Math.random()` anywhere; all physics/particles/cameras evaluate purely from frame `f` so multi-worker chunk rendering and backward seeks are bit-exact.
 8. **Stills-First Visual QA & Paid TTS Opt-In Only:** Always run `--stills-only --extra-frames ...` and visually inspect the contact sheet + close-up probes BEFORE launching a full multi-worker video render. Never invoke paid TTS APIs automatically; only when `--tts` is explicitly requested by the owner.
 
+## Optional Cinematic Look-Dev & Acting/Camera (Opt-In)
+All 5 upgrades below are **disabled by default** and enabled purely per-scene via `scene.json` (omitting them preserves legacy visuals, 2D, and `corridor_v1` behavior bit-for-bit). See [scene_schema.md](references/scene_schema.md) for exact keys:
+1. **Volumetric God Rays + Floating Dust Motes** (`fx.volumetricShafts[]`): Dual fluted additive light-shaft cones + deterministic twinkling dust `THREE.Points` (`role: 'light_halo'`, `renderOrder = 6`).
+2. **Real-Time Planar Water / Wet-Floor Reflection** (`fx.waterReflection`): Half-res mirrored `WebGLRenderTarget` (`role: 'wet_reflection'`, `renderOrder = 2`) with multi-ring rain-ripple distortion, 7-tap vertical neon smear blur, puddle noise, and Fresnel grazing boost.
+3. **Micro Impact-Frame & Trauma Camera Shake** (`impacts[]`): Hitstop freeze-frame (`simFrame`), decaying trauma shake + FOV punch (real frame `f`), adaptive B&W silhouette hit-frame with 40 alternating radial speedlines (vignette skipped on pure B&W `df === 0`), and decaying RGB chromatic split.
+4. **Lip-Sync + Auto-Blink + 3D `lookAt` Head Turn** (`actors[].speakCues`, `waypoints[].lookAt`/`blink`/`mouthOpen`, `audio.voiceCues[].actorId`): Normalized per-frame PCM WAV RMS envelopes (`extract_audio_envelopes`) with deterministic `speakCues` fallback, cheek-skin-matched 3-stage mouth & closed-eye blink calibrated to P9 `portrait()` front and mirrored 3/4 views, and native P9 `look` bearing turn.
+5. **True 3D Depth-Buffer Bokeh DoF** (`depthOfField[]`): Hardware `DepthTexture` + 16-tap Vogel golden-angle disk shader in an isolated `postScene` with foreground silhouette protection and highlight bokeh boost (supersedes 2D `rackFocus` only when present).
+
+**Cross-Team Pinning Note:** `wit-production` (`bts_visual.py`) pins `engine/glb_loader.js` by SHA-256 (`LOADER_PIN`). Keep API signatures (`parseGLB`, `b64ToArrayBuffer`) stable and always report new SHA-256 + commit SHA before changing `LOADER_PIN`.
+
 ## CLI Workflow (`scripts/onescene.py`)
 ```bash
 # 1. Static pre-browser lint (JSON)

@@ -283,8 +283,232 @@
       return {text, topFrac: +topFrac.toFixed(3), bottomFrac: +bottomFrac.toFixed(3), leftFrac: +leftFrac.toFixed(3), rightFrac: +rightFrac.toFixed(3), passed}
     }
 
-    return {applyWhipBlur, applyShallowDoF, applyLensRaindrops, applyGradeAndVignette, draw2DInsert, drawSafeZoneSubtitle}
+    function applyChromaSplit(ctx, output, shiftPx) {
+      const sh = Math.round(shiftPx)
+      if (sh <= 0) return
+      const src = ctx.getImageData(0, 0, width, height)
+      const d = src.data
+      const out = ctx.createImageData(width, height)
+      const o = out.data
+      for (let y = 0; y < height; y++) {
+        const row = y * width
+        for (let x = 0; x < width; x++) {
+          const i = (row + x) * 4
+          const rx = Math.min(width - 1, Math.max(0, x + sh))
+          const bx = Math.min(width - 1, Math.max(0, x - sh))
+          o[i] = d[(row + rx) * 4]
+          o[i + 1] = d[i + 1]
+          o[i + 2] = d[(row + bx) * 4 + 2]
+          o[i + 3] = 255
+        }
+      }
+      ctx.putImageData(out, 0, 0)
+    }
+
+    // High-contrast anime Micro Impact-Frame (B&W silhouette punch + radial burst + flare + RGB split)
+    function applyImpactFrame(ctx, output, impact) {
+      if (!impact || impact.df < 0) return
+      const df = impact.df
+      const style = impact.flashStyle || 'white_black'
+      const str = impact.strength ?? 1.0
+
+      if ((style === 'white_black' || style === 'invert_punch') && df === 0) {
+        tmpCtx.drawImage(output, 0, 0)
+        const img = tmpCtx.getImageData(0, 0, width, height)
+        const d = img.data
+        let lumSum = 0, lumCnt = 0
+        for (let i = 0; i < d.length; i += 16) {
+          lumSum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]
+          lumCnt++
+        }
+        const avgLum = lumCnt > 0 ? lumSum / lumCnt : 118
+        const thresh = Math.max(115, Math.min(172, avgLum * 1.22))
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]
+          if (lum > thresh) {
+            d[i] = 7; d[i + 1] = 11; d[i + 2] = 18
+          } else {
+            d[i] = 252; d[i + 1] = 250; d[i + 2] = 242
+          }
+          d[i + 3] = 255
+        }
+        tmpCtx.putImageData(img, 0, 0)
+        // Radial anime impact speedlines alternating crisp ink and cream-white so both dark & bright edges pop
+        const lrng = seeded(4001 + impact.frame)
+        const cx = width * 0.5, cy = height * 0.48
+        tmpCtx.save()
+        for (let k = 0; k < 40; k++) {
+          const ang = (k / 40) * Math.PI * 2 + lrng() * 0.09
+          const r0 = width * (0.28 + lrng() * 0.18)
+          const r1 = height * 0.75
+          tmpCtx.strokeStyle = k % 2 === 0 ? '#070b12' : '#fcfaf2'
+          tmpCtx.lineWidth = Math.max(2, width * (0.004 + lrng() * 0.011))
+          tmpCtx.beginPath()
+          tmpCtx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0)
+          tmpCtx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1)
+          tmpCtx.stroke()
+        }
+        tmpCtx.restore()
+        ctx.save()
+        ctx.globalAlpha = Math.min(0.96, 0.94 * str)
+        ctx.drawImage(tmpCv, 0, 0)
+        ctx.restore()
+        return
+      }
+
+      if (style === 'invert_punch') return
+
+      if (style === 'white_black' && df === 1) {
+        applyChromaSplit(ctx, output, Math.max(2, Math.round(width * 0.010 * str)))
+        ctx.save()
+        ctx.fillStyle = `rgba(255,248,230,${Math.min(0.75, 0.54 * str).toFixed(3)})`
+        ctx.fillRect(0, 0, width, height)
+        ctx.restore()
+        return
+      }
+
+      if (style === 'flash_chroma' && df === 0) {
+        applyChromaSplit(ctx, output, Math.max(2, Math.round(width * 0.011 * str)))
+        ctx.save()
+        ctx.fillStyle = `rgba(255,252,240,${Math.min(0.80, 0.62 * str).toFixed(3)})`
+        ctx.fillRect(0, 0, width, height)
+        ctx.restore()
+        return
+      }
+
+      if (df >= 1 && df <= 4) {
+        const shift = Math.max(1, Math.round((5 - df) * width * 0.0022 * str))
+        applyChromaSplit(ctx, output, shift)
+      }
+    }
+
+    return {
+      applyWhipBlur, applyShallowDoF, applyLensRaindrops, applyGradeAndVignette,
+      applyImpactFrame, draw2DInsert, drawSafeZoneSubtitle,
+    }
   }
 
-  root.OneScenePost = {createPost}
+  /**
+   * True 3D hardware Depth-Buffer Bokeh DoF pass (16-tap Vogel golden-angle disk).
+   * Isolated postScene so world Gate 2 PlaneGeometry audit stays completely clean!
+   */
+  function createDepthDoFPass(T, width, height) {
+    const sceneRT = new T.WebGLRenderTarget(width, height, {
+      minFilter: T.LinearFilter, magFilter: T.LinearFilter, type: T.UnsignedByteType,
+    })
+    sceneRT.depthTexture = new T.DepthTexture(width, height)
+    sceneRT.depthTexture.format = T.DepthFormat
+    sceneRT.depthTexture.type = T.UnsignedIntType
+
+    const postScene = new T.Scene()
+    const postCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+    const uniforms = {
+      tColor: {value: sceneRT.texture},
+      tDepth: {value: sceneRT.depthTexture},
+      uRes: {value: new T.Vector2(width, height)},
+      uNear: {value: 0.05},
+      uFar: {value: 115.0},
+      uFocusDist: {value: 4.0},
+      uFocusRange: {value: 0.65},
+      uFalloff: {value: 2.4},
+      uMaxBlurPx: {value: 6.5},
+      uBokehBoost: {value: 0.35},
+    }
+    const mat = new T.ShaderMaterial({
+      uniforms,
+      depthTest: false,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D tColor;
+        uniform sampler2D tDepth;
+        uniform vec2 uRes;
+        uniform float uNear;
+        uniform float uFar;
+        uniform float uFocusDist;
+        uniform float uFocusRange;
+        uniform float uFalloff;
+        uniform float uMaxBlurPx;
+        uniform float uBokehBoost;
+        varying vec2 vUv;
+
+        float linearizeDepth(float z) {
+          float ndc = z * 2.0 - 1.0;
+          return (2.0 * uNear * uFar) / max(0.0001, uFar + uNear - ndc * (uFar - uNear));
+        }
+        float calcCoc(float dist) {
+          return clamp((abs(dist - uFocusDist) - uFocusRange) / max(0.05, uFalloff), 0.0, 1.0);
+        }
+        void main() {
+          vec4 baseCol = texture2D(tColor, vUv);
+          float cDepth = linearizeDepth(texture2D(tDepth, vUv).r);
+          float cCoc = calcCoc(cDepth);
+          vec2 texel = 1.0 / uRes;
+          if (cCoc * uMaxBlurPx < 0.25) {
+            gl_FragColor = baseCol;
+            #include <colorspace_fragment>
+            return;
+          }
+          float radiusPx = cCoc * uMaxBlurPx;
+          vec3 acc = baseCol.rgb;
+          float wSum = 1.0;
+          const float GOLDEN = 2.39996323;
+          for (int i = 1; i <= 16; i++) {
+            float fi = float(i);
+            float rNorm = sqrt(fi / 16.0);
+            float ang = fi * GOLDEN;
+            vec2 off = vec2(cos(ang), sin(ang)) * rNorm * radiusPx * texel;
+            vec2 suv = clamp(vUv + off, vec2(0.001), vec2(0.999));
+            float sDepth = linearizeDepth(texture2D(tDepth, suv).r);
+            float sCoc = calcCoc(sDepth);
+            // Protect sharp foreground silhouettes from bleeding into blurred background
+            float w = 1.0;
+            if (sDepth < cDepth - 0.15 && sCoc < cCoc * 0.65) {
+              w = sCoc * 0.25;
+            }
+            vec3 sCol = texture2D(tColor, suv).rgb;
+            float luma = dot(sCol, vec3(0.299, 0.587, 0.114));
+            w *= 1.0 + uBokehBoost * smoothstep(0.55, 1.05, luma);
+            acc += sCol * w;
+            wSum += w;
+          }
+          gl_FragColor = vec4(acc / max(0.0001, wSum), 1.0);
+          #include <colorspace_fragment>
+        }
+      `,
+    })
+    const quad = new T.Mesh(new T.PlaneGeometry(2, 2), mat)
+    postScene.add(quad)
+
+    return {
+      renderWithDoF(renderer, world, camera, dofParams) {
+        uniforms.uNear.value = camera.near
+        uniforms.uFar.value = camera.far
+        uniforms.uFocusDist.value = dofParams.focusDist ?? 4.0
+        uniforms.uFocusRange.value = dofParams.focusRange ?? 0.65
+        uniforms.uFalloff.value = dofParams.falloff ?? 2.4
+        uniforms.uMaxBlurPx.value = dofParams.maxBlurPx ?? 6.5
+        uniforms.uBokehBoost.value = dofParams.bokehBoost ?? 0.35
+        renderer.setRenderTarget(sceneRT)
+        renderer.clear()
+        renderer.render(world, camera)
+        renderer.setRenderTarget(null)
+        renderer.render(postScene, postCam)
+      },
+      dispose() {
+        sceneRT.depthTexture.dispose()
+        sceneRT.dispose()
+        mat.dispose()
+        quad.geometry.dispose()
+      },
+    }
+  }
+
+  root.OneScenePost = {createPost, createDepthDoFPass}
 })(typeof window !== 'undefined' ? window : globalThis)

@@ -1,0 +1,315 @@
+{
+  "id": "cinematic_v2_showcase",
+  "title": "Showcase 5 Cinematic Upgrades (God Rays, Wet Reflection, Impact Frame, Lip-Sync, 3D Depth DoF)",
+  "enclosure": "indoor",
+  "nightMode": true,
+  "totalFrames": 240,
+  "fps": 24,
+  "textures": {
+    "shophouse_left": "creative/stage_onescene_demo/textures/bangkok_street.png",
+    "shophouse_right": "creative/stage_onescene_demo/soi_demo/textures/shophouse_right.png",
+    "wet_asphalt": "creative/stage_onescene_demo/soi_demo/textures/wet_asphalt.png",
+    "bts_sign_asok": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png"
+  },
+  "glbProps": [
+    {
+      "id": "thai_kettle",
+      "path": "creative/stage_onescene_demo/tea_room_demo/assets/thai_kettle.glb",
+      "role": "tea_kettle",
+      "heightM": 0.26,
+      "position": [-0.05, 1.13, -0.65],
+      "color": "#c8d0d6",
+      "anchors": {
+        "spoutTip": [-0.163, 0.169, 0.0]
+      }
+    }
+  ],
+  "fx": {
+    "rain": {
+      "count": 480,
+      "splashCount": 260,
+      "groundY": 0.015,
+      "bounds": [-3.8, 3.8, 0.0, 9.0, -18.5, -3.4]
+    },
+    "pendulumLamp": {
+      "pivot": [-0.25, 3.55, -0.85],
+      "ampDeg": 16,
+      "freqHz": 0.62
+    },
+    "glassFracture": {
+      "center": [0.0, 1.88, -2.96],
+      "crackFrame": 204
+    },
+    "sparks": {
+      "origin": [-2.42, 1.92, -1.35],
+      "burstFrames": [204, 212]
+    },
+    "liquidPour": {
+      "spoutPos": [-0.22, 1.30, -0.65],
+      "glassCenter": [-0.35, 0.93, -0.65],
+      "startFrame": 2,
+      "endFrame": 54,
+      "dropFrame": 206
+    },
+    "volumetricShafts": [
+      {
+        "origin": [-0.25, 3.45, -0.85],
+        "target": [-0.25, 0.25, -0.65],
+        "radiusTop": 0.14,
+        "radiusBottom": 1.48,
+        "color": "#ffd078",
+        "intensity": 0.92,
+        "dustCount": 140,
+        "dustSize": 0.048,
+        "seed": 707
+      },
+      {
+        "origin": [0.0, 2.75, -3.55],
+        "target": [-0.15, 0.55, -0.65],
+        "radiusTop": 0.28,
+        "radiusBottom": 1.75,
+        "color": "#92c4ff",
+        "intensity": 0.68,
+        "dustCount": 90,
+        "dustSize": 0.042,
+        "seed": 919
+      }
+    ],
+    "waterReflection": {
+      "planeY": 0.014,
+      "center": [0, -11.5],
+      "size": [8.8, 19.0],
+      "reflectivity": 0.62,
+      "roughness": 0.008,
+      "rippleAmp": 0.011,
+      "puddleNoise": 0.48,
+      "tint": "#9ac8ea"
+    },
+    "lightningFrames": [152, 204]
+  },
+  "impacts": [
+    {
+      "frame": 204,
+      "duration": 16,
+      "strength": 1.0,
+      "rollDeg": 5.5,
+      "fovPunch": 4.5,
+      "freezeFrames": 2,
+      "flashStyle": "white_black"
+    }
+  ],
+  "depthOfField": [
+    {
+      "frame": 0,
+      "focusDist": 1.05,
+      "focusRange": 0.35,
+      "falloff": 1.45,
+      "maxBlurPx": 7.5,
+      "bokehBoost": 0.48
+    },
+    {
+      "frame": 22,
+      "focusDist": 1.05,
+      "focusRange": 0.35,
+      "falloff": 1.45,
+      "maxBlurPx": 7.5,
+      "bokehBoost": 0.48
+    },
+    {
+      "frame": 38,
+      "focusTarget": "actor:zombie_outside",
+      "focusRange": 0.65,
+      "falloff": 1.85,
+      "maxBlurPx": 7.5,
+      "bokehBoost": 0.48
+    },
+    {
+      "frame": 59,
+      "focusTarget": "actor:zombie_outside",
+      "focusRange": 0.65,
+      "falloff": 1.85,
+      "maxBlurPx": 7.5,
+      "bokehBoost": 0.48
+    },
+    {
+      "frame": 60,
+      "focusTarget": "actor:survivor_speaker",
+      "focusRange": 0.55,
+      "falloff": 1.25,
+      "maxBlurPx": 6.5,
+      "bokehBoost": 0.42
+    },
+    {
+      "frame": 129,
+      "focusTarget": "actor:survivor_speaker",
+      "focusRange": 0.55,
+      "falloff": 1.25,
+      "maxBlurPx": 6.5,
+      "bokehBoost": 0.42
+    },
+    {
+      "frame": 130,
+      "focusDist": 3.8,
+      "focusRange": 1.6,
+      "falloff": 4.2,
+      "maxBlurPx": 3.8,
+      "bokehBoost": 0.40
+    },
+    {
+      "frame": 189,
+      "focusDist": 3.8,
+      "focusRange": 1.6,
+      "falloff": 4.2,
+      "maxBlurPx": 3.8,
+      "bokehBoost": 0.40
+    },
+    {
+      "frame": 190,
+      "focusDist": 1.95,
+      "focusRange": 1.0,
+      "falloff": 2.6,
+      "maxBlurPx": 4.2,
+      "bokehBoost": 0.35
+    },
+    {
+      "frame": 239,
+      "focusDist": 1.95,
+      "focusRange": 1.0,
+      "falloff": 2.6,
+      "maxBlurPx": 4.2,
+      "bokehBoost": 0.35
+    }
+  ],
+  "actors": [
+    {
+      "id": "zombie_outside",
+      "type": "p9",
+      "pair": "05/Z05",
+      "zombie": true,
+      "height": 1.82,
+      "waypoints": [
+        {"frame": 0,   "at": [-0.12, 0.0, -5.85], "yaw": 0, "motion": "stagger", "visible": true},
+        {"frame": 59,  "at": [-0.10, 0.0, -5.55], "yaw": 0, "motion": "stagger"},
+        {"frame": 129, "at": [0.02,  0.0, -6.45], "yaw": 0, "motion": "stagger"},
+        {"frame": 130, "at": [0.06,  0.0, -7.85], "yaw": 0, "motion": "stagger"},
+        {"frame": 189, "at": [0.04,  0.0, -7.25], "yaw": 0, "motion": "stagger"},
+        {"frame": 190, "at": [0.02,  0.0, -4.15], "yaw": 0, "motion": "stagger"},
+        {"frame": 203, "at": [0.02,  0.0, -3.45], "yaw": 0, "motion": "lunge", "u0": 0.0, "u1": 0.45},
+        {"frame": 204, "at": [0.02,  0.0, -3.32], "yaw": 0, "motion": "lunge", "u0": 0.45, "u1": 1.0},
+        {"frame": 239, "at": [0.02,  0.0, -3.32], "yaw": 0, "motion": "lunge", "u0": 1.0, "u1": 1.0}
+      ]
+    },
+    {
+      "id": "survivor_speaker",
+      "type": "p9",
+      "pair": "01/01A",
+      "zombie": false,
+      "height": 1.72,
+      "speakCues": [
+        {"f0": 66, "f1": 122, "intensity": 0.92, "face": "worry"}
+      ],
+      "waypoints": [
+        {"frame": 0,   "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "visible": false},
+        {"frame": 59,  "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "visible": false},
+        {"frame": 60,  "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "visible": true, "lookAt": "camera"},
+        {"frame": 92,  "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "lookAt": "camera"},
+        {"frame": 94,  "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "lookAt": [-2.15, 1.50, -1.35], "blink": true},
+        {"frame": 97,  "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "lookAt": [-2.15, 1.50, -1.35], "blink": true},
+        {"frame": 98,  "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "lookAt": [-2.15, 1.50, -1.35]},
+        {"frame": 129, "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "lookAt": [-2.15, 1.50, -1.35]},
+        {"frame": 130, "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "visible": false},
+        {"frame": 239, "at": [-0.85, 0.0, 0.35], "yaw": 0, "motion": "idle", "face": "worry", "visible": false}
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1_godray_rackfocus",
+      "f0": 0,
+      "f1": 59,
+      "cam": "push",
+      "params": {
+        "eye0": [-0.30, 1.24, 0.34],
+        "eye1": [-0.26, 1.26, 0.28],
+        "tgt0": [-0.22, 1.18, -1.85],
+        "tgt1": [-0.18, 1.26, -2.65],
+        "fov0": 42,
+        "fov1": 40
+      }
+    },
+    {
+      "id": "b2_lipsync_lookat",
+      "f0": 60,
+      "f1": 129,
+      "cam": "push",
+      "params": {
+        "eye0": [-0.90, 1.48, 1.56],
+        "eye1": [-0.86, 1.48, 1.44],
+        "tgt0": [-0.85, 1.44, 0.35],
+        "tgt1": [-0.85, 1.44, 0.35],
+        "fov0": 38,
+        "fov1": 36
+      }
+    },
+    {
+      "id": "b3_wet_reflection",
+      "f0": 130,
+      "f1": 189,
+      "cam": "push",
+      "params": {
+        "eye0": [0.42, 0.58, -3.95],
+        "eye1": [0.22, 0.50, -4.65],
+        "tgt0": [0.0, 1.22, -13.5],
+        "tgt1": [0.0, 1.32, -14.2],
+        "fov0": 50,
+        "fov1": 48
+      }
+    },
+    {
+      "id": "b4_impact_shatter",
+      "f0": 190,
+      "f1": 239,
+      "cam": "push",
+      "params": {
+        "eye0": [0.08, 1.84, -1.28],
+        "eye1": [0.02, 1.82, -1.52],
+        "tgt0": [0.0, 1.78, -3.25],
+        "tgt1": [0.0, 1.78, -3.25],
+        "fov0": 45,
+        "fov1": 42
+      }
+    }
+  ],
+  "subtitles": [
+    {"f0": 4,   "f1": 56,  "text": "ลำแสงฝุ่น + Rack Focus 3D", "style": {"yFrac": 0.765}},
+    {"f0": 66,  "f1": 122, "text": "เดี๋ยวนะ... ข้างนอกนั่นมันใคร?!", "style": {"yFrac": 0.765, "accentColor": "#ffe680"}},
+    {"f0": 134, "f1": 184, "text": "เงาสะท้อนถนนเปียกเรียลไทม์", "style": {"yFrac": 0.765}},
+    {"f0": 204, "f1": 236, "text": "ระวังกระจก!", "style": {"yFrac": 0.765, "accentColor": "#ff9e78"}}
+  ],
+  "keyframes": [
+    {"f": 15,  "label": "f015 | God Ray + Focus Glass"},
+    {"f": 50,  "label": "f050 | 3D Rack Focus Zombie"},
+    {"f": 72,  "label": "f072 | Lip-Sync Speaking"},
+    {"f": 96,  "label": "f096 | Blink + Head Turn"},
+    {"f": 155, "label": "f155 | Wet Street Reflection"},
+    {"f": 204, "label": "f204 | B&W Impact Frame"},
+    {"f": 205, "label": "f205 | Chroma Split + Flare"},
+    {"f": 207, "label": "f207 | Trauma Shake Decay"}
+  ],
+  "audio": {
+    "seed": 109,
+    "duckDb": -8.0,
+    "cues": [
+      {"type": "rain", "f0": 0, "f1": 240, "amp": 0.19},
+      {"type": "tea_pour", "f0": 2, "f1": 54, "pan": -0.1, "amp": 0.25},
+      {"type": "ice_clink", "frame": 14, "pan": -0.15, "amp": 0.22},
+      {"type": "thunder", "frame": 152, "dur_s": 2.0, "amp": 0.34},
+      {"type": "zombie_growl", "frame": 175, "dur_s": 1.1, "amp": 0.32},
+      {"type": "whoosh", "f0": 198, "dur_frames": 6, "pan0": -0.5, "pan1": 0.5, "amp": 0.30},
+      {"type": "glass_crack", "frame": 204, "amp": 0.52},
+      {"type": "electric_zap", "frame": 204, "pan": -0.35, "amp": 0.32},
+      {"type": "electric_zap", "frame": 212, "pan": -0.35, "amp": 0.26}
+    ]
+  },
+  "tts": {"enabled": false}
+}

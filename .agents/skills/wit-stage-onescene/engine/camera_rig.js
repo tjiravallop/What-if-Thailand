@@ -152,6 +152,94 @@
     camera.updateMatrixWorld()
   }
 
+  // Deterministic hitstop freeze-frame & active micro-impact resolver
+  function impactStateAt(f, impacts = [], fps = 24) {
+    if (!impacts || impacts.length === 0) return {simFrame: f, activeImpact: null}
+    let simFrame = f
+    let activeImpact = null
+    for (const imp of impacts) {
+      const iF = imp.frame ?? 0
+      const freeze = imp.freezeFrames ?? 0
+      const dur = imp.duration ?? 14
+      const df = f - iF
+      if (df >= 0 && df < freeze) simFrame = iF
+      if (df >= 0 && df < dur) {
+        const decay = Math.exp(-df / Math.max(1.5, dur * 0.32))
+        const score = decay * (imp.strength ?? 1.0)
+        if (!activeImpact || score > activeImpact.score) {
+          activeImpact = {
+            frame: iF, df, duration: dur, freezeFrames: freeze,
+            strength: imp.strength ?? 1.0,
+            rollDeg: imp.rollDeg ?? 5.0,
+            fovPunch: imp.fovPunch ?? 3.5,
+            flashStyle: imp.flashStyle || 'white_black',
+            decay, score,
+          }
+        }
+      }
+    }
+    return {simFrame, activeImpact}
+  }
+
+  // Deterministic decaying trauma camera shake + FOV punch (uses real frame f so camera punches even during freeze-frame!)
+  function applyImpactShake(f, pose, impacts = [], fps = 24) {
+    const {activeImpact: imp} = impactStateAt(f, impacts, fps)
+    if (!imp) return pose
+    const df = imp.df
+    const amp = imp.decay * imp.strength
+    const jx = (Math.sin(df * 7.1 + 0.4) * 0.045 + Math.cos(df * 13.7) * 0.022) * amp
+    const jy = (Math.cos(df * 8.3 + 1.1) * 0.038 + Math.sin(df * 15.1) * 0.018) * amp
+    const roll = Math.sin(df * 9.7 + 0.7) * imp.rollDeg * amp
+    const punch = imp.fovPunch * imp.strength * Math.exp(-df * 0.55)
+    return {
+      eye: [pose.eye[0] + jx, pose.eye[1] + jy, pose.eye[2]],
+      tgt: [pose.tgt[0] + jx * 0.85, pose.tgt[1] + jy * 0.85, pose.tgt[2]],
+      fov: Math.max(18, pose.fov - punch),
+      rollDeg: (pose.rollDeg || 0) + roll,
+    }
+  }
+
+  // Smooth 3D Depth-of-Field keyframe interpolation with optional world target distance lookup
+  function depthOfFieldAt(f, keyframes, cameraEye = null, resolveTargetFn = null) {
+    if (!keyframes || keyframes.length === 0) return null
+    const distOf = (kf) => {
+      if (kf.focusTarget !== undefined && cameraEye && typeof resolveTargetFn === 'function') {
+        const pt = resolveTargetFn(kf.focusTarget)
+        if (pt) return Math.max(0.15, Math.hypot(pt[0] - cameraEye[0], pt[1] - cameraEye[1], pt[2] - cameraEye[2]))
+      }
+      return kf.focusDist ?? 4.0
+    }
+    const sorted = [...keyframes].sort((a, b) => a.frame - b.frame)
+    if (f <= sorted[0].frame) {
+      const a = sorted[0]
+      return {
+        focusDist: distOf(a), focusRange: a.focusRange ?? 0.65,
+        falloff: a.falloff ?? 2.4, maxBlurPx: a.maxBlurPx ?? 6.5, bokehBoost: a.bokehBoost ?? 0.35,
+      }
+    }
+    if (f >= sorted[sorted.length - 1].frame) {
+      const b = sorted[sorted.length - 1]
+      return {
+        focusDist: distOf(b), focusRange: b.focusRange ?? 0.65,
+        falloff: b.falloff ?? 2.4, maxBlurPx: b.maxBlurPx ?? 6.5, bokehBoost: b.bokehBoost ?? 0.35,
+      }
+    }
+    let a = sorted[0], b = sorted[1]
+    for (let i = 0; i < sorted.length - 1; i++) {
+      if (f >= sorted[i].frame && f <= sorted[i + 1].frame) {
+        a = sorted[i]; b = sorted[i + 1]; break
+      }
+    }
+    const k = easeInOutCubic((f - a.frame) / Math.max(1, b.frame - a.frame))
+    return {
+      focusDist: lerp(distOf(a), distOf(b), k),
+      focusRange: lerp(a.focusRange ?? 0.65, b.focusRange ?? 0.65, k),
+      falloff: lerp(a.falloff ?? 2.4, b.falloff ?? 2.4, k),
+      maxBlurPx: lerp(a.maxBlurPx ?? 6.5, b.maxBlurPx ?? 6.5, k),
+      bokehBoost: lerp(a.bokehBoost ?? 0.35, b.bokehBoost ?? 0.35, k),
+    }
+  }
+
   function screenPanVelocity(T, camera, prev, cur) {
     const v = (a) => new T.Vector3(a[0], a[1], a[2])
     const pDir = v(prev.tgt).sub(v(prev.eye)).normalize()
@@ -168,6 +256,7 @@
     clamp, lerp, easeOutCubic, easeInOutCubic, easeWhip,
     craneDrop, objectLockTrack, dollyZoomVertigo,
     peekThroughGap, handheldPOV, dutchTilt, rackFocusAt,
+    impactStateAt, applyImpactShake, depthOfFieldAt,
     blendPose, applyCamera, screenPanVelocity,
   }
 })(typeof window !== 'undefined' ? window : globalThis)

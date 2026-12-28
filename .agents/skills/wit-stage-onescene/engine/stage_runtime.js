@@ -1,7 +1,7 @@
 // Declarative One-Scene 2.5D runtime driven by scene.json.
 // Attaches window.initOneScene(payload). 100% deterministic, offline, backward-seek safe.
 (function (root) {
-  root.initOneScene = async ({scene, width, totalFrames, fps = 24, textures = {}, glbs = {}}) => {
+  root.initOneScene = async ({scene, width, totalFrames, fps = 24, textures = {}, glbs = {}, voiceEnvelopes = {}}) => {
     const T = THREE
     const height = Math.round((width * 16) / 9)
     const TOTAL = totalFrames || scene.totalFrames || 360
@@ -79,6 +79,9 @@
       rain: null,
       kettlePivot: null,
       kettleSpoutMarker: null,
+      volumetricShafts: [],
+      waterReflection: null,
+      depthDoF: null,
       activePack: null,
       packName: null,
       bts: null,
@@ -102,8 +105,6 @@
 
     const streetPack = root.OneScenePackBkkStreet
     const indoorPack = root.OneScenePackIndoorRoom
-    let roomRefs = null
-
     const factoryPack = root.OneScenePackFactory
     const packName = scene.pack || (mode === 'indoor' ? 'thai_tea_room' : null)
     const packOpts = scene.packOpts || {}
@@ -313,6 +314,18 @@
       fxState.steam = Phys.createSteamPlume(T, {origin: [gc[0], gc[1] + 0.22, gc[2]], fps})
       world.add(fxState.steam.group)
     }
+    fxState.volumetricShafts = (fxCfg.volumetricShafts || []).map((vs) => {
+      const s = Phys.createVolumetricLightShaft(T, {...vs, fps})
+      world.add(s.group)
+      return s
+    })
+    if (fxCfg.waterReflection) {
+      fxState.waterReflection = Phys.createPlanarReflection(T, {width, height, fps, ...fxCfg.waterReflection})
+      world.add(fxState.waterReflection.mesh)
+    }
+    if (scene.depthOfField && scene.depthOfField.length > 0) {
+      fxState.depthDoF = Post.createDepthDoFPass(T, width, height)
+    }
 
     // ---- Characters (3D Waypoint Acting) ----
     for (const ac of (scene.actors || [])) {
@@ -398,6 +411,13 @@
         items: subReports,
         passed: subPassed,
       },
+      cinematic: {
+        volumetricShaftCount: fxState.volumetricShafts.length,
+        hasWaterReflection: Boolean(fxState.waterReflection),
+        hasDepthDoF: Boolean(fxState.depthDoF),
+        impactCount: (scene.impacts || []).length,
+        lipSyncActors: fxState.actors.filter(({cfg}) => (cfg.speakCues || []).length > 0 || Boolean(voiceEnvelopes[cfg.id])).length,
+      },
     }
 
     root.dumpLayout = (frame = 0) => {
@@ -406,12 +426,14 @@
     }
 
     root.frameAt = (f) => {
-      const {pose: cur, beat, u} = cameraPoseAt(f)
-      const prev = cameraPoseAt(Math.max(0, f - 1)).pose
+      const {simFrame, activeImpact} = Cam.impactStateAt(f, scene.impacts, fps)
+      const {pose: cur, beat, u} = cameraPoseAt(simFrame)
+      const prev = cameraPoseAt(Math.max(0, simFrame - 1)).pose
 
       // Check 2d_insert cutaway beats first
       if (beat.type === '2d_insert') {
         post.draw2DInsert(ctx, beat.insert || {}, u, imgMap)
+        if (activeImpact) post.applyImpactFrame(ctx, output, activeImpact)
         const sub = subtitles.find((s) => f >= s.f0 && f <= s.f1)
         if (sub) post.drawSafeZoneSubtitle(ctx, sub.text, sub.style || {})
         return {png: output.toDataURL('image/png').split(',')[1]}
@@ -419,24 +441,26 @@
 
       const isNight = scene.nightMode !== false
       const lightning = (fxCfg.lightningFrames || []).reduce((acc, lf) => {
-        const d = Math.abs(f - lf)
+        const d = Math.abs(simFrame - lf)
         return d <= 4 ? Math.max(acc, (1 - d / 4.5)) : acc
       }, 0)
 
       const actorStates = fxState.actors.map(({cfg, bound}) => ({
-        cfg, bound, st: Core.evalActorPath(cfg.waypoints, f, fps),
+        cfg, bound, st: Core.evalActorPath(cfg.waypoints, simFrame, fps),
       }))
       const outdoorActors = actorStates
         .filter(({st}) => st.visible !== false && st.at && st.at[2] < -3.1)
         .map(({cfg, st}) => ({at: st.at, height: cfg.height || 1.78}))
 
       skydome.draw(isNight, lightning)
-      if (fxState.rain) fxState.rain.update(f, isNight ? 1.0 : 0.0, lightning > 0.3 ? '#f0f8ff' : '#d2ebff', outdoorActors)
+      if (fxState.rain) fxState.rain.update(simFrame, isNight ? 1.0 : 0.0, lightning > 0.3 ? '#f0f8ff' : '#d2ebff', outdoorActors)
 
-      const sparkFlash = fxState.sparks ? fxState.sparks.update(f) : 0
-      const lampFlicker = sparkFlash > 0.1 ? (f % 2 === 0 ? 0.25 : 1.25) : (1.0 - 0.12 * Math.abs(Math.sin(f * 0.19)))
-      if (fxState.pendulum) fxState.pendulum.update(f, lampFlicker)
+      const sparkFlash = fxState.sparks ? fxState.sparks.update(simFrame) : 0
+      const lampFlicker = sparkFlash > 0.1 ? (simFrame % 2 === 0 ? 0.25 : 1.25) : (1.0 - 0.12 * Math.abs(Math.sin(simFrame * 0.19)))
+      if (fxState.pendulum) fxState.pendulum.update(simFrame, lampFlicker)
       if (sparkPt) sparkPt.intensity = sparkFlash * 3.8
+      const shaftMult = lightning > 0.2 ? 1.35 : 1.0
+      fxState.volumetricShafts.forEach((s) => s.update(simFrame, shaftMult))
 
       // Exterior/ambient lightning pulse
       ambLight.color.set(isNight ? '#587094' : '#d6cbb8')
@@ -451,17 +475,17 @@
             : fxState.packName === 'night_shuttle'
               ? (fxCfg.shuttleState || {})
               : {}
-        fxState.activePack.update(f, pCfg)
+        fxState.activePack.update(simFrame, pCfg)
       }
 
-      if (fxState.glass) fxState.glass.update(f)
+      if (fxState.glass) fxState.glass.update(simFrame)
       if (fxState.pour) {
         const kt = fxCfg.liquidPour
         const df = kt.dropFrame ?? null
-        const prePouring = f >= kt.startFrame && f <= kt.endFrame && (df === null || f < df)
+        const prePouring = simFrame >= kt.startFrame && simFrame <= kt.endFrame && (df === null || simFrame < df)
         let liveSpout = null
         if (fxState.kettlePivot) {
-          const kp = prePouring ? Math.sin(clamp((f - kt.startFrame) / Math.max(1, kt.endFrame - kt.startFrame)) * Math.PI) : 0
+          const kp = prePouring ? Math.sin(clamp((simFrame - kt.startFrame) / Math.max(1, kt.endFrame - kt.startFrame)) * Math.PI) : 0
           const rest = (scene.glbProps || []).find((g) => g.role === 'tea_kettle')
           const rp = rest?.position || [-0.05, 1.13, -0.65]
           fxState.kettlePivot.position.set(rp[0], rp[1] + kp * 0.04, rp[2])
@@ -473,29 +497,63 @@
             liveSpout = [tmpV.x, tmpV.y, tmpV.z]
           }
         }
-        const pr = fxState.pour.update(f, liveSpout)
-        if (fxState.steam) fxState.steam.update(f, pr.dropping ? 0.0 : (0.55 + 0.45 * pr.fillU))
+        const pr = fxState.pour.update(simFrame, liveSpout)
+        if (fxState.steam) fxState.steam.update(simFrame, pr.dropping ? 0.0 : (0.55 + 0.45 * pr.fillU))
       }
 
-      Cam.applyCamera(camera, cur)
+      // Shake uses real frame f so camera punches even during hitstop freeze-frames
+      const shakenCur = Cam.applyImpactShake(f, cur, scene.impacts, fps)
+      Cam.applyCamera(camera, shakenCur)
+
+      const resolveTarget = (target) => {
+        if (!target) return null
+        if (target === 'camera') return [...shakenCur.eye]
+        if (typeof target === 'string' && target.startsWith('actor:')) {
+          const id = target.slice(6)
+          const match = actorStates.find((x) => x.cfg.id === id)
+          if (match && match.st.at) {
+            const h = match.cfg.height || 1.72
+            return [match.st.at[0], match.st.at[1] + h * 0.78, match.st.at[2]]
+          }
+          return null
+        }
+        if (Array.isArray(target) && target.length >= 3) return [target[0], target[1], target[2]]
+        return null
+      }
+
+      const runtimeCtx = {fps, voiceEnvelopes}
       actorStates.forEach(({bound, st}) => {
-        bound.update(f, cur.eye, st)
+        const lookAtPos = resolveTarget(st.lookAt)
+        bound.update(simFrame, shakenCur.eye, {...st, lookAtPos}, runtimeCtx)
       })
 
-      renderer.render(world, camera)
+      if (fxState.waterReflection) {
+        fxState.waterReflection.render(renderer, world, camera, shakenCur, simFrame)
+      }
+
+      if (fxState.depthDoF && scene.depthOfField) {
+        const dof = Cam.depthOfFieldAt(simFrame, scene.depthOfField, shakenCur.eye, resolveTarget)
+        fxState.depthDoF.renderWithDoF(renderer, world, camera, dof)
+      } else {
+        renderer.render(world, camera)
+      }
       ctx.drawImage(canvas, 0, 0)
 
-      const {vx, vy, panVel} = Cam.screenPanVelocity(T, camera, prev, cur)
+      const {vx, vy, panVel} = Cam.screenPanVelocity(T, camera, prev, shakenCur)
       post.applyWhipBlur(ctx, output, panVel, vx, vy, {maxStreak: 16})
 
-      if (scene.rackFocus) {
-        const rf = Cam.rackFocusAt(f, scene.rackFocus)
+      if (scene.rackFocus && !scene.depthOfField) {
+        const rf = Cam.rackFocusAt(simFrame, scene.rackFocus)
         post.applyShallowDoF(ctx, output, rf)
       }
-      post.applyGradeAndVignette(ctx, {
-        flashRgba: lightning > 0.15 ? `rgba(220,240,255,${(lightning * 0.22).toFixed(3)})` : (sparkFlash > 0.2 ? `rgba(255,220,120,${(sparkFlash * 0.14).toFixed(3)})` : null),
-        vignetteAlpha: beat.cam === 'peek' ? 0.46 : 0.30,
-      })
+      if (activeImpact) post.applyImpactFrame(ctx, output, activeImpact)
+      const isPureImpactBW = activeImpact && activeImpact.df === 0 && (activeImpact.flashStyle === 'white_black' || activeImpact.flashStyle === 'invert_punch')
+      if (!isPureImpactBW) {
+        post.applyGradeAndVignette(ctx, {
+          flashRgba: lightning > 0.15 ? `rgba(220,240,255,${(lightning * 0.22).toFixed(3)})` : (sparkFlash > 0.2 ? `rgba(255,220,120,${(sparkFlash * 0.14).toFixed(3)})` : null),
+          vignetteAlpha: beat.cam === 'peek' ? 0.46 : 0.30,
+        })
+      }
 
       const sub = subtitles.find((s) => f >= s.f0 && f <= s.f1)
       if (sub) post.drawSafeZoneSubtitle(ctx, sub.text, sub.style || {})
