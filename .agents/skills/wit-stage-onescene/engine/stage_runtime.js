@@ -433,7 +433,7 @@
 
       // Check 2d_insert cutaway beats first
       if (beat.type === '2d_insert') {
-        post.draw2DInsert(ctx, beat.insert || {}, u, imgMap)
+        post.draw2DInsert(ctx, beat.insert || {}, u, imgMap, f, fps)
         if (scene.hud) post.drawHUD(ctx, scene.hud, f)
         const sub = subtitles.find((s) => f >= s.f0 && f <= s.f1)
         if (sub) post.drawSafeZoneSubtitle(ctx, sub.text, sub.style || {})

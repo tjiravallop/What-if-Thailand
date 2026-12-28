@@ -1,18 +1,19 @@
 {
-  "id": "ep001_asok_onescene",
-  "title": "EP001 หกโมงเย็นที่อโศก (2.5D One-Scene · Option A + Hybrid)",
+  "id": "ep001_asok_onescene_v2",
+  "title": "EP001 หกโมงเย็นที่อโศก (V2 · 3.6M-Grade Pacing + Live P9 Phone Clips)",
   "enclosure": "outdoor",
   "nightMode": false,
-  "nightStartFrame": 840,
+  "nightStartFrame": 400,
   "totalFrames": 3240,
   "fps": 24,
   "hud": {
     "topLeftBadge": "เหตุการณ์สมมติ",
     "clockEvents": [
       {"f0": 0,    "text": "วันศุกร์ • 18:00 น. · อโศก"},
-      {"f0": 1296, "text": "วันศุกร์ • 18:01 น. · อโศก"},
-      {"f0": 1872, "text": "วันศุกร์ • 18:09 น. · อโศก"},
-      {"f0": 2496, "text": "วันศุกร์ • 18:14 น. · พร้อมพงษ์"}
+      {"f0": 768,  "text": "วันศุกร์ • 18:01 น. · อโศก"},
+      {"f0": 1224, "text": "วันศุกร์ • 18:09 น. · อโศก"},
+      {"f0": 1464, "text": "วันศุกร์ • 18:11 น. · พร้อมพงษ์"},
+      {"f0": 2112, "text": "วันศุกร์ • 18:14 น. · พร้อมพงษ์"}
     ]
   },
   "textures": {
@@ -26,11 +27,9 @@
     "sign_laundry": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_laundry_24h.png",
     "sign_noodle": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_boat_noodle.png",
     "sign_coffee": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_vintage_coffee.png",
-    "insert_pin": "inserts/insert_00_phromphong_pin.png",
-    "insert_clip_1750": "inserts/insert_01_clip_1750.png",
-    "insert_feed_1809": "inserts/insert_02_social_feed.png",
-    "insert_clip_1745": "inserts/insert_03_clip_1745_bangchak.png",
-    "insert_bts_6st": "inserts/insert_04_bts_6stations.png"
+    "t15_platform": "creative/environments/handoff/T15/far.png",
+    "t17_cabin": "creative/environments/handoff/T17/far.png",
+    "insert_feed_1809": "inserts/insert_02_social_feed.png"
   },
   "glbProps": [],
   "fx": {
@@ -42,9 +41,9 @@
     },
     "sparks": {
       "origin": [-2.95, 2.75, -10.9],
-      "burstFrames": [1620, 1644, 1740, 1810]
+      "burstFrames": [1080, 1112, 1170, 1208]
     },
-    "lightningFrames": [760, 1780, 2940]
+    "lightningFrames": [420, 1140, 2940]
   },
   "actors": [
     {
@@ -54,15 +53,16 @@
       "zombie": false,
       "height": 1.74,
       "waypoints": [
-        {"frame": 0,    "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "worry", "visible": true},
-        {"frame": 431,  "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "worry", "visible": true},
-        {"frame": 432,  "at": [2.25,  0.14, -4.5], "yaw": 90,  "motion": "walk", "face": "smirk", "visible": true},
-        {"frame": 560,  "at": [2.35,  0.14, -4.3], "yaw": 90,  "motion": "idle", "face": "smirk", "visible": true},
-        {"frame": 671,  "at": [2.15,  0.14, -4.6], "yaw": -85, "motion": "idle", "face": "smirk", "visible": true},
-        {"frame": 672,  "at": [-1.80, 0.14, -5.2], "yaw": 180, "motion": "idle", "face": "worry", "visible": true},
-        {"frame": 2050, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "happy", "visible": true},
-        {"frame": 2430, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "shock", "visible": true},
-        {"frame": 2832, "at": [-2.55, 0.14, -1.6], "yaw": 175, "motion": "idle", "face": "fear",  "visible": true},
+        {"frame": 0,    "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "shock", "visible": true},
+        {"frame": 215,  "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 216,  "at": [2.25,  0.14, -4.5], "yaw": 90,  "motion": "walk", "face": "smirk", "visible": true},
+        {"frame": 359,  "at": [2.32,  0.14, -4.3], "yaw": 85,  "motion": "idle", "face": "smirk", "visible": true},
+        {"frame": 360,  "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "shock", "visible": true},
+        {"frame": 1463, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "happy", "visible": true},
+        {"frame": 1584, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 1872, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "shock", "visible": true},
+        {"frame": 2448, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "fear",  "visible": true},
+        {"frame": 2712, "at": [-2.55, 0.14, -1.6], "yaw": 175, "motion": "idle", "face": "fear",  "visible": true},
         {"frame": 3239, "at": [-2.55, 0.14, -1.6], "yaw": 175, "motion": "idle", "face": "shock", "visible": true}
       ]
     },
@@ -95,12 +95,12 @@
       "zombie": false,
       "height": 1.76,
       "waypoints": [
-        {"frame": 0,    "at": [-2.80, 0.14, -10.8], "yaw": 0,   "motion": "idle", "face": "strain", "visible": false},
-        {"frame": 1295, "at": [-2.80, 0.14, -10.8], "yaw": 0,   "motion": "idle", "face": "strain", "visible": false},
-        {"frame": 1296, "at": [-2.75, 0.14, -10.6], "yaw": 35,  "motion": "walk", "face": "strain", "visible": true},
-        {"frame": 1460, "at": [1.85,  0.14, -9.2],  "yaw": 60,  "motion": "walk", "face": "worry",  "visible": true},
-        {"frame": 1620, "at": [3.20,  0.14, -7.2],  "yaw": 12,  "motion": "walk", "face": "worry",  "visible": true},
-        {"frame": 3239, "at": [3.20,  0.14, -1.8],  "yaw": 12,  "motion": "walk", "face": "worry",  "visible": false}
+        {"frame": 0,    "at": [-2.80, 0.14, -10.8], "yaw": 0,  "motion": "idle", "face": "strain", "visible": false},
+        {"frame": 767,  "at": [-2.80, 0.14, -10.8], "yaw": 0,  "motion": "idle", "face": "strain", "visible": false},
+        {"frame": 768,  "at": [-2.70, 0.14, -10.4], "yaw": 35, "motion": "walk", "face": "strain", "visible": true},
+        {"frame": 880,  "at": [1.85,  0.14, -9.2],  "yaw": 60, "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 1031, "at": [3.15,  0.14, -7.4],  "yaw": 12, "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 1032, "at": [3.15,  0.14, -7.4],  "yaw": 12, "motion": "walk", "face": "worry",  "visible": false}
       ]
     },
     {
@@ -110,12 +110,12 @@
       "zombie": false,
       "height": 1.75,
       "waypoints": [
-        {"frame": 0,    "at": [-2.60, 0.14, -10.5], "yaw": 0,  "motion": "idle", "face": "fear",   "visible": false},
-        {"frame": 1295, "at": [-2.60, 0.14, -10.5], "yaw": 0,  "motion": "idle", "face": "fear",   "visible": false},
-        {"frame": 1296, "at": [-2.40, 0.14, -10.2], "yaw": 28, "motion": "run",  "face": "fear",   "visible": true},
-        {"frame": 1450, "at": [-1.85, 0.0,  -8.1],  "yaw": 45, "motion": "walk", "face": "strain", "visible": true},
-        {"frame": 1560, "at": [-1.72, 0.0,  -7.6],  "yaw": 90, "motion": "idle", "face": "fear",   "visible": true},
-        {"frame": 1561, "at": [-1.72, 0.0,  -7.6],  "yaw": 90, "motion": "idle", "face": "fear",   "visible": false}
+        {"frame": 0,   "at": [-2.60, 0.14, -10.5], "yaw": 0,  "motion": "idle", "face": "fear",   "visible": false},
+        {"frame": 767, "at": [-2.60, 0.14, -10.5], "yaw": 0,  "motion": "idle", "face": "fear",   "visible": false},
+        {"frame": 768, "at": [-2.35, 0.14, -10.0], "yaw": 28, "motion": "run",  "face": "fear",   "visible": true},
+        {"frame": 870, "at": [-1.85, 0.0,  -8.1],  "yaw": 45, "motion": "walk", "face": "strain", "visible": true},
+        {"frame": 935, "at": [-1.72, 0.0,  -7.6],  "yaw": 90, "motion": "idle", "face": "fear",   "visible": true},
+        {"frame": 936, "at": [-1.72, 0.0,  -7.6],  "yaw": 90, "motion": "idle", "face": "fear",   "visible": false}
       ]
     },
     {
@@ -126,14 +126,14 @@
       "height": 1.68,
       "waypoints": [
         {"frame": 0,    "at": [-3.05, 1.80, -12.6], "yaw": 0,   "motion": "idle", "face": "worry",  "visible": false},
-        {"frame": 1559, "at": [-3.05, 1.80, -12.6], "yaw": 0,   "motion": "idle", "face": "worry",  "visible": false},
-        {"frame": 1560, "at": [-3.00, 1.40, -12.2], "yaw": 0,   "motion": "walk", "face": "worry",  "visible": true},
-        {"frame": 1760, "at": [-2.95, 0.14, -9.8],  "yaw": 0,   "motion": "walk", "face": "strain", "visible": true},
-        {"frame": 1871, "at": [-2.95, 0.14, -7.2],  "yaw": 0,   "motion": "walk", "face": "worry",  "visible": true},
-        {"frame": 2831, "at": [-2.68, 0.14, -3.1],  "yaw": 180, "motion": "idle", "face": "worry",  "visible": false},
-        {"frame": 2832, "at": [-2.68, 0.14, -3.1],  "yaw": 180, "motion": "idle", "face": "strain", "visible": true},
-        {"frame": 3120, "at": [-2.68, 0.14, -3.1],  "yaw": 140, "motion": "idle", "face": "worry",  "visible": true},
-        {"frame": 3239, "at": [-2.68, 0.14, -3.1],  "yaw": 125, "motion": "idle", "face": "strain", "visible": true}
+        {"frame": 1031, "at": [-3.05, 1.80, -12.6], "yaw": 0,   "motion": "idle", "face": "worry",  "visible": false},
+        {"frame": 1032, "at": [-3.00, 1.40, -12.2], "yaw": 0,   "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 1150, "at": [-2.95, 0.14, -10.2], "yaw": 0,   "motion": "walk", "face": "strain", "visible": true},
+        {"frame": 1223, "at": [-2.95, 0.14, -8.2],  "yaw": 0,   "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 2711, "at": [-2.68, 0.14, -3.1],  "yaw": 180, "motion": "idle", "face": "worry",  "visible": false},
+        {"frame": 2712, "at": [-2.68, 0.14, -3.1],  "yaw": 180, "motion": "idle", "face": "strain", "visible": true},
+        {"frame": 3080, "at": [-2.68, 0.14, -3.1],  "yaw": 140, "motion": "idle", "face": "worry",  "visible": true},
+        {"frame": 3239, "at": [-2.68, 0.14, -3.1],  "yaw": 115, "motion": "idle", "face": "strain", "visible": true}
       ]
     },
     {
@@ -143,11 +143,12 @@
       "zombie": false,
       "height": 1.66,
       "waypoints": [
-        {"frame": 0,    "at": [-2.85, 3.60, -14.4], "yaw": 0, "motion": "idle", "face": "worry", "visible": false},
-        {"frame": 672,  "at": [-2.85, 3.60, -14.4], "yaw": 0, "motion": "run",  "face": "fear",  "visible": true},
-        {"frame": 1560, "at": [-2.75, 0.14, -10.5], "yaw": 0, "motion": "run",  "face": "shock", "visible": true},
-        {"frame": 1871, "at": [-2.40, 0.14, -5.8],  "yaw": 0, "motion": "run",  "face": "fear",  "visible": true},
-        {"frame": 1872, "at": [-2.40, 0.14, -5.8],  "yaw": 0, "motion": "idle", "face": "fear",  "visible": false}
+        {"frame": 0,    "at": [-2.85, 3.20, -14.0], "yaw": 0, "motion": "run",  "face": "fear",  "visible": true},
+        {"frame": 71,   "at": [-2.78, 1.20, -11.8], "yaw": 0, "motion": "run",  "face": "shock", "visible": true},
+        {"frame": 72,   "at": [-2.78, 1.20, -11.8], "yaw": 0, "motion": "idle", "face": "fear",  "visible": false},
+        {"frame": 1032, "at": [-2.75, 0.14, -10.8], "yaw": 0, "motion": "run",  "face": "shock", "visible": true},
+        {"frame": 1223, "at": [-2.40, 0.14, -6.5],  "yaw": 0, "motion": "run",  "face": "fear",  "visible": true},
+        {"frame": 1224, "at": [-2.40, 0.14, -6.5],  "yaw": 0, "motion": "idle", "face": "fear",  "visible": false}
       ]
     },
     {
@@ -157,11 +158,11 @@
       "zombie": false,
       "height": 1.74,
       "waypoints": [
-        {"frame": 0,    "at": [-2.60, 0.14, -8.5],  "yaw": 180, "motion": "idle", "face": "worry", "visible": false},
-        {"frame": 1560, "at": [-2.60, 0.14, -8.5],  "yaw": 180, "motion": "walk", "face": "worry", "visible": true},
-        {"frame": 1760, "at": [-2.85, 0.14, -10.6], "yaw": 180, "motion": "idle", "face": "shock", "visible": true},
-        {"frame": 1871, "at": [-2.85, 0.14, -10.6], "yaw": 180, "motion": "idle", "face": "fear",  "visible": true},
-        {"frame": 1872, "at": [-2.85, 0.14, -10.6], "yaw": 180, "motion": "idle", "face": "fear",  "visible": false}
+        {"frame": 0,    "at": [-2.60, 0.14, -9.2],  "yaw": 180, "motion": "idle", "face": "worry", "visible": false},
+        {"frame": 1032, "at": [-2.60, 0.14, -9.2],  "yaw": 180, "motion": "walk", "face": "worry", "visible": true},
+        {"frame": 1150, "at": [-2.85, 0.14, -11.0], "yaw": 180, "motion": "idle", "face": "shock", "visible": true},
+        {"frame": 1223, "at": [-2.85, 0.14, -11.0], "yaw": 180, "motion": "idle", "face": "fear",  "visible": true},
+        {"frame": 1224, "at": [-2.85, 0.14, -11.0], "yaw": 180, "motion": "idle", "face": "fear",  "visible": false}
       ]
     },
     {
@@ -172,9 +173,9 @@
       "height": 1.80,
       "waypoints": [
         {"frame": 0,    "at": [-2.95, 5.45, -16.8], "yaw": 0, "motion": "stagger", "visible": false},
-        {"frame": 760,  "at": [-2.95, 5.45, -16.8], "yaw": 0, "motion": "stagger", "visible": true},
-        {"frame": 1871, "at": [-2.95, 5.45, -16.2], "yaw": 0, "motion": "stagger", "visible": true},
-        {"frame": 1872, "at": [-2.95, 5.45, -16.2], "yaw": 0, "motion": "stagger", "visible": false}
+        {"frame": 360,  "at": [-2.95, 5.45, -16.8], "yaw": 0, "motion": "stagger", "visible": true},
+        {"frame": 1223, "at": [-2.95, 5.45, -16.2], "yaw": 0, "motion": "stagger", "visible": true},
+        {"frame": 1224, "at": [-2.95, 5.45, -16.2], "yaw": 0, "motion": "stagger", "visible": false}
       ]
     }
   ],
@@ -187,7 +188,11 @@
       }
     },
     {
-      "id": "b02_hook_protagonist", "f0": 72, "f1": 359, "cam": "push",
+      "id": "b02_flash_shock_1750", "f0": 72, "f1": 119, "type": "2d_insert",
+      "insert": {"preset": "phone_clip_1750", "bgKey": "t15_platform", "part": 1}
+    },
+    {
+      "id": "b03_hook_subversion_99pct", "f0": 120, "f1": 215, "cam": "push",
       "params": {
         "eye0": [-1.25, 1.56, -1.6], "eye1": [-1.42, 1.54, -2.45],
         "tgt0": [-1.85, 1.38, -4.2], "tgt1": [-1.88, 1.44, -4.2],
@@ -195,11 +200,7 @@
       }
     },
     {
-      "id": "b03_insert_phromphong_pin", "f0": 360, "f1": 431, "type": "2d_insert",
-      "insert": {"preset": "custom_image", "imageKey": "insert_pin"}
-    },
-    {
-      "id": "b04_meatball_bus_gag", "f0": 432, "f1": 671, "cam": "push",
+      "id": "b04_meatball_bus_gag_6s", "f0": 216, "f1": 359, "cam": "push",
       "params": {
         "eye0": [2.78, 1.56, -1.65], "eye1": [2.72, 1.52, -2.35],
         "tgt0": [2.62, 1.24, -4.45], "tgt1": [2.42, 1.26, -4.55],
@@ -207,7 +208,7 @@
       }
     },
     {
-      "id": "b05_tilt_up_bts_asok", "f0": 672, "f1": 959, "cam": "push",
+      "id": "b05_tilt_up_bts_asok", "f0": 360, "f1": 479, "cam": "push",
       "params": {
         "eye0": [-0.65, 1.65, -7.2], "eye1": [-0.85, 2.40, -9.2],
         "tgt0": [-1.20, 4.90, -17.8], "tgt1": [-2.20, 5.40, -17.2],
@@ -215,18 +216,39 @@
       }
     },
     {
-      "id": "b06_insert_clip_1750", "f0": 960, "f1": 1295, "type": "2d_insert",
-      "insert": {"preset": "custom_image", "imageKey": "insert_clip_1750"}
+      "id": "b06a_clip_1750_part1", "f0": 480, "f1": 599, "type": "2d_insert",
+      "insert": {"preset": "phone_clip_1750", "bgKey": "t15_platform", "part": 1}
     },
     {
-      "id": "b07_scope_reveal_gridlock_hybrid", "f0": 1296, "f1": 1559, "cam": "crane_drop",
+      "id": "b06b_protagonist_react_cu", "f0": 600, "f1": 647, "cam": "push",
+      "params": {
+        "eye0": [-1.52, 1.54, -2.65], "eye1": [-1.62, 1.55, -2.95],
+        "tgt0": [-1.85, 1.48, -4.2],  "tgt1": [-1.85, 1.50, -4.2],
+        "fov0": 38, "fov1": 34
+      }
+    },
+    {
+      "id": "b06c_clip_1750_part2", "f0": 648, "f1": 767, "type": "2d_insert",
+      "insert": {"preset": "phone_clip_1750", "bgKey": "t15_platform", "part": 2}
+    },
+    {
+      "id": "b07_scope_reveal_gridlock_hybrid", "f0": 768, "f1": 935, "cam": "crane_drop",
       "params": {
         "pivot": [-0.3, 1.8, -8.5], "y0": 7.6, "y1": 3.8, "r0": 8.4, "r1": 5.8,
         "a0": -0.22, "a1": 0.14, "fov0": 54, "fov1": 46, "targetYOffset": -0.2
       }
     },
     {
-      "id": "b08_stairs_bottleneck_pov", "f0": 1560, "f1": 1871, "cam": "handheld_pov",
+      "id": "b07b_status_card_1_fail", "f0": 936, "f1": 1031, "type": "2d_insert",
+      "insert": {
+        "preset": "status_card", "status": "fail",
+        "kicker": "ทางรอด #1 · 18:01 น.",
+        "headline": "หนีลงถนนสุขุมวิท",
+        "stamp": "ไม่รอด · รถติดนิ่ง!"
+      }
+    },
+    {
+      "id": "b08_stairs_bottleneck_pov", "f0": 1032, "f1": 1223, "cam": "handheld_pov",
       "params": {
         "eye0": [-1.95, 1.68, -9.95], "eye1": [-2.12, 1.58, -10.15],
         "tgt0": [-2.85, 1.38, -12.6], "tgt1": [-2.88, 1.22, -12.2],
@@ -234,11 +256,20 @@
       }
     },
     {
-      "id": "b09_insert_social_feed_1809", "f0": 1872, "f1": 2039, "type": "2d_insert",
+      "id": "b09_social_feed_1809", "f0": 1224, "f1": 1367, "type": "2d_insert",
       "insert": {"preset": "custom_image", "imageKey": "insert_feed_1809"}
     },
     {
-      "id": "b09b_protagonist_relieved", "f0": 2040, "f1": 2111, "cam": "push",
+      "id": "b09b_status_card_2_safe_trap", "f0": 1368, "f1": 1463, "type": "2d_insert",
+      "insert": {
+        "preset": "status_card", "status": "ok",
+        "kicker": "ทางรอด #2 · 18:09 น.",
+        "headline": "ลง “พร้อมพงษ์” ก่อน",
+        "stamp": "ห่างอโศก 1 สถานี (ผ่าน)"
+      }
+    },
+    {
+      "id": "b09c_protagonist_relieved", "f0": 1464, "f1": 1583, "cam": "push",
       "params": {
         "eye0": [-1.55, 1.54, -2.0], "eye1": [-1.62, 1.54, -2.2],
         "tgt0": [-2.10, 1.48, -3.5], "tgt1": [-2.10, 1.48, -3.5],
@@ -246,23 +277,47 @@
       }
     },
     {
-      "id": "b10_insert_clip_1745_bangchak", "f0": 2112, "f1": 2423, "type": "2d_insert",
-      "insert": {"preset": "custom_image", "imageKey": "insert_clip_1745"}
-    },
-    {
-      "id": "b10b_protagonist_shock_cu", "f0": 2424, "f1": 2495, "cam": "push",
+      "id": "b10a_logic_twist_worry", "f0": 1584, "f1": 1727, "cam": "push",
       "params": {
-        "eye0": [-1.72, 1.55, -2.35], "eye1": [-1.82, 1.56, -2.58],
-        "tgt0": [-2.10, 1.52, -3.5],  "tgt1": [-2.10, 1.52, -3.5],
-        "fov0": 38, "fov1": 32
+        "eye0": [-1.62, 1.54, -2.20], "eye1": [-1.76, 1.55, -2.52],
+        "tgt0": [-2.10, 1.48, -3.5],  "tgt1": [-2.10, 1.50, -3.5],
+        "fov0": 38, "fov1": 33
       }
     },
     {
-      "id": "b11_insert_bts_6stations", "f0": 2496, "f1": 2831, "type": "2d_insert",
-      "insert": {"preset": "custom_image", "imageKey": "insert_bts_6st"}
+      "id": "b10b_clip_1745_part1", "f0": 1728, "f1": 1871, "type": "2d_insert",
+      "insert": {"preset": "phone_clip_1745", "bgKey": "t17_cabin", "part": 1}
     },
     {
-      "id": "b12_win_queue_dolly_zoom_coldcut", "f0": 2832, "f1": 3239, "cam": "dolly_zoom",
+      "id": "b10c_protagonist_shock_cu", "f0": 1872, "f1": 1943, "cam": "push",
+      "params": {
+        "eye0": [-1.76, 1.55, -2.50], "eye1": [-1.84, 1.56, -2.72],
+        "tgt0": [-2.10, 1.52, -3.5],  "tgt1": [-2.10, 1.52, -3.5],
+        "fov0": 35, "fov1": 30
+      }
+    },
+    {
+      "id": "b10d_clip_1745_part2_bangchak", "f0": 1944, "f1": 2111, "type": "2d_insert",
+      "insert": {"preset": "phone_clip_1745", "bgKey": "t17_cabin", "part": 2}
+    },
+    {
+      "id": "b11a_bts_6stations_counting", "f0": 2112, "f1": 2447, "type": "2d_insert",
+      "insert": {"preset": "bts_6stations_anim", "part": 1}
+    },
+    {
+      "id": "b11b_protagonist_fear_cu", "f0": 2448, "f1": 2543, "cam": "push",
+      "params": {
+        "eye0": [-1.80, 1.55, -2.55], "eye1": [-1.86, 1.56, -2.78],
+        "tgt0": [-2.10, 1.52, -3.5],  "tgt1": [-2.10, 1.52, -3.5],
+        "fov0": 34, "fov1": 29
+      }
+    },
+    {
+      "id": "b11c_bts_6stations_fail_flip", "f0": 2544, "f1": 2711, "type": "2d_insert",
+      "insert": {"preset": "bts_6stations_anim", "part": 2}
+    },
+    {
+      "id": "b12_win_queue_dolly_zoom_coldcut", "f0": 2712, "f1": 3239, "cam": "dolly_zoom",
       "params": {
         "subjectPos": [-2.68, 1.32, -3.1], "startDist": 2.4, "endDist": 3.8,
         "startFov": 50, "eyeY": 1.52, "targetY": 1.38, "lateralDrift": 0.25
@@ -271,38 +326,52 @@
   ],
   "rackFocus": [
     {"frame": 0,    "amount": 0.22, "blurPx": 2.0, "focalX": 0.50, "focalY": 0.45, "innerR": 0.28, "outerR": 0.60},
-    {"frame": 240,  "amount": 0.34, "blurPx": 2.6, "focalX": 0.48, "focalY": 0.46, "innerR": 0.24, "outerR": 0.54},
-    {"frame": 1440, "amount": 0.18, "blurPx": 1.8, "focalX": 0.50, "focalY": 0.50, "innerR": 0.30, "outerR": 0.64},
-    {"frame": 2832, "amount": 0.44, "blurPx": 3.4, "focalX": 0.50, "focalY": 0.46, "innerR": 0.20, "outerR": 0.48},
+    {"frame": 160,  "amount": 0.34, "blurPx": 2.6, "focalX": 0.48, "focalY": 0.46, "innerR": 0.24, "outerR": 0.54},
+    {"frame": 840,  "amount": 0.18, "blurPx": 1.8, "focalX": 0.50, "focalY": 0.50, "innerR": 0.30, "outerR": 0.64},
+    {"frame": 2712, "amount": 0.44, "blurPx": 3.4, "focalX": 0.50, "focalY": 0.46, "innerR": 0.20, "outerR": 0.48},
     {"frame": 3239, "amount": 0.48, "blurPx": 3.8, "focalX": 0.50, "focalY": 0.44, "innerR": 0.18, "outerR": 0.44}
   ],
   "subtitles": [
     {"f0": 4,    "f1": 68,   "text": "ถ้าเกิดว่า…", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
-    {"f0": 78,   "f1": 210,  "text": "ซอมบี้ลงอโศก คุณจะลงสถานีไหน?", "style": {"yFrac": 0.72}},
-    {"f0": 240,  "f1": 425,  "text": "ลงพร้อมพงษ์… จำคำตอบนี้ไว้", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
-    {"f0": 440,  "f1": 664,  "text": "ซื้อลูกชิ้น กลับมา… คันเดิมครับ", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
-    {"f0": 685,  "f1": 950,  "text": "คนแถวหน้า… กำลังถอย", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
-    {"f0": 975,  "f1": 1285, "text": "วิทยุพันเทปสีชมพู หล่นลงพื้น", "style": {"yFrac": 0.72, "accentColor": "#ff99cc"}},
-    {"f0": 1310, "f1": 1550, "text": "วิ่งหนีลงมา… ถนนก็ขยับไม่ได้", "style": {"yFrac": 0.72}},
-    {"f0": 1580, "f1": 1860, "text": "ซอมบี้ข้างบน แต่คนแรกล้มข้างล่างแล้ว", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
-    {"f0": 1885, "f1": 2100, "text": "ลงพร้อมพงษ์ก่อนนะ! (แชร์ 18.4K)", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
-    {"f0": 2130, "f1": 2485, "text": "“สถานีต่อไป… บางจาก”", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
-    {"f0": 2510, "f1": 2820, "text": "เปิดประตูไปแล้ว 6 สถานี", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
-    {"f0": 2850, "f1": 3230, "text": "คนต่อคิววินข้างหน้าคุณ… ลงขบวนไหน?", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}}
+    {"f0": 74,   "f1": 118,  "text": "ซอมบี้ลงที่อโศก หกโมงเย็น", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
+    {"f0": 124,  "f1": 212,  "text": "คน 99% เลือกพร้อมพงษ์… แล้วไม่รอด", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 222,  "f1": 354,  "text": "ซื้อลูกชิ้น กลับขึ้นมา… คันเดิมครับ", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 366,  "f1": 474,  "text": "คนแถวหน้า… กำลังถอย", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
+    {"f0": 486,  "f1": 594,  "text": "วิทยุพันเทปสีชมพู หล่นลงพื้น", "style": {"yFrac": 0.72, "accentColor": "#ff99cc"}},
+    {"f0": 602,  "f1": 644,  "text": "ลุงก้มลงไปเก็บให้…", "style": {"yFrac": 0.72}},
+    {"f0": 652,  "f1": 762,  "text": "ยังไม่ทันยื่นคืน… แกคว้าแขนลุง!", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
+    {"f0": 776,  "f1": 930,  "text": "หนีลงถนน… รถขยับไม่ได้สักคัน", "style": {"yFrac": 0.72}},
+    {"f0": 942,  "f1": 1026, "text": "ทางรอด #1 พังตั้งแต่ต้น", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
+    {"f0": 1042, "f1": 1216, "text": "ซอมบี้ข้างบน แต่คนแรกล้มข้างล่างแล้ว", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
+    {"f0": 1232, "f1": 1362, "text": "ลงพร้อมพงษ์ก่อนนะ! (แชร์ 18.4K)", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 1374, "f1": 1458, "text": "ห่างอโศก 1 สถานี… ฟังดูรอด", "style": {"yFrac": 0.72, "accentColor": "#96f2be"}},
+    {"f0": 1472, "f1": 1578, "text": "ลงพร้อมพงษ์แล้ว… โล่งอกเลย", "style": {"yFrac": 0.72}},
+    {"f0": 1592, "f1": 1720, "text": "ก่อนถึงอโศก… ขบวนนั้นมาจากไหน?", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 1736, "f1": 1866, "text": "วิทยุเครื่องเดิม! ถ่ายบนรถไฟ", "style": {"yFrac": 0.72, "accentColor": "#ff99cc"}},
+    {"f0": 1876, "f1": 1938, "text": "แกเพิ่งโดนกัด…", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
+    {"f0": 1952, "f1": 2106, "text": "“สถานีต่อไป… บางจาก”", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
+    {"f0": 2124, "f1": 2440, "text": "บางจาก → อ่อนนุช → พร้อมพงษ์!", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 2454, "f1": 2538, "text": "ก่อนถึงอโศก เปิดประตูไปแล้ว…", "style": {"yFrac": 0.72}},
+    {"f0": 2552, "f1": 2704, "text": "เปิดประตูไปแล้ว 6 สถานี!", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
+    {"f0": 2730, "f1": 3230, "text": "คนต่อคิววินข้างหน้าคุณ… ลงขบวนไหน?", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}}
   ],
   "keyframes": [
-    {"f": 24,   "label": "f0024 | 0:01 Asok Crane + Rain"},
-    {"f": 150,  "label": "f0150 | 0:06 Hook Protagonist"},
-    {"f": 390,  "label": "f0390 | 0:16 Insert Phrom Phong"},
-    {"f": 540,  "label": "f0540 | 0:22 Meatball + Bus Gag"},
-    {"f": 870,  "label": "f0870 | 0:36 BTS Asok Dusk->Night"},
-    {"f": 1120, "label": "f1120 | 0:46 Insert Clip 17:50"},
-    {"f": 1440, "label": "f1440 | 1:00 Scope + G01/G02 Taxi"},
-    {"f": 1700, "label": "f1700 | 1:10 Stairs Bottleneck"},
-    {"f": 1950, "label": "f1950 | 1:21 Insert Feed 18:09"},
-    {"f": 2280, "label": "f2280 | 1:35 Insert Clip 17:45"},
-    {"f": 2660, "label": "f2660 | 1:50 Insert BTS 6 Stations"},
-    {"f": 3120, "label": "f3120 | 2:10 Win Queue Cold-Cut"}
+    {"f": 24,   "label": "f0024 | 0:01 Shock Crane + Rain"},
+    {"f": 96,   "label": "f0096 | 0:04 Flash Clip 17:50"},
+    {"f": 168,  "label": "f0168 | 0:07 99% Hook Subvert"},
+    {"f": 290,  "label": "f0290 | 0:12 Meatball + Bus 6s"},
+    {"f": 430,  "label": "f0430 | 0:18 BTS Asok Night"},
+    {"f": 540,  "label": "f0540 | 0:22 Live P9 Clip 17:50"},
+    {"f": 720,  "label": "f0720 | 0:30 P9 G01/G02/G03 F-2"},
+    {"f": 850,  "label": "f0850 | 0:35 Scope + G02 Taxi"},
+    {"f": 984,  "label": "f0984 | 0:41 Status #1 FAIL"},
+    {"f": 1120, "label": "f1120 | 0:46 Stairs Bottleneck"},
+    {"f": 1296, "label": "f1296 | 0:54 Social Feed 18.4K"},
+    {"f": 1416, "label": "f1416 | 0:59 Status #2 Trap OK"},
+    {"f": 1800, "label": "f1800 | 1:15 Live P9 Clip 17:45"},
+    {"f": 2030, "label": "f2030 | 1:24 Bang Chak PA Wave"},
+    {"f": 2280, "label": "f2280 | 1:35 Map Counting 3/6"},
+    {"f": 2630, "label": "f2630 | 1:49 Map 6/6 FAIL Flip"}
   ],
   "audio": {
     "seed": 101,

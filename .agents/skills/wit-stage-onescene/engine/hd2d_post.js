@@ -113,14 +113,288 @@
     }
 
     // Stylized F3 2D cutaway card (2d_insert) embedded inside unified 2.5D timeline!
-    function draw2DInsert(ctx, spec, u, imgMap = {}) {
+    function draw2DInsert(ctx, spec, u, imgMap = {}, f = 0, fps = 24) {
       ctx.save()
       const cx = width * 0.5, cy = height * 0.46
+      const tSec = f / Math.max(1, fps)
+      const THAI_FONT = '"Noto Sans Thai", "Noto Looped Thai", "Loma", sans-serif'
+
+      // Helper: draw real P9 character cleanly inside 2D/Picture-in-Phone viewport
+      function drawP9InPhone(pair, x, footY, scaleH, {motion = 'idle', angle = 0, face = 'worry', zombie = false, phase = 0} = {}) {
+        if (typeof P9 === 'undefined' || !P9.draw) return
+        const sc = (scaleH / 265)
+        ctx.save()
+        ctx.fillStyle = 'rgba(6, 12, 20, 0.42)'
+        ctx.beginPath()
+        ctx.ellipse(x, footY, scaleH * 0.16, scaleH * 0.045, 0, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.translate(x, footY)
+        ctx.scale(sc, sc)
+        ctx.lineJoin = ctx.lineCap = 'round'
+        P9.draw(ctx, {pair, rig: 'p9', motion, angle, face: zombie ? 'infected' : face, phase, turn: 0, zombie}, tSec, (tSec % 1))
+        ctx.restore()
+      }
+
       if (spec.preset === 'custom_image' && spec.imageKey && imgMap[spec.imageKey]) {
         ctx.fillStyle = '#0c1420'; ctx.fillRect(0, 0, width, height)
         const img = imgMap[spec.imageKey]
-        const sc = Math.max(width / img.width, height / img.height) * (1.0 + 0.06 * u)
+        const sc = Math.max(width / img.width, height / img.height) * (1.0 + 0.04 * u)
         ctx.drawImage(img, cx - img.width * sc * 0.5, height * 0.5 - img.height * sc * 0.5, img.width * sc, img.height * sc)
+        ctx.restore(); return
+      }
+
+      // ---- Live Animated Picture-in-Phone #1: 17:50 BTS Asok Platform Viral Clip (REAL P9 actors on T15!) ----
+      if (spec.preset === 'phone_clip_1750') {
+        ctx.fillStyle = '#0a0f18'; ctx.fillRect(0, 0, width, height)
+        const px = width * 0.055, py = height * 0.115, pw = width * 0.89, ph = height * 0.54
+        // Phone bezel
+        ctx.fillStyle = '#19212c'; ctx.strokeStyle = '#5a6e82'; ctx.lineWidth = Math.max(2, width * 0.006)
+        ctx.beginPath(); ctx.roundRect(px - 4, py - 4, pw + 8, ph + 8, width * 0.045); ctx.fill(); ctx.stroke()
+        ctx.save()
+        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, width * 0.036); ctx.clip()
+
+        // Handheld shaky camera transform inside phone screen (100% deterministic from f)
+        const shakeX = Math.sin(tSec * 9.5) * width * 0.008 + Math.cos(tSec * 4.2) * width * 0.005
+        const shakeY = Math.cos(tSec * 8.1) * height * 0.004
+        const zoom = (spec.part === 2 ? 1.12 : 1.04) + 0.08 * u
+        const vpX = px, vpY = py + ph * 0.10, vpW = pw, vpH = ph * 0.72
+        ctx.save()
+        ctx.beginPath(); ctx.rect(vpX, vpY, vpW, vpH); ctx.clip()
+        ctx.translate(vpX + vpW * 0.5 + shakeX, vpY + vpH * 0.5 + shakeY)
+        ctx.scale(zoom, zoom)
+        const bg = imgMap[spec.bgKey || 't15_platform']
+        if (bg) {
+          const bsc = Math.max(vpW / bg.width, vpH / bg.height)
+          ctx.drawImage(bg, -bg.width * bsc * 0.5, -bg.height * bsc * 0.5, bg.width * bsc, bg.height * bsc)
+        } else {
+          ctx.fillStyle = '#26384a'; ctx.fillRect(-vpW * 0.5, -vpH * 0.5, vpW, vpH)
+        }
+
+        // REAL P9 ACTORS animated inside T15 BTS Asok Platform (zero blood/gore, Hybrid F-2 canon!)
+        const floorY = vpH * 0.36
+        const drift = spec.part === 2 ? (0.45 + 0.55 * u) : (0.45 * u)
+        // Guard Zombie (05/Z05) staggering out of open train door on the left!
+        drawP9InPhone('05/Z05', -vpW * (0.28 - 0.14 * drift), floorY + vpH * 0.02, vpH * 0.52, {
+          motion: 'stagger', angle: 90, zombie: true, phase: 0.2,
+        })
+        // G01 (26/26A Orange shirt) recoiling right + clutching left arm
+        drawP9InPhone('26/26A', vpW * (0.04 + 0.06 * drift), floorY, vpH * 0.48, {
+          motion: spec.part === 2 ? 'run' : 'walk', angle: 270, face: 'shock', phase: 0.1,
+        })
+        // G02 (W08/T08 Grey suit) backing away right (unbandaged right hand at 17:50!)
+        drawP9InPhone('W08/T08', vpW * (0.19 + 0.07 * drift), floorY + vpH * 0.01, vpH * 0.48, {
+          motion: spec.part === 2 ? 'run' : 'walk', angle: 270, face: 'fear', phase: 0.5,
+        })
+        // G03 (W16/T16 Factory worker) on right edge (F-2!) with visible YELLOW-TAPE badge lanyard
+        const g3x = vpW * (0.34 + 0.04 * drift)
+        drawP9InPhone('W16/T16', g3x, floorY + vpH * 0.02, vpH * 0.46, {
+          motion: spec.part === 2 ? 'walk' : 'idle', angle: 270, face: 'strain', phase: 0.8,
+        })
+        // Crisp yellow-tape lanyard marker on G03 chest (canon F-2 visual anchor!)
+        ctx.strokeStyle = '#ffe040'; ctx.lineWidth = Math.max(2, width * 0.005)
+        ctx.beginPath(); ctx.moveTo(g3x, floorY - vpH * 0.30); ctx.lineTo(g3x, floorY - vpH * 0.21); ctx.stroke()
+        ctx.fillStyle = '#ffea66'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = 1.5
+        ctx.fillRect(g3x - width * 0.012, floorY - vpH * 0.22, width * 0.024, width * 0.030)
+        ctx.strokeRect(g3x - width * 0.012, floorY - vpH * 0.22, width * 0.024, width * 0.030)
+
+        // Tumbling / dropped PINK-TAPED WALKIE-TALKIE on yellow safety strip + pulsing golden focus ring
+        const dropT = Math.min(1, drift * 1.5)
+        const radX = -vpW * 0.08 + vpW * 0.04 * dropT
+        const radY = floorY - vpH * 0.24 * (1 - dropT * dropT) + vpH * 0.04
+        ctx.save()
+        ctx.translate(radX, radY)
+        ctx.rotate(-0.4 + 1.9 * dropT)
+        const rw = width * 0.068, rh = width * 0.036
+        ctx.fillStyle = '#1c242c'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(2, width * 0.005)
+        ctx.fillRect(-rw * 0.5, -rh * 0.5, rw, rh); ctx.strokeRect(-rw * 0.5, -rh * 0.5, rw, rh)
+        ctx.fillRect(rw * 0.30, -rh * 1.15, rw * 0.14, rh * 0.70) // antenna
+        ctx.fillStyle = '#ff5eb8' // BRIGHT PINK TAPE!
+        ctx.fillRect(-rw * 0.22, -rh * 0.44, rw * 0.44, rh * 0.88)
+        ctx.restore()
+        const ringR = width * (0.062 + 0.010 * Math.sin(tSec * 12))
+        ctx.strokeStyle = '#ffe052'; ctx.lineWidth = Math.max(2.5, width * 0.007)
+        ctx.beginPath(); ctx.arc(radX, radY, ringR, 0, Math.PI * 2); ctx.stroke()
+        ctx.restore() // end viewport clip
+
+        // Phone top REC bar
+        ctx.fillStyle = 'rgba(11, 17, 26, 0.94)'; ctx.fillRect(px, py, pw, ph * 0.105)
+        if (Math.floor(tSec * 3) % 2 === 0) {
+          ctx.fillStyle = '#ef3b3b'; ctx.beginPath(); ctx.arc(px + pw * 0.055, py + ph * 0.052, width * 0.013, 0, Math.PI * 2); ctx.fill()
+        }
+        const secTick = String(Math.min(59, Math.floor((spec.part === 2 ? 7 : 1) + u * 5))).padStart(2, '0')
+        ctx.fillStyle = '#ffffff'; ctx.font = `bold ${Math.round(width * 0.032)}px ${THAI_FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'
+        ctx.fillText(`CLIP 17:50:${secTick} น. · ชานชาลาอโศก`, px + pw * 0.095, py + ph * 0.054)
+
+        // Phone bottom live chat bar + moving red scrub bar
+        const botY = py + ph * 0.82
+        ctx.fillStyle = 'rgba(12, 18, 28, 0.96)'; ctx.fillRect(px, botY, pw, ph * 0.18)
+        ctx.font = `bold ${Math.round(width * 0.029)}px ${THAI_FONT}`
+        ctx.fillStyle = '#ffd966'
+        ctx.fillText(spec.part === 2 ? '@asok_live: วิทยุเทปชมพูหล่น! ทุกคนถอยด่วน!!' : '@bkk_commuter: เฮ้ย! อย่าขึ้นขบวนนี้!!', px + pw * 0.045, botY + ph * 0.048)
+        ctx.fillStyle = '#c8d8e8'; ctx.font = `${Math.round(width * 0.026)}px ${THAI_FONT}`
+        ctx.fillText('@sukhumvit_now: ประตูเปิดแล้วคนวิ่งกรูลงบันไดเลย', px + pw * 0.045, botY + ph * 0.10)
+        ctx.fillStyle = '#38485a'; ctx.fillRect(px + pw * 0.045, botY + ph * 0.145, pw * 0.91, Math.max(3, height * 0.004))
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(px + pw * 0.045, botY + ph * 0.145, pw * 0.91 * (spec.part === 2 ? (0.5 + 0.45 * u) : (0.1 + 0.4 * u)), Math.max(3, height * 0.004))
+        ctx.restore(); ctx.restore(); return
+      }
+
+      // ---- Live Animated Picture-in-Phone #2: 17:45 Earlier Train Cabin Clip (REAL P9 Guard on T17!) ----
+      if (spec.preset === 'phone_clip_1745') {
+        ctx.fillStyle = '#090b12'; ctx.fillRect(0, 0, width, height)
+        const px = width * 0.055, py = height * 0.115, pw = width * 0.89, ph = height * 0.54
+        ctx.fillStyle = '#22151b'; ctx.strokeStyle = '#e54545'; ctx.lineWidth = Math.max(2.5, width * 0.007)
+        ctx.beginPath(); ctx.roundRect(px - 4, py - 4, pw + 8, ph + 8, width * 0.045); ctx.fill(); ctx.stroke()
+        ctx.save()
+        ctx.beginPath(); ctx.roundRect(px, py, pw, ph, width * 0.036); ctx.clip()
+
+        const vpX = px, vpY = py + ph * 0.105, vpW = pw, vpH = ph * 0.62
+        ctx.save()
+        ctx.beginPath(); ctx.rect(vpX, vpY, vpW, vpH); ctx.clip()
+        const shakeX = Math.sin(tSec * 7.2) * width * 0.009
+        const shakeY = Math.cos(tSec * 6.4) * height * 0.005
+        const zoom = (spec.part === 2 ? 1.24 : 1.06) + 0.10 * u
+        ctx.translate(vpX + vpW * 0.5 + shakeX, vpY + vpH * 0.5 + shakeY)
+        ctx.scale(zoom, zoom)
+        const bg = imgMap[spec.bgKey || 't17_cabin']
+        if (bg) {
+          const bsc = Math.max(vpW / bg.width, vpH / bg.height)
+          ctx.drawImage(bg, -bg.width * bsc * 0.5, -bg.height * bsc * 0.5, bg.width * bsc, bg.height * bsc)
+        } else {
+          ctx.fillStyle = '#1e2b38'; ctx.fillRect(-vpW * 0.5, -vpH * 0.5, vpW, vpH)
+        }
+        // REAL P9 Security Guard (05/05A) inside BTS train cabin calling for help!
+        drawP9InPhone('05/05A', -vpW * 0.05, vpH * 0.44, vpH * 0.70, {
+          motion: 'idle', angle: 0, face: 'fear', zombie: false, phase: 0.3,
+        })
+        // Highlighted PINK-TAPED WALKIE-TALKIE held at chest + pulsing red match reticle
+        const rx = vpW * 0.06, ry = vpH * 0.04
+        const rw = width * 0.058, rh = width * 0.095
+        ctx.fillStyle = '#1b222c'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(2, width * 0.005)
+        ctx.beginPath(); ctx.roundRect(rx - rw * 0.5, ry - rh * 0.5, rw, rh, 4); ctx.fill(); ctx.stroke()
+        ctx.fillRect(rx + rw * 0.24, ry - rh * 0.92, rw * 0.14, rh * 0.46)
+        ctx.fillStyle = '#ff5eb8' // EXACT SAME PINK TAPE!
+        ctx.fillRect(rx - rw * 0.46, ry + rh * 0.02, rw * 0.92, rh * 0.34)
+        const pulse = 1.0 + 0.09 * Math.sin(tSec * 14)
+        ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = Math.max(3, width * 0.009)
+        ctx.beginPath(); ctx.arc(rx, ry, width * 0.088 * pulse, 0, Math.PI * 2); ctx.stroke()
+        ctx.restore() // end cabin clip
+
+        // Top timestamp bar showing EARLIER 17:45 timestamp!
+        ctx.fillStyle = 'rgba(16, 16, 24, 0.95)'; ctx.fillRect(px, py, pw, ph * 0.105)
+        ctx.fillStyle = '#ffc85c'; ctx.font = `bold ${Math.round(width * 0.033)}px ${THAI_FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'
+        ctx.fillText('คลิปถ่ายก่อนหน้า · 17:45 น. (บนรถไฟฟ้า)', px + pw * 0.045, py + ph * 0.054)
+
+        // Live animated audio PA waveform box at bottom of phone
+        const wY = py + ph * 0.725, wH = ph * 0.275
+        ctx.fillStyle = '#10141e'; ctx.fillRect(px, wY, pw, wH)
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = Math.max(1.5, width * 0.004)
+        ctx.strokeRect(px + 2, wY + 2, pw - 4, wH - 4)
+        ctx.textAlign = 'center'
+        ctx.fillStyle = '#ffa6d4'; ctx.font = `bold ${Math.round(width * 0.031)}px ${THAI_FONT}`
+        ctx.fillText(spec.part === 2 ? 'เสียงประกาศเบา ๆ ในคลิป…' : 'วิทยุพันเทปสีชมพูเครื่องเดิม!', cx, wY + wH * 0.20)
+        // Deterministic bouncing waveform bars driven by f
+        const bars = 18
+        const bw = pw * 0.025, gap = pw * 0.044
+        const bx0 = cx - (bars - 1) * gap * 0.5
+        for (let i = 0; i < bars; i++) {
+          const env = Math.sin(((i + 0.5) / bars) * Math.PI)
+          const wave = 0.28 + 0.72 * Math.abs(Math.sin(tSec * (spec.part === 2 ? 11.5 : 5.0) + i * 0.75))
+          const bh = Math.max(4, wH * 0.44 * env * wave)
+          ctx.fillStyle = spec.part === 2 ? '#ff4747' : '#ff99cc'
+          ctx.beginPath(); ctx.roundRect(bx0 + i * gap - bw * 0.5, wY + wH * 0.62 - bh * 0.5, bw, bh, 3); ctx.fill()
+        }
+        ctx.restore(); ctx.restore(); return
+      }
+
+      // ---- Animated Progressive 6-Station BTS Map (lights up 1 -> 6 with u!) ----
+      if (spec.preset === 'bts_6stations_anim') {
+        ctx.fillStyle = '#0b121c'; ctx.fillRect(0, 0, width, height)
+        const stations = [
+          ['1', 'E10', 'บางจาก'],
+          ['2', 'E9',  'อ่อนนุช'],
+          ['3', 'E8',  'พระโขนง'],
+          ['4', 'E7',  'เอกมัย'],
+          ['5', 'E6',  'ทองหล่อ'],
+          ['6', 'E5',  'พร้อมพงษ์  << คุณลงที่นี่'],
+          ['!', 'E4',  'อโศก (จุดเกิดคลิป)'],
+        ]
+        const litCount = spec.part === 2 ? 6 : Math.max(1, Math.min(6, Math.ceil(u * 6)))
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+        ctx.fillStyle = '#cfe0f0'; ctx.font = `bold ${Math.round(width * 0.040)}px ${THAI_FONT}`
+        ctx.fillText('ก่อนถึงอโศก… เปิดประตูไปแล้ว', cx, height * 0.135)
+        ctx.fillStyle = '#ff4b4b'; ctx.font = `900 ${Math.round(width * 0.095)}px ${THAI_FONT}`
+        ctx.fillText(`${litCount} / 6 สถานี`, cx, height * 0.195)
+
+        const lx = width * 0.21, y0 = height * 0.265, dy = height * 0.054
+        ctx.strokeStyle = '#334356'; ctx.lineWidth = Math.max(4, width * 0.012)
+        ctx.beginPath(); ctx.moveTo(lx, y0); ctx.lineTo(lx, y0 + dy * 6); ctx.stroke()
+        ctx.strokeStyle = '#e83a3a'
+        ctx.beginPath(); ctx.moveTo(lx, y0); ctx.lineTo(lx, y0 + dy * (litCount - 1)); ctx.stroke()
+
+        stations.forEach(([num, code, label], idx) => {
+          const sy = y0 + idx * dy
+          const active = idx < litCount
+          const isAsok = idx === 6
+          const isPP = idx === 5
+          ctx.fillStyle = isAsok ? '#ffce3e' : (active ? '#e83838' : '#243242')
+          ctx.strokeStyle = active || isAsok ? '#ffffff' : '#56697d'
+          ctx.lineWidth = Math.max(2, width * 0.005)
+          ctx.beginPath(); ctx.arc(lx, sy, width * 0.030, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+          ctx.fillStyle = isAsok ? '#0b121c' : '#ffffff'
+          ctx.font = `bold ${Math.round(width * 0.030)}px ${THAI_FONT}`; ctx.textAlign = 'center'
+          ctx.fillText(num, lx, sy + 1)
+
+          ctx.fillStyle = (isPP && active) ? '#3a161e' : (active ? '#1d2d42' : '#131d2b')
+          ctx.strokeStyle = (isPP && active) ? '#ffe052' : (active ? '#ff6464' : '#324357')
+          ctx.lineWidth = Math.max(1.5, width * 0.004)
+          ctx.beginPath(); ctx.roundRect(width * 0.27, sy - dy * 0.38, width * 0.66, dy * 0.76, 8); ctx.fill(); ctx.stroke()
+          ctx.fillStyle = (isPP && active) ? '#ffe66d' : (active ? '#ffffff' : '#6c8096')
+          ctx.font = `bold ${Math.round(width * 0.031)}px ${THAI_FONT}`; ctx.textAlign = 'left'
+          ctx.fillText(`${code}  ${label}`, width * 0.30, sy + 1)
+        })
+
+        // Bottom Status Flip Stamp (strictly above subtitle zone at y=0.635!)
+        if (spec.part === 2) {
+          ctx.fillStyle = '#c82626'; ctx.strokeStyle = '#ffe052'; ctx.lineWidth = Math.max(2.5, width * 0.006)
+          ctx.beginPath(); ctx.roundRect(width * 0.08, height * 0.605, width * 0.84, height * 0.056, 10); ctx.fill(); ctx.stroke()
+          ctx.fillStyle = '#fff9d6'; ctx.textAlign = 'center'; ctx.font = `bold ${Math.round(width * 0.034)}px ${THAI_FONT}`
+          ctx.fillText('ทางรอด #2: ลงพร้อมพงษ์  [พังแล้ว!]', cx, height * 0.634)
+        }
+        ctx.restore(); return
+      }
+
+      // ---- Survival Game Status Card (0.3s readable, inspired by 3.6M/1.5M refs) ----
+      if (spec.preset === 'status_card') {
+        const failed = spec.status === 'fail'
+        ctx.fillStyle = failed ? '#180d12' : '#0c1a16'; ctx.fillRect(0, 0, width, height)
+        const cardY = height * 0.24, cardH = height * 0.34
+        ctx.fillStyle = failed ? '#2a1218' : '#122b23'
+        ctx.strokeStyle = failed ? '#ff4c4c' : '#43d182'
+        ctx.lineWidth = Math.max(3.5, width * 0.009)
+        ctx.beginPath(); ctx.roundRect(width * 0.07, cardY, width * 0.86, cardH, 20); ctx.fill(); ctx.stroke()
+
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+        ctx.fillStyle = failed ? '#ff9e9e' : '#96f2be'
+        ctx.font = `bold ${Math.round(width * 0.038)}px ${THAI_FONT}`
+        ctx.fillText(spec.kicker || 'สถานะทางรอด', cx, cardY + cardH * 0.20)
+
+        ctx.fillStyle = '#ffffff'
+        ctx.font = `900 ${Math.round(width * 0.062)}px ${THAI_FONT}`
+        ctx.fillText(spec.headline || '', cx, cardY + cardH * 0.44)
+
+        // Stamp pop-in scale driven by u
+        const stScale = Math.min(1.0, 0.72 + u * 0.85)
+        ctx.save()
+        ctx.translate(cx, cardY + cardH * 0.76)
+        ctx.rotate(failed ? -0.04 : 0.02)
+        ctx.scale(stScale, stScale)
+        ctx.fillStyle = failed ? '#d62828' : '#26a65b'
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, width * 0.005)
+        ctx.beginPath(); ctx.roundRect(-width * 0.36, -height * 0.038, width * 0.72, height * 0.076, 12); ctx.fill(); ctx.stroke()
+        ctx.fillStyle = '#fff9d6'
+        ctx.font = `900 ${Math.round(width * 0.042)}px ${THAI_FONT}`
+        ctx.fillText(spec.stamp || (failed ? 'ไม่รอด!' : 'ปลอดภัย?'), 0, 2)
+        ctx.restore()
         ctx.restore(); return
       }
 
