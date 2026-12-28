@@ -1,0 +1,34 @@
+{
+  "id": "ep003_night_shuttle",
+  "enclosure": "transit",
+  "pack": "night_shuttle",
+  "nightMode": true,
+  "totalFrames": 120,
+  "fps": 24,
+  "glbProps": [],
+  "fx": {
+    "shuttleState": {
+      "floorKnockFrames": [75],
+      "luggageHatchAt": {"f0": 85, "f1": 100, "from": 0.0, "to": 1.0},
+      "reverseLights": true
+    }
+  },
+  "actors": [],
+  "beats": [
+    {"id": "b1", "f0": 0, "f1": 29, "cam": "push", "params": {"eye0": [-0.35, 1.72, -1.65], "eye1": [-0.35, 1.72, -1.65], "tgt0": [0.55, 1.25, 0.65], "tgt1": [0.55, 1.25, 0.65], "fov0": 48, "fov1": 48}},
+    {"id": "b2", "f0": 30, "f1": 59, "cam": "push", "params": {"eye0": [-0.15, 1.88, 0.15], "eye1": [-0.15, 1.88, 0.15], "tgt0": [0.22, 1.56, -3.15], "tgt1": [0.22, 1.56, -3.15], "fov0": 52, "fov1": 52}},
+    {"id": "b3", "f0": 60, "f1": 89, "cam": "push", "params": {"eye0": [0.0, 1.32, 1.55], "eye1": [0.0, 1.32, 1.55], "tgt0": [0.0, 0.74, 0.45], "tgt1": [0.0, 0.74, 0.45], "fov0": 44, "fov1": 44}},
+    {"id": "b4", "f0": 90, "f1": 119, "cam": "push", "params": {"eye0": [3.85, 1.22, 2.35], "eye1": [3.85, 1.22, 2.35], "tgt0": [0.65, 0.68, 0.35], "tgt1": [0.65, 0.68, 0.35], "fov0": 46, "fov1": 46}}
+  ],
+  "keyframes": [
+    {"f": 15,  "label": "f015 | N03 Patched Seat R3R"},
+    {"f": 45,  "label": "f045 | N03 Cabin + Mirror"},
+    {"f": 75,  "label": "f075 | Q38 Floor Hatch Knock"},
+    {"f": 105, "label": "f105 | P01 Under-Floor Bay Open"}
+  ],
+  "subtitles": [
+    {"f0": 5, "f1": 28, "text": "รถรับส่งกะดึก • N03 / P01", "style": {"yFrac": 0.74}}
+  ],
+  "audio": {"seed": 303, "duckDb": -8.0, "cues": []},
+  "tts": {"enabled": false}
+}

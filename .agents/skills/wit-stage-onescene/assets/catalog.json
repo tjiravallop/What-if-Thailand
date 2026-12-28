@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "generator": "scripts/build_ep003_glb_library.py",
+  "note": "Paths resolve automatically via onescene.py resolve_asset() against SKILL_DIR.",
+  "packs": {
+    "factory_line": {
+      "module": "packs/pack_factory_ep003.js",
+      "builder": "createFactoryLine3D",
+      "enclosure": "indoor",
+      "refs": [
+        "T47",
+        "T48",
+        "N02",
+        "P02",
+        "SCAN"
+      ]
+    },
+    "factory_gatehouse": {
+      "module": "packs/pack_factory_ep003.js",
+      "builder": "createFactoryGatehouse3D",
+      "enclosure": "outdoor",
+      "refs": [
+        "N01"
+      ]
+    },
+    "night_shuttle": {
+      "module": "packs/pack_factory_ep003.js",
+      "builder": "createNightShuttleBus3D",
+      "enclosure": "transit",
+      "refs": [
+        "N03",
+        "P01"
+      ]
+    },
+    "factory_props_kit": {
+      "module": "packs/pack_factory_ep003.js",
+      "builder": "createFactoryPropsKit3D",
+      "enclosure": "any",
+      "refs": [
+        "P02",
+        "T47"
+      ]
+    }
+  },
+  "props": {
+    "phone_light": {
+      "path": "assets/ep003/phone_light.glb",
+      "label": "มือถือเครื่องสีอ่อน (EP003 Q13–22)",
+      "sizeBytes": 9340,
+      "verts": 228,
+      "tris": 152,
+      "defaultHeightM": 0.16,
+      "rawDims": [
+        0.0795,
+        0.158,
+        0.0205
+      ],
+      "anchors": {
+        "screenCenter": [
+          -0.0018,
+          0.082,
+          0.0094
+        ],
+        "topEdge": [
+          -0.0018,
+          0.16,
+          0.0008
+        ]
+      }
+    },
+    "phone_red_case": {
+      "path": "assets/ep003/phone_red_case.glb",
+      "label": "มือถือเคสแดงล่อซอมบี้ (EP003 Q24–32)",
+      "sizeBytes": 11948,
+      "verts": 300,
+      "tris": 296,
+      "defaultHeightM": 0.16,
+      "rawDims": [
+        0.0795,
+        0.176,
+        0.0205
+      ],
+      "anchors": {
+        "screenCenter": [
+          -0.0016,
+          0.09,
+          0.0084
+        ],
+        "topEdge": [
+          -0.0016,
+          0.16,
+          0.0007
+        ],
+        "lanyardLoop": [
+          -0.0209,
+          0.0109,
+          0.0007
+        ]
+      }
+    },
+    "phone_dark_guard": {
+      "path": "assets/ep003/phone_dark_guard.glb",
+      "label": "มือถือเครื่องสีเข้มของยาม (EP003 Q35)",
+      "sizeBytes": 12008,
+      "verts": 324,
+      "tris": 200,
+      "defaultHeightM": 0.16,
+      "rawDims": [
+        0.0885,
+        0.168,
+        0.0245
+      ],
+      "anchors": {
+        "screenCenter": [
+          -0.0002,
+          0.0819,
+          0.0107
+        ],
+        "topEdge": [
+          -0.0002,
+          0.1581,
+          0.0007
+        ]
+      }
+    },
+    "padlock_chain": {
+      "path": "assets/ep003/padlock_chain.glb",
+      "label": "แม่กุญแจทองเหลืองและโซ่เหล็ก (EP003 Q01/Q07/Q33–34)",
+      "sizeBytes": 32332,
+      "verts": 862,
+      "tris": 1436,
+      "defaultHeightM": 0.17,
+      "rawDims": [
+        0.3415,
+        0.1724,
+        0.0614
+      ],
+      "anchors": {
+        "keyhole": [
+          0.0,
+          0.0493,
+          0.0217
+        ],
+        "shackleTop": [
+          0.0,
+          0.1618,
+          0.0
+        ]
+      }
+    },
+    "small_gate_key": {
+      "path": "assets/ep003/small_gate_key.glb",
+      "label": "กุญแจดอกเล็กประตูคนเดิน (EP003 Q01/Q34)",
+      "sizeBytes": 13012,
+      "verts": 344,
+      "tris": 508,
+      "defaultHeightM": 0.1,
+      "rawDims": [
+        0.058,
+        0.159,
+        0.014
+      ],
+      "anchors": {
+        "ringHole": [
+          0.0,
+          0.0824,
+          0.0
+        ],
+        "bladeTip": [
+          0.0,
+          0.0006,
+          0.0
+        ]
+      }
+    },
+    "lunchbox_spoon": {
+      "path": "assets/ep003/lunchbox_spoon.glb",
+      "label": "กล่องข้าวสเตนเลสพร้อมช้อน (EP003 Q21)",
+      "sizeBytes": 10288,
+      "verts": 266,
+      "tris": 156,
+      "defaultHeightM": 0.1,
+      "rawDims": [
+        0.216,
+        0.1019,
+        0.1421
+      ],
+      "anchors": {
+        "lidCenter": [
+          0.0,
+          0.0923,
+          0.0008
+        ],
+        "spoonTip": [
+          -0.0118,
+          0.0982,
+          -0.0483
+        ]
+      }
+    },
+    "factory_cardboard_box": {
+      "path": "assets/ep003/factory_cardboard_box.glb",
+      "label": "กล่องพัสดุเปิดฝาแบบกลวง (EP003 Q11/Q24–31)",
+      "sizeBytes": 12164,
+      "verts": 336,
+      "tris": 168,
+      "defaultHeightM": 0.36,
+      "rawDims": [
+        0.6717,
+        0.3999,
+        0.5561
+      ],
+      "anchors": {
+        "insideFloor": [
+          0.0006,
+          0.0234,
+          -0.0011
+        ],
+        "snagCorner": [
+          0.2077,
+          0.018,
+          0.152
+        ]
+      }
+    },
+    "walkie_talkie": {
+      "path": "assets/ep003/walkie_talkie.glb",
+      "label": "วิทยุสื่อสารพี่ยาม (EP003 Q07)",
+      "sizeBytes": 10764,
+      "verts": 278,
+      "tris": 188,
+      "defaultHeightM": 0.24,
+      "rawDims": [
+        0.073,
+        0.2345,
+        0.039
+      ],
+      "anchors": {
+        "antennaTip": [
+          -0.0159,
+          0.2395,
+          -0.0015
+        ],
+        "pttButton": [
+          -0.0374,
+          0.0901,
+          -0.0015
+        ]
+      }
+    },
+    "staff_lanyard_badge": {
+      "path": "assets/ep003/staff_lanyard_badge.glb",
+      "label": "บัตรพนักงานคล้องเทปเหลือง G03 (EP001–003)",
+      "sizeBytes": 9668,
+      "verts": 210,
+      "tris": 156,
+      "defaultHeightM": 0.36,
+      "rawDims": [
+        0.1238,
+        0.373,
+        0.014
+      ],
+      "anchors": {
+        "cardCenter": [
+          -0.0015,
+          0.0512,
+          0.0058
+        ],
+        "tapeMark": [
+          -0.0015,
+          0.1313,
+          0.0077
+        ]
+      }
+    }
+  },
+  "externalDemoProps": {
+    "thai_kettle": {
+      "path": "creative/stage_onescene_demo/tea_room_demo/assets/thai_kettle.glb",
+      "label": "กาน้ำชาอลูมิเนียมไทย (Demo #3)",
+      "defaultHeightM": 0.26,
+      "anchors": {
+        "spoutTip": [
+          -0.163,
+          0.169,
+          0.0
+        ]
+      }
+    }
+  }
+}

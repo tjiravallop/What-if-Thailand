@@ -79,6 +79,8 @@
       rain: null,
       kettlePivot: null,
       kettleSpoutMarker: null,
+      activePack: null,
+      packName: null,
       bts: null,
       rowLeft: null,
       rowRight: null,
@@ -102,7 +104,91 @@
     const indoorPack = root.OneScenePackIndoorRoom
     let roomRefs = null
 
-    if (mode === 'indoor' && indoorPack) {
+    const factoryPack = root.OneScenePackFactory
+    const packName = scene.pack || (mode === 'indoor' ? 'thai_tea_room' : null)
+    const packOpts = scene.packOpts || {}
+    fxState.packName = packName
+    let roomRefs = null
+
+    if (packName === 'factory_line' && factoryPack) {
+      const fl = factoryPack.createFactoryLine3D(T, toonGrad, {maxAniso, ...packOpts})
+      world.add(fl.group)
+      fxState.activePack = fl
+      // Warm industrial pendant fills
+      const flPt1 = new T.PointLight('#ffdf9e', 1.45, 11.0, 1.3)
+      flPt1.position.set(0.35, 3.8, -1.2); world.add(flPt1)
+      const flPt2 = new T.PointLight('#ffe2a8', 1.25, 10.0, 1.4)
+      flPt2.position.set(-3.4, 3.4, -2.0); world.add(flPt2)
+      const flPt3 = new T.PointLight('#74b8c8', 0.85, 12.0, 1.4)
+      flPt3.position.set(2.8, 3.2, 2.6); world.add(flPt3)
+      if ((scene.glbProps || []).some((g) => g.attachTo === 'table_lunch')) {
+        fl.tableBuiltinLunch.visible = false
+      }
+    } else if (packName === 'factory_gatehouse' && factoryPack) {
+      const gh = factoryPack.createFactoryGatehouse3D(T, toonGrad, {maxAniso, includeShuttle: packOpts.includeShuttle !== false})
+      world.add(gh.group)
+      fxState.activePack = gh
+      const boothPt = new T.PointLight('#ffe8a6', 1.65, 9.5, 1.3)
+      boothPt.position.set(3.82, 2.25, 0.9); world.add(boothPt)
+      const gatePt = new T.PointLight('#d8eaff', 1.15, 10.5, 1.4)
+      gatePt.position.set(0.5, 3.2, -1.4); world.add(gatePt)
+      const revPt = new T.PointLight('#e8f4ff', 1.35, 8.0, 1.6)
+      revPt.position.set(-0.6, 0.9, 1.9); world.add(revPt)
+    } else if (packName === 'night_shuttle' && factoryPack) {
+      const bus = factoryPack.createNightShuttleBus3D(T, toonGrad, {maxAniso, ...packOpts})
+      world.add(bus.group)
+      fxState.activePack = bus
+      // Exterior asphalt + streetlamps for transit Gate 1 & window depth
+      const extRoad = new T.Mesh(
+        new T.PlaneGeometry(24, 28),
+        Core.makeToonMat(T, toonGrad, {color: '#252d36'})
+      )
+      extRoad.rotation.x = -Math.PI / 2; extRoad.position.set(0, 0, 0)
+      extRoad.receiveShadow = true; extRoad.userData.role = 'ground_surface'; world.add(extRoad)
+      for (const pz of [-4.5, 1.5, 6.5]) {
+        const lp = new T.Group(); lp.userData.propType = '3d_solid'; lp.name = `shuttle_ext_lamp_${pz}`
+        lp.add(Core.makeCyl(T, toonGrad, 0.06, 0.08, 4.6, 8, {color: '#2b3640'}))
+        lp.position.set(3.4, 2.3, pz); world.add(lp)
+      }
+      const extTag = new T.Mesh(new T.BoxGeometry(0.1, 0.1, 0.1), new T.MeshBasicMaterial({visible: false}))
+      extTag.position.set(0, 2, -10); extTag.userData.role = 'exterior_view'; world.add(extTag)
+      const cabinPt = new T.PointLight('#c8eeff', 1.25, 8.0, 1.4)
+      cabinPt.position.set(0.0, 2.35, 0.2); world.add(cabinPt)
+      const floorPt = new T.PointLight('#ffe0a8', 0.95, 5.5, 1.5)
+      floorPt.position.set(0.2, 1.25, 0.55); world.add(floorPt)
+      const bayPt = new T.PointLight('#d8ecff', 1.10, 5.0, 1.4)
+      bayPt.position.set(2.35, 0.85, 0.35); world.add(bayPt)
+    } else if (packName === 'prop_turntable') {
+      // Clean indoor studio inspection room for GLB hero prop catalogs
+      const W = 12, D = 8, H = 4.2
+      const flr = new T.Mesh(new T.BoxGeometry(W, 0.12, D), Core.makeToonMat(T, toonGrad, {color: '#2c3842'}))
+      flr.position.set(0, -0.06, 0); flr.receiveShadow = true; flr.userData.role = 'indoor_floor'; world.add(flr)
+      const clg = new T.Mesh(new T.BoxGeometry(W, 0.12, D), Core.makeToonMat(T, toonGrad, {color: '#1c262e'}))
+      clg.position.set(0, H + 0.06, 0); clg.userData.role = 'indoor_ceiling'; world.add(clg)
+      const wm = Core.makeToonMat(T, toonGrad, {color: '#24323e'})
+      for (const [w, h, d, x, y, z] of [
+        [W, H, 0.14, 0, H * 0.5, -D * 0.5], [W, H, 0.14, 0, H * 0.5, D * 0.5],
+        [0.14, H, D, -W * 0.5, H * 0.5, 0], [0.14, H, D, W * 0.5, H * 0.5, 0],
+      ]) {
+        const wall = new T.Mesh(new T.BoxGeometry(w, h, d), wm)
+        wall.position.set(x, y, z); wall.userData.role = 'indoor_wall'; world.add(wall)
+      }
+      const extTag = new T.Mesh(new T.BoxGeometry(0.1, 0.1, 0.1), new T.MeshBasicMaterial({visible: false}))
+      extTag.position.set(0, 2.5, -D * 0.5 + 0.2); extTag.userData.role = 'exterior_view'; world.add(extTag)
+      // Pedestals under each GLB prop
+      for (const gp of (scene.glbProps || [])) {
+        if (gp.pedestal !== false && gp.position) {
+          const ped = new T.Group(); ped.userData.propType = '3d_solid'; ped.name = `pedestal_${gp.id}`
+          const pMesh = Core.makeCyl(T, toonGrad, 0.26, 0.28, 0.68, 16, {color: '#3c4d59'})
+          pMesh.position.set(gp.position[0], 0.34, gp.position[2]); ped.add(pMesh)
+          world.add(ped)
+        }
+      }
+      const keyPt = new T.PointLight('#fff1d4', 1.65, 14.0, 1.1)
+      keyPt.position.set(0, 2.8, 2.6); world.add(keyPt)
+      const rimPt = new T.PointLight('#88ccff', 1.10, 14.0, 1.2)
+      rimPt.position.set(-2.5, 2.4, -2.0); world.add(rimPt)
+    } else if (mode === 'indoor' && indoorPack) {
       roomRefs = indoorPack.createThaiTeaRoom3D(T, toonGrad, {maxAniso})
       world.add(roomRefs.group)
 
@@ -158,9 +244,16 @@
         toonGrad, ink: true, normalizeHeightM: gp.heightM || 0.28, colorOverride: gp.color || null, name: gp.id,
         anchors: gp.anchors || {},
       })
-      loaded.group.position.set(...(gp.position || [0, 0, 0]))
-      if (gp.rotation) loaded.group.rotation.set(...gp.rotation)
-      world.add(loaded.group)
+      const attachTarget = (gp.attachTo && fxState.activePack?.anchors?.[gp.attachTo]) || null
+      if (attachTarget && attachTarget.isObject3D) {
+        loaded.group.position.set(...(gp.localOffset || [0, 0, 0]))
+        if (gp.rotation) loaded.group.rotation.set(...gp.rotation)
+        attachTarget.add(loaded.group)
+      } else {
+        loaded.group.position.set(...(gp.position || [0, 0, 0]))
+        if (gp.rotation) loaded.group.rotation.set(...gp.rotation)
+        world.add(loaded.group)
+      }
       fxState.glbLoadedCount++
       fxState.glbTris += loaded.triCount
       if (gp.role === 'tea_kettle') {
@@ -349,6 +442,17 @@
       ambLight.color.set(isNight ? '#587094' : '#d6cbb8')
       ambLight.intensity = (isNight ? 0.68 : 0.72) + lightning * 0.55
       extKey.intensity = (isNight ? 1.25 : 1.35) + lightning * 1.6
+
+      if (fxState.activePack && typeof fxState.activePack.update === 'function') {
+        const pCfg = fxState.packName === 'factory_line'
+          ? (fxCfg.factoryState || {})
+          : fxState.packName === 'factory_gatehouse'
+            ? (fxCfg.gatehouseState || {})
+            : fxState.packName === 'night_shuttle'
+              ? (fxCfg.shuttleState || {})
+              : {}
+        fxState.activePack.update(f, pCfg)
+      }
 
       if (fxState.glass) fxState.glass.update(f)
       if (fxState.pour) {

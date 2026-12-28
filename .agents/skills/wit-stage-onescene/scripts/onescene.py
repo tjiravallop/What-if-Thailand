@@ -43,7 +43,13 @@ def resolve_asset(scene_dir: Path, rel: str) -> Path:
     cand1 = scene_dir / rel
     if cand1.is_file():
         return cand1
-    return REPO_ROOT / rel
+    cand2 = REPO_ROOT / rel
+    if cand2.is_file():
+        return cand2
+    cand3 = SKILL_DIR / rel
+    if cand3.is_file():
+        return cand3
+    return cand2
 
 
 def load_scene_assets(scene_path: Path, scene: dict):
@@ -65,8 +71,8 @@ def lint_scene(scene_path: Path, scene: dict) -> dict:
     total = int(scene.get('totalFrames', 0))
     if total <= 0:
         errors.append('totalFrames must be > 0')
-    if scene.get('enclosure') not in ('indoor', 'outdoor'):
-        errors.append("enclosure must be 'indoor' or 'outdoor'")
+    if scene.get('enclosure') not in ('indoor', 'outdoor', 'transit', 'bts'):
+        errors.append("enclosure must be 'indoor', 'outdoor', 'transit', or 'bts'")
 
     for k, rel in (scene.get('textures') or {}).items():
         if not resolve_asset(scene_dir, rel).is_file():
@@ -114,7 +120,7 @@ def _open_page(pw):
     for mod in (
         'engine/toon_3d_core.js', 'engine/glb_loader.js', 'engine/physics_fx.js',
         'engine/camera_rig.js', 'engine/hd2d_post.js',
-        'packs/pack_bkk_street.js', 'packs/pack_indoor_room.js', 'packs/pack_thai_mart.js',
+        'packs/pack_bkk_street.js', 'packs/pack_indoor_room.js', 'packs/pack_thai_mart.js', 'packs/pack_factory_ep003.js',
         'engine/stage_runtime.js',
     ):
         page.add_script_tag(path=str(SKILL_DIR / mod))

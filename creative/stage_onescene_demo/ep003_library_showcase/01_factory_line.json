@@ -1,0 +1,74 @@
+{
+  "id": "ep003_factory_line",
+  "enclosure": "indoor",
+  "pack": "factory_line",
+  "nightMode": true,
+  "totalFrames": 240,
+  "fps": 24,
+  "glbProps": [
+    {"id": "phone_red_lure", "path": "assets/ep003/phone_red_case.glb", "heightM": 0.18, "attachTo": "box_inside", "rotation": [-1.5708, 0, 0]},
+    {"id": "phone_light_tbl", "path": "assets/ep003/phone_light.glb", "heightM": 0.18, "attachTo": "table_surface", "rotation": [-1.5708, 0, 0]},
+    {"id": "lunchbox_tbl", "path": "assets/ep003/lunchbox_spoon.glb", "heightM": 0.11, "attachTo": "table_lunch"},
+    {"id": "g03_badge_scan", "path": "assets/ep003/staff_lanyard_badge.glb", "heightM": 0.24, "attachTo": "scanner_badge", "localOffset": [0.22, -0.14, 0.04]}
+  ],
+  "fx": {
+    "factoryState": {
+      "machineStopFrame": 35,
+      "tableVibrateRange": [60, 88],
+      "phoneFallFrame": 239,
+      "boxSlideAt": {"f0": 80, "f1": 100, "from": 0.0, "to": 0.58},
+      "snagDeg": 12,
+      "loadingDoorAt": {"f0": 140, "f1": 160, "from": 0.0, "to": 1.0},
+      "scannerPassFrame": 215
+    }
+  },
+  "actors": [
+    {
+      "id": "worker_cream",
+      "type": "p9",
+      "pair": "01/01A",
+      "zombie": false,
+      "height": 1.70,
+      "waypoints": [
+        {"frame": 0, "at": [-0.38, 0, 1.48], "yaw": 180, "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 239, "at": [-0.38, 0, 1.48], "yaw": 180, "motion": "idle", "face": "worry", "visible": true}
+      ]
+    },
+    {
+      "id": "zombie_loading",
+      "type": "p9",
+      "pair": "05/Z05",
+      "zombie": true,
+      "height": 1.78,
+      "waypoints": [
+        {"frame": 0, "at": [-2.75, 0, -2.95], "yaw": 90, "motion": "stagger", "visible": true},
+        {"frame": 239, "at": [-2.75, 0, -2.95], "yaw": 90, "motion": "stagger", "visible": true}
+      ]
+    }
+  ],
+  "beats": [
+    {"id": "b1", "f0": 0, "f1": 29, "cam": "push", "params": {"eye0": [0.25, 2.05, 5.2], "eye1": [0.25, 2.05, 5.2], "tgt0": [0.35, 1.45, -3.2], "tgt1": [0.35, 1.45, -3.2], "fov0": 48, "fov1": 48}},
+    {"id": "b2", "f0": 30, "f1": 59, "cam": "push", "params": {"eye0": [1.05, 1.38, -0.45], "eye1": [1.05, 1.38, -0.45], "tgt0": [2.55, 1.18, -2.05], "tgt1": [2.55, 1.18, -2.05], "fov0": 46, "fov1": 46}},
+    {"id": "b3", "f0": 60, "f1": 89, "cam": "push", "params": {"eye0": [0.38, 1.56, 2.05], "eye1": [0.38, 1.56, 2.05], "tgt0": [0.35, 0.88, 0.72], "tgt1": [0.35, 0.88, 0.72], "fov0": 48, "fov1": 48}},
+    {"id": "b4", "f0": 90, "f1": 119, "cam": "push", "params": {"eye0": [-0.35, 1.35, 0.05], "eye1": [-0.35, 1.35, 0.05], "tgt0": [-1.72, 1.00, -1.36], "tgt1": [-1.72, 1.00, -1.36], "fov0": 42, "fov1": 42}},
+    {"id": "b5", "f0": 120, "f1": 149, "cam": "push", "params": {"eye0": [-1.05, 1.98, -0.78], "eye1": [-1.05, 1.98, -0.78], "tgt0": [-1.62, 0.96, -1.40], "tgt1": [-1.62, 0.96, -1.40], "fov0": 38, "fov1": 38}},
+    {"id": "b6", "f0": 150, "f1": 179, "cam": "push", "params": {"eye0": [1.35, 2.05, -0.65], "eye1": [1.35, 2.05, -0.65], "tgt0": [-1.95, 1.80, -3.10], "tgt1": [-1.95, 1.80, -3.10], "fov0": 54, "fov1": 54}},
+    {"id": "b7", "f0": 180, "f1": 209, "cam": "push", "params": {"eye0": [2.8, 1.80, 2.25], "eye1": [2.8, 1.80, 2.25], "tgt0": [6.8, 1.65, 2.45], "tgt1": [6.8, 1.65, 2.45], "fov0": 48, "fov1": 48}},
+    {"id": "b8", "f0": 210, "f1": 239, "cam": "push", "params": {"eye0": [2.72, 1.36, 4.30], "eye1": [2.72, 1.36, 4.30], "tgt0": [2.72, 1.22, 3.05], "tgt1": [2.72, 1.22, 3.05], "fov0": 46, "fov1": 46}}
+  ],
+  "keyframes": [
+    {"f": 15,  "label": "f015 | T47/T48 Factory Wide"},
+    {"f": 45,  "label": "f045 | Q12 E-Stop & Cage"},
+    {"f": 75,  "label": "f075 | Q13/21 Table+Phone+Lunch"},
+    {"f": 105, "label": "f105 | Q29 Box Snag White Tape"},
+    {"f": 135, "label": "f135 | P02 Red Phone in Box"},
+    {"f": 165, "label": "f165 | N02 Loading Bay Open"},
+    {"f": 195, "label": "f195 | N02 Right Escape EXIT"},
+    {"f": 225, "label": "f225 | SCAN Badge + G03 Tape"}
+  ],
+  "subtitles": [
+    {"f0": 5, "f1": 28, "text": "โรงงานสมุทรปราการ • T47/N02", "style": {"yFrac": 0.74}}
+  ],
+  "audio": {"seed": 301, "duckDb": -8.0, "cues": []},
+  "tts": {"enabled": false}
+}

@@ -49,7 +49,8 @@ python3 scripts/onescene.py --scene scene.json --preset preview --export-wit-sho
 
 ## Module Layout
 - `engine/`: `toon_3d_core.js`, `glb_loader.js`, `physics_fx.js`, `camera_rig.js`, `hd2d_post.js`, `stage_runtime.js`, `foley_synth.py`
-- `packs/`: `pack_bkk_street.js`, `pack_indoor_room.js`, `pack_thai_mart.js`
-- `scripts/`: `onescene.py`, `make_sample_glb.py`
+- `packs/`: `pack_bkk_street.js`, `pack_indoor_room.js`, `pack_thai_mart.js`, `pack_factory_ep003.js`
+- `assets/`: `catalog.json`, `ep003/*.glb` (9 reusable offline multi-material EP003 hero props)
+- `scripts/`: `onescene.py`, `make_sample_glb.py`, `build_ep003_glb_library.py`
 - `templates/scene.json`
-- References: [scene_schema.md](references/scene_schema.md), [lookdev_and_qa.md](references/lookdev_and_qa.md), [wit_bridge.md](references/wit_bridge.md)
+- References: [scene_schema.md](references/scene_schema.md), [asset_library.md](references/asset_library.md), [lookdev_and_qa.md](references/lookdev_and_qa.md), [wit_bridge.md](references/wit_bridge.md)

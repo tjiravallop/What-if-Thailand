@@ -124,13 +124,32 @@
         geo.computeBoundingSphere()
 
         let baseColor = colorOverride || '#c4ccd2'
-        if (!colorOverride && prim.material !== undefined && gltf.materials?.[prim.material]) {
-          const bcf = gltf.materials[prim.material].pbrMetallicRoughness?.baseColorFactor
-          if (bcf && bcf.length >= 3) {
-            baseColor = new T.Color(bcf[0], bcf[1], bcf[2])
+        let emissive = null
+        let doubleSided = false
+        if (prim.material !== undefined && gltf.materials?.[prim.material]) {
+          const matDef = gltf.materials[prim.material]
+          if (!colorOverride) {
+            const bcf = matDef.pbrMetallicRoughness?.baseColorFactor
+            if (bcf && bcf.length >= 3) {
+              baseColor = new T.Color(bcf[0], bcf[1], bcf[2])
+            }
           }
+          const ef = matDef.emissiveFactor
+          if (ef && ef.length >= 3 && (ef[0] > 0 || ef[1] > 0 || ef[2] > 0)) {
+            emissive = new T.Color(ef[0], ef[1], ef[2])
+          }
+          if (matDef.doubleSided) doubleSided = true
         }
-        const mat = new T.MeshToonMaterial({color: baseColor, gradientMap: grad})
+        const matOpts = {
+          color: baseColor,
+          gradientMap: grad,
+          side: doubleSided ? T.DoubleSide : T.FrontSide,
+        }
+        if (emissive) {
+          matOpts.emissive = emissive
+          matOpts.emissiveIntensity = 1.0
+        }
+        const mat = new T.MeshToonMaterial(matOpts)
         const mesh = new T.Mesh(geo, mat)
         mesh.castShadow = true
         mesh.receiveShadow = true
