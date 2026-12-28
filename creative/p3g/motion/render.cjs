@@ -7,7 +7,7 @@ const box=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)}
 const line=(x,y,u,v,w,col)=>{g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.lineWidth=w;g.strokeStyle=col;g.stroke()}
 function label(s,x,y,size=16,col='#fff'){g.font='bold '+size+'px sans-serif';g.fillStyle=col;g.fillText(s,x,y)}
 const ink='#152638',light='#edf4f6',rail='#526e7e',blue='#51baff',skin='#ffb988'
-function actor(x,y,k,angle,motion,t,edit,pair='27/27A'){
+function actor(x,y,k,angle,motion,t,edit,pair='W16/T16'){
  const a={pair,angle,motion,turn:0},p=P9.pose(a,t,t)
  if(edit)edit(p,a)
  g.save();g.translate(x,y);g.scale(k,k)
@@ -16,19 +16,19 @@ function actor(x,y,k,angle,motion,t,edit,pair='27/27A'){
 }
 function route(f){
  const [,x,y,z,h,s,look,support]=sample(f),car=f>=1164
- let X=435+x*78,Y=318-y*78-z*23,K=.55
+ let X=480-(z-8.24)*90,Y=318-(y+1.6)*90+(x-5.6)*38,K=.60
  if(!car){
-  box(0,318,640,42,rail)
-  for(let i=0;i<6;i++)box(435-42*i-20,234+14*i,43,90,rail)
-  line(203,239,468,150,6,light)
-  box(337,62,221,36,ink);label('RETURN   /   E4 → E5',350,86)
+  box(0,284,310,34,'#94abb6');box(0,318,640,42,rail)
+  for(let i=0;i<7;i++)box(467-25.2*i,217+14.4*i,26,105,rail)
+  line(303,229,498,119,6,light)
+  box(307,62,153,36,ink);label('KHEHA  E4 → E5',313,86)
   label('STREET',18,310,14,ink)
   actor(52,318,.50,72,'fall',ease(f,1074,1100),null,'02/02A')
   actor(101,318,.47,155,'idle',0,p=>{
    for(const a of p.arms){let v=ease(f,1084,1104);a.hand[0]-=a.s*54*v;a.hand[1]-=64*v;a.elbow[0]-=a.s*26*v;a.elbow[1]-=27*v}
   },'03/03A')
  }else{
-  X=320+z*124;Y=327-47*(x-.72);K=.95-(x-.72)*.18
+  X=320+z*90;Y=327-47*(x-.72);K=.95-(x-.72)*.18
   box(0,36,640,240,rail);box(130,42,380,224,'#c3d3d7')
   box(130,255,380,11,ink);box(130,247,380,5,'#e6b85a')
   box(145,73,113,36,ink);label('E4 ASOK',155,96)
@@ -41,10 +41,10 @@ function route(f){
   box(0,35,128,231,rail);box(512,35,128,231,rail)
   label('E4 → E5',278,60,17,ink)
  }
- const hold=f>=1112&&f<1141
+ const hold=f>=1125&&f<1142
  const motion=hold?'stop':f>=1216?'idle':'walk'
- let time=hold?ease(f,1112,1118):f>=1216?0:(f-(car?1164:1032))/24
- const offset=car?90:0
+ let time=hold?ease(f,1125,1128):f>=1216?0:(f-(car?1164:1032))/24
+ const offset=car?90:-90
  actor(X,Y,K,s+offset,motion,time,(p,a)=>{
    // Witness strip behind the projected right shoulder. Check for exposed proxy colour.
    const sh=p.arms.find(a=>a.s===-1).sh
@@ -54,7 +54,7 @@ function route(f){
    p.legs=legs.legs;p.hip=legs.hip;p.head=(look+offset)*rad
    if(hold){
      const l=p.legs.find(l=>l.s===1)
-     const dx=(135-X)/K-l.heel[0],dy=-l.heel[1]
+     const dx=(480-(10.95-8.24)*90-X)/K-l.heel[0],dy=(318-.05*38-Y)/K-l.heel[1]
      for(let j of [l.foot,l.toe,l.heel]){j[0]+=dx;j[1]+=dy}
      l.knee[0]+=dx*.5
    }
@@ -69,26 +69,37 @@ function reveal(f){
   const t=ease(f,2903,2922),pull=ease(f,2922,2926),hit=ease(f,2926,2940)
   // Front diagnostic cropped below face. Anatomical left is +X in this view.
   actor(346,894,4,0,'idle',0,p=>{
-   const l=p.arms.find(a=>a.s===1),r=p.arms.find(a=>a.s===-1)
-   const target=[mix(r.sh[0],r.elbow[0],.40)-pull*3,mix(r.sh[1],r.elbow[1],.40)-hit*3]
-   const X=mix(l.hand[0],target[0],t),Y=mix(l.hand[1],target[1],t)
-   const dx=X-l.sh[0],dy=Y-l.sh[1],d=Math.hypot(dx,dy)
-   const bend=Math.sqrt(Math.max(0,37**2-d*d))/d
-   l.elbow=[l.sh[0]+dx/2+dy*bend,l.sh[1]+dy/2-dx*bend,30]
-   l.hand=[X,Y,38]
+   const l=p.arms.find(a=>a.s===1)
+   // P9 projected coordinates are half rig units. Art-local right is -screen X.
+   const unit=.00338*2
+   const delta=(a,b)=>a.map((x,i)=>x-b[i])
+   const norm=a=>Math.hypot(...a)
+   const A=norm(delta(l.elbow,l.sh)),B=norm(delta(l.hand,l.elbow))
+   const target=[-mix(.165,.110,pull)/unit,-mix(1.240,1.215,pull)/unit,mix(.020,.095,pull)/unit]
+   target[0]+= .034/unit;target[1]+= .032/unit // wrist to palm offset for this view
+   const hand=l.hand.map((x,i)=>mix(x,target[i],t))
+   hand[2]+=17*Math.sin(Math.PI*t)
+   const diff=delta(hand,l.sh),d=norm(diff)
+   const dir=diff.map(x=>x/d),along=(d*d+A*A-B*B)/(2*d)
+   const pole=[0,1,.25],dot=dir[1]+.25*dir[2]
+   const side=pole.map((x,i)=>x-dot*dir[i])
+   if(f>=2922&&[2922,2926,2940].includes(f))console.log(f,'reach',d*unit,'length',(A+B)*unit)
+   if(d>A+B+1e-6||d<Math.abs(A-B))throw Error('reach F'+f)
+   l.elbow=l.sh.map((x,i)=>x+dir[i]*along+side[i]*Math.sqrt(Math.max(0,A*A-along*along))/norm(side))
+   l.hand=hand
   })
   box(0,36,640,72,rail)
   if(f>=2922){
-   const u=249-12*pull,v=199-12*hit
-   line(u,v,u-40*pull,v+28,3,ink);line(u,v,u-25*pull,v+46,2,ink)
-   // Neutral locator only. No tape or recreated fold.
+   const u=346-4*mix(.165,.110,pull)/.00676,v=894-4*mix(1.240,1.215,pull)/.00676
+   if(pull){line(u,v,u+32*pull,v+17,3,ink);line(u,v,u+23*pull,v+26,2,ink)}
    const swing=f<2952?0:f<2963?ease(f,2952,2962)*24:f<2974?24-36*ease(f,2962,2973):-12+12*ease(f,2973,2994)
-   const bx=mix(u,290,hit),by=mix(v+25,235,hit)
+   const bx=mix(254,298,hit),by=mix(180,198,hit)
    line(u,v,bx,by,5,ink)
-   box(285,230,10,10,ink)
-   box(bx-6,by-6,12,12,light)
-   line(bx,by,bx+swing,by+35,4,ink)
-   box(bx+swing-32,by+35,64,45,rail)
+   box(305,187,21,22,ink);box(309,191,13,14,rail)
+   box(bx-7,by-8,14,16,light)
+   const cx=254+swing
+   line(bx,by+8,cx,211,4,ink)
+   box(cx-27,211,54,36,rail)
   }
  }else{
   const yaw=180-32*ramp(f,3131,3191)-6*ramp(f,3191,3238)
@@ -113,6 +124,7 @@ async function clip(name,lo,hi,fn){
   box(0,0,640,360,'#b2c3cb');fn(f)
   box(0,0,640,36,ink);label(name+'    /    F'+f,14,24);label('MOTION   •   PROXY',440,24,15,'#93e6fb')
   if(f===3239)box(0,0,640,360,'black')
+  if([1125,1129,1135,1142,1223,2922,2926,2940].includes(f))fs.writeFileSync(out+'/F'+f+'.png',c.toBuffer('image/png'))
   if(!enc.stdin.write(Buffer.from(c.data())))await once(enc.stdin,'drain')
  }
  enc.stdin.end();if((await done)[0])throw Error(name)
