@@ -1,0 +1,1146 @@
+{
+  "schemaVersion": "P3-G-ART-1.0",
+  "base": {
+    "branch": "wit/p3/unified-integration",
+    "sha": "3445461",
+    "p3aAudit": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+    "p3eContract": "creative/environments/stage_25d_art/p3e/MATERIAL_CONTRACT.json",
+    "p3eRegistry": "creative/environments/stage_25d_art/p3e/REGISTRY.json",
+    "propsManifestTotal": 166
+  },
+  "internalOnly": true,
+  "rightsPolicy": "ใช้ภายในสำหรับการทดลอง P3-G เท่านั้น ทุก materialAssets ชุด C (19 รายการ) เป็น ORIGINAL_PENDING_REVIEW / RIGHTS_PENDING และคลังเดิมทุกชิ้นต้องตรวจสิทธิ์เชิงพาณิชย์ก่อนเผยแพร่ (G7) ห้ามใช้ T09/T10 (DRAFT_ONLY_REFERENCE_PENDING) เป็น input หรือเผยแพร่",
+  "summaryCounts": {
+    "kitsPreserved": 20,
+    "materialAssetsPreserved": 19,
+    "existingSourcesAuditedForP3G": 17,
+    "gapsIdentified": 7
+  },
+  "kits": [
+    {
+      "kitId": "shell",
+      "materialId": "panel",
+      "whd_m": [
+        2.8,
+        2.32,
+        4.8
+      ],
+      "snap": "z +/-2.4",
+      "maxMapPx": 1024,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S03",
+        "S04",
+        "S05",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "โครงตู้โดยสาร BTS พร้อมใช้จาก P3-B/D/E"
+    },
+    {
+      "kitId": "rubber",
+      "materialId": "floor",
+      "whd_m": [
+        1,
+        0,
+        1
+      ],
+      "snap": "repeat per metre",
+      "maxMapPx": 1024,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S03",
+        "S04",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "พื้นยางในตู้ BTS"
+    },
+    {
+      "kitId": "ceiling",
+      "materialId": "panel",
+      "whd_m": [
+        2.8,
+        0.1,
+        4.8
+      ],
+      "snap": "shell top; lights pitch 1.2",
+      "maxMapPx": 512,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S04",
+        "S05",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "เพดานตู้ BTS"
+    },
+    {
+      "kitId": "bench",
+      "materialId": "seat",
+      "whd_m": [
+        1.84,
+        0.88,
+        0.49
+      ],
+      "snap": "4 seats pitch .46",
+      "maxMapPx": 512,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S04",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "เบาะนั่งในตู้ (z=±2.40 ม.)"
+    },
+    {
+      "kitId": "window",
+      "materialId": "glass",
+      "whd_m": [
+        1.72,
+        0.86,
+        0.04
+      ],
+      "snap": "bench centre",
+      "maxMapPx": 256,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S04",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "กระจกหน้าต่างในตู้ (S04 แสงวิ่งสะท้อน)"
+    },
+    {
+      "kitId": "rail",
+      "materialId": "metal",
+      "whd_m": [
+        0.04,
+        2.32,
+        0.04
+      ],
+      "snap": "crossbar y2.08",
+      "maxMapPx": 256,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S01",
+        "S02",
+        "S04",
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "เสา/ราวในตู้พร้อมใช้; ราวบันได S01/S19 ใช้ material metal/tube ร่วมแต่ต้องสร้าง geometry ราวเอียงตาม stairs"
+    },
+    {
+      "kitId": "grip",
+      "materialId": "grip",
+      "whd_m": [
+        0.14,
+        0.36,
+        0.035
+      ],
+      "snap": "rail pitch .46",
+      "maxMapPx": 256,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S04",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "ห่วงจับในตู้"
+    },
+    {
+      "kitId": "gangway",
+      "materialId": "panel",
+      "whd_m": [
+        1.1,
+        2.04,
+        0.1
+      ],
+      "snap": "last bay end",
+      "maxMapPx": 512,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S04",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "ทางเชื่อมปลายตู้ (sightline)"
+    },
+    {
+      "kitId": "route",
+      "materialId": "sign",
+      "whd_m": [
+        1.5,
+        0.18,
+        0.015
+      ],
+      "snap": "door header",
+      "maxMapPx": 1024,
+      "p3gStatus": "ADAPT_NEW_GRAPHIC",
+      "shots": [
+        "S04",
+        "S05",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "ใช้กรอบ kit route (1.50x0.18x0.015 ม.) + blank.png เป็นฐาน แต่ต้องสร้างกราฟิกผัง E4->E5 แยกไม่ bake"
+    },
+    {
+      "kitId": "slider",
+      "materialId": "panel",
+      "whd_m": [
+        0.75,
+        2.05,
+        0.045
+      ],
+      "snap": "z0 to +/- .75",
+      "maxMapPx": 1024,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S03",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "บานประตูรถไฟ x=1.43 เปิด/ปิดตาม bts_layout.js"
+    },
+    {
+      "kitId": "sill",
+      "materialId": "metal",
+      "whd_m": [
+        1.5,
+        0.025,
+        0.12
+      ],
+      "snap": "x1.40 outer edge",
+      "maxMapPx": 256,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S03",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "ร่องโลหะขอบประตู x=1.28..1.40 จุดวิทยุเทปชมพูตกกระแทกใน S03"
+    },
+    {
+      "kitId": "deck",
+      "materialId": "concrete",
+      "whd_m": [
+        4.8,
+        0.2,
+        4.8
+      ],
+      "snap": "x1.48, repeat Z",
+      "maxMapPx": 1024,
+      "p3gStatus": "REUSE_AND_EXTEND_LANDING",
+      "shots": [
+        "S14",
+        "S20",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "พื้นชานชาลา playable |z|<=7.2 ม. พร้อมใช้; ชานพัก y=-1.60 ม. (S20) ใช้ material concrete/paving เดียวกัน"
+    },
+    {
+      "kitId": "canopy",
+      "materialId": "metal",
+      "whd_m": [
+        0.42,
+        3.6,
+        0.42
+      ],
+      "snap": "deck column line",
+      "maxMapPx": 512,
+      "p3gStatus": "REUSE_AND_SURVEY_E5",
+      "shots": [
+        "S02",
+        "S14",
+        "S21",
+        "S49"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "เสา/หลังคาชานชาลาอโศกพร้อมใช้; เสาเฉือนตา S49 ที่พร้อมพงษ์รอสำรวจพื้นที่จริง"
+    },
+    {
+      "kitId": "tactile",
+      "materialId": "warning",
+      "whd_m": [
+        0.3,
+        0.003,
+        0.3
+      ],
+      "snap": "tile pitch .30",
+      "maxMapPx": 512,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S14",
+        "S20",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "แถบเตือน x=2.00 และทางนำทาง x=3.50 พร้อมใช้ (stud/guide)"
+    },
+    {
+      "kitId": "barrier",
+      "materialId": "glass",
+      "whd_m": [
+        0.75,
+        1.45,
+        0.06
+      ],
+      "snap": "match slider z",
+      "maxMapPx": 512,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S03",
+        "S14",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "รั้วกั้นครึ่งสูง PSD x=1.65 (ยืนยันชนิดระบบที่อโศก/พร้อมพงษ์จาก ก.ล.ต. 2017)"
+    },
+    {
+      "kitId": "wayfinding",
+      "materialId": "sign",
+      "whd_m": [
+        1.9,
+        0.46,
+        0.05
+      ],
+      "snap": "canopy brackets",
+      "maxMapPx": 1024,
+      "p3gStatus": "ADAPT_NEW_GRAPHIC",
+      "shots": [
+        "S14",
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "ใช้กรอบ kit wayfinding (1.90x0.46x0.05 ม.) + blank.png; มี E4 อโศกแล้ว แต่ขาด 'ไปทางเคหะ' และ 'E5 พร้อมพงษ์'"
+    },
+    {
+      "kitId": "stairs",
+      "materialId": "concrete",
+      "whd_m": [
+        1.8,
+        1.6,
+        2.8
+      ],
+      "snap": "10 risers to lower landing",
+      "maxMapPx": 512,
+      "p3gStatus": "GAP_GEOMETRY_AND_BINDING",
+      "shots": [
+        "S01",
+        "S02",
+        "S19",
+        "S20"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "มีสเปก kit ใน P3-A (1.80x1.60x2.80 ม., concrete/paving + metal/sill_ribs) แต่ยังไม่มี geometry ใน bts_layout.js และไม่มี binding ใน P3-E.2"
+    },
+    {
+      "kitId": "light",
+      "materialId": "light",
+      "whd_m": [
+        0.22,
+        0.04,
+        1.02
+      ],
+      "snap": "pitch 1.2",
+      "maxMapPx": 256,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S02",
+        "S04",
+        "S14",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "แถบไฟเพดานตู้และใต้ canopy"
+    },
+    {
+      "kitId": "city",
+      "materialId": "city",
+      "whd_m": [
+        24,
+        12,
+        0
+      ],
+      "snap": "sky plane independent",
+      "maxMapPx": 2048,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S02",
+        "S04",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "ฉากเมืองสุขุมวิทหลังช่องหน้าต่าง/ราว (sukhumvit.png)"
+    },
+    {
+      "kitId": "spill",
+      "materialId": "fx",
+      "whd_m": [
+        1.5,
+        0,
+        1.2
+      ],
+      "snap": "door aperture",
+      "maxMapPx": 256,
+      "p3gStatus": "REUSE_ENGINE_P3E",
+      "shots": [
+        "S03",
+        "S21"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "note": "หน้ากากแสงลอดช่องประตู (spill_mask.png)"
+    }
+  ],
+  "materialAssets": [
+    {
+      "materialId": "panel",
+      "assetId": "ivory",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "shell",
+        "slider",
+        "gangway",
+        "ceiling"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "panel",
+      "assetId": "vent",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "ceiling",
+        "shell",
+        "canopy"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "panel",
+      "assetId": "hatch",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "shell",
+        "ceiling",
+        "gangway"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "panel",
+      "assetId": "body",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "slider",
+        "shell"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "metal",
+      "assetId": "tube",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "compatibleKitIds": [
+        "rail",
+        "grip",
+        "canopy",
+        "barrier"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "metal",
+      "assetId": "seal",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "compatibleKitIds": [
+        "gangway",
+        "window",
+        "slider",
+        "barrier"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "metal",
+      "assetId": "sill_ribs",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "compatibleKitIds": [
+        "sill",
+        "stairs"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "metal",
+      "assetId": "post",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "compatibleKitIds": [
+        "canopy",
+        "rail",
+        "barrier",
+        "slider"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "floor",
+      "assetId": "rubber",
+      "path": "creative/environments/stage_25d_art/p3c/textures/rubber.png",
+      "sha256": "438259861a59ac60f9fa0525a9f61ed13f8edb42e97df1042a9e8e7626bddbc3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "compatibleKitIds": [
+        "rubber"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "concrete",
+      "assetId": "paving",
+      "path": "creative/environments/stage_25d_art/p3c/textures/paving.png",
+      "sha256": "4a85d0c35288bda794bae111dee48fcd7fd0358f1bd97619fea3277d1897425d",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "deck",
+        "stairs"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "warning",
+      "assetId": "stud",
+      "path": "creative/environments/stage_25d_art/p3c/textures/stud.png",
+      "sha256": "80ee8bc21c2dce87e21a0333e35d89ca914d0082a1525499efc2653c88992bf8",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "tactile"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "warning",
+      "assetId": "guide",
+      "path": "creative/environments/stage_25d_art/p3c/textures/guide.png",
+      "sha256": "fc178653e797667c5f4ab958b0bf932dae039bb97f1a0096cd498144b82cdede",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "tactile"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "seat",
+      "assetId": "cushion",
+      "path": "creative/environments/stage_25d_art/p3c/textures/cushion.png",
+      "sha256": "69ce47f856da1fce872ff892dd60391fc72001bbe27904ed4f9ef90b5bec666a",
+      "dimensions": [
+        512,
+        512
+      ],
+      "compatibleKitIds": [
+        "bench"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "grip",
+      "assetId": "grip_ribs",
+      "path": "creative/environments/stage_25d_art/p3c/textures/grip_ribs.png",
+      "sha256": "f0406122fa4379eba0f3ca6a2b6252d1639d967a8995fcead1b06d4d6c1c4cc5",
+      "dimensions": [
+        128,
+        128
+      ],
+      "compatibleKitIds": [
+        "grip"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "light",
+      "assetId": "diffuser",
+      "path": "creative/environments/stage_25d_art/p3c/textures/diffuser.png",
+      "sha256": "bc98499f9e88d876380417ee79a386473410eb1737513b9c58c3e5cd602a792d",
+      "dimensions": [
+        256,
+        64
+      ],
+      "compatibleKitIds": [
+        "light"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "sign",
+      "assetId": "blank",
+      "path": "creative/environments/stage_25d_art/p3c/textures/blank.png",
+      "sha256": "cc1e7f93b824d23ea95aab8b499a52b70eb043389a19f5b06721ce4a9fe04fbe",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "compatibleKitIds": [
+        "wayfinding",
+        "route"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "glass",
+      "assetId": "pane",
+      "path": "creative/environments/stage_25d_art/p3c/textures/pane.png",
+      "sha256": "300d92a69697cd8fdf1f4202ee61deeb2e94c8111e2cd48c0a5fd3c2107e8163",
+      "dimensions": [
+        256,
+        256
+      ],
+      "compatibleKitIds": [
+        "window",
+        "slider",
+        "barrier"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "fx",
+      "assetId": "spill_mask",
+      "path": "creative/environments/stage_25d_art/p3c/textures/spill_mask.png",
+      "sha256": "76348e67107a670af0769e70afffc1805c3e1296abb6a45ea3ac6bba6e6b2666",
+      "dimensions": [
+        256,
+        256
+      ],
+      "compatibleKitIds": [
+        "spill"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    },
+    {
+      "materialId": "city",
+      "assetId": "sukhumvit",
+      "path": "creative/environments/stage_25d_art/p3c/textures/sukhumvit.png",
+      "sha256": "c187b009ab459a59da730034d120fc3102b23e632f337f35c9e29d5f7027de3d",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "compatibleKitIds": [
+        "city"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "rightsFlag": "RIGHTS_PENDING",
+      "internalOnly": true
+    }
+  ],
+  "existingSourcesChecked": [
+    {
+      "assetId": "bts_sign_e4_asok",
+      "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png",
+      "sha256": "8bf33f5e4ea5d316b91a858d0bc8a127ead4b324af71d486dc02804c1c2136dd",
+      "px": [
+        568,
+        400
+      ],
+      "registryCategory": "REUSE_AS_DECAL",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REUSE_ADAPT",
+      "shots": [
+        "S14",
+        "S21"
+      ],
+      "note": "ป้าย E4 อโศก เห็นผ่านช่องประตู S21 (ตรวจสิทธิ์ก่อนเผยแพร่)"
+    },
+    {
+      "assetId": "bts_sign_khukhot_up",
+      "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_khukhot_up.png",
+      "sha256": "1e255eaaa327120d70cdf8b86b29601fe3f9d9114421e9ad96e61bb854d33904",
+      "px": [
+        499,
+        248
+      ],
+      "registryCategory": "REUSE_AS_DECAL",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S20"
+      ],
+      "note": "ใช้เทียบสไตล์ฟอนต์/สีเพื่อทำป้าย 'ไปทางเคหะ' (ห้ามใช้ข้อความคูคตแทนเคหะ)"
+    },
+    {
+      "assetId": "bts_sign_platform_up",
+      "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_platform_up.png",
+      "sha256": "7bad8f53da68c4180c5ece8c26b91856ae0b5cd9786966bb09f2609ea8d15797",
+      "px": [
+        592,
+        312
+      ],
+      "registryCategory": "REUSE_AS_DECAL",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REUSE_ADAPT",
+      "shots": [
+        "S20"
+      ],
+      "note": "ป้ายขึ้นชานชาลา ใช้คู่หรือเทียบสไตล์ป้ายกลับเข้าสถานี"
+    },
+    {
+      "assetId": "bts_sign_exit_1_left",
+      "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_exit_1_left.png",
+      "sha256": "40b1219c3cbc1a762a5a678a59e71789c714fdac998fce68b875ccad0665a20e",
+      "px": [
+        499,
+        248
+      ],
+      "registryCategory": "REUSE_AS_DECAL",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "ADAPT_REMOVE_EXIT_NUM",
+      "shots": [
+        "S19",
+        "S20"
+      ],
+      "note": "ลบเลขทางออก 1 ชั่วคราวจนยืนยันผังอโศกจริง"
+    },
+    {
+      "assetId": "bts_sign_mind_the_gap",
+      "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_mind_the_gap.png",
+      "sha256": "51e2b62dc0f1685744f92595fdeccd9204e74f498100145474d11d05025c9188",
+      "px": [
+        592,
+        312
+      ],
+      "registryCategory": "REUSE_AS_DECAL",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REUSE_OPTIONAL",
+      "shots": [
+        "S03",
+        "S21"
+      ],
+      "note": "สติกเกอร์เตือนขอบประตู (ถ้าใช้ในคัตใกล้)"
+    },
+    {
+      "assetId": "bts_fare_gate_unit",
+      "path": "creative/environments/handoff/props_library/Thai_Props_BTS/bts_fare_gate_unit.png",
+      "sha256": "314eb97b1c95821d6ec69655fc46e19d0d6add1cfcc8f67f0e111d3cb0a92ef0",
+      "px": [
+        194,
+        415
+      ],
+      "registryCategory": "NEEDS_GEOMETRY",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_PENDING_00",
+      "shots": [
+        "S20"
+      ],
+      "note": "ใช้เฉพาะกรณี 00 ตัดสินให้ทางกลับเข้าสถานีผ่านแนวประตูตั๋ว"
+    },
+    {
+      "assetId": "bts_info_pillar",
+      "path": "creative/environments/handoff/props_library/Thai_Props_BTS/bts_info_pillar.png",
+      "sha256": "071815745cb9f4f2f175647b20c3e60c1a5ae704ff8103de7f19913d63b9e5b8",
+      "px": [
+        278,
+        611
+      ],
+      "registryCategory": "NEEDS_GEOMETRY",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REUSE_OPTIONAL",
+      "shots": [
+        "S14",
+        "S21"
+      ],
+      "note": "เสาข้อมูลชานชาลา (ต้องทำ geometry ก่อนใช้จริงใน 3D)"
+    },
+    {
+      "assetId": "transit.stairs",
+      "path": "creative/environments/transit/art/stairs.png",
+      "sha256": "977df12b6784ac2167bff43b5c4185f5ab13d35c8fe85c12417056a345159074",
+      "px": [
+        1122,
+        1402
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S01",
+        "S02",
+        "S19"
+      ],
+      "note": "อ้างอิงโครงสร้างบันไดมีราวกลางและโทนแสง (ไม่ใช้เป็น 3D mesh โดยตรง)"
+    },
+    {
+      "assetId": "transit.e4",
+      "path": "creative/environments/transit/art/e4.png",
+      "sha256": "e287120add090e08b375f32f56284d12bba553055f1d23e3d2af3824647d06f6",
+      "px": [
+        1122,
+        1402
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S14",
+        "S21"
+      ],
+      "note": "อ้างอิงสัดส่วนประตูกั้นครึ่งสูงและหลังคาโค้ง"
+    },
+    {
+      "assetId": "T15.far",
+      "path": "creative/environments/handoff/T15/far.png",
+      "sha256": "c9ad5d21f302d9a597b40aecfae740749d6dcbb5f7cebfe7d5f09b2200afaba9",
+      "px": [
+        1600,
+        1920
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "OWNER_APPROVED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S14"
+      ],
+      "note": "อ้างอิงมุมชานชาลา 17:50 (ห้ามดึงเข้างานเผยแพร่ก่อนตรวจสิทธิ์)"
+    },
+    {
+      "assetId": "T17.far",
+      "path": "creative/environments/handoff/T17/far.png",
+      "sha256": "862cd9684a3d88e2f67b90c8d16c33d48f34986a7c926b83db54582fe7782768",
+      "px": [
+        1600,
+        1920
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "OWNER_APPROVED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S04",
+        "S21"
+      ],
+      "note": "อ้างอิงโทนแสงในตู้โดยสาร"
+    },
+    {
+      "assetId": "T18.far",
+      "path": "creative/environments/handoff/T18/far.png",
+      "sha256": "53e66184775715175b09a51998d01f92113da97a97db83124d7c0104b774f995",
+      "px": [
+        1600,
+        1920
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "OWNER_APPROVED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S21"
+      ],
+      "note": "อ้างอิงจังหวะมองผ่านช่องประตู"
+    },
+    {
+      "assetId": "T25.far",
+      "path": "creative/environments/handoff/T25/far.png",
+      "sha256": "e12a4f6a1fb7dc60576aee69ae8233ac8672e44dba8b65121fd3e66cbd7024bb",
+      "px": [
+        1600,
+        1920
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "OWNER_APPROVED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "REFERENCE_ONLY",
+      "shots": [
+        "S41"
+      ],
+      "note": "อ้างอิงชานชาลา E5 (ไม่ใช้ป้าย E4 มาสลับ)"
+    },
+    {
+      "assetId": "furn_vhf_radio_desk_lamp",
+      "path": "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_vhf_radio_desk_lamp.png",
+      "sha256": "23761549eba23bf19ad5ab56d9192cd172f0720beb92b27487651d79a0138137",
+      "px": [
+        367,
+        412
+      ],
+      "registryCategory": "NEEDS_GEOMETRY",
+      "sourceStatus": "UNVERIFIED",
+      "rightsFlag": "VERIFY_BEFORE_RELEASE",
+      "p3gAction": "DO_NOT_REUSE_WRONG_TYPE",
+      "shots": [
+        "S03"
+      ],
+      "note": "ตรวจแล้วเป็นวิทยุตั้งโต๊ะ+โคมไฟ ไม่ใช่วิทยุพกพา รปภ. -> ต้องสร้างใหม่"
+    },
+    {
+      "assetId": "T09.far",
+      "path": "creative/environments/handoff/b01/work/T09/far.png",
+      "sha256": "7358a6b663d1321abe82cd8cd89fc22071e81cfce9be94225a3f4f1c6870637b",
+      "px": [
+        1600,
+        1920
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "DRAFT_ONLY_REFERENCE_PENDING",
+      "rightsFlag": "RIGHTS_PENDING",
+      "p3gAction": "BLOCKED_DO_NOT_USE",
+      "shots": [],
+      "note": "DRAFT_ONLY_REFERENCE_PENDING / RIGHTS_PENDING ห้ามใช้เป็น input หรือเผยแพร่"
+    },
+    {
+      "assetId": "T09.pole",
+      "path": "creative/environments/handoff/b01/work/T09/props/pole.png",
+      "sha256": "acc0da6e99a80601c73bd8497f9928b38c9951182abdab9346206ffcf7b4e447",
+      "px": [
+        298,
+        855
+      ],
+      "registryCategory": "NEEDS_GEOMETRY",
+      "sourceStatus": "DRAFT_ONLY_REFERENCE_PENDING",
+      "rightsFlag": "RIGHTS_PENDING",
+      "p3gAction": "BLOCKED_DO_NOT_USE",
+      "shots": [],
+      "note": "DRAFT_ONLY_REFERENCE_PENDING / RIGHTS_PENDING ห้ามใช้"
+    },
+    {
+      "assetId": "T10.far",
+      "path": "creative/environments/handoff/b01/work/T10/far.png",
+      "sha256": "b35f769c5928673b8bfbda149d86f74d7732ac256ec66be171295765ddbb6117",
+      "px": [
+        1600,
+        1920
+      ],
+      "registryCategory": "REUSE_AS_REFERENCE",
+      "sourceStatus": "DRAFT_ONLY_REFERENCE_PENDING",
+      "rightsFlag": "RIGHTS_PENDING",
+      "p3gAction": "BLOCKED_DO_NOT_USE",
+      "shots": [],
+      "note": "DRAFT_ONLY_REFERENCE_PENDING / RIGHTS_PENDING ห้ามใช้"
+    }
+  ],
+  "gapsToCreate": [
+    {
+      "gapId": "prop_guard_radio_pink_tape",
+      "kind": "HERO_PROP_3D_OR_25D",
+      "shots": [
+        "S03",
+        "S10",
+        "S11",
+        "S13",
+        "S29",
+        "S30"
+      ],
+      "priority": "P0_BEFORE_S03_S11_MACRO",
+      "materialTarget": "metal + custom pink tape (#E0488A)",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "ไม่มีวิทยุพกพา รปภ. ในคลัง 166 พร็อพ ต้องเป็นพร็อพต่อเนื่อง 2 ด้านพร้อมสายคล้องและปลายพับเทปชมพู 22° ห้ามสลับเป็นภาพแบนกลางการตก"
+    },
+    {
+      "gapId": "prop_g03_card_yellow_tape",
+      "kind": "HERO_PROP_3D_OR_25D",
+      "shots": [
+        "S14",
+        "S21",
+        "S45",
+        "S46",
+        "S47",
+        "S48",
+        "S49"
+      ],
+      "priority": "P0_BEFORE_S14_S46_LOCK",
+      "materialTarget": "custom clear sleeve + navy strap + yellow tape (#F2C92E)",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "ไม่มีบัตรพนักงาน+สายคล้องในคลัง 166 พร็อพ ต้องล็อกรอยพับสามเหลี่ยม 28° ตรงกันข้าม S14 (F742) -> S46 -> S47 ห้ามวาดแทนหรือกลับซ้ายขวา"
+    },
+    {
+      "gapId": "sign_route_strip_e4_e5",
+      "kind": "DECAL_DYNAMIC_GRAPHIC",
+      "compatibleKitId": "route",
+      "shots": [
+        "S04",
+        "S05",
+        "S21"
+      ],
+      "priority": "P0_BEFORE_S05_S21",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "ไม่มีผังเส้นทางเหนือประตูในคลัง ต้องแสดง E5 พร้อมพงษ์อยู่ขวา E4 อโศกหนึ่งจุด และไม่ bake ลงผนัง"
+    },
+    {
+      "gapId": "sign_return_to_kheha_landing",
+      "kind": "DECAL_DYNAMIC_GRAPHIC",
+      "compatibleKitId": "wayfinding",
+      "shots": [
+        "S20"
+      ],
+      "priority": "P0_BEFORE_S19_21_TEST",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "คลังมีเฉพาะ bts_sign_khukhot_up ไม่มีป้ายไปทางเคหะ (To Kheha) สำหรับจุดกลับตัว S20"
+    },
+    {
+      "gapId": "sign_e5_phromphong",
+      "kind": "DECAL_DYNAMIC_GRAPHIC",
+      "compatibleKitId": "wayfinding",
+      "shots": [
+        "S38",
+        "S41"
+      ],
+      "priority": "P1_NEXT_WAVE",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "คลัง Thai_Signs_BTS มี E4, E6-E10 แต่ข้าม E5 พร้อมพงษ์"
+    },
+    {
+      "gapId": "kit_stairs_asok_blockout_mesh",
+      "kind": "ARCHITECTURE_3D_KIT",
+      "compatibleKitId": "stairs",
+      "shots": [
+        "S01",
+        "S02",
+        "S19",
+        "S20"
+      ],
+      "priority": "P0_BEFORE_S19_21_TEST",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "bts_layout.js จบที่ |z|<=7.2 ม. ยังไม่มี geometry บันได 10 ขั้น + ราวกลาง + ชานพัก y=-1.60 ม. และยังไม่มี binding ใน P3-E.2"
+    },
+    {
+      "gapId": "prop_phone_feed_screen",
+      "kind": "UI_PROP_2D_INSERT",
+      "shots": [
+        "S03",
+        "S04"
+      ],
+      "priority": "P1_BEFORE_S03_04",
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "reason": "ตัวเครื่องมือถือและกรอบฟีดคลิป 17:50 อโศก (S03 เต็มจอมือถือ, S04 มือถือในมือตัวเอก) ไม่มีพร็อพมือถือในคลัง 166 ชิ้น"
+    }
+  ]
+}

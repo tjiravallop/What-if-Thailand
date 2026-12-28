@@ -1,0 +1,435 @@
+{
+  "schemaVersion": "P3-G-ART-1.0",
+  "project": "Signal Studio | EP001 หกโมงเย็นที่อโศก | P3-G ทดลองก่อนผลิต",
+  "ownerRole": "02 อาร์ต",
+  "handoffTo": ["00 ต้น", "03 มูฟ", "OneScene"],
+  "branch": "wit/p3/g-art",
+  "engineBase": {
+    "branch": "wit/p3/unified-integration",
+    "sha": "3445461"
+  },
+  "directionSource": {
+    "branch": "work",
+    "sha": "074a989",
+    "file": "episodes/EP001/onescene_v1/EP001_DIRECTION_V3.md",
+    "fps": 24,
+    "frameRule": "F_inclusive in docs, [start, end) in code"
+  },
+  "internalOnly": true,
+  "scopeNote": "ผังหยาบและจุดยึดโลกสำหรับทดลองก่อนผลิต ไม่ทำกล้องหรือคีย์ท่าซ้ำกับ 03 และ OneScene",
+  "coordinateSystem": {
+    "unit": "metre",
+    "upAxis": "+Y",
+    "trainHeadingAxis": "-Z",
+    "trainToPlatformAxis": "+X",
+    "origin": [0.0, 0.0, 0.0],
+    "originDescription": "กึ่งกลางทางเดินในตู้โดยสารตรงคู่ประตูกลาง ระดับพื้น y=0 (ตรงกับ bts_layout.js และ P3-A ENGINE_HANDOFF.md)",
+    "yawConventionDeg": "0 = มองตาม +Z, +90 = มองตาม +X (ออกชานชาลา), -90 = มองตาม -X (เข้าตู้), 180 = มองตาม -Z (ทิศหัวขบวน E4 -> E5)",
+    "directionMappingNote": "สำหรับรถขาออก S21 (E4 อโศก -> E5 พร้อมพงษ์ มุ่งหน้าเคหะ) กำหนดให้หัวขบวนชี้ไป -Z เพื่อให้ประตูฝั่งชานชาลาอยู่ด้าน +X คงระบบพิกัดเดียวกับ bts_layout.js ไม่กลับแกน"
+  },
+  "verifiedVsAssumed": {
+    "verifiedFromRepo": [
+      {
+        "id": "V01",
+        "item": "พิกัดโครงตู้โดยสาร ช่องประตู 1.50 ม. สูง 2.05 ม. ช่องว่าง 0.08 ม. และรั้วกั้นครึ่งสูง PSD",
+        "source": ".agents/skills/wit-production/scripts/bts_layout.js + creative/environments/stage_25d_art/p3/BTS_DOOR_V1.md",
+        "note": "ค่าพิกัดในเอนจิน (ประมาณเพื่อบล็อกกิง ไม่ใช่แบบสำรวจหน้างาน)"
+      },
+      {
+        "id": "V02",
+        "item": "ระยะชานชาลา playable ปัจจุบัน x=1.48..6.28 ม., |z|<=7.20 ม., เสาหลังคา x=4.65 z=+-2.40 ม., สูง 3.60 ม.",
+        "source": ".agents/skills/wit-production/scripts/bts_layout.js + BTS_PLATFORM_V1.md",
+        "note": "ยังไม่รวม geometry บันไดและชานพักใน bts_layout.js"
+      },
+      {
+        "id": "V03",
+        "item": "สถานีอโศก (E4) และพร้อมพงษ์ (E5) ใช้ประตูกั้นชานชาลาแบบครึ่งความสูง (Half-Height PSD) เปิดปิดพร้อมประตูรถ",
+        "source": "creative/environments/stage_25d_art/p3/BTS_PLATFORM_V1.md (อ้างอิง ก.ล.ต. 2017 หน้า 30)",
+        "note": "ยืนยันชนิดระบบและจังหวะเปิดคู่ ไม่ยืนยันระยะเมตรหน้างานปัจจุบัน"
+      },
+      {
+        "id": "V04",
+        "item": "ลำดับสถานีสายสุขุมวิท E10 บางจาก -> E9 อ่อนนุช -> E8 พระโขนง -> E7 เอกมัย -> E6 ทองหล่อ -> E5 พร้อมพงษ์ -> E4 อโศก (ขาเข้า) และ E4 -> E5 มุ่งหน้าเคหะ (ขาออก)",
+        "source": "EP001_DIRECTION_V3.md (S05, S20, S21, S35-40) + Thai_Signs_BTS",
+        "note": "บนผังเหนือประตู S05/S21 เมื่อวางตะวันตกซ้าย->ตะวันออกขวา จะเห็น E5 พร้อมพงษ์อยู่ขวา E4 อโศกหนึ่งจุดตรงบท V3"
+      },
+      {
+        "id": "V05",
+        "item": "ขนาดสเปกชุดป้ายและบันไดระดับแนวคิด (wayfinding 1.90x0.46x0.05 ม., route 1.50x0.18x0.015 ม., stairs 1.80x1.60x2.80 ม.)",
+        "source": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+        "note": "stairs kit ยังไม่มี binding ใน P3-E.2 MATERIAL_CONTRACT.json"
+      }
+    ],
+    "unverifiedAsokSurveyGaps": [
+      {
+        "id": "G01_SURVEY",
+        "item": "ระยะจริงตามแกน Z ระหว่างช่องประตูจอดรถตู้หลักกับหัวบันไดลงชั้นจำหน่ายตั๋ว (Concourse) ของ BTS อโศกฝั่งไปเคหะ",
+        "assumptionUsed": "วางหัวบันไดช่วงบนเริ่มที่ z = +7.40 ม. (ต่อท้าย playable deck |z|<=7.20 ม.) บนแนว x = 4.25..6.05 ม. เพื่อไม่ชนเสา x=4.65, z=+2.40/+7.20",
+        "neededToVerify": "ภาพถ่าย/ผังสถานีอโศก E4 ร่วมสมัยฝั่งชานชาลา 1 (ไปเคหะ)"
+      },
+      {
+        "id": "G02_SURVEY",
+        "item": "โครงสร้างชานพัก (Landing) และจุดกลับตัว S19-20 ว่าพับแบบ U-turn หรือ L-turn และอยู่ในเขตชำระเงิน (Paid Area) หรือพ้นแนวประตูตั๋ว (Fare Gate) แล้ว",
+        "assumptionUsed": "จำลองเป็นบันไดสองช่วงพับ U-turn/L-split พร้อมชานพักระดับ y = -1.60 ม. (z = +10.20..+12.20 ม., x = 4.25..6.28 ม.) โดยจุดแยกไปทางลงถนนอยู่ฝั่ง +Z และป้ายกลับขึ้นชานชาลาฝั่งเคหะอยู่ผนังตรงข้ามชานพัก (z = +12.20 ม.) — ข้อสังเกตสำคัญ: ถ้า S19-20 เกิดบนบันไดทางออกนอก Paid Area จริง G03 จะต้องผ่านแนวประตูตั๋วกลับเข้าสถานี หากต้องการให้กลับขึ้นรถ 18:04 ได้ต่อเนื่องโดยไม่เห็นขั้นตอนแตะบัตร แนะนำวาง S19-20 บนชานพักเชื่อม Concourse ในเขต Paid Area หรือให้ทางลงล่างคือบันไดสู่ Concourse/Exit ที่มีคนล้มดักด้านล่าง (รอ 00 ตัดสิน)",
+        "neededToVerify": "ผังจริงชั้น Concourse/ทางออกอโศก E4 และตัดสินใจเชิงเล่าเรื่องจาก 00"
+      },
+      {
+        "id": "G03_SURVEY",
+        "item": "หมายเลขทางออก (Exit 1-6) และตำแหน่งทางเชื่อม MRT สุขุมวิท / Terminal 21 / ถนนสุขุมวิท",
+        "assumptionUsed": "เว้นหมายเลขทางออกไว้ไม่ใส่ตัวเลขบนป้ายทดลอง ใช้ข้อความทั่วไป 'ทางออก / Exit' และ 'ไปทางเคหะ / To Kheha' ตามกฎ BTS_PLATFORM_V1.md",
+        "neededToVerify": "แผนที่สถานี BTS อโศก (bts.co.th/service/areamap.html) และตรวจสิทธิ์เครื่องหมายการค้าก่อนล็อกป้ายจริง"
+      },
+      {
+        "id": "G04_SURVEY",
+        "item": "ความสูงระหว่างชั้นชานชาลาถึงชั้น Concourse และจำนวนขั้นบันไดจริงของอโศก (รวมตำแหน่งราวกลาง)",
+        "assumptionUsed": "ใช้สเปก P3-A: กว้างสุทธิ 1.80 ม., ราวกลางแบ่งซ้าย/ขวาช่องละ ~0.86 ม. (อ้างทรงจาก transit/art/stairs.png), ช่วงบน 10 ขั้น (ลูกตั้ง 0.16 ม., ลูกนอน 0.28 ม., ยาว 2.80 ม., ลดระดับ y=0 -> -1.60 ม.), ช่วงล่างลงต่อจากชานพักไป y=-3.20 ม.",
+        "neededToVerify": "ตรวจสัดส่วนจริงของบันไดอโศก E4 ก่อนสร้าง geometry ถาวร"
+      },
+      {
+        "id": "G05_SURVEY",
+        "item": "แนวเสา/หลังคาคิววินมอเตอร์ไซค์ใต้สถานีพร้อมพงษ์ E5 (S41-49)",
+        "assumptionUsed": "แยกเป็นโซนอ้างอิงเสริมเฉพาะระยะความลึกคนต่อแถวและเสาเฉือนแนวตา S49 (เสา Ø0.42 ม. วางเยื้องขวาหน้า G03 เพื่อเฉือนระดับตา y=1.54 ม.) ไม่รวมเข้าผังชานชาลาอโศก",
+        "neededToVerify": "สำรวจมุมทางออกพร้อมพงษ์ E5 เมื่อเปิดเฟสถัดไป"
+      }
+    ]
+  },
+  "zones": [
+    {
+      "id": "zone_train_interior",
+      "label": "ภายในตู้รถ BTS (อ้างอิง bts_layout.js)",
+      "status": "VERIFIED_ENGINE_SPEC",
+      "bounds_m": { "x": [-1.40, 1.40], "y": [0.0, 2.32], "z": [-7.20, 7.20] },
+      "kits": ["shell", "rubber", "ceiling", "bench", "window", "rail", "grip", "gangway", "route", "light"],
+      "notes": "ช่วงประตูกลาง |z|<=0.75 ม. เบาะวางคร่อม z=+-2.40 ม. เสาตั้ง |x|=0.83 ม. ราวบน y=2.08 ม."
+    },
+    {
+      "id": "zone_door_aperture",
+      "label": "ช่องประตูรถ + ร่องธรณี + รั้วกั้นครึ่งสูง PSD",
+      "status": "VERIFIED_ENGINE_SPEC",
+      "bounds_m": { "x": [1.37, 1.72], "y": [0.0, 2.05], "z": [-0.75, 0.75] },
+      "kits": ["slider", "sill", "barrier", "spill"],
+      "anchors": {
+        "train_jamb_inner_x": 1.40,
+        "train_slider_x": 1.43,
+        "gap_range_x": [1.40, 1.48],
+        "platform_edge_x": 1.48,
+        "psd_barrier_x": 1.65,
+        "clear_width_z": [-0.75, 0.75],
+        "clear_height_y": 2.05,
+        "psd_height_y": 1.45,
+        "door_center_world": [1.54, 0.0, 0.0],
+        "boarding_lane_in_z": 0.345,
+        "alighting_lane_out_z": -0.345
+      }
+    },
+    {
+      "id": "zone_platform_deck",
+      "label": "ชานชาลาอโศก E4 ฝั่งไปเคหะ (Outbound Platform)",
+      "status": "VERIFIED_ENGINE_SPEC",
+      "bounds_m": { "x": [1.48, 6.28], "y": [0.0, 3.60], "z": [-7.20, 7.20] },
+      "kits": ["deck", "canopy", "tactile", "wayfinding", "light", "city"],
+      "anchors": {
+        "warning_strip_x": 2.00,
+        "main_walkway_x": [2.25, 4.10],
+        "tactile_guide_x": 3.50,
+        "column_line_x": 4.65,
+        "column_z_positions": [-2.40, 2.40, 7.20],
+        "outer_parapet_rail_x": 6.25,
+        "train_entry_approach_point": [2.60, 0.0, 0.35]
+      }
+    },
+    {
+      "id": "zone_stairs_upper_asok",
+      "label": "ทางลงช่วงบน (ชานชาลา -> ชานพัก, ใช้ใน S01/S02/S19)",
+      "status": "PROPOSED_BLOCKOUT_ASSUMPTION",
+      "bounds_m": { "x": [4.25, 6.05], "y": [-1.60, 0.0], "z": [7.40, 10.20] },
+      "kits": ["stairs", "rail", "canopy"],
+      "anchors": {
+        "top_nosing_center": [5.15, 0.0, 7.40],
+        "left_down_lane_x": 5.60,
+        "right_up_lane_x": 4.70,
+        "center_handrail_x": 5.15,
+        "left_handrail_x": 6.00,
+        "right_handrail_x": 4.30,
+        "handrail_height_above_tread_m": 0.92,
+        "s01_hand_grip_point": [6.00, -0.02, 8.95],
+        "s19_g03_down_left_start": [5.60, -0.48, 8.24],
+        "s19_g03_down_left_end": [5.60, -1.28, 9.64],
+        "step_count": 10,
+        "riser_m": 0.16,
+        "tread_m": 0.28,
+        "slope_deg": -29.74
+      },
+      "notes": "ยึดกฎมือขวา Three.js (+X ขวา, +Y ขึ้น, +Z ออกนอกจอ): เมื่อคนเดินลงบันไดมุ่ง +Z (yaw 0°) ด้านซ้ายมือของคนเดินคือ +X (เลนลงซ้าย x=5.60, ราวซ้าย x=6.00) และด้านขวามือคือ -X (เลนสวนขึ้น/กลับขึ้นชานชาลา x=4.70, ราวขวา x=4.30) โดยมีราวกลางที่ x=5.15"
+    },
+    {
+      "id": "zone_mid_landing_turn",
+      "label": "ชานพักกลาง + จุดกลับตัว (S19 ปลาย -> S20)",
+      "status": "PROPOSED_BLOCKOUT_ASSUMPTION",
+      "bounds_m": { "x": [4.05, 6.28], "y": [-1.60, 1.40], "z": [10.20, 12.20] },
+      "kits": ["deck", "rail", "wayfinding", "tactile"],
+      "anchors": {
+        "landing_floor_y": -1.60,
+        "g03_plant_foot_stop": [5.55, -1.60, 10.95],
+        "u_turn_pivot": [5.15, -1.60, 11.20],
+        "return_up_lane_entry": [4.70, -1.60, 10.45],
+        "lower_street_exit_branch": [4.05, -1.60, 11.55],
+        "fallen_person_blocking_point": [3.35, -2.24, 11.55]
+      },
+      "notes": "ยืนยันกฎมือขวา: เดินลงไปตาม +Z => ซ้ายมือคือ +X (x=5.60, ราวซ้าย x=6.00), ขวามือคือ -X (x=4.70). เมื่อ G03 ลงซ้าย (+X) ถึงชานพักที่ [5.55, -1.60, 10.95] มองลงทางออกถนนฝั่ง -X/+Z เห็นคนล้มที่ [3.35, -2.24, 11.55] จึงปักเท้าหยุด หันไหล่ก่อนสะโพก กลับตัวผ่าน u_turn_pivot [5.15, -1.60, 11.20] เข้าสู่ฝั่งขึ้นกลับชานชาลา (x=4.70 มุ่ง -Z ขึ้นสู่ y=0.00)"
+    },
+    {
+      "id": "zone_stairs_lower_street",
+      "label": "ทางลงช่วงล่างสู่ถนนสุขุมวิท (เห็นคนล้มใน S19-20)",
+      "status": "PROPOSED_BLOCKOUT_ASSUMPTION",
+      "bounds_m": { "x": [1.25, 4.05], "y": [-3.20, -1.60], "z": [10.65, 12.20] },
+      "kits": ["stairs", "rail"],
+      "anchors": {
+        "top_nosing_from_landing": [4.05, -1.60, 11.42],
+        "fallen_victim_world": [3.35, -2.24, 11.42],
+        "lower_street_direction_yaw": -90
+      },
+      "notes": "หักฉาก 90° จากชานพักลงไปฝั่ง -X (สู่ทางออกถนน) ทำให้กล้อง MS ข้างชานพัก S20 เลื่อนขนานเห็น G03 หยุด กลับตัว และจบที่ป้าย 'ไปทางเคหะ' บนผนังชานพักได้ในช็อตเดียว"
+    }
+  ],
+  "rightHandedStairCorrection": {
+    "rule": "Three.js Right-Handed (+X Right, +Y Up, +Z Out-of-screen). If walking toward +Z (yaw 0 deg), character's LEFT is +X and RIGHT is -X.",
+    "upperStairsDownLeftLaneX": 5.60,
+    "upperStairsLeftHandrailX": 6.00,
+    "upperStairsCenterHandrailX": 5.15,
+    "upperStairsReturnUpLaneX": 4.70,
+    "upperStairsRightHandrailX": 4.30,
+    "s01HandrailAnchorWorld": [6.00, -0.02, 8.95],
+    "s01Note": "ราวซ้ายสูงจากขั้น 0.92 ม. ที่ขั้นที่ 5-6 (พื้นขั้น y=-0.94 ม.) ทำให้ระดับราวมือเกาะอยู่ที่ y=-0.02 ม. ใกล้ระดับพื้นชานชาลา"
+  },
+  "signageAnchors": [
+    {
+      "id": "sign_e4_asok_platform",
+      "kitId": "wayfinding",
+      "label": "ป้ายสถานี E4 อโศก / ASOK (เห็นผ่านประตูใน S21)",
+      "world_pos_m": [4.65, 2.67, 0.0],
+      "yaw_deg": -90,
+      "size_whd_m": [1.90, 0.46, 0.05],
+      "facing": "-X (หันเข้าหาประตูรถไฟเพื่อให้กล้องในรถ S21 อ่านได้ตรงไม่กลับด้าน)",
+      "sourceStatus": "REUSE_ADAPT_EXISTING (bts_sign_e4_asok.png)",
+      "shots": ["S14", "S21"]
+    },
+    {
+      "id": "sign_route_strip_e4_e5",
+      "kitId": "route",
+      "label": "ผังเส้นทางเหนือประตูในตู้รถ (พร้อมพงษ์ E5 อยู่ขวาอโศก E4 หนึ่งจุด)",
+      "world_pos_m": [1.38, 2.185, 0.0],
+      "yaw_deg": -90,
+      "size_whd_m": [1.50, 0.18, 0.015],
+      "facing": "-X (หันเข้าในตู้โดยสาร เห็นใน S05 POV และ S21 ขอบบนประตู)",
+      "sourceStatus": "GAP_NEW_GRAPHIC (ใช้ blank.png เป็นกรอบฐาน ผลิตกราฟิกผัง E4->E5 แยกไม่ bake)",
+      "shots": ["S04", "S05", "S21"]
+    },
+    {
+      "id": "sign_return_to_kheha_landing",
+      "kitId": "wayfinding",
+      "label": "ป้ายชานพัก: กลับเข้าสถานี / ไปทางเคหะ (To Kheha)",
+      "world_pos_m": [4.70, 0.65, 10.35],
+      "yaw_deg": 0,
+      "size_whd_m": [1.40, 0.36, 0.05],
+      "facing": "+Z (หันรับคนบนชานพักที่หันหลังให้ทางลงถนนแล้วมองย้อนกลับขึ้นบันได)",
+      "sourceStatus": "GAP_NEW_GRAPHIC (คลังมีเฉพาะ bts_sign_khukhot_up ไม่มีป้ายเคหะ)",
+      "shots": ["S20"]
+    },
+    {
+      "id": "sign_exit_street_landing",
+      "kitId": "wayfinding",
+      "label": "ป้ายทางลงถนน (เว้นเลขทางออกจนยืนยันผังอโศก)",
+      "world_pos_m": [4.08, 0.55, 11.42],
+      "yaw_deg": 90,
+      "size_whd_m": [1.10, 0.32, 0.05],
+      "facing": "+X (หันรับคนบนชานพักก่อนเลี้ยวลงถนน)",
+      "sourceStatus": "ADAPT_EXISTING (ดัดแปลงจาก bts_sign_exit_1_left โดยลบเลขทางออกชั่วคราว)",
+      "shots": ["S19", "S20"]
+    }
+  ],
+  "shotHandoffTable": [
+    {
+      "shot": "S01",
+      "title": "ราวสั่น",
+      "frame_inclusive": "F0-35",
+      "code_range": [0, 36],
+      "actor_prop_ids": ["crowd_commuter_hand_a", "crowd_commuter_up", "kit:stairs", "kit:rail"],
+      "world_pos_m": [6.00, -0.02, 8.95],
+      "yaw_deg": 0,
+      "contact_or_gaze_point": "มือเปียกกำราวซ้าย [6.00, -0.02, 8.95] แล้วหลุด คนสวนขึ้นฝั่ง x=5.60 กระแทกราวต่อ",
+      "must_show": "มือเปียกกำแน่นแล้วหลุด, ราวสเตนเลสสั่น, แนวบันไดอโศกทอดลึกด้านหลัง",
+      "must_hide": "ใบหน้าชัดของตัวละครหลัก (ยังไม่เปิดหน้า), ป้ายเลขทางออกที่ยังไม่ยืนยัน",
+      "status": "ASSUMPTION_BLOCKOUT_READY"
+    },
+    {
+      "shot": "S02",
+      "title": "ฝูงชนสวนกัน",
+      "frame_inclusive": "F36-71",
+      "code_range": [36, 72],
+      "actor_prop_ids": ["crowd_down_lane", "crowd_up_lane", "kit:stairs", "kit:canopy", "kit:city"],
+      "world_pos_m": [5.15, -0.80, 8.80],
+      "yaw_deg": 0,
+      "contact_or_gaze_point": "แนวจุดปะทะคนลง x=5.60 กับคนขึ้น x=4.70 รอบราวกลาง x=5.15, รถติดด้านหลังนอกแนว canopy",
+      "must_show": "คนลงเบรก คนขึ้นชนไหล่, ฝนเฉียงผ่านไฟ canopy, รถด้านหลังนิ่ง",
+      "must_hide": "หัวคนบังจุดราวเดิมก่อนกล้องหยุด, สัญลักษณ์เฉลย G03",
+      "status": "ASSUMPTION_BLOCKOUT_READY"
+    },
+    {
+      "shot": "S03",
+      "title": "ภาพที่ค้างในฟีด",
+      "frame_inclusive": "F72-119",
+      "code_range": [72, 120],
+      "actor_prop_ids": ["guard_05_z05", "prop_guard_radio_pink_tape", "kit:slider", "kit:sill", "kit:barrier"],
+      "world_pos_m": [1.44, 0.02, -0.18],
+      "yaw_deg": 90,
+      "contact_or_gaze_point": "วิทยุหลุดจากเอว [1.35, 0.98, -0.18] ร่วงกระแทกขอบร่องประตู/sill [1.44, 0.02, -0.18]",
+      "must_show": "ขอบประตูตั้งตรง, วิทยุเทปชมพูอยู่กลางล่างเฟรมและเห็นสีเทปชมพูชัด",
+      "must_hide": "คนก้มรับวิทยุ (ตัดก่อนเห็นลุง), ห้ามสับสนกับสายบัตรเทปเหลือง G03",
+      "status": "PROP_REF_READY_WAIT_03_SIM"
+    },
+    {
+      "shot": "S04",
+      "title": "เลือกก่อนรู้ผล",
+      "frame_inclusive": "F120-179",
+      "code_range": [120, 180],
+      "actor_prop_ids": ["protagonist_02_02a", "prop_phone_feed", "kit:window", "sign_route_strip_e4_e5"],
+      "world_pos_m": [0.49, 0.0, 0.45],
+      "yaw_deg": 90,
+      "contact_or_gaze_point": "สายตาเปลี่ยนจากจอมือถือ [0.82, 1.24, 0.45] เงยขึ้นไปผังเหนือประตู [1.38, 2.185, 0.0]",
+      "must_show": "นิ้วหยุดเลื่อนบนจอ, สายตาเปลี่ยนสู่ผังเหนือประตู, แสงวิ่งสะท้อนกระจกหลัง",
+      "must_hide": "คำตอบผลลัพธ์ของการตัดสินใจ (คงโหมดคำถาม)",
+      "status": "ENGINE_SET_READY_WAIT_ROUTE_GRAPHIC"
+    },
+    {
+      "shot": "S05",
+      "title": "รอฟังคำตอบ",
+      "frame_inclusive": "F180-215",
+      "code_range": [180, 216],
+      "actor_prop_ids": ["protagonist_02_02a", "sign_route_strip_e4_e5", "kit:route"],
+      "world_pos_m": [1.38, 2.185, 0.0],
+      "yaw_deg": -90,
+      "contact_or_gaze_point": "ปลายนิ้วชี้ค้างใต้จุด E5 พร้อมพงษ์ (ห่างผิวป้าย ~0.04 ม. ไม่แตะ E4 อโศก)",
+      "must_show": "ผังเหนือประตูที่ E5 พร้อมพงษ์อยู่ขวา E4 อโศกหนึ่งจุด, นิ้วชี้ค้างใต้ชื่อพร้อมพงษ์",
+      "must_hide": "นิ้วแตะโดนอโศก, สัญลักษณ์เฉลยสีแดง/เขียว",
+      "status": "PROP_REF_READY_WAIT_ROUTE_GRAPHIC"
+    },
+    {
+      "shot": "S14",
+      "title": "ก่อนนิ้วบัง",
+      "frame_inclusive": "F708-767",
+      "code_range": [708, 768],
+      "actor_prop_ids": ["g01_26_26a", "g02_w08_t08", "g03_w16_t16", "prop_g03_card_yellow_tape", "kit:deck", "kit:barrier"],
+      "world_pos_m": [2.85, 0.0, -0.60],
+      "yaw_deg": 90,
+      "contact_or_gaze_point": "G01 ขวาเฟรม [2.60,0,+0.95], G02 กลาง [2.85,0,0.0], G03 ซ้ายเฟรม [2.95,0,-0.95] มีสายบัตรเทปเหลืองที่อกขวา (F742 เก็บเฟรมหลักฐานก่อนนิ้วบังขวา F744)",
+      "must_show": "ทั้งสามคนแตกออก (F724-743), รอยพับเทปเหลืองบนบัตร G03 ชัดที่ F742 ในภาพเต็มก่อนครอป",
+      "must_hide": "ห้ามกลับซ้ายขวาเด็ดขาด, ห้ามสลับเป็นเทปชมพูของ รปภ., ห้ามตีวงเฉลย",
+      "status": "PROP_FOLD_LOCKED_WAIT_S14_RENDER"
+    },
+    {
+      "shot": "S19",
+      "title": "ซ้ายที่คนเบียด",
+      "frame_inclusive": "F1032-1103",
+      "code_range": [1032, 1104],
+      "actor_prop_ids": ["g03_w16_t16", "crowd_lower_fallen", "crowd_blocker", "kit:stairs", "kit:rail"],
+      "world_pos_m": [5.60, -0.80, 8.95],
+      "yaw_deg": 0,
+      "contact_or_gaze_point": "G03 เสื้อฟ้าลงเลนซ้าย x=5.60 มือเปล่า ตามราวซ้าย x=6.00 มุ่งสู่ชานพัก [5.55,-1.60,10.95] ขณะเห็นคนล่างล้มที่ [3.35,-2.24,11.42]",
+      "must_show": "เสื้อฟ้าลงซ้ายมือเปล่า (ไม่ถือมือถือ), ราวซ้าย, คนล่างล้มและคนหน้ากางแขนยัน",
+      "must_hide": "รอยพับเทปเหลืองบนบัตร (ต้องไม่เด่น/บังด้วยมุมหลังและฝูงชนเพื่อไม่ให้จำได้เร็วเกินไป)",
+      "status": "ASSUMPTION_BLOCKOUT_READY"
+    },
+    {
+      "shot": "S20",
+      "title": "เธอเปลี่ยนทาง",
+      "frame_inclusive": "F1104-1163",
+      "code_range": [1104, 1164],
+      "actor_prop_ids": ["g03_w16_t16", "sign_return_to_kheha_landing", "sign_exit_street_landing", "kit:deck", "kit:wayfinding"],
+      "world_pos_m": [5.55, -1.60, 10.95],
+      "yaw_deg": 180,
+      "contact_or_gaze_point": "G03 ปักเท้าหยุดที่ [5.55,-1.60,10.95] กลับตัวผ่าน u_turn_pivot [5.15,-1.60,11.20] เข้าเลนขึ้น x=4.70 มุ่ง -Z ใต้ป้าย 'ไปทางเคหะ' [4.70,0.65,10.35]",
+      "must_show": "การปักเท้าหยุด-หันไหล่ก่อนสะโพก-เลี้ยวออกจากทางลงถนน และป้าย 'ไปทางเคหะ'",
+      "must_hide": "สายบัตรเทปเหลืองชัด (ให้สายอยู่ด้านหน้าอกที่เบือนพ้นกล้อง), หมายเลขทางออกที่ยังไม่ยืนยัน",
+      "status": "ASSUMPTION_BLOCKOUT_READY_WAIT_KHEHA_SIGN"
+    },
+    {
+      "shot": "S21",
+      "title": "สวนทางหนึ่งสถานี",
+      "frame_inclusive": "F1164-1223",
+      "code_range": [1164, 1224],
+      "actor_prop_ids": ["g03_w16_t16", "prop_g03_card_yellow_tape", "sign_e4_asok_platform", "sign_route_strip_e4_e5", "kit:slider", "kit:barrier"],
+      "world_pos_m": [1.85, 0.0, 0.345],
+      "yaw_deg": -90,
+      "contact_or_gaze_point": "G03 ก้าวจากชาน [2.35,0,0.345] ผ่าน PSD x=1.65 และประตูรถ x=1.43 เข้าตู้ที่ [0.85,0,0.345] แล้วหมุนหันหลังให้กล้องในรถ (สายบัตรซ่อนหลังไหล่)",
+      "must_show": "เสื้อฟ้าคนเดิมก้าวขึ้นรถขาออก, ป้าย E4 อโศกผ่านช่องประตู [4.65,2.67,0], ผัง E4->E5 [1.38,2.185,0], ประตูปิด",
+      "must_hide": "บัตรและเทปเหลือง (ซ่อนอยู่หน้าอกฝั่งหันออกจากกล้อง/หลังไหล่)",
+      "status": "ENGINE_SET_READY_WAIT_ROUTE_GRAPHIC"
+    },
+    {
+      "shot": "S45",
+      "title": "อะไรที่แขน",
+      "frame_inclusive": "F2892-2951",
+      "code_range": [2892, 2952],
+      "actor_prop_ids": ["g03_w16_t16", "prop_g03_card_yellow_tape", "protagonist_02_02a", "crowd_shoulder_occluder"],
+      "world_pos_m": [0.0, 0.0, 0.0],
+      "yaw_deg": 0,
+      "contact_or_gaze_point": "โซนคิววิน E5 (พิกัดอ้างอิงเฉพาะตัว G03): มือซ้ายกุมต้นแขนขวา local [+0.16, 1.24, +0.02], จีบผ้ารั้งสายบัตรออกข้างขวา local [+0.15, 1.16, +0.02] คลิปกระทบจุดกระดุม/สายสะพาย F2940",
+      "must_show": "ช่องไหล่คนข้าง ๆ, มือซ้ายกุมต้นแขนขวา, ผ้าตึงรั้งสายบัตรพ้นแนวลำตัว",
+      "must_hide": "ใบหน้าของ G03 (หยุดก่อนเห็นหน้า), คำเฉลย",
+      "status": "ANCHOR_LOCKED_NEED_00_W16_SLEEVE_DECISION"
+    },
+    {
+      "shot": "S46",
+      "title": "เทปเหลือง",
+      "frame_inclusive": "F2952-3023",
+      "code_range": [2952, 3024],
+      "actor_prop_ids": ["g03_w16_t16", "prop_g03_card_yellow_tape"],
+      "world_pos_m": [0.0, 0.0, 0.0],
+      "yaw_deg": 135,
+      "contact_or_gaze_point": "มาโครเฉียงหลังขวาเข้าซองบัตร/รอยพับเทปเหลือง local [+0.15, 1.15, +0.02] ล็อกรอยพับในจอ 1080x1920 ที่ X 45% (486px), Y 48% (922px) นิ่ง >=18f",
+      "must_show": "รอยพับเทปเหลืองสามเหลี่ยมเฉียง 28° เต็มตา, สายแกว่งคืนครึ่งระยะแล้วนิ่ง",
+      "must_hide": "หน้าของ G03 (หัวไหล่ขวา y=1.35 ม. บังหน้า), ซับและเสียงพากย์",
+      "status": "PROP_FOLD_LOCKED"
+    },
+    {
+      "shot": "S47",
+      "title": "ภาพก่อนถูกบัง",
+      "frame_inclusive": "F3024-3071",
+      "code_range": [3024, 3072],
+      "actor_prop_ids": ["clip_s14_f736_745", "clip_s14_f742_hold", "prop_g03_card_yellow_tape"],
+      "world_pos_m": [2.95, 1.18, -0.95],
+      "yaw_deg": 90,
+      "contact_or_gaze_point": "เล่นฟุตเทจจริงจาก S14 F736-745 ที่ F3024-3033 (10f) แล้วค้างเฟรมจริง F742 อีก 38f ที่ F3034-3071 รอยพับเทปเหลืองตรง X 45%, Y 48%",
+      "must_show": "เฟรมจริงจาก S14 F742 ภาพเต็มก่อนครอป เห็นเสื้อฟ้ากับอีกสองคน และรอยพับเทปเหลืองชิ้นเดียวกัน",
+      "must_hide": "ห้ามวาดแทน ห้ามกลับซ้ายขวา ห้ามตีวงเฉลย ห้ามขึ้นซับ",
+      "status": "WAITING_REAL_S14_F742_RENDER"
+    },
+    {
+      "shot": "S48",
+      "title": "จำได้แล้ว",
+      "frame_inclusive": "F3072-3191",
+      "code_range": [3072, 3192],
+      "actor_prop_ids": ["g03_w16_t16", "prop_g03_card_yellow_tape", "protagonist_02_02a"],
+      "world_pos_m": [0.0, 0.0, 0.0],
+      "yaw_deg": 135,
+      "contact_or_gaze_point": "จุดโฟกัสย้ายจากสายบัตร local [+0.15, 1.15, +0.02] ไปขอบแก้มขวา local [+0.05, 1.49, +0.04], คางเริ่มหัน F3132",
+      "must_show": "มือคลายออก, ขอบแก้มและคางเริ่มหัน, ขนาดไหล่คงที่ (กล้อง 03/OneScene ทดสอบ vertigo)",
+      "must_hide": "ดวงตาของ G03",
+      "status": "ANCHOR_LOCKED_WAIT_03_ONESCENE"
+    },
+    {
+      "shot": "S49",
+      "title": "ไม่ให้เห็นตา",
+      "frame_inclusive": "F3192-3239",
+      "code_range": [3192, 3240],
+      "actor_prop_ids": ["g03_w16_t16", "prop_g03_card_yellow_tape", "kit:canopy"],
+      "world_pos_m": [0.0, 0.0, 0.0],
+      "yaw_deg": 148,
+      "contact_or_gaze_point": "แนวตา G03 อยู่ที่ความสูง y=1.54 ม. (R02 สูง 1.68 ม.); ขอบเสา canopy หน้า/ข้างวางในแนวสายตาระดับ y=1.48..1.60 ม. เพื่อเฉือนดวงตาจนตัดดำ F3239",
+      "must_show": "คางหมุนต่อเล็กน้อย, สายบัตรหยุดนิ่ง, ขอบเสาเฉือนแนวดวงตา, ตัดดำสนิท F3239",
+      "must_hide": "ดวงตาของ G03, เครดิต หรือข้อความเฉลย",
+      "status": "ANCHOR_LOCKED_WAIT_E5_PILLAR_SURVEY"
+    }
+  ]
+}
