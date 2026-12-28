@@ -1,0 +1,403 @@
+{
+  "series": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "burnSubs": false
+  },
+  "shots": [
+    {
+      "id": "SH01",
+      "frames": 72,
+      "mode": "stage_25d",
+      "stage": {
+        "preset": "bts_interior_v1",
+        "materials": "P3-C.1",
+        "camera": {
+          "preset": "dolly",
+          "target": "A",
+          "framing": "full",
+          "side": "left",
+          "from": 1.37,
+          "to": 1.04,
+          "fovY": 48
+        },
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 4,
+          "far": 23,
+          "color": "#C99D97"
+        },
+        "colorPreset": "clean_neutral"
+      },
+      "actors": [
+        {
+          "id": "A",
+          "rig": "p9",
+          "pair": "01/01A",
+          "height": 1.65,
+          "at": [
+            -0.36,
+            0,
+            -0.38
+          ],
+          "yaw": 35,
+          "motion": "idle",
+          "face": "worry"
+        },
+        {
+          "id": "B",
+          "rig": "p9",
+          "pair": "02/02A",
+          "height": 1.72,
+          "at": [
+            0.29,
+            0,
+            -1.9
+          ],
+          "yaw": 325,
+          "motion": "idle",
+          "face": "worry"
+        }
+      ]
+    },
+    {
+      "id": "SH02",
+      "frames": 72,
+      "mode": "stage_25d",
+      "stage": {
+        "preset": "bts_interior_v1",
+        "materials": "P3-C.1",
+        "camera": {
+          "preset": "tracking",
+          "target": "A",
+          "framing": "full",
+          "fovY": 50,
+          "side": "center",
+          "yaw": -28.7
+        },
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 4,
+          "far": 23,
+          "color": "#C99D97"
+        },
+        "colorPreset": "clean_neutral"
+      },
+      "actors": [
+        {
+          "id": "A",
+          "rig": "p9",
+          "pair": "01/01A",
+          "height": 1.65,
+          "at": [
+            0.18,
+            0,
+            -3.92
+          ],
+          "yaw": 0,
+          "motion": "walk",
+          "face": "worry",
+          "waypoints": [
+            {
+              "f": 71,
+              "at": [
+                0.18,
+                0,
+                -0.66
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SH03",
+      "frames": 96,
+      "mode": "stage_25d",
+      "stage": {
+        "preset": "bts_door_v1",
+        "materials": "P3-C.1",
+        "camera": [
+          {
+            "f": 0,
+            "eye": [
+              -1.08,
+              1.28,
+              0
+            ],
+            "target": [
+              2.8,
+              0.65,
+              0
+            ],
+            "fovY": 69
+          },
+          {
+            "f": 95,
+            "eye": [
+              -1.08,
+              1.28,
+              0
+            ],
+            "target": [
+              2.8,
+              0.65,
+              0
+            ],
+            "fovY": 69
+          }
+        ],
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 4,
+          "far": 23,
+          "color": "#C99D97"
+        },
+        "colorPreset": "clean_neutral",
+        "doors": {
+          "trainL": [
+            {
+              "f": 0,
+              "open": 0
+            },
+            {
+              "f": 6,
+              "open": 0
+            },
+            {
+              "f": 27,
+              "open": 1
+            }
+          ],
+          "trainR": [
+            {
+              "f": 0,
+              "open": 0
+            },
+            {
+              "f": 6,
+              "open": 0
+            },
+            {
+              "f": 27,
+              "open": 1
+            }
+          ],
+          "barrierL": [
+            {
+              "f": 0,
+              "open": 0
+            },
+            {
+              "f": 6,
+              "open": 0
+            },
+            {
+              "f": 27,
+              "open": 1
+            }
+          ],
+          "barrierR": [
+            {
+              "f": 0,
+              "open": 0
+            },
+            {
+              "f": 6,
+              "open": 0
+            },
+            {
+              "f": 27,
+              "open": 1
+            }
+          ]
+        }
+      },
+      "actors": [
+        {
+          "id": "A",
+          "rig": "p9",
+          "pair": "01/01A",
+          "height": 1.65,
+          "at": [
+            0.7,
+            0,
+            -0.12
+          ],
+          "yaw": 90,
+          "motion": "walk",
+          "face": "worry",
+          "strideM": 1.2,
+          "phase0": 0.25,
+          "waypoints": [
+            {
+              "f": 30,
+              "at": [
+                0.7,
+                0,
+                -0.12
+              ]
+            },
+            {
+              "f": 87,
+              "at": [
+                2.95,
+                0,
+                -0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "rig": "p9",
+          "pair": "02/02A",
+          "height": 1.72,
+          "at": [
+            -0.3,
+            0,
+            0.76
+          ],
+          "yaw": 90,
+          "motion": "idle",
+          "face": "worry"
+        }
+      ]
+    },
+    {
+      "id": "SH04",
+      "frames": 72,
+      "mode": "stage_25d",
+      "stage": {
+        "preset": "bts_platform_v1",
+        "materials": "P3-C.1",
+        "camera": [
+          {
+            "f": 0,
+            "eye": [
+              5.95,
+              1.36,
+              0.25
+            ],
+            "target": [
+              0.15,
+              0.64,
+              0
+            ],
+            "fovY": 65
+          },
+          {
+            "f": 71,
+            "eye": [
+              5.95,
+              1.36,
+              0.25
+            ],
+            "target": [
+              0.15,
+              0.64,
+              0
+            ],
+            "fovY": 65
+          }
+        ],
+        "style": {
+          "material": "unlit",
+          "ink": "#0B1C29"
+        },
+        "fog": {
+          "near": 4,
+          "far": 23,
+          "color": "#C99D97"
+        },
+        "colorPreset": "clean_neutral",
+        "doors": {
+          "trainL": [
+            {
+              "f": 0,
+              "open": 1
+            }
+          ],
+          "trainR": [
+            {
+              "f": 0,
+              "open": 1
+            }
+          ],
+          "barrierL": [
+            {
+              "f": 0,
+              "open": 1
+            }
+          ],
+          "barrierR": [
+            {
+              "f": 0,
+              "open": 1
+            }
+          ]
+        }
+      },
+      "actors": [
+        {
+          "id": "A",
+          "rig": "p9",
+          "pair": "01/01A",
+          "height": 1.65,
+          "at": [
+            2.95,
+            0,
+            -0.12
+          ],
+          "yaw": 90,
+          "motion": "walk",
+          "face": "worry",
+          "strideM": 1.2,
+          "phase0": 0.125,
+          "waypoints": [
+            {
+              "f": 8,
+              "at": [
+                2.95,
+                0,
+                -0.12
+              ]
+            },
+            {
+              "f": 46,
+              "at": [
+                3.55,
+                0,
+                -0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "rig": "p9",
+          "pair": "02/02A",
+          "height": 1.72,
+          "at": [
+            -0.3,
+            0,
+            0.76
+          ],
+          "yaw": 90,
+          "motion": "idle",
+          "face": "worry"
+        }
+      ]
+    }
+  ]
+}

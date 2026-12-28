@@ -117,7 +117,29 @@ async ({shot, series, width}) => {
       label(0,2.95,z+.05,2.58,.565,0,'ห้องฉุกเฉิน     ↑','EMERGENCY   /   ER     02','#143a50','#ffbf60')
     }
   }
-  corridor()
+  const bts=stage.preset.startsWith('bts_')
+  const art=bts&&stage.materials?await btsMaps(T,world,material,window.btsBundle):null
+  const animate=bts?buildBtsStage({T,world,material,stage,library:window.btsLibrary,art}):null
+  if(!bts) corridor()
+  const options=bts && stage.visual
+  if(options?.glb) {
+    const {at,yaw}=options.glb
+    const prop=OneSceneGLB.parseGLB(T,window.kettleData,{
+      name:'thai_kettle',ink:false,normalizeHeightM:.26,colorOverride:'#c8d0d6',
+      anchors:{spoutTip:[-.163,.169,0]}
+    })
+    prop.group.traverse(o=>{
+      if(!o.isMesh) return
+      const color=o.material.color
+      o.material.dispose()
+      o.material=material({color})
+    })
+    prop.group.position.set(...at)
+    prop.group.rotation.y=T.MathUtils.degToRad(yaw)
+    world.add(prop.group)
+    prop.group.updateMatrixWorld(true)
+    window.kettleProbe=prop
+  }
 
   const W=1024, X=512, density=2.65
   const vec = (a,b,c) => new T.Vector3(a,b,c)
@@ -213,10 +235,18 @@ async ({shot, series, width}) => {
     const stand=new T.Mesh(new T.PlaneGeometry(1,1),material({
       map:texture,transparent:true,alphaTest:.001,depthTest:true,depthWrite:false
     }))
+    if(options?.cutout) {
+      stand.material.alphaTest=.42
+      stand.material.depthWrite=true
+      stand.customDepthMaterial=new T.MeshDepthMaterial({
+        depthPacking:T.RGBADepthPacking,map:texture,alphaTest:.42
+      })
+      stand.castShadow=true
+    }
     world.add(stand)
     const shadows=[0,1].map(()=>{
       const e=new T.Mesh(new T.CircleGeometry(1,32),material({
-        color:ink,transparent:true,opacity:.38,depthWrite:false,polygonOffset:true,
+        color:ink,transparent:true,opacity:art ? .60 : .38,depthWrite:false,polygonOffset:true,
         polygonOffsetFactor:-2,polygonOffsetUnits:-2
       }))
       e.rotation.x=-Math.PI/2
@@ -286,9 +316,15 @@ async ({shot, series, width}) => {
         const e=shadows[i]
         e.visible=moving?state.feet[i].planted:planted(pose.m.leg[i])
         if(!e.visible) return
-        e.scale.set(.12,.065,1)
+        e.scale.set(art ? .155 : .12,art ? .08 : .065,1)
         e.rotation.order='YXZ'
         e.rotation.y=stand.rotation.y
+        if(options?.footShadow) {
+          // Project a shoe-sized ellipse along the actor's heading, at the solved contact.
+          e.scale.set(.067,.137,1)
+          e.rotation.y=T.MathUtils.degToRad(state.yaw)
+          e.material.opacity=moving?.42:.36
+        }
         if(moving) {
           e.position.set(...state.feet[i].at)
           return
@@ -326,7 +362,7 @@ async ({shot, series, width}) => {
       return {texture,anchorPx:[X,anchor],metresPerPx,view,heads:[head],
         poses:[{...common,angles:angles(pose.m)}],contacts}
     }
-    return {path,capture,dispose(){texture.dispose()}}
+    return {path,capture,dispose(){stand.customDepthMaterial?.dispose();texture.dispose()}}
   }
   const actors=shot.actors.map(a=>bindStandee(a,shot.frames))
   const sample=F3WorldMotion.compile({frames:shot.frames,actors:actors.map(a=>a.path)})
@@ -365,17 +401,36 @@ async ({shot, series, width}) => {
     camera.updateMatrixWorld()
     return {eye:eye.toArray()}
   }
+  let priorEye
+  const priorView=new Map()
   for(let f=0;f<shot.frames;f++) {
-    const {eye:[x,,z],hideActor}=cameraAt(f)
-    for(const a of states[f]) if(a.id!==hideActor) viewOf(a.yaw,x-a.at[0],z-a.at[2])
+    const {eye,hideActor}=cameraAt(f)
+    if(bts) F3BtsLayout.check(shot,states,f,eye,priorEye,hideActor)
+    priorEye=eye
+    for(const a of states[f]) if(a.id!==hideActor) {
+      const v=viewOf(a.yaw,eye[0]-a.at[0],eye[2]-a.at[2])
+      const change=Math.abs(v-(priorView.get(a.id)??v))
+      if(bts && Math.min(change,360-change)>45) throw Error(shot.id+' P9 view jump '+a.id+' f'+f)
+      priorView.set(a.id,v)
+    }
   }
   window.frameAt=f=>{
     const {eye,hideActor}=cameraAt(f)
+    animate?.(f)
     const samples=actors.map((a,i)=>a.capture(f,eye,states[f][i],a.path.id===hideActor))
     renderer.render(world,camera)
+    if(bts) window.btsDrawCalls=renderer.info.render.calls
     if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR) throw Error('WebGL failed at frame '+f)
     ctx.drawImage(canvas,0,0)
     F3Scenes.applyColorPreset(ctx,preset,width,height)
+    if(options?.post) {
+      const shade=ctx.createRadialGradient(width/2,height/2,width*.42,width/2,height/2,height*.6)
+      shade.addColorStop(0,'rgba(0,0,0,0)')
+      shade.addColorStop(1,'rgba(0,0,0,.14)')
+      ctx.fillStyle=shade
+      ctx.fillRect(0,0,width,height)
+    }
+    window.inspectBts?.({world,camera,backend,f})
     return {png:output.toDataURL('image/png').split(',')[1],contacts:samples.flatMap(a=>a.contacts),
       qa:{heads:samples.flatMap(a=>a.heads),poses:samples.flatMap(a=>a.poses)}}
   }

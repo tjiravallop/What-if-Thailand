@@ -1,0 +1,49 @@
+{
+  "id": "ep003_factory_gatehouse",
+  "enclosure": "outdoor",
+  "pack": "factory_gatehouse",
+  "packOpts": {"includeShuttle": true},
+  "nightMode": true,
+  "totalFrames": 120,
+  "fps": 24,
+  "glbProps": [
+    {"id": "guard_radio", "path": "assets/ep003/walkie_talkie.glb", "heightM": 0.24, "position": [3.55, 1.06, 0.85]}
+  ],
+  "fx": {
+    "gatehouseState": {
+      "pedestrianDoorAt": {"f0": 80, "f1": 100, "from": 0.0, "to": 1.0},
+      "gateShakeFrames": [68],
+      "reverseLights": true
+    }
+  },
+  "actors": [
+    {
+      "id": "guard_21",
+      "type": "p9",
+      "pair": "03/03A",
+      "zombie": false,
+      "height": 1.74,
+      "waypoints": [
+        {"frame": 0, "at": [1.85, 0, -0.75], "yaw": 0, "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 119, "at": [1.85, 0, -0.75], "yaw": 0, "motion": "idle", "face": "worry", "visible": true}
+      ]
+    }
+  ],
+  "beats": [
+    {"id": "b1", "f0": 0, "f1": 29, "cam": "push", "params": {"eye0": [0.72, 1.24, -0.92], "eye1": [0.72, 1.24, -0.92], "tgt0": [0.64, 1.18, -0.04], "tgt1": [0.64, 1.18, -0.04], "fov0": 42, "fov1": 42}},
+    {"id": "b2", "f0": 30, "f1": 59, "cam": "push", "params": {"eye0": [0.85, 2.65, -6.2], "eye1": [0.85, 2.65, -6.2], "tgt0": [1.85, 1.55, 0.3], "tgt1": [1.85, 1.55, 0.3], "fov0": 58, "fov1": 58}},
+    {"id": "b3", "f0": 60, "f1": 89, "cam": "push", "params": {"eye0": [3.95, 1.55, 5.2], "eye1": [3.95, 1.55, 5.2], "tgt0": [-0.35, 0.95, 1.4], "tgt1": [-0.35, 0.95, 1.4], "fov0": 50, "fov1": 50}},
+    {"id": "b4", "f0": 90, "f1": 119, "cam": "push", "params": {"eye0": [1.35, 2.05, -5.2], "eye1": [1.35, 2.05, -5.2], "tgt0": [1.45, 1.25, 0.1], "tgt1": [1.45, 1.25, 0.1], "fov0": 54, "fov1": 54}}
+  ],
+  "keyframes": [
+    {"f": 15,  "label": "f015 | Q01 Inside Chain & Lock"},
+    {"f": 45,  "label": "f045 | N01 Dual Gate + Booth"},
+    {"f": 75,  "label": "f075 | Q10 Shuttle Reverse+Puddle"},
+    {"f": 105, "label": "f105 | Q34 Side Door Open"}
+  ],
+  "subtitles": [
+    {"f0": 5, "f1": 28, "text": "รั้วโรงงานและป้อมยาม • N01", "style": {"yFrac": 0.74}}
+  ],
+  "audio": {"seed": 302, "duckDb": -8.0, "cues": []},
+  "tts": {"enabled": false}
+}

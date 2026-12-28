@@ -1,4 +1,5 @@
 """Opt-in stage job policy. No Chromium import at plan time."""
+import base64
 import functools
 import hashlib
 import json
@@ -47,8 +48,73 @@ def runtime_key():
     return [SHA, *(hashlib.sha256(p.read_bytes()).hexdigest() for p in (SCRIPT, *PLANNERS)), FLAGS, version]
 
 
+BTS_LIBRARY = ROOT.parents[3] / 'creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json'
+BTS_LIBS = (ROOT / 'bts_layout.js', ROOT / 'bts_stage.js')
+
+
+def bts(q):
+    return q['stage']['preset'].startswith('bts_')
+
+
+BTS_ART = BTS_LIBRARY.parent.parent / 'p3c'
+BTS_MAPS = ROOT / 'bts_maps.js'
+BTS_SHARED = 'ivory vent hatch body tube seal sill_ribs post rubber paving stud guide cushion grip_ribs diffuser blank pane sukhumvit'.split()
+
+
+def art_bundle(q, pixels=False):
+    """Resolve only referenced records. Verify each unique page before cache lookup or decode."""
+    stage = q['stage']
+    manifest = json.loads((BTS_ART / 'MATERIAL_MANIFEST.json').read_text())
+    if stage['materials'] != manifest['version']:
+        raise ValueError('BTS material version mismatch')
+    ids = BTS_SHARED.copy()
+    if any(k['open'] for keys in stage.get('doors', {}).values() for k in keys):
+        ids.append('spill_mask')
+    records, pages = {}, {}
+    for a in manifest['assets']:
+        key = a['assetId']
+        if key not in ids:
+            continue
+        path = (BTS_ART / a['path']).resolve()
+        if key in records or not path.is_relative_to(BTS_ART.resolve()) or path.suffix != '.png':
+            raise ValueError('Invalid BTS record '+key)
+        records[key] = a
+        sha = a['sha256']
+        if sha not in pages:
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != sha:
+                raise ValueError('BTS SHA-256 mismatch '+key)
+            pages[sha] = base64.b64encode(raw).decode() if pixels else None
+    if set(ids) != records.keys():
+        raise ValueError('Missing BTS maps '+str(set(ids)-records.keys()))
+    return dict(records=records, pages=pages, cutoff=manifest['options']['maskCutoff'])
+
+
+def load_bts(page, q=None):
+    if q and 'visual' in q['stage']:
+        from bts_visual import bundle
+        payload = bundle(q['stage']['visual'], pixels=True)
+        if 'source' in payload:
+            page.add_script_tag(content=payload['source'])
+            page.evaluate('data => {window.kettleData = data}', payload['data'])
+    for lib in BTS_LIBS:
+        page.add_script_tag(path=str(lib))
+    page.evaluate('library => {window.btsLibrary = library}', json.loads(BTS_LIBRARY.read_text()))
+    if q and 'materials' in q['stage']:
+        page.add_script_tag(path=str(BTS_MAPS))
+        page.evaluate('bundle => {window.btsBundle = bundle}', art_bundle(q, True))
+
+
 def visual(q):
-    return dict(mode=q['mode'], stage=q['stage'], runtime=runtime_key())
+    key = dict(mode=q['mode'], stage=q['stage'], runtime=runtime_key())
+    if bts(q):
+        if 'visual' in q['stage']:
+            from bts_visual import bundle
+            key['visual'] = bundle(q['stage']['visual'])
+        key['bts'] = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (*BTS_LIBS, BTS_LIBRARY)]
+        if 'materials' in q['stage']:
+            key['maps'] = [hashlib.sha256(BTS_MAPS.read_bytes()).hexdigest(), art_bundle(q)]
+    return key
 
 
 def subtitle_filter(folder, tmp, shots, font, legacy, width):

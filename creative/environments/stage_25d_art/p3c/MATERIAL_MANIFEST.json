@@ -1,0 +1,724 @@
+{
+  "version": "P3-C.1",
+  "base": "dff77ea953b33833a04e53ef440bd4271ec1c8ee",
+  "paths": "relative to MATERIAL_MANIFEST.json",
+  "projection": "unlit sRGB, metres; +Y up, train -Z",
+  "convention": "wrap U,V: R repeat, C clamp. UV origin bottom-left, flipY=true. atlasRect top-left pixels xyxy exclusive. UV = offset + localUV * scale. physicalTileM = nominal span U,V before repeat.",
+  "atlas": "8px extruded RGB. Linear min, linear mag, no mipmaps on atlas pages. No repeating atlas regions.",
+  "options": {
+    "ink": "#0B1C29",
+    "maskCutoff": 0.45,
+    "skyKey": "#CCD4D6",
+    "defaultTint": "#FFFFFF"
+  },
+  "assets": [
+    {
+      "materialId": "panel",
+      "assetId": "ivory",
+      "path": "atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.46875,
+        0.46875
+      ],
+      "uvOffset": [
+        0.015625,
+        0.515625
+      ],
+      "physicalTileM": [
+        0.6,
+        0.6
+      ],
+      "atlasRect": [
+        8,
+        8,
+        248,
+        248
+      ],
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "shell",
+        "slider",
+        "gangway",
+        "ceiling"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#panel",
+      "fallbackColor": "#98A5AD"
+    },
+    {
+      "materialId": "panel",
+      "assetId": "vent",
+      "path": "atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.46875,
+        0.46875
+      ],
+      "uvOffset": [
+        0.515625,
+        0.515625
+      ],
+      "physicalTileM": [
+        0.48,
+        0.32
+      ],
+      "atlasRect": [
+        264,
+        8,
+        504,
+        248
+      ],
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "ceiling",
+        "shell",
+        "canopy"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#panel",
+      "fallbackColor": "#98A5AD"
+    },
+    {
+      "materialId": "panel",
+      "assetId": "hatch",
+      "path": "atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.46875,
+        0.46875
+      ],
+      "uvOffset": [
+        0.015625,
+        0.015625
+      ],
+      "physicalTileM": [
+        0.48,
+        0.48
+      ],
+      "atlasRect": [
+        8,
+        264,
+        248,
+        504
+      ],
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "shell",
+        "ceiling",
+        "gangway"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#panel",
+      "fallbackColor": "#98A5AD"
+    },
+    {
+      "materialId": "panel",
+      "assetId": "body",
+      "path": "atlas/panel.png",
+      "sha256": "bf4eaf6626f36b1fe159e0abecd1e8d7c88c47c9e5bd25a85cb69e0d6ef55bca",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.46875,
+        0.46875
+      ],
+      "uvOffset": [
+        0.515625,
+        0.015625
+      ],
+      "physicalTileM": [
+        0.75,
+        2.05
+      ],
+      "atlasRect": [
+        264,
+        264,
+        504,
+        504
+      ],
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "slider",
+        "shell"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#panel",
+      "fallbackColor": "#98A5AD"
+    },
+    {
+      "materialId": "metal",
+      "assetId": "tube",
+      "path": "atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.4375,
+        0.4375
+      ],
+      "uvOffset": [
+        0.03125,
+        0.53125
+      ],
+      "physicalTileM": [
+        0.126,
+        2.32
+      ],
+      "atlasRect": [
+        8,
+        8,
+        120,
+        120
+      ],
+      "decodedBytesRGBA8": 262144,
+      "compatibleKitIds": [
+        "rail",
+        "grip",
+        "canopy",
+        "barrier"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#metal",
+      "fallbackColor": "#87959D"
+    },
+    {
+      "materialId": "metal",
+      "assetId": "seal",
+      "path": "atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.4375,
+        0.4375
+      ],
+      "uvOffset": [
+        0.53125,
+        0.53125
+      ],
+      "physicalTileM": [
+        0.04,
+        1.0
+      ],
+      "atlasRect": [
+        136,
+        8,
+        248,
+        120
+      ],
+      "decodedBytesRGBA8": 262144,
+      "compatibleKitIds": [
+        "gangway",
+        "window",
+        "slider",
+        "barrier"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#metal",
+      "fallbackColor": "#87959D"
+    },
+    {
+      "materialId": "metal",
+      "assetId": "sill_ribs",
+      "path": "atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.4375,
+        0.4375
+      ],
+      "uvOffset": [
+        0.03125,
+        0.03125
+      ],
+      "physicalTileM": [
+        1.5,
+        0.12
+      ],
+      "atlasRect": [
+        8,
+        136,
+        120,
+        248
+      ],
+      "decodedBytesRGBA8": 262144,
+      "compatibleKitIds": [
+        "sill",
+        "stairs"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#metal",
+      "fallbackColor": "#87959D"
+    },
+    {
+      "materialId": "metal",
+      "assetId": "post",
+      "path": "atlas/metal.png",
+      "sha256": "7fc663b0ab10ed1dd8b6d16c6721595e2c4ea3b63e9b3271579aacd9399bb989",
+      "dimensions": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        0.4375,
+        0.4375
+      ],
+      "uvOffset": [
+        0.53125,
+        0.03125
+      ],
+      "physicalTileM": [
+        0.42,
+        3.6
+      ],
+      "atlasRect": [
+        136,
+        136,
+        248,
+        248
+      ],
+      "decodedBytesRGBA8": 262144,
+      "compatibleKitIds": [
+        "canopy",
+        "rail",
+        "barrier",
+        "slider"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#metal",
+      "fallbackColor": "#87959D"
+    },
+    {
+      "materialId": "floor",
+      "assetId": "rubber",
+      "path": "textures/rubber.png",
+      "sha256": "438259861a59ac60f9fa0525a9f61ed13f8edb42e97df1042a9e8e7626bddbc3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "RR",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        1,
+        1
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 4194304,
+      "compatibleKitIds": [
+        "rubber"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#floor",
+      "fallbackColor": "#667D88"
+    },
+    {
+      "materialId": "concrete",
+      "assetId": "paving",
+      "path": "textures/paving.png",
+      "sha256": "4a85d0c35288bda794bae111dee48fcd7fd0358f1bd97619fea3277d1897425d",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "RR",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        1.2,
+        1.2
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "deck",
+        "stairs"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#concrete",
+      "fallbackColor": "#929697"
+    },
+    {
+      "materialId": "warning",
+      "assetId": "stud",
+      "path": "textures/stud.png",
+      "sha256": "80ee8bc21c2dce87e21a0333e35d89ca914d0082a1525499efc2653c88992bf8",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "RR",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        0.3,
+        0.3
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "tactile"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#warning",
+      "fallbackColor": "#E7AD28"
+    },
+    {
+      "materialId": "warning",
+      "assetId": "guide",
+      "path": "textures/guide.png",
+      "sha256": "fc178653e797667c5f4ab958b0bf932dae039bb97f1a0096cd498144b82cdede",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "RR",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        0.3,
+        0.3
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "tactile"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#warning",
+      "fallbackColor": "#E7AD28"
+    },
+    {
+      "materialId": "seat",
+      "assetId": "cushion",
+      "path": "textures/cushion.png",
+      "sha256": "69ce47f856da1fce872ff892dd60391fc72001bbe27904ed4f9ef90b5bec666a",
+      "dimensions": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        0.46,
+        0.44
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "bench"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#seat",
+      "fallbackColor": "#DC762B"
+    },
+    {
+      "materialId": "grip",
+      "assetId": "grip_ribs",
+      "path": "textures/grip_ribs.png",
+      "sha256": "f0406122fa4379eba0f3ca6a2b6252d1639d967a8995fcead1b06d4d6c1c4cc5",
+      "dimensions": [
+        128,
+        128
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CR",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        0.035,
+        0.1
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 65536,
+      "compatibleKitIds": [
+        "grip"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#grip",
+      "fallbackColor": "#E69F31"
+    },
+    {
+      "materialId": "light",
+      "assetId": "diffuser",
+      "path": "textures/diffuser.png",
+      "sha256": "bc98499f9e88d876380417ee79a386473410eb1737513b9c58c3e5cd602a792d",
+      "dimensions": [
+        256,
+        64
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        1.02,
+        0.22
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 65536,
+      "compatibleKitIds": [
+        "light"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#light",
+      "fallbackColor": "#EED39C"
+    },
+    {
+      "materialId": "sign",
+      "assetId": "blank",
+      "path": "textures/blank.png",
+      "sha256": "cc1e7f93b824d23ea95aab8b499a52b70eb043389a19f5b06721ce4a9fe04fbe",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "mask",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        1.9,
+        0.46
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 1048576,
+      "compatibleKitIds": [
+        "wayfinding",
+        "route"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#sign",
+      "fallbackColor": "#286957"
+    },
+    {
+      "materialId": "glass",
+      "assetId": "pane",
+      "path": "textures/pane.png",
+      "sha256": "300d92a69697cd8fdf1f4202ee61deeb2e94c8111e2cd48c0a5fd3c2107e8163",
+      "dimensions": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "opacity": 0.14,
+      "wrap": "CC",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        1.72,
+        0.86
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 262144,
+      "compatibleKitIds": [
+        "window",
+        "slider",
+        "barrier"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#glass",
+      "fallbackColor": "#809FA7"
+    },
+    {
+      "materialId": "fx",
+      "assetId": "spill_mask",
+      "path": "textures/spill_mask.png",
+      "sha256": "76348e67107a670af0769e70afffc1805c3e1296abb6a45ea3ac6bba6e6b2666",
+      "dimensions": [
+        256,
+        256
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "opacity": 0.1,
+      "wrap": "CC",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        1.5,
+        1.2
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 262144,
+      "compatibleKitIds": [
+        "spill"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#fx",
+      "fallbackColor": "#FFB96D"
+    },
+    {
+      "materialId": "city",
+      "assetId": "sukhumvit",
+      "path": "textures/sukhumvit.png",
+      "sha256": "c187b009ab459a59da730034d120fc3102b23e632f337f35c9e29d5f7027de3d",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "colorSpace": "sRGB",
+      "alphaMode": "opaque",
+      "opacity": 1,
+      "wrap": "CC",
+      "uvScale": [
+        1.0,
+        1.0
+      ],
+      "uvOffset": [
+        0.0,
+        0.0
+      ],
+      "physicalTileM": [
+        24,
+        12
+      ],
+      "atlasRect": null,
+      "decodedBytesRGBA8": 8388608,
+      "compatibleKitIds": [
+        "city"
+      ],
+      "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+      "provenance": "materials/build.py#city",
+      "fallbackColor": "#A58F9E"
+    }
+  ]
+}

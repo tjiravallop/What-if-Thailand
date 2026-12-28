@@ -56,8 +56,19 @@ def write_atomic(target_dir, name, text):
         raise
 
 
+def check_dispatch(doc):
+    mode = doc.get('mode')
+    if mode == 'onescene_hd2d' or 'source_scene' in doc or ('beats' in doc and 'totalFrames' in doc):
+        raise ValueError('OneScene manifest unsupported in Studio. Use a stage_25d shot.')
+    if mode is not None and mode not in ('stage_25d', '2d'):
+        raise ValueError(f'Unsupported Studio mode: {mode}')
+
+
 def load_episode(D):
+    if not (D / 'episode.json').exists() and (D / 'wit_shot_manifest.json').exists():
+        raise ValueError('OneScene wit_shot_manifest.json unsupported in Studio')
     ep = json.loads((D / 'episode.json').read_text(encoding='utf-8-sig'))
+    check_dispatch(ep)
     series = {}
     if isinstance(ep.get('series'), str):
         series = json.loads(local(D, ep['series']).read_text(encoding='utf-8-sig'))
@@ -74,6 +85,7 @@ def load_episode(D):
             merged = json.loads(json.dumps(templates[tpl_name]))
             merged.update(q)
             q = merged
+        check_dispatch(q)
         if diorama.enabled(q):
             q.pop("template", None)
         actors = []
@@ -331,6 +343,8 @@ def _render_worker(job):
                 page.add_script_tag(path=str(diorama.THREE))
                 for planner in diorama.PLANNERS:
                     page.add_script_tag(path=str(planner))
+                if diorama.bts(q):
+                    diorama.load_bts(page, q)
                 stage_path = diorama.SCRIPT
             for lib in lib_paths:
                 page.add_script_tag(path=lib)
