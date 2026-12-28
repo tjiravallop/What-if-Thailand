@@ -23,7 +23,7 @@ Top-level keys:
   - `lightningFrames`: `int[]`
 - `impacts`: `Array<{frame, duration?, strength?, rollDeg?, fovPunch?, freezeFrames?, flashStyle?: "white_black"|"flash_chroma"|"invert_punch"}>` — hitstop freeze-frame, decaying trauma shake, FOV punch, anime B&W/chromatic micro impact-frame.
 - `depthOfField`: `Array<{frame, focusDist?, focusTarget?, focusRange?, falloff?, maxBlurPx?, bokehBoost?}>` — true 3D hardware Depth-Buffer Vogel-disk Bokeh DoF (supersedes 2D `rackFocus` when present; `focusTarget` accepts `[x,y,z]` or `"actor:<id>"`).
-- `actors`: `Array<{id, type: "p9"|"cutout", pair?, height, zombie?, imageKey?, shadowRadius?, shadowOpacity?, speakCues?: [{f0, f1, intensity?, face?}], waypoints: [{frame, at: [x,y,z], yaw?, motion?, face?, visible?, lookAt?: "camera"|"actor:<id>"|[x,y,z], blink?, mouthOpen?}]}>`
+- `actors`: `Array<{id, type: "p9"|"cutout", pair?, height, zombie?, imageKey?, shadowRadius?, shadowOpacity?, autoBlink?: bool, speakCues?: [{f0, f1, intensity?, face?}], waypoints: [{frame, at: [x,y,z], yaw?, motion?, face?, visible?, lookAt?: "camera"|"actor:<id>"|[x,y,z], blink?, mouthOpen?}]}>` (`autoBlink` defaults to `false`; `speakCues` uses half-open `[f0, f1)` frame interval).
 - `beats`: `Array<{id, f0, f1, type?: "3d"|"2d_insert", cam?: "push"|"peek"|"handheld_pov"|"dolly_zoom"|"crane_drop", params?, insert?}>`
 - `rackFocus`: `Array<{frame, amount, blurPx, focalX, focalY, innerR, outerR}>` (2D radial fallback when `depthOfField` is omitted)
 - `subtitles`: `Array<{f0, f1, text, style?: {yFrac, fontFrac, maxWidthFrac, accentColor}}>`

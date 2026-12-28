@@ -373,10 +373,10 @@
       return {mouthOpen: clamp(wavEnv[f]), faceOverride: null}
     }
     for (const sc of (cfg?.speakCues || [])) {
-      if (f >= sc.f0 && f <= sc.f1) {
+      if (f >= sc.f0 && f < sc.f1) {
         const t = f / fps
         const env = 0.5 + 0.5 * Math.sin(t * 21.0 + Math.sin(t * 6.5) * 1.6) * (0.65 + 0.35 * Math.cos(t * 9.2))
-        const edge = Math.min(1, (f - sc.f0 + 1) / 3, (sc.f1 - f + 1) / 3)
+        const edge = Math.min(1, (f - sc.f0 + 1) / 3, (sc.f1 - f) / 3)
         return {
           mouthOpen: clamp(env * (sc.intensity ?? 0.85) * edge),
           faceOverride: sc.face || null,
@@ -388,6 +388,7 @@
 
   function evalAutoBlink(cfg, f, fps = 24, st = {}) {
     if (st.blink !== null && st.blink !== undefined) return Boolean(st.blink)
+    if (!cfg?.autoBlink) return false
     const idSeed = String(cfg?.id || 'actor').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0)
     const period = 74 + (idSeed % 29)
     const phase = (f + (idSeed * 7) % period) % period
