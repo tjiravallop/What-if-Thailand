@@ -22,6 +22,7 @@
 | รายการ | ตำแหน่งใน Repo | การใช้งาน |
 | :--- | :--- | :--- |
 | **Stage 2.5D (HD-2D)** | [docs/STAGE_25D_SPEC.md](docs/STAGE_25D_SPEC.md) · [creative/stage_motion_demo/](creative/stage_motion_demo/README.md) | Three.js + SwiftShader + world-space gait + 7 camera presets (`"mode": "stage_25d"`) |
+| **One-Scene HD-2D Engine & 3D Packs** | [wit-stage-onescene](.agents/skills/wit-stage-onescene/SKILL.md) · [scene_schema](.agents/skills/wit-stage-onescene/references/scene_schema.md) · `creative/stage_onescene_demo/` | ฉากเดี่ยว 360° จาก `scene.json` (`outdoor` / `indoor` / `transit\|bts`), 3 แพ็ก 3D (`pack_bkk_street`, `pack_indoor_room`, `pack_thai_mart`), เทกซ์เจอร์ซอย/BTS อโศก (`soi_demo/textures/`), ฟิสิกส์ฝน/ผ้า/กระจก, `2d_insert`, 7-Gate QA |
 | **Rig P9 & คลังตัวละคร F3** | [creative/pose_rig/](creative/pose_rig/README.md) · [creative/phase_05/cast_f3/](creative/phase_05/cast_f3/README.md) | P9 เชื่อมครบ 50 ชุด × 90 หัว × 9 สีหน้า + ซอมบี้ `Z01–Z30` |
 | **คลังฉาก T14–T48 & Props 166 ชิ้น** | [HANDOFF_INDEX.json](creative/environments/handoff/HANDOFF_INDEX.json) · [props manifest](creative/environments/handoff/props_library/manifest.json) | 35 ฉาก TRUE F3 + 166 พร็อพพื้นใส (เช็กของเดิมก่อนเจนใหม่เสมอ) |
 | **ฉาก 2.5D Corridor (H01 Audit)** | [creative/environments/stage_25d_art/](creative/environments/stage_25d_art/README.md) | สเปกและการจัดฉากทางเดิน 2.5D + ข้อจำกัดช็อตใกล้ |

@@ -12,6 +12,7 @@
 ## สกิล Active (`.agents/skills/` — ดูรายละเอียดใน [README](.agents/skills/README.md))
 เปิดเฉพาะสกิลที่ตรงงาน และอ่าน `references/*.md` เฉพาะหัวข้อที่ต้องใช้ในเทิร์นนั้น:
 - [`wit-production`](.agents/skills/wit-production/SKILL.md) — ผลิตคลิป F3 2.5D (`Stage 2.5D`, `P9`, `Studio`, `Gemini TTS`, `QC`, `check_delivery`)
+- [`wit-stage-onescene`](.agents/skills/wit-stage-onescene/SKILL.md) — สร้างฉากเดี่ยว 2.5D HD-2D 360° จาก `scene.json` (Three.js 3D props/packs, ฟิสิกส์ฝน/ผ้า/กระจก, `2d_insert`, 7-Gate QA และต่อเข้า `wit-production`)
 - [`wit-reel-direction`](.agents/skills/wit-reel-direction/SKILL.md) — กำกับบท ภาพ กล้อง การแสดง เสียง และตารางซิงก์ 2.5D
 - [`ffmpeg-skill`](.agents/skills/ffmpeg-skill/SKILL.md) — ตรวจมาสเตอร์หลังประกอบ ซับ ความดัง และส่งออก (`production/post_qc.py` ใช้พาธนี้)
 - [`wit-handoff`](.agents/skills/wit-handoff/SKILL.md) — รับ-ส่งงานข้าม AI, เช็กสาขา, ซิงก์ Drive และคุม Usage

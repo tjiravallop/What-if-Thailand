@@ -2,11 +2,12 @@
 
 เลือกเปิดเฉพาะสกิลที่ตรงงาน และเปิดเฉพาะไฟล์ `references/*.md` ที่ต้องใช้ในเทิร์นนั้นเพื่อประหยัด Usage — ยึดคำสั่งล่าสุดของเจ้าของ, [PROJECT_STATUS.md](../../PROJECT_STATUS.md) และ [ASSET_INDEX.md](../../ASSET_INDEX.md) เป็นหลัก
 
-## สกิล Active (4 ตัวใน `.agents/skills/`)
+## สกิล Active (5 ตัวใน `.agents/skills/`)
 
 | งาน | สกิล |
 | --- | --- |
 | ผลิตคลิป F3 2.5D (`Stage 2.5D`, `P9`, `Studio`, `Gemini TTS`, `QC`, `check_delivery`) | [wit-production](wit-production/SKILL.md) · [วิธีอัปเดต](wit-production/README.md) |
+| สร้างฉากเดี่ยว 2.5D HD-2D 360° จาก `scene.json` (3D packs, ฟิสิกส์ FX, `2d_insert`, 7-Gate QA, export ต่อเข้า `wit-production`) | [wit-stage-onescene](wit-stage-onescene/SKILL.md) |
 | กำกับบท ภาพ กล้อง การแสดง เสียง และตารางซิงก์ 2.5D | [wit-reel-direction](wit-reel-direction/SKILL.md) |
 | ตรวจมาสเตอร์หลังประกอบ ซับ ความดัง และส่งออก (`production/post_qc.py` อ้างพาธนี้) | [ffmpeg-skill](ffmpeg-skill/SKILL.md) |
 | รับ-ส่งงานข้าม AI (Antigravity ↔ Codex), เช็กสาขา, ซิงก์ Drive และคุม Usage | [wit-handoff](wit-handoff/SKILL.md) |
