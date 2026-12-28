@@ -1,0 +1,93 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "inputs": {
+    "R03_SC01_SH02.wav": "c265c83150b37e45357b49a8fc5e7e09f2ea47233d49abbbc4c31d998fa3ba9d",
+    "Signature-R03.wav": "abd8317f44c258a4b8101fe50711b761c5fa824a5a7cfe4ae2c9bc6e7194030c",
+    "foley_synth.py": "a3ff351ed5f55ecf194fd21cd1deada6bc034a90e7c6bf260acee9f29377a3b2",
+    "sound.py": "b7a29e348a9a51ad53ca9007f5f0bca853012b51ac5f14fcc402f2310ac57596"
+  },
+  "balanced": false,
+  "dry_sha256": "7a14388fead52cb5cb75eb43fa583700532eca06e67b362f7f28437bea97a716",
+  "duck_dB": -8.0,
+  "onsets": {
+    "footsteps_run": [
+      24000,
+      24000
+    ],
+    "paper_flutter": [
+      148000,
+      148001
+    ],
+    "ice_clink": [
+      196000,
+      196001
+    ],
+    "glass_crack": [
+      260000,
+      260000
+    ],
+    "whoosh": [
+      314000,
+      314001
+    ]
+  },
+  "repeat_call_multiplier": 2.39811,
+  "studio_duck_estimate_db": {
+    "speech_1.2_1.8": -6.91,
+    "pause_2.20_2.40": -0.22
+  },
+  "one": {
+    "wav": {
+      "LUFS": -16.34,
+      "dBTP": -1.28,
+      "passed": false
+    },
+    "aac": {
+      "LUFS": -16.44,
+      "dBTP": -1.21,
+      "passed": false
+    },
+    "wav_samples": 384000,
+    "aac_decoded_samples": 384000,
+    "voice_lag_samples": 0,
+    "aac_lag_vs_pcm": 0,
+    "sha256": "14448388ede3277316020c0ce6d0721090263df1224df3898ab813d879b0f6ae",
+    "mp4": {
+      "LUFS": -16.44,
+      "dBTP": -1.21,
+      "passed": false
+    }
+  },
+  "studio": {
+    "wav": {
+      "LUFS": -16.47,
+      "dBTP": -1.49,
+      "passed": false
+    },
+    "aac": {
+      "LUFS": -16.58,
+      "dBTP": -1.3,
+      "passed": false
+    },
+    "wav_samples": 384000,
+    "aac_decoded_samples": 384000,
+    "voice_lag_samples": 0,
+    "aac_lag_vs_pcm": 0,
+    "sha256": "0f27bb2661ea716824f630577b1a11fa813cffca47f3562135c2a9b9da318e32",
+    "mp4": {
+      "LUFS": -16.58,
+      "dBTP": -1.3,
+      "passed": false
+    },
+    "aac224": {
+      "LUFS": -16.56,
+      "dBTP": -1.24,
+      "passed": false
+    }
+  },
+  "nonzero_types": 14,
+  "same_picture_frames": 192
+}
