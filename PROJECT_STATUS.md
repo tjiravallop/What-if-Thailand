@@ -23,6 +23,7 @@
 ## 3. เอนจิน สกิล Rig และคลัง Asset (สถานะใช้งาน)
 
 - **Stage 2.5D (HD-2D):** ผ่าน Benchmark CPU VM แล้ว (`docs/STAGE_25D_SPEC.md`) พร้อมใช้ opt-in `"mode": "stage_25d"` + `rig: "p9"`
+- **คลังเรฟ** [REF_003](docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md) เพิ่มวิธีเทียบภาพตามเวลาและทดสอบ A/B ต่อจาก REF_002 ข้อเสนอรอทดลอง ยังไม่ได้ตรวจเสียงต้นทาง
 - **สกิล `wit-reel-direction`:** รวมแนวทาง 9 สกิลเดิมพร้อมโปรไฟล์ WIT 2.5D (`AUDIT.md` ผ่านแล้ว) · รอเจ้าของรีวิวและทดสอบบน renderer ล่าสุด
 - **Rig P9 & Casting:** `eatDrink` รอบใหม่ + Master Rig 96 ท่า × 8 มุม รอรีวิว · Gemini TTS Casting 01–02 (ผ่านชายสูงวัย 3, หญิงสูงวัย 3, เด็กชาย 2) เหลือเลือกคิว 09–12 และเด็กหญิงยังว่าง
 - **F3 Asset Factory & Render Node:** คัด FAR 15 ภาพรอ PNG ต้นฉบับ+SHA-256 · Render Node (`wit/p8/node-safety`, ดู [docs/RENDER_NODE.md](docs/RENDER_NODE.md)) เหลือ benchmark `P8_NODE_BENCH_10S_R01`

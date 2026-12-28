@@ -27,7 +27,8 @@
 | **ฉาก 2.5D Corridor (H01 Audit)** | [creative/environments/stage_25d_art/](creative/environments/stage_25d_art/README.md) | สเปกและการจัดฉากทางเดิน 2.5D + ข้อจำกัดช็อตใกล้ |
 | **P2-I ซ้อมตัดต่อ 12 วิ** | [ชุดทดสอบและแหล่งไฟล์](.agents/skills/wit-production/references/run.md#p2-i) | EP002 R03 SH19–21 เปลี่ยนเสียงพยาบาลด้วยไฟล์เดิม เก็บสื่อแยกจาก Git |
 | **แผนที่สาขาและ P2 CI** | [docs/P2_NEXT.md](docs/P2_NEXT.md) · [tools/ci/README.md](tools/ci/README.md) | คิว P2-I และคำสั่งรัน CI (`tools/ci/run_ci.py`) |
-| **เกณฑ์คู่แข่ง 2D/2.5D ล้านวิว (FB & YT)** | [REF_002 Benchmark](docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md) · [คลังเรฟ](docs/references/README.md) | วิเคราะห์เต็มคลิป 11 FB Reels + 10 YT 1M+ (โครงบีต 2 นาที, HUD, Prop Insert, Safe Area ซับ, สูตรปก) สำหรับ EP001 2.5D |
+| **เกณฑ์คู่แข่ง 2D/2.5D ล้านวิว (FB & YT)** | [REF_002 Benchmark](docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md) · [คลังเรฟ](docs/references/README.md) | 11 FB Reels + 10 YT รวมคลิปยาวและรายการที่ตรวจเฉพาะปก/ยอด (โครงบีต 2 นาที, HUD, Prop Insert, Safe Area ซับ, สูตรปก) สำหรับ EP001 2.5D |
+| **เทคนิคกำกับจากคลิปต้นทาง** | [REF_003](docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md) · [คลังเรฟ](docs/references/README.md) | ฮุก ระยะภาพ การแสดง พร็อพเฉลย จังหวะคัต ซับ และวิธีทดสอบ พร้อมเวลาอ้างอิงและข้อจำกัดด้านเสียง |
 
 ---
 
