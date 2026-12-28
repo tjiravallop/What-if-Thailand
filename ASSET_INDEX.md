@@ -21,6 +21,7 @@
 ### ตัวละคร ฉาก และเอนจิน 2.5D (Visual & Engine Bank)
 | รายการ | ตำแหน่งใน Repo | การใช้งาน |
 | :--- | :--- | :--- |
+| **P3-D.1 · Unified HD-2D Audit** | [Matrix](docs/p3_unified/COMPATIBILITY_MATRIX.md) · [ภาพทดลอง](docs/p3_unified/TECHNICAL_SPIKE_REPORT.md) | ตรวจภายในเท่านั้น รอ 00 เลือก Architecture |
 | **P3-D · BTS Visual Integration** | [เดโมและภาพเทียบ](creative/bts_visual_demo/README.md) · [Material Bindings](creative/bts_visual_demo/BINDINGS.md) | P3-C.1 บน Stage จริง ใช้ภายใน รอ 00 ตรวจภาพและสิทธิ์ |
 | **BTS 2.5D P3-B · ผ่าน Architecture Review** | [Demo + Material Contract](creative/bts_25d_demo/README.md) · [P3-A Material Library](creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json) | ภายในรถ ประตู และชานชาลา 1 หน่วย = 1 ม. เก็บสีทดลองเป็นภาพก่อนติดตั้ง P3-C |
 | **Stage 2.5D (HD-2D)** | [docs/STAGE_25D_SPEC.md](docs/STAGE_25D_SPEC.md) · [creative/stage_motion_demo/](creative/stage_motion_demo/README.md) | Three.js + SwiftShader + world-space gait + 7 camera presets (`"mode": "stage_25d"`) |

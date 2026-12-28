@@ -4,6 +4,11 @@
 
 ---
 
+## P3-D.1 · Unified HD-2D · รอ 00 ตัดสิน Architecture
+
+- **03 มูฟ** · `wit/p3/unified-engine-audit` จาก P3-D `9f7ba8a` ตรวจ main `864b246` และ work `9fd0698` · [Audit และข้อเสนอ A](docs/p3_unified/ENGINE_AUDIT.md) · [ภาพทดลอง 3 เฟรม](docs/p3_unified/TECHNICAL_SPIKE_REPORT.md)
+- P9 และวัสดุ BTS โหลดได้ในต้นแบบ แต่ Gate 1–2 ยังไม่ผ่าน Studio ยังไม่รับ OneScene manifest โดยตรง หยุดก่อน Production Integration
+
 ## P3-D · BTS Visual Integration · รอ 00 ตรวจภาพ
 
 - **03 มูฟ** · `wit/p3/bts-integration` · work `9fd0698` + P3-B `62a9b64` + P3-C `4f0c74b` · [เดโม 4 ช็อต](creative/bts_visual_demo/README.md) · [ภาพเทียบ 8 คู่](creative/bts_visual_demo/before_after.jpg) · [ผลตรวจ](creative/bts_visual_demo/REPORT.md)
