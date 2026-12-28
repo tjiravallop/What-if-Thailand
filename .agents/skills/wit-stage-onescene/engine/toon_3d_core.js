@@ -332,7 +332,7 @@
     }
     let a = sorted[0], b = sorted[1]
     for (let i = 0; i < sorted.length - 1; i++) {
-      if (f >= sorted[i].frame && f <= sorted[i + 1].frame) {
+      if (f >= sorted[i].frame && f < sorted[i + 1].frame) {
         a = sorted[i]; b = sorted[i + 1]; break
       }
     }
@@ -391,8 +391,10 @@
       stand.renderOrder = 3
       stand.userData.role = 'character_standee'
       world.add(stand)
-      const sh = new T.Mesh(new T.CircleGeometry(0.32, 20), new T.MeshBasicMaterial({
-        color: '#040a12', transparent: true, opacity: 0.42, depthWrite: false,
+      const shR = cfg.shadowRadius ?? 0.24
+      const shOp = cfg.shadowOpacity ?? 0.30
+      const sh = new T.Mesh(new T.CircleGeometry(shR, 20), new T.MeshBasicMaterial({
+        color: '#040a12', transparent: true, opacity: shOp, depthWrite: false,
       }))
       sh.rotation.x = -Math.PI / 2
       sh.userData.role = 'contact_ao'
@@ -400,7 +402,7 @@
       return {
         name, mesh: stand, mat,
         update(f, eye, st) {
-          stand.visible = st.visible; sh.visible = st.visible
+          stand.visible = st.visible; sh.visible = st.visible && shOp > 0.01
           if (!st.visible) return
           const dx = eye[0] - st.at[0], dz = eye[2] - st.at[2]
           stand.position.set(st.at[0], st.at[1] + heightM * 0.5, st.at[2])
@@ -433,8 +435,10 @@
     stand.userData.role = 'character_standee'
     world.add(stand)
 
-    const sh = new T.Mesh(new T.CircleGeometry(0.34, 24), new T.MeshBasicMaterial({
-      color: '#040a12', transparent: true, opacity: 0.45, depthWrite: false,
+    const shR = cfg.shadowRadius ?? 0.24
+    const shOp = cfg.shadowOpacity ?? 0.30
+    const sh = new T.Mesh(new T.CircleGeometry(shR, 24), new T.MeshBasicMaterial({
+      color: '#040a12', transparent: true, opacity: shOp, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     }))
     sh.rotation.x = -Math.PI / 2
@@ -559,10 +563,14 @@
       }
     })
 
+    const isTransit = mode === 'transit' || mode === 'bts'
     const enclosurePassed = mode === 'indoor'
       ? (indoorWalls >= 4 && hasCeiling && hasFloor && hasExteriorView)
-      : (hasSkydome360 && skylineCount >= 16 && rooftopCount >= 4)
+      : isTransit
+        ? (hasFloor && (hasExteriorView || indoorWalls >= 2 || hasCeiling))
+        : (hasSkydome360 && skylineCount >= 16 && rooftopCount >= 4)
 
+    const min3DProps = isTransit ? 4 : 8
     const facadePassed = facadeRows.every(
       (r) => r.facadeAligned && r.pilasterCount >= 2 && r.daytimeOpaqueWindowBoxes === 0
     )
@@ -575,7 +583,7 @@
       },
       propAudit: {
         solid3DPropCount, characterStandeeCount, illegalFlatProps, standeesMissingDepthWrite,
-        passed: illegalFlatProps.length === 0 && standeesMissingDepthWrite.length === 0 && solid3DPropCount >= 8,
+        passed: illegalFlatProps.length === 0 && standeesMissingDepthWrite.length === 0 && solid3DPropCount >= min3DProps,
       },
       rainSplashAudit: {
         hasRain, rainHasGroundSplashes,
