@@ -1,6 +1,12 @@
-# What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 27 ธ.ค. 2026)
+# What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 28 ธ.ค. 2026)
 
 > **ทิศทางล่าสุดจากเจ้าของ:** ระบบผลิตหลักคือ **Stage 2.5D (HD-2D, Three.js + SwiftShader) + P9 + Studio + Gemini TTS + QC/Delivery** · **EP001 จะรีบูตใหม่ทั้งหมดบนระบบ 2.5D** (งาน EP001 2D ยุคเก่า V1/V2/v1.4 และประวัติก่อน 2.5D ปิดเข้า Archive ที่ [`docs/archive/PROJECT_STATUS_PRE_25D.md`](docs/archive/PROJECT_STATUS_PRE_25D.md) — ไม่ต้องเปิดอ่านเป็นค่าเริ่มต้น) · **เสียงและ Asset ที่ใช้ซ้ำได้** (Signature B, Charon TTS, Casting, P9, `T14–T48`) รวมไว้ใน [ASSET_INDEX.md](ASSET_INDEX.md) · โฟลเดอร์ Drive หลัก: [`What if : Thailand`](https://drive.google.com/drive/folders/1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD) (`1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD`)
+
+---
+
+## ส่งต่อ EP001 · 28 ธ.ค. 2026
+
+[EP001 · บทกำกับ OneScene V3 หกโมงเย็นที่อโศก](episodes/EP001/onescene_v1/EP001_DIRECTION_V3.md) บนฐาน V2 ของ `wit/ep001/onescene-outline@e1db502` · ตรวจครบ 22 บีต 49 ช็อต 3,240 เฟรม ค้างตรวจเส้นทาง G03 เสียง และโมชั่นจริง ยังไม่เริ่มผลิต V3
 
 ---
 
