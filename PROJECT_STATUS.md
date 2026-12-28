@@ -5,6 +5,7 @@
 ---
 
 ## P3-D · BTS Visual Integration · รอ 00 ตรวจภาพ
+- **02 P3-D.2 รอ 00 ตรวจ** [เทียบ OneScene และ BTS](docs/p3_unified/art/HD2D_VISUAL_AUDIT.md) · 239 ไฟล์ + 19 ID ยังไม่ย้าย engine
 
 - **03 มูฟ** · `wit/p3/bts-integration` · work `9fd0698` + P3-B `62a9b64` + P3-C `4f0c74b` · [เดโม 4 ช็อต](creative/bts_visual_demo/README.md) · [ภาพเทียบ 8 คู่](creative/bts_visual_demo/before_after.jpg) · [ผลตรวจ](creative/bts_visual_demo/REPORT.md)
 - ใช้ภายในเท่านั้น วัสดุ P3-C.1 รอตรวจสิทธิ์ ยังไม่เปิด P3-E ไม่แก้ตอนจริง

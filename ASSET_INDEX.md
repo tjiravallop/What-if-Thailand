@@ -72,3 +72,5 @@
 gdrive readonly ls 1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD --max 50
 gdrive readonly download <FILE_ID> --out /tmp/<filename>
 ```
+
+- [P3-D.2 ทะเบียนความเข้ากันได้ OneScene](docs/p3_unified/art/ASSET_COMPATIBILITY.json) · ข้อเสนอ 02 รอตรวจ
