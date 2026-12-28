@@ -1,0 +1,184 @@
+{
+  "id": "tea_room",
+  "title": "ห้องชาไทยตึกแถวคืนฝนตก",
+  "enclosure": "indoor",
+  "nightMode": true,
+  "totalFrames": 360,
+  "fps": 24,
+  "textures": {
+    "shophouse_left": "creative/stage_onescene_demo/textures/bangkok_street.png",
+    "shophouse_right": "creative/stage_onescene_demo/soi_demo/textures/shophouse_right.png",
+    "wet_asphalt": "creative/stage_onescene_demo/soi_demo/textures/wet_asphalt.png",
+    "bts_sign_asok": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png"
+  },
+  "glbProps": [
+    {
+      "id": "thai_kettle",
+      "path": "assets/thai_kettle.glb",
+      "role": "tea_kettle",
+      "heightM": 0.26,
+      "position": [-0.05, 1.13, -0.65],
+      "color": "#c8d0d6",
+      "anchors": {
+        "spoutTip": [-0.163, 0.169, 0.0]
+      }
+    }
+  ],
+  "fx": {
+    "rain": {
+      "count": 460,
+      "splashCount": 240,
+      "groundY": 0.015,
+      "bounds": [-3.8, 3.8, 0.0, 9.0, -18.5, -3.4]
+    },
+    "pendulumLamp": {
+      "pivot": [-0.25, 3.55, -0.85],
+      "ampDeg": 22,
+      "freqHz": 0.68
+    },
+    "glassFracture": {
+      "center": [0.0, 1.88, -2.96],
+      "crackFrame": 224
+    },
+    "sparks": {
+      "origin": [-2.42, 1.92, -1.35],
+      "burstFrames": [88, 94, 124, 286, 318]
+    },
+    "liquidPour": {
+      "spoutPos": [-0.22, 1.30, -0.65],
+      "glassCenter": [-0.35, 0.93, -0.65],
+      "startFrame": 6,
+      "endFrame": 66,
+      "dropFrame": 246
+    },
+    "lightningFrames": [182, 305]
+  },
+  "actors": [
+    {
+      "id": "zombie_outside",
+      "type": "p9",
+      "pair": "05/Z05",
+      "zombie": true,
+      "height": 1.82,
+      "waypoints": [
+        {"frame": 0, "at": [0.15, 0.0, -9.2], "yaw": 0, "motion": "stagger", "visible": true},
+        {"frame": 149, "at": [0.15, 0.0, -7.8], "yaw": 0, "motion": "stagger"},
+        {"frame": 218, "at": [0.04, 0.0, -4.6], "yaw": 0, "motion": "stagger"},
+        {"frame": 224, "at": [0.02, 0.0, -3.35], "yaw": 0, "motion": "lunge", "u0": 0.0, "u1": 1.0},
+        {"frame": 265, "at": [0.02, 0.0, -3.35], "yaw": 0, "motion": "lunge", "u0": 1.0, "u1": 1.0},
+        {"frame": 359, "at": [0.02, 0.0, -3.35], "yaw": 0, "motion": "stagger"}
+      ]
+    },
+    {
+      "id": "survivor_runner",
+      "type": "p9",
+      "pair": "01/01A",
+      "zombie": false,
+      "height": 1.72,
+      "waypoints": [
+        {"frame": 0, "at": [-0.65, 0.0, 0.15], "yaw": 180, "motion": "idle", "visible": false},
+        {"frame": 263, "at": [-0.65, 0.0, 0.15], "yaw": 180, "motion": "idle", "visible": false},
+        {"frame": 264, "at": [-0.62, 0.0, 0.25], "yaw": 12, "motion": "run", "face": "fear", "visible": true},
+        {"frame": 318, "at": [-0.18, 0.0, 1.95], "yaw": 10, "motion": "run", "face": "fear"},
+        {"frame": 359, "at": [0.10, 0.0, 3.30], "yaw": 8, "motion": "run", "face": "fear"}
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1", "f0": 0, "f1": 74, "cam": "push",
+      "params": {
+        "eye0": [-0.36, 1.24, 0.28], "eye1": [-0.26, 1.28, 0.34],
+        "tgt0": [-0.26, 1.12, -0.65], "tgt1": [-0.22, 1.24, -0.95],
+        "fov0": 38, "fov1": 39
+      }
+    },
+    {
+      "id": "b2", "f0": 75, "f1": 149, "cam": "peek",
+      "params": {
+        "eye0": [0.68, 1.56, 0.88], "eye1": [0.46, 1.56, 0.02],
+        "tgt0": [-1.25, 2.02, -1.35], "tgt1": [-1.52, 1.98, -1.35],
+        "fov0": 58, "fov1": 52, "rollDeg": -1.5
+      }
+    },
+    {
+      "id": "b3", "f0": 150, "f1": 219, "cam": "push",
+      "params": {
+        "eye0": [0.04, 2.08, -1.42], "eye1": [0.02, 2.02, -1.82],
+        "tgt0": [0.0, 1.32, -9.2], "tgt1": [0.0, 1.28, -9.0],
+        "fov0": 48, "fov1": 46
+      }
+    },
+    {
+      "id": "b4", "f0": 220, "f1": 245, "cam": "push",
+      "params": {
+        "eye0": [0.10, 1.84, -1.35], "eye1": [0.04, 1.82, -1.55],
+        "tgt0": [0.0, 1.78, -3.25], "tgt1": [0.0, 1.78, -3.25],
+        "fov0": 44, "fov1": 41
+      }
+    },
+    {
+      "id": "b4b", "f0": 246, "f1": 263, "cam": "push",
+      "params": {
+        "eye0": [-0.56, 1.20, 0.28], "eye1": [-0.64, 1.14, 0.36],
+        "tgt0": [-0.38, 1.08, -0.65], "tgt1": [-0.40, 1.02, -0.56],
+        "fov0": 46, "fov1": 44, "roll0": -2, "roll1": -6
+      }
+    },
+    {
+      "id": "b5", "f0": 264, "f1": 359, "cam": "handheld_pov",
+      "params": {
+        "eye0": [-0.95, 1.56, -0.75], "eye1": [-0.45, 1.52, 0.95],
+        "tgt0": [-0.15, 1.22, 2.85], "tgt1": [0.08, 1.28, 3.80],
+        "fov0": 50, "fov1": 48, "intensity": 1.15, "dutchDeg": -3.5
+      }
+    }
+  ],
+  "rackFocus": [
+    {"frame": 0,   "amount": 0.48, "blurPx": 3.4, "focalX": 0.50, "focalY": 0.58, "innerR": 0.19, "outerR": 0.48},
+    {"frame": 42,  "amount": 0.44, "blurPx": 3.2, "focalX": 0.50, "focalY": 0.56, "innerR": 0.20, "outerR": 0.50},
+    {"frame": 74,  "amount": 0.36, "blurPx": 2.6, "focalX": 0.48, "focalY": 0.36, "innerR": 0.22, "outerR": 0.52},
+    {"frame": 149, "amount": 0.26, "blurPx": 2.2, "focalX": 0.46, "focalY": 0.44, "innerR": 0.26, "outerR": 0.58},
+    {"frame": 219, "amount": 0.16, "blurPx": 1.8, "focalX": 0.50, "focalY": 0.48, "innerR": 0.30, "outerR": 0.62},
+    {"frame": 359, "amount": 0.24, "blurPx": 2.2, "focalX": 0.50, "focalY": 0.50, "innerR": 0.24, "outerR": 0.56}
+  ],
+  "subtitles": [
+    {"f0": 10, "f1": 68,  "text": "ฝนถล่มซอยอโศก... แค่ชงชาไทยแก้หนาว", "style": {"yFrac": 0.74}},
+    {"f0": 222, "f1": 245, "text": "เฮ้ย! ข้างนอกมันไม่ใช่คนแล้ว!", "style": {"yFrac": 0.745, "accentColor": "#ffe680"}},
+    {"f0": 282, "f1": 348, "text": "ประตูหลัง! วิ่งเร็ว!", "style": {"yFrac": 0.75, "accentColor": "#ffdf78"}}
+  ],
+  "keyframes": [
+    {"f": 30,  "label": "f030 | GLB Kettle Tea Pour"},
+    {"f": 68,  "label": "f068 | Rack Focus Shift"},
+    {"f": 126, "label": "f126 | Peek Cam + Lamp + Sparks"},
+    {"f": 186, "label": "f186 | Rain Splashes + Aligned Bldgs"},
+    {"f": 232, "label": "f232 | Cracking Glass + Shards"},
+    {"f": 254, "label": "f254 | Real 3D Glass Tip & Splash"},
+    {"f": 292, "label": "f292 | Handheld POV Run"},
+    {"f": 334, "label": "f334 | Sprint to EXIT Door"}
+  ],
+  "audio": {
+    "seed": 88,
+    "duckDb": -8.0,
+    "cues": [
+      {"type": "rain", "f0": 0, "f1": 360, "amp": 0.19},
+      {"type": "tea_pour", "f0": 6, "f1": 66, "pan": -0.1, "amp": 0.28},
+      {"type": "ice_clink", "frame": 16, "pan": -0.15, "amp": 0.24},
+      {"type": "ice_clink", "frame": 38, "pan": 0.08, "amp": 0.22},
+      {"type": "ice_clink", "frame": 58, "pan": -0.05, "amp": 0.20},
+      {"type": "lamp_creak", "frame": 82, "amp": 0.14},
+      {"type": "electric_zap", "frame": 88, "pan": -0.45, "amp": 0.34},
+      {"type": "lamp_creak", "frame": 120, "amp": 0.14},
+      {"type": "electric_zap", "frame": 124, "pan": -0.45, "amp": 0.34},
+      {"type": "thunder", "frame": 182, "dur_s": 2.1, "amp": 0.36},
+      {"type": "zombie_growl", "frame": 205, "dur_s": 1.15, "amp": 0.34},
+      {"type": "glass_crack", "frame": 224, "amp": 0.48},
+      {"type": "whoosh", "f0": 244, "dur_frames": 8, "pan0": -0.6, "pan1": 0.6, "amp": 0.32},
+      {"type": "footsteps_run", "f0": 270, "f1": 356, "step_frames": 7, "amp": 0.30},
+      {"type": "electric_zap", "frame": 286, "pan": -0.35, "amp": 0.30},
+      {"type": "thunder", "frame": 305, "dur_s": 2.2, "amp": 0.38},
+      {"type": "electric_zap", "frame": 318, "pan": -0.35, "amp": 0.32}
+    ]
+  },
+  "tts": {"enabled": false}
+}

@@ -4,6 +4,10 @@
 
 ---
 
+## P3-E.1 · 03 มูฟ · รอ 00 ตรวจภาพ
+
+- `wit/p3/unified-visual` จาก P3-D `9f7ba8a` · [ภาพและผล Dev](creative/bts_unified_demo/README.md) · opt-in 4 ช็อต 312f ตรวจภาพตัวอย่างและกระจกสองฝั่ง · ส่ง 06 ตรวจ f231–248 · ภายในเท่านั้น รอสิทธิ์ P3-C.1
+
 ## P3-D · BTS Visual Integration · รอ 00 ตรวจภาพ
 
 - **03 มูฟ** · `wit/p3/bts-integration` · work `9fd0698` + P3-B `62a9b64` + P3-C `4f0c74b` · [เดโม 4 ช็อต](creative/bts_visual_demo/README.md) · [ภาพเทียบ 8 คู่](creative/bts_visual_demo/before_after.jpg) · [ผลตรวจ](creative/bts_visual_demo/REPORT.md)

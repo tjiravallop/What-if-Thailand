@@ -91,6 +91,12 @@ def art_bundle(q, pixels=False):
 
 
 def load_bts(page, q=None):
+    if q and 'visual' in q['stage']:
+        from bts_visual import bundle
+        payload = bundle(q['stage']['visual'], pixels=True)
+        if 'source' in payload:
+            page.add_script_tag(content=payload['source'])
+            page.evaluate('data => {window.kettleData = data}', payload['data'])
     for lib in BTS_LIBS:
         page.add_script_tag(path=str(lib))
     page.evaluate('library => {window.btsLibrary = library}', json.loads(BTS_LIBRARY.read_text()))
@@ -102,6 +108,9 @@ def load_bts(page, q=None):
 def visual(q):
     key = dict(mode=q['mode'], stage=q['stage'], runtime=runtime_key())
     if bts(q):
+        if 'visual' in q['stage']:
+            from bts_visual import bundle
+            key['visual'] = bundle(q['stage']['visual'])
         key['bts'] = [hashlib.sha256(p.read_bytes()).hexdigest() for p in (*BTS_LIBS, BTS_LIBRARY)]
         if 'materials' in q['stage']:
             key['maps'] = [hashlib.sha256(BTS_MAPS.read_bytes()).hexdigest(), art_bundle(q)]

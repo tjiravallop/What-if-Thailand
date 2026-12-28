@@ -304,7 +304,9 @@ globalThis.buildBtsStage=({T,world,material,stage,library,art})=>{
   }
   // Dusk bands behind the skyline and viaduct girders at middle depth.
   for(const side of [-1,1]) {
-    box('city',1,side*17,8,0,.1,8,64)
+    // The reverse platform camera sees beyond y=12. Retain the lower edge at 4 m.
+    const top=stage.visual?.extendSky && side<0 ? 14 : 12
+    box('city',1,side*17,(top+4)/2,0,.1,top-4,64)
     box('light',1,side*16.9,3.68,0,.1,.035,64)
     box('city',2,side*8,.36,0,.4,.22,40)
     box('city',1,side*8,.51,0,.45,.08,40)
@@ -320,8 +322,31 @@ globalThis.buildBtsStage=({T,world,material,stage,library,art})=>{
   world.add(new T.LineSegments(lines,material({color:library.ink},true)))
   world.background=new T.Color(library.materials.city.stops[0])
   const spill=art?.finish()
+  // Unlit Stage uses an additive floor patch. Keep the original threshold map.
+  let light
+  if(stage.visual?.doorLight) {
+    const geo=new T.PlaneGeometry(1.36,1.7)
+    const colors=[]
+    const pos=geo.attributes.position
+    for(let i=0;i<pos.count;i++) {
+      const k=pos.getX(i)>0?1:0
+      colors.push(k,k*.79,k*.51)
+    }
+    geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+    light=new T.Mesh(geo,material({vertexColors:true,transparent:true,
+      blending:T.AdditiveBlending,depthWrite:false,fog:false}))
+    light.rotation.x=-Math.PI/2
+    light.position.set(.72,.007,0)
+    world.add(light)
+  }
   return f=>{
-    spill?.(Math.min(...panels(stage.doors,f).map(d=>d.open)))
+    const open=Math.min(...panels(stage.doors,f).map(d=>d.open))
+    spill?.(open)
+    if(light) {
+      light.visible=open>0
+      light.scale.y=open
+      light.material.opacity=.18*open
+    }
     for(const d of panels(stage.doors,f)) leaves.get(d.id).position.z=d.z
   }
 }

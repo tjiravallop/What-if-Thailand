@@ -9,6 +9,8 @@
 
 ## 1. คลังใช้ซ้ำได้สำหรับยุค 2.5D (Reusable Bank — ใช้ต่อกับ EP001 2.5D ได้ทันที)
 
+- **03 · P3-E.1** [BTS visual แบบเลือกใช้และชุดตรวจ](creative/bts_unified_demo/README.md) · [กาชา Tea จาก main 864b246](creative/stage_onescene_demo/tea_room_demo/assets/thai_kettle.glb) ใช้ทดสอบภายในเท่านั้น รอตรวจสิทธิ์
+
 ### เสียงและนักพากย์ (Audio & Voice Bank)
 | รายการ | ตำแหน่งใน Repo / GitHub | สถานะและวิธีใช้ต่อ |
 | :--- | :--- | :--- |

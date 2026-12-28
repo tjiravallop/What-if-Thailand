@@ -144,10 +144,13 @@ def validate_shot(q):
     require(q["mode"] == "stage_25d", "mode")
     s = q["stage"]
     bts = isinstance(s, dict) and s.get("preset") in BTS
-    fields(s, "stage", "preset camera style fog", "colorPreset shake" + (" doors materials" if bts else ""))
+    fields(s, "stage", "preset camera style fog", "colorPreset shake" + (" doors materials visual" if bts else ""))
     if bts:
         require(s.get("materials", "P3-C.1") == "P3-C.1", "stage.materials")
         door_tracks(s.get("doors", {}), n)
+        if "visual" in s:
+            from bts_visual import bundle
+            bundle(s["visual"])
     require(s.get("colorPreset", "clean_neutral") in PRESETS, "stage.colorPreset")
     require(s.get("shake", "steady") in ("steady", "fps", "3ps"), "stage.shake")
     require(bts or s["preset"] == "corridor_v1", "stage.preset")
