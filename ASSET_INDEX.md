@@ -28,8 +28,9 @@
 | **P2-I ซ้อมตัดต่อ 12 วิ** | [ชุดทดสอบและแหล่งไฟล์](.agents/skills/wit-production/references/run.md#p2-i) | EP002 R03 SH19–21 เปลี่ยนเสียงพยาบาลด้วยไฟล์เดิม เก็บสื่อแยกจาก Git |
 | **แผนที่สาขาและ P2 CI** | [docs/P2_NEXT.md](docs/P2_NEXT.md) · [tools/ci/README.md](tools/ci/README.md) | คิว P2-I และคำสั่งรัน CI (`tools/ci/run_ci.py`) |
 | **เกณฑ์คู่แข่ง 2D/2.5D ล้านวิว (FB & YT)** | [REF_002 Benchmark](docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md) · [คลังเรฟ](docs/references/README.md) | 11 FB Reels + 10 YT รวมคลิปยาวและรายการที่ตรวจเฉพาะปก/ยอด (โครงบีต 2 นาที, HUD, Prop Insert, Safe Area ซับ, สูตรปก) สำหรับ EP001 2.5D |
-| **EP002 · OneScene** | [EP002 · วันนี้ห้ามขาดงาน · OneScene V2](episodes/EP002/onescene_v1/EP002_STORY_V2.md) · [V1](episodes/EP002/onescene_v1/EP002_STORY_V1.md) | บทกำกับ 53 ช็อต 140 วิ · คิว 084 และจอมือถือกลุ่มกะดึก · รอรีวิว |
-| **EP001 · OneScene** | [EP001 · บทกำกับ OneScene V3 หกโมงเย็นที่อโศก](episodes/EP001/onescene_v1/EP001_DIRECTION_V3.md) | บท V2 แตกเป็น 49 ช็อต พร้อมมุมกล้อง การแสดง เสียง และเวลาอ้างอิง REF_003 · รอตรวจบท |
+| **EP001 · OneScene** | [EP001 V4 · หกโมงเย็นที่อโศก](episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md) | 49 ช็อต 135 วิ · [อ่านสรุปการตรวจสามทีม](episodes/S01-story/ONESCENE_AUDIT_EP001-003.md) |
+| **EP002 · OneScene** | [EP002 V3 · วันนี้ห้ามขาดงาน](episodes/EP002/onescene_v1/EP002_STORY_V3.md) | 53 ช็อต 140 วิ · [อ่านสรุปการตรวจสามทีม](episodes/S01-story/ONESCENE_AUDIT_EP001-003.md) |
+| **EP003 · OneScene** | [EP003 V2 · แม่ อย่าเพิ่งโทร](episodes/EP003/onescene_v1/EP003_STORY_V2.md) | 47 ช็อต 149 วิ · [อ่านสรุปการตรวจสามทีม](episodes/S01-story/ONESCENE_AUDIT_EP001-003.md) |
 | **เทคนิคกำกับจากคลิปต้นทาง** | [REF_003](docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md) · [คลังเรฟ](docs/references/README.md) | ฮุก ระยะภาพ การแสดง พร็อพเฉลย จังหวะคัต ซับ และวิธีทดสอบ พร้อมเวลาอ้างอิงและข้อจำกัดด้านเสียง |
 
 ---

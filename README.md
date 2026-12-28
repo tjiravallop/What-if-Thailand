@@ -6,7 +6,9 @@
 
 Signal Studio ผลิตแอนิเมชันแนวตั้งภาษาไทยสำหรับ Facebook Reels เริ่มด้วยซีรีส์สมมติ **ถ้าซอมบี้ระบาดในประเทศไทย**
 
-[EP001 · บทกำกับ OneScene V3 หกโมงเย็นที่อโศก](episodes/EP001/onescene_v1/EP001_DIRECTION_V3.md) · 22 บีต 49 ช็อต 135 วินาที พร้อมคิวกล้องและเสียง
+[อ่านสรุปการตรวจสามทีม](episodes/S01-story/ONESCENE_AUDIT_EP001-003.md)
+
+[EP001 V4 · หกโมงเย็นที่อโศก](episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md) · [EP002 V3 · วันนี้ห้ามขาดงาน](episodes/EP002/onescene_v1/EP002_STORY_V3.md) · [EP003 V2 · แม่ อย่าเพิ่งโทร](episodes/EP003/onescene_v1/EP003_STORY_V2.md)
 
 **[คลังเรฟการกำกับ](docs/references/README.md)** · [REF_002 เปรียบเทียบคลิป](docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md) · [REF_003 ถอดเทคนิคจากคลิปไปทดลองกับงานใหม่](docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md)
 
