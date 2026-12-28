@@ -68,6 +68,11 @@ def _resolve_audio_path(root, local, cue_id, cfg):
 
 
 def assemble(root, ep, local, dest, total, draft=False, contacts=None, shots=None):
+    voice, bed = buses(root, ep, local, total, draft, contacts, shots)
+    finish(ep, dest, voice, bed)
+
+
+def buses(root, ep, local, total, draft=False, contacts=None, shots=None):
     from effects import effect
     from tts import prepare_speech_text
     voice = np.zeros((total * 2000, 2), 'f')
@@ -144,6 +149,10 @@ def assemble(root, ep, local, dest, total, draft=False, contacts=None, shots=Non
             end = min(len(bed), start + len(a))
             if end > start:
                 bed[start:end] += a[:end - start] * ev.get('gain', 0.45)
+    return voice, bed
+
+
+def finish(ep, dest, voice, bed):
     rms = np.sqrt(np.mean(voice.reshape(-1, 80, 2) ** 2, axis=(1, 2)))
     duck = gaussian_filter1d(maximum_filter1d(np.clip(rms / .05, 0, 1), 131), 46)
     mix = voice + bed * (1 - .55 * np.repeat(duck, 80)[:, None])
@@ -162,3 +171,4 @@ def assemble(root, ep, local, dest, total, draft=False, contacts=None, shots=Non
     finally:
         if os.path.exists(raw_wav):
             os.unlink(raw_wav)
+    return 1 - .55 * duck

@@ -12,6 +12,7 @@
 ### เสียงและนักพากย์ (Audio & Voice Bank)
 | รายการ | ตำแหน่งใน Repo / GitHub | สถานะและวิธีใช้ต่อ |
 | :--- | :--- | :--- |
+| **Studio Unified Foley · E.3** | [คู่มือและผลตรวจ](docs/p3_unified/audio/E3.md) | 14 ประเภท dry 48 kHz เปิดเฉพาะงานผ่าน unified_audio.render รอ 00 ฟัง |
 | **คลัง Signature “ถ้าเกิดว่า…” (เลือก B)** | [production/audio/signature/](production/audio/signature/README.md) (`signature.py`, `r03.json`) | **เจ้าของเลือก B สำหรับ Pilot H02** · ใช้ `manual_audio` ของ Studio เลือกใช้รายคิวได้โดยไม่เรียก TTS ใหม่ (รอฟังมือถือ + สิทธิ์เชิงพาณิชย์) |
 | **ไฟล์เสียงอ้างอิงจริง (P1-D B & R03)** | [`wit/p1/pilot @ 64bc181` · `Signature-R03.wav`](https://github.com/tjiravallop/What-if-Thailand/blob/64bc181/production/pilots/hospital_queue/reference/Signature-R03.wav) (ในโฟลเดอร์ `reference/` บนสาขา `wit/p1/pilot`) | ตรวจ SHA ตรง 5/5 ใน `wit/p2/integration @ 6a075ab` แล้ว (ไม่รวม binary WAV เข้าสาขา CI หลัก) |
 | **ระบบ Gemini TTS (Charon B+C)** | [wit-production/scripts/tts.py](.agents/skills/wit-production/references/tts.md) · [voice_profile_v2.json](production/audio/narrative_v2/voice_profile_v2.json) | เอนจินเสียงหลักยุคปัจจุบัน รองรับ `lines` หลายคิว + SHA256 cache + แก้เสียงไม่เรนเดอร์ภาพใหม่ |

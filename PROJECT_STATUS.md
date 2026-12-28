@@ -6,6 +6,7 @@
 
 ## 1. สถานะสาย P2 & โครงสร้าง 2.5D (ฐาน `wit/p2/integration @ 6a075ab` · ดู [docs/P2_NEXT.md](docs/P2_NEXT.md))
 
+- **P3-E.3 · 04 โทน · รอ 00 ฟัง** [Unified Foley](docs/p3_unified/audio/E3.md) เปิดเฉพาะงาน 14 ประเภท A/B 192f ผ่านหลังปรับขาเข้า Pilot AAC เดิม −14.71 LUFS ขาด H01–H07 สำหรับประกอบใหม่
 - **จัดระเบียบลด Usage (`wit/p2/slim-25d`, แตกจาก `wit/p2/integration @ 6a075ab`):** ลด `.agents/skills/` เหลือ 4 สกิล Active (ย้าย 7 สกิล AIhubSkill เก่าไป `docs/archive/legacy_skills/`), ย่อเอกสาร Always-On (`AGENTS.md`, `PROJECT_STATUS.md`), แยก [docs/RENDER_NODE.md](docs/RENDER_NODE.md), เพิ่ม `wit-handoff` และ [ASSET_INDEX.md](ASSET_INDEX.md)
 - **P2-E / P2-F / P2-G / P2-H (ส่วนออฟไลน์ + CI · ผ่านแล้วบน `6a075ab`):**
   - GitHub Actions ผ่านทั้ง `P2-E CI` (run `52075596683`) และ `Rig handoff` (run `52075596670`)
