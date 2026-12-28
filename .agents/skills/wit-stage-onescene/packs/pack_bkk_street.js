@@ -300,70 +300,348 @@
     return {group}
   }
 
-  function createBangkokTaxi3D(T, gradientMap) {
+  function createBangkokTaxi3D(T, gradientMap, {maxAniso = 4} = {}) {
     const C = root.OneSceneCore
     const group = new T.Group()
     group.name = 'bangkok_taxi_3d'
     group.userData.propType = '3d_solid'
-    const greenMat = C.makeToonMat(T, gradientMap, {color: '#64c626'})
-    const pinkMat = C.makeToonMat(T, gradientMap, {color: '#eb2d7f'})
-    const glassMat = C.makeToonMat(T, gradientMap, {color: '#1d2d3d'})
+    const INK = '#0B1C29'
+    const TAXI_YELLOW = '#f4c424'
+    const TAXI_GREEN = '#1f8f46'
+    const yellowMat = C.makeToonMat(T, gradientMap, {color: TAXI_YELLOW})
+    const greenMat = C.makeToonMat(T, gradientMap, {color: TAXI_GREEN})
     const darkMat = C.makeToonMat(T, gradientMap, {color: '#1b2026'})
     const chromeMat = C.makeToonMat(T, gradientMap, {color: '#dce4ea'})
 
-    const lower = C.makeBox(T, gradientMap, 4.32, 0.42, 1.76, greenMat); lower.position.set(0, 0.48, 0); group.add(lower)
-    const mid = C.makeBox(T, gradientMap, 4.28, 0.34, 1.74, pinkMat); mid.position.set(0, 0.85, 0); group.add(mid)
-    const cabin = C.makeBox(T, gradientMap, 2.22, 0.56, 1.56, glassMat); cabin.position.set(-0.18, 1.24, 0); group.add(cabin)
-    const roof = C.makeBox(T, gradientMap, 2.02, 0.12, 1.58, pinkMat); roof.position.set(-0.20, 1.53, 0); group.add(roof)
-    for (const px of [-1.18, -0.18, 0.82]) for (const pz of [-0.78, 0.78]) {
-      const pil = C.makeBox(T, gradientMap, 0.12, 0.54, 0.08, pinkMat, false); pil.position.set(px, 1.24, pz); group.add(pil)
+    // High-res F3 inked side livery texture (Yellow upper + Emerald Green lower + door seams + TAXI-METER)
+    function makeTaxiSideTex(flip = false) {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 192
+      const g = cv.getContext('2d')
+      if (flip) { g.translate(512, 0); g.scale(-1, 1) }
+      // Upper Taxi Yellow + Lower Emerald Green (authentic Bangkok Green-Yellow Taxi!)
+      g.fillStyle = TAXI_YELLOW; g.fillRect(0, 0, 512, 76)
+      g.fillStyle = TAXI_GREEN; g.fillRect(0, 76, 512, 116)
+      // Lower skirt shadow strip
+      g.fillStyle = '#156a33'; g.fillRect(0, 166, 512, 26)
+      // Bold F3 ink horizontal beltline & panel seams
+      g.strokeStyle = INK; g.lineWidth = 5
+      g.strokeRect(3, 3, 506, 186)
+      g.beginPath(); g.moveTo(0, 76); g.lineTo(512, 76); g.stroke()
+      // Front/rear door vertical seams + hood/trunk cuts
+      for (const sx of [118, 252, 386]) {
+        g.beginPath(); g.moveTo(sx, 6); g.lineTo(sx, 174); g.stroke()
+      }
+      // Door handles with dark ink borders
+      for (const hx of [146, 282]) {
+        g.fillStyle = TAXI_YELLOW; g.fillRect(hx, 88, 30, 11); g.strokeRect(hx, 88, 30, 11)
+      }
+      // Crisp Thai taxi door lettering (TAXI-METER)
+      g.fillStyle = '#fff9d6'; g.font = 'bold 20px "Loma", "Noto Sans Thai", sans-serif'; g.textAlign = 'center'
+      g.fillText('TAXI-METER', 318, 134)
+      g.fillStyle = '#d8f5e0'; g.font = 'bold 14px "Loma", "Noto Sans Thai", sans-serif'
+      g.fillText('ส่วนบุคคล · กรุงเทพฯ', 318, 154)
+      // Wheel arch dark cutouts
+      for (const wx of [96, 412]) {
+        g.fillStyle = '#141a20'; g.beginPath(); g.arc(wx, 188, 46, Math.PI, 0); g.fill(); g.stroke()
+      }
+      return C.makeCanvasTex(T, cv, maxAniso, false)
     }
+
+    // High-res F3 inked top texture (Yellow hood + trunk + comic ink panel seams)
+    const topCv = document.createElement('canvas'); topCv.width = 512; topCv.height = 256
+    const tg = topCv.getContext('2d')
+    tg.fillStyle = TAXI_YELLOW; tg.fillRect(0, 0, 512, 256)
+    tg.strokeStyle = INK; tg.lineWidth = 6
+    tg.strokeRect(3, 3, 506, 250)
+    // Hood crease lines & trunk seams (visible in crane shots f0024 & f0850!)
+    tg.lineWidth = 4
+    tg.beginPath(); tg.moveTo(372, 16); tg.lineTo(372, 240); tg.stroke()
+    tg.beginPath(); tg.moveTo(96, 16); tg.lineTo(96, 240); tg.stroke()
+    tg.strokeStyle = 'rgba(11,28,41,0.45)'; tg.lineWidth = 3
+    tg.beginPath(); tg.moveTo(382, 46); tg.lineTo(494, 58); tg.moveTo(382, 210); tg.lineTo(494, 198); tg.stroke()
+    const bodyTopMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, topCv, maxAniso, false)})
+
+    // High-res Front & Rear bumper/grille/light textures
+    const frontCv = document.createElement('canvas'); frontCv.width = 256; frontCv.height = 160
+    const fg = frontCv.getContext('2d')
+    fg.fillStyle = TAXI_YELLOW; fg.fillRect(0, 0, 256, 62)
+    fg.fillStyle = TAXI_GREEN; fg.fillRect(0, 62, 256, 98)
+    fg.strokeStyle = INK; fg.lineWidth = 6; fg.strokeRect(3, 3, 250, 154)
+    fg.fillStyle = '#1d252d'; fg.fillRect(68, 58, 120, 42); fg.strokeRect(68, 58, 120, 42)
+    // Chrome grille slats
+    fg.strokeStyle = '#c8d4dc'; fg.lineWidth = 3
+    for (const gy of [70, 80, 90]) { fg.beginPath(); fg.moveTo(74, gy); fg.lineTo(182, gy); fg.stroke() }
+    // Headlights with bold ink border
+    fg.fillStyle = '#fff9d0'; fg.strokeStyle = INK; fg.lineWidth = 5
+    fg.fillRect(14, 54, 46, 28); fg.strokeRect(14, 54, 46, 28)
+    fg.fillRect(196, 54, 46, 28); fg.strokeRect(196, 54, 46, 28)
+    // Yellow Thai taxi license plate (fictional)
+    fg.fillStyle = '#ffdf40'; fg.fillRect(96, 114, 64, 28); fg.strokeRect(96, 114, 64, 28)
+    fg.fillStyle = '#111'; fg.font = 'bold 14px sans-serif'; fg.textAlign = 'center'; fg.fillText('มช 4821', 128, 133)
+    const frontMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, frontCv, maxAniso, false)})
+
+    const rearCv = document.createElement('canvas'); rearCv.width = 256; rearCv.height = 160
+    const rg = rearCv.getContext('2d')
+    rg.fillStyle = TAXI_YELLOW; rg.fillRect(0, 0, 256, 66)
+    rg.fillStyle = TAXI_GREEN; rg.fillRect(0, 66, 256, 94)
+    rg.strokeStyle = INK; rg.lineWidth = 6; rg.strokeRect(3, 3, 250, 154)
+    rg.fillStyle = '#e02828'; rg.fillRect(14, 52, 52, 30); rg.strokeRect(14, 52, 52, 30)
+    rg.fillRect(190, 52, 52, 30); rg.strokeRect(190, 52, 52, 30)
+    rg.fillStyle = '#ffdf40'; rg.fillRect(96, 108, 64, 28); rg.strokeRect(96, 108, 64, 28)
+    const rearMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, rearCv, maxAniso, false)})
+
+    const sideMatA = C.makeToonMat(T, gradientMap, {map: makeTaxiSideTex(false)})
+    const sideMatB = C.makeToonMat(T, gradientMap, {map: makeTaxiSideTex(true)})
+
+    // Main lower+mid sculpted body box with textured faces & bold F3 ink outline
+    const body = new T.Mesh(new T.BoxGeometry(4.32, 0.78, 1.76), [
+      frontMat, rearMat, bodyTopMat, darkMat, sideMatA, sideMatB,
+    ])
+    body.position.set(0, 0.66, 0)
+    body.userData.role = 'solid_3d_prop'
+    C.addInkOutline(T, body, {thresholdDeg: 25, opacity: 0.92})
+    group.add(body)
+
+    // Upper Cabin Greenhouse with F3 inked windows + windshield + glowing red 'ว่าง' LED!
+    const cabSideCv = document.createElement('canvas'); cabSideCv.width = 384; cabSideCv.height = 128
+    const csg = cabSideCv.getContext('2d')
+    csg.fillStyle = TAXI_YELLOW; csg.fillRect(0, 0, 384, 128)
+    csg.strokeStyle = INK; csg.lineWidth = 6; csg.strokeRect(3, 3, 378, 122)
+    // Two framed tinted side windows + black B-pillar + comic glare
+    for (const [wx, ww] of [[24, 152], [198, 162]]) {
+      csg.fillStyle = '#223648'; csg.fillRect(wx, 18, ww, 94)
+      csg.fillStyle = 'rgba(180,224,255,0.22)'
+      csg.beginPath(); csg.moveTo(wx + 18, 18); csg.lineTo(wx + 56, 18); csg.lineTo(wx + 24, 112); csg.lineTo(wx, 112); csg.fill()
+      csg.strokeStyle = INK; csg.lineWidth = 6; csg.strokeRect(wx, 18, ww, 94)
+    }
+    const cabSideMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, cabSideCv, maxAniso, false)})
+
+    const windCv = document.createElement('canvas'); windCv.width = 256; windCv.height = 128
+    const wg = windCv.getContext('2d')
+    wg.fillStyle = TAXI_YELLOW; wg.fillRect(0, 0, 256, 128)
+    wg.fillStyle = '#1f3346'; wg.fillRect(16, 16, 224, 96)
+    wg.fillStyle = 'rgba(185,226,255,0.24)'
+    wg.beginPath(); wg.moveTo(46, 16); wg.lineTo(108, 16); wg.lineTo(66, 112); wg.lineTo(24, 112); wg.fill()
+    wg.strokeStyle = INK; wg.lineWidth = 6; wg.strokeRect(16, 16, 224, 96)
+    // Glowing red 'ว่าง' Thai taxi LED sign on passenger dashboard corner!
+    wg.fillStyle = '#ff2a2a'; wg.fillRect(28, 76, 54, 24)
+    wg.fillStyle = '#fff0f0'; wg.font = 'bold 16px "Loma", sans-serif'; wg.textAlign = 'center'; wg.fillText('ว่าง', 55, 93)
+    const windMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, windCv, maxAniso, false)})
+
+    const rearWindCv = document.createElement('canvas'); rearWindCv.width = 256; rearWindCv.height = 128
+    const rwg = rearWindCv.getContext('2d')
+    rwg.fillStyle = TAXI_YELLOW; rwg.fillRect(0, 0, 256, 128)
+    rwg.fillStyle = '#1f3346'; rwg.fillRect(16, 16, 224, 96)
+    rwg.fillStyle = 'rgba(185,226,255,0.20)'
+    rwg.beginPath(); rwg.moveTo(46, 16); rwg.lineTo(108, 16); rwg.lineTo(66, 112); rwg.lineTo(24, 112); rwg.fill()
+    rwg.strokeStyle = INK; rwg.lineWidth = 6; rwg.strokeRect(16, 16, 224, 96)
+    const rearWindMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, rearWindCv, maxAniso, false)})
+
+    const cabTopCv = document.createElement('canvas'); cabTopCv.width = 256; cabTopCv.height = 192
+    const ctg = cabTopCv.getContext('2d')
+    ctg.fillStyle = TAXI_YELLOW; ctg.fillRect(0, 0, 256, 192)
+    ctg.strokeStyle = INK; ctg.lineWidth = 6; ctg.strokeRect(3, 3, 250, 186)
+    const cabTopMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, cabTopCv, maxAniso, false)})
+
+    const cabin = new T.Mesh(new T.BoxGeometry(2.26, 0.54, 1.56), [
+      windMat, rearWindMat, cabTopMat, darkMat, cabSideMat, cabSideMat,
+    ])
+    cabin.position.set(-0.16, 1.32, 0)
+    cabin.userData.role = 'solid_3d_prop'
+    C.addInkOutline(T, cabin, {thresholdDeg: 25, opacity: 0.92})
+    group.add(cabin)
+
+    // Side mirrors
+    for (const pz of [-0.94, 0.94]) {
+      const mir = C.makeBox(T, gradientMap, 0.16, 0.12, 0.14, yellowMat, {opacity: 0.92})
+      mir.position.set(0.68, 1.06, pz); group.add(mir)
+    }
+
+    // Glowing authentic Thai TAXI-METER roof pod with crisp dark ink frame
     const signCv = document.createElement('canvas'); signCv.width = 256; signCv.height = 96
     const sg = signCv.getContext('2d')
-    sg.fillStyle = '#ffbe2e'; sg.fillRect(0, 0, 256, 96)
-    sg.strokeStyle = '#0B1C29'; sg.lineWidth = 8; sg.strokeRect(4, 4, 248, 88)
-    sg.fillStyle = '#181818'; sg.font = 'bold 58px sans-serif'; sg.textAlign = 'center'; sg.fillText('TAXI', 128, 68)
-    const pod = C.makeBox(T, gradientMap, 0.62, 0.26, 0.36, new T.MeshBasicMaterial({map: C.makeCanvasTex(T, signCv, 4, false)}))
-    pod.position.set(-0.08, 1.72, 0); group.add(pod)
-    for (const wx of [-1.32, 1.32]) for (const wz of [-0.84, 0.84]) {
-      const tire = C.makeCyl(T, gradientMap, 0.32, 0.32, 0.22, 12, darkMat)
+    sg.fillStyle = '#ffdf4d'; sg.fillRect(0, 0, 256, 96)
+    sg.strokeStyle = INK; sg.lineWidth = 10; sg.strokeRect(5, 5, 246, 86)
+    sg.fillStyle = '#c81e1e'; sg.font = 'bold 46px sans-serif'; sg.textAlign = 'center'; sg.fillText('TAXI', 128, 56)
+    sg.fillStyle = '#141820'; sg.font = 'bold 20px sans-serif'; sg.fillText('METER', 128, 82)
+    const podMat = new T.MeshBasicMaterial({map: C.makeCanvasTex(T, signCv, maxAniso, false)})
+    const pod = C.makeBox(T, gradientMap, 0.64, 0.25, 0.34, podMat, {opacity: 0.95})
+    pod.position.set(-0.08, 1.71, 0); group.add(pod)
+
+    // 4 3D Wheels with inked tires & chrome rims
+    for (const wx of [-1.34, 1.34]) for (const wz of [-0.84, 0.84]) {
+      const tire = C.makeCyl(T, gradientMap, 0.32, 0.32, 0.22, 12, darkMat, {opacity: 0.90})
       tire.rotation.x = Math.PI / 2; tire.position.set(wx, 0.32, wz); group.add(tire)
-      const rim = C.makeCyl(T, gradientMap, 0.18, 0.18, 0.24, 10, chromeMat)
+      const rim = C.makeCyl(T, gradientMap, 0.18, 0.18, 0.24, 10, chromeMat, {opacity: 0.85})
       rim.rotation.x = Math.PI / 2; rim.position.set(wx, 0.32, wz); group.add(rim)
-    }
-    const hlMat = new T.MeshBasicMaterial({color: '#fff9cc'})
-    const tlMat = new T.MeshBasicMaterial({color: '#ff2b2b'})
-    for (const hz of [-0.62, 0.62]) {
-      const hl = new T.Mesh(new T.BoxGeometry(0.08, 0.16, 0.28), hlMat); hl.position.set(2.15, 0.72, hz); hl.userData.role = 'solid_3d_prop'; group.add(hl)
-      const tl = new T.Mesh(new T.BoxGeometry(0.08, 0.16, 0.26), tlMat); tl.position.set(-2.15, 0.76, hz); tl.userData.role = 'solid_3d_prop'; group.add(tl)
     }
     C.enableShadow(group, true, true)
     return {group}
   }
 
-  function createBangkokBus3D(T, gradientMap) {
+  function createBangkokBus3D(T, gradientMap, {maxAniso = 4} = {}) {
     const C = root.OneSceneCore
     const group = new T.Group()
     group.name = 'bangkok_bus_3d'
     group.userData.propType = '3d_solid'
-    const creamMat = C.makeToonMat(T, gradientMap, {color: '#ece2c6'})
-    const redMat = C.makeToonMat(T, gradientMap, {color: '#b82d28'})
-    const glassMat = C.makeToonMat(T, gradientMap, {color: '#1b2b3a'})
+    const INK = '#0B1C29'
+    const BMTA_CREAM = '#f3e7c9'
+    const BMTA_RED = '#c6282b'
     const darkMat = C.makeToonMat(T, gradientMap, {color: '#1f252b'})
+    const chromeMat = C.makeToonMat(T, gradientMap, {color: '#c8d2d8'})
 
-    const lower = C.makeBox(T, gradientMap, 8.6, 1.15, 2.32, redMat); lower.position.set(0, 0.92, 0); group.add(lower)
-    const upper = C.makeBox(T, gradientMap, 8.55, 1.25, 2.28, creamMat); upper.position.set(0, 2.12, 0); group.add(upper)
-    const winBand = C.makeBox(T, gradientMap, 8.1, 0.72, 2.34, glassMat); winBand.position.set(0, 2.08, 0); group.add(winBand)
-    const roof = C.makeBox(T, gradientMap, 8.4, 0.18, 2.22, creamMat); roof.position.set(0, 2.82, 0); group.add(roof)
-    for (const wx of [-2.8, 2.6]) for (const wz of [-1.08, 1.08]) {
-      const tire = C.makeCyl(T, gradientMap, 0.44, 0.44, 0.28, 12, darkMat)
-      tire.rotation.x = Math.PI / 2; tire.position.set(wx, 0.44, wz); group.add(tire)
+    // High-res Authentic Thai BMTA Cream-Red Bus Side Texture (1024x384) with crisp F3 comic ink outlines!
+    function makeBusSideTex(flip = false) {
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 384
+      const g = cv.getContext('2d')
+      if (flip) { g.translate(1024, 0); g.scale(-1, 1) }
+
+      // Iconic Thai BMTA Cream-Red livery: Cream top + Red lower + crisp cream pinstripe + dark steel bumper
+      g.fillStyle = BMTA_CREAM; g.fillRect(0, 0, 1024, 210)
+      g.fillStyle = BMTA_RED; g.fillRect(0, 210, 1024, 144)
+      // Classic BMTA cream horizontal beltline pinstripe & thin upper red accent line
+      g.fillStyle = '#faf2dd'; g.fillRect(0, 232, 1024, 14)
+      g.fillStyle = BMTA_RED; g.fillRect(0, 198, 1024, 9)
+      // Lower charcoal skirt / bumper bar
+      g.fillStyle = '#28313a'; g.fillRect(0, 352, 1024, 32)
+
+      // Outer & horizontal bold F3 comic ink borders
+      g.strokeStyle = INK; g.lineWidth = 6
+      g.strokeRect(3, 3, 1018, 378)
+      g.lineWidth = 4
+      g.beginPath(); g.moveTo(0, 210); g.lineTo(1024, 210); g.moveTo(0, 232); g.lineTo(1024, 232); g.moveTo(0, 246); g.lineTo(1024, 246); g.moveTo(0, 352); g.lineTo(1024, 352); g.stroke()
+
+      // Front folding passenger door (right side of side-panel near front +X)
+      const dx = 858, dw = 112
+      g.fillStyle = '#d8ccb0'; g.fillRect(dx, 42, dw, 310)
+      g.fillStyle = '#213547'; g.fillRect(dx + 10, 56, 42, 132); g.fillRect(dx + 60, 56, 42, 132)
+      g.strokeStyle = INK; g.lineWidth = 5
+      g.strokeRect(dx, 42, dw, 310)
+      g.beginPath(); g.moveTo(dx + dw * 0.5, 42); g.lineTo(dx + dw * 0.5, 352); g.stroke()
+      g.strokeRect(dx + 10, 56, 42, 132); g.strokeRect(dx + 60, 56, 42, 132)
+
+      // 7 individual Thai sliding bus windows with aluminum frames, sliding divider bar & comic reflection!
+      for (let i = 0; i < 7; i++) {
+        const wx = 34 + i * 114, wy = 48, ww = 98, wh = 128
+        g.fillStyle = '#d4dce2'; g.fillRect(wx - 4, wy - 4, ww + 8, wh + 8)
+        g.fillStyle = '#1e3346'; g.fillRect(wx, wy, ww, wh)
+        // Diagonal F3 comic window reflection highlight
+        g.fillStyle = 'rgba(200,232,255,0.20)'
+        g.beginPath(); g.moveTo(wx + 12, wy); g.lineTo(wx + 42, wy); g.lineTo(wx + 18, wy + wh); g.lineTo(wx, wy + wh); g.fill()
+        // Horizontal sliding pane bar & vertical center divider
+        g.strokeStyle = '#9aa8b4'; g.lineWidth = 3
+        g.beginPath(); g.moveTo(wx, wy + wh * 0.54); g.lineTo(wx + ww, wy + wh * 0.54); g.stroke()
+        g.beginPath(); g.moveTo(wx + ww * 0.5, wy + wh * 0.54); g.lineTo(wx + ww * 0.5, wy + wh); g.stroke()
+        // Thick F3 dark ink frame
+        g.strokeStyle = INK; g.lineWidth = 5; g.strokeRect(wx, wy, ww, wh)
+        // Vertical body panel seam below every other window
+        if (i % 2 === 1) {
+          g.strokeStyle = 'rgba(11,28,41,0.55)'; g.lineWidth = 3
+          g.beginPath(); g.moveTo(wx - 8, 212); g.lineTo(wx - 8, 352); g.stroke()
+        }
+      }
+
+      // Authentic white-blue side destination route board ('สาย 25 · ปากน้ำ - อโศก')
+      g.fillStyle = '#f8f5ec'; g.strokeStyle = INK; g.lineWidth = 4
+      g.fillRect(540, 260, 290, 56); g.strokeRect(540, 260, 290, 56)
+      g.fillStyle = '#164d94'; g.fillRect(544, 264, 72, 48)
+      g.fillStyle = '#ffffff'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.fillText('25', 580, 299)
+      g.fillStyle = '#122234'; g.font = 'bold 21px "Loma", "Noto Sans Thai", sans-serif'; g.textAlign = 'left'
+      g.fillText('ปากน้ำ - อโศก - สนามหลวง', 626, 296)
+
+      // BMTA emblem badge on red panel
+      g.fillStyle = '#f8f2dc'; g.font = 'bold 24px "Loma", "Noto Sans Thai", sans-serif'; g.textAlign = 'center'
+      g.fillText('ขสมก.', 170, 298)
+
+      // Wheel arch dark cutouts with rubber fenders
+      for (const wx of [224, 760]) {
+        g.fillStyle = '#151b22'; g.strokeStyle = INK; g.lineWidth = 6
+        g.beginPath(); g.arc(wx, 380, 66, Math.PI, 0); g.fill(); g.stroke()
+      }
+      return C.makeCanvasTex(T, cv, maxAniso, false)
     }
-    for (const hz of [-0.82, 0.82]) {
-      const hl = new T.Mesh(new T.BoxGeometry(0.08, 0.22, 0.30), new T.MeshBasicMaterial({color: '#fff4c2'}))
-      hl.position.set(4.32, 0.82, hz); hl.userData.role = 'solid_3d_prop'; group.add(hl)
-      const tl = new T.Mesh(new T.BoxGeometry(0.08, 0.24, 0.28), new T.MeshBasicMaterial({color: '#ff2b2b'}))
-      tl.position.set(-4.32, 0.88, hz); tl.userData.role = 'solid_3d_prop'; group.add(tl)
+
+    // Authentic Thai BMTA Bus Front Face (split windshield + top blue/white route box + twin round headlights)
+    const frontCv = document.createElement('canvas'); frontCv.width = 384; frontCv.height = 448
+    const fg = frontCv.getContext('2d')
+    fg.fillStyle = BMTA_CREAM; fg.fillRect(0, 0, 384, 250)
+    fg.fillStyle = BMTA_RED; fg.fillRect(0, 250, 384, 158)
+    fg.fillStyle = '#faf2dd'; fg.fillRect(0, 272, 384, 14)
+    fg.fillStyle = '#28313a'; fg.fillRect(0, 408, 384, 40)
+    fg.strokeStyle = INK; fg.lineWidth = 7; fg.strokeRect(4, 4, 376, 440)
+    // Top route lightbox
+    fg.fillStyle = '#f8f5ec'; fg.fillRect(46, 22, 292, 54); fg.strokeRect(46, 22, 292, 54)
+    fg.fillStyle = '#164d94'; fg.fillRect(50, 26, 76, 46)
+    fg.fillStyle = '#ffffff'; fg.font = 'bold 34px sans-serif'; fg.textAlign = 'center'; fg.fillText('25', 88, 62)
+    fg.fillStyle = '#122234'; fg.font = 'bold 24px "Loma", "Noto Sans Thai", sans-serif'; fg.fillText('อโศก - สุขุมวิท', 230, 58)
+    // Split front windshields with wiper lines & reflection
+    for (const wx of [24, 198]) {
+      fg.fillStyle = '#1e3346'; fg.fillRect(wx, 94, 162, 132)
+      fg.fillStyle = 'rgba(200,232,255,0.22)'; fg.beginPath(); fg.moveTo(wx + 20, 94); fg.lineTo(wx + 66, 94); fg.lineTo(wx + 32, 226); fg.lineTo(wx, 226); fg.fill()
+      fg.strokeStyle = INK; fg.lineWidth = 6; fg.strokeRect(wx, 94, 162, 132)
+    }
+    // Slatted front grille + classic round headlights
+    fg.fillStyle = '#222b33'; fg.fillRect(102, 304, 180, 74); fg.strokeRect(102, 304, 180, 74)
+    fg.strokeStyle = '#9aa6b2'; fg.lineWidth = 3
+    for (const gy of [320, 336, 352, 366]) { fg.beginPath(); fg.moveTo(110, gy); fg.lineTo(274, gy); fg.stroke() }
+    for (const hx of [54, 330]) {
+      fg.fillStyle = '#fff4c2'; fg.strokeStyle = INK; fg.lineWidth = 5
+      fg.beginPath(); fg.arc(hx, 342, 24, 0, Math.PI * 2); fg.fill(); fg.stroke()
+    }
+    // Yellow commercial plate
+    fg.fillStyle = '#ffdf40'; fg.fillRect(142, 412, 100, 28); fg.strokeRect(142, 412, 100, 28)
+    const frontMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, frontCv, maxAniso, false)})
+
+    // Rear face with brake lights + engine vents
+    const rearCv = document.createElement('canvas'); rearCv.width = 384; rearCv.height = 448
+    const rg = rearCv.getContext('2d')
+    rg.fillStyle = BMTA_CREAM; rg.fillRect(0, 0, 384, 250)
+    rg.fillStyle = BMTA_RED; rg.fillRect(0, 250, 384, 158)
+    rg.fillStyle = '#faf2dd'; rg.fillRect(0, 272, 384, 14)
+    rg.fillStyle = '#28313a'; rg.fillRect(0, 408, 384, 40)
+    rg.strokeStyle = INK; rg.lineWidth = 7; rg.strokeRect(4, 4, 376, 440)
+    rg.fillStyle = '#1e3346'; rg.fillRect(36, 56, 312, 142); rg.strokeRect(36, 56, 312, 142)
+    rg.fillStyle = '#e02828'; rg.fillRect(26, 316, 48, 36); rg.strokeRect(26, 316, 48, 36)
+    rg.fillRect(310, 316, 48, 36); rg.strokeRect(310, 316, 48, 36)
+    rg.fillStyle = '#222b33'; rg.fillRect(102, 310, 180, 76); rg.strokeRect(102, 310, 180, 76)
+    const rearMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, rearCv, maxAniso, false)})
+
+    // Cream roof with metallic ink rib lines (looks crisp in high crane shot f0850!)
+    const roofCv = document.createElement('canvas'); roofCv.width = 512; roofCv.height = 192
+    const rfg = roofCv.getContext('2d')
+    rfg.fillStyle = '#e6dcc2'; rfg.fillRect(0, 0, 512, 192)
+    rfg.strokeStyle = INK; rfg.lineWidth = 6; rfg.strokeRect(3, 3, 506, 186)
+    rfg.strokeStyle = 'rgba(11,28,41,0.42)'; rfg.lineWidth = 3
+    for (let rx = 64; rx < 512; rx += 64) { rfg.beginPath(); rfg.moveTo(rx, 8); rfg.lineTo(rx, 184); rfg.stroke() }
+    const roofMat = C.makeToonMat(T, gradientMap, {map: C.makeCanvasTex(T, roofCv, maxAniso, false)})
+
+    const sideA = C.makeToonMat(T, gradientMap, {map: makeBusSideTex(false)})
+    const sideB = C.makeToonMat(T, gradientMap, {map: makeBusSideTex(true)})
+
+    const body = new T.Mesh(new T.BoxGeometry(8.6, 2.48, 2.34), [
+      frontMat, rearMat, roofMat, darkMat, sideA, sideB,
+    ])
+    body.position.set(0, 1.56, 0)
+    body.userData.role = 'solid_3d_prop'
+    C.addInkOutline(T, body, {thresholdDeg: 25, opacity: 0.94})
+    group.add(body)
+
+    // 3D Roof ventilation hatches with crisp dark ink outlines
+    for (const vx of [-2.4, 0.2, 2.4]) {
+      const vent = C.makeBox(T, gradientMap, 0.92, 0.14, 0.78, {color: '#d8ceb2'}, {opacity: 0.92})
+      vent.position.set(vx, 2.86, 0); group.add(vent)
+    }
+    // 3D Side mirrors
+    for (const mz of [-1.26, 1.26]) {
+      const mir = C.makeBox(T, gradientMap, 0.16, 0.36, 0.12, darkMat, {opacity: 0.92})
+      mir.position.set(4.15, 1.85, mz); group.add(mir)
+    }
+    // 4 3D Bus Wheels
+    for (const wx of [-2.6, 2.4]) for (const wz of [-1.08, 1.08]) {
+      const tire = C.makeCyl(T, gradientMap, 0.44, 0.44, 0.28, 12, darkMat, {opacity: 0.90})
+      tire.rotation.x = Math.PI / 2; tire.position.set(wx, 0.44, wz); group.add(tire)
+      const rim = C.makeCyl(T, gradientMap, 0.22, 0.22, 0.30, 10, chromeMat, {opacity: 0.85})
+      rim.rotation.x = Math.PI / 2; rim.position.set(wx, 0.44, wz); group.add(rim)
     }
     C.enableShadow(group, true, true)
     return {group}

@@ -325,7 +325,7 @@
         ctx.fillStyle = '#ff4b4b'; ctx.font = `900 ${Math.round(width * 0.095)}px ${THAI_FONT}`
         ctx.fillText(`${litCount} / 6 สถานี`, cx, height * 0.195)
 
-        const lx = width * 0.21, y0 = height * 0.265, dy = height * 0.054
+        const lx = width * 0.21, y0 = height * 0.252, dy = height * 0.049
         ctx.strokeStyle = '#334356'; ctx.lineWidth = Math.max(4, width * 0.012)
         ctx.beginPath(); ctx.moveTo(lx, y0); ctx.lineTo(lx, y0 + dy * 6); ctx.stroke()
         ctx.strokeStyle = '#e83a3a'
@@ -339,9 +339,9 @@
           ctx.fillStyle = isAsok ? '#ffce3e' : (active ? '#e83838' : '#243242')
           ctx.strokeStyle = active || isAsok ? '#ffffff' : '#56697d'
           ctx.lineWidth = Math.max(2, width * 0.005)
-          ctx.beginPath(); ctx.arc(lx, sy, width * 0.030, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
+          ctx.beginPath(); ctx.arc(lx, sy, width * 0.028, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
           ctx.fillStyle = isAsok ? '#0b121c' : '#ffffff'
-          ctx.font = `bold ${Math.round(width * 0.030)}px ${THAI_FONT}`; ctx.textAlign = 'center'
+          ctx.font = `bold ${Math.round(width * 0.029)}px ${THAI_FONT}`; ctx.textAlign = 'center'
           ctx.fillText(num, lx, sy + 1)
 
           ctx.fillStyle = (isPP && active) ? '#3a161e' : (active ? '#1d2d42' : '#131d2b')
@@ -349,16 +349,16 @@
           ctx.lineWidth = Math.max(1.5, width * 0.004)
           ctx.beginPath(); ctx.roundRect(width * 0.27, sy - dy * 0.38, width * 0.66, dy * 0.76, 8); ctx.fill(); ctx.stroke()
           ctx.fillStyle = (isPP && active) ? '#ffe66d' : (active ? '#ffffff' : '#6c8096')
-          ctx.font = `bold ${Math.round(width * 0.031)}px ${THAI_FONT}`; ctx.textAlign = 'left'
+          ctx.font = `bold ${Math.round(width * 0.030)}px ${THAI_FONT}`; ctx.textAlign = 'left'
           ctx.fillText(`${code}  ${label}`, width * 0.30, sy + 1)
         })
 
-        // Bottom Status Flip Stamp (strictly above subtitle zone at y=0.635!)
+        // Bottom Status Flip Stamp (clean gap below E4 and above subtitle zone!)
         if (spec.part === 2) {
           ctx.fillStyle = '#c82626'; ctx.strokeStyle = '#ffe052'; ctx.lineWidth = Math.max(2.5, width * 0.006)
-          ctx.beginPath(); ctx.roundRect(width * 0.08, height * 0.605, width * 0.84, height * 0.056, 10); ctx.fill(); ctx.stroke()
+          ctx.beginPath(); ctx.roundRect(width * 0.08, height * 0.592, width * 0.84, height * 0.056, 10); ctx.fill(); ctx.stroke()
           ctx.fillStyle = '#fff9d6'; ctx.textAlign = 'center'; ctx.font = `bold ${Math.round(width * 0.034)}px ${THAI_FONT}`
-          ctx.fillText('ทางรอด #2: ลงพร้อมพงษ์  [พังแล้ว!]', cx, height * 0.634)
+          ctx.fillText('ทางรอด #2: ลงพร้อมพงษ์  [พังแล้ว!]', cx, height * 0.621)
         }
         ctx.restore(); return
       }

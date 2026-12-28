@@ -237,8 +237,8 @@
       const taxi = streetPack.createBangkokTaxi3D(T, toonGrad)
       taxi.group.position.set(-1.12, 0.0, -7.6); taxi.group.rotation.y = Math.PI / 2; world.add(taxi.group)
 
-      const bus = streetPack.createBangkokBus3D(T, toonGrad)
-      bus.group.position.set(1.22, 0.0, -4.8); bus.group.rotation.y = Math.PI / 2; world.add(bus.group)
+      const bus = streetPack.createBangkokBus3D(T, toonGrad, {maxAniso})
+      bus.group.position.set(0.98, 0.0, -4.8); bus.group.rotation.y = Math.PI / 2; world.add(bus.group)
 
       sparkPt = new T.PointLight('#ffcf54', 0, 6.5, 1.6)
       sparkPt.position.set(-2.95, 2.8, -11.0); world.add(sparkPt)
