@@ -2,8 +2,10 @@
 
 Top-level keys:
 - `id` (string): shot/episode slug used for output filenames.
-- `enclosure` (`"indoor" | "outdoor"`): selects Gate 1 rules.
+- `enclosure` (`"indoor" | "outdoor"`): selects Gate 1 rules (`outdoor` loads `pack_bkk_street`).
 - `nightMode` (bool): toggles streetlamps, night windows, and skyline glow.
+- `nightStartFrame` (int, optional): deterministic frame where outdoor dusk transitions into night lighting.
+- `hud` (object, optional): `{topLeftBadge, topRightClock?, clockEvents?: [{f0, text}]}` Reels-safe top HUD (e.g. `เหตุการณ์สมมติ` + live clock).
 - `totalFrames` (int): timeline length (`fps * seconds`, default `24` fps).
 - `textures` (`Record<string, path>`): image paths resolved relative to `scene.json` or repo root; mapped strictly onto 3D geometry or `decal_on_3d`.
 - `glbProps` (`Array<{id, path, role?, heightM, position, rotation?}>`): offline binary `.glb` props loaded by `engine/glb_loader.js` with automatic F3 Toon + Ink styling.

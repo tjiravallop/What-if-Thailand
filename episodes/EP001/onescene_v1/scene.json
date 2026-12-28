@@ -1,0 +1,316 @@
+{
+  "id": "ep001_asok_onescene",
+  "title": "EP001 หกโมงเย็นที่อโศก (2.5D One-Scene · Option A + Hybrid)",
+  "enclosure": "outdoor",
+  "nightMode": false,
+  "nightStartFrame": 840,
+  "totalFrames": 3240,
+  "fps": 24,
+  "hud": {
+    "topLeftBadge": "เหตุการณ์สมมติ",
+    "clockEvents": [
+      {"f0": 0,    "text": "วันศุกร์ • 18:00 น. · อโศก"},
+      {"f0": 1296, "text": "วันศุกร์ • 18:01 น. · อโศก"},
+      {"f0": 1872, "text": "วันศุกร์ • 18:09 น. · อโศก"},
+      {"f0": 2496, "text": "วันศุกร์ • 18:14 น. · พร้อมพงษ์"}
+    ]
+  },
+  "textures": {
+    "shophouse_left": "creative/stage_onescene_demo/textures/bangkok_street.png",
+    "shophouse_right": "creative/stage_onescene_demo/soi_demo/textures/shophouse_right.png",
+    "wet_asphalt": "creative/stage_onescene_demo/soi_demo/textures/wet_asphalt.png",
+    "bts_sign_asok": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png",
+    "sign_soi21": "creative/environments/handoff/props_library/Thai_Signs_BKK_Streets/bkk_sign_soi_sukhumvit_21.png",
+    "sign_asok_rd": "creative/environments/handoff/props_library/Thai_Signs_BKK_Streets/bkk_sign_asok_intersection.png",
+    "sign_pharmacy": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_pharmacy.png",
+    "sign_laundry": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_laundry_24h.png",
+    "sign_noodle": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_boat_noodle.png",
+    "sign_coffee": "creative/environments/handoff/props_library/Thai_Signs_Shophouses/thai_shop_vintage_coffee.png",
+    "insert_pin": "inserts/insert_00_phromphong_pin.png",
+    "insert_clip_1750": "inserts/insert_01_clip_1750.png",
+    "insert_feed_1809": "inserts/insert_02_social_feed.png",
+    "insert_clip_1745": "inserts/insert_03_clip_1745_bangchak.png",
+    "insert_bts_6st": "inserts/insert_04_bts_6stations.png"
+  },
+  "glbProps": [],
+  "fx": {
+    "rain": {
+      "count": 480,
+      "splashCount": 260,
+      "groundY": 0.015,
+      "bounds": [-3.8, 3.8, 0.0, 9.0, -19.5, 4.5]
+    },
+    "sparks": {
+      "origin": [-2.95, 2.75, -10.9],
+      "burstFrames": [1620, 1644, 1740, 1810]
+    },
+    "lightningFrames": [760, 1780, 2940]
+  },
+  "actors": [
+    {
+      "id": "protagonist",
+      "type": "p9",
+      "pair": "02/02A",
+      "zombie": false,
+      "height": 1.74,
+      "waypoints": [
+        {"frame": 0,    "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 431,  "at": [-1.85, 0.14, -4.2], "yaw": 12,  "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 432,  "at": [2.25,  0.14, -4.5], "yaw": 90,  "motion": "walk", "face": "smirk", "visible": true},
+        {"frame": 560,  "at": [2.35,  0.14, -4.3], "yaw": 90,  "motion": "idle", "face": "smirk", "visible": true},
+        {"frame": 671,  "at": [2.15,  0.14, -4.6], "yaw": -85, "motion": "idle", "face": "smirk", "visible": true},
+        {"frame": 672,  "at": [-1.80, 0.14, -5.2], "yaw": 180, "motion": "idle", "face": "worry", "visible": true},
+        {"frame": 2050, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "happy", "visible": true},
+        {"frame": 2430, "at": [-2.10, 0.14, -3.5], "yaw": 16,  "motion": "idle", "face": "shock", "visible": true},
+        {"frame": 2832, "at": [-2.55, 0.14, -1.6], "yaw": 175, "motion": "idle", "face": "fear",  "visible": true},
+        {"frame": 3239, "at": [-2.55, 0.14, -1.6], "yaw": 175, "motion": "idle", "face": "shock", "visible": true}
+      ]
+    },
+    {
+      "id": "meatball_vendor",
+      "type": "p9",
+      "pair": "08/08A",
+      "zombie": false,
+      "height": 1.66,
+      "waypoints": [
+        {"frame": 0,    "at": [3.28, 0.14, -4.4], "yaw": -90, "motion": "idle", "face": "happy", "visible": true},
+        {"frame": 3239, "at": [3.28, 0.14, -4.4], "yaw": -90, "motion": "idle", "face": "worry", "visible": true}
+      ]
+    },
+    {
+      "id": "win_moto_rider",
+      "type": "p9",
+      "pair": "07/07A",
+      "zombie": false,
+      "height": 1.72,
+      "waypoints": [
+        {"frame": 0,    "at": [-2.85, 0.14, -2.0], "yaw": 70,  "motion": "idle", "face": "smirk", "visible": true},
+        {"frame": 3239, "at": [-2.85, 0.14, -2.0], "yaw": 70,  "motion": "idle", "face": "worry", "visible": true}
+      ]
+    },
+    {
+      "id": "g01_orange_shirt",
+      "type": "p9",
+      "pair": "26/26A",
+      "zombie": false,
+      "height": 1.76,
+      "waypoints": [
+        {"frame": 0,    "at": [-2.80, 0.14, -10.8], "yaw": 0,   "motion": "idle", "face": "strain", "visible": false},
+        {"frame": 1295, "at": [-2.80, 0.14, -10.8], "yaw": 0,   "motion": "idle", "face": "strain", "visible": false},
+        {"frame": 1296, "at": [-2.75, 0.14, -10.6], "yaw": 35,  "motion": "walk", "face": "strain", "visible": true},
+        {"frame": 1460, "at": [1.85,  0.14, -9.2],  "yaw": 60,  "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 1620, "at": [3.20,  0.14, -7.2],  "yaw": 12,  "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 3239, "at": [3.20,  0.14, -1.8],  "yaw": 12,  "motion": "walk", "face": "worry",  "visible": false}
+      ]
+    },
+    {
+      "id": "g02_grey_taxi",
+      "type": "p9",
+      "pair": "W08/T08",
+      "zombie": false,
+      "height": 1.75,
+      "waypoints": [
+        {"frame": 0,    "at": [-2.60, 0.14, -10.5], "yaw": 0,  "motion": "idle", "face": "fear",   "visible": false},
+        {"frame": 1295, "at": [-2.60, 0.14, -10.5], "yaw": 0,  "motion": "idle", "face": "fear",   "visible": false},
+        {"frame": 1296, "at": [-2.40, 0.14, -10.2], "yaw": 28, "motion": "run",  "face": "fear",   "visible": true},
+        {"frame": 1450, "at": [-1.85, 0.0,  -8.1],  "yaw": 45, "motion": "walk", "face": "strain", "visible": true},
+        {"frame": 1560, "at": [-1.72, 0.0,  -7.6],  "yaw": 90, "motion": "idle", "face": "fear",   "visible": true},
+        {"frame": 1561, "at": [-1.72, 0.0,  -7.6],  "yaw": 90, "motion": "idle", "face": "fear",   "visible": false}
+      ]
+    },
+    {
+      "id": "g03_factory_yellow_tape",
+      "type": "p9",
+      "pair": "W16/T16",
+      "zombie": false,
+      "height": 1.68,
+      "waypoints": [
+        {"frame": 0,    "at": [-3.05, 1.80, -12.6], "yaw": 0,   "motion": "idle", "face": "worry",  "visible": false},
+        {"frame": 1559, "at": [-3.05, 1.80, -12.6], "yaw": 0,   "motion": "idle", "face": "worry",  "visible": false},
+        {"frame": 1560, "at": [-3.00, 1.40, -12.2], "yaw": 0,   "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 1760, "at": [-2.95, 0.14, -9.8],  "yaw": 0,   "motion": "walk", "face": "strain", "visible": true},
+        {"frame": 1871, "at": [-2.95, 0.14, -7.2],  "yaw": 0,   "motion": "walk", "face": "worry",  "visible": true},
+        {"frame": 2831, "at": [-2.68, 0.14, -3.1],  "yaw": 180, "motion": "idle", "face": "worry",  "visible": false},
+        {"frame": 2832, "at": [-2.68, 0.14, -3.1],  "yaw": 180, "motion": "idle", "face": "strain", "visible": true},
+        {"frame": 3120, "at": [-2.68, 0.14, -3.1],  "yaw": 140, "motion": "idle", "face": "worry",  "visible": true},
+        {"frame": 3239, "at": [-2.68, 0.14, -3.1],  "yaw": 125, "motion": "idle", "face": "strain", "visible": true}
+      ]
+    },
+    {
+      "id": "crowd_runner_1",
+      "type": "p9",
+      "pair": "01/01A",
+      "zombie": false,
+      "height": 1.66,
+      "waypoints": [
+        {"frame": 0,    "at": [-2.85, 3.60, -14.4], "yaw": 0, "motion": "idle", "face": "worry", "visible": false},
+        {"frame": 672,  "at": [-2.85, 3.60, -14.4], "yaw": 0, "motion": "run",  "face": "fear",  "visible": true},
+        {"frame": 1560, "at": [-2.75, 0.14, -10.5], "yaw": 0, "motion": "run",  "face": "shock", "visible": true},
+        {"frame": 1871, "at": [-2.40, 0.14, -5.8],  "yaw": 0, "motion": "run",  "face": "fear",  "visible": true},
+        {"frame": 1872, "at": [-2.40, 0.14, -5.8],  "yaw": 0, "motion": "idle", "face": "fear",  "visible": false}
+      ]
+    },
+    {
+      "id": "crowd_commuter_up",
+      "type": "p9",
+      "pair": "13/13A",
+      "zombie": false,
+      "height": 1.74,
+      "waypoints": [
+        {"frame": 0,    "at": [-2.60, 0.14, -8.5],  "yaw": 180, "motion": "idle", "face": "worry", "visible": false},
+        {"frame": 1560, "at": [-2.60, 0.14, -8.5],  "yaw": 180, "motion": "walk", "face": "worry", "visible": true},
+        {"frame": 1760, "at": [-2.85, 0.14, -10.6], "yaw": 180, "motion": "idle", "face": "shock", "visible": true},
+        {"frame": 1871, "at": [-2.85, 0.14, -10.6], "yaw": 180, "motion": "idle", "face": "fear",  "visible": true},
+        {"frame": 1872, "at": [-2.85, 0.14, -10.6], "yaw": 180, "motion": "idle", "face": "fear",  "visible": false}
+      ]
+    },
+    {
+      "id": "guard_infected_distant",
+      "type": "p9",
+      "pair": "05/Z05",
+      "zombie": true,
+      "height": 1.80,
+      "waypoints": [
+        {"frame": 0,    "at": [-2.95, 5.45, -16.8], "yaw": 0, "motion": "stagger", "visible": false},
+        {"frame": 760,  "at": [-2.95, 5.45, -16.8], "yaw": 0, "motion": "stagger", "visible": true},
+        {"frame": 1871, "at": [-2.95, 5.45, -16.2], "yaw": 0, "motion": "stagger", "visible": true},
+        {"frame": 1872, "at": [-2.95, 5.45, -16.2], "yaw": 0, "motion": "stagger", "visible": false}
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_visual_shock_crane", "f0": 0, "f1": 71, "cam": "crane_drop",
+      "params": {
+        "pivot": [0.0, 2.2, -11.5], "y0": 8.4, "y1": 3.4, "r0": 9.8, "r1": 7.6,
+        "a0": 0.18, "a1": 0.04, "fov0": 52, "fov1": 44, "targetYOffset": 0.6
+      }
+    },
+    {
+      "id": "b02_hook_protagonist", "f0": 72, "f1": 359, "cam": "push",
+      "params": {
+        "eye0": [-1.25, 1.56, -1.6], "eye1": [-1.42, 1.54, -2.45],
+        "tgt0": [-1.85, 1.38, -4.2], "tgt1": [-1.88, 1.44, -4.2],
+        "fov0": 46, "fov1": 38
+      }
+    },
+    {
+      "id": "b03_insert_phromphong_pin", "f0": 360, "f1": 431, "type": "2d_insert",
+      "insert": {"preset": "custom_image", "imageKey": "insert_pin"}
+    },
+    {
+      "id": "b04_meatball_bus_gag", "f0": 432, "f1": 671, "cam": "push",
+      "params": {
+        "eye0": [2.78, 1.56, -1.65], "eye1": [2.72, 1.52, -2.35],
+        "tgt0": [2.62, 1.24, -4.45], "tgt1": [2.42, 1.26, -4.55],
+        "fov0": 48, "fov1": 42
+      }
+    },
+    {
+      "id": "b05_tilt_up_bts_asok", "f0": 672, "f1": 959, "cam": "push",
+      "params": {
+        "eye0": [-0.65, 1.65, -7.2], "eye1": [-0.85, 2.40, -9.2],
+        "tgt0": [-1.20, 4.90, -17.8], "tgt1": [-2.20, 5.40, -17.2],
+        "fov0": 50, "fov1": 40
+      }
+    },
+    {
+      "id": "b06_insert_clip_1750", "f0": 960, "f1": 1295, "type": "2d_insert",
+      "insert": {"preset": "custom_image", "imageKey": "insert_clip_1750"}
+    },
+    {
+      "id": "b07_scope_reveal_gridlock_hybrid", "f0": 1296, "f1": 1559, "cam": "crane_drop",
+      "params": {
+        "pivot": [-0.3, 1.8, -8.5], "y0": 7.6, "y1": 3.8, "r0": 8.4, "r1": 5.8,
+        "a0": -0.22, "a1": 0.14, "fov0": 54, "fov1": 46, "targetYOffset": -0.2
+      }
+    },
+    {
+      "id": "b08_stairs_bottleneck_pov", "f0": 1560, "f1": 1871, "cam": "handheld_pov",
+      "params": {
+        "eye0": [-1.95, 1.68, -9.95], "eye1": [-2.12, 1.58, -10.15],
+        "tgt0": [-2.85, 1.38, -12.6], "tgt1": [-2.88, 1.22, -12.2],
+        "fov0": 50, "fov1": 44, "intensity": 0.85, "dutchDeg": -2.0
+      }
+    },
+    {
+      "id": "b09_insert_social_feed_1809", "f0": 1872, "f1": 2039, "type": "2d_insert",
+      "insert": {"preset": "custom_image", "imageKey": "insert_feed_1809"}
+    },
+    {
+      "id": "b09b_protagonist_relieved", "f0": 2040, "f1": 2111, "cam": "push",
+      "params": {
+        "eye0": [-1.55, 1.54, -2.0], "eye1": [-1.62, 1.54, -2.2],
+        "tgt0": [-2.10, 1.48, -3.5], "tgt1": [-2.10, 1.48, -3.5],
+        "fov0": 40, "fov1": 36
+      }
+    },
+    {
+      "id": "b10_insert_clip_1745_bangchak", "f0": 2112, "f1": 2423, "type": "2d_insert",
+      "insert": {"preset": "custom_image", "imageKey": "insert_clip_1745"}
+    },
+    {
+      "id": "b10b_protagonist_shock_cu", "f0": 2424, "f1": 2495, "cam": "push",
+      "params": {
+        "eye0": [-1.72, 1.55, -2.35], "eye1": [-1.82, 1.56, -2.58],
+        "tgt0": [-2.10, 1.52, -3.5],  "tgt1": [-2.10, 1.52, -3.5],
+        "fov0": 38, "fov1": 32
+      }
+    },
+    {
+      "id": "b11_insert_bts_6stations", "f0": 2496, "f1": 2831, "type": "2d_insert",
+      "insert": {"preset": "custom_image", "imageKey": "insert_bts_6st"}
+    },
+    {
+      "id": "b12_win_queue_dolly_zoom_coldcut", "f0": 2832, "f1": 3239, "cam": "dolly_zoom",
+      "params": {
+        "subjectPos": [-2.68, 1.32, -3.1], "startDist": 2.4, "endDist": 3.8,
+        "startFov": 50, "eyeY": 1.52, "targetY": 1.38, "lateralDrift": 0.25
+      }
+    }
+  ],
+  "rackFocus": [
+    {"frame": 0,    "amount": 0.22, "blurPx": 2.0, "focalX": 0.50, "focalY": 0.45, "innerR": 0.28, "outerR": 0.60},
+    {"frame": 240,  "amount": 0.34, "blurPx": 2.6, "focalX": 0.48, "focalY": 0.46, "innerR": 0.24, "outerR": 0.54},
+    {"frame": 1440, "amount": 0.18, "blurPx": 1.8, "focalX": 0.50, "focalY": 0.50, "innerR": 0.30, "outerR": 0.64},
+    {"frame": 2832, "amount": 0.44, "blurPx": 3.4, "focalX": 0.50, "focalY": 0.46, "innerR": 0.20, "outerR": 0.48},
+    {"frame": 3239, "amount": 0.48, "blurPx": 3.8, "focalX": 0.50, "focalY": 0.44, "innerR": 0.18, "outerR": 0.44}
+  ],
+  "subtitles": [
+    {"f0": 4,    "f1": 68,   "text": "ถ้าเกิดว่า…", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 78,   "f1": 210,  "text": "ซอมบี้ลงอโศก คุณจะลงสถานีไหน?", "style": {"yFrac": 0.72}},
+    {"f0": 240,  "f1": 425,  "text": "ลงพร้อมพงษ์… จำคำตอบนี้ไว้", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 440,  "f1": 664,  "text": "ซื้อลูกชิ้น กลับมา… คันเดิมครับ", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 685,  "f1": 950,  "text": "คนแถวหน้า… กำลังถอย", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
+    {"f0": 975,  "f1": 1285, "text": "วิทยุพันเทปสีชมพู หล่นลงพื้น", "style": {"yFrac": 0.72, "accentColor": "#ff99cc"}},
+    {"f0": 1310, "f1": 1550, "text": "วิ่งหนีลงมา… ถนนก็ขยับไม่ได้", "style": {"yFrac": 0.72}},
+    {"f0": 1580, "f1": 1860, "text": "ซอมบี้ข้างบน แต่คนแรกล้มข้างล่างแล้ว", "style": {"yFrac": 0.72, "accentColor": "#ff6b6b"}},
+    {"f0": 1885, "f1": 2100, "text": "ลงพร้อมพงษ์ก่อนนะ! (แชร์ 18.4K)", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}},
+    {"f0": 2130, "f1": 2485, "text": "“สถานีต่อไป… บางจาก”", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
+    {"f0": 2510, "f1": 2820, "text": "เปิดประตูไปแล้ว 6 สถานี", "style": {"yFrac": 0.72, "accentColor": "#ff5c5c"}},
+    {"f0": 2850, "f1": 3230, "text": "คนต่อคิววินข้างหน้าคุณ… ลงขบวนไหน?", "style": {"yFrac": 0.72, "accentColor": "#ffe259"}}
+  ],
+  "keyframes": [
+    {"f": 24,   "label": "f0024 | 0:01 Asok Crane + Rain"},
+    {"f": 150,  "label": "f0150 | 0:06 Hook Protagonist"},
+    {"f": 390,  "label": "f0390 | 0:16 Insert Phrom Phong"},
+    {"f": 540,  "label": "f0540 | 0:22 Meatball + Bus Gag"},
+    {"f": 870,  "label": "f0870 | 0:36 BTS Asok Dusk->Night"},
+    {"f": 1120, "label": "f1120 | 0:46 Insert Clip 17:50"},
+    {"f": 1440, "label": "f1440 | 1:00 Scope + G01/G02 Taxi"},
+    {"f": 1700, "label": "f1700 | 1:10 Stairs Bottleneck"},
+    {"f": 1950, "label": "f1950 | 1:21 Insert Feed 18:09"},
+    {"f": 2280, "label": "f2280 | 1:35 Insert Clip 17:45"},
+    {"f": 2660, "label": "f2660 | 1:50 Insert BTS 6 Stations"},
+    {"f": 3120, "label": "f3120 | 2:10 Win Queue Cold-Cut"}
+  ],
+  "audio": {
+    "seed": 101,
+    "duckDb": -8.0,
+    "cues": [
+      {"type": "rain", "f0": 0, "f1": 3240, "amp": 0.16}
+    ],
+    "voiceCues": []
+  },
+  "tts": {"enabled": false}
+}

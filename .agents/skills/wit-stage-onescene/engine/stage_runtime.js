@@ -148,6 +148,121 @@
       // Tag exterior vista helper for Gate 1
       const extTag = new T.Mesh(new T.BoxGeometry(0.1, 0.1, 0.1), new T.MeshBasicMaterial({visible: false}))
       extTag.position.set(0, 2, -12); extTag.userData.role = 'exterior_view'; world.add(extTag)
+    } else if (mode === 'outdoor' && streetPack) {
+      // Full 360° Bangkok Sukhumvit / BTS Asok street stage (all architecture & vehicles are 3d_solid)
+      const initNight = scene.nightStartFrame !== undefined ? false : Boolean(scene.nightMode !== false)
+      const roadTex = texFrom('wet_asphalt', true)
+      if (roadTex) roadTex.repeat.set(2, 6)
+      const road = new T.Mesh(
+        new T.PlaneGeometry(10.0, 34.0),
+        Core.makeToonMat(T, toonGrad, {map: roadTex, color: '#9aa8b4'})
+      )
+      road.rotation.x = -Math.PI / 2
+      road.position.set(0, 0.0, -7.0)
+      road.receiveShadow = true
+      road.userData.role = 'ground_surface'
+      world.add(road)
+
+      const sideMat = Core.makeToonMat(T, toonGrad, {color: '#8f969a'})
+      const redCurb = Core.makeToonMat(T, toonGrad, {color: '#c9382e'})
+      const whiteCurb = Core.makeToonMat(T, toonGrad, {color: '#e8e4d8'})
+      const curbGeo = new T.BoxGeometry(1, 1, 1)
+      const sidewalkGrp = new T.Group(); sidewalkGrp.userData.propType = '3d_solid'
+      for (const side of [-1, 1]) {
+        const walk = new T.Mesh(curbGeo, sideMat)
+        walk.scale.set(1.25, 0.14, 30); walk.position.set(side * 3.42, 0.07, -7.2)
+        walk.userData.role = 'solid_3d_prop'; Core.addInkOutline(T, walk, {opacity: 0.72}); sidewalkGrp.add(walk)
+        for (let z = 6.0; z >= -20.5; z -= 1.2) {
+          const st = new T.Mesh(curbGeo, (Math.round(Math.abs(z) / 1.2) % 2 === 0) ? redCurb : whiteCurb)
+          st.scale.set(0.06, 0.14, 1.18); st.position.set(side * 2.81, 0.07, z)
+          st.userData.role = 'solid_3d_prop'; sidewalkGrp.add(st)
+        }
+      }
+      Core.enableShadow(sidewalkGrp, true, true)
+      world.add(sidewalkGrp)
+
+      if (imgMap.shophouse_left) {
+        fxState.rowLeft = streetPack.createShophouseRow3D(T, toonGrad, {
+          facadeImg: imgMap.shophouse_left, side: -1, zStart: 6.5, zEnd: -20.5, xFront: 3.72, facadeH: 7.4, maxAniso,
+        })
+        fxState.rowLeft.setNight(initNight); world.add(fxState.rowLeft.group)
+      }
+      if (imgMap.shophouse_right) {
+        fxState.rowRight = streetPack.createShophouseRow3D(T, toonGrad, {
+          facadeImg: imgMap.shophouse_right, side: 1, zStart: 6.5, zEnd: -20.5, xFront: 3.72, facadeH: 7.4, maxAniso,
+        })
+        fxState.rowRight.setNight(initNight); world.add(fxState.rowRight.group)
+      }
+
+      fxState.bts = streetPack.createBTSViaduct3D(T, toonGrad, {asokSignTex: texFrom('bts_sign_asok', false, false), z: -18.5, maxAniso})
+      fxState.bts.setNight(initNight); world.add(fxState.bts.group)
+
+      const stairs = streetPack.createSkywalkStairs3D(T, toonGrad, {x: -2.95, zTop: -16.2, zBottom: -10.8, yTop: 5.45})
+      world.add(stairs.group)
+
+      fxState.util = streetPack.createUtilityPolesAndCables3D(T, toonGrad, {poleZ: [-4.6, -9.2, -13.8], xPole: 2.98, lampCoords: [[2.92, -4.6], [-2.92, -11.4]]})
+      fxState.util.setNight(initNight); world.add(fxState.util.group)
+
+      // Projecting Thai shop & street lightboxes (decals on 3D solid boxes)
+      fxState.lightboxes = []
+      const lbSpecs = [
+        ['sign_soi21', -2.92, 3.65, -2.1, 1.38, 0.60, -1, false],
+        ['sign_asok_rd', 2.92, 3.72, -2.8, 1.38, 0.60, 1, false],
+        ['sign_pharmacy', -2.92, 2.85, -5.2, 1.56, 0.62, -1, true],
+        ['sign_laundry', 2.92, 2.98, -6.5, 1.56, 0.62, 1, true],
+        ['sign_noodle', -2.92, 2.75, -9.6, 1.56, 0.62, -1, true],
+        ['sign_coffee', 2.92, 2.82, -12.0, 1.56, 0.62, 1, true],
+      ]
+      for (const [key, sx, sy, sz, w, h, side, emissive] of lbSpecs) {
+        if (!imgMap[key]) continue
+        const lb = streetPack.createShopLightbox3D(T, toonGrad, {tex: texFrom(key, false, false), w, h, d: 0.18, side, emissive})
+        lb.group.position.set(sx, sy, sz); lb.setNight(initNight); world.add(lb.group)
+        fxState.lightboxes.push(lb)
+      }
+
+      // Bangkok street-life solid 3D props: meatball/grill cart, spirit shrine, BMA bins, win-moto stand, gridlocked taxi + bus
+      const grillCart = streetPack.createThaiNoodleCart3D(T, toonGrad, {variant: 'grill', maxAniso})
+      grillCart.group.position.set(3.04, 0.14, -4.4); grillCart.group.rotation.y = -Math.PI / 2; world.add(grillCart.group)
+
+      const shrine = streetPack.createThaiSpiritShrine3D(T, toonGrad)
+      shrine.group.position.set(-3.22, 0.14, -7.8); world.add(shrine.group)
+
+      const bins = streetPack.createBMATrashBins3D(T, toonGrad)
+      bins.group.position.set(3.40, 0.14, -2.4); world.add(bins.group)
+
+      fxState.winStand = streetPack.createWinMotoStand3D(T, toonGrad, {maxAniso})
+      fxState.winStand.group.position.set(-3.08, 0.14, -2.6); fxState.winStand.group.rotation.y = Math.PI / 2
+      fxState.winStand.setNight(initNight); world.add(fxState.winStand.group)
+
+      const taxi = streetPack.createBangkokTaxi3D(T, toonGrad)
+      taxi.group.position.set(-1.12, 0.0, -7.6); taxi.group.rotation.y = Math.PI / 2; world.add(taxi.group)
+
+      const bus = streetPack.createBangkokBus3D(T, toonGrad)
+      bus.group.position.set(1.22, 0.0, -4.8); bus.group.rotation.y = Math.PI / 2; world.add(bus.group)
+
+      sparkPt = new T.PointLight('#ffcf54', 0, 6.5, 1.6)
+      sparkPt.position.set(-2.95, 2.8, -11.0); world.add(sparkPt)
+
+      // Wet neon asphalt reflections (brighten automatically when nightMode turns on)
+      fxState.wetRefls = []
+      for (const [rx, rz, rw, rd, rgb] of [
+        [-1.3, -4.8, 1.4, 5.0, '255,160,60'],
+        [1.3, -6.4, 1.4, 5.2, '90,165,255'],
+        [-1.2, -10.4, 1.4, 4.8, '255,110,90'],
+        [0.0, -3.4, 2.6, 6.5, '165,210,255'],
+      ]) {
+        const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128
+        const g = cv.getContext('2d')
+        const gr = g.createRadialGradient(32, 64, 4, 32, 64, 60)
+        gr.addColorStop(0, `rgba(${rgb},0.85)`); gr.addColorStop(0.55, `rgba(${rgb},0.28)`); gr.addColorStop(1, `rgba(${rgb},0)`)
+        g.fillStyle = gr; g.fillRect(0, 0, 64, 128)
+        const rTex = new T.CanvasTexture(cv); rTex.colorSpace = T.SRGBColorSpace
+        const m = new T.Mesh(new T.PlaneGeometry(rw, rd), new T.MeshBasicMaterial({
+          map: rTex, transparent: true, opacity: initNight ? 0.36 : 0.12, depthWrite: false, blending: T.AdditiveBlending,
+        }))
+        m.rotation.x = -Math.PI / 2; m.position.set(rx, 0.009, rz); m.renderOrder = 1; m.userData.role = 'wet_reflection'
+        world.add(m); fxState.wetRefls.push(m)
+      }
     }
 
     // ---- Load Offline .glb Props ----
@@ -319,12 +434,24 @@
       // Check 2d_insert cutaway beats first
       if (beat.type === '2d_insert') {
         post.draw2DInsert(ctx, beat.insert || {}, u, imgMap)
+        if (scene.hud) post.drawHUD(ctx, scene.hud, f)
         const sub = subtitles.find((s) => f >= s.f0 && f <= s.f1)
         if (sub) post.drawSafeZoneSubtitle(ctx, sub.text, sub.style || {})
         return {png: output.toDataURL('image/png').split(',')[1]}
       }
 
-      const isNight = scene.nightMode !== false
+      const isNight = scene.nightStartFrame !== undefined ? (f >= scene.nightStartFrame) : (scene.nightMode !== false)
+      if (fxState.rowLeft) fxState.rowLeft.setNight(isNight)
+      if (fxState.rowRight) fxState.rowRight.setNight(isNight)
+      if (fxState.bts) fxState.bts.setNight(isNight)
+      if (fxState.util) fxState.util.setNight(isNight)
+      if (fxState.winStand) fxState.winStand.setNight(isNight)
+      if (fxState.skyline) fxState.skyline.setNight(isNight)
+      if (fxState.lightboxes) fxState.lightboxes.forEach((lb) => lb.setNight(isNight))
+      if (fxState.wetRefls) fxState.wetRefls.forEach((m) => { m.material.opacity = isNight ? 0.36 : 0.12 })
+      worldFog.color.set(isNight ? '#121e33' : '#7b8c9e')
+      world.background.set(isNight ? '#0c1524' : '#6c8299')
+
       const lightning = (fxCfg.lightningFrames || []).reduce((acc, lf) => {
         const d = Math.abs(f - lf)
         return d <= 4 ? Math.max(acc, (1 - d / 4.5)) : acc
@@ -334,7 +461,7 @@
         cfg, bound, st: Core.evalActorPath(cfg.waypoints, f, fps),
       }))
       const outdoorActors = actorStates
-        .filter(({st}) => st.visible !== false && st.at && st.at[2] < -3.1)
+        .filter(({st}) => st.visible !== false && st.at && (mode === 'outdoor' || st.at[2] < -3.1))
         .map(({cfg, st}) => ({at: st.at, height: cfg.height || 1.78}))
 
       skydome.draw(isNight, lightning)
@@ -347,8 +474,8 @@
 
       // Exterior/ambient lightning pulse
       ambLight.color.set(isNight ? '#587094' : '#d6cbb8')
-      ambLight.intensity = (isNight ? 0.68 : 0.72) + lightning * 0.55
-      extKey.intensity = (isNight ? 1.25 : 1.35) + lightning * 1.6
+      ambLight.intensity = (isNight ? 0.68 : 0.82) + lightning * 0.55
+      extKey.intensity = (isNight ? 1.25 : 1.45) + lightning * 1.6
 
       if (fxState.glass) fxState.glass.update(f)
       if (fxState.pour) {
@@ -393,6 +520,7 @@
         vignetteAlpha: beat.cam === 'peek' ? 0.46 : 0.30,
       })
 
+      if (scene.hud) post.drawHUD(ctx, scene.hud, f)
       const sub = subtitles.find((s) => f >= s.f0 && f <= s.f1)
       if (sub) post.drawSafeZoneSubtitle(ctx, sub.text, sub.style || {})
 

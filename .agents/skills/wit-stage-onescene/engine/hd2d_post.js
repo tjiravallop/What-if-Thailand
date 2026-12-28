@@ -200,7 +200,7 @@
       // Bold F3 callout badge inside Safe-Zone
       const label = spec.label || 'เพล้ง!!'
       const fSize = Math.round(width * 0.14)
-      ctx.font = `900 ${fSize}px "Noto Sans Thai", "Noto Looped Thai", sans-serif`
+      ctx.font = `900 ${fSize}px "Noto Sans Thai", "Noto Looped Thai", "Loma", sans-serif`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       ctx.save()
@@ -228,7 +228,7 @@
       if (!text) return null
       ctx.save()
       const fSize = Math.max(16, Math.round(width * fontFrac))
-      ctx.font = `bold ${fSize}px "Noto Sans Thai", "Noto Looped Thai", sans-serif`
+      ctx.font = `bold ${fSize}px "Noto Sans Thai", "Noto Looped Thai", "Loma", sans-serif`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       const safeRight = width * 0.85
@@ -283,7 +283,52 @@
       return {text, topFrac: +topFrac.toFixed(3), bottomFrac: +bottomFrac.toFixed(3), leftFrac: +leftFrac.toFixed(3), rightFrac: +rightFrac.toFixed(3), passed}
     }
 
-    return {applyWhipBlur, applyShallowDoF, applyLensRaindrops, applyGradeAndVignette, draw2DInsert, drawSafeZoneSubtitle}
+    // Minimal Reels-safe top HUD (compliance fiction badge + live timeline clock)
+    function drawHUD(ctx, hudCfg, f) {
+      if (!hudCfg) return
+      ctx.save()
+      const padX = Math.round(width * 0.042)
+      const topY = Math.round(height * 0.055)
+      const fSize = Math.max(11, Math.round(width * 0.029))
+      ctx.font = `bold ${fSize}px "Noto Sans Thai", "Noto Looped Thai", "Loma", sans-serif`
+      ctx.textBaseline = 'middle'
+
+      if (hudCfg.topLeftBadge) {
+        const txt = hudCfg.topLeftBadge
+        const tw = ctx.measureText(txt).width
+        const bw = tw + fSize * 1.15
+        const bh = fSize * 1.75
+        ctx.fillStyle = 'rgba(11, 20, 32, 0.76)'
+        ctx.strokeStyle = 'rgba(255, 224, 92, 0.75)'
+        ctx.lineWidth = Math.max(1.5, width * 0.003)
+        ctx.beginPath(); ctx.roundRect(padX, topY, bw, bh, bh * 0.35); ctx.fill(); ctx.stroke()
+        ctx.fillStyle = '#fff5cc'
+        ctx.textAlign = 'left'
+        ctx.fillText(txt, padX + fSize * 0.58, topY + bh * 0.52)
+      }
+
+      const events = hudCfg.clockEvents || []
+      let clockTxt = hudCfg.topRightClock || ''
+      for (const ev of events) {
+        if (f >= (ev.f0 ?? 0)) clockTxt = ev.text
+      }
+      if (clockTxt) {
+        const tw = ctx.measureText(clockTxt).width
+        const bw = tw + fSize * 1.25
+        const bh = fSize * 1.75
+        const bx = width - padX - bw
+        ctx.fillStyle = 'rgba(11, 20, 32, 0.80)'
+        ctx.strokeStyle = 'rgba(255, 110, 96, 0.72)'
+        ctx.lineWidth = Math.max(1.5, width * 0.003)
+        ctx.beginPath(); ctx.roundRect(bx, topY, bw, bh, bh * 0.35); ctx.fill(); ctx.stroke()
+        ctx.fillStyle = '#ffffff'
+        ctx.textAlign = 'right'
+        ctx.fillText(clockTxt, width - padX - fSize * 0.62, topY + bh * 0.52)
+      }
+      ctx.restore()
+    }
+
+    return {applyWhipBlur, applyShallowDoF, applyLensRaindrops, applyGradeAndVignette, draw2DInsert, drawSafeZoneSubtitle, drawHUD}
   }
 
   root.OneScenePost = {createPost}
