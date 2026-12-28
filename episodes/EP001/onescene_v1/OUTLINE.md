@@ -1,6 +1,6 @@
 # EP001 (2.5D One-Scene Reboot · V2 3.6M-Grade Pacing) · หกโมงเย็นที่อโศก
 
-> **สถานะ:** `G1+G2 V2 LOCKED โดยเจ้าของ (Option A + Hybrid + สูตรเร่งเดือด 3.6M + คลิป P9 ขยับจริงในจอมือถือ)`
+> **สถานะ:** `บท V2 ผ่านแล้ว (อนุมัติโดยเจ้าของ) · งานโมชั่นยังไม่ผ่าน (MOTION FAIL หลังรีวิวคลิปทดสอบ 39 วิ draft39s)` — ห้ามเรนเดอร์เต็มหรือข้ามไปทำเสียงจนกว่าจะแก้งานโมชั่นผ่านรีวิวเจ้าของ
 > **ความยาวเป้าหมาย:** **135 วินาที (`2:15` · 3,240 เฟรม @ 24 fps · 9:16 `1080×1920`)** · **ยังไม่เรียก Paid TTS (`tts.enabled: false`)**
 > **เอนจิน:** [`wit-stage-onescene`](../../../.agents/skills/wit-stage-onescene/SKILL.md) (`enclosure: "outdoor"`, `pack_bkk_street.js` + Live Picture-in-Phone `P9` Clips บน `T15/far.png` & `T17/far.png` + แผนที่ 6 สถานีขยับทีละจุด + Survival Status Cards)
 
