@@ -1,9 +1,27 @@
 // Fixed action studies. Locators only, never use these as finished props.
 module.exports=({actor,box,line,label,ink,light,rail,skin,ease,mix,g})=>f=>{
+ // Same flight and rail across the cut. Actors share one stair coordinate system.
+ const flight=(start,dir,phase,pair)=>{
+  const n=Math.floor(phase),u=phase-n,at=start+n*dir
+  const fixed=[at*30+15,344-14*at]
+  const t=dir>0?1-u:u
+  const swing=[fixed[0]+30-60*ease(t,0,.82),
+    fixed[1]-14+14*ease(t,.38,.70)+14*ease(t,.68,1)-6*Math.sin(Math.PI*t)**2]
+  const x=fixed[0]+dir*(u-.5)*30,y=fixed[1]-14*dir*(u-.5)+8
+  const k=.49
+  actor(x,y,k,dir*90,'idle',0,p=>{
+    for(const leg of p.legs)require('./steps.cjs').solve(p,leg,leg.s===(n%2?1:-1)?fixed:swing,x,y,k)
+    for(const a of p.arms)a.hand[0]+=14*a.s*Math.cos(phase*Math.PI)
+  },pair)
+ }
+ if(f<72){
+  const shake=f>28?7*Math.sin((f-28)*2.4)*Math.exp(-(f-28)/9):0
+  for(let i=0;i<22;i++)box(i*30,344-i*14,30,320,rail)
+  line(0,303+shake,640,4+shake,f<36?21:8,light)
+ }
  if(f<36){
-  const drop=ease(f,23,35),open=ease(f,17,28),shake=f>28?7*Math.sin((f-28)*2.4):0
-  for(let i=0;i<8;i++)box(82*i,319-i*32,85,58,rail)
-  line(0,290+shake,640,95+shake,25,light)
+  const drop=ease(f,23,35),open=ease(f,17,28)
+  flight(8,1,f/12,'02/02A')
   line(107,55,259-48*drop,185+130*drop,64,skin)
   for(let i=0;i<4;i++){
    const x=235+i*19-48*drop,y=182-i*5+130*drop
@@ -11,18 +29,15 @@ module.exports=({actor,box,line,label,ink,light,rail,skin,ease,mix,g})=>f=>{
    line(x+16,y+42-32*open,x+12+35*open,y+58-52*open,15,skin)
    line(x,y+6,x+5,y+14,3,light)
   }
-  actor(465+f*2,173-f,.46,90,'walk',f/24,null,'02/02A')
  }else if(f<72){
-  const v=ease(f,36,56),u=ease(f,36,68)
-  for(let i=0;i<6;i++)box(104*i,305-i*34,108,90,rail)
-  line(0,261,640,68,9,light)
+  const v=Math.min(1,(f-36)/24)
   for(let i=0;i<3;i++){
-   actor(325+98*i-50*v,240-i*34+16*v,.49,-90,'stop',v,null,'03/03A')
-   actor(36+98*i+79*u,339-i*34-26*u,.49,90,'walk',(f-36)/24,null,'02/02A')
+   flight(5*i+4,-1,1.5*(2*v-v*v),'03/03A')
+   flight(5*i+1,1,(f-36)/12,'02/02A')
   }
  }else if(f<120){
   box(425,36,29,324,rail);box(187,42,189,89,ink)
-  const t=ease(f,82,115)
+  const t=Math.max(0,Math.min(1,(f-82)/33))
   g.save();g.translate(299+84*t,136+153*t*t);g.rotate(.32*t)
   box(-30,-43,60,86,ink);box(-27,-22,54,12,'#eb87b2');box(11,-64,7,24,ink)
   g.restore()

@@ -1,3 +1,4 @@
+const {feet,solve,px,py,floor}=require('./steps.cjs'),trace=[]
 const {c,g,fs}=require('./probe.cjs'),{sample}=require('./route.cjs')
 const {spawn}=require('child_process'),{once}=require('events')
 const rad=Math.PI/180, mix=(a,b,t)=>a+(b-a)*t
@@ -12,16 +13,31 @@ function actor(x,y,k,angle,motion,t,edit,pair='W16/T16'){
  if(edit)edit(p,a)
  g.save();g.translate(x,y);g.scale(k,k)
  p.front=Math.cos(p.yaw)>=0
- P9.drawPart(g,a,p,null);g.restore()
+ // Smooth the existing P9 rear / three-quarter portrait switch only.
+ if(pair==='W16/T16' && k===2.6 && p.head<162*rad && p.head>153*rad){
+   const alpha=ease(p.head/rad,153,162)
+   const yaw=p.head
+   p.head=153*rad
+   P9.drawPart(g,a,p,null)
+   p.head=162*rad
+   g.globalAlpha=alpha
+   P9.drawPart(g,a,p,'head')
+   p.head=yaw
+ }else P9.drawPart(g,a,p,null)
+ g.restore()
 }
 function route(f){
  const [,x,y,z,h,s,look,support]=sample(f),car=f>=1164
- let X=480-(z-8.24)*90,Y=318-(y+1.6)*90+(x-5.6)*38,K=.60
+ let X=px(z),Y=py(y),K=.60
  if(!car){
-  box(0,284,310,34,'#94abb6');box(0,318,640,42,rail)
-  for(let i=0;i<7;i++)box(467-25.2*i,217+14.4*i,26,105,rail)
+  box(0,318,640,42,rail)
+  for(let i=0;i<7;i++){
+   const edge=px(8.24+.28*i)-12.6,top=py(floor(i))
+   box(edge,top,26,318-top,rail);box(edge,top,25.2,2,light)
+  }
+  box(134,318,180,2,light)
   line(303,229,498,119,6,light)
-  box(307,62,153,36,ink);label('KHEHA  E4 → E5',313,86)
+  box(110,48,163,36,ink);label('KHEHA  E4 → E5',116,72)
   label('STREET',18,310,14,ink)
   actor(52,318,.50,72,'fall',ease(f,1074,1100),null,'02/02A')
   actor(101,318,.47,155,'idle',0,p=>{
@@ -32,7 +48,7 @@ function route(f){
   box(0,36,640,240,rail);box(130,42,380,224,'#c3d3d7')
   box(130,255,380,11,ink);box(130,247,380,5,'#e6b85a')
   box(145,73,113,36,ink);label('E4 ASOK',155,96)
-  const door=178*ease(f,1201,1223)
+  const door=194*ease(f,1201,1223)
   for(const left of [true,false]){
    const u=left?126+door-180:514-door
    box(u,42,180,224,light);box(u+15,60,150,120,'#90aab2')
@@ -41,9 +57,14 @@ function route(f){
   box(0,35,128,231,rail);box(512,35,128,231,rail)
   label('E4 → E5',278,60,17,ink)
  }
- const hold=f>=1125&&f<1142
- const motion=hold?'stop':f>=1216?'idle':'walk'
- let time=hold?ease(f,1125,1128):f>=1216?0:(f-(car?1164:1032))/24
+ const foot=car?null:feet(f)
+ const motion='idle'
+ const time=0
+ if(!car){
+  const load=Math.sin(Math.PI*foot.phase)**2
+  // Compress the knee under load and carry the pelvis over the planted foot.
+  Y+=6+2*(1-load)+4*ease(f,1118,1125)*(1-ease(f,1129,1141))+4*ease(f,1154,1161)
+ }
  const offset=car?90:-90
  actor(X,Y,K,s+offset,motion,time,(p,a)=>{
    // Witness strip behind the projected right shoulder. Check for exposed proxy colour.
@@ -52,11 +73,26 @@ function route(f){
    box(u-1,v,3,8,'#ff00ff')
    const legs=P9.pose({...a,angle:h+offset},time,time)
    p.legs=legs.legs;p.hip=legs.hip;p.head=(look+offset)*rad
-   if(hold){
-     const l=p.legs.find(l=>l.s===1)
-     const dx=(480-(10.95-8.24)*90-X)/K-l.heel[0],dy=(318-.05*38-Y)/K-l.heel[1]
-     for(let j of [l.foot,l.toe,l.heel]){j[0]+=dx;j[1]+=dy}
-     l.knee[0]+=dx*.5
+   if(!car){
+    const {fixed,swing,side,i,phase}=foot
+    const amplitude=1-ease(f,1118,1126)+ease(f,1137,1148)
+    for(const arm of p.arms){
+     const arc=arm.s*Math.cos(Math.PI*(i+phase))*amplitude
+     arm.hand[0]+=17*arc;arm.elbow[0]+=9*arc;arm.hand[1]-=4*arc*arc
+    }
+    for(const leg of p.legs){
+     const planted=leg.s===side
+     const [cx,cy,d]=solve(p,leg,planted?fixed:swing,X,Y,K)
+     trace.push([f,i,leg.s,planted,cx,cy,d,leg.knee[0]*K+X,leg.knee[1]*K+Y])
+    }
+   }else{
+    // Alternate stance over the sill, then pivot on the spot.
+    for(const l of p.legs){
+     const lift=Math.sin(Math.PI*ramp(f,...(l.s===1?[1164,1176]:[1176,1190])))**2
+     const finish=l.s===1?Math.sin(Math.PI*ramp(f,1190,1200))**2:0
+     const v=lift+finish
+     l.foot[1]-=18*v;l.knee[1]-=13*v;l.knee[0]+=5*l.s*v
+    }
    }
  })
  const rgba=g.getImageData(0,0,640,360).data
@@ -93,7 +129,7 @@ function reveal(f){
    const u=346-4*mix(.165,.110,pull)/.00676,v=894-4*mix(1.240,1.215,pull)/.00676
    if(pull){line(u,v,u+32*pull,v+17,3,ink);line(u,v,u+23*pull,v+26,2,ink)}
    const swing=f<2952?0:f<2963?ease(f,2952,2962)*24:f<2974?24-36*ease(f,2962,2973):-12+12*ease(f,2973,2994)
-   const bx=mix(254,298,hit),by=mix(180,198,hit)
+   const bx=mix(254,298,ramp(f,2926,2940)**1.5),by=mix(180,198,hit)
    line(u,v,bx,by,5,ink)
    box(305,187,21,22,ink);box(309,191,13,14,rail)
    box(bx-7,by-8,14,16,light)
@@ -131,6 +167,7 @@ async function clip(name,lo,hi,fn){
 }
 F3Wardrobe.ready.then(async()=>{
  await clip('S19-21',1032,1224,route)
+ if(trace.length)fs.writeFileSync(process.argv[2]+'/soles.json',JSON.stringify(trace))
  await clip('S45-46',2892,3024,reveal)
  await clip('S48-49',3072,3240,reveal)
  await clip('S01-05',0,216,require('./opening.cjs')({actor,box,line,label,ink,light,rail,skin,ease,mix,g}))

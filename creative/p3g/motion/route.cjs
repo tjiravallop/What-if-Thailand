@@ -6,8 +6,8 @@ const keys=[ // F,x,y,z,pelvis,shoulders,gaze,support
  [1074,5.60,-.96,9.08,0,0,-12,'L'],
  [1088,5.60,-1.12,9.36,0,0,-30,'R'],
  [1103,5.60,-1.28,9.64,0,0,-48,'L'],
- [1107,5.60,-1.44,9.92,0,0,-50,'R'],
- [1112,5.60,-1.60,10.20,0,0,-56,'L'],
+ [1109,5.60,-1.44,9.92,0,0,-50,'R'],
+ [1115,5.60,-1.60,10.20,0,0,-56,'L'],
  [1119,5.60,-1.60,10.54,0,0,-64,'R'],
  [1125,5.46,-1.60,10.88,0,0,-72,'L'],
  [1128,5.46,-1.60,10.88,0,0,-82,'L'],
@@ -29,6 +29,10 @@ function sample(f){
  if(!Number.isInteger(f)||f<1032||f>=1224)throw Error('outside S19–21')
  const i=keys.findLastIndex(k=>k[0]<=f),a=keys[i],b=keys[i+1]||a
  const v=a.slice(1,7).map((x,j)=>x+(b[j+1]-x)*(f-a[0])/(b[0]-a[0]||1))
+ if(f<1164){
+   const {side}=require('./steps.cjs').step(f)
+   return [f,...v.map(x=>+x.toFixed(4)),side===1?'L':'R']
+ }
  return [f,...v.map(x=>+x.toFixed(4)),a[7]]
 }
 module.exports={keys,sample}
