@@ -15,7 +15,7 @@
 
 ## 2. คิวผลิตตอน (EP001 2.5D One-Scene Reboot · EP002 · EP003 · Pilot)
 
-- **EP001 (รีบูต 2.5D One-Scene · G1 ร่างโครงพร้อมรีวิว):** ร่างโครง G1 อยู่ที่ [episodes/EP001/onescene_v1/OUTLINE.md](episodes/EP001/onescene_v1/OUTLINE.md) (135 วิ · ฉากเดี่ยว 360° สุขุมวิทใต้สกายวอล์ก BTS อโศก `pack_bkk_street` + `2d_insert` + สูตร `REF_002`) — **รอเจ้าของอนุมัติ G1 (เลือกฉาก/เส้นเรื่อง) ก่อนขึ้น `scene.json` และทดสอบ `--stills-only`**
+- **EP001 (รีบูต 2.5D One-Scene · G1 LOCKED):** เจ้าของล็อก **Option A (ถนนใต้สกายวอล์ก BTS อโศก `pack_bkk_street`) + แบบ Hybrid (ปริศนา 6 สถานี + เมล็ดเชื่อม S01: `G01/G02/G03` & คลิป `17:45/17:50` → `18:01` แท็กซี่)** ใน [episodes/EP001/onescene_v1/OUTLINE.md](episodes/EP001/onescene_v1/OUTLINE.md) — **คิวถัดไป (Gate G2):** ขึ้น `scene.json` + กราฟิก `2d_insert` + รัน `--stills-only` ตรวจ 7-Gate QA ก่อนเรนเดอร์จริง/TTS
 - **Pilot P1 คิวถัดไป ([PILOT.md](production/pilots/hospital_queue/PILOT.md)):** P1-D เจ้าของเลือกเสียง B ภาพตรง A 576/576f · **ค้าง:** P1-A/B (ภาพ 6 ช็อต + คลิปเงียบ 540p) รอรีวิวเจ้าของ, P1-C ขาด VO จริง 7 คิว และ SFX 4 รายการ (`waiting_room`, `ticket_printer`, `chair_slide`, `warm_pad`) รอตรวจสิทธิ์
 - **EP002 R03 (`wit/ep002/r03-g5-motion` @ `569fb40`, แยกอยู่นอกสาขานี้):** R03 G1 ผ่านแล้ว · **ค้าง:** R03 G2 (39 ช็อต 140 วิ) รอรีวิว/ล็อกเวลาหลังฟังเสียงจริง, คลิป `EP002_R03` บน Drive รอตรวจ QA และสิทธิ์ SFX ก่อนรวมเข้า `work`
 - **S01 & EP003 Story:** [S01 Director’s Cut V2](episodes/S01-story/directors-cut-v2/README.md) (EP001–003, 120 คิว) และ [EP003 G1 R04/R05](episodes/EP003/r04/README.md) (40 คิว, 149 วิ) รอเจ้าของรีวิว G1 และทดสอบเวลาเสียงจริง
