@@ -135,6 +135,101 @@
         ctx.restore()
       }
 
+      // Helper: detailed F3 comic-inked Thai security walkie-talkie wrapped with diagonal pink tape/cloth!
+      function drawPinkTapedWalkieTalkie(x, y, bodyH, rotRad = 0) {
+        const bw = bodyH * 0.54
+        const bh = bodyH
+        const inkW = Math.max(1.8, bodyH * 0.042)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(rotRad)
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round'
+
+        // Tall tapered rubber whip antenna (top-right) + knurled collar
+        ctx.fillStyle = '#141a21'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = inkW
+        ctx.beginPath()
+        ctx.moveTo(bw * 0.16, -bh * 0.48)
+        ctx.lineTo(bw * 0.21, -bh * 1.28)
+        ctx.lineTo(bw * 0.31, -bh * 1.28)
+        ctx.lineTo(bw * 0.36, -bh * 0.48)
+        ctx.closePath(); ctx.fill(); ctx.stroke()
+        ctx.fillStyle = '#475566'
+        ctx.fillRect(bw * 0.13, -bh * 0.58, bw * 0.26, bh * 0.11)
+        ctx.strokeRect(bw * 0.13, -bh * 0.58, bw * 0.26, bh * 0.11)
+
+        // Two top rotary knobs (volume & channel)
+        for (const [kx, kw, kh] of [[-bw * 0.34, bw * 0.20, bh * 0.12], [-bw * 0.08, bw * 0.18, bh * 0.10]]) {
+          ctx.fillStyle = '#2c3642'
+          ctx.beginPath(); ctx.roundRect(kx, -bh * 0.50 - kh, kw, kh + 2, 2); ctx.fill(); ctx.stroke()
+        }
+
+        // Side PTT (Push-To-Talk) rubber button on left edge
+        ctx.fillStyle = '#d9483b'
+        ctx.beginPath(); ctx.roundRect(-bw * 0.62, -bh * 0.30, bw * 0.14, bh * 0.24, 2); ctx.fill(); ctx.stroke()
+
+        // Main rugged matte-charcoal walkie-talkie chassis (tapered shoulder + bevel highlight)
+        ctx.fillStyle = '#222b35'
+        ctx.beginPath()
+        ctx.roundRect(-bw * 0.5, -bh * 0.5, bw, bh, bw * 0.14)
+        ctx.fill(); ctx.stroke()
+        ctx.fillStyle = '#334150'
+        ctx.fillRect(-bw * 0.40, -bh * 0.44, bw * 0.12, bh * 0.86)
+
+        // Upper perforated speaker grille slits + red TX LED
+        ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(1.2, bodyH * 0.026)
+        for (let i = 0; i < 4; i++) {
+          const sy = -bh * 0.38 + i * bh * 0.055
+          ctx.beginPath(); ctx.moveTo(-bw * 0.32, sy); ctx.lineTo(bw * 0.28, sy); ctx.stroke()
+        }
+        ctx.fillStyle = '#ff3b3b'
+        ctx.beginPath(); ctx.arc(bw * 0.34, -bh * 0.38, Math.max(1.8, bw * 0.065), 0, Math.PI * 2); ctx.fill()
+
+        // Green-lit mini LCD display ('CH04')
+        ctx.fillStyle = '#8fd694'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(1.3, inkW * 0.75)
+        ctx.fillRect(-bw * 0.36, -bh * 0.14, bw * 0.72, bh * 0.15)
+        ctx.strokeRect(-bw * 0.36, -bh * 0.14, bw * 0.72, bh * 0.15)
+
+        // MULTI-WRAP DIAGONAL PINK TAPE / CLOTH BAND (3 overlapping criss-cross wraps + loose tail flap!)
+        ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(1.5, inkW * 0.82)
+        // Loose fluttering pink cloth/tape tail sticking out right side
+        ctx.fillStyle = '#d63384'
+        ctx.beginPath()
+        ctx.moveTo(bw * 0.48, bh * 0.10)
+        ctx.lineTo(bw * 0.88, bh * 0.24)
+        ctx.lineTo(bw * 0.78, bh * 0.40)
+        ctx.lineTo(bw * 0.48, bh * 0.28)
+        ctx.closePath(); ctx.fill(); ctx.stroke()
+
+        // Wrap layer 1 (angled down-right)
+        ctx.fillStyle = '#e84393'
+        ctx.beginPath()
+        ctx.moveTo(-bw * 0.54, bh * 0.03); ctx.lineTo(bw * 0.54, bh * 0.14)
+        ctx.lineTo(bw * 0.54, bh * 0.31); ctx.lineTo(-bw * 0.54, bh * 0.20)
+        ctx.closePath(); ctx.fill(); ctx.stroke()
+
+        // Wrap layer 2 (angled up-right criss-cross)
+        ctx.fillStyle = '#ff6bb5'
+        ctx.beginPath()
+        ctx.moveTo(-bw * 0.54, bh * 0.22); ctx.lineTo(bw * 0.54, bh * 0.08)
+        ctx.lineTo(bw * 0.54, bh * 0.23); ctx.lineTo(-bw * 0.54, bh * 0.37)
+        ctx.closePath(); ctx.fill(); ctx.stroke()
+
+        // Wrap layer 3 (tight lower wrap + bright cloth highlight fold)
+        ctx.fillStyle = '#ff85c2'
+        ctx.beginPath()
+        ctx.moveTo(-bw * 0.53, bh * 0.30); ctx.lineTo(bw * 0.53, bh * 0.35)
+        ctx.lineTo(bw * 0.53, bh * 0.44); ctx.lineTo(-bw * 0.53, bh * 0.39)
+        ctx.closePath(); ctx.fill(); ctx.stroke()
+
+        // Subtle cloth fold crease lines
+        ctx.strokeStyle = '#9c1b5b'; ctx.lineWidth = Math.max(1.0, inkW * 0.5)
+        ctx.beginPath()
+        ctx.moveTo(-bw * 0.38, bh * 0.24); ctx.lineTo(bw * 0.36, bh * 0.14)
+        ctx.moveTo(-bw * 0.34, bh * 0.12); ctx.lineTo(bw * 0.32, bh * 0.24)
+        ctx.stroke()
+        ctx.restore()
+      }
+
       if (spec.preset === 'custom_image' && spec.imageKey && imgMap[spec.imageKey]) {
         ctx.fillStyle = '#0c1420'; ctx.fillRect(0, 0, width, height)
         const img = imgMap[spec.imageKey]
@@ -197,21 +292,12 @@
         ctx.fillRect(g3x - width * 0.012, floorY - vpH * 0.22, width * 0.024, width * 0.030)
         ctx.strokeRect(g3x - width * 0.012, floorY - vpH * 0.22, width * 0.024, width * 0.030)
 
-        // Tumbling / dropped PINK-TAPED WALKIE-TALKIE on yellow safety strip + pulsing golden focus ring
+        // Tumbling / dropped PINK-TAPED WALKIE-TALKIE on yellow safety strip + crisp F3 magnifying loupe!
         const dropT = Math.min(1, drift * 1.5)
-        const radX = -vpW * 0.08 + vpW * 0.04 * dropT
-        const radY = floorY - vpH * 0.24 * (1 - dropT * dropT) + vpH * 0.04
-        ctx.save()
-        ctx.translate(radX, radY)
-        ctx.rotate(-0.4 + 1.9 * dropT)
-        const rw = width * 0.068, rh = width * 0.036
-        ctx.fillStyle = '#1c242c'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(2, width * 0.005)
-        ctx.fillRect(-rw * 0.5, -rh * 0.5, rw, rh); ctx.strokeRect(-rw * 0.5, -rh * 0.5, rw, rh)
-        ctx.fillRect(rw * 0.30, -rh * 1.15, rw * 0.14, rh * 0.70) // antenna
-        ctx.fillStyle = '#ff5eb8' // BRIGHT PINK TAPE!
-        ctx.fillRect(-rw * 0.22, -rh * 0.44, rw * 0.44, rh * 0.88)
-        ctx.restore()
-        const ringR = width * (0.062 + 0.010 * Math.sin(tSec * 12))
+        const radX = -vpW * 0.10 + vpW * 0.05 * dropT
+        const radY = floorY - vpH * 0.22 * (1 - dropT * dropT) + vpH * 0.03
+        drawPinkTapedWalkieTalkie(radX, radY, width * 0.105, -0.35 + 1.55 * dropT)
+        const ringR = width * (0.078 + 0.010 * Math.sin(tSec * 12))
         ctx.strokeStyle = '#ffe052'; ctx.lineWidth = Math.max(2.5, width * 0.007)
         ctx.beginPath(); ctx.arc(radX, radY, ringR, 0, Math.PI * 2); ctx.stroke()
         ctx.restore() // end viewport clip
@@ -230,7 +316,7 @@
         ctx.fillStyle = 'rgba(12, 18, 28, 0.96)'; ctx.fillRect(px, botY, pw, ph * 0.18)
         ctx.font = `bold ${Math.round(width * 0.029)}px ${THAI_FONT}`
         ctx.fillStyle = '#ffd966'
-        ctx.fillText(spec.part === 2 ? '@asok_live: วิทยุเทปชมพูหล่น! ทุกคนถอยด่วน!!' : '@bkk_commuter: เฮ้ย! อย่าขึ้นขบวนนี้!!', px + pw * 0.045, botY + ph * 0.048)
+        ctx.fillText(spec.part === 2 ? '@asok_live: วิทยุผ้าพันสีชมพูหล่น! ทุกคนถอยด่วน!!' : '@bkk_commuter: เฮ้ย! อย่าขึ้นขบวนนี้!!', px + pw * 0.045, botY + ph * 0.048)
         ctx.fillStyle = '#c8d8e8'; ctx.font = `${Math.round(width * 0.026)}px ${THAI_FONT}`
         ctx.fillText('@sukhumvit_now: ประตูเปิดแล้วคนวิ่งกรูลงบันไดเลย', px + pw * 0.045, botY + ph * 0.10)
         ctx.fillStyle = '#38485a'; ctx.fillRect(px + pw * 0.045, botY + ph * 0.145, pw * 0.91, Math.max(3, height * 0.004))
@@ -252,7 +338,7 @@
         ctx.beginPath(); ctx.rect(vpX, vpY, vpW, vpH); ctx.clip()
         const shakeX = Math.sin(tSec * 7.2) * width * 0.009
         const shakeY = Math.cos(tSec * 6.4) * height * 0.005
-        const zoom = (spec.part === 2 ? 1.24 : 1.06) + 0.10 * u
+        const zoom = (spec.part === 2 ? 1.18 : 1.04) + 0.08 * u
         ctx.translate(vpX + vpW * 0.5 + shakeX, vpY + vpH * 0.5 + shakeY)
         ctx.scale(zoom, zoom)
         const bg = imgMap[spec.bgKey || 't17_cabin']
@@ -263,20 +349,29 @@
           ctx.fillStyle = '#1e2b38'; ctx.fillRect(-vpW * 0.5, -vpH * 0.5, vpW, vpH)
         }
         // REAL P9 Security Guard (05/05A) inside BTS train cabin calling for help!
-        drawP9InPhone('05/05A', -vpW * 0.05, vpH * 0.44, vpH * 0.70, {
+        drawP9InPhone('05/05A', -vpW * 0.14, vpH * 0.44, vpH * 0.70, {
           motion: 'idle', angle: 0, face: 'fear', zombie: false, phase: 0.3,
         })
-        // Highlighted PINK-TAPED WALKIE-TALKIE held at chest + pulsing red match reticle
-        const rx = vpW * 0.06, ry = vpH * 0.04
-        const rw = width * 0.058, rh = width * 0.095
-        ctx.fillStyle = '#1b222c'; ctx.strokeStyle = '#0B1C29'; ctx.lineWidth = Math.max(2, width * 0.005)
-        ctx.beginPath(); ctx.roundRect(rx - rw * 0.5, ry - rh * 0.5, rw, rh, 4); ctx.fill(); ctx.stroke()
-        ctx.fillRect(rx + rw * 0.24, ry - rh * 0.92, rw * 0.14, rh * 0.46)
-        ctx.fillStyle = '#ff5eb8' // EXACT SAME PINK TAPE!
-        ctx.fillRect(rx - rw * 0.46, ry + rh * 0.02, rw * 0.92, rh * 0.34)
-        const pulse = 1.0 + 0.09 * Math.sin(tSec * 14)
+        // Small walkie-talkie at guard's chest/hand + callout leader line to crisp close-up magnifying loupe on right!
+        const hx = -vpW * 0.04, hy = vpH * 0.04
+        drawPinkTapedWalkieTalkie(hx, hy, width * 0.085, -0.18)
+
+        const lx = vpW * 0.22, ly = -vpH * 0.02
+        const lR = width * 0.155
+        const pulse = 1.0 + 0.04 * Math.sin(tSec * 12)
+        ctx.strokeStyle = '#ff4747'; ctx.lineWidth = Math.max(2, width * 0.006)
+        ctx.setLineDash([6, 4])
+        ctx.beginPath(); ctx.moveTo(hx + width * 0.03, hy); ctx.lineTo(lx - lR * 0.82, ly); ctx.stroke()
+        ctx.setLineDash([])
+        // Magnifying zoom circle backdrop + large unmistakable F3 pink-taped walkie-talkie!
+        ctx.save()
+        ctx.fillStyle = 'rgba(14, 20, 30, 0.92)'
+        ctx.beginPath(); ctx.arc(lx, ly, lR * pulse, 0, Math.PI * 2); ctx.fill()
+        ctx.clip()
+        drawPinkTapedWalkieTalkie(lx - width * 0.012, ly + width * 0.045, width * 0.165, -0.14)
+        ctx.restore()
         ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = Math.max(3, width * 0.009)
-        ctx.beginPath(); ctx.arc(rx, ry, width * 0.088 * pulse, 0, Math.PI * 2); ctx.stroke()
+        ctx.beginPath(); ctx.arc(lx, ly, lR * pulse, 0, Math.PI * 2); ctx.stroke()
         ctx.restore() // end cabin clip
 
         // Top timestamp bar showing EARLIER 17:45 timestamp!
