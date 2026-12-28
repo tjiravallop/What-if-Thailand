@@ -26,6 +26,7 @@
 | **คลังฉาก T14–T48 & Props 166 ชิ้น** | [HANDOFF_INDEX.json](creative/environments/handoff/HANDOFF_INDEX.json) · [props manifest](creative/environments/handoff/props_library/manifest.json) | 35 ฉาก TRUE F3 + 166 พร็อพพื้นใส (เช็กของเดิมก่อนเจนใหม่เสมอ) |
 | **ฉาก 2.5D Corridor (H01 Audit)** | [creative/environments/stage_25d_art/](creative/environments/stage_25d_art/README.md) | สเปกและการจัดฉากทางเดิน 2.5D + ข้อจำกัดช็อตใกล้ |
 | **แผนที่สาขาและ P2 CI** | [docs/P2_NEXT.md](docs/P2_NEXT.md) · [tools/ci/README.md](tools/ci/README.md) | คิว P2-I และคำสั่งรัน CI (`tools/ci/run_ci.py`) |
+| **เกณฑ์คู่แข่ง 2D/2.5D ล้านวิว (FB & YT)** | [REF_002 Benchmark](docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md) · [คลังเรฟ](docs/references/README.md) | วิเคราะห์เต็มคลิป 11 FB Reels + 10 YT 1M+ (โครงบีต 2 นาที, HUD, Prop Insert, Safe Area ซับ, สูตรปก) สำหรับ EP001 2.5D |
 
 ---
 
