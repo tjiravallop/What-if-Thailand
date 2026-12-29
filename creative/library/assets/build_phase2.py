@@ -552,33 +552,54 @@ def build_cast_collision_rules(rows: list[dict], cast_records: list[dict], by_pa
     reserved_pairs = []
     for pair in sorted(set(by_pair.keys()) | {"W05/T05", "01/01A"}):
         recs = by_pair.get(pair, [])
-        actors = sorted({r["actor_code"] for r in recs})
-        eps = sorted({r["episode"] for r in recs})
+        episodes_by_actor: dict[str, list[str]] = {}
+        source_by_actor: dict[str, str] = {}
+        by_actor_tmp: dict[str, set[str]] = defaultdict(set)
+        for r in recs:
+            by_actor_tmp[r["actor_code"]].add(r["episode"])
+        for actor_code, ep_set in sorted(by_actor_tmp.items()):
+            episodes_by_actor[actor_code] = sorted(ep_set)
+            source_by_actor[actor_code] = "CAST_CSV"
+
         if pair == "W05/T05":
-            note = "CONFLICT_PENDING_00: ล็อกให้ G03 (EP001 V4, c7f4723) แล้ว แต่ใน cast.csv เดิมยังผูก YUM (EP025-27, EP030) — ต้องให้ 00 ย้าย YUM"
-            actors = sorted(set(actors) | {"G03"})
-            eps = sorted(set(eps) | set(g03_eps))
+            # Lock G03 = W05/T05 with G03's own episodes ONLY; keep YUM's episodes strictly from cast.csv!
+            episodes_by_actor["G03"] = sorted(g03_eps)
+            source_by_actor["G03"] = "LOCKED_OWNER_APPROVED_EP001"
+            note = (
+                "CONFLICT_PENDING_00: ล็อกให้ G03 (EP001 V4, c7f4723) แล้ว "
+                "แต่ใน cast.csv เดิม YUM ยังถือครอง W05/T05 ในตอน ['EP025', 'EP026', 'EP027', 'EP030'] "
+                "(ชนในตอนเดียวกันเฉพาะ EP027, ไม่ได้ชนใน EP001)"
+            )
         elif pair == "W16/T16":
-            note = "LEGACY_ARCHIVED_G03: เดิมเป็น G03 ใน cast.csv; เก็บเป็นทรัพยากรเดิมในคลังหลังเปลี่ยน G03 -> W05/T05 (ห้ามใช้ซ้ำกับ G03 ในตอนเดียวกัน)"
+            note = (
+                "LEGACY_ARCHIVED_G03: เดิมเป็น G03 ใน cast.csv; เก็บเป็นทรัพยากรเดิมในคลัง "
+                "หลังล็อก G03 -> W05/T05 (ห้ามใช้ซ้ำกับ G03 ในตอนเดียวกัน)"
+            )
         elif pair == "01/01A":
+            episodes_by_actor["FASAI_EP002"] = ["EP002"]
+            source_by_actor["FASAI_EP002"] = "EP002_R03_SH08_SPECIAL"
             note = "EP002_R03_SH08_FASAI: ใช้เป็นฟ้าใสเฉพาะ EP002 SH08 (ห้ามประกบคู่กับ FAH 09/09A ในเหตุการณ์เดียวกัน)"
-            actors = ["FASAI_EP002"]
-            eps = ["EP002"]
         else:
             note = recs[0]["role"] if recs else ""
+
+        actors = sorted(episodes_by_actor.keys())
+        union_eps = sorted({ep for eps_list in episodes_by_actor.values() for ep in eps_list})
         reserved_pairs.append({
             "pair": pair,
             "outfit": pair.split("/")[0],
             "head": pair.split("/")[1],
             "actors": actors,
-            "episodes": eps,
+            "episodesByActor": episodes_by_actor,
+            "sourceByActor": source_by_actor,
+            "episodes": union_eps,
             "note": note,
         })
 
     return {
-        "schemaVersion": "ASSET-LIB-P2-CAST-GUARD-1.0",
+        "schemaVersion": "ASSET-LIB-P2-CAST-GUARD-1.1",
         "base": CONTENT_BASE,
         "phase1Commit": PHASE1_BASE,
+        "hardeningFix": "INT-GAP-03",
         "internalOnly": True,
         "castCsvSource": "episodes/S01-story/r02/cast.csv",
         "castCsvModified": False,
@@ -587,15 +608,15 @@ def build_cast_collision_rules(rows: list[dict], cast_records: list[dict], by_pa
             {
                 "ruleId": "CAST-01",
                 "severity": "P0_BLOCK",
-                "name": "No Duplicate Pair Across Distinct Roles (ห้ามใช้คู่ชุด/หัวซ้ำข้ามบทบาท)",
-                "condition": "2 บทบาทต่างกัน (actor_code ต่างกัน) ใช้ actor pair (outfit/head) เดียวกันในซีซัน",
-                "action": "BLOCK ทันทีและส่ง 00 ต้นตัดสินใจรีแคสต์ก่อนผลิต",
+                "name": "No Duplicate Pair Across Distinct Roles (ห้ามใช้คู่ชุด/หัวซ้ำข้ามบทบาท — แยกชนตอนเดียวกับจองข้ามตอน)",
+                "condition": "2 บทบาทต่างกัน (actor_code ต่างกัน) ใช้ actor pair (outfit/head) เดียวกัน โดยตรวจตอนของแต่ละบทบาทแยกจาก episodesByActor (ห้ามรวมตอนข้ามบทบาท): แยก SAME_EPISODE_COLLISION (ชนในตอนเดียวกัน) ออกจาก CROSS_EPISODE_RESERVATION (จองคู่คนละตอน)",
+                "action": "BLOCK ทั้ง 2 กรณี (P0_BLOCK) และรายงานตอนจริงแยกตาม actor_code เพื่อให้ 00 ต้นตัดสินใจโดยไม่สับสนว่าชนในตอนที่ไม่ได้อยู่ร่วมกัน",
             },
             {
                 "ruleId": "CAST-02",
                 "severity": "P0_BLOCK",
                 "name": "No Duplicate Head Identity Across Distinct Roles (ห้ามใช้หัวเดียวกันข้ามบทบาท)",
-                "condition": "2 บทบาทต่างกันใช้ head ID เดียวกันแม้สวมชุดต่างกัน (ยกเว้นตัวละครเดิมเปลี่ยนชุดตามบท)",
+                "condition": "2 บทบาทต่างกันใช้ head ID เดียวกันแม้สวมชุดต่างกัน (ตรวจตอนแยกตาม episodesByActor; ยกเว้นตัวละครเดิมเปลี่ยนชุดตามบท)",
                 "action": "BLOCK ทันทีเพื่อป้องกันคนดูสับสนตัวตนข้ามตอน (รวมกฎ EP002 ห้ามประกบ 01/01A กับ 09/09A และห้ามสลับหัว 01B ปน 01A)",
             },
             {
@@ -609,14 +630,14 @@ def build_cast_collision_rules(rows: list[dict], cast_records: list[dict], by_pa
                 "ruleId": "CAST-04",
                 "severity": "P1_WARN",
                 "name": "Same-Episode Outfit Collision (คนละบทบาทใส่ชุดเดียวกันในตอนเดียวกัน)",
-                "condition": "2 บทบาทต่างกันในตอนเดียวกันใช้ outfit ID เดียวกัน (คนละหัว)",
+                "condition": "2 บทบาทต่างกันในตอนเดียวกันใช้ outfit ID เดียวกัน (ตรวจเฉพาะตอนจริงของบทบาทอื่นจาก episodesByActor)",
                 "action": "WARN ให้ผู้กำกับ/02 อาร์ตแยกเฟรม แยกฝั่ง หรือตรวจไม่ให้ยืนคู่กันจนสับสน",
             },
             {
                 "ruleId": "CAST-05",
                 "severity": "P1_WARN",
                 "name": "Infected vs Living Base Outfit Collision (ตัวละครปกติกับซอมบี้ชุดเดียวกันในตอนเดียวกัน)",
-                "condition": "ตัวละครปกติ XX/XXA กับซอมบี้ XX/ZXX ออกในตอนเดียวกัน",
+                "condition": "ตัวละครปกติ XX/XXA กับซอมบี้ XX/ZXX ออกในตอนเดียวกัน (ตรวจเฉพาะตอนจริงจาก episodesByActor)",
                 "action": "WARN ให้ยืนยันตามบทว่าเป็นคนเดียวกันที่ติดเชื้อ หรือแยกฉากไม่ให้เกิดความสับสน",
             },
             {

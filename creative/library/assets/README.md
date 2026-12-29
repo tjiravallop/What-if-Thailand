@@ -86,16 +86,23 @@ python3 creative/library/assets/library.py --check-cast W05/T05 --role YUM --epi
 
 ### 4) กฎป้องกันตัวละคร ID ชนกัน ([cast_collision_rules.json](cast_collision_rules.json))
 - บังคับ 6 กฎ (`CAST-01..CAST-03` ระดับ `P0_BLOCK`, `CAST-04..CAST-06` ระดับ `P1_WARN`) ตรวจกับ `episodes/S01-story/r02/cast.csv` (168 แถว, **ไม่แก้ไฟล์จริง**)
-- **เคสชนระดับ P0 ที่ตรวจพบ:** `COL-G03-YUM-W05-T05` — ล็อก `G03 = W05/T05` แล้ว แต่ใน `cast.csv` เดิม `YUM` (ยูมิ) ยังใช้ `W05/T05` ใน `EP025, EP026, EP027, EP030` (ชนตรงตอนเดียวกันใน **EP027**) · เสนอ 3 ตัวเลือกหญิง `R02` ว่าง 100% ทั้งซีซันสำหรับรีแคสต์ `YUM` (`W18/T18`, `W07/T07`, `W11/T11`) ให้ `00 ต้น` ตัดสินใจ โดยเก็บ `W16/T16` ไว้ในคลังเดิม
+- **เคสชนระดับ P0 ที่ตรวจพบ:** `COL-G03-YUM-W05-T05` — ล็อก `G03 = W05/T05` แล้ว แต่ใน `cast.csv` เดิม `YUM` (ยูมิ) ยังใช้ `W05/T05` ใน `EP025, EP026, EP027, EP030` (ชนตรงตอนเดียวกันใน **EP027**, ไม่ได้ชนใน **EP001**) · เสนอ 3 ตัวเลือกหญิง `R02` ว่าง 100% ทั้งซีซันสำหรับรีแคสต์ `YUM` (`W18/T18`, `W07/T07`, `W11/T11`) ให้ `00 ต้น` ตัดสินใจ โดยเก็บ `W16/T16` ไว้ในคลังเดิม
 - **แจ้งเตือนระดับ P1 ที่มีอยู่ใน `cast.csv`:** พบ `CAST-04` (คนละบทบาทใส่ชุดเดียวกันในตอนเดียวกัน) 10 คู่ และ `CAST-05` (ตัวละครปกติกับซอมบี้ชุดเดียวกันใน EP020: `25/25A` vs `25/Z25`) 1 คู่
+
+### 5) Hardening 01 · ปิดช่องว่าง `INT-GAP-03` ([test_hardening.py](test_hardening.py))
+- **สาเหตุที่พบใน Pilot 01 (`3be0a46`):** รุ่นก่อนหน้าเก็บเฉพาะลิสต์รวม `episodes` ของทุกบทบาทใน `reservedPairs` เมื่อ `W05/T05` มีทั้ง `G03` และ `YUM` ระบบจึงนำตอนของ `G03` (`EP001`) ไปรวมกับ `YUM` และรายงานผิดว่า `YUM` ชนใน `EP001`
+- **วิธีแก้ไขและป้องกันไม่ให้เกิดซ้ำ:**
+  1. เก็บ `episodesByActor` และ `sourceByActor` แยกตาม `actor_code` ทุกคู่ใน [cast_collision_rules.json](cast_collision_rules.json) (`YUM` อ่านตรงจาก `cast.csv` = `['EP025', 'EP026', 'EP027', 'EP030']` ไม่มี `EP001`; `G03` ล็อกเป็น `W05/T05`)
+  2. แก้ `CAST-01/02/04/05` ใน [library.py](library.py) ให้ตรวจเฉพาะตอนจริงของบทบาทอื่นทีละบทบาท และแยก `collisionScope` เป็น **`SAME_EPISODE_COLLISION`** (ชนจริงในตอนเดียว เช่น `EP027`) vs **`CROSS_EPISODE_RESERVATION`** (จองคู่ข้ามตอน เช่น `G03@EP001` vs `YUM@EP025,26,27,30`) โดยยังคง **`P0_BLOCK`** ทั้งสองกรณี
+  3. ล็อกด้วยชุด Regression Test [test_hardening.py](test_hardening.py) ครบ 5 เงื่อนไข (`G03@EP001`, ชนจริง `EP027`, บทบาทเดิมใช้ซ้ำ `PASS`, ห้าม `T09`/`T10` ใน `safe-internal`, และคง `internalOnly: true` + ไม่แก้ `cast.csv`)
 
 ## ตรวจซ้ำ
 
 ```sh
 python3 creative/library/assets/build_phase2.py
 python3 creative/library/assets/library.py --check
-python3 creative/library/assets/build.py
+python3 creative/library/assets/test_hardening.py
 git diff -- creative/library/assets/
 ```
 
-คำสั่งแรกสร้างไฟล์ดัชนี Phase 2 ทั้ง 4 ชุด คำสั่งที่สองตรวจทั้ง Phase 1 (2,195 ID, คู่ P9, 129 กลุ่มซ้ำ, Git blob 1,359 ภาพ) และ Phase 2 (5 facets, Top 20 ADAPT, Canonical 129 กลุ่มไม่ลบต้นฉบับ, และ Cast Guard `G03` vs `YUM`) คำสั่งที่สามสร้างไฟล์ทะเบียน Phase 1 สามชุดจาก SHA ที่ตรึงไว้ ผลตรวจข้อมูลและภาพฉายยังไม่ยืนยันการเรนเดอร์ OneScene จริง Skill อยู่ในโฟลเดอร์นี้เพื่อเปิดอ่านตามพาธโดยตรง
+คำสั่งแรกสร้างไฟล์ดัชนี Phase 2 ทั้ง 4 ชุด คำสั่งที่สองตรวจทั้ง Phase 1 (2,195 ID, คู่ P9, 129 กลุ่มซ้ำ, Git blob 1,359 ภาพ) และ Phase 2 + Hardening 01 คำสั่งที่สามรัน Regression Test ครบทั้ง 5 กรณีของ `INT-GAP-03` ผลตรวจข้อมูลและภาพฉายยังไม่ยืนยันการเรนเดอร์ OneScene จริง Skill อยู่ในโฟลเดอร์นี้เพื่อเปิดอ่านตามพาธโดยตรง

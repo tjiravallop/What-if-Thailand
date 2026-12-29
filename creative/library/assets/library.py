@@ -89,50 +89,104 @@ def check_cast_selection(pair, role=None, episode=None):
         findings.append({
             'ruleId': 'CAST-03',
             'severity': 'P0_BLOCK',
+            'collisionScope': 'INVALID_P9_PAIR',
             'message': f'Pair {pair} ไม่อยู่ในทะเบียน P9 290 คู่ (wardrobe.js ไม่รองรับ)',
         })
-        return {'pair': pair, 'role': role_u, 'episode': ep_u, 'verdict': 'BLOCK', 'findings': findings}
+        return {
+            'pair': pair,
+            'role': role_u,
+            'episode': ep_u,
+            'verdict': 'BLOCK',
+            'sameEpisodeCollision': False,
+            'crossEpisodeReservation': False,
+            'internalOnly': True,
+            'castCsvModified': False,
+            'findings': findings,
+        }
 
     outfit, head = pair.split('/', 1)
     reserved = rules['reservedPairs']
 
-    # CAST-01: Duplicate pair across distinct roles
-    for rp in reserved:
-        if rp['pair'] == pair:
-            other_roles = [a for a in rp['actors'] if a != role_u]
-            if other_roles:
-                ep_overlap = sorted(set(rp['episodes']) & {ep_u}) if ep_u else rp['episodes']
-                findings.append({
-                    'ruleId': 'CAST-01',
-                    'severity': 'P0_BLOCK',
-                    'message': f'Pair {pair} ถูกใช้/จองแล้วโดยบทบาท {other_roles} (ตอน: {rp["episodes"]})',
-                    'episodeOverlap': ep_overlap,
-                    'note': rp['note'],
-                })
+    def actor_episodes(rp, actor_code):
+        by_actor = rp.get('episodesByActor') or {}
+        if actor_code in by_actor:
+            return list(by_actor[actor_code])
+        return list(rp.get('episodes') or [])
 
-    # CAST-02: Duplicate head identity across distinct roles
+    # CAST-01: Duplicate pair across distinct roles — evaluate STRICTLY per other actor_code's own episodes!
+    for rp in reserved:
+        if rp['pair'] != pair:
+            continue
+        other_roles = [a for a in rp['actors'] if a != role_u]
+        for other_actor in other_roles:
+            other_eps = actor_episodes(rp, other_actor)
+            other_src = (rp.get('sourceByActor') or {}).get(other_actor, 'CAST_CSV')
+            same_ep = bool(ep_u and ep_u in other_eps)
+            scope = 'SAME_EPISODE_COLLISION' if same_ep else 'CROSS_EPISODE_RESERVATION'
+            if same_ep:
+                msg = (
+                    f'ชนกันภายในตอนเดียว ({ep_u}): Pair {pair} ถูกใช้โดยบทบาท {other_actor} '
+                    f'ในตอนเดียวกัน (ตอนของ {other_actor}: {other_eps})'
+                )
+            elif ep_u:
+                msg = (
+                    f'การจองคู่ข้ามตอน (ไม่ชนใน {ep_u}): Pair {pair} ถูกจองโดยบทบาท {other_actor} '
+                    f'ในตอนอื่น {other_eps} (บทบาท {other_actor} ไม่ปรากฏใน {ep_u})'
+                )
+            else:
+                msg = (
+                    f'การจองคู่ข้ามตอน: Pair {pair} ถูกจองโดยบทบาท {other_actor} '
+                    f'ในตอน {other_eps}'
+                )
+            findings.append({
+                'ruleId': 'CAST-01',
+                'severity': 'P0_BLOCK',
+                'collisionScope': scope,
+                'conflictingActor': other_actor,
+                'conflictingActorSource': other_src,
+                'conflictingActorEpisodes': other_eps,
+                'sameEpisodeOverlap': [ep_u] if same_ep else [],
+                'message': msg,
+                'note': rp['note'],
+            })
+
+    # CAST-02: Duplicate head identity across distinct roles (per-actor episodes)
     for rp in reserved:
         if rp['head'] == head and rp['pair'] != pair:
             other_roles = [a for a in rp['actors'] if a != role_u]
-            if other_roles:
+            for other_actor in other_roles:
+                other_eps = actor_episodes(rp, other_actor)
+                same_ep = bool(ep_u and ep_u in other_eps)
+                scope = 'SAME_EPISODE_COLLISION' if same_ep else 'CROSS_EPISODE_RESERVATION'
                 findings.append({
                     'ruleId': 'CAST-02',
                     'severity': 'P0_BLOCK',
-                    'message': f'Head {head} ถูกใช้แล้วโดยบทบาท {other_roles} ในคู่ {rp["pair"]}',
+                    'collisionScope': scope,
+                    'conflictingActor': other_actor,
+                    'conflictingActorEpisodes': other_eps,
+                    'sameEpisodeOverlap': [ep_u] if same_ep else [],
+                    'message': f'Head {head} ถูกใช้แล้วโดยบทบาท {other_actor} ในคู่ {rp["pair"]} (ตอนของ {other_actor}: {other_eps})',
                 })
 
-    # CAST-04 & CAST-05: Same-episode outfit collision & zombie base collision
+    # CAST-04 & CAST-05: Same-episode outfit collision & zombie base collision (strictly per actor_code)
     if ep_u:
         for rp in reserved:
-            if rp['outfit'] == outfit and rp['pair'] != pair and ep_u in rp['episodes']:
-                other_roles = [a for a in rp['actors'] if a != role_u]
-                if other_roles:
-                    is_z = head.startswith('Z') or rp['head'].startswith('Z')
-                    findings.append({
-                        'ruleId': 'CAST-05' if is_z else 'CAST-04',
-                        'severity': 'P1_WARN',
-                        'message': f'ตอน {ep_u}: ชุด {outfit} ซ้ำกับบทบาท {other_roles} ({rp["pair"]})',
-                    })
+            if rp['outfit'] == outfit and rp['pair'] != pair:
+                for other_actor in rp['actors']:
+                    if other_actor == role_u:
+                        continue
+                    other_eps = actor_episodes(rp, other_actor)
+                    if ep_u in other_eps:
+                        is_z = head.startswith('Z') or rp['head'].startswith('Z')
+                        findings.append({
+                            'ruleId': 'CAST-05' if is_z else 'CAST-04',
+                            'severity': 'P1_WARN',
+                            'collisionScope': 'SAME_EPISODE_OUTFIT',
+                            'conflictingActor': other_actor,
+                            'conflictingActorEpisodes': other_eps,
+                            'sameEpisodeOverlap': [ep_u],
+                            'message': f'ตอน {ep_u}: ชุด {outfit} ซ้ำกับบทบาท {other_actor} ({rp["pair"]})',
+                        })
 
     # CAST-06: Visual clue & color guard for EP001 G03 frames
     if ep_u == 'EP001' and role_u != 'G03':
@@ -140,12 +194,14 @@ def check_cast_selection(pair, role=None, episode=None):
             findings.append({
                 'ruleId': 'CAST-06',
                 'severity': 'P1_WARN',
+                'collisionScope': 'COLOR_CLUE_COLLISION',
                 'message': f'ชุด {outfit} โทนเหลือง อาจกลืนเบาะแสเทปเหลือง #F2C92E ของ G03 ในเฟรมเดียวกัน',
             })
         elif outfit == 'W05':
             findings.append({
                 'ruleId': 'CAST-06',
                 'severity': 'P1_WARN',
+                'collisionScope': 'COLOR_CLUE_COLLISION',
                 'message': 'ชุด W05 สีเสื้อฟ้าเดียวกับ G03 ห้ามใช้กับตัวประกอบในเฟรมเดียวกับ G03',
             })
 
@@ -157,6 +213,8 @@ def check_cast_selection(pair, role=None, episode=None):
         'role': role_u,
         'episode': ep_u,
         'verdict': verdict,
+        'sameEpisodeCollision': any(f.get('collisionScope') == 'SAME_EPISODE_COLLISION' for f in findings),
+        'crossEpisodeReservation': any(f.get('collisionScope') == 'CROSS_EPISODE_RESERVATION' for f in findings),
         'internalOnly': True,
         'castCsvModified': False,
         'findings': findings,
@@ -186,7 +244,7 @@ def run_check():
             x, y, w, h = r['crop']
             assert x >= 0 and y >= 0 and w > 0 and h > 0
 
-    # Phase 2 integrity verification
+    # Phase 2 & Hardening 01 (INT-GAP-03) integrity verification
     si = load_optional('search_index.json')
     top20 = load_optional('adapt_top20.json')
     canon = load_optional('canonical_duplicates.json')
@@ -213,16 +271,31 @@ def run_check():
             assert (ROOT / a['path']).is_file(), f'Original duplicate must not be deleted: {a["path"]}'
 
     assert cast['internalOnly'] is True and cast['castCsvModified'] is False
+    assert all('episodesByActor' in rp for rp in cast['reservedPairs'])
     assert any(c['collisionId'] == 'COL-G03-YUM-W05-T05' for c in cast['activeCollisions'])
-    # Self-test cast collision guard on G03 vs YUM
-    res_block = check_cast_selection('W05/T05', role='YUM', episode='EP027')
-    assert res_block['verdict'] == 'BLOCK' and any(f['ruleId'] == 'CAST-01' for f in res_block['findings'])
+
+    # Hardening 01 (INT-GAP-03) core assertions
+    res_g03_ep001 = check_cast_selection('W05/T05', role='G03', episode='EP001')
+    assert res_g03_ep001['verdict'] == 'BLOCK'
+    assert res_g03_ep001['sameEpisodeCollision'] is False
+    assert res_g03_ep001['crossEpisodeReservation'] is True
+    yum_f = next(f for f in res_g03_ep001['findings'] if f['ruleId'] == 'CAST-01' and f['conflictingActor'] == 'YUM')
+    assert 'EP001' not in yum_f['conflictingActorEpisodes']
+    assert yum_f['sameEpisodeOverlap'] == []
+
+    res_ep027 = check_cast_selection('W05/T05', role='YUM', episode='EP027')
+    assert res_ep027['verdict'] == 'BLOCK' and res_ep027['sameEpisodeCollision'] is True
+    assert any(f['sameEpisodeOverlap'] == ['EP027'] for f in res_ep027['findings'])
+
+    res_same_role = check_cast_selection('02/02A', role='TON', episode='EP001')
+    assert res_same_role['verdict'] == 'PASS' and res_same_role['findings'] == []
+
     res_pass = check_cast_selection('W18/T18', role='YUM', episode='EP027')
     assert res_pass['verdict'] == 'PASS'
 
     print(
-        len(ROWS), 'IDs,', len(PREVIEWS), 'original previews verified | Phase 2 OK:',
-        'search_index(5 facets), adapt_top20(20), canonical_duplicates(129 groups, 0 deleted), cast_guard(G03/YUM verified)'
+        len(ROWS), 'IDs,', len(PREVIEWS), 'original previews verified | Phase 2 + Hardening 01 (INT-GAP-03) OK:',
+        'search_index(5 facets), adapt_top20(20), canonical_duplicates(129 groups, 0 deleted), cast_guard(per-actor episodes verified)'
     )
 
 
@@ -294,9 +367,17 @@ def main():
         if args.as_json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
-            print(f"[{res['verdict']}] {res['pair']} (role={res['role'] or '-'}, ep={res['episode'] or '-'}) | internalOnly=true | castCsvModified=false")
+            scope_tag = (
+                f"sameEp={res['sameEpisodeCollision']} crossEp={res['crossEpisodeReservation']}"
+            )
+            print(
+                f"[{res['verdict']}] {res['pair']} (role={res['role'] or '-'}, ep={res['episode'] or '-'}) | "
+                f"{scope_tag} | internalOnly=true | castCsvModified=false"
+            )
             for f in res['findings']:
-                print(f"  - {f['ruleId']} [{f['severity']}]: {f['message']}")
+                sc = f.get('collisionScope')
+                sc_str = f"/{sc}" if sc else ''
+                print(f"  - {f['ruleId']} [{f['severity']}{sc_str}]: {f['message']}")
             if not res['findings']:
                 print('  - ผ่านกฎป้องกันตัวละคร ID ชนกันทั้งหมด (CAST-01..CAST-06)')
         return
