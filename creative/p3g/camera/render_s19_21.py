@@ -125,9 +125,15 @@ def summarize_audit(audits):
     s21_back = [a['frame'] for a in audits if a['shot'] == 'S21' and a['chestDotCam'] < -0.2]
     touch_active = [a['frame'] for a in audits if a.get('s20TouchWeight', 0) > 0]
     touch_contact = [a['frame'] for a in audits if a.get('s20TouchContact', False)]
+    stair_audits = sorted([a for a in audits if a['frame'] < 1164 and 'pelvisWorldY' in a], key=lambda x: x['frame'])
+    max_pelv_dy = 0.0
+    for idx in range(1, len(stair_audits)):
+        if stair_audits[idx]['frame'] == stair_audits[idx - 1]['frame'] + 1:
+            max_pelv_dy = max(max_pelv_dy, abs(stair_audits[idx]['pelvisWorldY'] - stair_audits[idx - 1]['pelvisWorldY']))
     return {
         'frameCount': len(audits),
         'maxAbsFootDeltaM': round(max(foot_deltas) if foot_deltas else 0.0, 4),
+        'maxPelvisDeltaYM_S19_20': round(max_pelv_dy, 4),
         'framesWithFootDeltaOver8cm': big_delta,
         'doorClearanceFailFrames': door_fail,
         's20ChestFacingCamFrames': s20_chest,

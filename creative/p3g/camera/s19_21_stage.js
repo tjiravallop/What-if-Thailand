@@ -9,9 +9,13 @@
   const ease = (f, a, b) => smooth((f - a) / Math.max(1e-6, b - a))
   const wrapDeg = (d) => (((d + 180) % 360) + 360) % 360 - 180
 
-  // Exact contact schedule from creative/p3g/motion/steps.cjs @ 6dbbac8
+  // Exact contact schedule & tread centres from creative/p3g/motion/steps.cjs @ d705c87 + G03.csv
   const STEP_LAND = [1026, 1040, 1055, 1070, 1084, 1097, 1106, 1114, 1120, 1125, 1139, 1146, 1153, 1160]
-  const STEP_FLOOR = (i) => -0.48 - 0.16 * Math.min(i, 7)
+  const STEP_CENTRES_Z = [8.24, 8.52, 8.80, 9.08, 9.36, 9.64, 9.92, 10.24, 10.58, 10.95, 11.23, 11.12, 10.75, 10.38]
+  const STEP_CENTRES_X = [5.60, 5.60, 5.60, 5.60, 5.60, 5.60, 5.60, 5.60, 5.577, 5.460, 5.266, 4.925, 4.700, 4.700]
+  const STEP_HIP_YAW = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -56.2, -123.5, -164.7, -180.0]
+  const STEP_FLOOR = (i) => i < 0 ? -0.32 : (-0.48 - 0.16 * Math.min(i, 7))
+  const STANCE_HALF_M = 0.072
 
   function stepAt(f) {
     let i = 0
@@ -20,6 +24,39 @@
     }
     const nextT = STEP_LAND[i + 1] ?? 1167
     return {i, phase: (f - STEP_LAND[i]) / Math.max(1, nextT - STEP_LAND[i]), side: i % 2 ? 1 : -1}
+  }
+
+  function stepFootWorld(idx, footSide) {
+    const cx = idx < 0 ? 5.60 : (idx < STEP_CENTRES_X.length ? STEP_CENTRES_X[idx] : 4.70)
+    const cz = idx < 0 ? 7.96 : (idx < STEP_CENTRES_Z.length ? STEP_CENTRES_Z[idx] : 10.02)
+    const yaw = (idx < 0 ? 0 : (idx < STEP_HIP_YAW.length ? STEP_HIP_YAW[idx] : -180)) * rad
+    // Facing +Z (yaw=0): anatomical Left (footSide=+1) is +X, Right (-1) is -X
+    return [
+      cx + footSide * STANCE_HALF_M * Math.cos(yaw),
+      STEP_FLOOR(idx),
+      cz - footSide * STANCE_HALF_M * Math.sin(yaw),
+    ]
+  }
+
+  function stairFeetWorld(f) {
+    const st = stepAt(f)
+    const {i, phase, side} = st
+    const fixed = stepFootWorld(i, side)
+    const prev = stepFootWorld(i - 1, -side)
+    const next = stepFootWorld(i + 1, -side)
+    // Ported directly from d705c87:steps.cjs into 3D world metres:
+    // Early horizontal travel clears upper stair nosing while ankle is high;
+    // lands C0-exact on next tread at phase=1.
+    const u = clamp((phase - (i === 9 ? 0.42 : 0.025)) / (i === 9 ? 0.58 : 0.975))
+    const travel = i < 7 ? smooth(u / 0.82) : smooth(u)
+    const liftM = (i < 7 ? 0.062 : 0.068) * Math.sin(Math.PI * u) ** 2
+    const swing = [
+      lerp(prev[0], next[0], travel),
+      prev[1] + (fixed[1] - prev[1]) * smooth((u - 0.38) / 0.32) +
+        (next[1] - fixed[1]) * smooth((u - 0.68) / 0.32) + liftM,
+      lerp(prev[2], next[2], travel),
+    ]
+    return {i, phase, side, u, fixed, swing}
   }
 
   // Exact 3D tread surface elevation at world (x, z) matching our blockout stair geometry
@@ -286,8 +323,11 @@
       addBox(1.80, hBlock, 0.28, 5.15, topY - hBlock * 0.5, zc, treadCol)
       addBox(1.78, 0.014, 0.048, 5.15, topY + 0.007, zc + 0.114, '#e7ad28', false)
     }
-    // Side concrete stringers/curbs flanking upper stairs
-    addBox(0.10, 0.22, 2.66, 6.10, -0.78, 8.74, '#5a666f')
+    // Side concrete stringers/curbs flanking upper stairs (+X curb hidden in S20/static side view so shins/feet stay unobstructed)
+    const staticSideCutaway = new T.Group()
+    staticSideCutaway.name = 'static_diagnostic_near_rail_cutaway'
+    const moveToStaticCut = (m) => { stairGrp.remove(m); staticSideCutaway.add(m) }
+    const nearCurbMesh = addBox(0.10, 0.22, 2.66, 6.10, -0.78, 8.74, '#5a666f')
     addBox(0.10, 0.22, 2.66, 4.20, -0.78, 8.74, '#5a666f')
 
     // Mid landing concrete deck (x=[4.05..6.28], z=[10.06..12.20], y=-1.60)
@@ -296,11 +336,12 @@
     addBox(0.24, 0.006, 1.35, 4.70, -1.597, 10.75, '#d9b13b', false)
     addBox(1.65, 0.006, 0.24, 4.88, -1.597, 11.42, '#d9b13b', false)
     // Low curb along landing outer edge + cutaway glass balustrade (hidden in S20 MS so feet/hips read unobstructed)
-    addBox(0.10, 0.10, 2.14, 6.23, -1.55, 11.13, '#4e5b64')
+    moveToStaticCut(addBox(0.10, 0.10, 2.14, 6.23, -1.55, 11.13, '#4e5b64'))
     addBox(2.23, 0.10, 0.10, 5.165, -1.55, 12.15, '#4e5b64')
     const s20CutawayRail = new T.Group()
     s20CutawayRail.name = 'landing_outer_balustrade_cutaway_in_s20'
     const moveToCutaway = (m) => { stairGrp.remove(m); s20CutawayRail.add(m) }
+    moveToCutaway(nearCurbMesh)
     moveToCutaway(addBox(0.018, 0.88, 2.08, 6.23, -1.06, 11.13, '#9ec4d0', false, {transparent: true, opacity: 0.13, depthWrite: false}))
     moveToCutaway(addBox(2.14, 0.88, 0.018, 5.165, -1.06, 12.15, '#9ec4d0', false, {transparent: true, opacity: 0.13, depthWrite: false}))
     for (const [p0, p1, r, col] of [
@@ -320,17 +361,28 @@
 
     // 3 Sloped Stainless Handrails on upper stairs (x=6.00 LEFT HERO RAIL, 5.15 center, 4.30 right)
     const railY = (z) => 0.92 - (z - 7.54) * (0.16 / 0.28)
-    for (const [rx, radSize, col] of [[6.00, 0.032, '#e8eef0'], [5.15, 0.028, '#d4dde0'], [4.30, 0.026, '#c6d1d5']]) {
-      addCylBetween([rx, railY(7.40), 7.40], [rx, railY(10.06), 10.06], radSize, col)
-      addCylBetween([rx, railY(10.06), 10.06], [rx, railY(10.06), 10.22], radSize, col)
-      for (const pz of [7.68, 8.52, 9.36, 9.92]) {
-        const pyBot = surfaceYAt(rx, pz, 1050)
-        addCylBetween([rx, pyBot, pz], [rx, railY(pz), pz], 0.019, '#88969e')
-      }
-      if (rx === 6.00) {
-        addCylBetween([rx, railY(8.35), 8.35], [rx, railY(9.20), 9.20], radSize + 0.004, '#f0d890')
+    const addRailCyl = (p0, p1, r, col, intoStaticCut) => {
+      const m = addCylBetween(p0, p1, r, col)
+      if (intoStaticCut) {
+        const prevLine = stairGrp.children[stairGrp.children.length - 1]
+        stairGrp.remove(m)
+        staticSideCutaway.add(m)
+        if (prevLine && prevLine.isLine) { stairGrp.remove(prevLine); staticSideCutaway.add(prevLine) }
       }
     }
+    for (const [rx, radSize, col] of [[6.00, 0.032, '#e8eef0'], [5.15, 0.028, '#d4dde0'], [4.30, 0.026, '#c6d1d5']]) {
+      const cut = rx === 6.00
+      addRailCyl([rx, railY(7.40), 7.40], [rx, railY(10.06), 10.06], radSize, col, cut)
+      addRailCyl([rx, railY(10.06), 10.06], [rx, railY(10.06), 10.22], radSize, col, cut)
+      for (const pz of [7.68, 8.52, 9.36, 9.92]) {
+        const pyBot = surfaceYAt(rx, pz, 1050)
+        addRailCyl([rx, pyBot, pz], [rx, railY(pz), pz], 0.019, '#88969e', cut)
+      }
+      if (rx === 6.00) {
+        addRailCyl([rx, railY(8.35), 8.35], [rx, railY(9.20), 9.20], radSize + 0.004, '#f0d890', cut)
+      }
+    }
+    stairGrp.add(staticSideCutaway)
 
     // Lower Street Stair Branch descending -X from landing (x=[1.25..4.05], z=[10.65..12.20], y=-1.60 -> -3.20)
     for (let m = 0; m < 10; m++) {
@@ -464,8 +516,8 @@
     stairsWorld.add(stairGrp)
 
     // 3. TRUE P9 F3 Smart Standee Binder (alphaTest 0.42, depthWrite true, customDepthMaterial)
-    function makeP9Standee(targetWorld, name, pair, heightM, shR = 0.22, shOp = 0.28) {
-      const W = 512, X = 256, Y = 455, density = 1.325
+    function makeP9Standee(targetWorld, name, pair, heightM, shR = 0.22, shOp = 0.28, opts = {}) {
+      const W = 512, X = 256, Y = opts.originY ?? 455, density = 1.325
       const src = document.createElement('canvas')
       src.width = src.height = W
       const g = src.getContext('2d', {alpha: true, willReadFrequently: true})
@@ -500,9 +552,13 @@
       if (pair === 'W05/T05') refPose.drawSkirt = drawW05Skirt
       P9.drawPart(g, {pair, angle: 0, motion: 'idle', turn: 0}, refPose, null)
       const refBounds = bleedAlpha(g.getImageData(0, 0, W, W), W)
-      mesh.scale.setScalar((heightM / Math.max(1, refBounds.bottom - refBounds.top + 1)) * W)
+      const refH = Math.max(1, refBounds.bottom - refBounds.top + 1)
+      const meshScale = (heightM / refH) * W
+      const mPerP9 = density * (heightM / refH)
+      const fixedOriginNorm = (Y + 0.5) / W
+      mesh.scale.setScalar(meshScale)
 
-      function renderPose(drawFn, pos, groundY, camEye) {
+      function renderPose(drawFn, pos, groundY, camEye, renderOpts = null) {
         mesh.visible = true; sh.visible = true
         g.setTransform(1, 0, 0, 1, 0, 0)
         g.clearRect(0, 0, W, W)
@@ -517,16 +573,63 @@
         mesh.position.set(pos[0], groundY, pos[2])
         mesh.rotation.y = Math.atan2(camEye[0] - pos[0], camEye[2] - pos[2])
         const vtx = mesh.geometry.attributes.position
-        for (let i = 0; i < 4; i++) vtx.setY(i, (bounds.bottom + 1) / W - (i >= 2 ? 1 : 0))
+        const yAnchorNorm = (renderOpts && renderOpts.fixedOrigin) ? fixedOriginNorm : ((bounds.bottom + 1) / W)
+        for (let i = 0; i < 4; i++) vtx.setY(i, yAnchorNorm - (i >= 2 ? 1 : 0))
         vtx.needsUpdate = true
         mesh.geometry.computeBoundingSphere()
-        sh.position.set(pos[0], groundY + 0.008, pos[2])
+        if (renderOpts && renderOpts.shadowPos) {
+          sh.position.set(renderOpts.shadowPos[0], renderOpts.shadowPos[1] + 0.008, renderOpts.shadowPos[2])
+        } else {
+          sh.position.set(pos[0], groundY + 0.008, pos[2])
+        }
       }
       return {
-        mesh, sh,
+        mesh, sh, mPerP9,
         hide() { mesh.visible = false; sh.visible = false },
         renderPose,
       }
+    }
+
+    // Ray-plane projection of a true 3D world foot sole onto the camera-facing standee plane
+    function projectWorldFootToP9(worldPt, rootPt, camEye, mPerP9) {
+      const rotY = Math.atan2(camEye[0] - rootPt[0], camEye[2] - rootPt[2])
+      const nx = Math.sin(rotY), nz = Math.cos(rotY)
+      const rx = Math.cos(rotY), rz = -Math.sin(rotY)
+      const num = (rootPt[0] - camEye[0]) * nx + (rootPt[2] - camEye[2]) * nz
+      const den = (worldPt[0] - camEye[0]) * nx + (worldPt[2] - camEye[2]) * nz
+      const safeDen = Math.abs(den) < 1e-4 ? (den < 0 ? -1e-4 : 1e-4) : den
+      const t = clamp(num / safeDen, 0.72, 1.32)
+      const qx = camEye[0] + t * (worldPt[0] - camEye[0])
+      const qy = camEye[1] + t * (worldPt[1] - camEye[1])
+      const qz = camEye[2] + t * (worldPt[2] - camEye[2])
+      const localX = (qx - rootPt[0]) * rx + (qz - rootPt[2]) * rz
+      const localY = qy - rootPt[1]
+      return [localX / mPerP9, -localY / mPerP9, t]
+    }
+
+    // Projected 2-bone analytic leg IK matching d705c87:steps.cjs (exact P9 shoe sole offset & perspective-scaled reach)
+    function solveStairLegIK(leg, targetP9, legYaw, limbWidth) {
+      const side = Math.sin(legYaw)
+      const bias = Math.sign(side) * limbWidth * (6 * Math.abs(side) + 1.2 * leg.s + 1.5 * (1 + 0.85 * Math.abs(side)))
+      const soleOffsetP9 = 10.725 * limbWidth
+      const perspScale = clamp(targetP9[2] ?? 1.0, 0.90, 1.18)
+      const x = targetP9[0] - bias
+      const y = targetP9[1] - soleOffsetP9
+      const dx = x - leg.h[0], dy = y - leg.h[1]
+      const rawD = Math.hypot(dx, dy) || 1e-4
+      const L = 61 * perspScale
+      const maxReach = 2 * L - 0.5
+      const d = Math.min(rawD, maxReach)
+      const fx = leg.h[0] + (dx / rawD) * d
+      const fy = leg.h[1] + (dy / rawD) * d
+      const bend = Math.sqrt(Math.max(0, L * L - d * d / 4)) * side
+      leg.knee[0] = leg.h[0] + (fx - leg.h[0]) * 0.5 + bend * (fy - leg.h[1]) / d
+      leg.knee[1] = leg.h[1] + (fy - leg.h[1]) * 0.5 - bend * (fx - leg.h[0]) / d
+      leg.foot[0] = fx
+      leg.foot[1] = fy
+      leg.heel = [fx - 8, fy + soleOffsetP9]
+      leg.toe = [fx + 8, fy + soleOffsetP9]
+      return {d: rawD, clamped: rawD > maxReach, ankleX: fx, ankleY: fy, soleP9Y: fy + soleOffsetP9}
     }
 
     // Exact W05 pleated skirt expansion from d705c87:creative/p3g/motion/polish.cjs
@@ -562,7 +665,8 @@
       return {i, side, phase}
     }
 
-    const g03Stairs = makeP9Standee(stairsWorld, 'G03_W05_T05_stairs', 'W05/T05', 1.68, 0.21, 0.18)
+    // Use originY=425 on g03Stairs so downward stair-step leg reach never clips the bottom of the 512px standee canvas
+    const g03Stairs = makeP9Standee(stairsWorld, 'G03_W05_T05_stairs', 'W05/T05', 1.68, 0.21, 0.18, {originY: 425})
     const g03Bts = makeP9Standee(btsWorld, 'G03_W05_T05_bts', 'W05/T05', 1.68, 0.21, 0.18)
     const victim = makeP9Standee(stairsWorld, 'fallen_victim_02_02A', '02/02A', 1.74, 0.24, 0.20)
     const blocker = makeP9Standee(stairsWorld, 'crowd_blocker_03_03A', '03/03A', 1.74, 0.21, 0.20)
@@ -577,12 +681,21 @@
       return Math.min(...F3BtsLayout.panels(camCfg.doors, f).map((d) => d.open))
     }
 
-    function evalFrameData(f) {
+    function evalFrameData(f, overrideCam = null) {
       const row = routeByFrame.get(f)
       if (!row) throw Error('Missing G03 route row for F' + f)
-      const {shot, pose, focusDist} = sampleShotCamera(camCfg, f, fps)
+      const sampled = sampleShotCamera(camCfg, f, fps)
+      const shot = sampled.shot
+      const pose = overrideCam ? {
+        eye: overrideCam.eye,
+        tgt: overrideCam.target || overrideCam.tgt,
+        fov: overrideCam.fov ?? 54,
+        rollDeg: overrideCam.rollDeg ?? 0,
+      } : sampled.pose
+      const focusDist = overrideCam ? (overrideCam.focusDist ?? 5.5) : sampled.focusDist
       const isCar = f >= 1164
-      s20CutawayRail.visible = f < 1104
+      s20CutawayRail.visible = overrideCam ? !(overrideCam.hideNearRail ?? true) : (f < 1104)
+      staticSideCutaway.visible = overrideCam ? !(overrideCam.hideNearRail ?? true) : true
 
       if (isCar) btsAnimate(f)
       else updateRain(f)
@@ -594,17 +707,52 @@
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld(true)
 
-      // G03 grounding: lock planted foot flush onto exact 3D step tread / landing / car floor
-      const stInfo = stepAt(f)
+      // Decoupled continuous stair kinematics for S19-20 (F1032-1163); S21 (F1164-1223) preserved untouched
+      const stInfo = stairFeetWorld(f)
       const bdInfo = isCar ? boardStepAt(f) : null
-      const groundY = isCar ? 0.0 : STEP_FLOOR(stInfo.i)
-      const camBearing = Math.atan2(pose.eye[0] - row.x, pose.eye[2] - row.z) / rad
 
-      // Split-yaw P9 rendering (hip / shoulder / gaze independent, matching d705c87)
+      // Compute camera-independent continuous pelvis/root world position for S19-20 (NO STEP_FLOOR snapping!)
+      const settle = pulse((isCar ? bdInfo : stInfo).phase, 0, 0.55)
+      const weight = pulse((isCar ? bdInfo : stInfo).phase, 0, 1.0)
+      const brake = !isCar ? smooth((f - 1119) / 8) * (1 - smooth((f - 1128) / 10)) : 0
+      const recover = !isCar ? smooth((f - 1154) / 7) : 0
+      const travel = (!isCar && stInfo.i === 9) ? 0 : 1
+
+      let rootX = row.x, rootZ = row.z
+      let pelvisWorldY = isCar ? 0.0 : row.y
+      let ikMeta = {plantedD: 0, swingD: 0, clamped: false, extraDropM: 0}
+      if (!isCar) {
+        // Gentle C1-continuous lateral/fore-aft weight transfer toward planted foot (0 at phase 0 & 1)
+        rootX = row.x + (stInfo.fixed[0] - row.x) * weight * 0.16 * travel
+        rootZ = row.z + (stInfo.fixed[2] - row.z) * weight * 0.16 * travel - 0.026 * brake
+        // Continuous pelvis lowering matching d705c87:polish.cjs balance() (natural stair knee flexion)
+        const baseDropM = (7.0 + travel * (2.0 * settle - 1.6 * weight) + 4.0 * brake + 4.0 * recover) / 90.0
+        pelvisWorldY = row.y - baseDropM
+
+        // Camera-independent true 3D soft-max leg-reach fit (matching d705c87:render.cjs):
+        // guarantees identical smooth pelvis trajectory from every camera angle!
+        const hipLocalM = 123.5 * g03Stairs.mPerP9 // ~0.835m from standee origin to hip joint
+        const soleOffM = 13.9 * g03Stairs.mPerP9   // ~0.094m from ankle joint to painted shoe sole
+        const maxLegM = 120.0 * g03Stairs.mPerP9   // ~0.811m comfortable 2-bone hip-to-ankle reach
+        const hipWorldY = pelvisWorldY + hipLocalM
+        const lim3d = [stInfo.fixed, stInfo.swing].map((pt) => {
+          const horiz = Math.hypot(pt[0] - rootX, pt[2] - rootZ)
+          const vertAnkle = hipWorldY - (pt[1] + soleOffM)
+          const maxVert = Math.sqrt(Math.max(0.04, maxLegM * maxLegM - horiz * horiz))
+          return (vertAnkle - maxVert) / g03Stairs.mPerP9
+        })
+        const extraDropP9 = Math.log(1 + Math.exp(lim3d[0]) + Math.exp(lim3d[1]))
+        const extraDropM = extraDropP9 * g03Stairs.mPerP9
+        pelvisWorldY -= extraDropM
+        ikMeta.extraDropM = extraDropM
+      }
+
+      const camBearing = Math.atan2(pose.eye[0] - rootX, pose.eye[2] - rootZ) / rad
       const relShoulder = wrapDeg(row.shoulderYaw - camBearing)
       const relHip = wrapDeg(row.hipYaw - camBearing)
       const relGaze = wrapDeg(row.gazeYaw - camBearing)
 
+      const groundY = isCar ? 0.0 : pelvisWorldY
       const touchRow = touchByFrame.get(f)
       const touchWeight = (!isCar && touchRow && touchRow.weight > 0) ? touchRow.weight : 0
       const touchContact = Boolean(!isCar && touchRow && touchRow.contact)
@@ -620,28 +768,20 @@
         p.front = Math.cos(p.yaw) >= 0
         p.drawSkirt = drawW05Skirt
 
-        // d705c87:polish.cjs upper-body & gait polish (weight shift, knee bend, stair lean, skirt coverage)
+        // d705c87:polish.cjs upper-body & gait polish (lean, arm swing, S20 touch, skirt coverage)
         const footInfo = isCar ? bdInfo : stInfo
-        const settle = pulse(footInfo.phase, 0, 0.55)
-        const weight = pulse(footInfo.phase, 0, 1.0)
         const stride = Math.cos(Math.PI * (footInfo.i + footInfo.phase))
         const leftArm = p.arms.find((arm) => arm.s === 1)
         const leftA = leftArm ? dist3(leftArm.sh, leftArm.elbow) : 0
         const leftB = leftArm ? dist3(leftArm.elbow, leftArm.hand) : 0
 
         if (!isCar) {
-          // Stair descent weight compression, forward lean, and natural step alternation
-          const brake = smooth((f - 1119) / 8) * (1 - smooth((f - 1128) / 10))
-          const recover = smooth((f - 1154) / 7)
-          const travel = stInfo.i === 9 ? 0 : 1
-          const pelvDrop = travel * (2.2 * settle - 1.4 * weight) + 4.5 * brake + 3.5 * recover
+          // Upper-body forward stair lean (pelvis world elevation is already decoupled & smooth via mesh.position.y!)
           const leanAmt = (-4 + 4 * smooth((f - 1118) / 10) + 3 * smooth((f - 1135) / 13))
           const leanScreenX = leanAmt * (-Math.sin(p.yaw))
-          const pelvShiftX = (stInfo.side * 2.2 * weight * travel - 2.0 * brake) * Math.cos(legsPose.yaw)
 
-          p.hip[0] += pelvShiftX; p.hip[1] += pelvDrop
-          p.neck[0] += pelvShiftX + leanScreenX; p.neck[1] += pelvDrop
-          p.face[0] += pelvShiftX + leanScreenX * 1.24; p.face[1] += pelvDrop
+          p.neck[0] += leanScreenX
+          p.face[0] += leanScreenX * 1.24
 
           const amp = 1 - pulse(f, 1114, 1141)
           const turn = pulse(f, 1128, 1150)
@@ -649,8 +789,7 @@
             const wSwing = arm.s === 1 ? (1 - touchWeight) : 1
             const arc = arm.s * stride * amp * wSwing
             for (const j of [arm.sh, arm.elbow, arm.hand]) {
-              j[0] += pelvShiftX + leanScreenX
-              j[1] += pelvDrop
+              j[0] += leanScreenX
             }
             arm.hand[0] += (14 * arc + turn * arm.s * 6 * wSwing)
             arm.elbow[0] += (7 * arc + turn * arm.s * 4 * wSwing)
@@ -661,8 +800,7 @@
           if (touchWeight > 0 && leftArm) {
             const target0 = [-0.165 + 0.034, -1.240 + 0.032, 0.020].map((v) => v / 0.00676)
             const target = rotY(target0, p.yaw)
-            target[0] += pelvShiftX + leanScreenX
-            target[1] += pelvDrop
+            target[0] += leanScreenX
             const arcFwd = rotY([0, 0, 17 * Math.sin(Math.PI * touchWeight)], p.yaw)
             const hand = leftArm.hand.map((v, i) => v + (target[i] - v) * touchWeight + arcFwd[i])
             const rawD = dist3(hand, leftArm.sh)
@@ -678,26 +816,19 @@
             leftArm.hand = hand
           }
 
-          // Natural knee bend & trailing-foot swing across stair treads (keeps planted sole flush!)
-          const swingLift = travel * Math.sin(Math.PI * clamp(stInfo.phase)) * (stInfo.i < 7 ? 15 : 10)
-          const strideStep = travel * Math.sin(Math.PI * clamp(stInfo.phase)) * (stInfo.i < 7 ? 11 : 7)
-          const fwdScreenX = -Math.sin(legsPose.yaw)
+          // Exact 3D world-locked planted foot & over-nosing swing foot solved via 2-bone analytic leg IK
+          const w = p.m.profileSpec.limbWidth
           for (const leg of p.legs) {
-            leg.h[0] += pelvShiftX; leg.h[1] += pelvDrop
-            const isPlanted = (leg.s === 1 ? 'L' : 'R') === row.support
-            if (isPlanted) {
-              // Subtle knee flexion under stair descent & F1125 braking load
-              leg.knee[0] += pelvShiftX * 0.6 + fwdScreenX * (4.5 * settle + 7.5 * brake)
-              leg.knee[1] += pelvDrop * 0.65 + 2.5 * brake
-            } else {
-              leg.foot[0] += fwdScreenX * (strideStep * (stInfo.phase - 0.5) * 1.4)
-              leg.foot[1] -= swingLift
-              leg.knee[0] += pelvShiftX * 0.4 + fwdScreenX * (strideStep * 0.9 + 5 * brake)
-              leg.knee[1] -= swingLift * 0.72
-            }
+            const isPlanted = leg.s === stInfo.side
+            const targetWorld = isPlanted ? stInfo.fixed : stInfo.swing
+            const targetP9 = projectWorldFootToP9(targetWorld, [rootX, pelvisWorldY, rootZ], pose.eye, g03Stairs.mPerP9)
+            const res = solveStairLegIK(leg, targetP9, legsPose.yaw, w)
+            if (isPlanted) ikMeta.plantedD = res.d
+            else ikMeta.swingD = res.d
+            if (res.clamped) ikMeta.clamped = true
           }
         } else {
-          // S21 BTS boarding stride & short pivot steps (d705c87:polish.cjs)
+          // S21 BTS boarding stride & short pivot steps (d705c87:polish.cjs — untouched!)
           const bShiftX = bdInfo.side * 3.4 * weight * (1 - smooth((f - 1200) / 15))
           const bDropY = 2.0 * settle - 1.6 * weight
           const amp = 1 - smooth((f - 1198) / 12)
@@ -732,7 +863,7 @@
           }
         }
         P9.drawPart(g, a, p, null)
-      }, [row.x, row.y, row.z], groundY, pose.eye)
+      }, [rootX, groundY, rootZ], groundY, pose.eye, isCar ? null : {fixedOrigin: true, shadowPos: stInfo.fixed})
 
       if (!isCar) {
         // Fallen victim on lower street stairs (x=3.35, y=-2.24, z=11.42)
@@ -777,29 +908,33 @@
       renderer.render(isCar ? btsWorld : stairsWorld, camera)
       ctx.drawImage(canvas, 0, 0)
 
-      if (showHud) {
+      if (showHud || (overrideCam && overrideCam.hudLabel)) {
         ctx.save()
-        ctx.fillStyle = 'rgba(11, 28, 41, 0.72)'
-        ctx.fillRect(10, 10, 185, 32)
+        ctx.fillStyle = 'rgba(11, 28, 41, 0.78)'
+        ctx.fillRect(10, 10, overrideCam && overrideCam.hudLabel ? 305 : 195, 32)
         ctx.fillStyle = '#edf4f6'
-        ctx.font = 'bold 16px sans-serif'
-        ctx.fillText(`${shot.id}  F${f}  (${row.support})`, 18, 32)
+        ctx.font = 'bold 15px sans-serif'
+        const lbl = (overrideCam && overrideCam.hudLabel)
+          ? `${overrideCam.hudLabel}  F${f}  (${row.support} st#${stInfo.i})`
+          : `${shot.id}  F${f}  (${row.support})`
+        ctx.fillText(lbl, 18, 31)
         ctx.restore()
       }
 
-      // Telemetry & continuity audit
-      const treadY = surfaceYAt(row.x, row.z, f)
-      const footDeltaM = +(groundY - treadY).toFixed(4)
+      // Telemetry & continuity audit: planted foot measured against its real 3D stair tread!
+      const plantedSurfaceY = isCar ? 0.0 : surfaceYAt(stInfo.fixed[0], stInfo.fixed[2], f)
+      const plantedFootY = isCar ? 0.0 : stInfo.fixed[1]
+      const footDeltaM = +(plantedFootY - plantedSurfaceY).toFixed(4)
       const syRad = row.shoulderYaw * rad
       const chestNx = Math.sin(syRad), chestNz = Math.cos(syRad)
-      const vx = pose.eye[0] - row.x, vz = pose.eye[2] - row.z
+      const vx = pose.eye[0] - rootX, vz = pose.eye[2] - rootZ
       const vLen = Math.hypot(vx, vz) || 1
       const chestDotCam = +((chestNx * vx + chestNz * vz) / vLen).toFixed(3)
 
       // World projection of hidden card anchor local [+0.060, 1.175, +0.100] (yaw 0 faces +Z)
       const localX = 0.060, localY = 1.175, localZ = 0.100
-      const wx = row.x + localX * Math.cos(syRad) + localZ * Math.sin(syRad)
-      const wz = row.z - localX * Math.sin(syRad) + localZ * Math.cos(syRad)
+      const wx = rootX + localX * Math.cos(syRad) + localZ * Math.sin(syRad)
+      const wz = rootZ - localX * Math.sin(syRad) + localZ * Math.cos(syRad)
       const wy = groundY + localY
       const proj = new T.Vector3(wx, wy, wz).project(camera)
 
@@ -822,10 +957,18 @@
             focusDist: +focusDist.toFixed(2),
           },
           g03CsvXYZ: [row.x, row.y, row.z],
+          pelvisWorldY: +groundY.toFixed(4),
           standeeBaseY: +groundY.toFixed(4),
-          treadSurfaceYAtZ: +treadY.toFixed(4),
+          plantedFootWorldXYZ: isCar ? [row.x, 0, row.z] : stInfo.fixed.map((v) => +v.toFixed(4)),
+          swingFootWorldXYZ: isCar ? [row.x, 0, row.z] : stInfo.swing.map((v) => +v.toFixed(4)),
+          treadSurfaceYAtPlanted: +plantedSurfaceY.toFixed(4),
           footDeltaM,
+          ikPlantedLenP9: +ikMeta.plantedD.toFixed(2),
+          ikSwingLenP9: +ikMeta.swingD.toFixed(2),
+          ikClamped: ikMeta.clamped,
+          ikExtraDropM: +ikMeta.extraDropM.toFixed(4),
           support: row.support,
+          stepIndex: stInfo.i,
           hipYaw: row.hipYaw,
           shoulderYaw: row.shoulderYaw,
           gazeYaw: row.gazeYaw,

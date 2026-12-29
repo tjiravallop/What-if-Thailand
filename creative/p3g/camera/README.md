@@ -14,19 +14,31 @@
 | ชุด | ช่วงเฟรม / ความยาว | ไฟล์ผลลัพธ์ (gitignored `output/`) | SHA-256 |
 |---|---|---|---|
 | **1. S14** | `F708–767` (`60f` / `2.50s`) | `output/phase2/S14_camera_540x960_24fps_silent.mp4` | `b517c9caa33a3faceaa1c687d33ad681a9b4be025eb091e89657654d4676f90c` |
-| **2. S19–21** | `F1032–1223` (`192f` / `8.00s`) | `output/S19-21_camera_540x960_24fps_silent.mp4` | `087dbd1af3c4c06b69ac405d0a13f3fec30c9736b2891bec0a681242424a8949` |
+| **2. S19–21** | `F1032–1223` (`192f` / `8.00s`) | `output/S19-21_camera_540x960_24fps_silent.mp4` | `dcebc76e7febb16e9ea41f77d7d6b8e1796b60f04bc092869d77ef088e5e3cfa` |
 | **3. S45–49** | `F2892–3239` (`348f` / `14.50s`, รวม `S47 replay.py --version v4`) | `output/phase2/S45-49_camera_540x960_24fps_silent.mp4` | `8ed2e74e459e25179808c6777dca73b422bab78dc350a1b2c1624146da5c5030` |
+
+### คลิปเปรียบเทียบและตรวจกล้องนิ่ง (REOPEN — Stair Motion Fix, `F1032–1135`)
+
+| คลิปตรวจการเดินลงบันได | ความละเอียด / ความยาว | ไฟล์ผลลัพธ์ (gitignored `output/`) | SHA-256 |
+|---|---|---|---|
+| **Before vs After (1x)** | `1080×960`, `24fps`, `4.33s` (`104f`) | `output/S19_20_before_after_1x.mp4` | `fcbebe4355827e933c305f517082411b723b312611ad90bb02e34ff2f3fb0f83` |
+| **Before vs After (0.5x)** | `1080×960`, `24fps` @ 0.5x, `8.67s` (`208f`) | `output/S19_20_before_after_0.5x.mp4` | `22cfd4f2dea41959d61221640f0e25d35dbfc5604ea65be7f489a0d9aa283b4c` |
+| **Static Side Cam (1x)** | `540×960`, `24fps`, `4.33s` (`104f`) | `output/S19_20_static_cam_walk_1x.mp4` | `49e16560df98a0d0343935145342bdd4389da1bf6649c8282388c50bf4906f90` |
+| **Static Side Cam (0.5x)** | `540×960`, `24fps` @ 0.5x, `8.67s` (`208f`) | `output/S19_20_static_cam_walk_0.5x.mp4` | `4ce81cedc1aa2ee9c789290e7d3a5a59e89b7b9d0e82f8978a61539dd5b8b7ed` |
 
 ---
 
-## 2. สรุปผลการตรวจแยกชุด (หลังเปลี่ยนเป็น `W05/T05` + `d705c87`)
+## 2. สรุปผลการตรวจแยกชุด (หลัง `W05/T05` + `d705c87` + Stair Motion Fix)
 
-### A) S19–21 (`W05/T05` + Motion Polish `d705c87`)
-- **ชายกระโปรงและการถ่ายน้ำหนัก:** ใช้ `drawW05Skirt` จาก `d705c87:polish.cjs` ขยายชายกระโปรงตามแนวต้นขา (`62%`) ตรวจภาพแล้วไม่มีต้นขาทะลุชายกระโปรงตลอดทั้งการลงบันได การเบรก และการขึ้นรถ; เพิ่มการย่อเข่ารับน้ำหนัก (`brake`/`settle`), เอนลำตัวลงบันได, และตารางก้าวขึ้นรถ/ก้าวสั้นหมุนตัว `F1164/1176/1190/1200/1208/1216/1222` หยุดนิ่ง `F1223`
-- **ท่าแตะแขน S20 (`F1126–1128`):** แขนซ้ายแตะต้นแขนขวาชัดกลางภาพ (ดู `S20_touch_F1125_1129_strip.jpg`), `s20ChestFacingCamFrames: []`, `S20_MAX_CHEST_DOT_CAM = -0.041` (ไม่มีด้านหน้าอก/กระดุมโผล่)
-- **คง Audio Cue & Determinism เดิมครบ:** `SEEK_DETERMINISM_OK F1086=1341dc723c43 F1127=1b799f3cbbe2`, `doorClearanceFailFrames: []`, คง S19 กล้องเอียง `F1084/F1087(-5.2°)/F1094` และ S21 ประตูปิดสนิท `F1221` ตรงเดิม
+### A) S19–21 (`W05/T05` + Motion Polish `d705c87` + REOPEN Stair Motion Fix)
+- **แก้ปัญหาตัวตกเป็นขั้น 0.16 ม. (2 สาเหตุร่วมกัน):**
+  1. แยกระดับสะโพก/ลำตัวโลก (`pelvisWorldY`) ออกจาก `STEP_FLOOR(stInfo.i)` โดยขับจากความสูงต่อเนื่องของ `G03.csv` (`row.y`) ผสมการย่อถ่ายน้ำหนัก `balance()` แบบต่อเนื่องและ 3D soft-max reach fit ที่ไม่ขึ้นกับมุมกล้อง → **`maxPelvisDeltaYM_S19_20 = 0.0370 ม./เฟรม`** (ลดลงจาก `0.1600 ม.` แบบขั้นบันได, ไม่มีลำตัวกระตุก/ตกเป็นขั้นที่ `F1039→1040`, `F1054→1055`, `F1083→1084`, `F1105→1106`, `F1113→1114`)
+  2. ล็อก `fixedOrigin` ของแผ่น Standee `g03Stairs` (`originY = 425`) ไม่ให้ `renderPose` ดึง `vtx.setY` กลับไปยึด `bounds.bottom` ทุกเฟรม แล้วโปรเจกต์พิกัด 3D ของเท้าหลัก (ล็อกตายบนขั้นบันไดจริง `STEP_CENTRES_Z` / `STEP_FLOOR`) และเท้าก้าว (ยกพ้นขอบขั้นตาม `d705c87:steps.cjs`) ด้วย ray-plane intersection + 2-bone analytic leg IK งอเข่าไปด้านหน้าตามธรรมชาติ → **`maxAbsFootDeltaM = 0.0000 ม.`** (เท้าไม่ลอย ไม่ไถล ไม่ทะลุขั้น ทั้งในกล้องนิ่งด้านข้างและกล้องจริง S19/S20)
+- **ชายกระโปรงและการถ่ายน้ำหนัก:** คง `drawW05Skirt` จาก `d705c87:polish.cjs` + ย้ายขอบปูนด้าน `+X` เข้า `s20CutawayRail` เพื่อไม่ให้บังน่องใน S20 (`F1104–1109`); คง S21 (`F1164–1223`) จากแคชเดิมโดยไม่แตะต้อง
+- **ท่าแตะแขน S20 (`F1126–1128`):** แขนซ้ายแตะต้นแขนขวาชัดกลางภาพในท่าเบรกสองเท้าปักมั่นคง (`S20_touch_F1125_1129_strip.jpg`), `s20ChestFacingCamFrames: []` (ไม่มีด้านหน้าอก/กระดุมโผล่)
+- **คง Audio Cue & Determinism เดิมครบ:** `SEEK_DETERMINISM_OK F1086=6de25b7d887a F1127=69aab7fa8f51`, `doorClearanceFailFrames: []`, คง S19 กล้องเสียหลัก `F1084–1094` (peak `F1087 roll=-5.2°`), Foot Contact `STEP_LAND` เดิม และ S21 ประตูปิดสนิท `F1221` ตรงเดิม
 
-### B) S14 + S45–49 (`W05/T05` + กระดุมจริงเม็ดที่ 3 `c7f4723`)
+### B) S14 + S45–49 (`W05/T05` + กระดุมจริงเม็ดที่ 3 `c7f4723` — คงเดิมไม่ย้อนทำ)
 - **ยกเลิกตัวล็อกสายสะพาย W16 แล้ว 100%** → เปลี่ยนเป็น **กระดุมหน้าจริงเม็ดที่ 3 (`#FFF0CE`, `11×11×3 มม.`)**
 - **วัดระยะสัมผัส `F2940` หลัง `updateMatrixWorld(true)` (เกณฑ์ `<= 4.0 มม.`):**
   - **ค่าดิบ `c7f4723` (`origin [0.008, 1.033, 0.104]`, Euler XYZ `[0°, 18°, -12°]`):** ห่างศูนย์กลางกระดุม **`29.052 มม.`** / ห่างผิว **`23.249 มม.`**
@@ -46,6 +58,7 @@
 
 ## 4. Reproduce Commands
 ```bash
-/home/antigravity/tjiravallop/wit-p2-ci/.venv/bin/python creative/p3g/camera/render_s19_21.py --workers 2
+/home/antigravity/tjiravallop/wit-p2-ci/.venv/bin/python creative/p3g/camera/render_s19_21.py --update-range 1032 1163 --workers 2
+/home/antigravity/tjiravallop/wit-p2-ci/.venv/bin/python creative/p3g/camera/render_stair_compare.py --workers 2
 /home/antigravity/tjiravallop/wit-p2-ci/.venv/bin/python creative/p3g/camera/render_s14_s45_49.py --s48-choice dolly --workers 2
 ```
