@@ -1,6 +1,6 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
-**03 มูฟ · Phase 2 รอ 00 ตรวจ** [Motion Library และ Preview](creative/library/motion/PHASE2.md) · [Skill](.agents/skills/wit-motion-reuse/SKILL.md) · READY 34 (native 26 + Adapter 8) / ADAPT 187 / MISSING 12 · wit/library/motion
+**03 มูฟ** [Motion Library](creative/library/motion/README.md) · [Skill](.agents/skills/wit-motion-reuse/SKILL.md) · [Foot Contact และ Impact](creative/library/motion/events-04.json) · READY 34 / ADAPT 187 / MISSING 12
 **00 · P3-F** · [ทะเบียน OneScene](.agents/skills/wit-stage-onescene/assets/catalog.json) จาก 0aee49e รวม GLB ใหม่ 9 ชิ้นสำหรับทดสอบภายใน [ข้อจำกัดการนำเข้า Studio](docs/p3_unified/F.md) · BTS ยังอนุญาตเฉพาะกาชาเดิม
 
 **02 · P3-E.2.1** · [Master Prompt V2.1, ทะเบียน A/C และสัญญาวัสดุ](creative/environments/stage_25d_art/p3e/README.md) · ภายในเท่านั้น รอตรวจสิทธิ์

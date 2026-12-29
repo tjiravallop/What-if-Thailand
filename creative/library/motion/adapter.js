@@ -87,10 +87,22 @@
     const lift=path[i].lift[k]
     for(const joint of [leg.foot,leg.heel,leg.toe])joint[1]-=lift
     leg.knee[1]-=.55*lift
+    const delta=path[i].swing?.[k]
+    if(delta){
+     const dx=delta[0]*Math.sin(view*rad)
+     for(const joint of [leg.foot,leg.heel,leg.toe]){
+      joint[0]+=dx
+      joint[1]+=delta[1]
+      joint[2]+=delta[0]*Math.cos(view*rad)
+     }
+     leg.knee[0]+=dx*.3
+     leg.knee[1]+=delta[1]*.3
+    }
    })
    return cur
   }
   const path=[]
+  const arcs=[]
   let last
   for(const [i,f] of frames.entries()){
    const cur=pose(i),feet=cur.p.legs.flatMap(l=>[l.heel,l.toe])
@@ -120,9 +132,26 @@
     shuffle[side]=Math.max(shuffle[side],Math.min(6,Math.max(0,shift-1)*.95))
    })
    path.push({offset,hip,distance,support,pan:cur.pan,raw,shuffle})
+   // Keep the original planted trajectory independent of swing filtering.
+   arcs.push({run:cur.p.key==='runPanic'&&!f.prev,legs:cur.p.legs.map(l=>({
+    toe:[l.toe[0]+offset,l.toe[1]],clearance:-Math.max(l.toe[1],l.heel[1])
+   }))})
    last=feet
   }
   for(const [i,s] of path.entries()){
+   // Five-sample binomial filter in the sagittal plane. Move the shoe
+   // as one piece, taper off before contact and preserve airborne clearance.
+   const window=arcs.slice(i-2,i+3)
+   if(window.length===5&&arcs[i].run&&window.slice(2).every(a=>a.run))s.swing=[0,1].map(k=>{
+    const {toe,clearance}=arcs[i].legs[k]
+    if(clearance<=3)return null
+    // Include the outgoing launch pose at the start of a sprint.
+    const weight=.92*ease(Math.min(1,(clearance-3)/(window[0].run?24:10)))
+    const delta=toe.map((v,j)=>weight*window.reduce((sum,a,n)=>
+     sum+[1,4,6,4,1][n]*(a.legs[k].toe[j]-v),0)/16)
+    delta[1]=Math.min(delta[1],clearance-3)
+    return delta
+   })
    s.lift=[0,1].map(k=>{
     const next=path[i+1]
     if(!next||i===0||(s.support>>1)===k||(next.support>>1)===k)return 0

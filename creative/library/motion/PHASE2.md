@@ -55,6 +55,8 @@ const image = window.frameAt(51).png
 
 ## ทำซ้ำแบบออฟไลน์
 
+ผลด้านล่างอ้างอิง 0cf9c3d ใช้ SHA นั้นเมื่อเทียบ phase2-qa.json ดูผลหลังแก้ที่ [Phase 2.1](PHASE21.md)
+
 ใช้ Node, @napi-rs/canvas, FFmpeg และ F3 ที่ build ไว้ใน creative/pose_rig/output หรือตั้ง F3 เป็นพาธเต็มไปยัง output ของรุ่นเดียวกัน สำหรับ smoke ใช้ Playwright และ Chromium
 
 ```sh
