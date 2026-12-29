@@ -1,11 +1,25 @@
-# 04 โทน → 00 ต้น • EP001 P3-G • Audio Plan (V4)
+# 04 โทน → 00 ต้น • EP001 P3-G • Audio Prototype S19–21 & V4 Plan
 
 - **Branch:** `wit/p3/g-audio` (แยกจาก `wit/p3/unified-integration @ 3445461`, คง SHA เดิม)
 - **อ้างอิงหลัก:**
   - บทและทิศทาง: `wit/onescene/ep001-003-revision @ 2c8d5cf` (`episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md`)
   - ท่าทางและเฟรมเท้า: `wit/p3/g-motion @ 6dbbac8` (`creative/p3g/motion/README.md`, `creative/p3g/motion/G03.csv`)
-- **มาตรฐานเวลา:** 24 fps · เฟรมรวมทั้งตอน OneScene (`[start, end)` ขอบขวาไม่รวม)
-- **สถานะ:** แผนคิวเสียงและซับเท่านั้น — **รอภาพล็อกก่อนมิกซ์จริง**, ไม่เรียก API/VM, ไม่ Push/Merge เอง
+  - เฟรมล็อก OneScene: `e14e363` (`S19_21_cues.csv` อัปเดตจาก `S19_21_cues-e14e363-draft.csv`: ปัดรองเท้า `F1080–1084` ก่อนกล้องเอียง `F1084`, ประตูเริ่มเลื่อน `F1202` ครึ่งทาง `F1211` ปิดสนิท `F1221`)
+- **มาตรฐานเวลา:** 24 fps · `S19–21` = `F1032–1223` (192 เฟรม = **8.00 วินาที**) · 48 kHz Stereo PCM s16le
+- **สถานะ:** ประกอบ Audio Prototype S19–21 (5 Stem + Master WAV) และ VO Recording Sheet (11 คิว) เรียบร้อย — **รอ MP4 ต้นฉบับจาก OneScene เพื่อ mux ภาพเดิม (ไม่เรนเดอร์ภาพใหม่)**, ไม่ใช้ API เสียเงิน, Commit Local แล้ว **HOLD**
+
+## ไฟล์ส่งมอบรอบนี้ (`creative/p3g/audio/`)
+- `S19_21_foley_amb_master.wav` — Master Foley/AMB 8.00 วิ (`-14.59 LUFS`, `-1.27 dBTP`, 48 kHz Stereo)
+- `stems/` — WAV แยก 5 Stem สำหรับมิกซ์ต่อ:
+  - `stem_01_amb_station_crowd.wav` (บรรยากาศสถานี+ฝูงชน ไม่มีเสียงก้าวเดี่ยวซ้ำ G03)
+  - `stem_02_foley_g03_steps.wav` (ฝีเท้า G03 ล็อกตาม `G03.csv`, ปักเบรก `F1125` ค้างถึง `F1138`, หยุดหลัง `F1200`)
+  - `stem_03_sfx_scuff_bump.wav` (รองเท้าปัด `F1080–1084` + กล้องเสียหลัก `F1084`)
+  - `stem_04_foley_cloth.wav` (เสียงเสื้อผ้าขณะเคลื่อนไหวและหมุนตัว)
+  - `stem_05_amb_train_door.wav` (บรรยากาศในรถไฟฟ้า + ประตูปิด `F1202–1221`)
+- `build_s19_21_prototype.py` — สคริปต์สร้างซ้ำโดยดึง `FoleyTimeline` จาก `creative/stage_onescene_demo/engine/foley_synth.py` (ไม่แก้ Engine กลาง)
+- `S19_21_audio_metrics.json` — ผลวัด loudness และสเปกไฟล์
+- `VO_RECORDING_SHEET_V4.md` — ใบกำกับอัด/เจน VO 11 คิวที่ขาดตาม V4 (ยังไม่ Generate VO ใหม่)
+- `MISSING_SFX_LIST.md` — รายการเสียงวัสดุจริงที่ยังขาดสำหรับรอบ Final Mix และสถานะรอ MP4 จาก OneScene
 
 ## 1. ชุดลำดับแรก: S19–21 (`S19_21_cues.csv`)
 - **แยกแทร็กเสียงเท้าจริง (`FOLEY_G03_STEP`) ออกจากเสียงฝูงชน (`AMB_CROWD`)** ชัดเจน ห้ามสร้างเสียงก้าวซ้ำ (อิงจังหวะสัมผัสจาก `G03.csv` / `steps.cjs` @ `6dbbac8`):
