@@ -20,11 +20,27 @@ OUT_DIR = Path(__file__).resolve().parent / "previews"
 def render_cue(rng: np.random.Generator, cue: dict) -> np.ndarray:
     sid = cue["sound_id"]
     p = cue["params"]
+    art = p.get("articulation", "")
     if sid in ("FT_CONCRETE_STAIRS_RUBBER", "FT_LANDING_TILE_RUBBER", "FT_TRAIN_FLOOR_VINYL", "FT_STREET_RUN_ASPHALT"):
-        n = int(0.095 * SR)
-        t = np.arange(n) / SR
         f_map = {"concrete": (115, 700, 3200), "landing": (98, 550, 2600), "train_floor": (135, 1100, 4200), "asphalt": (108, 820, 3600)}
         fb, lo, hi = f_map.get(p.get("material", "concrete"), (115, 700, 3200))
+        if art == "turn_pivot":
+            dur = float(p.get("dur_s", 0.15))
+            n = int(dur * SR)
+            t = np.arange(n) / SR
+            env = np.sin(np.pi * np.clip(t / dur, 0.0, 1.0)) ** 0.75
+            # Dry rubber-sole twist on floor surface (short dry friction + subtle sole weight, NO wet splash)
+            dry_twist = _bp(rng.standard_normal(n), lo * 1.1, hi * 0.9) * env * 0.52
+            sole_load = np.sin(2 * np.pi * (fb * 0.95) * t * np.exp(-t * 10)) * np.exp(-t * 28) * 0.34
+            return (dry_twist + sole_load) * float(p.get("weight", 0.45))
+        if art == "scuff":
+            dur = float(p.get("dur_s", 0.14))
+            n = int(dur * SR)
+            t = np.arange(n) / SR
+            env = np.sin(np.pi * np.clip(t / dur, 0.0, 1.0)) ** 0.8
+            return _bp(rng.standard_normal(n), lo * 1.2, hi) * env * float(p.get("weight", 0.42))
+        n = int(0.095 * SR)
+        t = np.arange(n) / SR
         sig = (np.sin(2 * np.pi * fb * t * np.exp(-t * 16)) * np.exp(-t * 44) * 0.60
                + _bp(rng.standard_normal(n), lo, hi) * np.exp(-t * 48) * 0.45)
         return sig * float(p.get("weight", 0.5))

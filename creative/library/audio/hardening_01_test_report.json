@@ -1,0 +1,54 @@
+{
+  "suite": "INT-GAP-04 Library Hardening 01 Regression",
+  "motion_ref": "wit/library/motion @ 316b90b",
+  "all_passed": true,
+  "internalOnly": true,
+  "commercial_license_approved": false,
+  "tests": {
+    "pilot_f162": {
+      "pass": true,
+      "accepted": 11,
+      "rejected": 0,
+      "pivot_sound_id": "FT_LANDING_TILE_RUBBER",
+      "pivot_weight": 0.481,
+      "pivot_gain_db": -6.36
+    },
+    "shifted_f197_no_hardcode": {
+      "pass": true,
+      "f197_open_accepted": true,
+      "f197_in_hold_blocked": true
+    },
+    "dry_vs_wet_and_speed_scaling": {
+      "pass": true,
+      "dry_surfaces_checked": [
+        "landing_tile",
+        "concrete_stairs",
+        "train_floor",
+        "street_asphalt"
+      ],
+      "wet_tile_uses_wet_sfx": true,
+      "slow_weight": 0.412,
+      "fast_weight": 0.796
+    },
+    "anti_duplication_cross_type": {
+      "pass": true,
+      "accepted_count": 2,
+      "rejected_count": 3,
+      "rejected_reasons": [
+        "DUPLICATE_GROUND_CONTACT_GAP<4f (actor=G03, type=foot_contact, prev=162:turn_pivot)",
+        "DUPLICATE_GROUND_CONTACT_GAP<4f (actor=G03, type=scuff, prev=162:turn_pivot)",
+        "DUPLICATE_GROUND_CONTACT_GAP<4f (actor=G03, type=turn_pivot, prev=170:foot_contact)"
+      ]
+    },
+    "multi_actor_and_all_types": {
+      "pass": true,
+      "accepted_count": 6,
+      "rejected_count": 1
+    },
+    "legacy_events_04_32_events": {
+      "pass": true,
+      "accepted": 32,
+      "rejected": 0
+    }
+  }
+}

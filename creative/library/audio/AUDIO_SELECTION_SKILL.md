@@ -14,6 +14,8 @@
 |---|---|---|---|
 | ตัวละครลง/ขึ้นบันไดคอนกรีต | `FT_CONCRETE_STAIRS_RUBBER` | `FOLEY_SOLO` | 1 เฟรมสัมผัส = 1 คิว ตาม `contacts.json` / CSV |
 | ตัวละครเบรกกะทันหัน/ปักส้น | `FT_HEEL_PLANT_BRAKE` | `FOLEY_SOLO` | Duck `AMB_CROWD` `-5 dB`; ห้ามใส่ก้าวซ้ำช่วงค้างน้ำหนัก |
+| ตัวละครหมุนตัว (`turn_pivot`) บนพื้นแห้ง | Sound ID ตามพื้นผิวเดิม (`FT_LANDING_TILE_RUBBER` / `FT_CONCRETE_STAIRS_RUBBER` / `FT_TRAIN_FLOOR_VINYL` / `FT_STREET_RUN_ASPHALT`) + `articulation: "turn_pivot"` | `FOLEY_SOLO` | **ห้ามเลือก `FT_SHOE_SCUFF_WET_TILE` อัตโนมัติบนพื้นแห้ง**, ปรับความดัง (`weight`/`gain_db`) ตาม `speed_mps` และ `part` (`heel`/`toe`), ห้าม Hardcode เฟรม |
+| ตัวละครหมุนตัว (`turn_pivot`) บนพื้นเปียก | `FT_SHOE_SCUFF_WET_TILE` | `SFX_HERO` | ใช้เฉพาะเมื่อ `surface` มี token เปียกชัดเจน (`wet`, `puddle`, `rain`, `soaked`, `slick`) หรือ `wet: true` เท่านั้น |
 | รองเท้าปัดก่อนกล้องเสียหลัก | `FT_SHOE_SCUFF_WET_TILE` + `IMP_CAMERA_BUMP` | `SFX_HERO` / `SFX_IMPACT` | วางปัดนำหน้ากล้องเอียง 2–4 เฟรม |
 | ก้าวขึ้น/เดินในรถไฟฟ้า | `FT_TRAIN_FLOOR_VINYL` + `DV_BTS_CABIN_AC_HUM` | `FOLEY_SOLO` / `AMB_TRAIN` | Hard-cut ออกจาก `AMB_BTS_CROWD_MURMUR`, หยุดก้าวเมื่อหมุนอยู่กับที่ |
 | ประตูรถไฟฟ้าปิด | `DV_BTS_DOOR_CLOSE` | `SFX_TRAIN` | ซิงก์ 3 จุด: เริ่มเลื่อน → ครึ่งทาง → ปิดสนิท |
@@ -24,14 +26,17 @@
 | คำหยาบเซนเซอร์ `[ติ๊ด!]` | `ZH_CENSOR_BEEP_1000HZ` | `SFX_CENSOR` | แยก VO ก่อน/หลัง เว้น 8 เฟรม; **สงวน 1000 Hz เฉพาะ `[ติ๊ด!]`** |
 | ตัดดำจบตอน | `ZH_DOLLY_TENSION_RISER` → `0 sample` | `MASTER` | บังคับ `0` sample ตรงเฟรมดำสุดท้าย |
 
-## 3. กฎป้องกันเสียงซ้ำและเสียงชนกัน (Anti-Duplication & Anti-Collision)
+## 3. กฎป้องกันเสียงซ้ำและเสียงชนกัน (Anti-Duplication & Anti-Collision — INT-GAP-04)
 1. **ห้ามฝีเท้าฝูงชนซ้ำกับตัวละครหลัก:** `AMB_BTS_CROWD_MURMUR` ต้องเป็น diffuse bed (bandpass 180–920 Hz) ที่ไม่มีเสียงก้าวเดี่ยวเด่น
-2. **ห้ามวางก้าวซ้ำข้ามคัตหรือช่วงหยุดนิ่ง:** ไม่ interpolate ก้าวข้าม hard cut และห้ามใส่เสียงก้าวในเฟรมที่ตัวละครยืนค้าง/หมุนอยู่กับที่
-3. **แยกความถี่ไม่ให้โทนชนกัน:**
+2. **ห้ามเสียงซ้ำข้ามชนิดระหว่าง `turn_pivot` / `scuff` / `foot_contact`:** ระบบต้องเช็ก `last_ground_contact` ต่อ `actor` เดียวกันภายใน `< 4` เฟรม โดยให้สิทธิ์ `turn_pivot` / `brake_stop` (priority 0) > `scuff` (1) > `foot_contact` (2) และต้องเคารพ `hold_windows` แบบราย Actor (`dict`) และแบบ `list` เดิม
+3. **ห้ามพื้นแห้งดึงเสียงพื้นเปียกอัตโนมัติ (Token-only Wet Check):** ตรวจความเปียกด้วย word token (`wet`, `puddle`, `rain`, `rainy`, `soaked`, `slick`) ห้ามใช้ substring matching เพื่อไม่ให้ `train_floor` ตรงกับคำว่า `rain`
+4. **ห้าม Hardcode เฟรม:** อ่าน `frame`, `actor`, `foot`, `part`, `surface`, `speed_mps`, `motion` จาก Event จริงทุกครั้ง และต้องผ่าน Regression Test ทั้งเฟรมเดิม (เช่น `F162`) และเฟรมที่เลื่อนเวลา (เช่น `F197`)
+5. **แยกความถี่ไม่ให้โทนชนกัน:**
    - `1000 Hz` สงวนเฉพาะ `ZH_CENSOR_BEEP_1000HZ` (`[ติ๊ด!]`) เท่านั้น
    - เครื่องสแกนบัตร (`FL_CARD_READER_CHIME`) ใช้ `320 Hz` (ไม่ติด) / `1760+2340 Hz` (ไฟเขียว)
    - ประตูรถไฟฟ้า (`DV_BTS_DOOR_CLOSE`) ใช้ chime `880+660 Hz`
-4. **Ducking & Loudness Lock:**
+6. **Ducking & Loudness Lock:**
    - ทุกช็อตที่มี `VO_MAIN` หรือ `VO_PA` ต้อง Duck `AMB_*` และ `BGM_*` ลง **`-8 dB`**
    - Master ทุกคลิปต้องผ่าน `SYS_MIX_LOUDNORM_14` (`-14.0 LUFS`, True Peak ≤ `-1.0 dBTP`, 48 kHz Stereo PCM)
-5. **แยก Stem เสมอ:** ส่งออกแยกอย่างน้อย 5 บัส (`VO`, `FOLEY_SOLO`, `FOLEY_CLOTH`, `SFX`, `AMB/BGM`) เพื่อแก้ซ้ำได้โดยไม่ต้องสร้างใหม่
+7. **แยก Stem เสมอ:** ส่งออกแยกอย่างน้อย 5 บัส (`VO`, `FOLEY_SOLO`, `FOLEY_CLOTH`, `SFX`, `AMB/BGM`) เพื่อแก้ซ้ำได้โดยไม่ต้องสร้างใหม่
+
