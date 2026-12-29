@@ -83,11 +83,94 @@ F_H2 = load_font(20, bold=True)
 F_BODY = load_font(16, bold=False)
 F_BOLD = load_font(16, bold=True)
 F_SMALL = load_font(14, bold=False)
+F_SMALL_B = load_font(14, bold=True)
 F_TINY = load_font(12, bold=False)
+F_TINY_B = load_font(12, bold=True)
 
 
 def draw_text(d: ImageDraw.ImageDraw, xy: tuple[float, float], txt: str, font, fill: str) -> None:
     d.text(xy, clean(txt), font=font, fill=fill)
+
+
+def draw_centered_text(
+    d: ImageDraw.ImageDraw,
+    cx: float,
+    y: float,
+    txt: str,
+    font,
+    fill: str,
+) -> tuple[float, float, float, float]:
+    s = clean(txt)
+    bb = d.textbbox((0, 0), s, font=font)
+    tw = bb[2] - bb[0]
+    tx = cx - tw / 2 - bb[0]
+    d.text((tx, y), s, font=font, fill=fill)
+    return (tx + bb[0], y + bb[1], tx + bb[2], y + bb[3])
+
+
+def draw_centered_xy_text(
+    d: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    txt: str,
+    font,
+    fill: str,
+) -> None:
+    s = clean(txt)
+    bb = d.textbbox((0, 0), s, font=font)
+    tw = bb[2] - bb[0]
+    th = bb[3] - bb[1]
+    d.text((cx - tw / 2 - bb[0], cy - th / 2 - bb[1]), s, font=font, fill=fill)
+
+
+def draw_pill_label(
+    d: ImageDraw.ImageDraw,
+    x: float,
+    y: float,
+    txt: str,
+    font,
+    fill: str,
+    bg: str = "#0D1C28",
+    outline: str | None = None,
+    pad_x: int = 7,
+    pad_y: int = 5,
+    center_x: bool = False,
+    spacing: int = 3,
+    radius: int = 5,
+    outline_width: int = 1,
+) -> tuple[float, float, float, float]:
+    s = clean(txt)
+    bb = d.multiline_textbbox((0, 0), s, font=font, spacing=spacing, align="center" if center_x else "left")
+    tw = bb[2] - bb[0]
+    th = bb[3] - bb[1]
+    # Extra vertical margin for Thai upper/lower vowels and tone marks
+    extra_top = 2
+    extra_bot = 2
+    if center_x:
+        rx0 = x - tw / 2 - pad_x
+    else:
+        rx0 = x
+    ry0 = y
+    rx1 = rx0 + tw + 2 * pad_x
+    ry1 = ry0 + th + 2 * pad_y + extra_top + extra_bot
+    d.rounded_rectangle(
+        [rx0, ry0, rx1, ry1],
+        radius=radius,
+        fill=bg,
+        outline=outline,
+        width=outline_width if outline else 0,
+    )
+    tx = rx0 + pad_x - bb[0]
+    ty = ry0 + pad_y + extra_top - bb[1]
+    d.multiline_text(
+        (tx, ty),
+        s,
+        font=font,
+        fill=fill,
+        spacing=spacing,
+        align="center" if center_x else "left",
+    )
+    return (rx0, ry0, rx1, ry1)
 
 
 def draw_header(draw: ImageDraw.ImageDraw, w: int, title: str, subtitle: str, badge: str) -> None:
@@ -97,7 +180,7 @@ def draw_header(draw: ImageDraw.ImageDraw, w: int, title: str, subtitle: str, ba
     draw_text(draw, (32, 58), subtitle, font=F_SUB, fill=TEXT_MUTED)
     bx0 = w - 312
     draw.rounded_rectangle([bx0, 22, w - 28, 72], radius=8, fill="#1E384C", outline=ACCENT_AMBER, width=2)
-    draw_text(draw, (bx0 + 18, 36), badge, font=F_BOLD, fill=ACCENT_AMBER)
+    draw_centered_xy_text(draw, (bx0 + w - 28) / 2, 47, badge, font=F_BOLD, fill=ACCENT_AMBER)
 
 
 def draw_arrow(
@@ -152,30 +235,31 @@ def build_01_asok_blockout() -> Path:
     d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=10, fill=BG_CARD, outline="#2D4A60", width=2)
     draw_text(d, (px0 + 20, py0 + 12), "PLAN VIEW (ผังพื้นระดับชานชาลา y = 0.00 ม. และชานพัก y = -1.60 ม.)", font=F_H2, fill=ACCENT_CYAN)
 
-    scale = 44.0
-    oz_u = px0 + 390
-    ox_v = py0 + 540
+    # Z-aligned Plan & Elevation with clean left margin for Y-axis labels
+    scale = 40.0
+    oz_u = px0 + 468
+    ox_v = py0 + 532
 
     def w2p(wx: float, wz: float) -> tuple[float, float]:
         return (oz_u + wz * scale, ox_v - wx * scale)
 
     for gz in range(-7, 14):
         u = oz_u + gz * scale
-        if px0 + 40 <= u <= px0 + pw - 20:
+        if px0 + 162 <= u <= px0 + pw - 20:
             col = "#365770" if gz == 0 else GRID_LINE
             d.line([(u, py0 + 70), (u, py0 + ph - 55)], fill=col, width=2 if gz == 0 else 1)
             if gz % 2 == 0 or gz in (-7, 7, 13):
-                draw_text(d, (u - 12, py0 + ph - 48), f"{gz:+d}" if gz != 0 else "0", font=F_TINY, fill=TEXT_MUTED)
+                draw_centered_text(d, u, py0 + ph - 48, f"{gz:+d}" if gz != 0 else "0", font=F_TINY, fill=TEXT_MUTED)
     for gx in range(-2, 8):
         v = ox_v - gx * scale
         if py0 + 70 <= v <= py0 + ph - 55:
             col = "#365770" if gx == 0 else GRID_LINE
-            d.line([(px0 + 45, v), (px0 + pw - 20, v)], fill=col, width=2 if gx == 0 else 1)
-            draw_text(d, (px0 + 14, v - 8), f"{gx:+d}" if gx != 0 else "0", font=F_TINY, fill=TEXT_MUTED)
+            d.line([(px0 + 162, v), (px0 + pw - 20, v)], fill=col, width=2 if gx == 0 else 1)
+            draw_text(d, (px0 + 126, v - 8), f"{gx:+d}" if gx != 0 else "0", font=F_TINY, fill=TEXT_MUTED)
 
     draw_text(d, (px0 + pw - 245, py0 + ph - 28), "แกน Z (เมตร) -> +Z ทางลงบันได", font=F_SMALL, fill=ACCENT_CYAN)
-    draw_text(d, (px0 + 50, py0 + ph - 28), "<- -Z ทิศรถขาออก E4 -> E5 (เคหะ)", font=F_SMALL, fill=ACCENT_GREEN)
-    draw_text(d, (px0 + 12, py0 + 52), "+X (ม.)", font=F_SMALL, fill=ACCENT_CYAN)
+    draw_text(d, (px0 + 162, py0 + ph - 28), "<- -Z ทิศรถขาออก E4 -> E5 (เคหะ)", font=F_SMALL, fill=ACCENT_GREEN)
+    draw_text(d, (px0 + 114, py0 + 52), "+X (ม.)", font=F_SMALL, fill=ACCENT_CYAN)
 
     # Train interior
     p_tl = w2p(1.40, -7.20)
@@ -207,10 +291,15 @@ def build_01_asok_blockout() -> Path:
     da1 = w2p(1.37, 0.75)
     d.rectangle([da0[0], da0[1], da1[0], da1[1]], fill="#296452", outline=ACCENT_GREEN, width=2)
 
-    for cz in (-2.4, 2.4, 7.2):
+    # Canopy columns: omit z=7.20 because it collides with upper stair entrance (per BTS_PLATFORM_V1.md & bts_layout.js)
+    for cz in (-2.4, 2.4):
         a = w2p(4.65 + 0.21, cz - 0.21)
         b = w2p(4.65 - 0.21, cz + 0.21)
         d.rectangle([a[0], a[1], b[0], b[1]], fill="#122330", outline="#9AC2D8", width=2)
+    # Subtle dashed marker showing omitted column at z=7.20
+    om0 = w2p(4.65 + 0.21, 7.20 - 0.21)
+    om1 = w2p(4.65 - 0.21, 7.20 + 0.21)
+    draw_dashed_rect(d, (om0[0], om0[1], om1[0], om1[1]), "#6A8698", width=1, dash=4)
 
     # Upper stairs
     st_tl = w2p(6.05, 7.40)
@@ -240,13 +329,14 @@ def build_01_asok_blockout() -> Path:
     az1 = w2p(1.10, 12.38)
     draw_dashed_rect(d, (az0[0], az0[1], az1[0], az1[1]), ACCENT_AMBER, width=2, dash=8)
 
-    # Route arrows
-    draw_arrow(d, w2p(5.60, 7.50), w2p(5.60, 10.85), W16_BLUE, width=4, head=11)
+    # Continuous G03 route arrows (zero teleport gap)
+    draw_arrow(d, w2p(5.60, 7.45), w2p(5.60, 10.85), W16_BLUE, width=4, head=10)
     draw_arrow(d, w2p(5.55, 10.95), w2p(5.15, 11.20), ACCENT_AMBER, width=3, head=9)
-    draw_arrow(d, w2p(5.15, 11.20), w2p(4.70, 10.35), ACCENT_CYAN, width=4, head=11)
-    draw_arrow(d, w2p(4.70, 10.20), w2p(4.70, 7.50), ACCENT_CYAN, width=4, head=11)
-    draw_arrow(d, w2p(3.05, 7.10), w2p(3.05, 0.45), ACCENT_CYAN, width=3, head=10)
-    draw_arrow(d, w2p(3.05, 0.345), w2p(0.85, 0.345), ACCENT_GREEN, width=4, head=11)
+    draw_arrow(d, w2p(5.15, 11.20), w2p(4.70, 10.35), ACCENT_CYAN, width=4, head=10)
+    draw_arrow(d, w2p(4.70, 10.20), w2p(4.70, 7.35), ACCENT_CYAN, width=4, head=10)
+    d.line([w2p(4.70, 7.35), w2p(3.05, 6.75)], fill=ACCENT_CYAN, width=4)
+    draw_arrow(d, w2p(3.05, 6.75), w2p(3.05, 0.345), ACCENT_CYAN, width=4, head=10)
+    draw_arrow(d, w2p(3.05, 0.345), w2p(0.85, 0.345), ACCENT_GREEN, width=4, head=10)
 
     markers = [
         (0.0, 0.0, "#FFFFFF"),
@@ -263,26 +353,89 @@ def build_01_asok_blockout() -> Path:
         u, v = w2p(wx, wz)
         d.ellipse([u - 6, v - 6, u + 6, v + 6], fill=col, outline=INK, width=2)
 
-    draw_text(d, (w2p(0.35, -6.9)[0], w2p(0.35, -6.9)[1]), "ตู้รถ BTS (x=-1.40..+1.40)", font=F_BOLD, fill="#CFE6F2")
-    draw_text(d, (w2p(6.05, -6.9)[0], w2p(6.05, -6.9)[1]), "ชานชาลา E4 อโศก (VERIFIED ENGINE SET |z| <= 7.2 ม.)", font=F_BOLD, fill=ACCENT_GREEN)
-    draw_text(d, (w2p(6.60, 7.25)[0] - 45, w2p(6.60, 7.25)[1] - 26), "โซนสมมติฐานทดลอง (รอสำรวจผังอโศกจริง)", font=F_BOLD, fill=ACCENT_AMBER)
-    draw_text(d, (w2p(5.95, 7.52)[0], w2p(5.95, 7.52)[1] + 2), "S19 ลงซ้าย", font=F_TINY, fill="#96F5F0")
-    draw_text(d, (w2p(4.65, 7.52)[0], w2p(4.65, 7.52)[1] + 2), "ขึ้นกลับเคหะ", font=F_TINY, fill=ACCENT_CYAN)
-    draw_text(d, (w2p(2.70, 10.80)[0], w2p(2.70, 10.80)[1] - 10), "ทางลงถนน\n(คนล้ม)", font=F_TINY, fill="#FFB4A8")
-    draw_text(d, (w2p(2.95, 0.65)[0], w2p(2.95, 0.65)[1] + 2), "S21 ก้าวขึ้นรถ", font=F_TINY, fill=ACCENT_GREEN)
-    draw_text(d, (w2p(0.65, -2.50)[0], w2p(0.65, -2.50)[1]), "S03 วิทยุชมพู [1.44,0.02,-0.18]", font=F_TINY, fill=PINK_HI)
-    draw_text(d, (w2p(3.05, -3.55)[0], w2p(3.05, -3.55)[1] - 4), "S14 G03 (F742)", font=F_TINY, fill=YELLOW_TAPE)
-    draw_text(d, (w2p(4.95, 0.25)[0], w2p(4.95, 0.25)[1]), "ป้าย E4", font=F_TINY, fill=ACCENT_GREEN)
-    draw_text(d, (w2p(6.20, 10.28)[0], w2p(6.20, 10.28)[1] + 4), "ชานพัก S20", font=F_TINY, fill=ACCENT_AMBER)
+    # Primary area labels
+    draw_text(d, (w2p(0.30, -6.95)[0], w2p(0.30, -6.95)[1]), "ตู้รถ BTS (x=-1.40..+1.40)", font=F_BOLD, fill="#CFE6F2")
+    draw_text(d, (w2p(6.02, -6.95)[0], w2p(6.02, -6.95)[1]), "ชานชาลา E4 อโศก (VERIFIED ENGINE SET |z| <= 7.2 ม.)", font=F_BOLD, fill=ACCENT_GREEN)
 
-    sb_x, sb_y = px0 + 48, py0 + 632
+    # Assumption zone banner centered cleanly above dashed box
+    az_cx = (az0[0] + az1[0]) / 2
+    draw_pill_label(
+        d,
+        az_cx,
+        az0[1] - 114,
+        "โซนสมมติฐานทดลอง\n(รอสำรวจผังอโศกจริง)",
+        font=F_SMALL_B,
+        fill=ACCENT_AMBER,
+        bg="#241D18",
+        outline=ACCENT_AMBER,
+        pad_x=10,
+        pad_y=5,
+        center_x=True,
+    )
+
+    # Clean pill labels with leader lines (ZERO overlaps on stair treads or grid)
+    # 1. S01 handrail grip
+    s01_pt = w2p(6.00, 8.95)
+    b_s01 = draw_pill_label(d, s01_pt[0] - 88, az0[1] - 46, "S01 มือจับราวซ้าย", font=F_TINY_B, fill=ACCENT_AMBER, outline=ACCENT_AMBER, pad_x=6, pad_y=4)
+    d.line([((b_s01[0] + b_s01[2]) / 2, b_s01[3]), s01_pt], fill=ACCENT_AMBER, width=2)
+
+    # 2. S19 down-left lane (place above dashed box left side)
+    s19_pt = w2p(5.60, 8.35)
+    b_s19 = draw_pill_label(d, az0[0] - 150, w2p(6.95, 0)[1] - 16, "S19 ลงซ้าย (x=5.60)", font=F_TINY_B, fill="#96F5F0", outline=W16_BLUE, pad_x=6, pad_y=4)
+    d.line([(b_s19[2], (b_s19[1] + b_s19[3]) / 2), (s19_pt[0] - 3, s19_pt[1])], fill=W16_BLUE, width=2)
+
+    # 3. Return-up lane (placed cleanly in empty area below stairs)
+    up_pt = w2p(4.70, 8.70)
+    b_up = draw_pill_label(d, w2p(0, 7.65)[0], w2p(3.25, 0)[1], "ขึ้นกลับเคหะ (x=4.70)", font=F_TINY_B, fill=ACCENT_CYAN, outline=ACCENT_CYAN, pad_x=6, pad_y=4)
+    d.line([((b_up[0] + b_up[2]) / 2, b_up[1]), up_pt], fill=ACCENT_CYAN, width=2)
+
+    # 4. Mid landing S20 (outside right of landing)
+    ld_pt = w2p(5.55, 10.95)
+    b_s20 = draw_pill_label(d, az1[0] - 115, az0[1] - 46, "ชานพัก S20", font=F_TINY_B, fill=ACCENT_AMBER, outline=ACCENT_AMBER, pad_x=6, pad_y=4)
+    d.line([(b_s20[0] + 35, b_s20[3]), ld_pt], fill=ACCENT_AMBER, width=2)
+
+    # 5. Return sign "ไปทางเคหะ" (leader to amber dot at [4.70, 10.35])
+    sg_pt = w2p(4.70, 10.35)
+    b_sg = draw_pill_label(d, w2p(0, 7.20)[0], w2p(2.15, 0)[1], "ป้ายไปเคหะ [4.70,10.35]", font=F_TINY, fill=ACCENT_AMBER, outline=ACCENT_AMBER, pad_x=6, pad_y=4)
+    d.line([(b_sg[2], (b_sg[1] + b_sg[3]) / 2), sg_pt], fill=ACCENT_AMBER, width=2)
+
+    # 6. Lower stairs fallen person label (shifted cleanly right outside stair wall with tick)
+    st_low_pt = w2p(3.35, 11.42)
+    b_low = draw_pill_label(d, w2p(0, 12.60)[0], w2p(3.40, 0)[1], "ทางลงถนน\n(คนล้ม)", font=F_TINY_B, fill="#FFB4A8", bg="#2E1917", outline=ACCENT_RED, pad_x=6, pad_y=4)
+    d.line([(b_low[0], (b_low[1] + b_low[3]) / 2), st_low_pt], fill=ACCENT_RED, width=2)
+
+    # 7. E4 sign, S21 boarding, S14 G03
+    draw_text(d, (w2p(4.92, 0.25)[0], w2p(4.92, 0.25)[1]), "ป้าย E4", font=F_TINY_B, fill=ACCENT_GREEN)
+    draw_text(d, (w2p(2.82, 0.72)[0], w2p(2.82, 0.72)[1]), "S21 ก้าวขึ้นรถ", font=F_TINY_B, fill=ACCENT_GREEN)
+    b_s14 = draw_pill_label(d, w2p(0, -4.15)[0], w2p(3.25, 0)[1], "S14 G03 (F742)", font=F_TINY_B, fill=YELLOW_TAPE, outline=YELLOW_SHADOW, pad_x=6, pad_y=3)
+    d.line([(b_s14[2], (b_s14[1] + b_s14[3]) / 2), w2p(2.95, -0.95)], fill=YELLOW_TAPE, width=1)
+
+    # 8. Origin O(0,0,0), Route strip E4->E5, S03 pink radio (separated cleanly from train title!)
+    o_pt = w2p(0.0, 0.0)
+    draw_text(d, (o_pt[0] + 10, o_pt[1] - 7), "O (0,0,0)", font=F_TINY_B, fill=TEXT_LIGHT)
+
+    rt_pt = w2p(1.38, 0.0)
+    b_rt = draw_pill_label(d, w2p(0, -6.55)[0], w2p(-0.46, 0)[1], "ผัง E4->E5 [1.38,2.185,0]", font=F_TINY, fill="#7CE8FF", outline="#4CC3C8", pad_x=6, pad_y=3)
+    d.line([(b_rt[2], (b_rt[1] + b_rt[3]) / 2), rt_pt], fill="#7CE8FF", width=1)
+
+    s03_pt = w2p(1.44, -0.18)
+    b_s03 = draw_pill_label(d, w2p(0, -6.55)[0], w2p(-1.26, 0)[1], "S03 วิทยุชมพู [1.44,0.02,-0.18]", font=F_TINY, fill=PINK_HI, outline=PINK_TAPE, pad_x=6, pad_y=3)
+    d.line([(b_s03[2], b_s03[1] + 4), s03_pt], fill=PINK_TAPE, width=1)
+
+    # Omitted column callout placed cleanly on open platform deck with leader to dashed box
+    om_pt = w2p(4.65, 7.20)
+    b_om = draw_pill_label(d, w2p(0, 2.35)[0], w2p(5.85, 0)[1], "งดเสา z=7.2 (ไม่ขวางบันได)", font=F_TINY, fill="#9DB6C6", bg="#162A3A", outline="#5B788A", pad_x=5, pad_y=3)
+    d.line([(b_om[2], (b_om[1] + b_om[3]) / 2), (om_pt[0] - 8, om_pt[1])], fill="#6A8698", width=1)
+
+    # Scale bar
+    sb_x, sb_y = px0 + 162, py0 + 636
     d.line([(sb_x, sb_y), (sb_x + 2 * scale, sb_y)], fill=TEXT_LIGHT, width=4)
     for k in range(3):
         tx = sb_x + k * scale
         d.line([(tx, sb_y - 6), (tx, sb_y + 6)], fill=TEXT_LIGHT, width=2)
-        draw_text(d, (tx - 6, sb_y + 8), f"{k}m", font=F_TINY, fill=TEXT_LIGHT)
+        draw_centered_text(d, tx, sb_y + 9, f"{k}m", font=F_TINY, fill=TEXT_LIGHT)
 
-    # Bottom-left: SIDE ELEVATION
+    # Bottom-left: SIDE ELEVATION (strictly Z-aligned with Plan View)
     ex0, ey0, ew, eh = 32, 876, 1080, 292
     d.rounded_rectangle([ex0, ey0, ex0 + ew, ey0 + eh], radius=10, fill=BG_CARD, outline="#2D4A60", width=2)
     draw_text(d, (ex0 + 20, ey0 + 10), "SIDE ELEVATION (รูปตัดแกน Z–Y แสดงระดับความสูง +Y ขึ้น เป็นเมตร)", font=F_H2, fill=ACCENT_CYAN)
@@ -293,22 +446,34 @@ def build_01_asok_blockout() -> Path:
     def wy2p(wz: float, wy: float) -> tuple[float, float]:
         return (oz_u + wz * scale, ey_zero - wy * ey_scale)
 
-    for gy, lbl in [(3.6, "+3.60m หลังคา"), (2.67, "+2.67m ป้าย E4"), (2.05, "+2.05m ประตู"), (0.0, "0.00m พื้นชาน"), (-1.6, "-1.60m ชานพัก"), (-3.2, "-3.20m ช่วงล่าง")]:
+    for gy, lbl in [
+        (3.6, "+3.60m หลังคา"),
+        (2.67, "+2.67m ป้าย E4"),
+        (2.05, "+2.05m ประตู"),
+        (0.0, "0.00m พื้นชาน"),
+        (-1.6, "-1.60m ชานพัก"),
+        (-3.2, "-3.20m ช่วงล่าง"),
+    ]:
         v = ey_zero - gy * ey_scale
-        d.line([(ex0 + 130, v), (ex0 + ew - 20, v)], fill="#233C50" if gy != 0 else "#4F7E99", width=2 if gy == 0 else 1)
-        draw_text(d, (ex0 + 14, v - 8), lbl, font=F_TINY, fill=TEXT_LIGHT if gy in (0.0, -1.6) else TEXT_MUTED)
+        d.line([(ex0 + 162, v), (ex0 + ew - 20, v)], fill="#233C50" if gy != 0 else "#4F7E99", width=2 if gy == 0 else 1)
+        draw_text(d, (ex0 + 16, v - 8), lbl, font=F_TINY, fill=TEXT_LIGHT if gy in (0.0, -1.6) else TEXT_MUTED)
 
+    # Platform slab & canopy
     a, b = wy2p(-7.2, 0.0), wy2p(7.4, -0.20)
     d.rectangle([a[0], a[1], b[0], b[1]], fill="#3C5E73", outline=ACCENT_GREEN, width=2)
     a, b = wy2p(-7.2, 3.65), wy2p(7.2, 3.55)
     d.rectangle([a[0], a[1], b[0], b[1]], fill="#4C6D80", outline="#8BB2C7")
+
+    # Door opening & centered E4 sign
     a, b = wy2p(-0.75, 2.05), wy2p(0.75, 0.0)
     d.rectangle([a[0], a[1], b[0], b[1]], fill="#224D43", outline=ACCENT_GREEN, width=2)
-    draw_text(d, (a[0] + 6, a[1] + 16), "ประตู\n2.05m", font=F_TINY, fill=TEXT_LIGHT)
-    a, b = wy2p(-0.95, 2.90), wy2p(0.95, 2.44)
-    d.rectangle([a[0], a[1], b[0], b[1]], fill="#152B3D", outline=ACCENT_GREEN, width=2)
-    draw_text(d, (a[0] + 14, a[1] - 2), "E4 อโศก", font=F_TINY, fill=ACCENT_GREEN)
+    draw_centered_xy_text(d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, "ประตู\n2.05m", font=F_TINY, fill=TEXT_LIGHT)
 
+    sa, sb = wy2p(-1.20, 2.98), wy2p(1.20, 2.36)
+    d.rectangle([sa[0], sa[1], sb[0], sb[1]], fill="#152B3D", outline=ACCENT_GREEN, width=2)
+    draw_centered_xy_text(d, (sa[0] + sb[0]) / 2, (sa[1] + sb[1]) / 2, "E4 อโศก", font=F_TINY_B, fill=ACCENT_GREEN)
+
+    # Upper stairs elevation
     pts_stair = [wy2p(7.40, 0.0)]
     for i in range(10):
         z_a = 7.40 + i * 0.28
@@ -324,15 +489,17 @@ def build_01_asok_blockout() -> Path:
     d.line([wy2p(7.40, 0.92), wy2p(10.20, -0.68)], fill=ACCENT_AMBER, width=3)
     s01u, s01v = wy2p(8.95, -0.02)
     d.ellipse([s01u - 5, s01v - 5, s01u + 5, s01v + 5], fill=ACCENT_AMBER, outline=INK, width=2)
-    draw_text(d, (s01u - 42, s01v - 34), "S01 มือจับราว", font=F_TINY, fill=ACCENT_AMBER)
+    draw_text(d, (s01u - 28, s01v - 38), "S01 มือจับราว", font=F_TINY_B, fill=ACCENT_AMBER)
 
     a, b = wy2p(10.25, 0.83), wy2p(10.45, 0.47)
     d.rectangle([a[0], a[1], b[0], b[1]], fill="#152B3D", outline=ACCENT_AMBER, width=2)
-    draw_text(d, (b[0] + 8, a[1] - 4), "ป้ายไปเคหะ (y=+0.65m)", font=F_TINY, fill=ACCENT_AMBER)
+    draw_text(d, (b[0] + 8, a[1] - 6), "ป้ายไปเคหะ\n(y=+0.65m)", font=F_TINY, fill=ACCENT_AMBER)
 
-    a, b = wy2p(10.85, -1.60), wy2p(12.05, -3.20)
+    # Lower stair dashed box + clean label OUTSIDE right with leader (never overflowing box)
+    a, b = wy2p(10.65, -1.60), wy2p(12.20, -3.20)
     draw_dashed_rect(d, (a[0], a[1], b[0], b[1]), ACCENT_RED, width=2, dash=6)
-    draw_text(d, (a[0] + 4, (a[1] + b[1]) / 2 - 14), "ทางลงถนน\n(หัก -X)", font=F_TINY, fill="#FFB4A8")
+    draw_text(d, (b[0] + 10, (a[1] + b[1]) / 2 - 14), "ทางลงถนน\n(หัก -X)", font=F_TINY_B, fill="#FFB4A8")
+    d.line([(b[0] + 2, (a[1] + b[1]) / 2), (b[0] + 8, (a[1] + b[1]) / 2)], fill=ACCENT_RED, width=2)
 
     # Right panel
     rx0, ry0, rw, rh = 1134, 118, 754, 1050
@@ -348,7 +515,7 @@ def build_01_asok_blockout() -> Path:
         ("S14 G03 ซ้าย (F742)", "[2.95, 0.00, -0.95] yaw +90°", "FOLD LOCK", YELLOW_TAPE),
         ("ทางลงช่วงบน (10 ขั้น)", "x=4.25..6.05 z=7.4..10.2", "ASSUMPTION", ACCENT_AMBER),
         ("S01 มือจับราวซ้าย", "[6.00, -0.02, 8.95] (+Z->ซ้าย+X)", "ASSUMPTION", ACCENT_AMBER),
-        ("S19 เลนลงซ้าย G03", "x=5.60 z=8.24->9.64 y=-0.48..-1.28", "ASSUMPTION", ACCENT_AMBER),
+        ("S19 เลนลงซ้าย G03", "x=5.60 z=8.24..9.64 y=-0.48..-1.28", "ASSUMPTION", ACCENT_AMBER),
         ("S20 ชานพัก + ปักเท้าหยุด", "[5.55, -1.60, 10.95]", "ASSUMPTION", ACCENT_AMBER),
         ("S20 จุดกลับตัว (U-turn)", "[5.15, -1.60, 11.20] -> x=4.70", "ASSUMPTION", ACCENT_AMBER),
         ("S20 ป้ายไปทางเคหะ", "[4.70, 0.65, 10.35] yaw 0°", "GAP (สร้างใหม่)", ACCENT_AMBER),
@@ -358,8 +525,9 @@ def build_01_asok_blockout() -> Path:
     for name, coord, status, col in rows:
         d.rounded_rectangle([rx0 + 18, y_cur, rx0 + rw - 18, y_cur + 40], radius=6, fill="#122433", outline="#243D52")
         draw_text(d, (rx0 + 26, y_cur + 9), name, font=F_BOLD, fill=TEXT_LIGHT)
-        draw_text(d, (rx0 + 252, y_cur + 10), coord, font=F_SMALL, fill=ACCENT_CYAN)
-        draw_text(d, (rx0 + 580, y_cur + 10), status, font=F_SMALL, fill=col)
+        coord_font = F_TINY if len(coord) > 31 else F_SMALL
+        draw_text(d, (rx0 + 236, y_cur + (12 if coord_font is F_TINY else 10)), coord, font=coord_font, fill=ACCENT_CYAN)
+        draw_text(d, (rx0 + 592, y_cur + 10), status, font=F_SMALL, fill=col)
         y_cur += 46
 
     gy0 = y_cur + 12
@@ -371,21 +539,57 @@ def build_01_asok_blockout() -> Path:
         "   Paid Area จริง G03 ต้องผ่านประตูตั๋วกลับเข้า -> เสนอ 00 วางใน Paid Area",
         "3. หมายเลขทางออกอโศก (Exit 1-6) -> เว้นเลขทางออกไว้ก่อนตาม BTS_PLATFORM_V1.md",
         "4. ความสูงชั้น Concourse และจำนวนขั้นจริง (ใช้สเปก P3-A: 10 ขั้น x 0.16 ม. = 1.60 ม.)",
-        "5. ป้ายคลังเดิมขาด 'E5 พร้อมพงษ์' และ 'ไปทางเคหะ' (มีเฉพาะ E4, E6-10 และคูคต)",
-        "6. กฎมือขวา: เดินมุ่ง +Z (+Y ขึ้น) -> ซ้ายมือคือ +X (x=5.60) ขวามือคือ -X (x=4.70)",
+        "5. งดเสา x=4.65, z=7.20 ตาม BTS_PLATFORM_V1.md เพื่อเปิดทางเข้าบันได/เลนกลับขึ้น",
+        "6. ป้ายคลังเดิมขาด 'E5 พร้อมพงษ์' และ 'ไปทางเคหะ' (มีเฉพาะ E4, E6-10 และคูคต)",
+        "7. กฎมือขวา: เดินมุ่ง +Z (+Y ขึ้น) -> ซ้ายมือคือ +X (x=5.60) ขวามือคือ -X (x=4.70)",
         "   ไม่ทำกล้องหรือคีย์ท่าซ้ำ (ส่งเฉพาะผัง/จุดยึด/สิ่งเห็น-ซ่อนให้ 03 & OneScene)",
     ]
     gy = gy0 + 48
     for line in gaps:
         draw_text(d, (rx0 + 30, gy), line, font=F_SMALL, fill="#F3E4CE")
-        gy += 27
+        gy += 26
 
     out = OUT_DIR / "01_asok_blockout_plan.png"
     im.save(out, optimize=True)
     return out
 
 
-def draw_pink_radio_front(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2.6) -> None:
+def _draw_wrist_strap_loop(
+    d: ImageDraw.ImageDraw,
+    eye_x: float,
+    eye_y: float,
+    side: int,
+    s: float,
+) -> None:
+    """Draw a continuous drooping wrist-strap cord attached to the eyelet lug."""
+    # side = -1 (left on front view), +1 (right on back view)
+    lug_w, lug_h = int(6 * s), int(10 * s)
+    if side < 0:
+        d.rounded_rectangle([eye_x - lug_w, eye_y - lug_h // 2, eye_x + 2, eye_y + lug_h // 2], radius=2, fill="#1E262E", outline=INK, width=2)
+        anchor_x = eye_x - lug_w + 1
+    else:
+        d.rounded_rectangle([eye_x - 2, eye_y - lug_h // 2, eye_x + lug_w, eye_y + lug_h // 2], radius=2, fill="#1E262E", outline=INK, width=2)
+        anchor_x = eye_x + lug_w - 1
+
+    # Smooth teardrop cord loop emerging from anchor and returning cleanly to anchor
+    pts = []
+    steps = 28
+    for i in range(steps + 1):
+        t = i / steps  # 0..1
+        ang = t * math.pi * 2.0
+        # Outward loop centered slightly below eyelet
+        lx = anchor_x + side * (math.sin(t * math.pi) ** 0.85) * (24.0 * s)
+        ly = eye_y + math.sin(ang) * (10.0 * s) + (math.sin(t * math.pi) ** 1.2) * (16.0 * s)
+        # Force smooth drooping teardrop profile
+        dx = math.sin(t * math.pi) * (24.0 * s)
+        dy = (1.0 - math.cos(t * math.pi * 2.0)) * 0.5 * (24.0 * s) - math.sin(t * math.pi * 2.0) * (14.0 * s)
+        pts.append((anchor_x + side * dx, eye_y + dy))
+    # Outer dark outline then inner dark-gray cord highlight
+    d.line(pts, fill=INK, width=8, joint="curve")
+    d.line(pts, fill="#2E3944", width=4, joint="curve")
+
+
+def draw_pink_radio_front(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2.35) -> dict[str, tuple[float, float]]:
     bw, bh = int(60 * s), int(135 * s)
     x0, y0 = cx - bw // 2, cy - bh // 2
     x1, y1 = x0 + bw, y0 + bh
@@ -396,8 +600,12 @@ def draw_pink_radio_front(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2
     for kx in (x0 + int(14 * s), x0 + int(32 * s)):
         d.rounded_rectangle([kx, y0 - int(18 * s), kx + int(12 * s), y0 + 2], radius=3, fill="#38434E", outline=INK, width=3)
 
-    d.rounded_rectangle([x0 - int(7 * s), y0 + int(22 * s), x0 + 2, y0 + int(50 * s)], radius=4, fill="#4C5A67", outline=INK, width=3)
-    d.arc([x0 - int(32 * s), y0 - int(10 * s), x0 + int(14 * s), y0 + int(55 * s)], start=110, end=290, fill="#1A2229", width=7)
+    # Attached wrist strap eyelet + cord loop at upper-left corner
+    _draw_wrist_strap_loop(d, x0 + 2, y0 + int(14 * s), side=-1, s=s)
+
+    # Left PTT button
+    ptt_y0, ptt_y1 = y0 + int(32 * s), y0 + int(60 * s)
+    d.rounded_rectangle([x0 - int(7 * s), ptt_y0, x0 + 2, ptt_y1], radius=4, fill="#4C5A67", outline=INK, width=3)
 
     d.rounded_rectangle([x0, y0, x1, y1], radius=int(10 * s), fill="#29323B", outline=INK, width=5)
     d.rounded_rectangle([x0 + 8, y0 + 8, x1 - 8, y1 - 8], radius=int(7 * s), fill="#323D47", outline="#4B5B69", width=2)
@@ -421,6 +629,7 @@ def draw_pink_radio_front(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2
     d.line([(x0 - 2, ty0 + int(23 * s)), (x1 + 2, ty0 + int(21 * s))], fill=PINK_SHADOW, width=3)
     d.rectangle([x0 + int(4 * s), ty0 + 4, x0 + int(11 * s), ty1 - 4], fill=PINK_HI)
 
+    # Bottom-right 22-deg dog-ear fold tab
     fx, fy = x1 + 3, ty1
     tab = [
         (fx, fy - int(11 * s)),
@@ -432,8 +641,18 @@ def draw_pink_radio_front(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2
     d.line([tab[0], tab[1], tab[2], tab[3], tab[0]], fill=INK, width=3)
     d.line([tab[0], tab[2]], fill=PINK_SHADOW, width=2)
 
+    return {
+        "top": (x0, y0 - ant_h),
+        "body_top": (x0, y0),
+        "body_bot": (x0, y1),
+        "tape_top": (x0, ty0),
+        "tape_bot": (x0, ty1),
+        "ptt": (x0 - int(7 * s), (ptt_y0 + ptt_y1) / 2),
+        "tab": (fx + int(4 * s), fy),
+    }
 
-def draw_pink_radio_back(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2.6) -> None:
+
+def draw_pink_radio_back(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2.35) -> dict[str, tuple[float, float]]:
     bw, bh = int(60 * s), int(135 * s)
     x0, y0 = cx - bw // 2, cy - bh // 2
     x1, y1 = x0 + bw, y0 + bh
@@ -444,23 +663,47 @@ def draw_pink_radio_back(d: ImageDraw.ImageDraw, cx: int, cy: int, s: float = 2.
     for kx in (x1 - int(26 * s), x1 - int(44 * s)):
         d.rounded_rectangle([kx, y0 - int(18 * s), kx + int(12 * s), y0 + 2], radius=3, fill="#38434E", outline=INK, width=3)
 
-    d.rounded_rectangle([x1 - 2, y0 + int(22 * s), x1 + int(7 * s), y0 + int(50 * s)], radius=4, fill="#4C5A67", outline=INK, width=3)
-    d.arc([x1 - int(14 * s), y0 - int(10 * s), x1 + int(32 * s), y0 + int(55 * s)], start=250, end=70, fill="#1A2229", width=7)
+    # Attached wrist strap eyelet + cord loop at upper-right corner (mirrored from front)
+    _draw_wrist_strap_loop(d, x1 - 2, y0 + int(14 * s), side=1, s=s)
+
+    # Right PTT button (mirrored from front left)
+    d.rounded_rectangle([x1 - 2, y0 + int(32 * s), x1 + int(7 * s), y0 + int(60 * s)], radius=4, fill="#4C5A67", outline=INK, width=3)
 
     d.rounded_rectangle([x0, y0, x1, y1], radius=int(10 * s), fill="#232A31", outline=INK, width=5)
     d.rounded_rectangle([x0 + int(6 * s), y0 + int(18 * s), x1 - int(6 * s), y1 - int(8 * s)], radius=int(6 * s), fill="#2B343D", outline="#151C22", width=3)
 
+    # Pink tape band running behind lower edge of belt clip
     ty0 = y0 + int(74 * s)
     ty1 = y0 + int(108 * s)
     d.rectangle([x0 - 3, ty0, x1 + 3, ty1], fill=PINK_TAPE, outline=INK, width=4)
     d.line([(x0 + int(16 * s), ty0), (x0 + int(16 * s), ty1)], fill=PINK_SHADOW, width=4)
     d.line([(x0 - 2, ty0 + int(13 * s)), (x1 + 2, ty0 + int(11 * s))], fill=PINK_SHADOW, width=3)
 
+    # Peeking pink dog-ear tip on bottom-LEFT back edge (matches Front bottom-right tab!)
+    peek = [
+        (x0 - 3, ty1 - int(10 * s)),
+        (x0 - int(10 * s), ty1 - int(1 * s)),
+        (x0 - 3, ty1 + int(4 * s)),
+    ]
+    d.polygon(peek, fill=PINK_HI, outline=INK)
+    d.line([peek[0], peek[1], peek[2]], fill=INK, width=3)
+
+    # Drop shadow beneath belt clip over body and pink tape for clear 3D depth
     cw = int(24 * s)
-    d.rounded_rectangle([cx - cw // 2, y0 + int(16 * s), cx + cw // 2, y0 + int(82 * s)], radius=6, fill="#4A5662", outline=INK, width=4)
-    d.rectangle([cx - cw // 2 + 5, y0 + int(20 * s), cx + cw // 2 - 5, y0 + int(30 * s)], fill="#6C7C8B", outline=INK, width=2)
+    clip_y0, clip_y1 = y0 + int(16 * s), y0 + int(82 * s)
+    d.rounded_rectangle([cx - cw // 2 + 5, clip_y0 + 6, cx + cw // 2 + 6, clip_y1 + 7], radius=6, fill="#16101B")
+
+    # Spring belt clip
+    d.rounded_rectangle([cx - cw // 2, clip_y0, cx + cw // 2, clip_y1], radius=6, fill="#4A5662", outline=INK, width=4)
+    d.rectangle([cx - cw // 2 + 5, clip_y0 + 4, cx + cw // 2 - 5, clip_y0 + 14], fill="#6C7C8B", outline=INK, width=2)
     for sx in (-6, 6):
-        d.ellipse([cx + int(sx * s) - 4, y0 + int(25 * s) - 4, cx + int(sx * s) + 4, y0 + int(25 * s) + 4], fill="#1D242B")
+        d.ellipse([cx + int(sx * s) - 4, clip_y0 + int(9 * s) - 4, cx + int(sx * s) + 4, clip_y0 + int(9 * s) + 4], fill="#1D242B")
+
+    return {
+        "strap": (x1 + int(24 * s), y0 + int(20 * s)),
+        "clip_edge": (cx + cw // 2, clip_y1 - int(16 * s)),
+        "ptt_bot": y0 + int(60 * s),
+    }
 
 
 def build_02_guard_radio_pink() -> Path:
@@ -483,36 +726,58 @@ def build_02_guard_radio_pink() -> Path:
     for gy in range(180, 915, 40):
         d.line([(60, gy), (1010, gy)], fill="#DDD7C8", width=1)
 
-    draw_pink_radio_front(d, 345, 625, s=2.5)
-    draw_pink_radio_back(d, 745, 625, s=2.5)
+    s = 2.35
+    f_pts = draw_pink_radio_front(d, 285, 620, s=s)
+    b_pts = draw_pink_radio_back(d, 655, 620, s=s)
 
-    draw_text(d, (265, 830), "FRONT (ด้านหน้า)", font=F_H2, fill=INK)
-    draw_text(d, (645, 830), "BACK (ด้านหลัง + คลิปเอว)", font=F_H2, fill=INK)
+    draw_centered_text(d, 285, 818, "FRONT (ด้านหน้า)", font=F_H2, fill=INK)
+    draw_centered_text(d, 655, 818, "BACK (ด้านหลัง + คลิปเอว)", font=F_H2, fill=INK)
 
-    # Dimension bracket left of radio
-    bx = 148
-    d.line([(bx, 625 - int(67.5 * 2.5) - int(110 * 2.5)), (bx, 625 + int(67.5 * 2.5))], fill=INK, width=2)
-    d.line([(bx - 8, 625 - int(67.5 * 2.5) - int(110 * 2.5)), (bx + 8, 625 - int(67.5 * 2.5) - int(110 * 2.5))], fill=INK, width=2)
-    d.line([(bx - 8, 625 + int(67.5 * 2.5)), (bx + 8, 625 + int(67.5 * 2.5))], fill=INK, width=2)
-    draw_text(d, (52, 410), "24.5 ซม.\n(รวมเสา)", font=F_BOLD, fill=INK)
+    # Dimension brackets: total height 24.5 cm (outer left), body height 13.5 cm (inner left), tape band 3.4 cm (mid)
+    bx_tot = 128
+    d.line([(bx_tot, f_pts["top"][1]), (bx_tot, f_pts["body_bot"][1])], fill=INK, width=2)
+    d.line([(bx_tot - 7, f_pts["top"][1]), (bx_tot + 7, f_pts["top"][1])], fill=INK, width=2)
+    d.line([(bx_tot - 7, f_pts["body_bot"][1]), (bx_tot + 7, f_pts["body_bot"][1])], fill=INK, width=2)
+    draw_text(d, (46, 360), "24.5 ซม.\n(รวมเสา)", font=F_SMALL_B, fill=INK)
 
-    draw_arrow(d, (490, 745), (432, 725), PINK_SHADOW, width=3)
-    draw_text(d, (496, 722), "ปลายเทปชมพูพับย้อน\nมุมล่างขวา (22°)\nเห็นตรงกัน S03/S11/S30", font=F_BOLD, fill=PINK_SHADOW)
+    bx_body = 166
+    d.line([(bx_body, f_pts["body_top"][1]), (bx_body, f_pts["body_bot"][1])], fill="#4B5B69", width=2)
+    d.line([(bx_body - 6, f_pts["body_top"][1]), (bx_body + 6, f_pts["body_top"][1])], fill="#4B5B69", width=2)
+    d.line([(bx_body - 6, f_pts["body_bot"][1]), (bx_body + 6, f_pts["body_bot"][1])], fill="#4B5B69", width=2)
+    draw_text(d, (46, 650), "13.5 ซม.\n(ตัวเครื่อง)", font=F_TINY, fill="#4B5B69")
 
-    draw_arrow(d, (168, 550), (250, 545), INK, width=2)
-    draw_text(d, (52, 535), "ปุ่ม PTT\n(S30 นิ้วโป้ง)", font=F_SMALL, fill=INK)
+    # Tape band height bracket right of front tape
+    bx_tp = 374
+    d.line([(bx_tp, f_pts["tape_top"][1]), (bx_tp, f_pts["tape_bot"][1])], fill=PINK_SHADOW, width=2)
+    d.line([(bx_tp - 5, f_pts["tape_top"][1]), (bx_tp + 5, f_pts["tape_top"][1])], fill=PINK_SHADOW, width=2)
+    d.line([(bx_tp - 5, f_pts["tape_bot"][1]), (bx_tp + 5, f_pts["tape_bot"][1])], fill=PINK_SHADOW, width=2)
+    draw_text(d, (384, (f_pts["tape_top"][1] + f_pts["tape_bot"][1]) / 2 - 9), "แถบ 3.4 ซม.", font=F_TINY_B, fill=PINK_SHADOW)
 
-    draw_arrow(d, (882, 575), (780, 585), INK, width=2)
-    draw_text(d, (888, 558), "คลิปเอวสปริง\n(S10 ปัดหลุด)", font=F_SMALL, fill=INK)
+    # Clean, non-overlapping callouts
+    draw_text(d, (46, 560), "ปุ่ม PTT\n(S30 นิ้วโป้ง)", font=F_SMALL, fill=INK)
+    d.line([(138, 578), (192, 578)], fill=INK, width=2)
+    draw_arrow(d, (192, 578), (f_pts["ptt"][0] - 4, f_pts["ptt"][1] + 10), INK, width=2, head=9)
 
-    draw_arrow(d, (882, 445), (852, 470), INK, width=2)
-    draw_text(d, (888, 425), "สายคล้องข้อมือ\n(S11 ตึง->คลาย)", font=F_SMALL, fill=INK)
+    draw_text(d, (396, 732), "ปลายเทปชมพูพับย้อน\nมุมล่างขวา (22°)\nเห็นตรงกัน S03/S11/S30", font=F_SMALL_B, fill=PINK_SHADOW)
+    draw_arrow(d, (392, 742), (f_pts["tab"][0] + 2, f_pts["tab"][1] + 2), PINK_SHADOW, width=3, head=10)
 
-    d.line([(64, 910), (64 + int(100 * 2.5), 910)], fill=INK, width=4)
-    draw_text(d, (64, 920), "0", font=F_SMALL, fill=INK)
-    draw_text(d, (64 + int(50 * 2.5) - 10, 920), "5 ซม.", font=F_SMALL, fill=INK)
-    draw_text(d, (64 + int(100 * 2.5) - 16, 920), "10 ซม. (0.10 ม.)", font=F_SMALL, fill=INK)
+    draw_text(d, (818, 412), "สายคล้องข้อมือ\n(ยึดห่วงมุมบน\nS11 ตึง->คลาย)", font=F_SMALL, fill=INK)
+    draw_arrow(d, (812, 434), (b_pts["strap"][0] - 4, b_pts["strap"][1] + 12), INK, width=2, head=9)
 
+    # Elbowed leader routed cleanly BELOW wrist strap and PTT button directly to belt clip
+    draw_text(d, (818, 636), "คลิปเอวสปริง\n(S10 ปัดหลุด)", font=F_SMALL, fill=INK)
+    elbow_y = b_pts["ptt_bot"] + 34
+    d.line([(812, 650), (748, 650), (748, elbow_y), (702, elbow_y)], fill=INK, width=2)
+    draw_arrow(d, (702, elbow_y), (b_pts["clip_edge"][0] + 4, elbow_y - 26), INK, width=2, head=9)
+
+    # Scale bar matched to s = 2.35
+    d.line([(64, 910), (64 + int(100 * s), 910)], fill=INK, width=4)
+    for mm, lbl in [(0, "0"), (50, "5 ซม."), (100, "10 ซม. (0.10 ม.)")]:
+        tx = 64 + int(mm * s)
+        d.line([(tx, 904), (tx, 916)], fill=INK, width=2)
+        draw_text(d, (tx - (0 if mm == 0 else 16), 920), lbl, font=F_SMALL, fill=INK)
+
+    # Right panel
     rx = 1054
     d.rounded_rectangle([rx, 118, 1568, 968], radius=10, fill=BG_CARD, outline="#2D4A60", width=2)
     draw_text(d, (rx + 20, 134), "กฎแยกพร็อพเด็ดขาด (ANTI-CONFUSION)", font=F_H2, fill=PINK_HI)
@@ -554,20 +819,48 @@ def build_02_guard_radio_pink() -> Path:
     return out
 
 
+def _draw_break_ribbon_top(d: ImageDraw.ImageDraw, cx: float, y_top: float, half_w: float) -> None:
+    """Draw a clean zigzag break line across the top of a cropped lanyard ribbon."""
+    pts = []
+    n = 6
+    for i in range(n + 1):
+        px = (cx - half_w - 4) + (2 * half_w + 8) * (i / n)
+        py = y_top + (-5 if i % 2 == 0 else 5)
+        pts.append((px, py))
+    d.line(pts, fill=BG_PAPER, width=7)
+    d.line(pts, fill="#5C6C78", width=2)
+
+
 def draw_g03_card(d: ImageDraw.ImageDraw, cx: int, cy: int, back: bool = False, s: float = 2.6) -> tuple[int, int]:
     hw, hh = int(68 * s), int(102 * s)
     x0, y0 = cx - hw // 2, cy - hh // 2 + int(45 * s)
     x1, y1 = x0 + hw, y0 + hh
 
-    sw = int(15 * s)
-    strap_top = y0 - int(115 * s)
-    d.polygon(
-        [(cx - sw, strap_top), (cx - sw // 2 - 4, y0 - int(22 * s)), (cx + sw // 2 + 4, y0 - int(22 * s)), (cx + sw, strap_top)],
-        fill=LANYARD_NAVY,
-        outline=INK,
-    )
-    d.line([(cx, strap_top), (cx, y0 - int(48 * s))], fill="#09131D", width=4)
+    # Parallel twin lanyard ribbons rising smoothly to a zigzag break line
+    rw = int(13 * s)
+    strap_top = y0 - int(112 * s)
+    left_rib = [
+        (cx - int(22 * s), strap_top),
+        (cx - int(22 * s) + rw, strap_top),
+        (cx - int(3 * s) + rw // 2, y0 - int(24 * s)),
+        (cx - int(10 * s), y0 - int(24 * s)),
+    ]
+    right_rib = [
+        (cx + int(22 * s) - rw, strap_top),
+        (cx + int(22 * s), strap_top),
+        (cx + int(10 * s), y0 - int(24 * s)),
+        (cx + int(3 * s) - rw // 2, y0 - int(24 * s)),
+    ]
+    for rib in (left_rib, right_rib):
+        d.polygon(rib, fill=LANYARD_NAVY, outline=INK)
+        d.line(rib + [rib[0]], fill=INK, width=3)
+    # Subtle weave center stitch lines
+    d.line([((left_rib[0][0] + left_rib[1][0]) / 2, strap_top + 4), ((left_rib[2][0] + left_rib[3][0]) / 2, y0 - int(24 * s))], fill="#2E445E", width=2)
+    d.line([((right_rib[0][0] + right_rib[1][0]) / 2, strap_top + 4), ((right_rib[2][0] + right_rib[3][0]) / 2, y0 - int(24 * s))], fill="#2E445E", width=2)
+    _draw_break_ribbon_top(d, cx, strap_top, int(24 * s))
+    draw_centered_text(d, cx, strap_top - 22, "สายคล้องยาว 42 ซม. ถึงปกคอ", font=F_TINY, fill="#4A5B68")
 
+    # Plastic clip between strap and sleeve
     cl_w, cl_h = int(18 * s), int(28 * s)
     cy0 = y0 - cl_h + 4
     d.rounded_rectangle([cx - cl_w // 2, cy0, cx + cl_w // 2, y0 + 6], radius=4, fill="#3B4652", outline=INK, width=4)
@@ -576,21 +869,28 @@ def draw_g03_card(d: ImageDraw.ImageDraw, cx: int, cy: int, back: bool = False, 
     else:
         d.ellipse([cx - int(3 * s), cy0 + int(15 * s), cx + int(3 * s), cy0 + int(21 * s)], fill="#1A2229")
 
+    # Yellow tape band wrapping strap above clip
     tw, th = int(26 * s), int(32 * s)
     tx0 = cx - tw // 2
     ty0 = y0 - int(44 * s)
     tx1, ty1 = tx0 + tw, ty0 + th
     d.rounded_rectangle([tx0, ty0, tx1, ty1], radius=3, fill=YELLOW_TAPE, outline=INK, width=4)
+
+    tan28 = math.tan(math.radians(28))
     if not back:
         d.rectangle([tx0 + 4, ty0 + 4, tx0 + int(5 * s), ty1 - 4], fill=YELLOW_HI)
+        # Exact 28-deg diagonal dog-ear fold from top-right pointing down-left
+        fold_len = int(18 * s)
+        fold_dy = fold_len * tan28
         fold_pts = [
-            (tx1, ty0 + int(3 * s)),
-            (tx0 + int(7 * s), ty0 + int(17 * s)),
-            (tx1 + int(5 * s), ty0 + int(18 * s)),
+            (tx1 + 1, ty0 + int(4 * s)),
+            (tx1 - fold_len, ty0 + int(4 * s) + fold_dy),
+            (tx1 + int(3 * s), ty0 + int(4 * s) + fold_dy + int(2 * s)),
         ]
         d.polygon([(p[0] - 2, p[1] + 4) for p in fold_pts], fill=YELLOW_SHADOW)
         d.polygon(fold_pts, fill=YELLOW_HI, outline=INK)
         d.line([fold_pts[0], fold_pts[1], fold_pts[2], fold_pts[0]], fill=INK, width=3)
+        # Secondary horizontal crease below fold
         d.line([(tx0 + int(6 * s), ty0 + int(23 * s)), (tx1 - int(3 * s), ty0 + int(23 * s))], fill=YELLOW_SHADOW, width=3)
     else:
         d.line([(tx0 + int(7 * s), ty0 + 2), (tx0 + int(7 * s), ty1 - 2)], fill=YELLOW_SHADOW, width=4)
@@ -651,38 +951,54 @@ def build_03_g03_card_yellow() -> Path:
     for gy in range(180, 990, 40):
         d.line([(56, gy), (950, gy)], fill="#DDD7C8", width=1)
 
-    fx_f, fy_f = draw_g03_card(d, 285, 595, back=False, s=2.6)
-    draw_g03_card(d, 705, 595, back=True, s=2.6)
+    s = 2.6
+    fx_f, fy_f = draw_g03_card(d, 285, 600, back=False, s=s)
+    draw_g03_card(d, 705, 600, back=True, s=s)
 
-    draw_text(d, (195, 920), "FRONT (ด้านหน้า)", font=F_H2, fill=INK)
-    draw_text(d, (610, 920), "BACK (ด้านหลัง)", font=F_H2, fill=INK)
+    draw_centered_text(d, 285, 922, "FRONT (ด้านหน้า)", font=F_H2, fill=INK)
+    draw_centered_text(d, 705, 922, "BACK (ด้านหลัง)", font=F_H2, fill=INK)
 
-    izx0, izy0, izx1, izy1 = 412, 198, 596, 384
+    # Larger Zoom inset with exact 28-deg fold + angle arc + generous padding
+    izx0, izy0, izx1, izy1 = 404, 192, 602, 408
     d.rounded_rectangle([izx0, izy0, izx1, izy1], radius=8, fill="#FFFBF0", outline=YELLOW_SHADOW, width=3)
-    draw_text(d, (izx0 + 12, izy0 + 8), "ซูมรอยพับ 28° (ห้ามกลับ)", font=F_SMALL, fill=INK)
-    bx0, by0, bx1, by1 = izx0 + 40, izy0 + 44, izx1 - 40, izy1 - 28
+    draw_centered_text(d, (izx0 + izx1) / 2, izy0 + 10, "ซูมรอยพับ 28° (ห้ามกลับ)", font=F_SMALL_B, fill=INK)
+
+    bx0, by0, bx1, by1 = izx0 + 44, izy0 + 46, izx1 - 44, izy1 - 46
     d.rectangle([bx0, by0, bx1, by1], fill=YELLOW_TAPE, outline=INK, width=4)
-    zfold = [(bx1, by0 + 10), (bx0 + 18, by0 + 62), (bx1 + 14, by0 + 64)]
-    d.polygon([(p[0] - 3, p[1] + 6) for p in zfold], fill=YELLOW_SHADOW)
+    tan28 = math.tan(math.radians(28))
+    zlen = 90
+    zdy = zlen * tan28
+    ztop_y = by0 + 16
+    zfold = [(bx1 + 2, ztop_y), (bx1 - zlen, ztop_y + zdy), (bx1 + 10, ztop_y + zdy + 8)]
+    d.polygon([(p[0] - 3, p[1] + 5) for p in zfold], fill=YELLOW_SHADOW)
     d.polygon(zfold, fill=YELLOW_HI, outline=INK)
     d.line([zfold[0], zfold[1], zfold[2], zfold[0]], fill=INK, width=3)
-    d.line([(bx0 + 14, by0 + 84), (bx1 - 8, by0 + 84)], fill=YELLOW_SHADOW, width=4)
-    draw_text(d, (izx0 + 28, izy1 - 24), "18×12 มม. ชี้ลงซ้าย", font=F_TINY, fill=INK)
-    draw_arrow(d, (izx0, izy0 + 130), (fx_f + 35, fy_f - 10), YELLOW_SHADOW, width=3)
+    # Dashed horizontal reference + 28 deg angle arc at top-right vertex
+    d.line([(bx0 + 10, ztop_y), (bx1 - 6, ztop_y)], fill="#8A6910", width=1)
+    d.arc([bx1 - 46, ztop_y - 23, bx1 + 2, ztop_y + 23], start=152, end=180, fill=ACCENT_RED, width=2)
+    draw_text(d, (bx1 - 74, ztop_y - 18), "28°", font=F_TINY_B, fill=ACCENT_RED)
+    # Secondary crease
+    d.line([(bx0 + 14, by1 - 24), (bx1 - 8, by1 - 24)], fill=YELLOW_SHADOW, width=4)
+    draw_centered_text(d, (izx0 + izx1) / 2, izy1 - 30, "18×12 มม. ชี้ลงซ้าย", font=F_TINY_B, fill=INK)
+    draw_arrow(d, (izx0, izy0 + 145), (fx_f + 35, fy_f - 10), YELLOW_SHADOW, width=3, head=10)
 
-    draw_arrow(d, (830, 560), (748, 560), INK, width=2)
-    draw_text(d, (836, 535), "สปริงคลิป\n(จุดกระทบ\nS45)", font=F_SMALL, fill=INK)
+    draw_arrow(d, (830, 565), (748, 565), INK, width=2, head=9)
+    draw_text(d, (836, 536), "สปริงคลิป\n(จุดกระทบ\nS45)", font=F_SMALL, fill=INK)
 
-    draw_arrow(d, (135, 495), (242, 495), YELLOW_SHADOW, width=3)
-    draw_text(d, (54, 466), "เทปเหลือง\n#F2C92E\nพันซ่อมสาย", font=F_SMALL, fill=INK)
+    draw_arrow(d, (138, 502), (242, 502), YELLOW_SHADOW, width=3, head=10)
+    draw_text(d, (54, 472), "เทปเหลือง\n#F2C92E\nพันซ่อมสาย", font=F_SMALL, fill=INK)
 
-    draw_arrow(d, (135, 745), (190, 745), INK, width=2)
+    draw_arrow(d, (138, 750), (190, 750), INK, width=2, head=9)
     draw_text(d, (54, 722), "บัตรโรงงาน\nไม่ใส่ชื่อ\nบริษัทจริง", font=F_SMALL, fill=INK)
 
-    d.line([(60, 995), (60 + int(100 * 2.6), 995)], fill=INK, width=4)
-    draw_text(d, (60, 1005), "0", font=F_SMALL, fill=INK)
-    draw_text(d, (60 + int(100 * 2.6) - 20, 1005), "10 ซม. (0.10 ม.)", font=F_SMALL, fill=INK)
+    # Scale bar with 0, 5 cm, 10 cm ticks
+    d.line([(60, 995), (60 + int(100 * s), 995)], fill=INK, width=4)
+    for mm, lbl in [(0, "0"), (50, "5 ซม."), (100, "10 ซม. (0.10 ม.)")]:
+        tx = 60 + int(mm * s)
+        d.line([(tx, 989), (tx, 1001)], fill=INK, width=2)
+        draw_text(d, (tx - (0 if mm == 0 else 18), 1006), lbl, font=F_SMALL, fill=INK)
 
+    # Right panel: S46 & S47 9:16 alignment frames
     rx = 994
     d.rounded_rectangle([rx, 118, 1568, 1048], radius=10, fill=BG_CARD, outline="#2D4A60", width=2)
     draw_text(d, (rx + 20, 134), "ล็อกตำแหน่งรอยพับข้าม S14 / S46 / S47", font=F_H2, fill=YELLOW_TAPE)
@@ -695,30 +1011,101 @@ def build_03_g03_card_yellow() -> Path:
         (f1x, "S46 มาโคร (F2952–3023)", "นิ่ง >=18f • ไหล่ขวาบังหน้า", False),
         (f2x, "S47 คลิปจริง (F3024–3071)", "F736–745 (10f) + F742 (38f)", True),
     ]:
+        tx = fx_box + int(fw * 0.45)  # X = 45% (108 px)
+        ty = fy_box + int(fh * 0.48)  # Y = 48% (204 px)
+
         d.rectangle([fx_box, fy_box, fx_box + fw, fy_box + fh], fill="#11212F", outline=ACCENT_CYAN, width=2)
-        d.rectangle([fx_box + 2, fy_box + int(fh * 0.65), fx_box + fw - 2, fy_box + int(fh * 0.74)], fill="#1E3345")
-        draw_text(d, (fx_box + 10, fy_box + int(fh * 0.67)), "งดซับและพากย์ S46–47", font=F_TINY, fill=TEXT_MUTED)
+        # Subtle Y 65-74% safe zone band drawn FIRST (under silhouettes)
+        sy0 = fy_box + int(fh * 0.65)
+        sy1 = fy_box + int(fh * 0.74)
+        d.rectangle([fx_box + 2, sy0, fx_box + fw - 2, sy1], fill="#1C3144")
+        for hx in range(fx_box + 4, fx_box + fw - 4, 16):
+            d.line([(hx, sy1), (min(hx + 10, fx_box + fw - 4), sy0)], fill="#27435B", width=1)
 
         if not is_s47:
-            d.pieslice([fx_box - 50, fy_box + 30, fx_box + 170, fy_box + 260], 260, 30, fill=W16_BLUE, outline=INK)
-            draw_text(d, (fx_box + 18, fy_box + 98), "ไหล่ G03\nบังหน้า", font=F_TINY, fill=TEXT_LIGHT)
+            # S46: Recognizable back-right 135-deg G03 shoulder & bun blocking face
+            # Head + hair bun behind raised right shoulder
+            d.ellipse([fx_box + 34, fy_box + 36, fx_box + 102, fy_box + 104], fill="#241D1B", outline=INK, width=2)
+            d.ellipse([fx_box + 46, fy_box + 22, fx_box + 82, fy_box + 56], fill="#2E2522", outline=INK, width=2)
+            # Skin ear/cheek edge hint only (no eyes!)
+            d.pieslice([fx_box + 74, fy_box + 54, fx_box + 104, fy_box + 88], 290, 60, fill=SKIN, outline=INK)
+            # Curved blue torso/right shoulder blocking face
+            sh_pts = [
+                (fx_box + 4, fy_box + 118),
+                (fx_box + 44, fy_box + 90),
+                (fx_box + 108, fy_box + 88),
+                (fx_box + 132, fy_box + 116),
+                (fx_box + 138, fy_box + 275),
+                (fx_box + 4, fy_box + 275),
+            ]
+            d.polygon(sh_pts, fill=W16_BLUE, outline=INK)
+            d.line(sh_pts, fill=INK, width=3)
+            # Crossbody dark strap
+            d.line([(fx_box + 18, fy_box + 108), (fx_box + 124, fy_box + 260)], fill="#263845", width=9)
+            # Lanyard strap coming around shoulder down to card at crosshair (tx, ty)
+            d.line([(fx_box + 82, fy_box + 92), (tx, ty - 14)], fill=LANYARD_NAVY, width=5)
+            # Small ID card hanging below fold
+            d.rounded_rectangle([tx - 15, ty + 14, tx + 15, ty + 54], radius=3, fill="#D8E2E6", outline=INK, width=2)
+            d.rectangle([tx - 11, ty + 18, tx + 11, ty + 25], fill="#2A4B7C")
+            draw_pill_label(d, fx_box + 66, fy_box + 142, "ไหล่ขวา G03\nบังหน้า", font=F_TINY, fill=TEXT_LIGHT, bg="#0B4A48", outline=W16_BLUE, pad_x=5, pad_y=3, center_x=True)
         else:
+            # S47: 17:50 clip border + 3 recognizable head+shoulder+torso silhouettes
             d.rectangle([fx_box + 6, fy_box + 6, fx_box + fw - 6, fy_box + fh - 6], outline="#7EA4BA", width=2)
             draw_text(d, (fx_box + 14, fy_box + 14), "REC 17:50 อโศก (F742 จริง)", font=F_TINY, fill="#FF8C7A")
-            d.rounded_rectangle([fx_box + 42, fy_box + 150, fx_box + 112, fy_box + 310], radius=12, fill=W16_BLUE, outline=INK)
-            d.rounded_rectangle([fx_box + 118, fy_box + 145, fx_box + 170, fy_box + 305], radius=10, fill="#454A52", outline=INK)
-            d.rounded_rectangle([fx_box + 176, fy_box + 152, fx_box + 226, fy_box + 305], radius=10, fill="#E29622", outline=INK)
-            draw_text(d, (fx_box + 58, fy_box + 262), "G03", font=F_TINY, fill=TEXT_LIGHT)
-            draw_text(d, (fx_box + 130, fy_box + 262), "G02", font=F_TINY, fill=TEXT_LIGHT)
-            draw_text(d, (fx_box + 188, fy_box + 262), "G01", font=F_TINY, fill=INK)
 
-        tx = fx_box + int(fw * 0.45)
-        ty = fy_box + int(fh * 0.48)
+            # G03 (left, center 88 -> chest right side lands directly under X45%=108!)
+            d.ellipse([fx_box + 72, fy_box + 122, fx_box + 104, fy_box + 154], fill=SKIN, outline=INK, width=2)
+            d.pieslice([fx_box + 71, fy_box + 118, fx_box + 105, fy_box + 142], 180, 360, fill="#241D1B", outline=INK)
+            d.rounded_rectangle([fx_box + 54, fy_box + 156, fx_box + 122, fy_box + 312], radius=12, fill=W16_BLUE, outline=INK, width=2)
+            # Lanyard + card hanging at (tx, ty) on G03's right chest
+            d.line([(fx_box + 82, fy_box + 158), (tx, ty - 10)], fill=LANYARD_NAVY, width=3)
+            d.line([(fx_box + 96, fy_box + 158), (tx, ty - 10)], fill=LANYARD_NAVY, width=3)
+            d.rounded_rectangle([tx - 7, ty + 10, tx + 7, ty + 28], radius=2, fill="#F3EFE4", outline=INK, width=1)
+
+            # G02 (middle)
+            d.ellipse([fx_box + 139, fy_box + 118, fx_box + 167, fy_box + 148], fill=SKIN, outline=INK, width=2)
+            d.pieslice([fx_box + 138, fy_box + 116, fx_box + 168, fy_box + 136], 180, 360, fill="#1E2024", outline=INK)
+            d.rounded_rectangle([fx_box + 130, fy_box + 150, fx_box + 176, fy_box + 306], radius=10, fill="#454A52", outline=INK, width=2)
+
+            # G01 (right)
+            d.ellipse([fx_box + 190, fy_box + 124, fx_box + 218, fy_box + 154], fill=SKIN, outline=INK, width=2)
+            d.pieslice([fx_box + 189, fy_box + 122, fx_box + 219, fy_box + 140], 180, 360, fill="#241D1B", outline=INK)
+            d.rounded_rectangle([fx_box + 182, fy_box + 156, fx_box + 226, fy_box + 308], radius=10, fill="#E29622", outline=INK, width=2)
+
+            draw_centered_text(d, fx_box + 88, fy_box + 258, "G03", font=F_TINY_B, fill=TEXT_LIGHT)
+            draw_centered_text(d, fx_box + 153, fy_box + 258, "G02", font=F_TINY_B, fill=TEXT_LIGHT)
+            draw_centered_text(d, fx_box + 204, fy_box + 258, "G01", font=F_TINY_B, fill=INK)
+
+            # Translucent red cue along far-right edge marking F744 finger occlusion
+            ov = Image.new("RGBA", (18, fh - 16), (224, 90, 71, 88))
+            im.paste(Image.alpha_composite(im.crop((fx_box + fw - 24, fy_box + 8, fx_box + fw - 6, fy_box + fh - 8)).convert("RGBA"), ov).convert("RGB"), (fx_box + fw - 24, fy_box + 8))
+            # Single clean right-aligned badge inside frame
+            d.rounded_rectangle([fx_box + fw - 112, fy_box + 36, fx_box + fw - 10, fy_box + 60], radius=4, fill="#3A1A18", outline=ACCENT_RED, width=1)
+            draw_centered_xy_text(d, fx_box + fw - 61, fy_box + 48, "F744 นิ้วบังขวา", font=F_TINY, fill="#FFB4A8")
+
+        # Yellow fold badge + exact crosshair at (X45%, Y48%)
         d.rectangle([tx - 10, ty - 12, tx + 10, ty + 12], fill=YELLOW_TAPE, outline=INK, width=2)
-        d.polygon([(tx + 10, ty - 8), (tx - 4, ty + 2), (tx + 12, ty + 3)], fill=YELLOW_HI, outline=INK)
+        d.polygon([(tx + 10, ty - 8), (tx - 4, ty + 2), (tx + 11, ty + 3)], fill=YELLOW_HI, outline=INK)
         d.line([(fx_box, ty), (fx_box + fw, ty)], fill=ACCENT_AMBER, width=1)
         d.line([(tx, fy_box), (tx, fy_box + fh)], fill=ACCENT_AMBER, width=1)
         d.ellipse([tx - 18, ty - 18, tx + 18, ty + 18], outline=ACCENT_AMBER, width=2)
+
+        # Clean pill drawn AFTER silhouettes at Y=82% with upward tick to Y 65-74% band
+        pill_y = fy_box + int(fh * 0.81)
+        pill_box = draw_pill_label(
+            d,
+            fx_box + fw / 2,
+            pill_y,
+            "งดซับและพากย์ S46–47",
+            font=F_TINY_B,
+            fill=TEXT_LIGHT,
+            bg="#0D1C28",
+            outline="#4C6D80",
+            pad_x=8,
+            pad_y=4,
+            center_x=True,
+        )
+        d.line([(fx_box + fw / 2, sy1), (fx_box + fw / 2, pill_box[1])], fill="#4C6D80", width=1)
 
         draw_text(d, (fx_box, fy_box + fh + 8), title, font=F_BOLD, fill=TEXT_LIGHT)
         draw_text(d, (fx_box, fy_box + fh + 30), sub, font=F_TINY, fill=TEXT_MUTED)
@@ -760,84 +1147,173 @@ def draw_person_schematic(
 ) -> None:
     h_px = int(height_m * ppm)
     top_y = foot_y - h_px
-    head_r = int(0.115 * ppm)
-    head_cy = top_y + head_r + 2
-    neck_y = foot_y - int(height_m * 0.825 * ppm)
+    head_r = int(0.112 * ppm)
+    head_cy = top_y + head_r + 6
+    neck_top = head_cy + head_r - 8
     sh_y = foot_y - int(height_m * 0.805 * ppm)
+    neck_bot = sh_y + 10
     waist_y = foot_y - int(height_m * 0.56 * ppm)
     hip_y = foot_y - int(height_m * 0.50 * ppm)
-    sh_hw = int((0.18 if is_guard else 0.155) * ppm)
-    waist_hw = int((0.155 if is_guard else 0.12) * ppm)
+    sh_hw = int((0.185 if is_guard else 0.155) * ppm)
+    waist_hw = int((0.152 if is_guard else 0.12) * ppm)
+    neck_hw = int((0.045 if is_guard else 0.036) * ppm)
 
-    d.rounded_rectangle([cx - waist_hw, hip_y - 6, cx - 3, foot_y - 10], radius=8, fill=pants_col, outline=INK, width=3)
-    d.rounded_rectangle([cx + 3, hip_y - 6, cx + waist_hw, foot_y - 10], radius=8, fill=pants_col, outline=INK, width=3)
-    d.rounded_rectangle([cx - waist_hw - 4, foot_y - 14, cx - 2, foot_y], radius=4, fill="#262E36", outline=INK, width=2)
-    d.rounded_rectangle([cx + 2, foot_y - 14, cx + waist_hw + 4, foot_y], radius=4, fill="#262E36", outline=INK, width=2)
+    # Tapered legs & shoes on y=0
+    l_leg = [(cx - waist_hw, hip_y - 4), (cx - 4, hip_y - 4), (cx - 7, foot_y - 12), (cx - waist_hw + 6, foot_y - 12)]
+    r_leg = [(cx + 4, hip_y - 4), (cx + waist_hw, hip_y - 4), (cx + waist_hw - 6, foot_y - 12), (cx + 7, foot_y - 12)]
+    for leg in (l_leg, r_leg):
+        d.polygon(leg, fill=pants_col, outline=INK)
+        d.line(leg + [leg[0]], fill=INK, width=3)
+    d.rounded_rectangle([cx - waist_hw, foot_y - 14, cx - 2, foot_y], radius=5, fill="#262E36", outline=INK, width=2)
+    d.rounded_rectangle([cx + 2, foot_y - 14, cx + waist_hw, foot_y], radius=5, fill="#262E36", outline=INK, width=2)
 
-    torso = [(cx - sh_hw, sh_y), (cx + sh_hw, sh_y), (cx + waist_hw, hip_y), (cx - waist_hw, hip_y)]
+    # Neck connecting head to torso
+    d.rectangle([cx - neck_hw, neck_top, cx + neck_hw, neck_bot], fill=SKIN, outline=INK, width=3)
+
+    # Slightly sloped shoulders torso
+    torso = [
+        (cx - neck_hw - 2, sh_y - 6),
+        (cx + neck_hw + 2, sh_y - 6),
+        (cx + sh_hw, sh_y + 10),
+        (cx + waist_hw, hip_y),
+        (cx - waist_hw, hip_y),
+        (cx - sh_hw, sh_y + 10),
+    ]
     d.polygon(torso, fill=shirt_col, outline=INK)
     d.line(torso + [torso[0]], fill=INK, width=3)
 
-    arm_w = int(0.055 * ppm)
-    for side in (-1, 1):
-        ax = cx + side * (sh_hw + arm_w // 2 - 2)
-        d.rounded_rectangle([ax - arm_w // 2, sh_y + 4, ax + arm_w // 2, hip_y + int(0.08 * ppm)], radius=8, fill=SKIN, outline=INK, width=3)
-        if is_guard:
-            d.rounded_rectangle([ax - arm_w // 2 - 2, sh_y + 2, ax + arm_w // 2 + 2, sh_y + int(0.18 * ppm)], radius=6, fill=shirt_col, outline=INK, width=3)
+    # W16 V-neck collar detail (matches P9 review/18.webp)
+    if not is_guard and view == "0":
+        d.polygon([(cx - neck_hw + 2, sh_y - 6), (cx + neck_hw - 2, sh_y - 6), (cx, sh_y + 24)], fill=SKIN, outline=INK)
+        d.line([(cx - neck_hw + 2, sh_y - 6), (cx, sh_y + 24), (cx + neck_hw - 2, sh_y - 6)], fill=INK, width=2)
+    elif is_guard:
+        # Guard shirt collar & shoulder epaulettes
+        d.polygon([(cx - neck_hw, sh_y - 6), (cx + neck_hw, sh_y - 6), (cx, sh_y + 14)], fill="#EBC184", outline=INK)
+        d.rectangle([cx - sh_hw + 4, sh_y + 2, cx - neck_hw - 12, sh_y + 11], fill="#1E283B", outline=INK, width=2)
+        d.rectangle([cx + neck_hw + 12, sh_y + 2, cx + sh_hw - 4, sh_y + 11], fill="#1E283B", outline=INK, width=2)
 
+    # Arms
+    arm_w = int(0.052 * ppm)
+    if show_card_mode == "back_right_s45_46":
+        # 135-deg back-right S45: right arm hangs slightly out; LEFT arm reaches across front to grip right upper arm at y=1.24m!
+        # Right arm (screen right)
+        rx_a = cx + sh_hw + arm_w // 2 - 4
+        d.rounded_rectangle([rx_a - arm_w // 2, sh_y + 10, rx_a + arm_w // 2, hip_y + int(0.07 * ppm)], radius=9, fill=SKIN, outline=INK, width=3)
+        # Left arm (screen left upper stub curving across torso toward right upper arm)
+        grip_y = foot_y - int(1.24 * ppm)
+        grip_x = rx_a
+        lx_a = cx - sh_hw - arm_w // 2 + 6
+        d.rounded_rectangle([lx_a - arm_w // 2, sh_y + 10, lx_a + arm_w // 2, sh_y + int(0.24 * ppm)], radius=9, fill=SKIN, outline=INK, width=3)
+        # Bent forearm sweeping across toward right upper arm (shown behind edge as dashed cue for 135° depth)
+        d.line([(lx_a, sh_y + int(0.21 * ppm)), (cx + 12, grip_y + 8), (grip_x - 4, grip_y)], fill=INK, width=int(0.044 * ppm), joint="curve")
+        d.line([(lx_a, sh_y + int(0.21 * ppm)), (cx + 12, grip_y + 8), (grip_x - 4, grip_y)], fill=SKIN_DARK, width=int(0.032 * ppm), joint="curve")
+    else:
+        for side in (-1, 1):
+            ax = cx + side * (sh_hw + arm_w // 2 - 4)
+            d.rounded_rectangle([ax - arm_w // 2, sh_y + 10, ax + arm_w // 2, hip_y + int(0.07 * ppm)], radius=9, fill=SKIN, outline=INK, width=3)
+            if is_guard:
+                d.rounded_rectangle([ax - arm_w // 2 - 3, sh_y + 8, ax + arm_w // 2 + 3, sh_y + int(0.18 * ppm)], radius=6, fill=shirt_col, outline=INK, width=3)
+
+    # W16 crossbody dark strap
     if not is_guard:
         if view == "0":
-            d.line([(cx - sh_hw + 12, sh_y + 2), (cx + waist_hw - 4, hip_y - 8)], fill="#2D3D4A", width=8)
+            d.line([(cx - sh_hw + 14, sh_y + 6), (cx + waist_hw - 4, hip_y - 8)], fill="#2D3D4A", width=8)
         elif view == "180":
-            d.line([(cx + sh_hw - 12, sh_y + 2), (cx - waist_hw + 4, hip_y - 8)], fill="#2D3D4A", width=8)
+            d.line([(cx + sh_hw - 14, sh_y + 6), (cx - waist_hw + 4, hip_y - 8)], fill="#2D3D4A", width=8)
         elif view == "135":
-            d.line([(cx + sh_hw - 18, sh_y + 4), (cx - waist_hw + 12, hip_y - 6)], fill="#2D3D4A", width=7)
+            d.line([(cx + sh_hw - 18, sh_y + 8), (cx - waist_hw + 10, hip_y - 6)], fill="#2D3D4A", width=7)
 
+    # Guard belt + pink-tape radio on right hip (screen LEFT in 0° front view)
     if is_guard:
         d.rectangle([cx - waist_hw - 2, waist_y - 6, cx + waist_hw + 2, waist_y + 8], fill="#1D2229", outline=INK, width=2)
+        d.rectangle([cx - 8, waist_y - 5, cx + 8, waist_y + 7], fill="#8A9AA8", outline=INK, width=2)
         rx = cx - waist_hw - 14
         ry = foot_y - int(0.98 * ppm)
         d.rounded_rectangle([rx - 10, ry - 18, rx + 10, ry + 18], radius=3, fill="#2A343E", outline=INK, width=3)
         d.line([(rx + 5, ry - 18), (rx + 5, ry - 40)], fill=INK, width=3)
         d.rectangle([rx - 11, ry - 2, rx + 11, ry + 10], fill=PINK_TAPE, outline=INK, width=2)
 
-    d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill=SKIN, outline=INK, width=3)
+    # Head & hair / cap (proper anatomy)
     if view == "180":
-        d.ellipse([cx - head_r - 2, head_cy - head_r - 2, cx + head_r + 2, head_cy + head_r - 6], fill="#241D1B", outline=INK, width=3)
+        # Full back of head dark hair + braided bun on top/back (T16)
+        d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill="#241D1B", outline=INK, width=3)
+        d.ellipse([cx - 18, head_cy - head_r - 12, cx + 18, head_cy - head_r + 18], fill="#302623", outline=INK, width=3)
     elif view == "135":
-        d.pieslice([cx - head_r - 2, head_cy - head_r - 2, cx + head_r + 2, head_cy + head_r + 2], 70, 315, fill="#241D1B", outline=INK)
-        d.ellipse([cx + head_r - 10, head_cy + 4, cx + head_r - 2, head_cy + 12], fill=ACCENT_CYAN)
+        # Back-right 3/4: hair + bun, slight right cheek edge facing right
+        d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill=SKIN, outline=INK, width=3)
+        d.pieslice([cx - head_r - 2, head_cy - head_r - 2, cx + head_r + 2, head_cy + head_r + 2], 70, 318, fill="#241D1B", outline=INK)
+        d.ellipse([cx - 24, head_cy - head_r - 10, cx + 8, head_cy - head_r + 18], fill="#302623", outline=INK, width=3)
+        # Cheek edge highlight dot (S48 rack focus target)
+        d.ellipse([cx + head_r - 11, head_cy + 5, cx + head_r - 3, head_cy + 13], fill=ACCENT_CYAN, outline=INK, width=1)
     else:
+        d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill=SKIN, outline=INK, width=3)
         if is_guard:
-            d.pieslice([cx - head_r - 4, head_cy - head_r - 8, cx + head_r + 4, head_cy + 4], 180, 360, fill="#1E283B", outline=INK)
-            d.rectangle([cx - head_r - 6, head_cy - 6, cx + head_r + 6, head_cy], fill="#121824", outline=INK, width=2)
+            # Peaked security cap sitting properly ON TOP of cranium (visor at brow level, NOT across face!)
+            cap_bot = head_cy - int(head_r * 0.36)
+            cap_top = head_cy - head_r - 14
+            cap_pts = [
+                (cx - head_r - 8, cap_top + 10),
+                (cx + head_r + 8, cap_top + 10),
+                (cx + head_r + 2, cap_bot),
+                (cx - head_r - 2, cap_bot),
+            ]
+            d.polygon(cap_pts, fill="#1E283B", outline=INK)
+            d.line(cap_pts + [cap_pts[0]], fill=INK, width=3)
+            # Crown rounded arch & badge
+            d.pieslice([cx - head_r - 6, cap_top, cx + head_r + 6, cap_top + 28], 180, 360, fill="#1E283B", outline=INK)
+            d.ellipse([cx - 5, cap_top + 10, cx + 5, cap_top + 20], fill=ACCENT_AMBER, outline=INK, width=1)
+            # Visor bill jutting neatly at brow level
+            d.rounded_rectangle([cx - head_r - 3, cap_bot - 3, cx + head_r + 3, cap_bot + 5], radius=3, fill="#111722", outline=INK, width=2)
         else:
-            d.pieslice([cx - head_r - 2, head_cy - head_r - 4, cx + head_r + 2, head_cy + 4], 190, 350, fill="#241D1B", outline=INK)
+            # T16 front hair + braided top bun
+            d.ellipse([cx - 17, head_cy - head_r - 12, cx + 17, head_cy - head_r + 12], fill="#302623", outline=INK, width=3)
+            d.pieslice([cx - head_r - 2, head_cy - head_r - 3, cx + head_r + 2, head_cy + 14], 188, 352, fill="#241D1B", outline=INK)
 
+    # G03 Lanyard + Yellow Tape Card states
     if show_card_mode == "front_s14":
         card_x = cx - int(0.065 * ppm)
         card_y = foot_y - int(1.18 * ppm)
-        d.line([(cx - 10, neck_y), (card_x, card_y - 16)], fill=LANYARD_NAVY, width=4)
-        d.line([(cx + 10, neck_y), (card_x, card_y - 16)], fill=LANYARD_NAVY, width=4)
+        d.line([(cx - 10, neck_bot - 6), (card_x, card_y - 16)], fill=LANYARD_NAVY, width=4)
+        d.line([(cx + 10, neck_bot - 6), (card_x, card_y - 16)], fill=LANYARD_NAVY, width=4)
         d.rectangle([card_x - 8, card_y - 18, card_x + 8, card_y - 6], fill=YELLOW_TAPE, outline=INK, width=2)
         d.rectangle([card_x - 11, card_y - 4, card_x + 11, card_y + 20], fill="#F3EFE4", outline=INK, width=2)
     elif show_card_mode == "back_right_s45_46":
-        card_x = cx + sh_hw + int(0.05 * ppm)
+        card_x = cx + sh_hw + int(0.055 * ppm)
         card_y = foot_y - int(1.155 * ppm)
-        d.line([(cx + 4, neck_y + 4), (card_x, card_y - 16)], fill=LANYARD_NAVY, width=4)
+        d.line([(cx + 8, neck_bot - 2), (card_x, card_y - 16)], fill=LANYARD_NAVY, width=4)
         d.rectangle([card_x - 10, card_y - 20, card_x + 10, card_y - 6], fill=YELLOW_TAPE, outline=INK, width=2)
         d.rectangle([card_x - 12, card_y - 4, card_x + 12, card_y + 22], fill="#F3EFE4", outline=INK, width=2)
+        # Amber grip highlight ring where left hand grasps right upper arm (y=1.24m)
         grip_y = foot_y - int(1.24 * ppm)
-        d.ellipse([cx + sh_hw - 12, grip_y - 9, cx + sh_hw + 12, grip_y + 9], fill=SKIN_DARK, outline=ACCENT_AMBER, width=2)
+        grip_x = cx + sh_hw + int(0.02 * ppm)
+        d.ellipse([grip_x - 13, grip_y - 10, grip_x + 13, grip_y + 10], fill=SKIN_DARK, outline=ACCENT_AMBER, width=3)
+        # Leader pointing cleanly from empty space left of shoulder to grip
+        draw_text(d, (cx - 122, grip_y - 68), "S45 มือซ้ายกุม\nต้นแขนขวา", font=F_TINY_B, fill="#9C6B14")
+        draw_arrow(d, (cx - 46, grip_y - 40), (grip_x - 14, grip_y - 4), "#9C6B14", width=2, head=8)
+        # S49 eye-cut pillar line at y=1.54m
         eye_y = foot_y - int(1.54 * ppm)
-        d.line([(cx - 95, eye_y), (cx + 110, eye_y)], fill=ACCENT_RED, width=2)
-        d.rectangle([cx + 76, eye_y - 46, cx + 106, eye_y + 46], fill="#243647", outline=ACCENT_RED, width=2)
-        draw_text(d, (cx + 72, eye_y - 76), "ขอบเสา\nS49", font=F_TINY, fill=ACCENT_RED)
+        d.line([(cx - 88, eye_y), (cx + 114, eye_y)], fill=ACCENT_RED, width=2)
+        px_l, px_r = cx + 76, cx + 106
+        py_t, py_b = eye_y - 46, eye_y + 46
+        d.rectangle([px_l, py_t, px_r, py_b], fill="#243647", outline=ACCENT_RED, width=2)
+        draw_centered_text(d, (px_l + px_r) / 2, py_t - 42, "ขอบเสา\nS49", font=F_TINY_B, fill=ACCENT_RED)
     elif show_card_mode == "back_s21_hidden":
-        d.arc([cx - 22, neck_y - 10, cx + 22, neck_y + 16], start=10, end=170, fill=LANYARD_NAVY, width=4)
+        d.arc([cx - 22, neck_bot - 18, cx + 22, neck_bot + 10], start=10, end=170, fill=LANYARD_NAVY, width=4)
         by = foot_y - int(1.18 * ppm)
-        d.rounded_rectangle([cx - 62, by - 4, cx + 62, by + 34], radius=5, fill="#0F1E2B", outline=ACCENT_AMBER)
-        draw_text(d, (cx - 54, by), "บัตรซ่อนด้านหน้า\n(ไม่เห็นใน S21)", font=F_TINY, fill=ACCENT_AMBER)
+        draw_pill_label(
+            d,
+            cx,
+            by - 6,
+            "บัตรซ่อนด้านหน้า\n(ไม่เห็นใน S21)",
+            font=F_TINY,
+            fill=ACCENT_AMBER,
+            bg="#0F1E2B",
+            outline=ACCENT_AMBER,
+            pad_x=9,
+            pad_y=7,
+            center_x=True,
+            spacing=4,
+        )
 
 
 def build_04_garment_anchors() -> Path:
@@ -855,11 +1331,12 @@ def build_04_garment_anchors() -> Path:
     d.rounded_rectangle([32, 118, 1090, 968], radius=10, fill=BG_PAPER, outline="#3B566B", width=3)
     draw_text(d, (54, 134), "สเกลความสูงและจุดยึดพร็อพ (เมตรจากพื้น y = 0.00 ม. | ช่องประตู BTS สูง 2.05 ม.)", font=F_H2, fill=INK)
 
-    ppm = 330.0
-    foot_y = 855
+    ppm = 326.0
+    foot_y = 858
 
     for ym, lbl, col in [
         (2.05, "2.05 ม. ขอบบนประตู BTS", "#3B7D56"),
+        (1.80, "1.80 ม. ยอดหัว รปภ. (R06)", "#3C4C5C"),
         (1.68, "1.68 ม. ยอดหัว G03 (R02)", W16_BLUE_DARK),
         (1.54, "1.54 ม. แนวตา G03 (S49)", ACCENT_RED),
         (1.38, "1.38 ม. ปกคอสายบัตร", "#5D6C75"),
@@ -870,8 +1347,8 @@ def build_04_garment_anchors() -> Path:
     ]:
         yy = foot_y - int(ym * ppm)
         if 170 <= yy <= 870:
-            d.line([(228, yy), (1068, yy)], fill=col if ym in (0.0, 2.05, 1.54) else "#CBC4B5", width=2 if ym in (0.0, 2.05) else 1)
-            draw_text(d, (46, yy - 8), lbl, font=F_TINY, fill=col)
+            d.line([(230, yy), (1068, yy)], fill=col if ym in (0.0, 2.05, 1.54) else "#CBC4B5", width=2 if ym in (0.0, 2.05) else 1)
+            draw_text(d, (46, yy - 8), lbl, font=F_TINY_B if ym in (0.0, 2.05, 1.80, 1.68, 1.54) else F_TINY, fill=col)
 
     draw_person_schematic(d, 325, foot_y, 1.68, ppm, W16_BLUE, W16_PANTS, "0", "front_s14", False)
     draw_person_schematic(d, 550, foot_y, 1.68, ppm, W16_BLUE, W16_PANTS, "135", "back_right_s45_46", False)
@@ -879,13 +1356,13 @@ def build_04_garment_anchors() -> Path:
     draw_person_schematic(d, 965, foot_y, 1.80, ppm, GUARD_SHIRT, GUARD_PANTS, "0", "none", True)
 
     labels = [
-        (250, "G03 • 0° หน้า\nS14 (F742 เห็นชัด)"),
-        (465, "G03 • 135° หลังขวา\nS45–46 รั้งออก / S49 บังตา"),
-        (705, "G03 • 180° หลัง\nS21 ซ่อนสายหลังไหล่"),
-        (892, "รปภ. 05 • 0° หน้า\nS03/10 วิทยุชมพูเอวขวา"),
+        (325, "G03 • 0° หน้า\nS14 (F742 เห็นชัด)"),
+        (550, "G03 • 135° หลังขวา\nS45–46 รั้งออก / S49 บังตา"),
+        (770, "G03 • 180° หลัง\nS21 ซ่อนสายหลังไหล่"),
+        (965, "รปภ. 05 • 0° หน้า\nS03/10 วิทยุชมพูเอวขวา"),
     ]
     for lx, ltxt in labels:
-        draw_text(d, (lx, 872), ltxt, font=F_BOLD, fill=INK)
+        draw_centered_text(d, lx, 876, ltxt, font=F_BOLD, fill=INK)
 
     rx = 1112
     d.rounded_rectangle([rx, 118, 1568, 968], radius=10, fill=BG_CARD, outline="#2D4A60", width=2)
@@ -936,6 +1413,14 @@ def build_04_garment_anchors() -> Path:
     return out
 
 
+def _draw_sign_hangers(d: ImageDraw.ImageDraw, sx0: float, sx1: float, sy0: float) -> None:
+    """Draw mounting bracket stubs matching Thai_Signs_BTS style."""
+    for frac in (0.20, 0.80):
+        hx = sx0 + (sx1 - sx0) * frac
+        d.rectangle([hx - 6, sy0 - 16, hx + 6, sy0], fill="#243442", outline=INK, width=2)
+        d.rectangle([hx - 12, sy0 - 20, hx + 12, sy0 - 15], fill="#3A4F61", outline=INK, width=2)
+
+
 def build_05_signage_route() -> Path:
     W, H = 1600, 1000
     im = Image.new("RGB", (W, H), BG_DARK)
@@ -971,17 +1456,20 @@ def build_05_signage_route() -> Path:
             im.paste(bg_box.convert("RGB"), (sx + 14, 188))
         draw_text(d, (sx + 14, 386), cap, font=F_SMALL, fill=TEXT_LIGHT)
 
-    d.rounded_rectangle([32, 488, 1568, 968], radius=10, fill=BG_CARD, outline=ACCENT_AMBER, width=2)
+    d.rounded_rectangle([32, 488, 1568, 972], radius=10, fill=BG_CARD, outline=ACCENT_AMBER, width=2)
     draw_text(d, (52, 504), "2. ป้ายและผังที่ขาดจริงในคลัง (GAP_NEW_GRAPHIC — ห้าม bake ลง texture ผนัง, ใช้กรอบ kit wayfinding/route)", font=F_H2, fill=ACCENT_AMBER)
 
-    rx0, ry0, rx1, ry1 = 56, 550, 1544, 725
+    # A) Route strip above door (larger strip + exact centering + S05 finger target BELOW station name)
+    rx0, ry0, rx1, ry1 = 56, 544, 1544, 738
     d.rounded_rectangle([rx0, ry0, rx1, ry1], radius=8, fill="#0D1924", outline=ACCENT_CYAN, width=2)
     draw_text(d, (rx0 + 16, ry0 + 10), "A) sign_route_strip_e4_e5 (kit: route • 1.50×0.18×0.015 ม. | S04, S05, S21) — E5 พร้อมพงษ์อยู่ขวา E4 อโศก 1 จุด", font=F_BOLD, fill=ACCENT_CYAN)
+    draw_text(d, (rx1 - 332, ry0 + 12), "<- ขาเข้าอโศก (S04–05)  |  ขาออก E4->E5 (S21) ->", font=F_TINY_B, fill="#96DCE0")
 
-    bx0, by0, bx1, by1 = rx0 + 24, ry0 + 46, rx1 - 24, ry1 - 18
+    bx0, by0, bx1, by1 = rx0 + 24, 582, rx1 - 24, 724
     d.rounded_rectangle([bx0, by0, bx1, by1], radius=6, fill="#ECECE6", outline=INK, width=3)
-    line_y = by0 + 54
-    d.line([(bx0 + 70, line_y), (bx1 - 70, line_y)], fill="#6DB638", width=10)
+
+    line_y = by0 + 46
+    d.line([(bx0 + 82, line_y), (bx1 - 82, line_y)], fill="#6DB638", width=10)
     stations = [
         ("E2", "เพลินจิต", "Phloen Chit", False, False),
         ("E3", "นานา", "Nana", False, False),
@@ -999,49 +1487,58 @@ def build_05_signage_route() -> Path:
         r = 16 if (is_e4 or is_e5) else 12
         fill = "#162A3A" if is_e4 else ("#84C341" if is_e5 else "#FFFFFF")
         d.ellipse([sx - r, line_y - r, sx + r, line_y + r], fill=fill, outline=INK, width=3)
-        draw_text(d, (sx - 12, line_y - 36), code, font=F_TINY, fill=INK)
-        draw_text(d, (sx - 30, line_y + 18), th, font=F_BOLD if (is_e4 or is_e5) else F_TINY, fill=INK)
-        draw_text(d, (sx - 34, line_y + 38), en, font=F_TINY, fill="#4B5B66")
+        draw_centered_text(d, sx, line_y - 35, code, font=F_TINY_B if (is_e4 or is_e5) else F_TINY, fill=INK)
+        draw_centered_text(d, sx, line_y + 18, th, font=F_BOLD if (is_e4 or is_e5) else F_TINY, fill=INK)
+        draw_centered_text(d, sx, line_y + 39, en, font=F_TINY, fill="#4B5B66")
         if is_e5:
-            draw_text(d, (sx - 56, by0 + 4), "^ เป้านิ้ว S05 (ไม่แตะ E4)", font=F_TINY, fill="#B03A2E")
+            # S05 finger target BELOW station name pointing upward (matches V3 S05 verbatim)
+            draw_arrow(d, (sx, by1 - 21), (sx, line_y + 56), "#B03A2E", width=3, head=8)
+            draw_centered_text(d, sx, by1 - 19, "เป้านิ้วชี้ S05 ค้างใต้ชื่อ (ไม่แตะ E4 อโศก)", font=F_TINY_B, fill="#B03A2E")
 
-    kx0, ky0, kx1, ky1 = 56, 748, 780, 946
+    # B) Return to Kheha sign (with hanging bracket stubs & clean wording)
+    kx0, ky0, kx1, ky1 = 56, 752, 780, 954
     d.rounded_rectangle([kx0, ky0, kx1, ky1], radius=8, fill="#0D1924", outline=ACCENT_AMBER, width=2)
     draw_text(d, (kx0 + 16, ky0 + 10), "B) sign_return_to_kheha_landing (kit: wayfinding • 1.40×0.36 ม. | S20)", font=F_BOLD, fill=ACCENT_AMBER)
-    sx0, sy0, sx1, sy1 = kx0 + 30, ky0 + 44, kx1 - 30, ky1 - 24
+    sx0, sy0, sx1, sy1 = kx0 + 30, ky0 + 58, kx1 - 30, ky1 - 20
+    _draw_sign_hangers(d, sx0, sx1, sy0)
     d.rounded_rectangle([sx0, sy0, sx1, sy1], radius=10, fill="#122132", outline="#8FA3B0", width=4)
     d.rectangle([sx0 + 12, sy1 - 18, sx1 - 12, sy1 - 8], fill=ACCENT_GREEN)
-    cx_a, cy_a = sx0 + 78, (sy0 + sy1 - 12) // 2
+    cx_a, cy_a = sx0 + 78, (sy0 + sy1 - 14) // 2
     d.ellipse([cx_a - 42, cy_a - 42, cx_a + 42, cy_a + 42], fill=ACCENT_GREEN, outline=INK, width=3)
     draw_arrow(d, (cx_a, cy_a + 22), (cx_a, cy_a - 24), INK, width=8, head=18)
-    draw_text(d, (sx0 + 150, sy0 + 14), "ไปทางเคหะ (ชานชาลา)", font=load_font(28, bold=True), fill="#F5EED8")
-    draw_text(d, (sx0 + 152, sy0 + 62), "TO KHEHA  •  E4 -> E5", font=F_H2, fill="#D6DFD8")
+    draw_text(d, (sx0 + 148, sy0 + 16), "ไปทางเคหะ", font=load_font(34, bold=True), fill="#F5EED8")
+    draw_text(d, (sx0 + 150, sy0 + 66), "ชานชาลา • TO KHEHA (E4 -> E5)", font=F_H2, fill="#D6DFD8")
 
-    ex0, ey0, ex1, ey1 = 804, 748, 1544, 946
+    # C) Missing E5 Phrom Phong sign (centered E5 badge, hanging stubs, crisp notes + swatch)
+    ex0, ey0, ex1, ey1 = 804, 752, 1544, 954
     d.rounded_rectangle([ex0, ey0, ex1, ey1], radius=8, fill="#0D1924", outline=ACCENT_AMBER, width=2)
     draw_text(d, (ex0 + 16, ey0 + 10), "C) sign_e5_phromphong (ขาดในคลัง มี E4, E6–E10) + สิทธิ์", font=F_BOLD, fill=ACCENT_AMBER)
-    sx0, sy0, sx1, sy1 = ex0 + 30, ey0 + 44, ex0 + 430, ey1 - 24
+    sx0, sy0, sx1, sy1 = ex0 + 30, ey0 + 58, ex0 + 426, ey1 - 20
+    _draw_sign_hangers(d, sx0, sx1, sy0)
     d.rounded_rectangle([sx0, sy0, sx1, sy1], radius=10, fill="#122132", outline="#8FA3B0", width=4)
     d.rectangle([sx0 + 10, sy1 - 18, sx1 - 10, sy1 - 8], fill=ACCENT_GREEN)
-    cx_e, cy_e = sx0 + 62, (sy0 + sy1 - 12) // 2
+    cx_e, cy_e = sx0 + 62, (sy0 + sy1 - 14) // 2
     d.ellipse([cx_e - 36, cy_e - 36, cx_e + 36, cy_e + 36], fill=ACCENT_GREEN, outline=INK, width=3)
-    draw_text(d, (cx_e - 16, cy_e - 14), "E5", font=F_H2, fill=INK)
-    draw_text(d, (sx0 + 116, sy0 + 16), "พร้อมพงษ์", font=load_font(26, bold=True), fill=TEXT_LIGHT)
-    draw_text(d, (sx0 + 118, sy0 + 60), "PHROM PHONG", font=F_BOLD, fill="#D6DFD8")
+    draw_centered_xy_text(d, cx_e, cy_e, "E5", font=load_font(26, bold=True), fill=INK)
+    draw_text(d, (sx0 + 114, sy0 + 18), "พร้อมพงษ์", font=load_font(28, bold=True), fill=TEXT_LIGHT)
+    draw_text(d, (sx0 + 116, sy0 + 64), "PHROM PHONG", font=F_BOLD, fill="#D6DFD8")
 
-    draw_text(d, (ex0 + 446, ey0 + 48), "หมายเหตุสิทธิ์ & การใช้งาน:", font=F_BOLD, fill=ACCENT_CYAN)
+    draw_text(d, (ex0 + 446, ey0 + 36), "หมายเหตุสิทธิ์ & การใช้งาน:", font=F_BOLD, fill=ACCENT_CYAN)
     notes = [
-        "• ป้ายทุกชิ้นเป็นป้ายจำลองสำหรับ",
-        "  ทดลองภายใน (ORIGINAL_PENDING)",
+        "• ป้ายจำลองสำหรับทดลองภายใน",
+        "  (ORIGINAL_PENDING_REVIEW)",
         "• ห้ามคัดลอกโลโก้ BTS จริง",
         "• เว้นเลขทางออกอโศกจนยืนยันผัง",
-        "• ด้านหลังป้ายแขวนใช้พื้นโลหะเข้ม",
-        "  #1B2B3A (material: metal/post)",
+        "• ด้านหลังป้ายใช้พื้นโลหะเข้ม",
+        "  (material: metal/post)",
     ]
-    ny = ey0 + 76
+    ny = ey0 + 60
     for n in notes:
         draw_text(d, (ex0 + 446, ny), n, font=F_TINY, fill=TEXT_LIGHT)
-        ny += 20
+        ny += 18
+    # Small dark metal back-face swatch with comfortable bottom padding (>=16px)
+    d.rectangle([ex0 + 446, ny + 4, ex0 + 474, ny + 22], fill="#1B2B3A", outline="#8FA3B0", width=1)
+    draw_text(d, (ex0 + 482, ny + 5), "#1B2B3A (สีด้านหลังป้าย)", font=F_TINY, fill=TEXT_MUTED)
 
     out = OUT_DIR / "05_bts_signage_route_ref.png"
     im.save(out, optimize=True)

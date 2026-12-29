@@ -65,7 +65,13 @@ def main() -> int:
     check(da["clear_height_y"] == 2.05, "door clear height != 2.05", errors)
     check(da["psd_height_y"] == 1.45, "PSD height != 1.45", errors)
 
-    # Check right-handed upper stairs consistency
+    # Check right-handed upper stairs consistency & no colliding column at z=7.20
+    deck_zone = next(z for z in blockout["zones"] if z["id"] == "zone_platform_deck")
+    check(
+        deck_zone["anchors"]["column_z_positions"] == [-2.4, 2.4],
+        f"zone_platform_deck column_z_positions {deck_zone['anchors']['column_z_positions']} != [-2.4, 2.4]",
+        errors,
+    )
     st_zone = next(z for z in blockout["zones"] if z["id"] == "zone_stairs_upper_asok")
     check(
         st_zone["anchors"]["left_down_lane_x"] == blockout["rightHandedStairCorrection"]["upperStairsDownLeftLaneX"] == 5.60,

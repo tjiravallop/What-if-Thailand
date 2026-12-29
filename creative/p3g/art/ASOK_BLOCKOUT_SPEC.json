@@ -133,10 +133,12 @@
         "main_walkway_x": [2.25, 4.10],
         "tactile_guide_x": 3.50,
         "column_line_x": 4.65,
-        "column_z_positions": [-2.40, 2.40, 7.20],
+        "column_z_positions": [-2.40, 2.40],
+        "omitted_column_at_stairs_z": 7.20,
         "outer_parapet_rail_x": 6.25,
         "train_entry_approach_point": [2.60, 0.0, 0.35]
-      }
+      },
+      "notes": "งดเสา x=4.65, z=7.20 ตาม BTS_PLATFORM_V1.md ('ยกเว้นเสาที่ชนช่อง') และ bts_layout.js (seats = [-2.4, 2.4]) เพราะชนทางเข้าบันไดช่วงบน (x=4.25..6.05, z=7.40) และเลนเดินกลับขึ้นของ G03 (x=4.70)"
     },
     {
       "id": "zone_stairs_upper_asok",
