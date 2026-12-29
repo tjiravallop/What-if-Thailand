@@ -1,0 +1,98 @@
+{
+  "proposalId": "WIT-CONTRACT-PROP-TERRAIN-AUDIO-01",
+  "status": "PROPOSED_FOR_00_03_04_REVIEW",
+  "backwardCompatibleWith": {
+    "motion": "wit/library/motion @ 316b90b (contacts.cjs)",
+    "audio": "wit/library/audio @ 13e8666 (motion_audio_selector.py)"
+  },
+  "summary": "Preserve all existing required keys (frame, actor, type, foot, part, surface, speed_mps, pan, motion, at_m) and add optional terrain context fields ignored cleanly by current 13e8666:motion_audio_selector.py while enabling future pitch/resonance/reverb scaling.",
+  "existingRequiredFields": [
+    "frame",
+    "actor",
+    "type",
+    "foot",
+    "part",
+    "surface",
+    "speed_mps",
+    "pan",
+    "motion",
+    "at_m"
+  ],
+  "proposedOptionalFields": {
+    "ground_height": "number (world metres +Y up at exact contact point)",
+    "step_index": "integer|null (discrete riser/tread index for stairs, null on flat/ramp)",
+    "slope_angle": "number (surface pitch in degrees; positive uphill, negative downhill, 0 flat)",
+    "terrain_segment": "string (flat | stair_down | stair_up | ramp_up | ramp_down | platform | train_floor | landing)"
+  },
+  "examples": [
+    {
+      "frame": 12,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.68,
+      "pan": -0.04,
+      "motion": "terrain.stairs_down",
+      "at_m": [0.42, -0.16, 0.08],
+      "ground_height": -0.16,
+      "step_index": 1,
+      "slope_angle": 0.0,
+      "terrain_segment": "stair_down"
+    },
+    {
+      "frame": 34,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.toe",
+      "surface": "street_asphalt",
+      "speed_mps": 1.15,
+      "pan": 0.02,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [1.05, 0.204, -0.07],
+      "ground_height": 0.204,
+      "step_index": null,
+      "slope_angle": 11.0,
+      "terrain_segment": "ramp_up"
+    },
+    {
+      "frame": 24,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.toe",
+      "surface": "train_floor",
+      "speed_mps": 0.91,
+      "pan": 0.0,
+      "motion": "terrain.platform_step",
+      "at_m": [1.28, 0.18, 0.07],
+      "ground_height": 0.18,
+      "step_index": 1,
+      "slope_angle": 0.0,
+      "terrain_segment": "train_floor"
+    },
+    {
+      "frame": 62,
+      "actor": "G03",
+      "type": "turn_pivot",
+      "foot": "R",
+      "part": "R.toe",
+      "surface": "landing_tile",
+      "speed_mps": 0.782,
+      "pan": 0.0,
+      "motion": "f3.turn",
+      "at_m": [1.85, -0.8, 0.0],
+      "ground_height": -0.8,
+      "step_index": null,
+      "slope_angle": 0.0,
+      "terrain_segment": "landing"
+    }
+  ],
+  "notesForTeams": {
+    "03_motion": "Optional: emit ground_height/step_index/slope_angle/terrain_segment from contacts.cjs once terrain adapter graduates from Phase 1.",
+    "04_audio": "No breaking change required. Optional future enhancement: subtle hollow resonance on train_floor vs landing_tile, slight footstep weight boost when descending stairs (terrain_segment === 'stair_down') or steep slopes.",
+    "00_lead": "Keep commercial_license_approved=false and internalOnly=true unchanged until real Foley recording pass."
+  }
+}

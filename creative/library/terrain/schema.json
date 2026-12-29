@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wit-terrain-motion-schema-v1",
+  "title": "WIT Terrain Motion Phase 1 Configuration Schema",
+  "description": "Reusable multi-level terrain & locomotion config schema for What If Thailand (24 fps, metres, +Y up). Never guess missing production geometry; validation rejects incomplete configs.",
+  "type": "object",
+  "required": ["scenario", "pair", "heightM", "fps", "floorHeightM", "directionDeg", "surface"],
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "enum": ["flat", "stairs_down", "stairs_up", "ramp_up_down", "platform_step", "landing_brake_turn"]
+    },
+    "pair": { "type": "string", "description": "F3/P9 outfit/head pair, e.g. W05/T05, 05/05A, 04/04A" },
+    "actor": { "type": "string", "default": "HERO" },
+    "heightM": { "type": "number", "exclusiveMinimum": 0.4, "maximum": 2.5 },
+    "fps": { "type": "integer", "const": 24 },
+    "floorHeightM": { "type": "number", "description": "Starting ground elevation in world metres (+Y up)" },
+    "directionDeg": { "type": "number", "description": "Travel heading in degrees (0=+Z, 90=+X, -90=-X, 180=-Z)" },
+    "origin": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "World [x, y, z] start point (y overrides floorHeightM when provided)"
+    },
+    "stepHeightM": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.35, "description": "Riser height (stairs/platform)" },
+    "stepDepthM": { "type": "number", "exclusiveMinimum": 0.12, "maximum": 1.2, "description": "Tread depth (stairs)" },
+    "stepCount": { "type": "integer", "minimum": 1, "maximum": 64, "description": "Number of risers/steps" },
+    "slopeDeg": { "type": "number", "minimum": -35, "maximum": 35, "description": "Ramp inclination angle in degrees" },
+    "rampLengthM": { "type": "number", "exclusiveMinimum": 0.5, "description": "Horizontal run length of each ramp segment" },
+    "gapM": { "type": "number", "minimum": 0, "maximum": 0.35, "description": "Horizontal platform-to-train gap width in metres" },
+    "platformStepCount": { "type": "integer", "minimum": 2, "maximum": 8 },
+    "speedMps": { "type": "number", "exclusiveMinimum": 0.1, "maximum": 4.5 },
+    "strideLengthM": { "type": "number", "exclusiveMinimum": 0.15, "maximum": 1.4 },
+    "stepFrames": { "type": "integer", "minimum": 6, "maximum": 36 },
+    "holdFrames": { "type": "integer", "minimum": 0, "maximum": 120 },
+    "surface": {
+      "type": "string",
+      "enum": ["landing_tile", "concrete_stairs", "street_asphalt", "train_floor", "wet_tile"]
+    },
+    "landingSurface": {
+      "type": "string",
+      "enum": ["landing_tile", "concrete_stairs", "street_asphalt", "train_floor", "wet_tile"]
+    },
+    "trainSurface": {
+      "type": "string",
+      "enum": ["train_floor", "landing_tile"]
+    }
+  },
+  "presets": {
+    "S01_FLAT": {
+      "id": "S01_FLAT",
+      "label": "Flat Tile Regression",
+      "scenario": "flat",
+      "fps": 24,
+      "floorHeightM": 0.0,
+      "directionDeg": 90,
+      "surface": "landing_tile",
+      "speedMps": 1.1,
+      "holdFrames": 12
+    },
+    "S02_STAIRS_DOWN": {
+      "id": "S02_STAIRS_DOWN",
+      "label": "Concrete Stairs Descent",
+      "scenario": "stairs_down",
+      "fps": 24,
+      "floorHeightM": 0.0,
+      "directionDeg": 90,
+      "stepHeightM": 0.16,
+      "stepDepthM": 0.28,
+      "stepCount": 5,
+      "surface": "concrete_stairs",
+      "landingSurface": "landing_tile",
+      "speedMps": 0.9,
+      "stepFrames": 12,
+      "holdFrames": 8
+    },
+    "S03_STAIRS_UP": {
+      "id": "S03_STAIRS_UP",
+      "label": "Concrete Stairs Ascent",
+      "scenario": "stairs_up",
+      "fps": 24,
+      "floorHeightM": -0.80,
+      "directionDeg": 90,
+      "stepHeightM": 0.16,
+      "stepDepthM": 0.28,
+      "stepCount": 5,
+      "surface": "concrete_stairs",
+      "landingSurface": "landing_tile",
+      "speedMps": 0.85,
+      "stepFrames": 12,
+      "holdFrames": 8
+    },
+    "S04_RAMP_UP_DOWN": {
+      "id": "S04_RAMP_UP_DOWN",
+      "label": "Asphalt Ramp Up & Down",
+      "scenario": "ramp_up_down",
+      "fps": 24,
+      "floorHeightM": 0.0,
+      "directionDeg": 90,
+      "slopeDeg": 11.0,
+      "rampLengthM": 1.40,
+      "surface": "street_asphalt",
+      "landingSurface": "landing_tile",
+      "speedMps": 1.15,
+      "holdFrames": 6
+    },
+    "S05_PLATFORM_STEP": {
+      "id": "S05_PLATFORM_STEP",
+      "label": "Platform <-> Train Step",
+      "scenario": "platform_step",
+      "fps": 24,
+      "floorHeightM": 0.0,
+      "directionDeg": 90,
+      "stepHeightM": 0.18,
+      "gapM": 0.12,
+      "surface": "landing_tile",
+      "trainSurface": "train_floor",
+      "speedMps": 0.95,
+      "stepFrames": 12,
+      "holdFrames": 6
+    },
+    "S06_LANDING_BRAKE_TURN": {
+      "id": "S06_LANDING_BRAKE_TURN",
+      "label": "Landing Brake & 180° Pivot",
+      "scenario": "landing_brake_turn",
+      "fps": 24,
+      "floorHeightM": -0.80,
+      "directionDeg": 90,
+      "surface": "landing_tile",
+      "speedMps": 1.05,
+      "holdFrames": 12
+    },
+    "REF_EP001_ASOK_STAIRS": {
+      "id": "REF_EP001_ASOK_STAIRS",
+      "label": "EP001 Asok Stair Regression Spec (NO hardcoded frames)",
+      "scenario": "stairs_down",
+      "fps": 24,
+      "floorHeightM": 0.0,
+      "directionDeg": 0,
+      "stepHeightM": 0.16,
+      "stepDepthM": 0.28,
+      "stepCount": 8,
+      "surface": "concrete_stairs",
+      "landingSurface": "landing_tile",
+      "speedMps": 0.9,
+      "stepFrames": 12,
+      "holdFrames": 8
+    }
+  }
+}

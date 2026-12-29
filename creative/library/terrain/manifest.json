@@ -1,0 +1,1670 @@
+{
+  "id": "WIT-TERRAIN-MOTION-PHASE-1",
+  "branch": "wit/library/terrain",
+  "baseSha": "a4dd4738d2a1d7ce1549d04604a879ff9667685a",
+  "internalOnly": true,
+  "commercialLicenseApproved": false,
+  "pinnedRefs": {
+    "stair_fix": {
+      "branch": "wit/p3/g-camera",
+      "sha": "bf54b405ade1efb0c65a4f2901471d06819c36c3",
+      "shortSha": "bf54b40"
+    },
+    "motion": {
+      "branch": "wit/library/motion",
+      "sha": "316b90b00ec01e9dbb9eaceac71a864244aad9fa",
+      "shortSha": "316b90b"
+    },
+    "camera": {
+      "branch": "wit/library/camera",
+      "sha": "5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892",
+      "shortSha": "5390d9b"
+    },
+    "assets": {
+      "branch": "wit/library/assets",
+      "sha": "6d97fc602bf71b1cbd5a38e6f7258efb4c355646",
+      "shortSha": "6d97fc6"
+    },
+    "audio": {
+      "branch": "wit/library/audio",
+      "sha": "13e86663e76974576f0bd546aa5738298aafcb01",
+      "shortSha": "13e8666"
+    },
+    "integration": {
+      "branch": "wit/library/integration-pilot",
+      "sha": "a4dd4738d2a1d7ce1549d04604a879ff9667685a",
+      "shortSha": "a4dd473"
+    }
+  },
+  "preflight": {
+    "ok": true,
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "checks": {
+      "python": {
+        "ok": true,
+        "version": "3.12.16"
+      },
+      "pythonPackages": {
+        "numpy": {
+          "ok": true,
+          "version": "2.3.5"
+        },
+        "scipy": {
+          "ok": true,
+          "version": "1.17.0"
+        },
+        "PIL": {
+          "ok": true,
+          "version": "13.0.0"
+        },
+        "playwright": {
+          "ok": true,
+          "version": "1.62.0"
+        }
+      },
+      "git": {
+        "ok": true,
+        "version": "git version 2.56.1",
+        "path": "/usr/bin/git"
+      },
+      "node": {
+        "ok": true,
+        "version": "v22.23.5",
+        "path": "/opt/nvm/current/bin/node"
+      },
+      "ffmpeg": {
+        "ok": true,
+        "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "path": "/usr/bin/ffmpeg"
+      },
+      "ffprobe": {
+        "ok": true,
+        "version": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+        "path": "/usr/bin/ffprobe"
+      },
+      "pinnedRefs": {
+        "ok": true,
+        "refs": {
+          "stair_fix": "bf54b40",
+          "motion": "316b90b",
+          "camera": "5390d9b",
+          "assets": "6d97fc6",
+          "audio": "13e8666",
+          "integration": "a4dd473"
+        }
+      },
+      "readonlyEngine": {
+        "ok": true,
+        "files": {
+          "three.min.js": ".agents/skills/wit-production/scripts/vendor/three.min.js",
+          "camera_rig.js": ".agents/skills/wit-stage-onescene/engine/camera_rig.js"
+        }
+      },
+      "browser": {
+        "ok": true,
+        "executable": "google-chrome"
+      },
+      "f3Runtime": {
+        "ok": true,
+        "mode": "existing_local",
+        "buildSec": 0.0,
+        "dir": "creative/pose_rig/output"
+      }
+    },
+    "errors": []
+  },
+  "testActors": {
+    "W05/T05": {
+      "id": "actor:W05/T05",
+      "status": "READY",
+      "rights": "VERIFY_BEFORE_RELEASE",
+      "heightM": 1.68,
+      "label": "R02 Adult F (Skirt)"
+    },
+    "05/05A": {
+      "id": "actor:05/05A",
+      "status": "READY",
+      "rights": "VERIFY_BEFORE_RELEASE",
+      "heightM": 1.82,
+      "label": "R06 Sturdy M"
+    },
+    "04/04A": {
+      "id": "actor:04/04A",
+      "status": "READY",
+      "rights": "VERIFY_BEFORE_RELEASE",
+      "heightM": 1.32,
+      "label": "R04 Child"
+    }
+  },
+  "thresholds": {
+    "maxPlantedSlipMm": 0.1,
+    "maxFootContactErrMm": 1.0,
+    "maxPelvisDeltaYM": 0.035,
+    "minNosingClearanceM": 0.005,
+    "maxLegStretchRatio": 1.01,
+    "maxAudioDriftMs": 41.666666666666664
+  },
+  "validationRejects": {
+    "missing_stepHeightM": "Error: Stairs require finite stepHeightM in (0, 0.35]",
+    "missing_floorHeightM": "Error: Missing or non-finite floorHeightM (never guess ground elevation)",
+    "wrong_fps": "Error: Terrain adapter requires 24 fps, got 30"
+  },
+  "matrixResults": {
+    "S01_FLAT": {
+      "W05/T05": {
+        "frames": 66,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0,
+        "minNosingClearanceM": null,
+        "minSwingClearanceM": null,
+        "maxLegStretchRatio": 0.9,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "05/05A": {
+        "frames": 66,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0,
+        "minNosingClearanceM": null,
+        "minSwingClearanceM": null,
+        "maxLegStretchRatio": 0.9,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "04/04A": {
+        "frames": 66,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0,
+        "minNosingClearanceM": null,
+        "minSwingClearanceM": null,
+        "maxLegStretchRatio": 0.9,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      }
+    },
+    "S02_STAIRS_DOWN": {
+      "W05/T05": {
+        "frames": 80,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9295,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "05/05A": {
+        "frames": 80,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9241,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "04/04A": {
+        "frames": 80,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9355,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      }
+    },
+    "S03_STAIRS_UP": {
+      "W05/T05": {
+        "frames": 80,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.945,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "05/05A": {
+        "frames": 80,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9496,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "04/04A": {
+        "frames": 80,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9502,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      }
+    },
+    "S04_RAMP_UP_DOWN": {
+      "W05/T05": {
+        "frames": 118,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.0151,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9441,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "05/05A": {
+        "frames": 134,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9503,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "04/04A": {
+        "frames": 146,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.01991,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9493,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      }
+    },
+    "S05_PLATFORM_STEP": {
+      "W05/T05": {
+        "frames": 78,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9394,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "05/05A": {
+        "frames": 78,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9393,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "04/04A": {
+        "frames": 78,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0.022,
+        "minNosingClearanceM": 0.014,
+        "minSwingClearanceM": 0,
+        "maxLegStretchRatio": 0.9492,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      }
+    },
+    "S06_LANDING_BRAKE_TURN": {
+      "W05/T05": {
+        "frames": 94,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0,
+        "minNosingClearanceM": null,
+        "minSwingClearanceM": null,
+        "maxLegStretchRatio": 0.9,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "05/05A": {
+        "frames": 94,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0,
+        "minNosingClearanceM": null,
+        "minSwingClearanceM": null,
+        "maxLegStretchRatio": 0.9,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      },
+      "04/04A": {
+        "frames": 94,
+        "pass": true,
+        "anomalies": [],
+        "maxPlantedSlipMm": 0,
+        "maxFootContactErrMm": 0,
+        "maxIkResidualMm": 0,
+        "maxPelvisDeltaYM": 0,
+        "minNosingClearanceM": null,
+        "minSwingClearanceM": null,
+        "maxLegStretchRatio": 0.9,
+        "ikClampedFrames": [],
+        "kneeReversedFrames": [],
+        "skirtFailFrames": [],
+        "nonFiniteFrames": []
+      }
+    }
+  },
+  "cameraInvariance": {
+    "S02_STAIRS_DOWN": {
+      "maxWorldDeltaM": 0.0,
+      "invariant": true,
+      "cameras": {
+        "static_side": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        },
+        "front_oblique": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        },
+        "rear_oblique": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        },
+        "tracking": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        }
+      }
+    },
+    "S03_STAIRS_UP": {
+      "maxWorldDeltaM": 0.0,
+      "invariant": true,
+      "cameras": {
+        "static_side": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        },
+        "front_oblique": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        },
+        "rear_oblique": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        },
+        "tracking": {
+          "pass": true,
+          "anomalies": [],
+          "kneeReversed": [],
+          "worldDeltaM": 0.0
+        }
+      }
+    }
+  },
+  "ep001StairRegression": {
+    "frames": 116,
+    "pass": true,
+    "anomalies": [],
+    "maxPlantedSlipMm": 0,
+    "maxFootContactErrMm": 0,
+    "maxIkResidualMm": 0,
+    "maxPelvisDeltaYM": 0.022,
+    "minNosingClearanceM": 0.014,
+    "minSwingClearanceM": 0,
+    "maxLegStretchRatio": 0.9412,
+    "ikClampedFrames": [],
+    "kneeReversedFrames": [],
+    "skirtFailFrames": [],
+    "nonFiniteFrames": []
+  },
+  "showcaseTimeline": {
+    "S01_FLAT": {
+      "start": 0,
+      "frames": 66,
+      "end": 66
+    },
+    "S02_STAIRS_DOWN": {
+      "start": 66,
+      "frames": 80,
+      "end": 146
+    },
+    "S03_STAIRS_UP": {
+      "start": 146,
+      "frames": 80,
+      "end": 226
+    },
+    "S04_RAMP_UP_DOWN": {
+      "start": 226,
+      "frames": 118,
+      "end": 344
+    },
+    "S05_PLATFORM_STEP": {
+      "start": 344,
+      "frames": 78,
+      "end": 422
+    },
+    "S06_LANDING_BRAKE_TURN": {
+      "start": 422,
+      "frames": 94,
+      "end": 516
+    }
+  },
+  "seekDeterminismHashes": {
+    "S01_FLAT": {
+      "F33": "a7b4eca79bae"
+    },
+    "S02_STAIRS_DOWN": {
+      "F40": "ac2cf20e4688"
+    },
+    "S03_STAIRS_UP": {
+      "F40": "aa9afea12f29"
+    },
+    "S04_RAMP_UP_DOWN": {
+      "F59": "cb68feb098f1"
+    },
+    "S05_PLATFORM_STEP": {
+      "F39": "04a00cb30a76"
+    },
+    "S06_LANDING_BRAKE_TURN": {
+      "F47": "998f2b2454c2"
+    }
+  },
+  "audio": {
+    "selector": "13e8666:creative/library/audio/motion_audio_selector.py",
+    "accepted": 35,
+    "rejected": 0,
+    "soundCounts": {
+      "FT_LANDING_TILE_RUBBER": 14,
+      "FT_CONCRETE_STAIRS_RUBBER": 10,
+      "FT_STREET_RUN_ASPHALT": 7,
+      "FT_TRAIN_FLOOR_VINYL": 3,
+      "FT_HEEL_PLANT_BRAKE": 1
+    },
+    "maxDriftMs": 0.48,
+    "maxDriftFrames": 0.012,
+    "within1Frame": true,
+    "holdWindowViolations": []
+  },
+  "deliverables": {
+    "showcase1xMp4": "output/terrain_p1_showcase_1x_540x960_24fps.mp4",
+    "showcase1xSha256": "f3221142c10399755cf67b26e8b649f8e0446a3b24ed9a96bc3078e1cf5c1017",
+    "stairs05xMp4": "output/terrain_p1_stairs_0.5x_540x960_24fps.mp4",
+    "debugOverlay1xMp4": "output/terrain_p1_debug_overlay_1x_540x960_24fps.mp4",
+    "contactSheet": "output/terrain_p1_contact_sheet.jpg",
+    "cameraAndActorCompare": "output/terrain_p1_camera_compare.jpg",
+    "totalFrames": 516,
+    "durationSec": 21.5,
+    "driveFolderUrl": "https://drive.google.com/drive/folders/1svYG9UBfF1p2LzIU9z_di4C6RWXPmpaG",
+    "driveShowcase1xUrl": "https://drive.google.com/file/d/1yQ0JhvUp0ZWo4Fm2xyUu-JHwBzeQ_N-S/view",
+    "driveStairs05xUrl": "https://drive.google.com/file/d/1Ftp9uNEC_VytfgrHJfYvgPBMAdqae4tr/view",
+    "driveDebugOverlay1xUrl": "https://drive.google.com/file/d/1QrYj1FNdqnaVG9LYRMsfudG3UW8C46Q9/view",
+    "driveCameraCompareUrl": "https://drive.google.com/file/d/1ZC59m-h3DH0sGtFxhHVcBWlAS8XM9uOA/view",
+    "driveContactSheetUrl": "https://drive.google.com/file/d/1w_tsMy6VVFYfKOGHgEV_v5g37nDwbCVM/view"
+  },
+  "events": [
+    {
+      "frame": 15,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 1.093,
+      "pan": -0.103,
+      "motion": "f3.walk",
+      "foot": "L",
+      "part": "L.toe",
+      "at_m": [
+        -1.4416,
+        0,
+        -0.0
+      ],
+      "ground_height": 0,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "flat",
+      "scenario": "S01_FLAT"
+    },
+    {
+      "frame": 28,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 1.468,
+      "pan": 0.049,
+      "motion": "f3.walk",
+      "foot": "L",
+      "part": "L.heel",
+      "at_m": [
+        -0.7481,
+        0,
+        0
+      ],
+      "ground_height": 0,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "flat",
+      "scenario": "S01_FLAT"
+    },
+    {
+      "frame": 36,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 1.472,
+      "pan": 0.049,
+      "motion": "f3.walk",
+      "foot": "R",
+      "part": "R.heel",
+      "at_m": [
+        -0.299,
+        0,
+        0
+      ],
+      "ground_height": 0,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "flat",
+      "scenario": "S01_FLAT"
+    },
+    {
+      "frame": 44,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 1.475,
+      "pan": 0.046,
+      "motion": "f3.walk",
+      "foot": "L",
+      "part": "L.heel",
+      "at_m": [
+        0.1456,
+        0,
+        0
+      ],
+      "ground_height": 0,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "flat",
+      "scenario": "S01_FLAT"
+    },
+    {
+      "frame": 53,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 0.483,
+      "pan": 0.049,
+      "motion": "f3.walk",
+      "foot": "R",
+      "part": "R.heel",
+      "at_m": [
+        0.5838,
+        0,
+        0
+      ],
+      "ground_height": 0,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "flat",
+      "scenario": "S01_FLAT"
+    },
+    {
+      "frame": 78,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.33,
+      "pan": 0.054,
+      "motion": "terrain.stairs_down",
+      "at_m": [
+        -0.317,
+        -0.16,
+        -0.0619
+      ],
+      "ground_height": -0.16,
+      "step_index": 1,
+      "slope_angle": 0,
+      "terrain_segment": "stair_down",
+      "scenario": "S02_STAIRS_DOWN"
+    },
+    {
+      "frame": 90,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.34,
+      "pan": 0.025,
+      "motion": "terrain.stairs_down",
+      "at_m": [
+        -0.037,
+        -0.32,
+        0.0619
+      ],
+      "ground_height": -0.32,
+      "step_index": 2,
+      "slope_angle": 0,
+      "terrain_segment": "stair_down",
+      "scenario": "S02_STAIRS_DOWN"
+    },
+    {
+      "frame": 102,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.313,
+      "pan": 0.025,
+      "motion": "terrain.stairs_down",
+      "at_m": [
+        0.243,
+        -0.48,
+        -0.0619
+      ],
+      "ground_height": -0.48,
+      "step_index": 3,
+      "slope_angle": 0,
+      "terrain_segment": "stair_down",
+      "scenario": "S02_STAIRS_DOWN"
+    },
+    {
+      "frame": 114,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.313,
+      "pan": 0.025,
+      "motion": "terrain.stairs_down",
+      "at_m": [
+        0.523,
+        -0.64,
+        0.0619
+      ],
+      "ground_height": -0.64,
+      "step_index": 4,
+      "slope_angle": 0,
+      "terrain_segment": "stair_down",
+      "scenario": "S02_STAIRS_DOWN"
+    },
+    {
+      "frame": 126,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.344,
+      "pan": 0.025,
+      "motion": "terrain.stairs_down",
+      "at_m": [
+        0.803,
+        -0.8,
+        -0.0619
+      ],
+      "ground_height": -0.8,
+      "step_index": 5,
+      "slope_angle": 0,
+      "terrain_segment": "stair_down",
+      "scenario": "S02_STAIRS_DOWN"
+    },
+    {
+      "frame": 138,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "landing_tile",
+      "speed_mps": 1.529,
+      "pan": -0.035,
+      "motion": "terrain.stairs_down",
+      "at_m": [
+        1.243,
+        -0.8,
+        0.0619
+      ],
+      "ground_height": -0.8,
+      "step_index": 5,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S02_STAIRS_DOWN"
+    },
+    {
+      "frame": 158,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.toe",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.347,
+      "pan": 0.054,
+      "motion": "terrain.stairs_up",
+      "at_m": [
+        -0.317,
+        -0.64,
+        -0.0619
+      ],
+      "ground_height": -0.64,
+      "step_index": 1,
+      "slope_angle": 0,
+      "terrain_segment": "stair_up",
+      "scenario": "S03_STAIRS_UP"
+    },
+    {
+      "frame": 170,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.toe",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.358,
+      "pan": 0.025,
+      "motion": "terrain.stairs_up",
+      "at_m": [
+        -0.037,
+        -0.48,
+        0.0619
+      ],
+      "ground_height": -0.48,
+      "step_index": 2,
+      "slope_angle": 0,
+      "terrain_segment": "stair_up",
+      "scenario": "S03_STAIRS_UP"
+    },
+    {
+      "frame": 182,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.toe",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.327,
+      "pan": 0.025,
+      "motion": "terrain.stairs_up",
+      "at_m": [
+        0.243,
+        -0.32,
+        -0.0619
+      ],
+      "ground_height": -0.32,
+      "step_index": 3,
+      "slope_angle": 0,
+      "terrain_segment": "stair_up",
+      "scenario": "S03_STAIRS_UP"
+    },
+    {
+      "frame": 194,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.toe",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.327,
+      "pan": 0.025,
+      "motion": "terrain.stairs_up",
+      "at_m": [
+        0.523,
+        -0.16,
+        0.0619
+      ],
+      "ground_height": -0.16,
+      "step_index": 4,
+      "slope_angle": 0,
+      "terrain_segment": "stair_up",
+      "scenario": "S03_STAIRS_UP"
+    },
+    {
+      "frame": 206,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.toe",
+      "surface": "concrete_stairs",
+      "speed_mps": 0.352,
+      "pan": 0.025,
+      "motion": "terrain.stairs_up",
+      "at_m": [
+        0.803,
+        0,
+        -0.0619
+      ],
+      "ground_height": 0,
+      "step_index": 5,
+      "slope_angle": 0,
+      "terrain_segment": "stair_up",
+      "scenario": "S03_STAIRS_UP"
+    },
+    {
+      "frame": 218,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "landing_tile",
+      "speed_mps": 1.531,
+      "pan": -0.035,
+      "motion": "terrain.stairs_up",
+      "at_m": [
+        1.243,
+        0,
+        0.0619
+      ],
+      "ground_height": 0,
+      "step_index": 5,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S03_STAIRS_UP"
+    },
+    {
+      "frame": 240,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.328,
+      "pan": 0.072,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        -1.3015,
+        0.0364,
+        -0.0619
+      ],
+      "ground_height": 0.0364,
+      "step_index": null,
+      "slope_angle": 11,
+      "terrain_segment": "ramp_up",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 254,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.409,
+      "pan": 0.074,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        -0.794,
+        0.1351,
+        0.0619
+      ],
+      "ground_height": 0.1351,
+      "step_index": null,
+      "slope_angle": 11,
+      "terrain_segment": "ramp_up",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 268,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.411,
+      "pan": 0.072,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        -0.2865,
+        0.2337,
+        -0.0619
+      ],
+      "ground_height": 0.2337,
+      "step_index": null,
+      "slope_angle": 11,
+      "terrain_segment": "ramp_up",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 282,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.412,
+      "pan": 0.074,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        0.221,
+        0.2721,
+        0.0619
+      ],
+      "ground_height": 0.2721,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "ramp_crest",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 296,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.415,
+      "pan": 0.072,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        0.7285,
+        0.2299,
+        -0.0619
+      ],
+      "ground_height": 0.2299,
+      "step_index": null,
+      "slope_angle": -11,
+      "terrain_segment": "ramp_down",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 310,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.415,
+      "pan": 0.074,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        1.236,
+        0.1312,
+        0.0619
+      ],
+      "ground_height": 0.1312,
+      "step_index": null,
+      "slope_angle": -11,
+      "terrain_segment": "ramp_down",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 324,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "street_asphalt",
+      "speed_mps": 0.414,
+      "pan": 0.072,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        1.7435,
+        0.0326,
+        -0.0619
+      ],
+      "ground_height": 0.0326,
+      "step_index": null,
+      "slope_angle": -11,
+      "terrain_segment": "ramp_down",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 338,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "landing_tile",
+      "speed_mps": 1.747,
+      "pan": -0.035,
+      "motion": "terrain.ramp_up_down",
+      "at_m": [
+        2.251,
+        0,
+        0.0619
+      ],
+      "ground_height": 0,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S04_RAMP_UP_DOWN"
+    },
+    {
+      "frame": 356,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "landing_tile",
+      "speed_mps": 0.264,
+      "pan": 0.023,
+      "motion": "terrain.platform_step",
+      "at_m": [
+        -0.787,
+        0,
+        -0.0619
+      ],
+      "ground_height": 0,
+      "step_index": 0,
+      "slope_angle": 0,
+      "terrain_segment": "platform",
+      "scenario": "S05_PLATFORM_STEP"
+    },
+    {
+      "frame": 368,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "train_floor",
+      "speed_mps": 0.433,
+      "pan": 0.056,
+      "motion": "terrain.platform_step",
+      "at_m": [
+        -0.367,
+        0.18,
+        0.0619
+      ],
+      "ground_height": 0.18,
+      "step_index": 1,
+      "slope_angle": 0,
+      "terrain_segment": "train_floor",
+      "scenario": "S05_PLATFORM_STEP"
+    },
+    {
+      "frame": 380,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "train_floor",
+      "speed_mps": 0.492,
+      "pan": 0.064,
+      "motion": "terrain.platform_step",
+      "at_m": [
+        0.103,
+        0.18,
+        -0.0619
+      ],
+      "ground_height": 0.18,
+      "step_index": 1,
+      "slope_angle": 0,
+      "terrain_segment": "train_floor",
+      "scenario": "S05_PLATFORM_STEP"
+    },
+    {
+      "frame": 392,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "train_floor",
+      "speed_mps": 0.496,
+      "pan": 0.066,
+      "motion": "terrain.platform_step",
+      "at_m": [
+        0.573,
+        0.18,
+        0.0619
+      ],
+      "ground_height": 0.18,
+      "step_index": 1,
+      "slope_angle": 0,
+      "terrain_segment": "train_floor",
+      "scenario": "S05_PLATFORM_STEP"
+    },
+    {
+      "frame": 404,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "L",
+      "part": "L.heel",
+      "surface": "landing_tile",
+      "speed_mps": 0.45,
+      "pan": 0.054,
+      "motion": "terrain.platform_step",
+      "at_m": [
+        0.993,
+        0,
+        -0.0619
+      ],
+      "ground_height": 0,
+      "step_index": 0,
+      "slope_angle": 0,
+      "terrain_segment": "platform",
+      "scenario": "S05_PLATFORM_STEP"
+    },
+    {
+      "frame": 416,
+      "actor": "G03",
+      "type": "foot_contact",
+      "foot": "R",
+      "part": "R.heel",
+      "surface": "landing_tile",
+      "speed_mps": 1.324,
+      "pan": -0.035,
+      "motion": "terrain.platform_step",
+      "at_m": [
+        1.363,
+        0,
+        0.0619
+      ],
+      "ground_height": 0,
+      "step_index": 0,
+      "slope_angle": 0,
+      "terrain_segment": "platform",
+      "scenario": "S05_PLATFORM_STEP"
+    },
+    {
+      "frame": 436,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 0.972,
+      "pan": 0.049,
+      "motion": "f3.walk",
+      "foot": "L",
+      "part": "L.heel",
+      "at_m": [
+        -0.5298,
+        -0.8,
+        0
+      ],
+      "ground_height": -0.8,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S06_LANDING_BRAKE_TURN"
+    },
+    {
+      "frame": 449,
+      "actor": "G03",
+      "type": "foot_contact",
+      "surface": "landing_tile",
+      "speed_mps": 0.275,
+      "pan": 0.049,
+      "motion": "f3.walk",
+      "foot": "R",
+      "part": "R.heel",
+      "at_m": [
+        -0.0906,
+        -0.8,
+        0
+      ],
+      "ground_height": -0.8,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S06_LANDING_BRAKE_TURN"
+    },
+    {
+      "frame": 453,
+      "actor": "G03",
+      "type": "brake_stop",
+      "surface": "landing_tile",
+      "speed_mps": 0.552,
+      "pan": 0.071,
+      "motion": "f3.brake",
+      "foot": "R",
+      "part": "R.heel",
+      "at_m": [
+        -0.0852,
+        -0.8,
+        0
+      ],
+      "ground_height": -0.8,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S06_LANDING_BRAKE_TURN"
+    },
+    {
+      "frame": 489,
+      "actor": "G03",
+      "type": "turn_pivot",
+      "surface": "landing_tile",
+      "speed_mps": 1.221,
+      "pan": 0.004,
+      "motion": "f3.turn",
+      "foot": "R",
+      "part": "R.toe",
+      "at_m": [
+        0.8508,
+        -0.8,
+        0
+      ],
+      "ground_height": -0.8,
+      "step_index": null,
+      "slope_angle": 0,
+      "terrain_segment": "landing",
+      "scenario": "S06_LANDING_BRAKE_TURN"
+    }
+  ],
+  "acousticSync": [
+    {
+      "frame": 15,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 0.625,
+      "onset_s": 0.6251,
+      "drift_ms": 0.1,
+      "drift_frames": 0.003
+    },
+    {
+      "frame": 28,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 1.167,
+      "onset_s": 1.1671,
+      "drift_ms": 0.06,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 36,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 1.5,
+      "onset_s": 1.5,
+      "drift_ms": 0.0,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 44,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 1.833,
+      "onset_s": 1.833,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 53,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 2.208,
+      "onset_s": 2.208,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 78,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 3.25,
+      "onset_s": 3.25,
+      "drift_ms": 0.02,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 90,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 3.75,
+      "onset_s": 3.7502,
+      "drift_ms": 0.17,
+      "drift_frames": 0.004
+    },
+    {
+      "frame": 102,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 4.25,
+      "onset_s": 4.2501,
+      "drift_ms": 0.12,
+      "drift_frames": 0.003
+    },
+    {
+      "frame": 114,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 4.75,
+      "onset_s": 4.75,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 126,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 5.25,
+      "onset_s": 5.25,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 138,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 5.75,
+      "onset_s": 5.75,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 158,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 6.583,
+      "onset_s": 6.5832,
+      "drift_ms": 0.25,
+      "drift_frames": 0.006
+    },
+    {
+      "frame": 170,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 7.083,
+      "onset_s": 7.083,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 182,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 7.583,
+      "onset_s": 7.583,
+      "drift_ms": 0.02,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 194,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 8.083,
+      "onset_s": 8.083,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 206,
+      "type": "foot_contact",
+      "sound_id": "FT_CONCRETE_STAIRS_RUBBER",
+      "expected_s": 8.583,
+      "onset_s": 8.583,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 218,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 9.083,
+      "onset_s": 9.083,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 240,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 10.0,
+      "onset_s": 10.0004,
+      "drift_ms": 0.38,
+      "drift_frames": 0.009
+    },
+    {
+      "frame": 254,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 10.583,
+      "onset_s": 10.583,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 268,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 11.167,
+      "onset_s": 11.167,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 282,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 11.75,
+      "onset_s": 11.7502,
+      "drift_ms": 0.25,
+      "drift_frames": 0.006
+    },
+    {
+      "frame": 296,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 12.333,
+      "onset_s": 12.333,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 310,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 12.917,
+      "onset_s": 12.917,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 324,
+      "type": "foot_contact",
+      "sound_id": "FT_STREET_RUN_ASPHALT",
+      "expected_s": 13.5,
+      "onset_s": 13.5001,
+      "drift_ms": 0.13,
+      "drift_frames": 0.003
+    },
+    {
+      "frame": 338,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 14.083,
+      "onset_s": 14.083,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 356,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 14.833,
+      "onset_s": 14.833,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 368,
+      "type": "foot_contact",
+      "sound_id": "FT_TRAIN_FLOOR_VINYL",
+      "expected_s": 15.333,
+      "onset_s": 15.333,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 380,
+      "type": "foot_contact",
+      "sound_id": "FT_TRAIN_FLOOR_VINYL",
+      "expected_s": 15.833,
+      "onset_s": 15.8331,
+      "drift_ms": 0.1,
+      "drift_frames": 0.002
+    },
+    {
+      "frame": 392,
+      "type": "foot_contact",
+      "sound_id": "FT_TRAIN_FLOOR_VINYL",
+      "expected_s": 16.333,
+      "onset_s": 16.333,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 404,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 16.833,
+      "onset_s": 16.833,
+      "drift_ms": 0.02,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 416,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 17.333,
+      "onset_s": 17.333,
+      "drift_ms": 0.02,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 436,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 18.167,
+      "onset_s": 18.167,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 449,
+      "type": "foot_contact",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 18.708,
+      "onset_s": 18.708,
+      "drift_ms": 0.0,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 453,
+      "type": "brake_stop",
+      "sound_id": "FT_HEEL_PLANT_BRAKE",
+      "expected_s": 18.875,
+      "onset_s": 18.8751,
+      "drift_ms": 0.06,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 489,
+      "type": "turn_pivot",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 20.375,
+      "onset_s": 20.3755,
+      "drift_ms": 0.48,
+      "drift_frames": 0.012
+    }
+  ]
+}
