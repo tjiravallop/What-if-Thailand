@@ -99,7 +99,7 @@ function route(f){
  for(let i=0;i<rgba.length;i+=4)if(rgba[i]>240&&rgba[i+1]<16&&rgba[i+2]>240)throw Error('strap leak F'+f)
  label('G03   '+support+'    /    HIP '+Math.round(h)+'    SHOULDER '+Math.round(s),12,348,14,car?ink:light)
 }
-function reveal(f){
+function reveal(f,chinOverride){
  const close=f<3072
  if(close){
   const t=ease(f,2903,2922),pull=ease(f,2922,2926),hit=ease(f,2926,2940)
@@ -138,7 +138,7 @@ function reveal(f){
    box(cx-27,211,54,36,rail)
   }
  }else{
-  const yaw=180-32*ramp(f,3131,3191)-6*ramp(f,3191,3238)
+  const yaw=chinOverride??(180-32*ramp(f,3131,3191)-6*ramp(f,3191,3238))
   actor(320,736,2.6,180,'idle',0,p=>{
     p.head=yaw*rad;p.face[0]+=12*Math.sin(yaw*rad)
     const l=p.arms.find(a=>a.s===1),u=1-ease(f,3072,3090)
@@ -165,7 +165,8 @@ async function clip(name,lo,hi,fn){
  }
  enc.stdin.end();if((await done)[0])throw Error(name)
 }
-F3Wardrobe.ready.then(async()=>{
+module.exports={reveal}
+if(require.main===module)F3Wardrobe.ready.then(async()=>{
  await clip('S19-21',1032,1224,route)
  if(trace.length)fs.writeFileSync(process.argv[2]+'/soles.json',JSON.stringify(trace))
  await clip('S45-46',2892,3024,reveal)
