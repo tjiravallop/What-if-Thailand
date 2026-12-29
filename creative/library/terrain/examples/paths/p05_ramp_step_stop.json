@@ -1,0 +1,18 @@
+{
+  "id": "P05_RAMP_STEP_STOP",
+  "label": "Ramp Up -> Gap/Elevation Step -> Brake Stop",
+  "pair": "W05/T05",
+  "actor": "G03",
+  "heightM": 1.68,
+  "fps": 24,
+  "start": [-1.8, -0.25, 0.0],
+  "startYawDeg": 90,
+  "leadFoot": "R",
+  "holdFrames": 16,
+  "segments": [
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.45, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.95 },
+    { "type": "ramp", "surface": "street_asphalt", "lengthM": 1.45, "slopeDeg": 9.5, "widthM": 1.4, "speedMps": 1.0 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.48, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.92 },
+    { "type": "step_gap", "preSurface": "landing_tile", "surface": "train_floor", "gapM": 0.12, "stepHeightM": 0.16, "postLengthM": 0.78, "widthM": 1.4, "stopAtEnd": true, "holdFrames": 16 }
+  ]
+}

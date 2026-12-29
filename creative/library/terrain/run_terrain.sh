@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Single-command portable runner for WIT Terrain Motion Phase 1.
+# Single-command portable runner for WIT Terrain Motion Phase 1 & Phase 2.
 # Zero hardcoded personal/worktree paths.
+#
+# Usage:
+#   bash creative/library/terrain/run_terrain.sh [--phase 1|2|all] [flags...]
 #
 # Optional env vars:
 #   WIT_PYTHON      Explicit Python binary
@@ -12,6 +15,30 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REQ_FILE="$SCRIPT_DIR/requirements.txt"
 LOCAL_VENV="$SCRIPT_DIR/output/.venv"
+
+PHASE="2"
+FWD_ARGS=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --phase)
+      PHASE="${2:-}"
+      shift 2
+      ;;
+    --phase=*)
+      PHASE="${1#*=}"
+      shift
+      ;;
+    *)
+      FWD_ARGS+=("$1")
+      shift
+      ;;
+  esac
+done
+
+case "$PHASE" in
+  1|2|all) ;;
+  *) echo "ERROR: Invalid --phase '$PHASE' (expected 1, 2, or all)." >&2; exit 2 ;;
+esac
 
 has_deps() {
   local py="$1"
@@ -45,5 +72,12 @@ else
   PY="$LOCAL_VENV/bin/python"
 fi
 
-echo "[run_terrain.sh] Using Python: $PY ($("$PY" --version 2>&1))" >&2
-exec "$PY" "$SCRIPT_DIR/run_terrain.py" "$@"
+echo "[run_terrain.sh] Using Python: $PY ($("$PY" --version 2>&1)) | phase=$PHASE" >&2
+if [[ "$PHASE" == "1" ]]; then
+  exec "$PY" "$SCRIPT_DIR/run_terrain.py" "${FWD_ARGS[@]}"
+elif [[ "$PHASE" == "2" ]]; then
+  exec "$PY" "$SCRIPT_DIR/run_terrain_p2.py" "${FWD_ARGS[@]}"
+else
+  "$PY" "$SCRIPT_DIR/run_terrain.py" "${FWD_ARGS[@]}"
+  exec "$PY" "$SCRIPT_DIR/run_terrain_p2.py" "${FWD_ARGS[@]}"
+fi

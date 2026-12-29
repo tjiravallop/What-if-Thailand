@@ -1,11 +1,11 @@
 ---
 name: wit-terrain-motion
-description: Configure, run, audit, and debug multi-level 2.5D terrain locomotion (flat, stairs down/up, ramps, platform-train gaps, landing brake & turn) for What If Thailand using WitTerrain without rewriting per-episode stair hacks. ใช้เมื่อเดินขึ้นลงบันได พื้นลาดเอียง ก้าวขึ้นลงรถไฟฟ้า/ชานชาลา หรือตรวจปัญหาเท้าลอย/ไถล/เข่ากลับ/สะโพกกระโดดข้ามมุมกล้อง
+description: Configure, run, audit, and debug single- and multi-segment 2.5D terrain locomotion (flat, stairs down/up, ramps, platform-train gaps, landing brake & 90°/180° turns) for What If Thailand using WitTerrain (Phase 1) and WitTerrainPath (Phase 2) without rewriting per-episode stair hacks. ใช้เมื่อสร้างเส้นทางต่อเนื่องข้ามพื้นต่างระดับ เดินขึ้นลงบันได เลี้ยว 90°/180° ทางลาด ก้าวข้ามช่องรถไฟฟ้า หรือตรวจเท้าลอย/ไถล/เข่ากลับ/กล้องบัง
 ---
 
-# What If Thailand — Terrain Motion Skill (`wit-terrain-motion`)
+# What If Thailand — Universal Terrain Motion Skill (`wit-terrain-motion`)
 
-คู่มือกลางสำหรับ AI ที่ใช้ `creative/library/terrain/` (`WitTerrain`) บนพื้นต่างระดับทุก EP — **ไม่ Hardcode เฟรม EP001 ไม่ผูกกับ `G03` คนเดียว และไม่แก้ Engine กลางหรือคลังทีมอื่น**
+คู่มือกลางสำหรับ AI ที่ใช้ `creative/library/terrain/` ทั้ง **Phase 1 (`WitTerrain`)** และ **Phase 2 (`WitTerrainPath`)** ข้ามทุก EP — **ไม่ Hardcode เฟรม EP001 ไม่ผูกกับ `G03` คนเดียว และไม่แก้ Engine กลางหรือคลังทีมอื่น**
 
 > **Skill ต้นทางของทีมอื่น (อ้างอิงอย่างเดียว ไม่คัดลอกเนื้อหาซ้ำ):**
 > - Direction: `wit/library/direction @ fa1de89` — `creative/library/direction/SKILL.md`
@@ -17,65 +17,69 @@ description: Configure, run, audit, and debug multi-level 2.5D terrain locomotio
 
 ---
 
-## 1. เมื่อใดต้องเรียก Terrain Adapter
-- **พื้นราบ (`y = const`, ไม่มีช่องว่าง/ขั้น):** ใช้ `WitMotion.compile()` โดยตรง (โหมด `flat` และ `landing_brake_turn` ใน `WitTerrain` ก็ pass-through ไป `WitMotion` เพื่อกัน Regression)
-- **พื้นต่างระดับใด ๆ:** เรียก `WitTerrain.compileTerrainTrack(cfg)` + `WitTerrain.poseFrame(track, f, camEye)` เสมอ ได้แก่: `stairs_down`, `stairs_up`, `ramp_up_down`, `platform_step` (หรือ `floorHeightM != 0`)
+## 1. เลือกระหว่าง `WitMotion`, `WitTerrain` (Phase 1), และ `WitTerrainPath` (Phase 2)
+- **พื้นราบเดี่ยว (`y = const`, ไม่มีช่องว่าง/ขั้น):** ใช้ `WitMotion.compile()` โดยตรง (`S01_FLAT` / `S06_LANDING_BRAKE_TURN` pass-through ไป `WitMotion`)
+- **พื้นต่างระดับช่วงเดียว:** ใช้ `WitTerrain.compileTerrainTrack(cfg)` + `WitTerrain.poseFrame(track, f, camEye)`
+- **เส้นทางต่อเนื่องหลายช่วง (เปลี่ยนพื้นผิว/ระดับ/เลี้ยว 90° หรือ 180°):** ใช้ **`WitTerrainPath.compilePathTrack(cfg)`** + **`WitTerrainPath.posePathFrame(track, f, camEye)`** โดยประกอบจาก JSON ใน `segments[]`
 
-## 2. วิธีค้นหา Motion เดิมก่อนสร้างใหม่
-1. เปิด `.agents/skills/wit-motion-reuse/SKILL.md` (`316b90b`) และค้น `creative/library/motion/find.py` ก่อนเสมอ
-2. ใช้ `WitMotion.masterIds` (`f3.idleBreath`, `f3.walk`, `f3.run`, `f3.brake`, `f3.turn`) และ `WitMotion.projectMaster` สำหรับลำตัวบน — **ห้ามสร้าง rig/ท่าเดินซ้ำหรือคัดลอก `f3-*.js`**
-3. ตรวจสิทธิ์คู่ตัวละครผ่าน `6d97fc6:creative/library/assets/library.py` และคง `internalOnly: true`
+## 2. ลำดับสร้างเส้นทางใหม่จากคำอธิบายฉาก (Phase 2 Workflow)
+1. **ค้นของเดิมก่อนเสมอ:** เปิด `.agents/skills/wit-motion-reuse/SKILL.md` (`316b90b`), ตรวจสิทธิ์ตัวละครใน `6d97fc6:creative/library/assets/library.py` (คง `internalOnly: true`), และตรวจ `examples/paths/p01..p05_*.json` ก่อนเขียนเส้นทางใหม่
+2. **แปลงคำอธิบายฉากเป็น Parametric JSON** ตาม `schema.json` (`pathSchema`):
+   - `id`, `pair` (`OUTFIT/HEAD`), `actor`, `heightM`, `fps: 24`, `start: [x, y, z]`, `startYawDeg` (`0=+Z, 90=+X, -90=-X, 180=-Z`), `leadFoot` (`"R"` | `"L"`), optional `endTarget`
+   - ชนิด `segments[]` ที่รองรับ:
+     - `flat`: `lengthM`, `surface`, `gait` (`"walk"` | `"run"` | `"decel"`), `speedMps`
+     - `stairs`: `direction` (`"up"` | `"down"`), `stepCount`, `stepHeightM`, `stepDepthM`, `widthM`, `surface` *(ห้าม `gait: "run"`)*
+     - `ramp`: `lengthM`, `slopeDeg` (`-35..35`, ≠0), `widthM`, `surface`
+     - `landing`: `lengthM`, `widthM`, `surface`, `turnDeg` (`0`, `±90`, `±180`), `laneOffsetM` *(บังคับ `|laneOffsetM| >= 0.45` เมื่อ `|turnDeg| === 180`)*, `gait` (`"walk"` | `"decel"` | `"brake_stop"`)
+     - `step_gap`: `gapM`, `stepHeightM`, `preSurface`, `surface`, `postLengthM`, `stopAtEnd`, `holdFrames`
+3. **Validate ก่อนเสมอ:** เรียก `WitTerrainPath.validatePathConfig(cfg)` + `buildSegments(cfg)` (ถ้าใส่ `endTarget` จะเช็ก tolerance ด้วย) — **ห้ามเดาเรขาคณิตหน้างานที่ยังไม่ยืนยัน**
+4. **เชื่อมกล้องติดตามจริง:** ใช้ `OneSceneCamera.objectLockTrack(f, bodyStates, { lagFrames, offset, fov, minY, targetLift })` จาก `.agents/skills/wit-stage-onescene/engine/camera_rig.js` — ห้ามผูกฟิสิกส์การเดินเข้ากับตำแหน่งกล้อง
+5. **เชื่อมเสียงจริง (`13e8666`):** เรียก `WitTerrainPath.extractPathEvents(track, {actor, panFn})` แล้วส่งเข้า `13e8666:creative/library/audio/motion_audio_selector.py#resolve_timeline()` ตรง ๆ — ห้ามสร้าง Audio Selector ใหม่
 
-## 3. วิธีเลือกพื้นและกำหนดระดับ (ห้ามเดาเรขาคณิตผลิตจริง)
-- กำหนดค่าผ่าน `schema.json` ให้ครบ: `scenario`, `pair`, `heightM`, `fps: 24`, `floorHeightM`, `directionDeg`, `surface` (`landing_tile` | `concrete_stairs` | `street_asphalt` | `train_floor` | `wet_tile`)
-- บันไดต้องมี `stepHeightM`, `stepDepthM`, `stepCount` ที่วัด/อนุมัติแล้ว · ทางลาดต้องมี `slopeDeg`, `rampLengthM` · ชานชาลาต้องมี `stepHeightM`, `gapM`
-- `validateTerrainConfig()` จะ throw ทันทีถ้าขาดค่าเรขาคณิต — **ถ้าข้อมูลหน้างานยังไม่ครบให้แจ้ง `00/02` ห้ามเดาค่า**
+> **ข้อจำกัดที่ปิดใช้งานใน Phase 2 (Validator ปฏิเสธทันที):**
+> - บันไดเวียน / ทางโค้ง (`turnDeg` ที่ไม่ใช่ `0, ±90, ±180`)
+> - วิ่งลง/ขึ้นบันไดเต็มสปีด (`stairs` ที่มี `gait: "run"`) — ต้องลดความเร็วผ่าน `landing` (`gait: "decel"`) ก่อนลงบันไดแบบ `P04`
 
-## 4. วิธีล็อกเท้าและรักษาระดับสะโพก
-1. ดึงสัดส่วนจริงจาก `rig.sample('idleBreath', 0).profileSpec` (`thigh`, `shin`, `limbWidth`, `torsoWidth`, `stride`) — รองรับ R01–R08 ทุกความสูง
-2. ล็อกเท้าข้างรับน้ำหนัก (`fixedWorld`) กับพื้น `surface.evalAt(x, z).y` ตลอดช่วง stance (`0.0000 mm` slip)
-3. สร้างเส้นทางเท้าแกว่ง (`swingWorld`) ตามทิศ: **ลง** เคลียร์แนวนอนพ้นจมูกขั้นก่อนแล้วค่อยลด Y · **ขึ้น** ยก Y พ้นลูกตั้งก่อนแล้วค่อยก้าวแนวนอน
-4. คำนวณ `pelvisWorldY` จาก `baseSurfaceY` ต่อเนื่อง + ขอบเขตเอื้อมขาแบบ camera-independent (`U[f]` จากทั้ง `fixedWorld` และ `swingWorld`, `safeLegM = 0.935 * fullLeg`) + **Two-Pass Lipschitz Slope Limiter (`maxStepY = 0.022 m/f`)** + smoothing `[0.2, 0.6, 0.2]`
-5. แก้ขาด้วย **unequal 2-bone analytic leg IK** (Law of Cosines ใช้ `L1=thighP9`, `L2=shinP9`) พร้อม 3D ray-plane projection และเข่าโค้งไปด้านหน้ากายวิภาค (`side = sin(legYaw)`)
-6. ใช้ **Fixed-origin Standee Quad** (`createStandeeQuad`: `SIZE=768, ORIGIN_Y=530, DENSITY=1.45`) ตลอดช็อต
+## 3. หลักการล็อกเท้า, สะโพก และท่าเลี้ยว
+- ดึงสัดส่วนจริงจาก `rig.sample('idleBreath', 0).profileSpec` (`R01–R08` รองรับตั้งแต่เด็ก `1.32 m` ถึงผู้ใหญ่ร่างใหญ่ `1.82 m`)
+- **Support-foot lock:** ล็อก `fixedWorld` กับ `evalAt(x, z).y` (`0.0000 mm` slip)
+- **Swing clearance:** ลงบันไดเคลียร์แนวนอนก่อนลด Y · ขึ้นบันไดยก Y พ้นลูกตั้งก่อนก้าวแนวนอน
+- **Two-Pass Lipschitz Pelvis Envelope:** จำกัดขอบบนเอื้อมขาทั้ง `fixedWorld` และ `swingWorld` (`safeLegM = 0.935 * fullLeg`) + Slope limiter `maxStepY = 0.022 m/f` + 3-tap `[0.2, 0.6, 0.2]`
+- **Subdivided Turn Footsteps (Phase 2):** แบ่งก้าวเข้า-จุดหมุน-ออกบน `90°` และโค้งครึ่งวงกลมบน `180°` ตาม `hRatio` และใช้ **shortest-angle smooth yaw interpolation** ไม่ให้เด็ก `1.32 m` ก้าวเกินระยะเอื้อมขา
+- **Fixed-origin Standee Quad** (`768×768`, `ORIGIN_Y=530`, `DENSITY=1.45`) และคงการผูก `p.drawSkirt` / `leg.layer` สำหรับชุดกระโปรง (เช่น `W05/T05`)
 
-## 5. ข้อผิดพลาดที่เคยเกิดจาก EP001 (`bf54b40`)
-1. เอา `STEP_FLOOR(i)` ไปเซต `mesh.position.y` ตรง ๆ → ตัวตกเป็นขั้น `0.16 m` ในเฟรมเดียว
-2. ใช้ `bounds.bottom` เปลี่ยนจุดยึด quad รายเฟรม → ตัวละครเด้งเวลาเท้าแกว่งสูง/ต่ำ
-3. Hardcode ค่ากระดูก `L=61` และ `origin/hip=123.5` → ใช้กับเด็ก (`R04`) หรือผู้ใหญ่ร่างใหญ่ (`R06`) ไม่ได้
-4. คำนวณ camera `static_side` แบบยึดแกน `+Z` ตายตัว → เมื่อ `directionDeg=0` กล้องหันหน้าตรง ทำให้ perspective ยืดขาเกิน (`stretch=1.10`)
-5. ใช้ softplus ดึงเฉพาะ `fixedWorld` หรือ smooth หนาเกินไป → เกิด `pelvisDY` กระโดด `50–91 mm/f` หรือ `ikClamped` เล็กน้อย `1–5%` กับเท้าแกว่ง
+## 4. ข้อผิดพลาดที่เคยพบจริงและวิธีป้องกัน
+| ปัญหาที่เคยเจอ | สาเหตุ | วิธีป้องกัน |
+| :--- | :--- | :--- |
+| EP001 (`bf54b40`): ตัวตกเป็นขั้น `0.16 m/f` | เซต `mesh.position.y = STEP_FLOOR(i)` ตรง ๆ | ใช้ continuous pelvis elevation + Lipschitz reach envelope |
+| EP001: ตัวเด้งตามเท้าแกว่ง | เปลี่ยนจุดยึด quad ด้วย `bounds.bottom` | ใช้ Fixed-origin Standee Quad เสมอ |
+| Phase 1: `ikClamped` เมื่อ `directionDeg=0` | `static_side` ยึดแกน `+Z` ตายตัว | คำนวณกล้องอ้างอิง `basis.fwd` / `basis.left` |
+| Phase 1: กระโปรง `W05` หายบน `S01`/`S06` | passthrough ข้ามการแนบ `p.drawSkirt` | แนบ `makeSkirtDrawer()` ในทั้ง `WitTerrain` และ `WitTerrainPath` |
+| **Phase 2 (`P02` visual QA): ชานพักบน/Flight 2 บังรองเท้า** | เลี้ยว `90°` ไปทาง `+Z` ขึ้นสูง แต่กล้องอยู่ด้าน `+Z`/`+X` มองย้อนผ่านชานพัก | วางกล้อง `hasTurn90` ด้านข้างตั้งฉาก `-X` ของ Flight 2 (`[-3.35, 1.75, 0.30]`) และตรวจภาพจริงทุกมุมก่อนปิดงาน |
+| Phase 2 (`P03`): สองช่วงบันไดซ้อนแกน Z | `laneOffsetM` น้อยกว่า `widthM` | ตั้ง `|laneOffsetM| > widthM` (เช่น `widthM=1.0, laneOffsetM=-1.20` ให้ช่องว่างกลางบันได `0.20 m`) |
 
-## 6. สาเหตุและวิธีป้องกันการเกิดซ้ำ
-- **ไม่ผูกฟิสิกส์กับกล้อง:** คำนวณ `root`, `pelvisWorldY`, `fixedWorld`, `swingWorld` ให้เสร็จใน `compileTerrainTrack()` ก่อนเข้า `poseFrame(track, f, camEye)` เสมอ และตรวจ `CAM_INVARIANCE` (`maxWorldDeltaM == 0.000000000`)
-- **3D joints ครบ 3 แกน:** `leg.heel` และ `leg.toe` ต้องคง `[x, y, z]` ครบเพื่อผ่าน `WitMotion.joints` validation
-- **Lipschitz envelope:** ใช้ขอบบนเอื้อมขาทั้งสองเท้า + forward/backward pass จำกัดความชัน `<= 0.022 m/f`
-- **Heading-relative camera:** ผูกมุมกล้องทดสอบกับ `track.surface.basis` (`fwd`, `left`) เสมอ
+## 5. แยกปัญหา Motion / Camera / Terrain / Seam
+1. ดู `CAM_INVARIANCE` ใน `--test-only`: ถ้า `maxWorldDeltaM > 0` → มีการผูกกล้องเข้ากับฟิสิกส์โลก
+2. เปิด `debug_overlay` (`yellow PELVIS`, `purple SEAM`, `green PLANT`, `cyan SWING`):
+   - **รองเท้าถูกบังแต่ `footErr=0` / `clamped=false`:** เป็น **Camera Occlusion** → ย้ายมุมกล้องไปด้านเปิด (ห้ามไปแก้ฟิสิกส์ตัวละคร)
+   - **`plantedSlipMm > 0` หรือ `minNosingClr < 0.005` หรือ seam `dY > 0.035`:** เป็น **Terrain/Path** (`terrain_path.js`)
+   - **`nonFinite` หรือแขน/ลำตัวเพี้ยนบน `S01_FLAT`:** เป็น **Motion** (`316b90b:WitMotion.projectMaster`)
+3. ตรวจ `events_table_p2.md`: ตรวจให้ `rejected == 0`, ไม่มี `FT_SHOE_SCUFF_WET_TILE` บนพื้นแห้ง, `holdViolations == 0`, `drift <= 1.0f` (`41.67 ms`)
 
-## 7. วิธีตรวจเฉพาะส่วนที่เปลี่ยน
-| สิ่งที่เปลี่ยน | คำสั่งขั้นต่ำที่สุด |
-| :--- | :--- |
-| ย้ายเครื่อง / เปลี่ยน env | `bash creative/library/terrain/run_terrain.sh --preflight-only` |
-| แก้ `terrain_adapter.js` / `schema.json` / actor | `bash creative/library/terrain/run_terrain.sh --test-only` *(ตรวจ 18 runs + 4 cams + EP001 ใน ~45 วินาที)* |
-| แก้ `terrain_stage.js` / Audio / ส่งมอบ | `bash creative/library/terrain/run_terrain.sh --workers 2` + ตรวจภาพ `contact_sheet.jpg`, `camera_compare.jpg`, `debug_S02_mid.png` |
+## 6. คำสั่งเดียวสำหรับเรียกใช้ซ้ำ (`--phase 1 | 2 | all`, ค่าเริ่มต้น `2`)
+ไม่มี Hardcoded Path / Worktree ส่วนตัว — `run_terrain.sh` จัดการ `output/.venv` และ auto-build `creative/pose_rig/output/f3-*.js` ให้อัตโนมัติ:
 
-## 8. วิธีส่ง Event ให้ระบบเสียง (`13e8666`)
-- เรียก `WitTerrain.extractTerrainEvents(track, {actor, panFn})` เพื่อสร้าง `events` และ `hold_windows` (`per_actor_dict`)
-- ส่งต่อเข้า `13e8666:creative/library/audio/motion_audio_selector.py#resolve_timeline()` ตรง ๆ — **ห้ามสร้าง Audio Selector ใหม่ ห้ามเดาเสียงที่ไม่มี และห้าม fallback เสียงพื้นเปียกบนพื้นแห้ง**
-- เก็บ field เสริมแบบ backward-compatible ตาม `contract_proposal.json` (`ground_height`, `step_index`, `slope_angle`, `terrain_segment`)
-
-## 9. วิธีแยกปัญหา Motion / Camera / Terrain
-1. **รัน `--test-only` ดู `CAM_INVARIANCE`:** ถ้า `maxWorldDeltaM > 0` → ปัญหาอยู่ที่การ coupling กล้องกับฟิสิกส์ (`poseFrame` / `terrain_stage.js`)
-2. **เปิด `debug_overlay` (`green PLANT`, `cyan SWING`, `yellow PELVIS`):**
-   - ขาเหยียด/หดผิดปกติแต่ `footContactErrorMm == 0` → **Camera/Projection** (เช็กว่ากล้องอยู่หน้าตรงเกินไปหรือ `perspScale` ชนขอบ)
-   - `plantedSlipMm > 0` หรือ `minNosingClearanceM < 0.005` → **Terrain** (`compileTerrainTrack` / `planFootsteps` / `surface.evalAt`)
-   - `nonFinite` หรือแขน/ลำตัวเพี้ยนบนพื้นราบ `S01_FLAT` → **Motion** (`316b90b:WitMotion.projectMaster`)
-
-## 10. วิธีเรียกใช้ซ้ำใน EP ใหม่ด้วยคำสั่งเดียว
-- **ไม่มี Hardcoded Path / Worktree ส่วนตัว:** สคริปต์จะสร้าง `output/.venv` จาก `requirements.txt` และ auto-build `creative/pose_rig/output/f3-*.js` ผ่าน `node creative/pose_rig/build.mjs` อัตโนมัติ
 ```bash
-bash creative/library/terrain/run_terrain.sh --preflight-only
-bash creative/library/terrain/run_terrain.sh --test-only
-bash creative/library/terrain/run_terrain.sh --workers 2
+# ตรวจ Environment / Preflight อย่างเดียว
+bash creative/library/terrain/run_terrain.sh --phase 2 --preflight-only
+
+# รันทดสอบ Phase 1 regression (18 runs + EP001) + Phase 2 (15 runs + seams + 4 cams)
+bash creative/library/terrain/run_terrain.sh --phase 2 --test-only
+
+# เรนเดอร์หลักฐานครบชุด Phase 2 (1x + audio, 0.5x transitions, debug overlay, sheets)
+bash creative/library/terrain/run_terrain.sh --phase 2 --workers 2
+
+# รันทั้ง Phase 1 และ Phase 2 ต่อเนื่อง
+bash creative/library/terrain/run_terrain.sh --phase all --workers 2
 ```
-ตัวแปรเสริม: `WIT_PYTHON`, `WIT_PIP_ARGS` (offline wheelhouse), `WIT_F3_DIR`, `CHROME`
+ตัวแปรเสริม: `WIT_PYTHON`, `WIT_PIP_ARGS`, `WIT_F3_DIR`, `CHROME`

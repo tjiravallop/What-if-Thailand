@@ -1,0 +1,19 @@
+{
+  "id": "P02_STAIRS_UP_TURN90_UP",
+  "label": "Stairs Up -> 90° L-Turn -> Stairs Up",
+  "pair": "W05/T05",
+  "actor": "G03",
+  "heightM": 1.68,
+  "fps": 24,
+  "start": [-1.4, -0.96, -0.65],
+  "startYawDeg": 90,
+  "leadFoot": "L",
+  "holdFrames": 10,
+  "segments": [
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.50, "widthM": 1.2, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 },
+    { "type": "stairs", "surface": "concrete_stairs", "direction": "up", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.2, "speedMps": 0.82 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 1.20, "widthM": 1.2, "turnDeg": -90, "gait": "walk" },
+    { "type": "stairs", "surface": "concrete_stairs", "direction": "up", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.2, "speedMps": 0.82 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.55, "widthM": 1.2, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 }
+  ]
+}

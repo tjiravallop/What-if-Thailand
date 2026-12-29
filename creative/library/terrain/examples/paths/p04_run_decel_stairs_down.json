@@ -1,0 +1,18 @@
+{
+  "id": "P04_RUN_DECEL_STAIRS_DOWN",
+  "label": "Flat Run -> Brake Decel -> Controlled Stairs Down",
+  "pair": "W05/T05",
+  "actor": "G03",
+  "heightM": 1.68,
+  "fps": 24,
+  "start": [-2.2, 0.64, 0.0],
+  "startYawDeg": 90,
+  "leadFoot": "R",
+  "holdFrames": 10,
+  "segments": [
+    { "type": "flat", "surface": "street_asphalt", "lengthM": 1.85, "widthM": 1.4, "gait": "run", "speedMps": 2.45 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.85, "widthM": 1.4, "turnDeg": 0, "gait": "decel", "speedMps": 1.05 },
+    { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 4, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.4, "speedMps": 0.84 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.55, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 }
+  ]
+}

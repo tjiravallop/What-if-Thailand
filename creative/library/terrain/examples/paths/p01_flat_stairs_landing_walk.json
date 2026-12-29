@@ -1,0 +1,18 @@
+{
+  "id": "P01_FLAT_STAIRS_LANDING_WALK",
+  "label": "Flat -> Stairs Down -> Landing -> Asphalt Walk",
+  "pair": "W05/T05",
+  "actor": "G03",
+  "heightM": 1.68,
+  "fps": 24,
+  "start": [-2.0, 0.0, 0.0],
+  "startYawDeg": 90,
+  "leadFoot": "R",
+  "holdFrames": 10,
+  "segments": [
+    { "type": "flat", "surface": "landing_tile", "lengthM": 1.0, "widthM": 1.4, "gait": "walk", "speedMps": 1.05 },
+    { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 4, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.4, "speedMps": 0.85 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.75, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.95 },
+    { "type": "flat", "surface": "street_asphalt", "lengthM": 1.05, "widthM": 1.4, "gait": "walk", "speedMps": 1.05 }
+  ]
+}

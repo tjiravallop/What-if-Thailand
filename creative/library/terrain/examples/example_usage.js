@@ -1,4 +1,4 @@
-// Example usage of WIT Terrain Motion Phase 1 (WitTerrain)
+// Example usage of WIT Terrain Motion Phase 1 (WitTerrain) & Phase 2 (WitTerrainPath)
 // Load read-only dependencies first:
 //   1. three.min.js
 //   2. creative/pose_rig/output/f3-{rig,wardrobe,scenes}.js
@@ -6,8 +6,8 @@
 //   4. 316b90b:creative/library/motion/adapter.js  (WitMotion)
 //   5. 316b90b:creative/library/motion/contacts.cjs (WitMotionContacts)
 //   6. creative/library/terrain/terrain_adapter.js  (WitTerrain)
-//
-// Then call initTerrainStage() or WitTerrain.compileTerrainTrack() + WitTerrain.poseFrame():
+//   7. creative/library/terrain/terrain_path.js     (WitTerrainPath — Phase 2)
+//   8. creative/library/terrain/terrain_path_stage.js (initTerrainPathStage — Phase 2)
 
 export const EXAMPLE_PRESETS = {
   flat: {
@@ -89,8 +89,26 @@ export const EXAMPLE_PRESETS = {
   },
 }
 
-// Browser snippet:
+// Phase 2 Universal Multi-Segment Path Examples (also stored as standalone JSON in examples/paths/)
+export const EXAMPLE_PATH_FILES = [
+  'examples/paths/p01_flat_stairs_landing_walk.json',
+  'examples/paths/p02_stairs_up_turn90_up.json',
+  'examples/paths/p03_stairs_down_uturn180_down.json',
+  'examples/paths/p04_run_decel_stairs_down.json',
+  'examples/paths/p05_ramp_step_stop.json',
+]
+
+// Phase 1 snippet:
 // const track = WitTerrain.compileTerrainTrack(EXAMPLE_PRESETS.stairsDown)
 // const {p, telemetry} = WitTerrain.poseFrame(track, 24, [0.5, 1.2, 3.8])
 // const audioPayload = WitTerrain.extractTerrainEvents(track, {actor: 'GUARD'})
+//
+// Phase 2 snippet (load any JSON from examples/paths/*.json or compose segments dynamically):
+// const cfg = JSON.parse(pathJsonText)
+// const pathTrack = WitTerrainPath.compilePathTrack(cfg)
+// const {p, telemetry} = WitTerrainPath.posePathFrame(pathTrack, 42, [0.5, 1.4, 3.8])
+// const audioPayload = WitTerrainPath.extractPathEvents(pathTrack, {actor: cfg.actor})
 // // Pass audioPayload.events + audioPayload.hold_windows straight into 13e8666:motion_audio_selector.py
+//
+// One-command CLI:
+//   bash creative/library/terrain/run_terrain.sh --phase 2 --workers 2

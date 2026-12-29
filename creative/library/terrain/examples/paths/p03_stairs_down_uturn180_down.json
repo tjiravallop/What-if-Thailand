@@ -1,0 +1,19 @@
+{
+  "id": "P03_STAIRS_DOWN_UTURN180_DOWN",
+  "label": "Stairs Down -> 180° Switchback U-Turn -> Stairs Down",
+  "pair": "W05/T05",
+  "actor": "G03",
+  "heightM": 1.68,
+  "fps": 24,
+  "start": [-1.15, 0.96, -0.55],
+  "startYawDeg": 90,
+  "leadFoot": "R",
+  "holdFrames": 10,
+  "segments": [
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.50, "widthM": 1.0, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 },
+    { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.0, "speedMps": 0.84 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 1.25, "widthM": 1.0, "turnDeg": 180, "laneOffsetM": -1.20, "gait": "walk" },
+    { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.0, "speedMps": 0.84 },
+    { "type": "landing", "surface": "landing_tile", "lengthM": 0.55, "widthM": 1.0, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 }
+  ]
+}

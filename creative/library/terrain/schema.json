@@ -147,5 +147,137 @@
       "stepFrames": 12,
       "holdFrames": 8
     }
+  },
+  "pathSchema": {
+    "$id": "wit-terrain-path-schema-v2",
+    "title": "WIT Universal Continuous Terrain Path Schema (Phase 2)",
+    "description": "Parametric multi-segment route schema (24 fps, metres, +Y up). Spiral/curved stairs and full-speed stair running are explicitly disabled.",
+    "type": "object",
+    "required": ["id", "pair", "heightM", "fps", "start", "startYawDeg", "segments"],
+    "properties": {
+      "id": { "type": "string" },
+      "label": { "type": "string" },
+      "pair": { "type": "string" },
+      "actor": { "type": "string", "default": "HERO" },
+      "heightM": { "type": "number", "exclusiveMinimum": 0.4, "maximum": 2.5 },
+      "fps": { "type": "integer", "const": 24 },
+      "start": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+      "startYawDeg": { "type": "number" },
+      "endTarget": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+      "endToleranceM": { "type": "number", "exclusiveMinimum": 0, "default": 0.35 },
+      "leadFoot": { "type": "string", "enum": ["R", "L"], "default": "R" },
+      "defaultSpeedMps": { "type": "number", "exclusiveMinimum": 0.2, "maximum": 4.0, "default": 1.0 },
+      "defaultStrideM": { "type": "number", "exclusiveMinimum": 0.15, "maximum": 1.0 },
+      "holdFrames": { "type": "integer", "minimum": 6, "maximum": 120, "default": 10 },
+      "segments": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["type", "surface"],
+          "properties": {
+            "type": { "type": "string", "enum": ["flat", "stairs", "ramp", "landing", "step_gap"] },
+            "surface": { "type": "string", "enum": ["landing_tile", "concrete_stairs", "street_asphalt", "train_floor", "wet_tile"] },
+            "preSurface": { "type": "string", "enum": ["landing_tile", "concrete_stairs", "street_asphalt", "train_floor", "wet_tile"] },
+            "lengthM": { "type": "number", "exclusiveMinimum": 0 },
+            "widthM": { "type": "number", "exclusiveMinimum": 0.6, "maximum": 4.0, "default": 1.4 },
+            "speedMps": { "type": "number", "exclusiveMinimum": 0.2, "maximum": 4.0 },
+            "strideLengthM": { "type": "number", "exclusiveMinimum": 0.15, "maximum": 1.0 },
+            "stepFrames": { "type": "integer", "minimum": 6, "maximum": 36 },
+            "holdFrames": { "type": "integer", "minimum": 6, "maximum": 120 },
+            "gait": { "type": "string", "enum": ["walk", "run", "decel", "brake_stop"] },
+            "direction": { "type": "string", "enum": ["up", "down"] },
+            "stepCount": { "type": "integer", "minimum": 1, "maximum": 64 },
+            "stepHeightM": { "type": "number", "minimum": -0.35, "maximum": 0.35 },
+            "stepDepthM": { "type": "number", "minimum": 0.12, "maximum": 1.2 },
+            "slopeDeg": { "type": "number", "minimum": -35, "maximum": 35 },
+            "turnDeg": { "type": "integer", "enum": [0, 90, -90, 180, -180] },
+            "laneOffsetM": { "type": "number", "description": "Signed lateral shift along entry left vector for 180° switchback (|offset| >= 0.45m)" },
+            "gapM": { "type": "number", "minimum": 0, "maximum": 0.35 },
+            "postLengthM": { "type": "number", "minimum": 0.4 },
+            "stopAtEnd": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  },
+  "pathPresets": {
+    "P01_FLAT_STAIRS_LANDING_WALK": {
+      "id": "P01_FLAT_STAIRS_LANDING_WALK",
+      "label": "Flat -> Stairs Down -> Landing -> Asphalt Walk",
+      "fps": 24,
+      "start": [-2.0, 0.0, 0.0],
+      "startYawDeg": 90,
+      "leadFoot": "R",
+      "holdFrames": 10,
+      "segments": [
+        { "type": "flat", "surface": "landing_tile", "lengthM": 1.0, "widthM": 1.4, "gait": "walk", "speedMps": 1.05 },
+        { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 4, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.4, "speedMps": 0.85 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.75, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.95 },
+        { "type": "flat", "surface": "street_asphalt", "lengthM": 1.05, "widthM": 1.4, "gait": "walk", "speedMps": 1.05 }
+      ]
+    },
+    "P02_STAIRS_UP_TURN90_UP": {
+      "id": "P02_STAIRS_UP_TURN90_UP",
+      "label": "Stairs Up -> 90° L-Turn -> Stairs Up",
+      "fps": 24,
+      "start": [-1.4, -0.96, -0.65],
+      "startYawDeg": 90,
+      "leadFoot": "L",
+      "holdFrames": 10,
+      "segments": [
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.50, "widthM": 1.2, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 },
+        { "type": "stairs", "surface": "concrete_stairs", "direction": "up", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.2, "speedMps": 0.82 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 1.20, "widthM": 1.2, "turnDeg": -90, "gait": "walk" },
+        { "type": "stairs", "surface": "concrete_stairs", "direction": "up", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.2, "speedMps": 0.82 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.55, "widthM": 1.2, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 }
+      ]
+    },
+    "P03_STAIRS_DOWN_UTURN180_DOWN": {
+      "id": "P03_STAIRS_DOWN_UTURN180_DOWN",
+      "label": "Stairs Down -> 180° Switchback U-Turn -> Stairs Down",
+      "fps": 24,
+      "start": [-1.15, 0.96, -0.55],
+      "startYawDeg": 90,
+      "leadFoot": "R",
+      "holdFrames": 10,
+      "segments": [
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.50, "widthM": 1.0, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 },
+        { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.0, "speedMps": 0.84 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 1.25, "widthM": 1.0, "turnDeg": 180, "laneOffsetM": -1.20, "gait": "walk" },
+        { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 3, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.0, "speedMps": 0.84 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.55, "widthM": 1.0, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 }
+      ]
+    },
+    "P04_RUN_DECEL_STAIRS_DOWN": {
+      "id": "P04_RUN_DECEL_STAIRS_DOWN",
+      "label": "Flat Run -> Brake Decel -> Controlled Stairs Down",
+      "fps": 24,
+      "start": [-2.2, 0.64, 0.0],
+      "startYawDeg": 90,
+      "leadFoot": "R",
+      "holdFrames": 10,
+      "segments": [
+        { "type": "flat", "surface": "street_asphalt", "lengthM": 1.85, "widthM": 1.4, "gait": "run", "speedMps": 2.45 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.85, "widthM": 1.4, "turnDeg": 0, "gait": "decel", "speedMps": 1.05 },
+        { "type": "stairs", "surface": "concrete_stairs", "direction": "down", "stepCount": 4, "stepHeightM": 0.16, "stepDepthM": 0.28, "widthM": 1.4, "speedMps": 0.84 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.55, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.90 }
+      ]
+    },
+    "P05_RAMP_STEP_STOP": {
+      "id": "P05_RAMP_STEP_STOP",
+      "label": "Ramp Up -> Gap/Elevation Step -> Brake Stop",
+      "fps": 24,
+      "start": [-1.8, -0.25, 0.0],
+      "startYawDeg": 90,
+      "leadFoot": "R",
+      "holdFrames": 16,
+      "segments": [
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.45, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.95 },
+        { "type": "ramp", "surface": "street_asphalt", "lengthM": 1.45, "slopeDeg": 9.5, "widthM": 1.4, "speedMps": 1.0 },
+        { "type": "landing", "surface": "landing_tile", "lengthM": 0.48, "widthM": 1.4, "turnDeg": 0, "gait": "walk", "speedMps": 0.92 },
+        { "type": "step_gap", "preSurface": "landing_tile", "surface": "train_floor", "gapM": 0.12, "stepHeightM": 0.16, "postLengthM": 0.78, "widthM": 1.4, "stopAtEnd": true, "holdFrames": 16 }
+      ]
+    }
   }
 }
