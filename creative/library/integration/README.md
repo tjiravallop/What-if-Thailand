@@ -1,56 +1,66 @@
-# Library Integration Pilot 01 (5-Library End-to-End Workflow)
+# Library Integration Pilot 01 — Hardening (5-Library Workflow)
 
-ทดสอบเชื่อมคลังกลางทั้ง **5 คลัง** แบบ Read-only ข้ามสาขา เข้าเป็น Workflow เดียวบนสาขา `wit/library/integration-pilot` (ฐาน `wit/p3/unified-integration @ 3445461`) ภายในโฟลเดอร์ `creative/library/integration/` เท่านั้น
+Workflow เดียวสำหรับเชื่อมคลังกลางทั้ง **5 คลัง** แบบ Read-only ข้ามสาขาบน `wit/library/integration-pilot` (ฐาน `3445461`, ต่อยอดจาก Prototype Baseline `3be0a46`) เขียนเฉพาะใน `creative/library/integration/` ไม่แก้ Engine กลาง คลังทีมอื่น `EP001` หรือ Production
 
-- **สถานะสิทธิ์:** `internalOnly: true` · `commercialLicenseApproved: false` *(ใช้ทดสอบภายในเท่านั้น)*
-- **คลิปผลลัพธ์:** `540×960` · `24 fps` · `216 เฟรม` (`9.00 วินาที`, ความเร็ว `1×`) · `H.264 + AAC 48 kHz stereo` (`1,440,005 bytes`)
-- **MP4 SHA-256:** `5220233fa78001dd41fa38d975f88bfab7bf60c15d9d45cfe69b0ae5603aad3b`
+- **คู่มือสำหรับ AI รับช่วงงาน:** [SKILL.md](SKILL.md)
+- **สถานะ `INT-GAP-01..06` & ข้อจำกัดที่เหลือ:** [issues_and_gaps.md](issues_and_gaps.md)
+- **ตาราง Event → Frame → Sound ID:** [events_table.md](events_table.md)
+- **สถานะสิทธิ์:** `internalOnly: true` · `commercialLicenseApproved: false` *(ใช้ภายในเท่านั้น)*
+- **คลิปผลลัพธ์:** `540×960` · `24 fps` · `216 เฟรม` (`9.00 วินาที`, `1×`) · `H.264 + AAC 48 kHz stereo` (`1,453,315 bytes`)
+- **MP4 SHA-256:** `f06b3d974a0eb0b1e8aaf64287f51dcd0c34183c896b597253655975b5dbf62d`
 
-## ลิงก์ผลลัพธ์บน Google Drive โครงการ
-- **โฟลเดอร์หลัก:** https://drive.google.com/drive/folders/1Lsijrk5EWvSg7KNvpKjgFInno9wjliXK
-- **MP4 พร้อมเสียง (`pilot01_5lib_integration_540x960_24fps.mp4`):** https://drive.google.com/file/d/10OfGQGpqYtfAgnKV0EGsEokZjcX5oRwo/view
-- **Contact Sheet (`pilot01_contact_sheet.jpg`):** https://drive.google.com/file/d/19FuIEacGl8VJMUWG6tlDFh1y0OLz_TrG/view
+## ลิงก์ Google Drive โครงการ (`Library_Integration_Pilot01_Hardening`)
+- **โฟลเดอร์หลัก:** https://drive.google.com/drive/folders/1itZ9eQcubEhtm2-HH0Z8P_kHQP3DwO3-
+- **MP4 พร้อมเสียง (`pilot01_hardening_540x960_24fps.mp4`):** https://drive.google.com/file/d/1Rf8-ZTi_Rfzv61wsSP2IkxaG4BcG8JY8/view
+- **Contact Sheet (`pilot01_hardening_contact_sheet.jpg`):** https://drive.google.com/file/d/1tPszj9jFeC7vbPQgYTidz7d7HYbfSlFB/view
+- **F024–029 Blend Strip (`pilot01_hardening_F024_029_strip.jpg`):** https://drive.google.com/file/d/1uVPId272elGS8pjt5XnTFZNWp4Es0Gbb/view
 
 ## คลังทั้ง 5 ที่ปักหมุด Read-only
-| คลัง | Branch | Full SHA | Short | ID / รายการที่เลือกใช้ |
+| คลัง | Branch | Full SHA | Short | สิ่งที่ใช้จริงใน Hardening |
 | :--- | :--- | :--- | :---: | :--- |
 | **Direction** | `wit/library/direction` | `fa1de89acbe4a2a8ad15c27e619c36adab7149ab` | `fa1de89` | `DIR-CT-01`, `DIR-CH-01`, `DIR-RX-03`, `DIR-ST-02` |
-| **Assets** | `wit/library/assets` | `66df1a7da81434f1306d2f1f9582a10977f53cbf` | `66df1a7` | `actor:W05/T05` (`G03`, `1.68 m`, `READY`, rights `VERIFY_BEFORE_RELEASE`, Cast Guard `BLOCK` → `CAST-01`) |
-| **Motion** | `wit/library/motion` | `d376b10dccf45b0edc671861ebf78a5d89a2bf54` | `d376b10` | `idleBreath → f3.walk → f3.run → f3.brake → f3.turn → idleBreath` + F3 Blend + `hemW05` + support-foot root lock |
-| **Camera** | `wit/library/camera` | `5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892` | `5390d9b` | ฉาก `WIT CAMERA BAY 01` + Preset `CAM-MV-03`, `CAM-AC-01`, `CAM-MV-01`, `CAM-FR-02` |
-| **Audio** | `wit/library/audio` | `81afe9119dceb3136aed9338c3557875d2d643fd` | `81afe91` | `motion_audio_selector.py` (`landing_tile`), `FT_LANDING_TILE_RUBBER`, `FT_HEEL_PLANT_BRAKE`, `FL_CLOTH_MOVEMENT_RUSTLE`, `SYS_MIX_LOUDNORM_14` |
+| **Assets** | `wit/library/assets` | `6d97fc602bf71b1cbd5a38e6f7258efb4c355646` | `6d97fc6` | `actor:W05/T05` (`G03`, `1.68 m`, `READY`, rights `VERIFY_BEFORE_RELEASE`, Cast Guard `BLOCK` / `sameEp=False` / `crossEp=True`) |
+| **Motion** | `wit/library/motion` | `316b90b00ec01e9dbb9eaceac71a864244aad9fa` | `316b90b` | `WitMotion.compile()`, `WitMotion.projectMaster()`, `track.draw()` (`W05 hem`), `WitMotionContacts.collect()` (direct `turn_pivot`) |
+| **Camera** | `wit/library/camera` | `5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892` | `5390d9b` | ฉาก `WIT CAMERA BAY 01` + `CAM-MV-03`, `CAM-AC-01`, `CAM-MV-01`, `CAM-FR-02` |
+| **Audio** | `wit/library/audio` | `13e86663e76974576f0bd546aa5738298aafcb01` | `13e8666` | `motion_audio_selector.py` (`landing_tile` dry), `FT_LANDING_TILE_RUBBER`, `FT_HEEL_PLANT_BRAKE`, `FL_CLOTH_MOVEMENT_RUSTLE`, 4 stems + master `-14 LUFS` |
 
-## ผลตรวจรอยต่อใหม่ (QA Summary)
-| รายการตรวจ | ผลจริง | สถานะ |
-| :--- | :--- | :---: |
-| Seek Determinism (`F050`, `F155`) | `15d6656e6ec1`, `0b29152fb55d` (ตรงเมื่อกระโดดย้อน) | ผ่าน |
-| การเคลื่อนที่ & Planted-Foot Slip | ระยะ `6.768 m` (`x ∈ [-3.384, 3.384]`), `maxPlantedSlipMm = 0.0000 mm` (raw ก่อน lock `22.9409 mm`) | ผ่าน |
-| กล้องทะลุฉาก (`clippedFrames`) | `0` เฟรม (`minObstacleClearanceM = 0.860 m`) | ผ่าน |
-| ตัวละครหลุดเฟรม (`actorOutOfFrame`) | `0` เฟรม | ผ่าน |
-| Audio Sync & Hold Windows | รับจริง `10` / ตัดทิ้ง `0`, `maxDrift = 0.17 ms` (`0.004f` ≤ `1f`), `holdViolations = 0`, `syntheticGuardProbePass = true` | ผ่าน |
-| ภาพรอยต่อ (`seam_F024/076/110/162/178`) | ไม่พบตัวละครคว่ำจมพื้นหรือภาพกระโดดผิดปกติ (แก้ `cycleTravel` `NaN` ฝั่ง stage แล้ว — ดู `INT-GAP-01`) | ผ่าน |
+## Dependencies และเวอร์ชันที่ทดสอบแล้ว ([requirements.txt](requirements.txt))
+| รายการ | ขั้นต่ำ | เวอร์ชันที่ทดสอบผ่าน |
+| :--- | :--- | :--- |
+| `Python` | `>= 3.10` | `3.12.16` |
+| `playwright` | `1.62.0` (pinned) | `1.62.0` |
+| `numpy` | `2.3.5` (pinned) | `2.3.5` |
+| `scipy` | `1.17.0` (pinned) | `1.17.0` |
+| `Pillow` | `13.0.0` (pinned) | `13.0.0` |
+| `Node.js` | `>= 18` | `v22.23.5` |
+| `ffmpeg` / `ffprobe` | `>= 5.0` | `6.1.1-3ubuntu5` |
+| `git` | `>= 2.34` | `2.56.1` |
+| Browser | Chromium / Chrome | `/usr/bin/google-chrome` และ `/opt/ms-playwright/chromium-1234` |
 
-## ไฟล์ในโฟลเดอร์นี้
-- `pilot_stage.js` — ฉาก WebGL2 Three.js เชื่อม `WIT CAMERA BAY 01`, `OneSceneCamera`, `F3Rig.sequence`, `hemW05`, root lock และตัวสกัด event จริง
-- `run_pilot.py` — ตัวรันอัตโนมัติ: แตกไฟล์ 5 คลังแบบ read-only ด้วย `git archive` ลง `output/.readonly_libs/`, ตรวจ Asset/Cast Guard/IDs, เรนเดอร์ขนาน, เรียก `motion_audio_selector.py`, สังเคราะห์ 3 stems + master `-14 LUFS`, ตรวจ onset drift, mux MP4 และออกรายงาน
-- `manifest.json` — Full SHAs, IDs ทั้ง 5 คลัง, ผล Cast Collision Guard, QA metrics, acoustic sync และลิงก์ Drive
-- `events_table.md` — ตาราง `Event → Frame → Sound ID` พร้อม `hold_windows` และโน้ต `F162` ที่ไม่เดาเสียง
-- `issues_and_gaps.md` — รายการปัญหา/ช่องว่าง 6 ข้อ (`INT-GAP-01` .. `INT-GAP-06`) ระบุทีมเจ้าของ
-
-## วิธีเรียกใช้งานซ้ำ
-> ต้องมี built F3 rigs (`f3-rig.js`, `f3-wardrobe.js`, `f3-scenes.js`) จาก `creative/pose_rig/output/` (Pilot 01 อ่านแบบ read-only จาก worktree `wit-p3g-camera`) และ Python env ที่มี `numpy`, `scipy`, `PIL`, `playwright` (เช่น `wit-p2-ci/.venv/bin/python`) พร้อม `node` และ `ffmpeg`
+## คำสั่งเดียวสำหรับเรียกใช้งาน (Zero Hardcoded Paths)
+`run_pilot.sh` จะเลือก Python (`WIT_PYTHON` → `VIRTUAL_ENV` → `output/.venv` → `python3`) และสร้าง `output/.venv` จาก `requirements.txt` อัตโนมัติหากยังไม่มี ส่วน `run_pilot.py` จะรัน **Preflight** และ auto-build F3 runtime (`creative/pose_rig/output/f3-{rig,wardrobe,scenes}.js`, gitignored) ผ่าน `node creative/pose_rig/build.mjs` ก่อนเรนเดอร์
 
 ```bash
-# ตรวจสอบ syntax JS
-node --check creative/library/integration/pilot_stage.js
+# รัน Pilot 01 ครบวงจร (Preflight -> F3 auto-build -> 5-lib checks -> render 216f -> 4 stems -> mux MP4)
+bash creative/library/integration/run_pilot.sh --workers 2
 
-# รัน Pipeline ครบวงจร (แตก 5 คลัง read-only -> QA -> render 216f -> audio -> mux MP4)
-/home/antigravity/tjiravallop/wit-p2-ci/.venv/bin/python creative/library/integration/run_pilot.py --workers 2
+# ตรวจ Environment / Preflight อย่างเดียว (เร็วสุด)
+bash creative/library/integration/run_pilot.sh --preflight-only
 
-# ตรวจ stream MP4
-ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels,duration \
-  -show_entries format=duration,size,nb_streams -of json \
-  creative/library/integration/output/pilot01_5lib_integration_540x960_24fps.mp4
+# ตรวจ Contract 5 คลัง + Seek + Audio Sync โดยไม่เรนเดอร์ทั้ง 216 เฟรม
+bash creative/library/integration/run_pilot.sh --skip-render
+
+# Smoke test เฉพาะเฟรมรอยต่อ
+bash creative/library/integration/run_pilot.sh --smoke-frames 0,24,25,26,27,28,29,76,110,162,178,215
 ```
 
-*ไฟล์เรนเดอร์และ `.readonly_libs/` ถูก ignore ไว้ใน `.gitignore` เพื่อไม่ให้ repo บวม*
+ตัวแปรเสริม: `WIT_PYTHON`, `WIT_PIP_ARGS` (เช่น `--no-index --find-links=/path/to/wheels`), `WIT_F3_DIR`, `CHROME`
+
+## ผลตรวจรอยต่อ & การทดสอบจาก Environment สะอาด
+- **Full Hardening Run (216f, `google-chrome`):** `140.6s` · `f3=auto_built_via_build_mjs (2.33s)` · `f24To29NaN=0` · `rejectsNaN=True` · `locked=196` · `maxSlip=0.000000 mm` · `clipped=0 (minClear=0.860 m)` · `outOfFrame=0` · `audio=11 accepted, 0 rejected` · `pivotF162=FT_LANDING_TILE_RUBBER (dry, w=0.481, -6.36 dB)` · `maxDrift=0.44 ms (0.011f)` · `holdViolations=0` · `seek=(ec8f4879e990, f85f2e93e672)`
+- **Clean Isolated Environment (`git clone --shared` + `env -i`, ไม่มี `pose_rig/output` และไม่มี `output/.venv`):**
+  1. `--preflight-only`: bootstrap `.venv` ใหม่จาก `requirements.txt` + auto-build F3 (`3.94s`) → **`PREFLIGHT_OK`** (เวลารวม `32s`)
+  2. `--smoke-frames 0,24,25,26,27,28,29,76,110,162,178,215`: **`SMOKE_OK` (`122.7s`)** · `f24To29NaN=0` · `maxSlip=0.000000 mm` · `clipped=0` · `outOfFrame=0` · `pivotF162=FT_LANDING_TILE_RUBBER` · `maxDrift=0.44 ms` · `holdViolations=0`
+  3. **Browser Parity Check:**
+     - `google-chrome` (ตัวเดียวกับรันหลัก): `F050 = ec8f4879e990` (**`diff_px=0, max_diff=0`**) · `F155 = f85f2e93e672` (ตรงกันทุกไบต์)
+     - `chromium-1234` (เมื่อ `env -i` ตัด `CHROME_EXECUTABLE`): `F050 = 1136414b4410` (`max_diff=1/255`, `5/518,400 px`, `mean_diff=0.000003`) · `F155 = f85f2e93e672` (ตรงกัน 100%)

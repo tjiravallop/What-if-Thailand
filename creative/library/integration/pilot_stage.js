@@ -1,10 +1,10 @@
-// Library Integration Pilot 01 — Deterministic WebGL2 Stage (9:16, 24fps, 9.00s / 216f).
-// Reuses read-only:
+// Library Integration Pilot 01 (Hardened) — Deterministic WebGL2 Stage (9:16, 24fps, 9.00s / 216f).
+// Reuses read-only (zero duplication of Engine, skirt hook, track compiler, or contact extractor):
 //   - Three.js & OneSceneCamera (camera_rig.js @ 3445461)
 //   - Camera Phase 2 bay geometry (WIT CAMERA BAY 01 @ 5390d9b)
-//   - Built F3/P9 rig (W05/T05 from Asset Library @ 66df1a7)
-//   - F3Rig.sequence F3 Blend + hem() skirt & support-foot lock pattern from Motion @ d376b10
-// Zero edits to shared Engine, EP001, or library branches.
+//   - Built F3/P9 rig (W05/T05 from Asset Library @ 6d97fc6)
+//   - WitMotion (adapter.js @ 316b90b): compile(), projectMaster(), joints(), draw() (with native W05 hem skirt)
+//   - WitMotionContacts (contacts.cjs @ 316b90b): collect() emitting foot_contact, brake_stop, turn_pivot
 (function (root) {
   'use strict'
   const FPS = 24
@@ -15,39 +15,15 @@
   const smooth = (t) => { const u = clamp(t); return u * u * (3 - 2 * u) }
   const wrapDeg = (d) => (((d + 180) % 360) + 360) % 360 - 180
 
-  // W05 pleated skirt hook reused verbatim from Motion Library d376b10:creative/library/motion/adapter.js
-  function hemW05(g, p) {
-    const [x, y] = p.hip
-    const legs = p.legs.map((l) => [l.knee[0] - x, l.knee[1] - y])
-    const angle = Math.atan2(-legs[0][0] - legs[1][0], Math.max(10, legs[0][1] + legs[1][1]))
-    const projected = legs.map(([dx, dy]) => 0.62 * (dx * Math.cos(angle) + dy * Math.sin(angle)))
-    const left = Math.min(-21, ...projected.map((v) => v - 12))
-    const right = Math.max(21, ...projected.map((v) => v + 12))
-    g.translate(x, y)
-    g.rotate(angle)
-    g.beginPath()
-    g.moveTo(-18, -8); g.lineTo(18, -8); g.lineTo(right, 39)
-    g.quadraticCurveTo(0, 44, left, 39); g.closePath()
-    g.fillStyle = F3Wardrobe.outfits.find((o) => o.id === 'W05').pants
-    g.fill(); g.strokeStyle = '#151421'; g.lineWidth = 1.4; g.stroke(); g.clip()
-    for (let i = 1; i < 7; i++) {
-      const b = lerp(left, right, i / 7)
-      g.fillStyle = '#201d3138'
-      g.beginPath(); g.moveTo((i - 3.5) * 5, 0); g.lineTo(b, 42); g.lineTo(b - 5, 42); g.fill()
-    }
-  }
-
-  function bleedAlpha(img, W) {
-    const d = img.data
-    for (let i = 3; i < d.length; i += 4) {
-      if (d[i] < 32) continue
-      for (const j of [i - 4, i + 4, i - 4 * W, i + 4 * W]) {
-        if (j >= 3 && j < d.length && d[j] === 0) {
-          d[j - 3] = d[i - 3]; d[j - 2] = d[i - 2]; d[j - 1] = d[i - 1]
-        }
-      }
-    }
-  }
+  // Exact 6-segment 216-frame fixture matching wit/library/motion @ 316b90b:pilot-fixture.cjs
+  const PILOT_CLIPS = [
+    {id: 'f3.idleBreath', frames: 24},
+    {id: 'f3.walk',       frames: 46, cycles: 2, blend: 6},
+    {id: 'f3.run',        frames: 26, cycles: 2, blend: 8},
+    {id: 'f3.brake',      frames: 24, blend: 8},
+    {id: 'f3.turn',       frames: 28, blend: 8},
+    {id: 'f3.idleBreath', frames: 32, blend: 6},
+  ]
 
   function motionMetaAt(f) {
     if (f < 24)  return {segment: 'idle_open', motionId: 'f3.idleBreath', camId: 'CAM-MV-03', dirId: 'DIR-CT-01'}
@@ -58,107 +34,25 @@
     return            {segment: 'idle_hold', motionId: 'f3.idleBreath', camId: 'CAM-FR-02', dirId: 'DIR-ST-02'}
   }
 
-  // Compile 216-frame W05/T05 sequence using F3Rig.sequence F3 Blend + support-foot root lock
-  function compilePilotTrack(rig, heightM = 1.68) {
-    const idle = rig.sample('idleBreath', 0)
-    const unitM = heightM / (Math.abs(idle.ear.y) + 68)
-    const laneZ = 1.35 // Clear of z=+0.8 columns (+0.55m forward) and z=+5.6 behind-cam wall
-
-    const cues = [
-      {time: 0,       motion: 'idleBreath', cycles: 1},
-      {time: 24 / 24, motion: 'walk',       cycles: 2, blend: 6 / 24},
-      {time: 76 / 24, motion: 'run',        cycles: 2, blend: 8 / 24},
-      {time: 110 / 24, motion: 'brake',     cycles: 1, blend: 8 / 24},
-      {time: 142 / 24, motion: 'turn',      cycles: 1, blend: 8 / 24},
-      {time: 178 / 24, motion: 'idleBreath', cycles: 1, blend: 6 / 24},
-    ]
-    const seq = F3Rig.sequence({duration: TOTAL_FRAMES / FPS, timeline: cues}, rig.options)
-    const rawSamples = Array.from({length: TOTAL_FRAMES}, (_, f) => seq.sample(f / FPS))
-
-    // Zero-slip planted-foot root compensation during walk/run (same rule as d376b10:adapter.js);
-    // hold constant rootShift across brake/turn/idleBreath to preserve F3Rig.sequence's 0.000mm turn pivot lock.
-    let rootShift = 0
-    let lastMarkers = null
-    const path = []
-    for (let f = 0; f < TOTAL_FRAMES; f++) {
-      const s = rawSamples[f]
-      const fscale = s.sign * (s.m.face ?? 1)
-      const markers = s.m.leg.flatMap((l) => [
-        [l.heel.x, l.heel.y],
-        [l.toe.x, l.toe.y],
-      ])
-      const prev = path[f - 1]
-      let support = -1
-      let slipMm = 0
-      let rawSlipMm = 0
-      if (lastMarkers && prev) {
-        const effMotion = s.motion
-        let best = Infinity
-        const rawDx = s.root - rawSamples[f - 1].root
-        if (effMotion === 'walk' || effMotion === 'run') {
-          for (let k = 0; k < 4; k++) {
-            const depth = Math.max(Math.abs(markers[k][1]), Math.abs(lastMarkers[k][1]))
-            if (depth > 1.5) continue
-            const score = depth + Math.abs(fscale * lastMarkers[k][0] - fscale * markers[k][0] - rawDx) * 0.04
-            if (score < best) { best = score; support = k }
-          }
-          if (support >= 0) {
-            const prevWorldMaster = (prev.rootLocked) + prev.fscale * lastMarkers[support][0]
-            const targetRoot = prevWorldMaster - fscale * markers[support][0]
-            rawSlipMm = Math.abs((s.root + rootShift + fscale * markers[support][0]) - prevWorldMaster) * unitM * 1000
-            rootShift = targetRoot - s.root
-            slipMm = Math.abs((s.root + rootShift + fscale * markers[support][0]) - prevWorldMaster) * unitM * 1000
-          }
-        } else if (effMotion === 'brake' || effMotion === 'turn' || effMotion === 'idleBreath') {
-          for (let k = 0; k < 4; k++) {
-            const depth = Math.max(Math.abs(markers[k][1]), Math.abs(lastMarkers[k][1]))
-            if (depth > 1.0) continue
-            const score = depth
-            if (score < best) { best = score; support = k }
-          }
-          if (support >= 0 && effMotion === 'idleBreath') {
-            const prevWorldMaster = (prev.rootLocked) + prev.fscale * lastMarkers[support][0]
-            slipMm = Math.abs((s.root + rootShift + fscale * markers[support][0]) - prevWorldMaster) * unitM * 1000
-          }
-        }
-      }
-      const rootLocked = s.root + rootShift
-      const hipMaster = rootLocked + fscale * s.m.hip.x
-      path.push({
-        f,
-        motion: s.motion,
-        sign: s.sign,
-        face: s.m.face ?? 1,
-        fscale,
-        rootRaw: s.root,
-        rootLocked,
-        hipMaster,
-        support,
-        slipMm: +slipMm.toFixed(4),
-        rawSlipMm: +rawSlipMm.toFixed(4),
-        markers,
-      })
-      lastMarkers = markers
-    }
-
-    // Center the full horizontal travel span symmetrically inside WIT CAMERA BAY 01 (9m wide -> x in [-3.4, +3.4])
-    const hipMs = path.map((r) => r.hipMaster * unitM)
-    const minH = Math.min(...hipMs), maxH = Math.max(...hipMs)
-    const offsetX = -(minH + maxH) * 0.5
-    for (let f = 0; f < TOTAL_FRAMES; f++) {
-      const r = path[f]
-      r.hipX = r.hipMaster * unitM + offsetX
-      r.hipZ = laneZ
-      r.worldX = (masterX) => (r.rootLocked + r.fscale * masterX) * unitM + offsetX
-      r.actorYawDeg = Math.asin(clamp(r.fscale, -1, 1)) * 180 / Math.PI
-    }
-    return {unitM, laneZ, offsetX, spanM: +(maxH - minH).toFixed(3), minX: +(minH + offsetX).toFixed(3), maxX: +(maxH + offsetX).toFixed(3), rawSamples, path}
+  function assertAllFiniteJoints(WM, p, where) {
+    const pts = WM.joints(p)
+    const ok = pts.every((v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))
+    if (!ok) throw Error('Non-finite projected joint detected at ' + where)
+    return pts
   }
 
   root.initIntegrationPilotStage = async ({width = 540, height = 960, heightM = 1.68, pair = 'W05/T05'} = {}) => {
     const T = THREE
     const OC = root.OneSceneCamera
+    const WM = root.WitMotion
+    const WMC = root.WitMotionContacts
     if (!OC) throw Error('OneSceneCamera (camera_rig.js) must be loaded before pilot_stage.js')
+    if (!WM || !WM.projectMaster || !WM.compile || !WM.joints) {
+      throw Error('WitMotion (316b90b:adapter.js) with projectMaster/compile/joints must be loaded before pilot_stage.js')
+    }
+    if (!WMC || !WMC.collect) {
+      throw Error('WitMotionContacts (316b90b:contacts.cjs) with collect() must be loaded before pilot_stage.js')
+    }
 
     const canvas = document.createElement('canvas')
     const gl = canvas.getContext('webgl2', {antialias: true, preserveDrawingBuffer: true})
@@ -180,7 +74,42 @@
     await F3Wardrobe.ready
     const [outfitId, headId] = pair.split('/')
     const rig = F3Wardrobe.bind(outfitId, headId)
-    const track = compilePilotTrack(rig, heightM)
+    const laneZ = 1.35 // Clear of z=+0.8 columns (+0.55m forward) and z=+5.6 behind-cam wall
+
+    // Compile via WitMotion.compile() directly, then center the travel span symmetrically in WIT CAMERA BAY 01
+    const probe = WM.compile({pair, height: heightM, motionTrack: {start: 0, at: [0, 0, laneZ], yaw: 90, clips: PILOT_CLIPS}})
+    const dists = probe.path.map((r) => r.distance)
+    const minD = Math.min(...dists), maxD = Math.max(...dists)
+    const startX = -(minD + maxD) * 0.5
+    const track = WM.compile({pair, height: heightM, motionTrack: {start: 0, at: [startX, 0, laneZ], yaw: 90, clips: PILOT_CLIPS}})
+    if (track.end !== TOTAL_FRAMES) throw Error(`Expected ${TOTAL_FRAMES} frames from WitMotion.compile, got ${track.end}`)
+
+    // Derive frame-level hip trajectory and planted-foot slip directly from track.path / track.waypoints
+    let lockedFramesCount = 0
+    let maxLockedSlipMm = 0
+    const pathInfo = track.path.map((row, f) => {
+      const wp = track.waypoints[f]
+      let slipMm = 0
+      if (f > 0 && row.support >= 0) {
+        lockedFramesCount++
+        const cur = row.contacts[row.support]
+        const prev = track.path[f - 1].contacts[row.support]
+        slipMm = Math.hypot(cur[0] - prev[0], cur[1] - prev[1], cur[2] - prev[2]) * 1000
+        if (slipMm > maxLockedSlipMm) maxLockedSlipMm = slipMm
+      }
+      return {
+        f,
+        motion: track.samples[f].motion,
+        hipX: wp.at[0],
+        hipZ: wp.at[2],
+        actorYawDeg: wp.yaw,
+        support: row.support,
+        slipMm: +slipMm.toFixed(6),
+      }
+    })
+    const xs = pathInfo.map((r) => r.hipX)
+    const minX = Math.min(...xs), maxX = Math.max(...xs)
+    const spanM = +(maxX - minX).toFixed(3)
 
     // Reuse exact Camera Phase 2 bay geometry (WIT CAMERA BAY 01, 9m x 10m, 360 enclosure, 1m floor stripes)
     const obstacles = []
@@ -235,7 +164,7 @@
     signMesh.position.set(0, 2.25, -4.28)
     scene.add(signMesh)
 
-    // F3/P9 cutout standee binder (fixed floor origin -> zero airborne snap!)
+    // F3/P9 cutout standee binder matching WitMotion adapter.js canvas geometry (SIZE=768, FLOOR=620, DENSITY=1.6)
     const SIZE = 768, FLOOR = 620, DENSITY = 1.6
     const aCanvas = document.createElement('canvas')
     aCanvas.width = aCanvas.height = SIZE
@@ -259,7 +188,8 @@
     )
     aMesh.name = 'G03_W05_T05_pilot01'
     aMesh.renderOrder = 3
-    aMesh.scale.setScalar((SIZE * 2 * track.unitM) / DENSITY)
+    // CRITICAL: track.unit from 316b90b:adapter.js is already (2 * scale); do NOT multiply by 2 again!
+    aMesh.scale.setScalar((SIZE * track.unit) / DENSITY)
     scene.add(aMesh)
 
     const shadow = new T.Mesh(
@@ -272,19 +202,19 @@
     scene.add(shadow)
 
     // Precompute bodyStates for OneSceneCamera.objectLockTrack
-    const bodyStates = track.path.map((r, f) => {
+    const bodyStates = pathInfo.map((r, f) => {
       const a = Math.max(0, f - 1), b = Math.min(TOTAL_FRAMES - 1, f + 1)
-      const vx = (track.path[b].hipX - track.path[a].hipX) * FPS / Math.max(1, b - a)
+      const vx = (pathInfo[b].hipX - pathInfo[a].hipX) * FPS / Math.max(1, b - a)
       return {pos: [r.hipX, 1.0, r.hipZ], vel: [vx, 0, 0]}
     })
-    const finalPivotX = track.path[178].hipX
+    const finalPivotX = track.waypoints[178].at[0]
 
     function cameraPoseAt(f) {
-      const r = track.path[f]
+      const r = pathInfo[f]
       // CAM-MV-03: Lateral Parallel Track for opening idle + walk
       const mv03 = {
         eye: [r.hipX + 0.14, 1.18, 4.45],
-        tgt: [r.hipX + 0.18, 0.90, track.laneZ],
+        tgt: [r.hipX + 0.18, 0.90, laneZ],
         fov: 48.0,
         rollDeg: 0.0,
       }
@@ -302,7 +232,7 @@
       const endX = clamp(finalPivotX + 0.02, -3.5, 3.5)
       const endLock = {
         eye: [endX, 1.18, 4.65],
-        tgt: [finalPivotX, 0.88, track.laneZ],
+        tgt: [finalPivotX, 0.88, laneZ],
         fov: 44.0,
         rollDeg: 0.0,
       }
@@ -344,34 +274,60 @@
       return {clipped: minClear < 0.08, reason: minClear < 0.08 ? 'obstacle_clip' : 'ok', minClearanceM: +minClear.toFixed(3)}
     }
 
+    function verifyMotionHardening() {
+      let nanCount = 0
+      let matchesExplicitWalkTravel = true
+      const explicitWalkTravel = rig.sample('walk', 0).cycleTravel
+      for (let f = 24; f <= 29; f++) {
+        const s = track.samples[f]
+        const pDefault = WM.projectMaster(rig, s, 90)
+        const pts = WM.joints(pDefault)
+        if (!pts.every((v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) {
+          nanCount++
+        }
+        const pExplicit = WM.projectMaster(rig, {...s, m: {...s.m, cycleTravel: explicitWalkTravel}}, 90)
+        if (JSON.stringify(pts) !== JSON.stringify(WM.joints(pExplicit))) {
+          matchesExplicitWalkTravel = false
+        }
+      }
+      let rejectsNaN = false
+      let rejectsInf = false
+      try {
+        WM.projectMaster(rig, {...track.samples[24], m: {...track.samples[24].m, cycleTravel: NaN}}, 90)
+      } catch (e) {
+        rejectsNaN = /cycleTravel/i.test(String(e))
+      }
+      try {
+        WM.projectMaster(rig, {...track.samples[24], m: {...track.samples[24].m, cycleTravel: Infinity}}, 90)
+      } catch (e) {
+        rejectsInf = /cycleTravel/i.test(String(e))
+      }
+      return {
+        f24To29Finite: nanCount === 0,
+        f24To29NaNCount: nanCount,
+        matchesExplicitWalkTravel,
+        rejectsNaNCycleTravel: rejectsNaN && rejectsInf,
+        lockedFramesCount,
+        maxLockedSlipMm: +maxLockedSlipMm.toFixed(6),
+      }
+    }
+
     function renderFrame(f) {
       if (f < 0 || f >= TOTAL_FRAMES) throw Error('Frame out of range: ' + f)
-      const r = track.path[f]
-      const s = track.rawSamples[f]
+      const r = pathInfo[f]
+      const s = track.samples[f]
       const meta = motionMetaAt(f)
       const pose = cameraPoseAt(f)
 
-      // Exact camera-facing yaw relative to camera position
+      // Exact camera-facing yaw relative to camera position (matches adapter.js bind())
       const camBearing = Math.atan2(pose.eye[0] - r.hipX, pose.eye[2] - r.hipZ) / RAD
       const relYaw = wrapDeg(r.actorYawDeg - camBearing)
-      // Guard: F3Rig.sequence blends omit cycleTravel, causing NaN inside F3Motion.project when key==='walk'
-      const safeM = (s.motion === 'walk' && !Number.isFinite(s.m.cycleTravel))
-        ? {...s.m, cycleTravel: 0}
-        : s.m
-      const p = F3Motion.project(relYaw, s.motion, 0, rig, safeM, {cycles: 0, elevation: 0})
-      // Keep W05 pleated skirt clean across walk/run/brake/turn
-      p.drawSkirt = hemW05
-      for (const leg of p.legs) {
-        leg.layer = (p.hip[2] + p.neck[2]) * 0.5 - 2 + leg.s * 0.2 * Math.sin(p.yaw)
-      }
 
-      ag.setTransform(1, 0, 0, 1, 0, 0)
-      ag.clearRect(0, 0, SIZE, SIZE)
-      ag.translate(SIZE / 2, FLOOR)
-      ag.scale(DENSITY, DENSITY)
-      ag.translate(-p.hip[0], 0)
-      P9.drawPart(ag, {face: 'worry'}, p, 'motion')
-      bleedAlpha(ag.getImageData(0, 0, SIZE, SIZE), SIZE)
+      // Validate finite joints via WitMotion.projectMaster directly (no safeM workaround),
+      // then render via track.draw() which uses WitMotion.projectMaster + native W05 hem skirt.
+      const projected = WM.projectMaster(rig, s, relYaw)
+      assertAllFiniteJoints(WM, projected, `F${f}`)
+      track.draw(ag, f, relYaw)
       aTex.needsUpdate = true
 
       aMesh.position.set(r.hipX, 0, r.hipZ)
@@ -400,7 +356,7 @@
       const projHead = new T.Vector3(r.hipX, 1.60, r.hipZ).project(camera)
       const projFoot = new T.Vector3(r.hipX, 0.0, r.hipZ).project(camera)
       const a = Math.max(0, f - 2), b = Math.min(TOTAL_FRAMES - 1, f + 2)
-      const speedMps = +(FPS * Math.abs(track.path[b].hipX - track.path[a].hipX) / Math.max(1, b - a)).toFixed(3)
+      const speedMps = +(FPS * Math.abs(pathInfo[b].hipX - pathInfo[a].hipX) / Math.max(1, b - a)).toFixed(3)
 
       return {
         png: output.toDataURL('image/png').split(',')[1],
@@ -416,7 +372,7 @@
           relYawDeg: +relYaw.toFixed(1),
           supportMarker: r.support,
           plantedSlipMm: r.slipMm,
-          rawSlipMm: r.rawSlipMm,
+          jointsFinite: true,
           eye: pose.eye.map((v) => +v.toFixed(3)),
           fov: +pose.fov.toFixed(2),
           clip,
@@ -425,94 +381,41 @@
       }
     }
 
-    // Extract REAL foot_contact and brake_stop events directly from the compiled 216-frame pose sequence
+    // Extract REAL events directly from WitMotionContacts.collect() (preserving turn_pivot — no forAudio04!)
     function extractPilotEvents() {
-      const events = []
-      const sinceLift = [0, 0]
-      let brakeDone = false
-      let brakeSettleFrame = 142
-      let seenTurnPivot = false
-      let turnUncoveredNotes = []
-
-      for (let f = 0; f < TOTAL_FRAMES; f++) {
-        const s = track.rawSamples[f]
-        const r = track.path[f]
-        const pose = cameraPoseAt(f)
+      const collected = WMC.collect(track, {actor: 'G03', surface: 'landing_tile', pan: 0})
+      const events = collected.events.map((ev) => {
+        const pose = cameraPoseAt(ev.frame)
         OC.applyCamera(camera, pose)
-        const projX = new T.Vector3(r.hipX, 0.5, r.hipZ).project(camera).x
+        const projX = new T.Vector3(ev.at_m[0], 0.5, ev.at_m[2]).project(camera).x
         const pan = +clamp(projX * 0.35, -0.35, 0.35).toFixed(3)
-        const a = Math.max(0, f - 2), b = Math.min(TOTAL_FRAMES - 1, f + 2)
-        const speed_mps = +(FPS * Math.abs(track.path[b].hipX - track.path[a].hipX) / Math.max(1, b - a)).toFixed(3)
-
-        if (s.motion === 'brake' && f >= 114 && !brakeDone) {
-          const l0 = s.m.leg[0], l1 = s.m.leg[1]
-          const y0 = Math.max(l0.heel.y, l0.toe.y), y1 = Math.max(l1.heel.y, l1.toe.y)
-          if (y0 >= -2.0 || y1 >= -2.0) {
-            const idx = y0 >= y1 ? 0 : 1
-            const part = (idx ? 'L' : 'R') + '.' + (s.m.leg[idx].heel.y >= s.m.leg[idx].toe.y ? 'heel' : 'toe')
-            events.push({
-              frame: f, actor: 'G03', type: 'brake_stop', surface: 'landing_tile',
-              speed_mps, pan, motion: 'f3.brake', part,
-              at_m: [+r.worldX(s.m.leg[idx].heel.x).toFixed(4), 0.0, track.laneZ],
-            })
-            brakeDone = true
-          }
-        }
-        if (brakeDone && s.motion === 'brake' && brakeSettleFrame === 142 && f > events.at(-1).frame + 4) {
-          const bothGround = s.m.leg.every((l) => Math.max(l.heel.y, l.toe.y) >= -1.5)
-          if (bothGround && speed_mps < 0.25) brakeSettleFrame = f
-        }
-
-        if (s.motion === 'turn' && !seenTurnPivot && s.m.face !== undefined && s.m.face < 0.85) {
-          seenTurnPivot = true
-          turnUncoveredNotes.push({frame: f, motion: 'f3.turn', note: '180° pivot toe rotation has no dedicated turn_pivot event in d376b10:contacts.cjs; Audio Selector supports scuff (FT_SHOE_SCUFF_WET_TILE) but left un-synthesized here per zero-guessing rule.'})
-        }
-
-        for (let k = 0; k < 2; k++) {
-          const leg = s.m.leg[k]
-          const partName = leg.heel.y > leg.toe.y ? 'heel' : 'toe'
-          const y = leg[partName].y
-          if (y < -3.0) { sinceLift[k]++; continue }
-          if (sinceLift[k] >= 2 && (s.motion === 'walk' || s.motion === 'run') && speed_mps > 0.25) {
-            events.push({
-              frame: f, actor: 'G03', type: 'foot_contact', surface: 'landing_tile',
-              speed_mps, pan, motion: 'f3.' + s.motion, part: (k ? 'L' : 'R') + '.' + partName,
-              at_m: [+r.worldX(leg[partName].x).toFixed(4), 0.0, track.laneZ],
-            })
-          }
-          sinceLift[k] = 0
-        }
-      }
-
-      const hold_windows = {
-        G03: [
-          [0, 24],
-          [brakeSettleFrame, 142],
-          [178, TOTAL_FRAMES],
-        ],
-      }
+        return {...ev, pan}
+      })
       return {
-        fps: FPS,
+        fps: collected.fps,
         total_frames: TOTAL_FRAMES,
         duration_sec: TOTAL_FRAMES / FPS,
         surface: 'landing_tile',
-        span_m: track.spanM,
-        lane_z_m: track.laneZ,
-        x_range_m: [track.minX, track.maxX],
+        span_m: spanM,
+        lane_z_m: laneZ,
+        x_range_m: [+minX.toFixed(3), +maxX.toFixed(3)],
         events,
-        hold_windows,
-        uncovered_motion_notes: turnUncoveredNotes,
+        hold_windows: {G03: collected.hold_windows},
+        uncovered_motion_notes: [],
       }
     }
 
     root.renderFrame = renderFrame
     root.extractPilotEvents = extractPilotEvents
+    root.verifyMotionHardening = verifyMotionHardening
     return {
       ok: true, width, height, totalFrames: TOTAL_FRAMES,
-      unitM: +track.unitM.toFixed(6),
-      spanM: track.spanM,
-      xRangeM: [track.minX, track.maxX],
-      laneZ: track.laneZ,
+      unitM: +track.unit.toFixed(6),
+      spanM,
+      xRangeM: [+minX.toFixed(3), +maxX.toFixed(3)],
+      laneZ,
+      lockedFramesCount,
+      maxLockedSlipMm: +maxLockedSlipMm.toFixed(6),
     }
   }
 })(typeof window !== 'undefined' ? window : globalThis)
