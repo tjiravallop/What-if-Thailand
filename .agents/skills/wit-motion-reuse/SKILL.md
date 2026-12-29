@@ -25,3 +25,7 @@ python "$lib/find.py" --route adapter
    - ถ้าระยะหรือคิวสัมผัสใช้ไม่ได้ให้รายงาน ADAPT สำหรับช็อตนั้น ห้ามเปลี่ยน Timeline หรือบังคับใช้ท่าใกล้เคียงจนผิดบท
 5. ถ้าไม่มี READY ที่ตรง ตรวจ ADAPT รวมท่าผสมและหลักฐานเก่า เสนอเฉพาะส่วนที่ขาด อย่าสรุป MISSING จากผลค้นว่าง ลองชื่อพ้องและตรวจทะเบียนต้นทางก่อน งานค้นหาไม่อนุมัติให้ผลิตท่าใหม่
 6. ส่งผลสั้น ๆ ให้ผู้กำกับ ระบุ shot, frame, ID, route, pair, คีย์เรียก, ระยะ/ทิศ, สัมผัส, หลักฐาน และข้อจำกัด หากเลือกไม่ได้ระบุฐานที่ใกล้ที่สุดและเหตุผล
+
+### Hardening 01
+ถ้าต้องใช้ Blend หรือ Contact ของ f3.walk/run/brake/turn ให้ค้น ID เต็มในทะเบียนแล้วดู creative/library/motion/pilot-fixture.cjs ใช้กลุ่ม masterIds กับ f3.idleBreath แยกจาก 8 scene เดิม คำค้น --route adapter ครอบคลุมเฉพาะ 8 scene
+ใช้ WitMotion.projectMaster แทน safeM เพราะ Blend อาจขาด cycleTravel แม้คูณศูนย์ก็เกิด NaN ใช้ระยะจาก Rig สำหรับ gait และหยุดเมื่อ joint ไม่ finite ตรวจด้วย node hardening.cjs ในโฟลเดอร์ Motion ตาม README ก่อนส่ง 04 ใช้ turn_pivot จากเท้าที่ปักจริง ห้ามล็อก F162 หรือส่ง scuff ซ้ำ

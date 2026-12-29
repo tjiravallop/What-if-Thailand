@@ -53,3 +53,14 @@ python find.py --status MISSING
 2. คัดตัวละครและจุดสัมผัสก่อนจัดลำดับ READY แล้ว ADAPT ตรวจหลักฐานเดิม ไม่แทนเอื้อม M095 ด้วยพุ่งกัด lunge ห้ามสรุป MISSING จากคำค้นว่าง
 3. ส่ง 00 พร้อม ID, token, pair, เฟรม, จุดสัมผัส, ที่มาและสิ่งที่ต้องปรับ หากยังขาดให้ระบุส่วนที่ต่อของเดิมได้ก่อนเสนอสร้าง
 4. ขั้นถัดไปเสนอให้ 00 เลือกท่าที่ใช้บ่อย เช่น call, point, giveItem เพื่อทดสอบตัวเชื่อม F3Scenes แยกจาก Engine รอบต่อไป
+
+## Hardening 01 • INT-GAP-01 / 02 / 04
+
+ใช้ Adapter หลังโหลด F3 ตาม PHASE2.md ที่ 24 fps บนพื้นราบ ดู [ตัวอย่าง 216 เฟรม](pilot-fixture.cjs) อิง integration-pilot 3be0a46 กำหนด at เป็นตำแหน่งสะโพกบนพื้นเฟรมแรก ตัวอย่างไม่ได้เลื่อนจุดกำเนิดให้กลางเวทีแบบ Pilot
+
+- ส่ง motionTrack ผ่าน WitMotion.init ตามเดิม เลือกกลุ่ม WitMotion.masterIds สำหรับ f3.idleBreath, f3.walk, f3.run, f3.brake, f3.turn ใช้ F3Rig.sequence โดย frames รวมทุก cycles ส่วน blend นับเพิ่มก่อนท่า แยก track จาก 8 ท่า WitMotion.ids ที่ใช้ P9
+- OneScene ที่มี sequence อยู่แล้วเปลี่ยนบล็อก safeM และ project เป็น `const p = WitMotion.projectMaster(rig, s, relYaw)` โดยใช้ sample และมุมเดิม
+- F024–029 ขณะ Blend ไม่มี cycleTravel ทำให้ undefined × 0 เป็น NaN แม้ root รับผิดชอบระยะแล้ว ถ้าขาดให้ใช้รอบก้าวจาก rig.sample ของ walk/run และใช้ 0 สำหรับท่าไม่วนระยะเท่านั้น ค่า NaN/Infinity ที่ส่งเข้ามาหรือพิกัดข้อต่อผิดต้องหยุดก่อนวาด
+- เรียก `collect(WitMotion.compile(cfg), {actor:'G03',surface:'landing_tile'})` จาก contacts.cjs ส่งแยกต่อ actor ตรวจการลงหลังยกเท้าอย่างน้อย 2 เฟรม เว้นก้าวอย่างน้อย 4 เฟรม เบรกตรวจสัมผัสตั้งแต่ครึ่ง Blend ล็อก marker ที่รับน้ำหนักต่อเนื่องบนแกนเดิน
+- [ตัวอย่างส่ง 04](events-f3.json) ใช้ frame รวม, foot R/L, part จุดสัมผัส, at_m โลก +Y ขึ้น, speed_mps ความเร็วสะโพกเฉลี่ยจาก ±2 เฟรม, pan และ surface จากผู้เรียก ส่ง turn_pivot ครั้งแรกต่อท่าเมื่อ face ต่ำกว่า 0.85 และปลายเท้าขวาปักตามคีย์ F3 นี้ ห้ามยึด F162 ตายตัว หาก 04 เลือกใช้ scuff กับ selector 81afe91 ใช้ forAudio04(data) เพียงชุดเดียว เก็บ source_type เดิมไว้
+- ตั้ง F3 ไปยัง pose_rig/output ตาม setup.cjs แล้วรัน `node hardening.cjs`, `node test.cjs`, `python test_search.py` ตรวจ 3 ชุดทั้งไปและย้อน ตรวจ marker โลกที่เลือกเป็นเท้าปัก 196 ช่วงต่อชุด ค่าคลาดต่ำกว่า 1e-9 เมตร ตรวจภาพ Canvas บางเฟรมกับ OneScene binding และเทียบ JSON 32 เหตุการณ์เดิม การทดสอบนี้ไม่วัดการไถลในภาพจากกล้องจริง

@@ -1,4 +1,4 @@
-// Optional OneScene binding. The source of every pose is the existing P9 scene.
+// Optional OneScene binding. The source of every pose is existing P9 scenes or the F3 master sequence.
 ;(function(root){
  'use strict'
  const ids=Object.freeze('freeze flinch retreat glance stop flee escape cover'.split(' '))
@@ -28,6 +28,85 @@
    g.beginPath();g.moveTo((i-3.5)*5,0);g.lineTo(b,42);g.lineTo(b-5,42);g.fill()
   }
  }
+ const masterIds=Object.freeze(['f3.idleBreath','f3.walk','f3.run','f3.brake','f3.turn'])
+ function validate(p,where){
+  if(p.arms.length!==2||p.legs.length!==2||
+     !joints(p).every(v=>v?.length===3&&v.every(Number.isFinite))||
+     ![p.head,p.yaw,p.floor].every(Number.isFinite))
+   throw Error('Invalid projected joints: '+where)
+  return p
+ }
+ // Same entry point for Pilot's own sequence samples and our compiled tracks.
+ function projectMaster(rig,s,angle){
+  const key=s.motion,m=s.m
+  if(!masterIds.includes('f3.'+key))throw Error('Unknown master '+key)
+  const gait=key==='walk'||key==='run'
+  const travel=m.cycleTravel===undefined?(gait?rig.sample(key,0).cycleTravel:0):m.cycleTravel
+  if(!Number.isFinite(travel)||(gait&&travel<=0))throw Error('Invalid cycleTravel '+key)
+  if(![angle,m.lean,m.tilt,...m.leg.map(l=>l.angle)].every(Number.isFinite))
+   throw Error('Invalid angles '+key)
+  // Sequence root already includes travel. Project in place, never apply it twice.
+  return validate(F3Motion.project(angle,key,0,rig,{...m,cycleTravel:travel},
+   {cycles:0,elevation:0}),key)
+ }
+ function compileMaster(pair,height,track){
+  const {at,yaw=0,start=0}=track
+  const rig=F3Wardrobe.bind(...pair.split('/'))
+  const scale=height/(Math.abs(rig.sample('idleBreath',0).ear.y)+68)
+  const ranges=[]
+  let count=0
+  const timeline=track.clips.map(({id,blend=0,cycles=1,frames})=>{
+   if(!masterIds.includes(id))throw Error('Separate master and scene clips')
+   const motion=id.slice(3)
+   const n=frames??F3Scenes.index[id].frames*cycles
+   if(!Number.isInteger(n)||n<2||!Number.isInteger(blend)||blend<0||(!count&&blend)||
+      !Number.isInteger(cycles)||cycles<1)throw Error('Invalid master timing')
+   const time=count/FPS,first=start+count
+   count+=blend+n
+   ranges.push({id,first,action:first+blend,end:start+count})
+   return {motion,cycles,time,blend:blend/FPS}
+  })
+  const seq=F3Rig.sequence({duration:count/FPS,timeline},rig.options)
+  const path=[],waypoints=[],samples=[]
+  let firstHip,shift=0
+  for(let i=0;i<count;i++){
+   const s=seq.sample(i/FPS),m=s.m
+   projectMaster(rig,s,90)
+   samples.push(s)
+   const facing=s.sign*(m.face??1)
+   const angle=Math.acos(Math.min(1,Math.max(-1,facing)))/rad
+   const markers=m.leg.flatMap(l=>[l.heel,l.toe])
+   const prev=path.at(-1)
+   let support=-1,best=Infinity
+   if(prev)markers.forEach((q,k)=>{
+    const depth=Math.max(Math.abs(q.y),Math.abs(prev.markers[k].y))
+    if(depth>1.5)return
+    const error=prev.world[k]-(s.root+shift+facing*q.x)
+    // F3 turn rotates about the anatomical right ball of the foot.
+    const score=s.motion==='turn'&&m.face!==undefined&&k===1?-1:depth+.04*Math.abs(error)
+    if(score<best){best=score;support=k}
+   })
+   if(support>=0)shift=prev.world[support]-s.root-facing*markers[support].x
+   const root=s.root+shift,hip=root+facing*m.hip.x
+   firstHip??=hip
+   const distance=(hip-firstHip)*scale
+   const world=markers.map(q=>root+facing*q.x)
+   const position=d=>[at[0]+d*Math.sin(yaw*rad),at[1],at[2]+d*Math.cos(yaw*rad)]
+   if(![...world,distance,angle,...position(distance),...markers.map(q=>q.y)].every(Number.isFinite))
+    throw Error('Invalid path F'+(start+i))
+   path.push({support,markers,world,angle,distance,contacts:world.map(x=>position((x-firstHip)*scale))})
+   waypoints.push({frame:start+i,yaw:yaw-angle,autoYaw:false,at:position(distance)})
+  }
+  function pose(i,view=90){
+   const p=projectMaster(rig,samples[i],view-path[i].angle)
+   return {p,face:samples[i].m.expression||'worry'}
+  }
+  function draw(g,f,view){
+   const p=projectMaster(rig,samples[f-start],view)
+   return paint(g,p,'worry',p.hip[0])
+  }
+  return {master:true,waypoints,unit:2*scale,pose,draw,path,start,end:start+count,ranges,samples}
+ }
  function compile(cfg){
   const {pair,height=1.72,motionTrack:track}=cfg
   if(!track||!track.clips?.length||!pair||cfg.zombie||pair.includes('/Z')||cfg.waypoints?.length)
@@ -35,6 +114,7 @@
   const {at,yaw=0,start=0}=track
   if(at?.length!==3||!at.every(Number.isFinite)||!Number.isFinite(yaw)||!Number.isInteger(start)||start<0||!(Number.isFinite(height)&&height>0))
    throw Error('Invalid anchor or height')
+  if(track.clips.some(c=>masterIds.includes(c.id)))return compileMaster(pair,height,track)
   const frames=[],ranges=[]
   for(const [index,clip] of track.clips.entries()){
    if(!ids.includes(clip.id))throw Error('Unsupported motion '+clip.id)
@@ -99,6 +179,7 @@
      leg.knee[1]+=delta[1]*.3
     }
    })
+   validate(cur.p,frames[i].id)
    return cur
   }
   const path=[]
@@ -162,10 +243,15 @@
     at:[at[0]+distance*Math.sin(yaw*rad),at[1],at[2]+distance*Math.cos(yaw*rad)]}))
   function draw(g,f,view){
    const i=f-start,{p,face}=pose(i,view)
+   return paint(g,p,face,path[i].hip*Math.sin(view*rad))
+  }
+  return {waypoints,unit,pose,draw,path,start,end,ranges}
+ }
+ function paint(g,p,face,center){
    g.save()
    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,size,size)
    g.translate(size/2,floor);g.scale(density,density)
-   g.translate(-path[i].hip*Math.sin(view*rad),-p.floor)
+   g.translate(-center,-p.floor)
    if(p.rig.outfit==='W05'){
     p.drawSkirt=hem
     for(const leg of p.legs)leg.layer=(p.hip[2]+p.neck[2])/2-2+leg.s*.2*Math.sin(p.yaw)
@@ -174,8 +260,6 @@
    g.restore()
    return p
   }
-  return {waypoints,unit,pose,draw,path,start,end,ranges}
- }
  function bind(core,T,world,cfg,track){
   const image=document.createElement('canvas')
   image.width=image.height=size
@@ -189,7 +273,7 @@
    update(f,eye,{...st,visible},ctx)
    if(!visible)return
    const bearing=Math.atan2(eye[0]-st.at[0],eye[2]-st.at[2])/rad
-   const view=((Math.round((st.yaw-bearing)/45)%8+8)%8)*45
+   const view=track.master?st.yaw-bearing:((Math.round((st.yaw-bearing)/45)%8+8)%8)*45
    track.draw(g,f,view)
    actor.mat.map.needsUpdate=true
   }
@@ -216,5 +300,5 @@
   try{root.OneSceneCore=prepared.facade;return root.initOneScene(prepared.payload)}
   finally{root.OneSceneCore=core}
  }
- root.WitMotion=Object.freeze({ids,compile,prepare,init,joints})
+ root.WitMotion=Object.freeze({ids,masterIds,projectMaster,compile,prepare,init,joints})
 })(globalThis)

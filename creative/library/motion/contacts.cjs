@@ -2,6 +2,7 @@
 // The caller supplies the surface. No sound ID decisions here.
 function collect(track,{actor,surface,pan=0}){
  if(!actor||!surface||!Number.isFinite(pan)||Math.abs(pan)>1)throw Error('actor, surface, pan')
+ if(track.master)return masters(track,actor,surface,pan)
  const {path,unit,waypoints,start}=track
  const events=[],hold_windows=[]
  for(const {id,action,end} of track.ranges){
@@ -46,3 +47,44 @@ function collect(track,{actor,surface,pan=0}){
  return {fps:24,events,hold_windows}
 }
 module.exports={collect}
+
+function masters({path,samples,ranges,start},actor,surface,pan){
+ const events=[],hold_windows=[],air=[0,0]
+ let lastStep=-Infinity
+ for(const {id,first,action,end} of ranges){
+  if(id==='f3.idleBreath')hold_windows.push([action,end])
+  let impact=false
+  for(let frame=first;frame<end;frame++){
+   const i=frame-start,row=path[i],m=samples[i].m
+   const a=Math.max(0,i-2),b=Math.min(path.length-1,i+2)
+   const speed_mps=+(24*Math.abs(path[b].distance-path[a].distance)/(b-a)).toFixed(3)
+   function emit(type,k){
+    const foot=k<2?'R':'L',part=foot+(k%2?'.toe':'.heel')
+    const at_m=row.contacts[k].map(x=>+x.toFixed(4))
+    events.push({frame,actor,type,surface,speed_mps,pan,motion:id,foot,part,at_m})
+   }
+   const ys=row.markers.map(p=>p.y),ground=Math.max(...ys)
+   if(!impact&&id==='f3.brake'&&frame>=Math.ceil((first+action)/2)&&ground>=-2){
+    emit('brake_stop',ys.indexOf(ground))
+    impact=true
+   }
+   if(!impact&&id==='f3.turn'&&m.face<.85&&row.support===1){
+    emit('turn_pivot',row.support)
+    impact=true
+   }
+   for(let j=0;j<2;j++){
+    const k=2*j+Number(ys[2*j+1]>=ys[2*j])
+    if(ys[k]<-3){air[j]++;continue}
+    if(air[j]>=2&&['f3.walk','f3.run'].includes(id)&&speed_mps>.25&&frame-lastStep>=4){
+     emit('foot_contact',k)
+     lastStep=frame
+    }
+    air[j]=0
+   }
+  }
+ }
+ return {fps:24,events,hold_windows}
+}
+// Explicit opt-in for pre-pivot selectors. Never emit both types.
+module.exports.forAudio04=data=>({...data,events:data.events.map(e=>
+ e.type==='turn_pivot'?{...e,type:'scuff',source_type:e.type}:e)})

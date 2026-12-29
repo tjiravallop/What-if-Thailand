@@ -1,0 +1,10 @@
+module.exports=(pair='W05/T05',start=0)=>({
+ pair,height:1.68,motionTrack:{start,at:[0,0,1.35],yaw:90,clips:[
+  {id:'f3.idleBreath',frames:24},
+  {id:'f3.walk',frames:46,cycles:2,blend:6},
+  {id:'f3.run',frames:26,cycles:2,blend:8},
+  {id:'f3.brake',frames:24,blend:8},
+  {id:'f3.turn',frames:28,blend:8},
+  {id:'f3.idleBreath',frames:32,blend:6}
+ ]}
+})
