@@ -24,9 +24,7 @@
   - `stems_motion21/stem_02_brake_and_body_fall.wav`
   - `stems_motion21/stem_03_cloth_follow.wav`
 
-## 3. สถานะคลิป 1x MP4 ของ 03 (รอไฟล์ภาพต้นฉบับ)
-- ตรวจทั้งใน Git (`d376b10`) และ Google Drive แล้ว ยังไม่พบไฟล์คลิป 1x ต้นฉบับ (`preview.mp4` 534f / `22.25s`) ของ 03 (ตาม `PHASE2.md` ระบุว่าส่งแยกจาก Git)
-- ตามกติกา **“ใช้ภาพเดิม ไม่เรนเดอร์ใหม่ ไม่แตะไฟล์ 03”** จึงส่งมอบ `motion_21_integration_master.wav` + Stem + รายงาน Sync ก่อน และเตรียมคำสั่ง mux แบบ `-c:v copy` ไว้พร้อมใช้งานทันทีเมื่อได้รับไฟล์ `preview.mp4`:
-```bash
-python3 creative/library/audio/integrate_motion_21.py /path/to/preview_1x.mp4
-```
+## 3. คลิป 1× พร้อมเสียง (`motion_21_1x_with_audio.mp4`)
+- **ภาพต้นฉบับ:** `G03-1x.mp4` จาก Google Drive (`1NLI3UP-dqiKePSE7XetVwxmZWlQPeOFu`) — ใช้ `-c:v copy` คงสตรีมภาพเดิม 100% ไม่เรนเดอร์ใหม่ (`h264`, `640×480`, `24 fps`, `534` เฟรม, `22.250000s`)
+- **สตรีมเสียง:** `AAC LC` `48 kHz Stereo` `192 kbps` (`-14 LUFS`, จาก `motion_21_integration_master.wav`, `1,044` AAC frames, `22.250000s`)
+- **ขนาดไฟล์รวม:** `1,954,837` bytes (`1.95 MB`) · ตรวจผ่าน `ffprobe` แล้ว (ยังไม่ได้เปิดฟังเสียงจริงในเครื่องนี้)
