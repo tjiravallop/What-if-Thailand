@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "P3-G-PROP-1.0",
+  "propId": "prop_g03_card_yellow_tape",
+  "thaiName": "สายคล้องบัตรพนักงาน G03 พันเทปเหลือง (รุ่นนำเข้าเดโม P3-G)",
+  "branch": "wit/p3/g-art",
+  "parentCommitSha": "6f07468",
+  "directionSource": {
+    "branch": "wit/onescene/ep001-003-revision",
+    "sha": "2c8d5cf",
+    "file": "episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md",
+    "fps": 24,
+    "frameRule": "F_inclusive in docs, [start, end) in code"
+  },
+  "existingCatalogAudit": {
+    "checkedAsset": ".agents/skills/wit-stage-onescene/assets/ep003/staff_lanyard_badge.glb",
+    "reusedDirectly": false,
+    "reason": "ของเดิม (156 tris, 5 meshes) มีเทปเหลืองเป็นกล่องสมมาตร ไม่มีรอยพับสามเหลี่ยม 28° ชี้ลงซ้าย 18x12 มม. ไม่มีดีเทลด้านหลัง/ลิ้นสปริงคลิปสำหรับ F2940 และสเกล/สีไม่ตรง PROP_CONTINUITY_SPEC.json จึงสร้างพร็อพชุดใหม่แยกใน creative/p3g/art/prop_g03_card_yellow_tape/ โดยไม่แก้ไฟล์ทีมอื่น"
+  },
+  "rights": {
+    "internalOnly": true,
+    "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+    "rightsFlag": "RIGHTS_PENDING",
+    "provenance": "creative/p3g/art/prop_g03_card_yellow_tape/build_prop.py",
+    "note": "ใช้ภายในสำหรับเดโมทดลอง P3-G เท่านั้น ไม่มีโลโก้หรือแบรนด์จริง ห้ามเผยแพร่ก่อนตรวจสิทธิ์ G7"
+  },
+  "deliverables": {
+    "glb": {
+      "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
+      "format": "glTF 2.0 Binary (.glb)",
+      "loaderCompatibility": [
+        "OneSceneGLB.parseGLB",
+        "onescene.py resolve_asset",
+        "Stage 2.5D unlit (no doubleSided, no emissive)"
+      ],
+      "defaultHeightM": 0.42,
+      "sizeBytes": 38988,
+      "sha256": "b1ee360957c4e95b5a87ae5c9455095d6d4f2c5be7b377fbd6490aae961e7466",
+      "verts": 952,
+      "tris": 472,
+      "primitives": 19,
+      "dims_m": [
+        0.11896,
+        0.42,
+        0.0152
+      ],
+      "normalizedAnchors_m": {
+        "cardCenter": [
+          0.0,
+          0.051,
+          0.0035
+        ],
+        "clipContactPoint": [
+          0.0,
+          0.114,
+          -0.0076
+        ],
+        "foldCenter": [
+          0.0035,
+          0.1305,
+          0.0076
+        ],
+        "foldTipLeft": [
+          -0.007,
+          0.12743,
+          0.0076
+        ],
+        "foldOverhangRight": [
+          0.014,
+          0.125,
+          0.0058
+        ],
+        "neckPivot": [
+          0.0,
+          0.42,
+          -0.0004
+        ]
+      }
+    },
+    "sprites": {
+      "front": {
+        "path": "creative/p3g/art/prop_g03_card_yellow_tape/sprites/front.png",
+        "dimensions": [
+          512,
+          1024
+        ],
+        "alphaMode": "straight_alpha",
+        "sha256": "49210587cca02f9163669f42d131d7178701e5fb89bae775997db9d6a885dd11"
+      },
+      "back": {
+        "path": "creative/p3g/art/prop_g03_card_yellow_tape/sprites/back.png",
+        "dimensions": [
+          512,
+          1024
+        ],
+        "alphaMode": "straight_alpha",
+        "sha256": "f701aed4831aa8de889f312ce8b279c3b1499b8afb134afb63099c87618f9c70"
+      }
+    },
+    "flipCheckSheet": {
+      "path": "creative/p3g/art/prop_g03_card_yellow_tape/flip_check_sheet.png",
+      "dimensions": [
+        1920,
+        1140
+      ],
+      "sha256": "24e88c53fd356c8a830a71514945409b421cf1a3fd54f482ed45b9aaa520ff0f"
+    }
+  },
+  "physicalScale_m": {
+    "unit": "metre",
+    "upAxis": "+Y",
+    "frontFaceNormal": "+Z",
+    "backFaceNormal": "-Z",
+    "frontViewRightAxis": "+X",
+    "totalHeightM": 0.42,
+    "sleeveWhdM": [
+      0.068,
+      0.102,
+      0.005
+    ],
+    "cardWhM": [
+      0.054,
+      0.086
+    ],
+    "clipWhdM": [
+      0.018,
+      0.028,
+      0.009
+    ],
+    "yellowTapeBandWhdM": [
+      0.022,
+      0.03,
+      0.011
+    ],
+    "yellowTapeOffsetAboveSleeveTopM": [
+      0.008,
+      0.038
+    ],
+    "lanyardRibbonWidthM": 0.015,
+    "foldGeometryVerified": {
+      "angleDeg": 28.0,
+      "spanHorizontalMm": 18.0,
+      "heightVerticalMm": 12.0,
+      "overhangRightMm": 3.0,
+      "p0_topRight_m": [
+        0.011,
+        0.137
+      ],
+      "p1_tipDownLeft_m": [
+        -0.007,
+        0.12743
+      ],
+      "p2_bottomRightOverhang_m": [
+        0.014,
+        0.125
+      ]
+    }
+  },
+  "flipCheckRules": {
+    "frontViewCheck": "มองเข้าด้านหน้า (+Z): สามเหลี่ยมรอยพับ 28° ชี้ลงซ้าย (-X), ปลายเทปโผล่ 3 มม. อยู่ด้านขวา (+X), แถบบาร์โค้ดหนาสุดอยู่ขวาสุด",
+    "backViewCheck": "มองเข้าด้านหลัง (-Z): เห็นแถบแม่เหล็กสีดำด้านบน, ลิ้นสปริงคลิปด้านหลัง, รอยซ้อนปลายเทปแนวตั้งและปลายพับโผล่ 3 มม. อยู่ด้านซ้ายจอ (+X โลก)",
+    "failCondition": "หากมองด้านหน้าแล้วสามเหลี่ยมชี้ลงขวาหรือปลายโผล่อยู่ซ้าย = เกิด horizontal flip / mirror error (ห้ามใช้ใน S14/S46/S47)",
+    "cameraFramingOwnership": "จุด X 45%, Y 48% บนจอ 1080x1920 ให้กล้อง (OneScene/03) เป็นผู้จัดผ่าน anchor foldCenter; พร็อพไม่ bake screen offset และไม่สร้างช็อต F742 เอง"
+  },
+  "coordinateSeparation": {
+    "rule": "แยกพิกัด 3 ชั้นชัดเจน: (1) local-to-prop ภายใน GLB, (2) local-to-actor บนตัวละคร W16/T16, (3) world_pos_m ในฉากจริง",
+    "actorBasis": {
+      "actorId": "g03_w16_t16",
+      "p9Outfit": "W16/T16",
+      "profile": "R02",
+      "heightM": 1.68,
+      "origin": "จุดศูนย์กลางเท้าบนพื้น [0, 0, 0]",
+      "axes": "+X ขวาตัวละคร, +Y ขึ้น, +Z หน้าตัวละคร"
+    },
+    "w16StrapBuckleF2940": {
+      "purpose": "ใช้ตัวล็อกสายสะพายเฉียงของชุด W16 (sleeve=0 ไม่มีกระดุมหน้า) แทนกระดุมในรอบทดลอง F2940 ตามคำสั่ง 00 ต้น",
+      "buckleLocalToActor_m": [
+        0.138,
+        1.158,
+        0.042
+      ],
+      "buckleDimensions_m": [
+        0.026,
+        0.032,
+        0.009
+      ],
+      "propClipAnchorLocalToProp_m": [
+        0.0,
+        0.114,
+        -0.0076
+      ],
+      "contactStateAtF2940": {
+        "frameInclusive": "F2940",
+        "propOriginLocalToActor_m": [
+          0.142,
+          1.044,
+          0.05
+        ],
+        "propRotationDeg_xyz": [
+          0.0,
+          72.0,
+          -14.0
+        ],
+        "contactClearanceM": 0.004,
+        "audioCueNote": "คลิปพลาสติกด้านหลัง (clipContactPoint) กระทบตัวล็อกสายสะพายแข็งของ W16 ที่ F2940"
+      }
+    },
+    "localToActorStates_m": {
+      "neckCollarAnchor": [
+        0.0,
+        1.385,
+        -0.055
+      ],
+      "rightUpperArmGrip_S20_S45": [
+        0.165,
+        1.24,
+        0.02
+      ],
+      "S14_restOnChest": {
+        "framesV4": "F708-767 [708,768) • เก็บหลักฐาน F742 (F-2 ก่อนนิ้วบัง F744)",
+        "propOriginLocalToActor_m": [
+          0.065,
+          1.05,
+          0.105
+        ],
+        "propRotationDeg_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "foldCenterLocalToActor_m": [
+          0.0685,
+          1.1805,
+          0.1126
+        ]
+      },
+      "S20_S21_hiddenBehindShoulder": {
+        "framesV4": "S20 F1104-1163 [1104,1164) แตะต้นแขนซ้าย-ขวาแวบเดียวซ่อนสาย • S21 F1164-1223 [1164,1224)",
+        "propOriginLocalToActor_m": [
+          0.055,
+          1.045,
+          0.095
+        ],
+        "propRotationDeg_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "visibilityRule": "ซุกหน้าอกชิดลำตัว ถูกบังด้วยมุมหลัง/ไหล่"
+      },
+      "S45_pulledAndBuckleHit_F2940": {
+        "framesV4": "F2892-2951 [2892,2952) • ยกมือ F2904, แตะแขน F2922, ผ้าตึง F2926, คลิปกระทบตัวล็อกสาย F2940",
+        "propOriginLocalToActor_m": [
+          0.142,
+          1.044,
+          0.05
+        ],
+        "propRotationDeg_xyz": [
+          0.0,
+          72.0,
+          -14.0
+        ]
+      },
+      "S46_swingRestMacro": {
+        "framesV4": "F2952-3023 [2952,3024) • แกว่งเลยจุดพักคืนครึ่งระยะ นิ่ง >=18f",
+        "propOriginLocalToActor_m": [
+          0.155,
+          1.025,
+          0.015
+        ],
+        "propRotationDeg_xyz": [
+          0.0,
+          118.0,
+          4.0
+        ],
+        "foldCenterLocalToActor_m": [
+          0.1585,
+          1.1555,
+          0.0226
+        ]
+      },
+      "S47_cutbackNoteV4": {
+        "framesV4": "F3024-3071 [3024,3072) • V4: เล่นฟุตเทจจริง S14 F736-742 (7f: F3024-3030) แล้วค้าง F742 อีก 41f (F3031-3071)",
+        "ownerNote": "02 อาร์ตไม่ทำช็อต F742 เอง ใช้พร็อพนี้เรนเดอร์ใน S14 จริงแล้วตัดกลับโดยไม่กลับซ้ายขวา"
+      }
+    },
+    "worldCoordinateExamples_m": {
+      "formula": "world = actorWorldPos + RotY(actorYawDeg) * localToActor",
+      "S14_asokPlatform_from6f07468": {
+        "actorWorldPos_m": [
+          2.95,
+          0.0,
+          -0.95
+        ],
+        "actorYawDeg": 90.0,
+        "propOriginWorld_m": [
+          3.055,
+          1.05,
+          -1.015
+        ],
+        "foldCenterWorld_m": [
+          3.0626,
+          1.1805,
+          -1.0185
+        ],
+        "note": "ตัวอย่างคำนวณตรงจากฐานผัง 6f07468; เมื่อ 03 มูฟขยับ actorWorldPos/yaw ให้คำนวณจาก local-to-actor"
+      },
+      "S45_46_e5WinQueue_referenceOrigin": {
+        "status": "WAIT_E5_WORLD_SURVEY_AND_03_ACTOR_ROOT",
+        "referenceActorRoot_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "referenceActorYawDeg": 0.0,
+        "buckleWorldAtOrigin_m": [
+          0.138,
+          1.158,
+          0.042
+        ],
+        "f2940PropOriginWorldAtOrigin_m": [
+          0.142,
+          1.044,
+          0.05
+        ],
+        "s46FoldCenterWorldAtOrigin_m": [
+          0.1585,
+          1.1555,
+          0.0226
+        ]
+      }
+    }
+  },
+  "oneSceneImportSnippet": {
+    "id": "prop_g03_card_yellow_tape",
+    "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
+    "heightM": 0.42,
+    "position": [
+      0.155,
+      1.025,
+      0.015
+    ],
+    "rotation": [
+      0.0,
+      2.0595,
+      0.0698
+    ],
+    "anchors": {
+      "cardCenter": [
+        0.0,
+        0.051,
+        0.0035
+      ],
+      "clipContactPoint": [
+        0.0,
+        0.114,
+        -0.0076
+      ],
+      "foldCenter": [
+        0.0035,
+        0.1305,
+        0.0076
+      ],
+      "foldTipLeft": [
+        -0.007,
+        0.12743,
+        0.0076
+      ],
+      "foldOverhangRight": [
+        0.014,
+        0.125,
+        0.0058
+      ],
+      "neckPivot": [
+        0.0,
+        0.42,
+        -0.0004
+      ]
+    }
+  }
+}
