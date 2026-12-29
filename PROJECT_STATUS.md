@@ -1,5 +1,6 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 27 ธ.ค. 2026)
 
+**03 มูฟ · รอรีวิว** [Motion Library](creative/library/motion/README.md) ฐาน d705c87 • READY 26 / ADAPT 195 / MISSING 12 • สำรวจเท่านั้น
 ## P3-F · 00 ต้น · สาขาทดลอง wit/p3/unified-integration · รอ 06 ตรวจอิสระ
 
 รวมจาก work b67b683 พร้อม REF_002 และ REF_003, P3-D 9f7ba8a, ภาพ ff4cbd3, ศิลป์ 09de684, เสียง a3e2e4f และ OneScene 0aee49e เฉพาะโมดูลและเดโม ดู [ผลตรวจและคิว 06](docs/p3_unified/F.md) สถานะ E ด้านล่างเป็นบันทึกตอนส่งงาน ใช้ภายในเท่านั้น ยังไม่เปิด G/H หรือผลิตตอนจริง

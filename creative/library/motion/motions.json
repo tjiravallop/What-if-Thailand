@@ -1,0 +1,4761 @@
+{
+  "base": "d705c8713d874f913227e7f69e756fe8d9564a7e",
+  "core": ".agents/skills/wit-stage-onescene/engine/toon_3d_core.js",
+  "count": {
+    "READY": 26,
+    "ADAPT": 195,
+    "MISSING": 12
+  },
+  "samples": 10710,
+  "projected": 885,
+  "controls": {
+    "loop": {
+      "speed": "คาบ Rig ตามเวลาโลก t ปรับ phase เริ่มได้",
+      "distance": "at แยกจากก้าว ตรวจเท้า",
+      "direction": "yaw หรือ autoYaw",
+      "character": "pair ในประเภทเดียวกัน"
+    },
+    "once": {
+      "speed": "ปรับช่วงเฟรม u0→u1",
+      "distance": "at แยกจากท่า",
+      "direction": "yaw หรือ autoYaw",
+      "character": "pair ในประเภทเดียวกัน"
+    },
+    "scene": {
+      "speed": "ปรับ u 0–1 ใน sample",
+      "distance": "แยก root ก่อนวางโลก",
+      "direction": "project ตามมุมมอง",
+      "character": "pair ชนิดเดิม ตรวจมือและอุปกรณ์"
+    },
+    "ensemble": {
+      "speed": "ปรับ u พร้อมกัน",
+      "distance": "จัดระยะคู่และจุดจับใหม่",
+      "direction": "project ทั้งกลุ่ม",
+      "character": "pair และ pair2 ตามบท ตรวจสัมผัส"
+    },
+    "sequence": {
+      "speed": "time/blend/cycles",
+      "distance": "advance และ root",
+      "direction": "ด้านข้าง ตรวจมือเมื่อเปลี่ยนทิศ",
+      "character": "เปลี่ยน profile และผูกชุดใหม่"
+    },
+    "blocking": {
+      "speed": "ปรับคิวท้องถิ่น",
+      "distance": "วางจุดสัมผัสใหม่",
+      "direction": "แปลงแกนฉาก 2D",
+      "character": "build(id,{pair}) คนแรก ตรวจคู่"
+    },
+    "shot": {
+      "speed": "ผูกคิวช็อต ต้องปรับเวลา",
+      "distance": "แก้ตำแหน่งและสัมผัส",
+      "direction": "ผูกมุมเดิม",
+      "character": "ปรับตามสัดส่วนใหม่"
+    },
+    "world": {
+      "speed": "กำหนด frame ใน waypoints",
+      "distance": "strideM จาก Rig คน",
+      "direction": "yaw และ faceTarget",
+      "character": "คน walk หรือ run วัด stride ใหม่"
+    },
+    "legacy": {
+      "speed": "แก้เวลาเดโม",
+      "distance": "พิกัดจอเดิม",
+      "direction": "มุมเดิม",
+      "character": "ต้องแปลง Rig"
+    },
+    "none": {
+      "speed": "ไม่มี",
+      "distance": "ไม่มี",
+      "direction": "ไม่มี",
+      "character": "ไม่มี"
+    }
+  },
+  "motions": [
+    {
+      "id": "freeze",
+      "label": "ชะงักกลางก้าว",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.5,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "flinch",
+      "label": "สะดุ้งยกมือป้อง",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.25,
+        "pair": "02/02B",
+        "cast": [
+          "02/02B"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "retreat",
+      "label": "ก้าวถอยหนี",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.96,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "whip",
+      "label": "หันขวับตามเสียง",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.3,
+        "pair": "01/01B",
+        "cast": [
+          "01/01B"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "flee",
+      "label": "วิ่งหนีสุดแรง",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.5,
+        "pair": "13/13A",
+        "cast": [
+          "13/13A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "glance",
+      "label": "เหลียวหลังขณะวิ่ง",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.86,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 270
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "stop",
+      "label": "เบรกกะทันหัน",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.25,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "escape",
+      "label": "เห็นภัยแล้วหนี",
+      "group": "R9",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 9,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "riseFront",
+      "label": "ยันตัวลุกจากท่าคว่ำ",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.3,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "riseBack",
+      "label": "พลิกตัวลุกจากท่าหงาย",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.6,
+        "pair": "07/07B",
+        "cast": [
+          "07/07B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "crawl",
+      "label": "คลานต่ำ",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.1,
+        "pair": "17/17A",
+        "cast": [
+          "17/17A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "cover",
+      "label": "หมอบหลบ",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.6,
+        "pair": "02/02B",
+        "cast": [
+          "02/02B"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "sneak",
+      "label": "ย่องผ่านจุดอันตราย",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.3,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "vault",
+      "label": "ข้ามเครื่องกีดขวาง",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.65,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "knock",
+      "label": "เคาะประตู",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.8,
+        "pair": "01/01B",
+        "cast": [
+          "01/01B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "openDoor",
+      "label": "เปิดประตู",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "flashlight",
+      "label": "ส่องไฟฉาย",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.6,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "peekCorner",
+      "label": "แอบชะโงกมองมุมกำแพง",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "barricade",
+      "label": "ดันของขวางประตู",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "handsUp",
+      "label": "ยกมือยอมแพ้/ชะงัก",
+      "group": "R10",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "sit",
+      "label": "นั่งเก้าอี้",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.1,
+        "pair": "03/03A",
+        "cast": [
+          "03/03A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "squat",
+      "label": "นั่งยอง",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.85,
+        "pair": "04/04B",
+        "cast": [
+          "04/04B"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project",
+      "master": "squat"
+    },
+    {
+      "id": "pick",
+      "label": "ก้มเก็บโทรศัพท์",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.9,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "scroll",
+      "label": "เลื่อนดูมือถือ",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.3,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "call",
+      "label": "รับสายโทรศัพท์",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "09/09B",
+        "cast": [
+          "09/09B"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "point",
+      "label": "ชี้บอกทาง",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.8,
+        "pair": "16/16A",
+        "cast": [
+          "16/16A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "wave",
+      "label": "โบกมือเรียก",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.95,
+        "pair": "14/14A",
+        "cast": [
+          "14/14A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "talk",
+      "label": "คุยอธิบายออกท่ามือ",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.4,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "shrug",
+      "label": "ยักไหล่สงสัย",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.8,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "typeDesk",
+      "label": "นั่งพิมพ์งาน",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "03/03A",
+        "cast": [
+          "03/03A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "eatDrink",
+      "label": "ดื่มน้ำ/กิน",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "03/03A",
+        "cast": [
+          "03/03A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "sleepWake",
+      "label": "นอนหลับแล้วสะดุ้งตื่น",
+      "group": "R11",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.6,
+        "pair": "02/02B",
+        "cast": [
+          "02/02B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "drag",
+      "label": "เดินลากขา",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.5,
+        "pair": "05/Z05",
+        "cast": [
+          "05/Z05"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "lurch",
+      "label": "เดินเซเสียหลัก",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.5,
+        "pair": "23/Z23",
+        "cast": [
+          "23/Z23"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "twitch",
+      "label": "กระตุกอยู่กับที่",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.85,
+        "pair": "01/Z01",
+        "cast": [
+          "01/Z01"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "alert",
+      "label": "หันหาเสียง",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.55,
+        "pair": "16/Z16",
+        "cast": [
+          "16/Z16"
+        ],
+        "angle": 135
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "chase",
+      "label": "วิ่งไล่",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.92,
+        "pair": "07/Z07",
+        "cast": [
+          "07/Z07"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "bite",
+      "label": "พุ่งกัด",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.4,
+        "pair": "05/Z05",
+        "cast": [
+          "05/Z05"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "zCrawl",
+      "label": "คลานไล่",
+      "group": "R12",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.46,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "push",
+      "label": "ผลักให้ถอย",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.6,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A",
+          "26/26A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "pull",
+      "label": "ดึงแขนให้ตามมา",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "03/03A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "support",
+      "label": "พยุงคนเจ็บ",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.6,
+        "pair": "18/18A",
+        "cast": [
+          "18/18A",
+          "03/03A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "carry",
+      "label": "แบกคนออกจากพื้นที่",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.6,
+        "pair": "20/20A",
+        "cast": [
+          "20/20A",
+          "13/13B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "grab",
+      "label": "กระชากเสื้อ",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.6,
+        "pair": "05/05B",
+        "cast": [
+          "05/05B",
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "help",
+      "label": "ช่วยดึงคนลุกขึ้น",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.45,
+        "pair": "18/18B",
+        "cast": [
+          "18/18B",
+          "03/03A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "giveItem",
+      "label": "ยื่นของให้กัน",
+      "group": "R13",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A",
+          "03/03A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "punch",
+      "label": "ต่อยหมัดชุด",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.4,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "kick",
+      "label": "เตะสูง",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.45,
+        "pair": "07/07B",
+        "cast": [
+          "07/07B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "kick"
+    },
+    {
+      "id": "elbow",
+      "label": "ตีศอก",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.25,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "knee",
+      "label": "ยกเข่า",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.35,
+        "pair": "02/02B",
+        "cast": [
+          "02/02B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "knee"
+    },
+    {
+      "id": "guard",
+      "label": "ตั้งการ์ด",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.5,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project",
+      "master": "guard"
+    },
+    {
+      "id": "bat",
+      "label": "เหวี่ยงไม้",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.55,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "dodge",
+      "label": "ก้มหลบ",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.25,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "spin",
+      "label": "หมุนตัวหลบ",
+      "group": "R14",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.45,
+        "pair": "07/07B",
+        "cast": [
+          "07/07B"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "ride",
+      "label": "ขี่มอเตอร์ไซค์",
+      "group": "R15",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 2.3,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "ride"
+    },
+    {
+      "id": "pillion",
+      "label": "ซ้อนวิน",
+      "group": "R15",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.3,
+        "pair": "01/01A",
+        "cast": [
+          "07/07A",
+          "01/01A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "board",
+      "label": "ขึ้นรถเมล์",
+      "group": "R15",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.75,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "exit",
+      "label": "ลงรถเมล์",
+      "group": "R15",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.75,
+        "pair": "07/07B",
+        "cast": [
+          "07/07B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "rail",
+      "label": "จับราวรถไฟ",
+      "group": "R15",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.4,
+        "pair": "01/01B",
+        "cast": [
+          "01/01B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "drive",
+      "label": "ขับรถ",
+      "group": "R15",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.6,
+        "pair": "24/24A",
+        "cast": [
+          "24/24A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "pant",
+      "label": "ก้มตัวหอบเหนื่อย",
+      "group": "R16",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.3,
+        "pair": "07/07A",
+        "cast": [
+          "07/07A"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "sob",
+      "label": "ร้องไห้เช็ดน้ำตา",
+      "group": "R16",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.45,
+        "pair": "01/01A",
+        "cast": [
+          "01/01A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "laugh",
+      "label": "หัวเราะตัวโยน",
+      "group": "R16",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "head",
+      "label": "ยกมือกุมหัว",
+      "group": "R16",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 1.95,
+        "pair": "13/13A",
+        "cast": [
+          "13/13A"
+        ],
+        "angle": 0
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "shake",
+      "label": "ตัวสั่นด้วยความกลัว",
+      "group": "R16",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2,
+        "pair": "01/01B",
+        "cast": [
+          "01/01B"
+        ],
+        "angle": 45
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "kneel",
+      "label": "ทรุดลงกับพื้น",
+      "group": "R16",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/actions.js",
+      "scene": {
+        "seconds": 2.25,
+        "pair": "02/02B",
+        "cast": [
+          "02/02B"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project"
+    },
+    {
+      "id": "f3.rushFront",
+      "label": "จู่โจมจากหน้า",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 2.5,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "rushFront"
+    },
+    {
+      "id": "f3.feedFront",
+      "label": "กินศพท่าหงาย",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 2.75,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "feedFront"
+    },
+    {
+      "id": "f3.rushBack",
+      "label": "จู่โจมจากหลัง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 2.5,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "rushBack"
+    },
+    {
+      "id": "f3.feedBack",
+      "label": "กินศพท่าคว่ำ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 2.75,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "feedBack"
+    },
+    {
+      "id": "f3.roll",
+      "label": "ม้วนหน้า",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.86,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "roll",
+      "r8": "roll"
+    },
+    {
+      "id": "f3.dash",
+      "label": "พุ่งตัวต่ำ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.98,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "dash"
+    },
+    {
+      "id": "f3.duck",
+      "label": "ย่อหลบ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.12,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "duck"
+    },
+    {
+      "id": "f3.land",
+      "label": "ลงพื้นข้างเดียว",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.24,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "land"
+    },
+    {
+      "id": "f3.jump",
+      "label": "กระโดดสูง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.24,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "jump",
+      "r8": "jump"
+    },
+    {
+      "id": "f3.broad",
+      "label": "กระโดดไกล",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.42,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "broad"
+    },
+    {
+      "id": "f3.box",
+      "label": "กระโดดขึ้นกล่อง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.48,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "box"
+    },
+    {
+      "id": "f3.leap",
+      "label": "วิ่งกระโดด",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.14,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "leap"
+    },
+    {
+      "id": "f3.batter",
+      "label": "ตั้งท่าตีเบสบอล",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.3,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "batter"
+    },
+    {
+      "id": "f3.shoulder",
+      "label": "เกาะกัดไหล่",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.64,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "shoulder"
+    },
+    {
+      "id": "f3.upperArm",
+      "label": "กัดต้นแขน",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.58,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "upperArm"
+    },
+    {
+      "id": "f3.wrist",
+      "label": "กัดท่อนแขน",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.45,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "wrist"
+    },
+    {
+      "id": "f3.grapple",
+      "label": "ยื้อกันบนพื้น",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "ensemble",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.8,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A",
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "grapple"
+    },
+    {
+      "id": "f3.walk",
+      "label": "เดินปกติ",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.06,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "walk",
+      "r8": "walk",
+      "seconds": 1.06,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "walk",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.run",
+      "label": "วิ่งปกติ",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 0.62,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "run",
+      "seconds": 0.62,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "run",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.brake",
+      "label": "เบรกวิ่ง",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.05,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "brake",
+      "seconds": 1.05,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "stop",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.turn",
+      "label": "กลับตัว 180°",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.12,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "turn",
+      "seconds": 1.12,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "turn",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.stairUp",
+      "label": "เดินขึ้นบันได",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 3.2,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "stairUp"
+    },
+    {
+      "id": "f3.stairDown",
+      "label": "เดินลงบันได",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 3,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "stairDown"
+    },
+    {
+      "id": "f3.idleBreath",
+      "label": "ยืนหายใจ",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 2.4,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "idleBreath",
+      "seconds": 2.4,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "idle",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.walkSlow",
+      "label": "เดินช้า V2",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.48,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "walkSlow"
+    },
+    {
+      "id": "f3.walkBrisk",
+      "label": "เดินรีบ V3",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.82,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "walkBrisk"
+    },
+    {
+      "id": "f3.walkHeavy",
+      "label": "เดินหนัก V4",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.36,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "walkHeavy"
+    },
+    {
+      "id": "f3.jogLight",
+      "label": "วิ่งเหยาะ V1",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.74,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "jogLight"
+    },
+    {
+      "id": "f3.runPanic",
+      "label": "วิ่งหนีตาย V3",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 0.5,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "runPanic",
+      "seconds": 0.5,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "sprint",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.runClassic",
+      "label": "วิ่งมาตรฐาน V4",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.66,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "runClassic"
+    },
+    {
+      "id": "f3.slopeWalk",
+      "label": "เดินขึ้นทางลาด",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.14,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "slopeWalk"
+    },
+    {
+      "id": "f3.jumpHop",
+      "label": "กระโดดอยู่กับที่ V1",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.84,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "jumpHop"
+    },
+    {
+      "id": "f3.jumpArc",
+      "label": "กระโดดพุ่งโค้ง V2",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.32,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "jumpArc"
+    },
+    {
+      "id": "f3.leapVault",
+      "label": "กระโดดไกล V3",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.12,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "leapVault"
+    },
+    {
+      "id": "f3.vaultOver",
+      "label": "ปีนข้าม",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.42,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "vaultOver"
+    },
+    {
+      "id": "f3.stealthWalk",
+      "label": "ย่อตัวย่อง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.34,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "stealthWalk"
+    },
+    {
+      "id": "f3.crawlLow",
+      "label": "หมอบคลาน",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.44,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "crawlLow"
+    },
+    {
+      "id": "f3.ladderClimb",
+      "label": "ปีนบันไดลิง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.36,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "ladderClimb"
+    },
+    {
+      "id": "f3.bellyCrawl",
+      "label": "คลานราบคอมมานโด",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.56,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "bellyCrawl",
+      "seconds": 1.56,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "crawl",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.diveDodge",
+      "label": "พุ่งหลบลงพื้น",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.34,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "diveDodge"
+    },
+    {
+      "id": "f3.martialStance",
+      "label": "ตั้งท่าพร้อมสู้",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.4,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "martialStance"
+    },
+    {
+      "id": "f3.punchCombo",
+      "label": "ชกหมัดชุด 1-2",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.96,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "punchCombo"
+    },
+    {
+      "id": "f3.uppercut",
+      "label": "หมัดเสยอัปเปอร์คัต",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.98,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "uppercut"
+    },
+    {
+      "id": "f3.roundKick",
+      "label": "เตะตวัดสูง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.04,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "roundKick"
+    },
+    {
+      "id": "f3.lowSweep",
+      "label": "เตะกวาดพื้น",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.12,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "lowSweep"
+    },
+    {
+      "id": "f3.flyKick",
+      "label": "กระโดดถีบกลางอากาศ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.14,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "flyKick"
+    },
+    {
+      "id": "f3.flyKnee",
+      "label": "เข่าลอยกลางอากาศ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.06,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "flyKnee"
+    },
+    {
+      "id": "f3.axeKick",
+      "label": "เตะสับลงสูง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.08,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "axeKick"
+    },
+    {
+      "id": "f3.heavyCleave",
+      "label": "ฟาดอาวุธสองมือ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.2,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "heavyCleave"
+    },
+    {
+      "id": "f3.spearThrust",
+      "label": "แทงพุ่งตัว",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.04,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "spearThrust"
+    },
+    {
+      "id": "f3.spearThrow",
+      "label": "ขว้างสุดแรง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.12,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "spearThrow"
+    },
+    {
+      "id": "f3.swordSlash",
+      "label": "ฟันดาบ 2 จังหวะ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.16,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "swordSlash"
+    },
+    {
+      "id": "f3.knifeStab",
+      "label": "แทงมีดระยะประชิด",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.88,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "knifeStab"
+    },
+    {
+      "id": "f3.pushForce",
+      "label": "ผลักสุดแรง/ดันประตู",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.08,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "pushForce"
+    },
+    {
+      "id": "f3.hurtStagger",
+      "label": "โดนกระแทก/เซถอย",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.08,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "hurtStagger",
+      "seconds": 1.08,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "trip",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.shotKnockback",
+      "label": "โดนยิง/ระเบิดกระเด็น",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.32,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "shotKnockback"
+    },
+    {
+      "id": "f3.koCollapse",
+      "label": "ล้มสลบ/น็อคเอาท์",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.38,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "koCollapse",
+      "seconds": 1.38,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "fall",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.getUp",
+      "label": "ลุกจากพื้น",
+      "group": "R17",
+      "domain": "human",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.46,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "getUp",
+      "seconds": 1.46,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "rise",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.slideDash",
+      "label": "สไลด์ตัวต่ำ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.18,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "slideDash"
+    },
+    {
+      "id": "f3.pickupLow",
+      "label": "ก้มเก็บของ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.26,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "pickupLow"
+    },
+    {
+      "id": "f3.pantExhaust",
+      "label": "หอบเหนื่อย",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.36,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "pantExhaust"
+    },
+    {
+      "id": "f3.waveCall",
+      "label": "โบกมือเรียก/เฮ",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.3,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "waveCall"
+    },
+    {
+      "id": "f3.pistolAim",
+      "label": "ยิงปืนพกยืนเล็ง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.04,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "pistolAim"
+    },
+    {
+      "id": "f3.pistolCrouch",
+      "label": "ยิงปืนพกนั่งคุกเข่า",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.1,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "pistolCrouch"
+    },
+    {
+      "id": "f3.pistolWalk",
+      "label": "เดินเล็งปืนพก",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.16,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "pistolWalk"
+    },
+    {
+      "id": "f3.rifleFire",
+      "label": "ยิงปืนไรเฟิล/ลูกซอง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.08,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "rifleFire"
+    },
+    {
+      "id": "f3.proneSnipe",
+      "label": "หมอบซุ่มยิงสไนเปอร์",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.28,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "proneSnipe"
+    },
+    {
+      "id": "f3.rpgFire",
+      "label": "ยิงจรวดประทับบ่า",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.24,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "rpgFire"
+    },
+    {
+      "id": "f3.bowShoot",
+      "label": "ง้างธนูยิง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.36,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "bowShoot"
+    },
+    {
+      "id": "f3.grenadeThrow",
+      "label": "ขว้างระเบิด/ขวดเพลิง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.18,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "grenadeThrow"
+    },
+    {
+      "id": "f3.faceDown",
+      "label": "ล้มคว่ำหน้า",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.42,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "faceDown",
+      "r8": "faceDown"
+    },
+    {
+      "id": "f3.faceUp",
+      "label": "ล้มหงายหลัง",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.55,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "faceUp",
+      "r8": "faceUp"
+    },
+    {
+      "id": "f3.chair",
+      "label": "นั่งเก้าอี้",
+      "group": "R17",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.65,
+        "pair": "02/02A",
+        "cast": [
+          "02/02A"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "chair"
+    },
+    {
+      "id": "f3.zIdleHunch",
+      "label": "ยืนก้มหน้านิ่ง/โยก",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 2.2,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zIdleHunch",
+      "seconds": 2.2,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "idle",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zIdleTwitch",
+      "label": "ยืนกระตุกคอ/ชักเกร็ง",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.85,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "zIdleTwitch"
+    },
+    {
+      "id": "f3.zAlertTurn",
+      "label": "หันตามเสียง/คำราม",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.36,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zAlertTurn",
+      "seconds": 1.36,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "turn",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zIdleStop",
+      "label": "หยุดชะงักก่อนพุ่ง",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.28,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zIdleStop",
+      "seconds": 1.28,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "stop",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zWalkDrag",
+      "label": "เดินลากขา",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.68,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zWalkDrag",
+      "seconds": 1.68,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "walk",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zWalkReach",
+      "label": "เดินยื่นแขน",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.54,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "zWalkReach"
+    },
+    {
+      "id": "f3.zWalkLurch",
+      "label": "เดินเซ/แขนเดียวเอื้อม",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.26,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zWalkLurch",
+      "seconds": 1.26,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "stagger",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zRunChase",
+      "label": "วิ่งไล่ล่า",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 0.64,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zRunChase",
+      "seconds": 0.64,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "run",
+        "aliases": [
+          "chase"
+        ]
+      }
+    },
+    {
+      "id": "f3.zRunStagger",
+      "label": "วิ่งเซผิดจังหวะ",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 0.78,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zRunStagger",
+      "seconds": 0.78,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "sprint",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zCrawlDrag",
+      "label": "คลานลากตัวตาม",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "loop",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.64,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zCrawlDrag",
+      "seconds": 1.64,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "crawl",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zAttackClaw",
+      "label": "ตะปบกรงเล็บมือเดียว",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 0.96,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "zAttackClaw"
+    },
+    {
+      "id": "f3.zAttackDouble",
+      "label": "ฟาดตะปบสองมือ",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.04,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "zAttackDouble"
+    },
+    {
+      "id": "f3.zBiteLunge",
+      "label": "พุ่งคว้ากัด",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.12,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zBiteLunge",
+      "seconds": 1.12,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "lunge",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zCrowdPush",
+      "label": "เบียดฝูงเอื้อมคว้า",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.18,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "zCrowdPush"
+    },
+    {
+      "id": "f3.zHurtRecoil",
+      "label": "โดนยิง/ชะงักถอย",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 0.92,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zHurtRecoil",
+      "seconds": 0.92,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "trip",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zDeathBack",
+      "label": "ล้มหงายตาย",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "scene",
+      "source": "creative/pose_rig/p9/scenes/catalog.js",
+      "scene": {
+        "seconds": 1.36,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "sample+project",
+      "master": "zDeathBack"
+    },
+    {
+      "id": "f3.zDeathForward",
+      "label": "ทรุดเข่าล้มคว่ำตาย",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.34,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zDeathForward",
+      "seconds": 1.34,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "fall",
+        "aliases": []
+      }
+    },
+    {
+      "id": "f3.zRiseUnnatural",
+      "label": "ลุกผิดธรรมชาติ",
+      "group": "R18",
+      "domain": "zombie",
+      "status": "READY",
+      "controls": "once",
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "scene": {
+        "seconds": 1.68,
+        "pair": "02/Z02",
+        "cast": [
+          "02/Z02"
+        ],
+        "angle": 90
+      },
+      "rigTest": "waypoint+pose",
+      "master": "zRiseUnnatural",
+      "seconds": 1.68,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "rise",
+        "aliases": []
+      }
+    },
+    {
+      "id": "view.h.look",
+      "label": "ยืนเหลียวมองข้าง",
+      "domain": "human",
+      "group": "P9",
+      "status": "READY",
+      "controls": "loop",
+      "master": "idleBreath",
+      "seconds": 2.4,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "look",
+        "aliases": []
+      },
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "rigTest": "waypoint+pose"
+    },
+    {
+      "id": "view.h.lookBack",
+      "label": "วิ่งเหลียวหลัง",
+      "domain": "human",
+      "group": "P9",
+      "status": "READY",
+      "controls": "loop",
+      "master": "run",
+      "seconds": 0.62,
+      "oneScene": {
+        "type": "p9",
+        "pair": "W05/T05",
+        "zombie": false,
+        "motion": "lookBack",
+        "aliases": []
+      },
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "rigTest": "waypoint+pose"
+    },
+    {
+      "id": "view.z.look",
+      "label": "กระตุกพร้อมเหลียวมอง",
+      "domain": "zombie",
+      "group": "P9",
+      "status": "READY",
+      "controls": "loop",
+      "master": "zIdleTwitch",
+      "seconds": 1.85,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "look",
+        "aliases": []
+      },
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "rigTest": "waypoint+pose"
+    },
+    {
+      "id": "view.z.lookBack",
+      "label": "วิ่งเหลียวหลัง",
+      "domain": "zombie",
+      "group": "P9",
+      "status": "READY",
+      "controls": "loop",
+      "master": "zRunChase",
+      "seconds": 0.64,
+      "oneScene": {
+        "type": "p9",
+        "pair": "02/Z02",
+        "zombie": true,
+        "motion": "lookBack",
+        "aliases": []
+      },
+      "source": ".agents/skills/wit-production/scripts/angle.js",
+      "rigTest": "waypoint+pose"
+    },
+    {
+      "id": "p4.stop",
+      "label": "หยุดเดิน",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.startle",
+      "label": "สะดุ้ง",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.retreat",
+      "label": "ถอยกลัว",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.brace",
+      "label": "ตั้งหลักยัน",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.trip",
+      "label": "สะดุด",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.catch",
+      "label": "ก้าวรับตัว",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.balance",
+      "label": "คืนสมดุล",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.kneel",
+      "label": "ย่อเข่าทรุด",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p4.sit",
+      "label": "นั่งงอเข่า",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/sequence.js",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "seq.escape",
+      "label": "ถือมือถือ เหลียว ปล่อยแล้วหนี",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/p4.json",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "seq.fall",
+      "label": "ชะงัก ถอย วิ่งล้ม นั่งแล้วลุก",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/p4.json",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "seq.carry",
+      "label": "ถือกระเป๋า โบก วิ่งแล้วเบรก",
+      "group": "P4",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "sequence",
+      "source": "creative/pose_rig/p4.json",
+      "rigTest": "sequence"
+    },
+    {
+      "id": "p6.A",
+      "label": "ทางสวน · อโศก",
+      "group": "P6",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "02/02A",
+        "W13/T13",
+        "23/Z23"
+      ],
+      "seconds": 8,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.B1",
+      "label": "อย่าขึ้น · กระจก",
+      "group": "P6",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "01/01A"
+      ],
+      "seconds": 6,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.B2",
+      "label": "วิทยุเทปชมพู",
+      "group": "P6",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "03/03A",
+        "05/Z05"
+      ],
+      "seconds": 8,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.C",
+      "label": "สวนกันที่บันได",
+      "group": "P6",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "02/02A",
+        "09/09A"
+      ],
+      "seconds": 8,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.D1",
+      "label": "ทางเท้า · กลับคอนโด",
+      "group": "P6",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "14/C03"
+      ],
+      "seconds": 4,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.D2",
+      "label": "ซ้อนวิน · ถนนสุขุมวิท",
+      "group": "P6",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "14/C03",
+        "07/07A"
+      ],
+      "seconds": 4,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.D3",
+      "label": "ท่าเรือ · จับราวลงเรือ",
+      "group": "P6",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "14/C03"
+      ],
+      "seconds": 4,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "p6.D4",
+      "label": "รถติด · ลงเดินต่อ",
+      "group": "P6",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "blocking",
+      "source": "creative/pose_rig/p6.js",
+      "cast": [
+        "14/C03"
+      ],
+      "seconds": 4,
+      "rigTest": "p6.build"
+    },
+    {
+      "id": "g.railSlip",
+      "label": "S01 F0–35 มือหลุดจากราว",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/opening.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.crossFlow",
+      "label": "S02 F36–71 ฝูงชนสวนทาง",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/opening.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.radioDrop",
+      "label": "S03 F72–119 วิทยุหล่น",
+      "group": "g",
+      "domain": "prop",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/opening.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.phoneLook",
+      "label": "S04 F120–179 หยุดเลื่อน เงยหน้าจากมือถือ",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/opening.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.mapPoint",
+      "label": "S05 F180–215 นิ้วค้างชดเชยรถโยก",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/opening.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.split",
+      "label": "S14 F722–743 สามคนแยกทาง ยกแขนออก",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "de65e5c:creative/p3g/camera/s14_s45_49_stage.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.descent",
+      "label": "S19 ลงทีละขั้น ล็อกฝ่าเท้า G03",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/steps.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.brake",
+      "label": "S20 ย่อถ่ายน้ำหนักเบรกซ้าย F1125 ไหล่ F1129 สะโพก F1135",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/polish.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.board",
+      "label": "S21 F1164–1223 ก้าวข้ามธรณีเข้ารถไฟ หมุนหันหลัง",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/polish.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.touch",
+      "label": "S20 มือซ้ายแตะต้นแขนขวา F1126–1128",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/v4.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.chin",
+      "label": "S49 หันคางต่อ ค้าง F3227–3238",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/v4.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.brace",
+      "label": "S19 คนด้านหน้ากางแขนยัน",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/render.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.pull",
+      "label": "S45 ยกมือ F2904 แตะแขน F2922 รั้งเสื้อ F2926 คลิปแตะกระดุม F2940",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/render.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.swing",
+      "label": "S46 สายบัตรแกว่งเลยแล้วคืนครึ่งระยะ",
+      "group": "g",
+      "domain": "prop",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/render.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "g.release",
+      "label": "S48 คลายมือ เริ่มหันคาง F3132",
+      "group": "g",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/p3g/motion/render.cjs",
+      "rigTest": "source only"
+    },
+    {
+      "id": "asok.walk",
+      "label": "0–3s เดินแกว่งกระเป๋า",
+      "group": "asok",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/motion_15/shot.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "asok.notice",
+      "label": "3–5s หยุด หันหัวนำตัว",
+      "group": "asok",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/motion_15/shot.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "asok.guard",
+      "label": "5–8s รปภ. เซเข้าหา",
+      "group": "asok",
+      "domain": "zombie",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/motion_15/shot.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "asok.pivot",
+      "label": "8–11s ถอย เสียหลัก ย่อหมุนหนี",
+      "group": "asok",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/motion_15/shot.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "asok.pursuit",
+      "label": "11–15s วิ่งไล่คู่",
+      "group": "asok",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/motion_15/shot.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "early.scare",
+      "label": "พระเอกตกใจพูดกับภาพ รปภ. โผล่",
+      "group": "early",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/motion.html",
+      "rigTest": "source only"
+    },
+    {
+      "id": "early.reveal",
+      "label": "เฉลย รปภ. หันที่ประตูรถ รุ่น V2–V3",
+      "group": "early",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "legacy",
+      "source": "creative/phase_05/f3_v3/scene.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "pilot.T15",
+      "label": "วิ่งขนานชานชาลา",
+      "group": "pilot",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/environments/handoff/pilots/motion.json",
+      "rigTest": "source only"
+    },
+    {
+      "id": "pilot.T17",
+      "label": "วิ่งตามแนวลึกในทางเดินและเลี้ยวออก",
+      "group": "pilot",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "creative/environments/handoff/pilots/motion.json",
+      "rigTest": "source only"
+    },
+    {
+      "id": "world.stride",
+      "label": "ล็อกก้าวเดินหรือวิ่งตามระยะโลกและจุดพัก",
+      "group": "world",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "world",
+      "source": ".agents/skills/wit-production/scripts/world_motion.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep1.offer",
+      "label": "ชี้เตือน ยื่นช่วย ถูกจับแขน",
+      "group": "ep1",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP001/v1.4/g5/p0/motion.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep1.jaw",
+      "label": "ยื้อแขนตามกรามแล้วดึงหลุด",
+      "group": "ep1",
+      "domain": "mixed",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP001/v1.4/g5/p0/motion.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep1.bump",
+      "label": "เซชนคนหลัง กระเป๋าตามแรง",
+      "group": "ep1",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP001/v1.4/g5/p0/motion.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep1.aisle",
+      "label": "วิ่งผ่านฝูงชนในทางเดิน SH24",
+      "group": "ep1",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP001/v1.4/g5/full.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep1.ear",
+      "label": "พับข้อศอกยกโทรศัพท์แนบหู",
+      "group": "ep1",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP001/v1.4/g5/full.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep2.tremble",
+      "label": "SH14 มือสั่น",
+      "group": "ep2",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP002/motion/ep002_director.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep2.sighCue",
+      "label": "SH18 หยุดดูจอด้วย freeze แทนถอนหายใจ",
+      "group": "ep2",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP002/motion/ep002_director.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep2.wound",
+      "label": "R03 มือมีแผลในภาพใกล้",
+      "group": "ep2",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "569fb40:episodes/EP002/r03/motion/r03_director.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep2.phone",
+      "label": "R03 สามคนเคลื่อนและหยุดในคลิปมือถือ",
+      "group": "ep2",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "569fb40:episodes/EP002/r03/motion/r03_director.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep3.hush",
+      "label": "นิ้วชี้จรดปากสั่งเงียบ",
+      "group": "ep3",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP003/r04/preview/r05.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "ep3.handset",
+      "label": "แนบหูสลับมือและระยะ",
+      "group": "ep3",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "episodes/EP003/r04/preview/r05.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "hq.press",
+      "label": "HQ03 นิ้วกดปุ่มคิว",
+      "group": "hq",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "production/pilots/hospital_queue/visual/visual.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "hq.side",
+      "label": "HQ04 ก้าวสั้นหลบคนละทาง",
+      "group": "hq",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "production/pilots/hospital_queue/visual/visual.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "hq.chair",
+      "label": "HQ05–07 โน้มลุกจากเก้าอี้และยื่นมือ",
+      "group": "hq",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "production/pilots/hospital_queue/visual/visual.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "full.phone",
+      "label": "อ่านแจ้งเตือน สะดุ้ง กลับมองมือถือ",
+      "group": "full",
+      "domain": "human",
+      "status": "ADAPT",
+      "controls": "shot",
+      "source": "production/full/stage.js",
+      "rigTest": "source only"
+    },
+    {
+      "id": "gap.M039",
+      "label": "กอดอก",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M040",
+      "label": "มองนาฬิกา",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M044",
+      "label": "ปิดปาก",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M051",
+      "label": "ถอนหายใจ",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M052",
+      "label": "กำหมัดโกรธ",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M054",
+      "label": "กุมท้องฝืนกลั้น",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M055",
+      "label": "เช็ดเหงื่อ",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M078",
+      "label": "ปิดประตู",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M082",
+      "label": "ประคองเด็ก",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M083",
+      "label": "สะพายกระเป๋า",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M084",
+      "label": "ลากกระเป๋า",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    },
+    {
+      "id": "gap.M085",
+      "label": "เบียดผ่านคน",
+      "domain": "human",
+      "group": "P6-gap",
+      "status": "MISSING",
+      "controls": "none",
+      "source": "creative/pose_rig/p6_catalog.json",
+      "rigTest": "no dedicated key"
+    }
+  ],
+  "requests": [
+    {
+      "code": "M026",
+      "label": "ยืนหายใจ",
+      "ids": [
+        "f3.idleBreath",
+        "p6.B1"
+      ],
+      "prior": "preview",
+      "scene": "B1",
+      "range": [
+        0,
+        6
+      ]
+    },
+    {
+      "code": "M027",
+      "label": "ถ่ายน้ำหนัก",
+      "ids": [
+        "g.brake"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M028",
+      "label": "เดินปกติ",
+      "ids": [
+        "f3.walk",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        0,
+        1.54
+      ]
+    },
+    {
+      "code": "M029",
+      "label": "เดินช้า",
+      "ids": [
+        "f3.walkSlow"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M030",
+      "label": "เดินรีบ",
+      "ids": [
+        "f3.walkBrisk",
+        "p6.D1"
+      ],
+      "prior": "preview",
+      "scene": "D1",
+      "range": [
+        0,
+        4
+      ]
+    },
+    {
+      "code": "M031",
+      "label": "วิ่งปกติ",
+      "ids": [
+        "f3.run",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        5.32,
+        8
+      ]
+    },
+    {
+      "code": "M032",
+      "label": "วิ่งหนี",
+      "ids": [
+        "f3.runPanic"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M033",
+      "label": "หยุดเดิน",
+      "ids": [
+        "p4.stop",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        1.54,
+        2.21
+      ]
+    },
+    {
+      "code": "M034",
+      "label": "เบรกวิ่ง",
+      "ids": [
+        "f3.brake"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M035",
+      "label": "กลับตัว 180°",
+      "ids": [
+        "f3.turn",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        4.32,
+        5.32
+      ]
+    },
+    {
+      "code": "M036",
+      "label": "มองข้าง",
+      "ids": [
+        "view.h.look"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M037",
+      "label": "ดูมือถือ",
+      "ids": [
+        "scroll",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        0,
+        3.27
+      ]
+    },
+    {
+      "code": "M038",
+      "label": "โทรศัพท์แนบหู",
+      "ids": [
+        "call"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M039",
+      "label": "กอดอก",
+      "ids": [
+        "gap.M039"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M040",
+      "label": "มองนาฬิกา",
+      "ids": [
+        "gap.M040"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M041",
+      "label": "สะดุ้ง",
+      "ids": [
+        "p4.startle",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        2.21,
+        2.94
+      ]
+    },
+    {
+      "code": "M042",
+      "label": "ชะงัก",
+      "ids": [
+        "freeze",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        3.51,
+        4.4
+      ]
+    },
+    {
+      "code": "M043",
+      "label": "ถอยกลัว",
+      "ids": [
+        "p4.retreat",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        2.94,
+        3.65
+      ]
+    },
+    {
+      "code": "M044",
+      "label": "ปิดปาก",
+      "ids": [
+        "gap.M044"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M045",
+      "label": "กุมหัว",
+      "ids": [
+        "head"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M046",
+      "label": "ตัวสั่น",
+      "ids": [
+        "shake"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M047",
+      "label": "ร้องไห้ไหล่กระตุก",
+      "ids": [
+        "sob"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M048",
+      "label": "คุกเข่าสิ้นหวัง",
+      "ids": [
+        "kneel"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M049",
+      "label": "หัวเราะตัวงอ",
+      "ids": [
+        "laugh"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M050",
+      "label": "ยักไหล่",
+      "ids": [
+        "shrug"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M051",
+      "label": "ถอนหายใจ",
+      "ids": [
+        "gap.M051"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M052",
+      "label": "กำหมัดโกรธ",
+      "ids": [
+        "gap.M052"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M053",
+      "label": "หอบ",
+      "ids": [
+        "pant",
+        "p6.C"
+      ],
+      "prior": "preview",
+      "scene": "C",
+      "range": [
+        6.81,
+        8
+      ]
+    },
+    {
+      "code": "M054",
+      "label": "กุมท้องฝืนกลั้น",
+      "ids": [
+        "gap.M054"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M055",
+      "label": "เช็ดเหงื่อ",
+      "ids": [
+        "gap.M055"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M056",
+      "label": "วิ่งเหลียว",
+      "ids": [
+        "view.h.lookBack",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        5.53,
+        6.32
+      ]
+    },
+    {
+      "code": "M057",
+      "label": "สะดุดทรงตัว",
+      "ids": [
+        "p6.C"
+      ],
+      "prior": "preview",
+      "scene": "C",
+      "range": [
+        3.35,
+        6.81
+      ]
+    },
+    {
+      "code": "M058",
+      "label": "ลุกจากหงาย",
+      "ids": [
+        "riseBack"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M059",
+      "label": "ลุกจากคว่ำ",
+      "ids": [
+        "riseFront"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M060",
+      "label": "คลานหนี",
+      "ids": [
+        "f3.crawlLow"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M061",
+      "label": "หมอบคลาน",
+      "ids": [
+        "f3.crawlLow"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M062",
+      "label": "ย่อง",
+      "ids": [
+        "f3.stealthWalk"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M063",
+      "label": "ย่อตัวย่อง",
+      "ids": [
+        "f3.stealthWalk"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M064",
+      "label": "แอบมองมุมกำแพง",
+      "ids": [
+        "peekCorner"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M065",
+      "label": "วิ่งขึ้นบันได",
+      "ids": [
+        "f3.stairUp"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M066",
+      "label": "วิ่งลงบันได",
+      "ids": [
+        "p6.C"
+      ],
+      "prior": "preview",
+      "scene": "C",
+      "range": [
+        1.52,
+        3.35
+      ]
+    },
+    {
+      "code": "M067",
+      "label": "เดินขึ้นบันได",
+      "ids": [
+        "f3.stairUp",
+        "p6.C"
+      ],
+      "prior": "preview",
+      "scene": "C",
+      "range": [
+        1.21,
+        6.2
+      ]
+    },
+    {
+      "code": "M068",
+      "label": "เดินลงบันได",
+      "ids": [
+        "f3.stairDown",
+        "p6.D3"
+      ],
+      "prior": "preview",
+      "scene": "D3",
+      "range": [
+        0.33,
+        2.35
+      ]
+    },
+    {
+      "code": "M069",
+      "label": "ปีนข้าม",
+      "ids": [
+        "f3.vaultOver"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M070",
+      "label": "วิ่งหลบคน",
+      "ids": [
+        "f3.run"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M071",
+      "label": "ชี้",
+      "ids": [
+        "point"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M072",
+      "label": "โบกเรียก",
+      "ids": [
+        "f3.waveCall"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M073",
+      "label": "โบกห้าม",
+      "ids": [
+        "p6.B1"
+      ],
+      "prior": "preview",
+      "scene": "B1",
+      "range": [
+        2.55,
+        4.1
+      ]
+    },
+    {
+      "code": "M074",
+      "label": "เก็บของ",
+      "ids": [
+        "f3.pickupLow",
+        "p6.B2"
+      ],
+      "prior": "preview",
+      "scene": "B2",
+      "range": [
+        1.55,
+        3.95
+      ]
+    },
+    {
+      "code": "M075",
+      "label": "ยื่นของ",
+      "ids": [
+        "giveItem",
+        "p6.B2"
+      ],
+      "prior": "preview",
+      "scene": "B2",
+      "range": [
+        4.28,
+        5.75
+      ]
+    },
+    {
+      "code": "M076",
+      "label": "รับของ",
+      "ids": [
+        "giveItem"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M077",
+      "label": "เปิดประตู",
+      "ids": [
+        "openDoor"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M078",
+      "label": "ปิดประตู",
+      "ids": [
+        "gap.M078"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M079",
+      "label": "ดันประตูค้าง",
+      "ids": [
+        "f3.pushForce"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M080",
+      "label": "ดึงเพื่อนวิ่ง",
+      "ids": [
+        "pull"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M081",
+      "label": "พยุงคน",
+      "ids": [
+        "support"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M082",
+      "label": "ประคองเด็ก",
+      "ids": [
+        "gap.M082"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M083",
+      "label": "สะพายกระเป๋า",
+      "ids": [
+        "gap.M083"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M084",
+      "label": "ลากกระเป๋า",
+      "ids": [
+        "gap.M084"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M085",
+      "label": "เบียดผ่านคน",
+      "ids": [
+        "gap.M085"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M086",
+      "label": "ซอมบี้ก้มหน้านิ่ง",
+      "ids": [
+        "f3.zIdleHunch"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M087",
+      "label": "ยืนโยก",
+      "ids": [
+        "f3.zIdleHunch",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        0,
+        1.8
+      ]
+    },
+    {
+      "code": "M088",
+      "label": "กระตุกคอ",
+      "ids": [
+        "f3.zIdleTwitch"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M089",
+      "label": "หันตามเสียง",
+      "ids": [
+        "f3.zAlertTurn"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M090",
+      "label": "ลากขา",
+      "ids": [
+        "f3.zWalkDrag"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M091",
+      "label": "เดินเซ",
+      "ids": [
+        "f3.zWalkLurch",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        2.25,
+        4.32
+      ]
+    },
+    {
+      "code": "M092",
+      "label": "เดินเร็วผิดจังหวะ",
+      "ids": [
+        "f3.zWalkLurch"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M093",
+      "label": "วิ่งไล่",
+      "ids": [
+        "f3.zRunChase"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M094",
+      "label": "วิ่งเซ",
+      "ids": [
+        "f3.zRunStagger"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M095",
+      "label": "เอื้อมมือ",
+      "ids": [
+        "f3.zWalkReach"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M096",
+      "label": "คลานตาม",
+      "ids": [
+        "f3.zCrawlDrag"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M097",
+      "label": "ลุกผิดธรรมชาติ",
+      "ids": [
+        "f3.zRiseUnnatural"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M098",
+      "label": "ล้มพยายามลุก",
+      "ids": [
+        "f3.zDeathForward",
+        "f3.zRiseUnnatural"
+      ],
+      "prior": "deferred"
+    },
+    {
+      "code": "M099",
+      "label": "เบียดฝูง",
+      "ids": [
+        "f3.zCrowdPush"
+      ],
+      "prior": "library"
+    },
+    {
+      "code": "M100",
+      "label": "หยุดก่อนเคลื่อน",
+      "ids": [
+        "f3.zIdleStop",
+        "p6.A"
+      ],
+      "prior": "preview",
+      "scene": "A",
+      "range": [
+        4.32,
+        8
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+**03 มูฟ** [ทะเบียน Motion ข้าม EP](creative/library/motion/README.md) · [JSON](creative/library/motion/motions.json) · wit/library/motion
 **00 · P3-F** · [ทะเบียน OneScene](.agents/skills/wit-stage-onescene/assets/catalog.json) จาก 0aee49e รวม GLB ใหม่ 9 ชิ้นสำหรับทดสอบภายใน [ข้อจำกัดการนำเข้า Studio](docs/p3_unified/F.md) · BTS ยังอนุญาตเฉพาะกาชาเดิม
 
 **02 · P3-E.2.1** · [Master Prompt V2.1, ทะเบียน A/C และสัญญาวัสดุ](creative/environments/stage_25d_art/p3e/README.md) · ภายในเท่านั้น รอตรวจสิทธิ์
