@@ -1,0 +1,37 @@
+# Skill: Universal Audio Selection & Anti-Collision (`wit-audio-library`)
+
+ใช้คู่มือนี้ทุกครั้งเมื่อ AI (`04 โทน` หรือทีมประกอบตอน) เลือกเสียงและวางคิวจาก `creative/library/audio/CATALOG.json` เพื่อใช้ซ้ำทุก EP ของ **SIGNAL STUDIO — WHAT IF THAILAND**
+
+## 1. ลำดับการเลือกเสียง (Decision Order)
+1. **เปิด `CATALOG.json` ก่อนเสมอ** — เลือก Sound ID ที่สถานะ `READY` หรือ `ADAPT` ก่อนห้ามสร้างระบบหรือเขียน DSP ซ้ำใหม่
+2. **แยกเสียงจริงกับ Procedural DSP:**
+   - รอบ Prototype / Blocking / Timing Sync → ใช้ `PROCEDURAL_DSP` (`READY` / `ADAPT`) ได้ทันที (สิทธิ์ปลอดภัย 100%, ไม่เสียเงิน)
+   - รอบ Final Mix เผยแพร่หารายได้ → ตรวจรายการ `ADAPT` และ `MISSING` เพื่อแทนด้วยเสียงบันทึกจริงที่มีสิทธิ์เชิงพาณิชย์
+3. **ห้ามเรียก Paid API หรือ Generate VO เอง** — ใช้ `SYS_VO_GEMINI_TTS` แบบ Offline Dry-Run เท่านั้นจนกว่าเจ้าของจะอนุมัติ `--execute`
+
+## 2. ตาราง Event → Sound ID & Bus
+| เหตุการณ์ในภาพ | Sound ID ที่เลือก | Bus | กฎเฉพาะ |
+|---|---|---|---|
+| ตัวละครลง/ขึ้นบันไดคอนกรีต | `FT_CONCRETE_STAIRS_RUBBER` | `FOLEY_SOLO` | 1 เฟรมสัมผัส = 1 คิว ตาม `contacts.json` / CSV |
+| ตัวละครเบรกกะทันหัน/ปักส้น | `FT_HEEL_PLANT_BRAKE` | `FOLEY_SOLO` | Duck `AMB_CROWD` `-5 dB`; ห้ามใส่ก้าวซ้ำช่วงค้างน้ำหนัก |
+| รองเท้าปัดก่อนกล้องเสียหลัก | `FT_SHOE_SCUFF_WET_TILE` + `IMP_CAMERA_BUMP` | `SFX_HERO` / `SFX_IMPACT` | วางปัดนำหน้ากล้องเอียง 2–4 เฟรม |
+| ก้าวขึ้น/เดินในรถไฟฟ้า | `FT_TRAIN_FLOOR_VINYL` + `DV_BTS_CABIN_AC_HUM` | `FOLEY_SOLO` / `AMB_TRAIN` | Hard-cut ออกจาก `AMB_BTS_CROWD_MURMUR`, หยุดก้าวเมื่อหมุนอยู่กับที่ |
+| ประตูรถไฟฟ้าปิด | `DV_BTS_DOOR_CLOSE` | `SFX_TRAIN` | ซิงก์ 3 จุด: เริ่มเลื่อน → ครึ่งทาง → ปิดสนิท |
+| เสื้อผ้า/ดึงเสื้อเชิ้ต | `FL_SHIRT_COLLARED_PULL` / `FL_CLOTH_MOVEMENT_RUSTLE` | `FOLEY_CLOTH` | คุมไม่เกิน `-18 dBFS` ไม่แย่ง VO |
+| คลิปสายบัตรกระทบกระดุมจริง | `FL_BUTTON_REAL_CLICK` | `SFX_PROP` | วาง 1 ครั้งตรงเฟรมสัมผัส (เช่น `F2940`) |
+| สายบัตรแกว่งมาโคร | `FL_LANYARD_CARD_TAP` | `SFX_PROP` | ลด `AMB_RAIN_BED` ลง `0.03` ก่อนเปิดเสียง |
+| คัตเข้าคลิปมือถือ/วิทยุตก | `IMP_PHONE_CUT_CRACK` | `SFX_IMPACT` | สั้น 1–2 เฟรม ไม่ลากหางเข้าช็อตเงียบ |
+| คำหยาบเซนเซอร์ `[ติ๊ด!]` | `ZH_CENSOR_BEEP_1000HZ` | `SFX_CENSOR` | แยก VO ก่อน/หลัง เว้น 8 เฟรม; **สงวน 1000 Hz เฉพาะ `[ติ๊ด!]`** |
+| ตัดดำจบตอน | `ZH_DOLLY_TENSION_RISER` → `0 sample` | `MASTER` | บังคับ `0` sample ตรงเฟรมดำสุดท้าย |
+
+## 3. กฎป้องกันเสียงซ้ำและเสียงชนกัน (Anti-Duplication & Anti-Collision)
+1. **ห้ามฝีเท้าฝูงชนซ้ำกับตัวละครหลัก:** `AMB_BTS_CROWD_MURMUR` ต้องเป็น diffuse bed (bandpass 180–920 Hz) ที่ไม่มีเสียงก้าวเดี่ยวเด่น
+2. **ห้ามวางก้าวซ้ำข้ามคัตหรือช่วงหยุดนิ่ง:** ไม่ interpolate ก้าวข้าม hard cut และห้ามใส่เสียงก้าวในเฟรมที่ตัวละครยืนค้าง/หมุนอยู่กับที่
+3. **แยกความถี่ไม่ให้โทนชนกัน:**
+   - `1000 Hz` สงวนเฉพาะ `ZH_CENSOR_BEEP_1000HZ` (`[ติ๊ด!]`) เท่านั้น
+   - เครื่องสแกนบัตร (`FL_CARD_READER_CHIME`) ใช้ `320 Hz` (ไม่ติด) / `1760+2340 Hz` (ไฟเขียว)
+   - ประตูรถไฟฟ้า (`DV_BTS_DOOR_CLOSE`) ใช้ chime `880+660 Hz`
+4. **Ducking & Loudness Lock:**
+   - ทุกช็อตที่มี `VO_MAIN` หรือ `VO_PA` ต้อง Duck `AMB_*` และ `BGM_*` ลง **`-8 dB`**
+   - Master ทุกคลิปต้องผ่าน `SYS_MIX_LOUDNORM_14` (`-14.0 LUFS`, True Peak ≤ `-1.0 dBTP`, 48 kHz Stereo PCM)
+5. **แยก Stem เสมอ:** ส่งออกแยกอย่างน้อย 5 บัส (`VO`, `FOLEY_SOLO`, `FOLEY_CLOTH`, `SFX`, `AMB/BGM`) เพื่อแก้ซ้ำได้โดยไม่ต้องสร้างใหม่
