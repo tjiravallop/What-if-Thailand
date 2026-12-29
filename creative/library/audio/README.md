@@ -19,6 +19,8 @@
 - [build_turn_pivot_preview.py](build_turn_pivot_preview.py) — Preview เสียงหมุนตัวก่อน/หลัง + Pilot 9 วิ (`prev_turn_pivot_before_wet_fallback.wav`, `prev_turn_pivot_after_dry_surface.wav`, `prev_f3_pilot_9s_after.wav`)
 - [integrate_motion_21.py](integrate_motion_21.py) + [MOTION_21_SYNC_REPORT.md](MOTION_21_SYNC_REPORT.md) + `motion_21_1x_with_audio.mp4` — ทดสอบ 32 เหตุการณ์จริงจาก `03 Motion @ d376b10`
 - [build_motion_demos.py](build_motion_demos.py) + [build_previews.py](build_previews.py) — ตัวอย่าง Motion Prototype 4 ชุด และ Preview 4 หมวดหลัก (`48 kHz Stereo`, `-14 LUFS`)
+- [ENVIRONMENT_PRESETS.json](ENVIRONMENT_PRESETS.json) + [env_audio_processor.py](env_audio_processor.py) — **Universal Environment Audio Phase 1:** 8 สภาพแวดล้อม (`outdoor_street`, `bts_station`, `train_interior`, `building_corridor`, `stairwell`, `closed_room`, `open_plaza`, `tunnel`), ปรับระยะ/สิ่งกีดขวาง/ซ้ายขวา, Equal-power Ambient Crossfade และรองรับ Optional Terrain Metadata (`ground_height`, `step_index`, `slope_angle`, `terrain_segment`)
+- [build_env_demos.py](build_env_demos.py) + [test_env_audio_phase1.py](test_env_audio_phase1.py) + `env_audio_phase1_test_report.json` + `previews/env_demo_01..05.wav` — Demo เปรียบเทียบ 4 สภาพแวดล้อม + 1 Crossfade ต่อเนื่องบน Event จริง `316b90b:events-f3.json`
 
 ## วิธีป้องกันปัญหาซ้ำ (`INT-GAP-04`)
 1. ห้าม Hardcode เฟรมใด ๆ ใน Selector — อ่านจาก Event จริงและทดสอบเลื่อนเฟรม (`F162 → F197`) ทุกครั้งก่อนส่ง

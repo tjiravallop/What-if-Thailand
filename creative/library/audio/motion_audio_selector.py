@@ -88,9 +88,11 @@ def select_sound(event: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         sound_id, material, base_weight = SURFACE_TO_FOOTSTEP.get(
             surface, ("FT_CONCRETE_STAIRS_RUBBER", "concrete", 0.42)
         )
-        weight = round(min(0.92, base_weight + max(0.0, speed - 1.0) * 0.085), 3)
+        slope_deg = float(event["slope_angle"]) if "slope_angle" in event and event["slope_angle"] is not None else 0.0
+        slope_delta = -0.004 * slope_deg  # downhill (<0) slightly heavier heel load; uphill (>0) slightly lighter
+        weight = round(min(0.95, max(0.20, base_weight + max(0.0, speed - 1.0) * 0.085 + slope_delta)), 3)
         attack_scale = round(max(0.65, 1.0 - max(0.0, speed - 1.2) * 0.075), 3)
-        return sound_id, {
+        params: dict[str, Any] = {
             "surface": surface,
             "material": material,
             "articulation": "foot_contact",
@@ -105,6 +107,17 @@ def select_sound(event: dict[str, Any]) -> tuple[str, dict[str, Any]]:
             "attack_scale": attack_scale,
             "pan": pan,
         }
+        terrain = {
+            k: event[k]
+            for k in ("ground_height", "step_index", "slope_angle", "terrain_segment")
+            if k in event and event[k] is not None
+        }
+        if terrain:
+            params["terrain"] = terrain
+        for k in ("env_preset", "distance_m", "obstruction"):
+            if k in event and event[k] is not None:
+                params[k] = event[k]
+        return sound_id, params
 
     if etype == "turn_pivot":
         # Reuse existing catalog sounds first; NEVER auto-select wet-tile sound on dry surfaces.

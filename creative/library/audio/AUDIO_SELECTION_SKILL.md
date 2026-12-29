@@ -40,3 +40,10 @@
    - Master ทุกคลิปต้องผ่าน `SYS_MIX_LOUDNORM_14` (`-14.0 LUFS`, True Peak ≤ `-1.0 dBTP`, 48 kHz Stereo PCM)
 7. **แยก Stem เสมอ:** ส่งออกแยกอย่างน้อย 5 บัส (`VO`, `FOLEY_SOLO`, `FOLEY_CLOTH`, `SFX`, `AMB/BGM`) เพื่อแก้ซ้ำได้โดยไม่ต้องสร้างใหม่
 
+## 4. กฎปรับเสียงตามสภาพแวดล้อม ระยะ และ Terrain (`Universal Environment Audio Phase 1`)
+- **8 Environment Presets (`ENVIRONMENT_PRESETS.json`):** `outdoor_street` (ถนนกลางแจ้ง), `bts_station` (สถานีรถไฟฟ้า), `train_interior` (ภายในรถไฟ), `building_corridor` (ทางเดินอาคาร), `stairwell` (บันได), `closed_room` (ห้องปิด), `open_plaza` (ลานกว้าง), `tunnel` (อุโมงค์)
+- **ปรับมิติเสียงด้วย `env_audio_processor.apply_environment()`:** รองรับระยะจากกล้อง (`distance_m` → ลดระดับ+LPF อากาศ), สิ่งกีดขวาง (`obstruction: 0..1` → LPF+ลดระดับ), พื้นที่เปิด/ปิด (early reflections + RT60), และตำแหน่งซ้าย/ขวา (`pan: -1..1`)
+- **เปลี่ยนสถานที่ต่อเนื่องด้วย `render_ambient_timeline()`:** ใช้ equal-power crossfade (`crossfade_sec >= 0.45s`) ระหว่างแต่ละช่วงเพื่อป้องกันเสียงตัด เสียงคลิก และระดับเสียงกระโดด
+- **Optional Terrain Metadata:** `motion_audio_selector.py` รองรับ `ground_height`, `step_index`, `slope_angle`, `terrain_segment` (เมื่อมีข้อมูลจะปรับน้ำหนักก้าวตามความชันและส่งต่อใน `params.terrain` โดยยังเข้ากันได้ 100% กับ Event เดิมที่ไม่มีฟิลด์เหล่านี้)
+
+

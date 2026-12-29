@@ -1,0 +1,95 @@
+{
+  "schema": "wit-environment-audio-presets/v1",
+  "internalOnly": true,
+  "commercial_license_approved": false,
+  "presets": {
+    "outdoor_street": {
+      "name_th": "ถนนกลางแจ้ง",
+      "space_type": "open",
+      "default_surface": "street_asphalt",
+      "rt60_sec": 0.14,
+      "wet_mix": 0.08,
+      "early_delays_ms": [18, 37],
+      "early_gains": [0.16, 0.09],
+      "air_lpf_hz": 12000,
+      "ambient_profile": {"type": "street_wind_city", "bp_lo": 120, "bp_hi": 1800, "amp": 0.075}
+    },
+    "bts_station": {
+      "name_th": "สถานีรถไฟฟ้า",
+      "space_type": "semi_open",
+      "default_surface": "landing_tile",
+      "rt60_sec": 0.55,
+      "wet_mix": 0.28,
+      "early_delays_ms": [22, 49, 83],
+      "early_gains": [0.28, 0.20, 0.14],
+      "air_lpf_hz": 9500,
+      "ambient_profile": {"type": "station_crowd_diffuse", "bp_lo": 180, "bp_hi": 920, "amp": 0.085}
+    },
+    "train_interior": {
+      "name_th": "ภายในรถไฟ",
+      "space_type": "closed",
+      "default_surface": "train_floor",
+      "rt60_sec": 0.22,
+      "wet_mix": 0.18,
+      "early_delays_ms": [9, 19, 31],
+      "early_gains": [0.30, 0.18, 0.10],
+      "air_lpf_hz": 8500,
+      "ambient_profile": {"type": "train_ac_hum", "hum_hz": [96, 192], "bp_lo": 140, "bp_hi": 620, "amp": 0.070}
+    },
+    "building_corridor": {
+      "name_th": "ทางเดินอาคาร",
+      "space_type": "closed",
+      "default_surface": "landing_tile",
+      "rt60_sec": 0.48,
+      "wet_mix": 0.30,
+      "early_delays_ms": [12, 27, 46, 68],
+      "early_gains": [0.32, 0.24, 0.16, 0.10],
+      "air_lpf_hz": 9000,
+      "ambient_profile": {"type": "indoor_hall_tone", "bp_lo": 100, "bp_hi": 540, "amp": 0.045}
+    },
+    "stairwell": {
+      "name_th": "บันได",
+      "space_type": "closed",
+      "default_surface": "concrete_stairs",
+      "rt60_sec": 0.72,
+      "wet_mix": 0.36,
+      "early_delays_ms": [14, 31, 52, 79],
+      "early_gains": [0.36, 0.28, 0.20, 0.14],
+      "air_lpf_hz": 10500,
+      "ambient_profile": {"type": "stairwell_air", "bp_lo": 120, "bp_hi": 760, "amp": 0.040}
+    },
+    "closed_room": {
+      "name_th": "ห้องปิด",
+      "space_type": "closed",
+      "default_surface": "landing_tile",
+      "rt60_sec": 0.18,
+      "wet_mix": 0.14,
+      "early_delays_ms": [7, 15, 24],
+      "early_gains": [0.24, 0.14, 0.08],
+      "air_lpf_hz": 8000,
+      "ambient_profile": {"type": "room_tone_quiet", "bp_lo": 90, "bp_hi": 420, "amp": 0.030}
+    },
+    "open_plaza": {
+      "name_th": "ลานกว้าง",
+      "space_type": "open",
+      "default_surface": "street_asphalt",
+      "rt60_sec": 0.20,
+      "wet_mix": 0.06,
+      "early_delays_ms": [38, 76],
+      "early_gains": [0.12, 0.06],
+      "air_lpf_hz": 13500,
+      "ambient_profile": {"type": "plaza_wind_wide", "bp_lo": 100, "bp_hi": 1400, "amp": 0.065}
+    },
+    "tunnel": {
+      "name_th": "อุโมงค์",
+      "space_type": "closed",
+      "default_surface": "concrete_stairs",
+      "rt60_sec": 1.15,
+      "wet_mix": 0.48,
+      "early_delays_ms": [19, 43, 74, 118, 165],
+      "early_gains": [0.40, 0.32, 0.25, 0.18, 0.12],
+      "air_lpf_hz": 6800,
+      "ambient_profile": {"type": "tunnel_rumble", "bp_lo": 55, "bp_hi": 340, "amp": 0.065}
+    }
+  }
+}
