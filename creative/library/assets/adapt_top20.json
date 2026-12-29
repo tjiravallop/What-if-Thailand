@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "ASSET-LIB-P2-ADAPT-TOP20-1.0",
+  "base": "c7f4723b386882e18ddc7b3d8f88ebb9d271d8da",
+  "phase1Commit": "daf1094",
+  "internalOnly": true,
+  "scoringFormula": "episodesCount*8 + p3gShotsCount*6 + materialBindingsCount*5 + min(docRefs,20)*3 + demoRefs*3 + reuseTier*5 - blockedPenalty(25)",
+  "totalAdaptPool": 1688,
+  "structuredAdaptEvaluated": 118,
+  "topCount": 20,
+  "items": [
+    {
+      "id": "glb:prop_g03_card_yellow_tape",
+      "kind": "glb",
+      "category": "prop_3d",
+      "name": "สายคล้องบัตรพนักงาน G03 พันเทปเหลือง (รุ่นนำเข้าเดโม P3-G · อัปเดตจุดยึด W05/T05)",
+      "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 177,
+      "evidence": {
+        "episodesCount": 7,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP003",
+          "EP009",
+          "EP027",
+          "EP028",
+          "EP029"
+        ],
+        "p3gShotsCount": 10,
+        "p3gShots": [
+          "S14",
+          "S19",
+          "S20",
+          "S21",
+          "S41",
+          "S45",
+          "S46",
+          "S47",
+          "S48",
+          "S49"
+        ],
+        "materialBindingsCount": 0,
+        "materialBindings": [],
+        "docRefs": 12,
+        "demoRefs": 0
+      },
+      "adaptAction": "ตรวจ runtime attachment กับ W05/T05 กระดุมหน้าเม็ด 3 (F2940) และล็อกรอยพับ 28° ใน OneScene",
+      "rank": 1
+    },
+    {
+      "id": "kit:shell",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "shell BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 153,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S03",
+          "S04",
+          "S05",
+          "S21"
+        ],
+        "materialBindingsCount": 5,
+        "materialBindings": [
+          "pocket:body",
+          "service:hatch",
+          "frieze:ivory",
+          "kick:ivory",
+          "pocket:ivory"
+        ],
+        "docRefs": 13,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 2
+    },
+    {
+      "id": "kit:rail",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "rail BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 145,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 6,
+        "p3gShots": [
+          "S01",
+          "S02",
+          "S04",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "materialBindingsCount": 1,
+        "materialBindings": [
+          "shaft:tube"
+        ],
+        "docRefs": 13,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 3
+    },
+    {
+      "id": "kit:light",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "light BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 136,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S02",
+          "S04",
+          "S14",
+          "S21"
+        ],
+        "materialBindingsCount": 2,
+        "materialBindings": [
+          "platform:diffuser",
+          "saloon:diffuser"
+        ],
+        "docRefs": 10,
+        "demoRefs": 4
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 4
+    },
+    {
+      "id": "kit:barrier",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "barrier BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 133,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 3,
+        "p3gShots": [
+          "S03",
+          "S14",
+          "S21"
+        ],
+        "materialBindingsCount": 4,
+        "materialBindings": [
+          "fixed:pane",
+          "leaf:pane",
+          "stanchion:post",
+          "top:post"
+        ],
+        "docRefs": 10,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 5
+    },
+    {
+      "id": "map:ivory",
+      "kind": "map",
+      "category": "material_texture",
+      "name": "panel ivory",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/panel.png",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 132,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S03",
+          "S04",
+          "S05",
+          "S21"
+        ],
+        "materialBindingsCount": 6,
+        "materialBindings": [
+          "ceiling.cove",
+          "ceiling.liner",
+          "shell.frieze",
+          "shell.kick",
+          "shell.pocket",
+          "slider.inside"
+        ],
+        "docRefs": 6,
+        "demoRefs": 0
+      },
+      "adaptAction": "ผูก UV physical tile บน 6 จุด (ceiling.cove, ceiling.liner, shell.frieze, shell.kick) ตาม MATERIAL_CONTRACT P3-E",
+      "rank": 6
+    },
+    {
+      "id": "kit:canopy",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "canopy BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 129,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S02",
+          "S14",
+          "S21",
+          "S49"
+        ],
+        "materialBindingsCount": 2,
+        "materialBindings": [
+          "column:post",
+          "air:vent"
+        ],
+        "docRefs": 10,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_AND_SURVEY_E5) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 7
+    },
+    {
+      "id": "kit:ceiling",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "ceiling BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 128,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 3,
+        "p3gShots": [
+          "S04",
+          "S05",
+          "S21"
+        ],
+        "materialBindingsCount": 4,
+        "materialBindings": [
+          "access:hatch",
+          "cove:ivory",
+          "liner:ivory",
+          "air:vent"
+        ],
+        "docRefs": 10,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 8
+    },
+    {
+      "id": "kit:wayfinding",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "wayfinding BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 121,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S14",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "materialBindingsCount": 1,
+        "materialBindings": [
+          "station:blank"
+        ],
+        "docRefs": 9,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (ADAPT_NEW_GRAPHIC) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 9
+    },
+    {
+      "id": "map:blank",
+      "kind": "map",
+      "category": "material_texture",
+      "name": "sign blank",
+      "path": "creative/environments/stage_25d_art/p3c/textures/blank.png",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 120,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 6,
+        "p3gShots": [
+          "S04",
+          "S05",
+          "S14",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "materialBindingsCount": 3,
+        "materialBindings": [
+          "route.centre",
+          "route.end",
+          "wayfinding.station"
+        ],
+        "docRefs": 3,
+        "demoRefs": 0
+      },
+      "adaptAction": "ผูก UV physical tile บน 3 จุด (route.centre, route.end, wayfinding.station) ตาม MATERIAL_CONTRACT P3-E",
+      "rank": 10
+    },
+    {
+      "id": "kit:route",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "route BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 117,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 3,
+        "p3gShots": [
+          "S04",
+          "S05",
+          "S21"
+        ],
+        "materialBindingsCount": 2,
+        "materialBindings": [
+          "centre:blank",
+          "end:blank"
+        ],
+        "docRefs": 8,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (ADAPT_NEW_GRAPHIC) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 11
+    },
+    {
+      "id": "kit:slider",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "slider BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 116,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 2,
+        "p3gShots": [
+          "S03",
+          "S21"
+        ],
+        "materialBindingsCount": 4,
+        "materialBindings": [
+          "window:pane",
+          "meeting:seal",
+          "outside:body",
+          "inside:ivory"
+        ],
+        "docRefs": 8,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 12
+    },
+    {
+      "id": "map:pane",
+      "kind": "map",
+      "category": "material_texture",
+      "name": "glass pane",
+      "path": "creative/environments/stage_25d_art/p3c/textures/pane.png",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 116,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S03",
+          "S04",
+          "S14",
+          "S21"
+        ],
+        "materialBindingsCount": 4,
+        "materialBindings": [
+          "barrier.fixed",
+          "barrier.leaf",
+          "slider.window",
+          "window.fixed"
+        ],
+        "docRefs": 4,
+        "demoRefs": 0
+      },
+      "adaptAction": "ผูก UV physical tile บน 4 จุด (barrier.fixed, barrier.leaf, slider.window, window.fixed) ตาม MATERIAL_CONTRACT P3-E",
+      "rank": 13
+    },
+    {
+      "id": "map:post",
+      "kind": "map",
+      "category": "material_texture",
+      "name": "metal post",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/metal.png",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 114,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 5,
+        "p3gShots": [
+          "S02",
+          "S03",
+          "S14",
+          "S21",
+          "S49"
+        ],
+        "materialBindingsCount": 3,
+        "materialBindings": [
+          "barrier.stanchion",
+          "barrier.top",
+          "canopy.column"
+        ],
+        "docRefs": 3,
+        "demoRefs": 0
+      },
+      "adaptAction": "ผูก UV physical tile บน 3 จุด (barrier.stanchion, barrier.top, canopy.column) ตาม MATERIAL_CONTRACT P3-E",
+      "rank": 14
+    },
+    {
+      "id": "kit:stairs",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "stairs BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 113,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S01",
+          "S02",
+          "S19",
+          "S20"
+        ],
+        "materialBindingsCount": 0,
+        "materialBindings": [],
+        "docRefs": 8,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (GAP_GEOMETRY_AND_BINDING) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 15
+    },
+    {
+      "id": "kit:tactile",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "tactile BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 112,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 3,
+        "p3gShots": [
+          "S14",
+          "S20",
+          "S21"
+        ],
+        "materialBindingsCount": 2,
+        "materialBindings": [
+          "path:guide",
+          "edge:stud"
+        ],
+        "docRefs": 8,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 16
+    },
+    {
+      "id": "kit:window",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "window BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 108,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 2,
+        "p3gShots": [
+          "S04",
+          "S21"
+        ],
+        "materialBindingsCount": 3,
+        "materialBindings": [
+          "fixed:pane",
+          "horizontal:seal",
+          "vertical:seal"
+        ],
+        "docRefs": 7,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 17
+    },
+    {
+      "id": "map:hatch",
+      "kind": "map",
+      "category": "material_texture",
+      "name": "panel hatch",
+      "path": "creative/environments/stage_25d_art/p3c/atlas/panel.png",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 108,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 4,
+        "p3gShots": [
+          "S03",
+          "S04",
+          "S05",
+          "S21"
+        ],
+        "materialBindingsCount": 3,
+        "materialBindings": [
+          "ceiling.access",
+          "gangway.access",
+          "shell.service"
+        ],
+        "docRefs": 3,
+        "demoRefs": 0
+      },
+      "adaptAction": "ผูก UV physical tile บน 3 จุด (ceiling.access, gangway.access, shell.service) ตาม MATERIAL_CONTRACT P3-E",
+      "rank": 18
+    },
+    {
+      "id": "kit:city",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "city BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 104,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 3,
+        "p3gShots": [
+          "S02",
+          "S04",
+          "S21"
+        ],
+        "materialBindingsCount": 1,
+        "materialBindings": [
+          "evening:sukhumvit"
+        ],
+        "docRefs": 7,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_ENGINE_P3E) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 19
+    },
+    {
+      "id": "kit:deck",
+      "kind": "kit",
+      "category": "environment_3d",
+      "name": "deck BTS รถไฟ สถานี",
+      "path": "creative/environments/stage_25d_art/p3/ASSET_AUDIT.json",
+      "status": "ADAPT",
+      "rights": "ORIGINAL_PENDING_REVIEW",
+      "internalOnly": true,
+      "blockedForExternal": true,
+      "rightsWarning": "INTERNAL_ONLY_VERIFY_G7",
+      "reuseScore": 104,
+      "evidence": {
+        "episodesCount": 5,
+        "episodes": [
+          "EP001",
+          "EP002",
+          "EP024",
+          "EP025",
+          "EP029"
+        ],
+        "p3gShotsCount": 3,
+        "p3gShots": [
+          "S14",
+          "S20",
+          "S21"
+        ],
+        "materialBindingsCount": 1,
+        "materialBindings": [
+          "platform:paving"
+        ],
+        "docRefs": 7,
+        "demoRefs": 0
+      },
+      "adaptAction": "พอร์ต/ประกอบโมดูล BTS (REUSE_AND_EXTEND_LANDING) เข้า OneScene และเชื่อมแผนที่ P3-E",
+      "rank": 20
+    }
+  ]
+}

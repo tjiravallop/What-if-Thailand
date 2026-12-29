@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": "ASSET-LIB-P2-CAST-GUARD-1.0",
+  "base": "c7f4723b386882e18ddc7b3d8f88ebb9d271d8da",
+  "phase1Commit": "daf1094",
+  "internalOnly": true,
+  "castCsvSource": "episodes/S01-story/r02/cast.csv",
+  "castCsvModified": false,
+  "pendingRecastLocks": [
+    {
+      "actor_code": "G03",
+      "old_pair_in_csv": "W16/T16",
+      "locked_pair_for_ep001": "W05/T05",
+      "approved_by": "เจมส์ (เจ้าของ) + 00 ต้น (c7f4723)",
+      "old_asset_disposition": "เก็บ W16/T16 ไว้เป็นทรัพยากรเดิมในคลัง P9 (ห้ามลบ)",
+      "cast_csv_modified": false
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "CAST-01",
+      "severity": "P0_BLOCK",
+      "name": "No Duplicate Pair Across Distinct Roles (ห้ามใช้คู่ชุด/หัวซ้ำข้ามบทบาท)",
+      "condition": "2 บทบาทต่างกัน (actor_code ต่างกัน) ใช้ actor pair (outfit/head) เดียวกันในซีซัน",
+      "action": "BLOCK ทันทีและส่ง 00 ต้นตัดสินใจรีแคสต์ก่อนผลิต"
+    },
+    {
+      "ruleId": "CAST-02",
+      "severity": "P0_BLOCK",
+      "name": "No Duplicate Head Identity Across Distinct Roles (ห้ามใช้หัวเดียวกันข้ามบทบาท)",
+      "condition": "2 บทบาทต่างกันใช้ head ID เดียวกันแม้สวมชุดต่างกัน (ยกเว้นตัวละครเดิมเปลี่ยนชุดตามบท)",
+      "action": "BLOCK ทันทีเพื่อป้องกันคนดูสับสนตัวตนข้ามตอน (รวมกฎ EP002 ห้ามประกบ 01/01A กับ 09/09A และห้ามสลับหัว 01B ปน 01A)"
+    },
+    {
+      "ruleId": "CAST-03",
+      "severity": "P0_BLOCK",
+      "name": "Must Be Valid P9 Wardrobe Pair (ต้องเป็นคู่ที่ระบบ P9 รองรับ)",
+      "condition": "outfit/head ไม่อยู่ใน creative/pose_rig/p5_pairs.csv (290 คู่)",
+      "action": "BLOCK ทันที (wardrobe.js จะโยน Error 'Unsupported outfit/head')"
+    },
+    {
+      "ruleId": "CAST-04",
+      "severity": "P1_WARN",
+      "name": "Same-Episode Outfit Collision (คนละบทบาทใส่ชุดเดียวกันในตอนเดียวกัน)",
+      "condition": "2 บทบาทต่างกันในตอนเดียวกันใช้ outfit ID เดียวกัน (คนละหัว)",
+      "action": "WARN ให้ผู้กำกับ/02 อาร์ตแยกเฟรม แยกฝั่ง หรือตรวจไม่ให้ยืนคู่กันจนสับสน"
+    },
+    {
+      "ruleId": "CAST-05",
+      "severity": "P1_WARN",
+      "name": "Infected vs Living Base Outfit Collision (ตัวละครปกติกับซอมบี้ชุดเดียวกันในตอนเดียวกัน)",
+      "condition": "ตัวละครปกติ XX/XXA กับซอมบี้ XX/ZXX ออกในตอนเดียวกัน",
+      "action": "WARN ให้ยืนยันตามบทว่าเป็นคนเดียวกันที่ติดเชื้อ หรือแยกฉากไม่ให้เกิดความสับสน"
+    },
+    {
+      "ruleId": "CAST-06",
+      "severity": "P1_WARN",
+      "name": "Visual Clue & Color Collision Guard (ห้ามสีเสื้อ/พร็อพประกอบกลืนเบาะแสหลัก)",
+      "condition": "ตัวละครประกอบในเฟรมเดียวกับ G03 (W05/T05 เสื้อฟ้า #46749d + เทปเหลือง #F2C92E) สวมชุดสีฟ้าเหมือน W05 หรือชุดโทนเหลือง (W01/W10/W14/29) หรือถือวิทยุเทปชมพู",
+      "action": "WARN ให้คัดตัวประกอบสีอื่น (เช่น เทา/น้ำตาล/กรมท่า/ครีม) เพื่อไม่กลืนเบาะแส S14/S19-21/S45-49"
+    }
+  ],
+  "activeCollisions": [
+    {
+      "collisionId": "COL-G03-YUM-W05-T05",
+      "ruleId": "CAST-01",
+      "severity": "P0_BLOCK",
+      "pair": "W05/T05",
+      "rolesInvolved": [
+        {
+          "actor_code": "G03",
+          "status": "LOCKED_OWNER_APPROVED_EP001",
+          "episodes": [
+            "EP001",
+            "EP002",
+            "EP003",
+            "EP009",
+            "EP027",
+            "EP028",
+            "EP029"
+          ]
+        },
+        {
+          "actor_code": "YUM",
+          "status": "LEGACY_IN_CAST_CSV",
+          "episodes": [
+            "EP025",
+            "EP026",
+            "EP027",
+            "EP030"
+          ]
+        }
+      ],
+      "directEpisodeOverlap": [
+        "EP027"
+      ],
+      "summary": "G03 ถูกล็อกเป็น W05/T05 สำหรับ EP001 แล้ว แต่ใน episodes/S01-story/r02/cast.csv ปัจจุบัน W05/T05 ยังถูกผูกกับ YUM (ยูมิ) ใน EP025, EP026, EP027, EP030 — โดยเฉพาะ EP027 มีทั้ง G03 และ YUM ออกในตอนเดียวกัน",
+      "requiredDecisionFor00": "คง G03 = W05/T05 และอนุมัติรีแคสต์ YUM ใน EP025-030 (ยังไม่แก้ cast.csv ในขั้นนี้)",
+      "proposedAlternativesForYUM": [
+        {
+          "pair": "W18/T18",
+          "outfit": "W18",
+          "head": "T18",
+          "profile": "R02",
+          "pairFreeInS01": true,
+          "headFreeInS01": true,
+          "outfitFreeInYumEpisodes": true,
+          "note": "เชิ้ตแดงกระโปรงกรมท่า (R02) · ชุดและหัวว่าง 100% ทั้งซีซัน ไม่มีกล้อง · เด่นชัดแยกจาก G03 เสื้อฟ้าได้ทันทีใน EP027"
+        },
+        {
+          "pair": "W07/T07",
+          "outfit": "W07",
+          "head": "T07",
+          "profile": "R02",
+          "pairFreeInS01": true,
+          "headFreeInS01": true,
+          "outfitFreeInYumEpisodes": true,
+          "note": "เอี๊ยมยีนส์ + หมวกเปิดหัว (R02) · ชุดและหัวว่าง 100% ทั้งซีซัน เหมาะกับลุคลำลองของยูมิ"
+        },
+        {
+          "pair": "W11/T11",
+          "outfit": "W11",
+          "head": "T11",
+          "profile": "R02",
+          "pairFreeInS01": true,
+          "headFreeInS01": true,
+          "outfitFreeInYumEpisodes": true,
+          "note": "เสื้อครีมแขนกุด+กางเกงแดง (R02) · ชุดและหัวว่าง 100% ทั้งซีซัน ลุคนักเดินทาง/ลำลองเข้ากับบทคู่ DAN (W09/T09)"
+        }
+      ]
+    }
+  ],
+  "existingCastCsvAudit": {
+    "totalCastRows": 168,
+    "sameEpisodeOutfitWarningsCount": 10,
+    "sameEpisodeOutfitWarnings": [
+      {
+        "episode": "EP003",
+        "outfit": "21",
+        "actors": [
+          {
+            "actor_code": "GUARD",
+            "pair": "21/21B",
+            "role": "ยามโรงงาน"
+          },
+          {
+            "actor_code": "RUN",
+            "pair": "21/21A",
+            "role": "ผู้โดยสารกะดึก"
+          }
+        ]
+      },
+      {
+        "episode": "EP010",
+        "outfit": "26",
+        "actors": [
+          {
+            "actor_code": "G01",
+            "pair": "26/26A",
+            "role": "เสื้อส้ม"
+          },
+          {
+            "actor_code": "DAD",
+            "pair": "26/26B",
+            "role": "พ่อบ้านสองซอย · สมชายคนที่มารับยา"
+          }
+        ]
+      },
+      {
+        "episode": "EP012",
+        "outfit": "03",
+        "actors": [
+          {
+            "actor_code": "SHOP",
+            "pair": "03/03A",
+            "role": "เจ้าของร้านตลาด"
+          },
+          {
+            "actor_code": "BOAT",
+            "pair": "03/03B",
+            "role": "ลุงเรือ"
+          }
+        ]
+      },
+      {
+        "episode": "EP016",
+        "outfit": "30",
+        "actors": [
+          {
+            "actor_code": "GRAND",
+            "pair": "30/30A",
+            "role": "คุณตาไม้เท้า"
+          },
+          {
+            "actor_code": "SOM",
+            "pair": "30/30B",
+            "role": "สมชายแว่น · เตียงริมประตู"
+          }
+        ]
+      },
+      {
+        "episode": "EP018",
+        "outfit": "08",
+        "actors": [
+          {
+            "actor_code": "VEND",
+            "pair": "08/08A",
+            "role": "แม่ค้าก๋วยเตี๋ยว"
+          },
+          {
+            "actor_code": "FOOD",
+            "pair": "08/08B",
+            "role": "แม่ครัววัด"
+          }
+        ]
+      },
+      {
+        "episode": "EP018",
+        "outfit": "30",
+        "actors": [
+          {
+            "actor_code": "GRAND",
+            "pair": "30/30A",
+            "role": "คุณตาไม้เท้า"
+          },
+          {
+            "actor_code": "SOM",
+            "pair": "30/30B",
+            "role": "สมชายแว่น · เตียงริมประตู"
+          }
+        ]
+      },
+      {
+        "episode": "EP021",
+        "outfit": "03",
+        "actors": [
+          {
+            "actor_code": "SHOP",
+            "pair": "03/03A",
+            "role": "เจ้าของร้านตลาด"
+          },
+          {
+            "actor_code": "BOAT",
+            "pair": "03/03B",
+            "role": "ลุงเรือ"
+          }
+        ]
+      },
+      {
+        "episode": "EP021",
+        "outfit": "08",
+        "actors": [
+          {
+            "actor_code": "FOOD",
+            "pair": "08/08B",
+            "role": "แม่ครัววัด"
+          },
+          {
+            "actor_code": "VEND",
+            "pair": "08/08A",
+            "role": "แม่ค้าก๋วยเตี๋ยว"
+          }
+        ]
+      },
+      {
+        "episode": "EP022",
+        "outfit": "08",
+        "actors": [
+          {
+            "actor_code": "FOOD",
+            "pair": "08/08B",
+            "role": "แม่ครัววัด"
+          },
+          {
+            "actor_code": "VEND",
+            "pair": "08/08A",
+            "role": "แม่ค้าก๋วยเตี๋ยว"
+          }
+        ]
+      },
+      {
+        "episode": "EP030",
+        "outfit": "02",
+        "actors": [
+          {
+            "actor_code": "TON",
+            "pair": "02/02A",
+            "role": "ต้น"
+          },
+          {
+            "actor_code": "BUS",
+            "pair": "02/02B",
+            "role": "คนขับรถรับส่ง"
+          }
+        ]
+      }
+    ],
+    "zombieBaseWarningsCount": 1,
+    "zombieBaseWarnings": [
+      {
+        "episode": "EP020",
+        "outfit": "25",
+        "actors": [
+          {
+            "actor_code": "FIX",
+            "pair": "25/25A",
+            "role": "ช่างอู่"
+          },
+          {
+            "actor_code": "ZM",
+            "pair": "25/Z25",
+            "role": "ผู้ติดเชื้อหน้าโรงสี"
+          }
+        ]
+      }
+    ],
+    "specialCrossEpisodeNotes": [
+      "EP002 SH08 ใช้ 01/01A เป็นฟ้าใส ส่วน EP001/24/25/29/30 ใช้ 09/09A (FAH) — ห้ามประกบสองหน้าเป็นเหตุการณ์เดียวกัน",
+      "EP003 ใช้ WORK 01/C01 (เสื้อครีม) ยืนเฟรมเดียวกับ G03 (เสื้อฟ้า W05/T05) — สีแยกกันชัดเจน (#f8d39b vs #46749d) ไม่ชนกัน"
+    ]
+  },
+  "reservedPairs": [
+    {
+      "pair": "01/01A",
+      "outfit": "01",
+      "head": "01A",
+      "actors": [
+        "FASAI_EP002"
+      ],
+      "episodes": [
+        "EP002"
+      ],
+      "note": "EP002_R03_SH08_FASAI: ใช้เป็นฟ้าใสเฉพาะ EP002 SH08 (ห้ามประกบคู่กับ FAH 09/09A ในเหตุการณ์เดียวกัน)"
+    },
+    {
+      "pair": "01/C01",
+      "outfit": "01",
+      "head": "C01",
+      "actors": [
+        "WORK"
+      ],
+      "episodes": [
+        "EP003",
+        "EP030"
+      ],
+      "note": "พนักงานเสื้อครีม"
+    },
+    {
+      "pair": "02/02A",
+      "outfit": "02",
+      "head": "02A",
+      "actors": [
+        "TON"
+      ],
+      "episodes": [
+        "EP024",
+        "EP025",
+        "EP030"
+      ],
+      "note": "ต้น"
+    },
+    {
+      "pair": "02/02B",
+      "outfit": "02",
+      "head": "02B",
+      "actors": [
+        "BUS"
+      ],
+      "episodes": [
+        "EP003",
+        "EP004",
+        "EP030"
+      ],
+      "note": "คนขับรถรับส่ง"
+    },
+    {
+      "pair": "03/03A",
+      "outfit": "03",
+      "head": "03A",
+      "actors": [
+        "SHOP"
+      ],
+      "episodes": [
+        "EP012",
+        "EP018",
+        "EP021"
+      ],
+      "note": "เจ้าของร้านตลาด"
+    },
+    {
+      "pair": "03/03B",
+      "outfit": "03",
+      "head": "03B",
+      "actors": [
+        "BOAT"
+      ],
+      "episodes": [
+        "EP012",
+        "EP013",
+        "EP014",
+        "EP019",
+        "EP021",
+        "EP027"
+      ],
+      "note": "ลุงเรือ"
+    },
+    {
+      "pair": "03/C06",
+      "outfit": "03",
+      "head": "C06",
+      "actors": [
+        "HALL"
+      ],
+      "episodes": [
+        "EP005"
+      ],
+      "note": "คนดูแลหอ"
+    },
+    {
+      "pair": "03/C07",
+      "outfit": "03",
+      "head": "C07",
+      "actors": [
+        "BAR"
+      ],
+      "episodes": [
+        "EP007",
+        "EP008"
+      ],
+      "note": "ช่างตัดผม"
+    },
+    {
+      "pair": "05/05A",
+      "outfit": "05",
+      "head": "05A",
+      "actors": [
+        "ST01"
+      ],
+      "episodes": [
+        "EP025",
+        "EP026"
+      ],
+      "note": "เจ้าหน้าที่สถานี"
+    },
+    {
+      "pair": "05/05B",
+      "outfit": "05",
+      "head": "05B",
+      "actors": [
+        "ST02"
+      ],
+      "episodes": [
+        "EP029"
+      ],
+      "note": "เจ้าหน้าที่สถานี"
+    },
+    {
+      "pair": "05/Z05",
+      "outfit": "05",
+      "head": "Z05",
+      "actors": [
+        "ZT"
+      ],
+      "episodes": [
+        "EP012",
+        "EP013"
+      ],
+      "note": "ยามตลาด"
+    },
+    {
+      "pair": "06/06A",
+      "outfit": "06",
+      "head": "06A",
+      "actors": [
+        "DOC"
+      ],
+      "episodes": [
+        "EP009",
+        "EP010"
+      ],
+      "note": "หมอห้องแยก"
+    },
+    {
+      "pair": "07/07A",
+      "outfit": "07",
+      "head": "07A",
+      "actors": [
+        "WIN"
+      ],
+      "episodes": [
+        "EP008",
+        "EP012",
+        "EP022",
+        "EP023",
+        "EP024",
+        "EP025",
+        "EP029",
+        "EP030"
+      ],
+      "note": "วินอโศก"
+    },
+    {
+      "pair": "08/08A",
+      "outfit": "08",
+      "head": "08A",
+      "actors": [
+        "VEND"
+      ],
+      "episodes": [
+        "EP012",
+        "EP013",
+        "EP018",
+        "EP021",
+        "EP022"
+      ],
+      "note": "แม่ค้าก๋วยเตี๋ยว"
+    },
+    {
+      "pair": "08/08B",
+      "outfit": "08",
+      "head": "08B",
+      "actors": [
+        "FOOD"
+      ],
+      "episodes": [
+        "EP018",
+        "EP019",
+        "EP020",
+        "EP021",
+        "EP022"
+      ],
+      "note": "แม่ครัววัด"
+    },
+    {
+      "pair": "08/C08",
+      "outfit": "08",
+      "head": "C08",
+      "actors": [
+        "LAUN"
+      ],
+      "episodes": [
+        "EP005",
+        "EP006",
+        "EP014",
+        "EP015"
+      ],
+      "note": "ป้าร้านซักรีด"
+    },
+    {
+      "pair": "09/09A",
+      "outfit": "09",
+      "head": "09A",
+      "actors": [
+        "FAH"
+      ],
+      "episodes": [
+        "EP024",
+        "EP025",
+        "EP029",
+        "EP030"
+      ],
+      "note": "ฟ้าใส · เสียงหรือฟุตเทจ EP001 เท่านั้น"
+    },
+    {
+      "pair": "10/10A",
+      "outfit": "10",
+      "head": "10A",
+      "actors": [
+        "JIM"
+      ],
+      "episodes": [
+        "EP003",
+        "EP008",
+        "EP016",
+        "EP017",
+        "EP025",
+        "EP029",
+        "EP030"
+      ],
+      "note": "ป้าจิ๋ม"
+    },
+    {
+      "pair": "10/10B",
+      "outfit": "10",
+      "head": "10B",
+      "actors": [
+        "CARE"
+      ],
+      "episodes": [
+        "EP006"
+      ],
+      "note": "แม่คนขับแท็กซี่·ดูแลหกห้อง"
+    },
+    {
+      "pair": "11/11B",
+      "outfit": "11",
+      "head": "11B",
+      "actors": [
+        "BOY"
+      ],
+      "episodes": [
+        "EP027"
+      ],
+      "note": "น้องคัดลายมือ"
+    },
+    {
+      "pair": "12/12B",
+      "outfit": "12",
+      "head": "12B",
+      "actors": [
+        "GIRL"
+      ],
+      "episodes": [
+        "EP026"
+      ],
+      "note": "น้องวาดรูป"
+    },
+    {
+      "pair": "13/13B",
+      "outfit": "13",
+      "head": "13B",
+      "actors": [
+        "RAD"
+      ],
+      "episodes": [
+        "EP016",
+        "EP027",
+        "EP030"
+      ],
+      "note": "นักศึกษาชมรมวิทยุ"
+    },
+    {
+      "pair": "13/C09",
+      "outfit": "13",
+      "head": "C09",
+      "actors": [
+        "SON"
+      ],
+      "episodes": [
+        "EP017",
+        "EP018"
+      ],
+      "note": "ลูกชายวัยทำงานของสมชายที่พักฟื้น"
+    },
+    {
+      "pair": "14/14B",
+      "outfit": "14",
+      "head": "14B",
+      "actors": [
+        "BAG"
+      ],
+      "episodes": [
+        "EP004"
+      ],
+      "note": "หญิงรองเท้าดาว"
+    },
+    {
+      "pair": "14/C02",
+      "outfit": "14",
+      "head": "C02",
+      "actors": [
+        "MATE"
+      ],
+      "episodes": [
+        "EP003",
+        "EP028"
+      ],
+      "note": "เพื่อนร่วมกะเคสแดง"
+    },
+    {
+      "pair": "14/C05",
+      "outfit": "14",
+      "head": "C05",
+      "actors": [
+        "NEW"
+      ],
+      "episodes": [
+        "EP016",
+        "EP017",
+        "EP026",
+        "EP027"
+      ],
+      "note": "อาสาประจำศูนย์"
+    },
+    {
+      "pair": "15/Z15",
+      "outfit": "15",
+      "head": "Z15",
+      "actors": [
+        "ZS"
+      ],
+      "episodes": [
+        "EP011",
+        "EP014",
+        "EP015",
+        "EP017",
+        "EP018",
+        "EP019",
+        "EP021",
+        "EP022",
+        "EP023",
+        "EP024",
+        "EP030"
+      ],
+      "note": "เงาบนถนน"
+    },
+    {
+      "pair": "16/16A",
+      "outfit": "16",
+      "head": "16A",
+      "actors": [
+        "COP"
+      ],
+      "episodes": [
+        "EP007",
+        "EP008",
+        "EP022",
+        "EP023",
+        "EP024",
+        "EP029",
+        "EP030"
+      ],
+      "note": "ตำรวจอโศก"
+    },
+    {
+      "pair": "18/18A",
+      "outfit": "18",
+      "head": "18A",
+      "actors": [
+        "VOL"
+      ],
+      "episodes": [
+        "EP010",
+        "EP011",
+        "EP020"
+      ],
+      "note": "อาสาส่งกล่องอาหาร"
+    },
+    {
+      "pair": "19/19A",
+      "outfit": "19",
+      "head": "19A",
+      "actors": [
+        "NUR"
+      ],
+      "episodes": [
+        "EP009",
+        "EP015",
+        "EP029"
+      ],
+      "note": "พยาบาลคิว"
+    },
+    {
+      "pair": "20/20A",
+      "outfit": "20",
+      "head": "20A",
+      "actors": [
+        "FIRE"
+      ],
+      "episodes": [
+        "EP015",
+        "EP020",
+        "EP023",
+        "EP028"
+      ],
+      "note": "ดับเพลิง"
+    },
+    {
+      "pair": "21/21A",
+      "outfit": "21",
+      "head": "21A",
+      "actors": [
+        "RUN"
+      ],
+      "episodes": [
+        "EP003",
+        "EP004"
+      ],
+      "note": "ผู้โดยสารกะดึก"
+    },
+    {
+      "pair": "21/21B",
+      "outfit": "21",
+      "head": "21B",
+      "actors": [
+        "GUARD"
+      ],
+      "episodes": [
+        "EP003",
+        "EP028"
+      ],
+      "note": "ยามโรงงาน"
+    },
+    {
+      "pair": "22/22A",
+      "outfit": "22",
+      "head": "22A",
+      "actors": [
+        "BUILD"
+      ],
+      "episodes": [
+        "EP014",
+        "EP015"
+      ],
+      "note": "ช่างก่อสร้าง"
+    },
+    {
+      "pair": "22/22B",
+      "outfit": "22",
+      "head": "22B",
+      "actors": [
+        "MILL"
+      ],
+      "episodes": [
+        "EP020"
+      ],
+      "note": "คนงานโรงสี"
+    },
+    {
+      "pair": "22/Z22",
+      "outfit": "22",
+      "head": "Z22",
+      "actors": [
+        "ZH"
+      ],
+      "episodes": [
+        "EP004",
+        "EP005",
+        "EP006"
+      ],
+      "note": "เงาตึกหอ"
+    },
+    {
+      "pair": "23/23B",
+      "outfit": "23",
+      "head": "23B",
+      "actors": [
+        "RID"
+      ],
+      "episodes": [
+        "EP005",
+        "EP006",
+        "EP010",
+        "EP011"
+      ],
+      "note": "ไรเดอร์หกถุง"
+    },
+    {
+      "pair": "24/24A",
+      "outfit": "24",
+      "head": "24A",
+      "actors": [
+        "TAX"
+      ],
+      "episodes": [
+        "EP007",
+        "EP008",
+        "EP029"
+      ],
+      "note": "แท็กซี่พวงมาลัยเดิม"
+    },
+    {
+      "pair": "25/25A",
+      "outfit": "25",
+      "head": "25A",
+      "actors": [
+        "FIX"
+      ],
+      "episodes": [
+        "EP004",
+        "EP019",
+        "EP020",
+        "EP021",
+        "EP023"
+      ],
+      "note": "ช่างอู่"
+    },
+    {
+      "pair": "25/Z25",
+      "outfit": "25",
+      "head": "Z25",
+      "actors": [
+        "ZM"
+      ],
+      "episodes": [
+        "EP020"
+      ],
+      "note": "ผู้ติดเชื้อหน้าโรงสี"
+    },
+    {
+      "pair": "26/26A",
+      "outfit": "26",
+      "head": "26A",
+      "actors": [
+        "G01"
+      ],
+      "episodes": [
+        "EP009",
+        "EP010",
+        "EP029"
+      ],
+      "note": "เสื้อส้ม"
+    },
+    {
+      "pair": "26/26B",
+      "outfit": "26",
+      "head": "26B",
+      "actors": [
+        "DAD"
+      ],
+      "episodes": [
+        "EP010",
+        "EP011",
+        "EP017"
+      ],
+      "note": "พ่อบ้านสองซอย · สมชายคนที่มารับยา"
+    },
+    {
+      "pair": "27/27A",
+      "outfit": "27",
+      "head": "27A",
+      "actors": [
+        "HOME"
+      ],
+      "episodes": [
+        "EP003",
+        "EP028",
+        "EP030"
+      ],
+      "note": "แม่พนักงานเสื้อครีม"
+    },
+    {
+      "pair": "27/27B",
+      "outfit": "27",
+      "head": "27B",
+      "actors": [
+        "MOM"
+      ],
+      "episodes": [
+        "EP011"
+      ],
+      "note": "ภรรยาเจ้าของโทรศัพท์"
+    },
+    {
+      "pair": "28/28A",
+      "outfit": "28",
+      "head": "28A",
+      "actors": [
+        "KID"
+      ],
+      "episodes": [
+        "EP030"
+      ],
+      "note": "หลานกอดไดโน"
+    },
+    {
+      "pair": "29/29A",
+      "outfit": "29",
+      "head": "29A",
+      "actors": [
+        "SIS"
+      ],
+      "episodes": [
+        "EP011",
+        "EP012",
+        "EP013",
+        "EP014"
+      ],
+      "note": "หญิงวัยทำงานเสื้อกันฝน"
+    },
+    {
+      "pair": "30/30A",
+      "outfit": "30",
+      "head": "30A",
+      "actors": [
+        "GRAND"
+      ],
+      "episodes": [
+        "EP013",
+        "EP014",
+        "EP015",
+        "EP016",
+        "EP018",
+        "EP023",
+        "EP030"
+      ],
+      "note": "คุณตาไม้เท้า"
+    },
+    {
+      "pair": "30/30B",
+      "outfit": "30",
+      "head": "30B",
+      "actors": [
+        "SOM"
+      ],
+      "episodes": [
+        "EP016",
+        "EP017",
+        "EP018"
+      ],
+      "note": "สมชายแว่น · เตียงริมประตู"
+    },
+    {
+      "pair": "W05/T05",
+      "outfit": "W05",
+      "head": "T05",
+      "actors": [
+        "G03",
+        "YUM"
+      ],
+      "episodes": [
+        "EP001",
+        "EP002",
+        "EP003",
+        "EP009",
+        "EP025",
+        "EP026",
+        "EP027",
+        "EP028",
+        "EP029",
+        "EP030"
+      ],
+      "note": "CONFLICT_PENDING_00: ล็อกให้ G03 (EP001 V4, c7f4723) แล้ว แต่ใน cast.csv เดิมยังผูก YUM (EP025-27, EP030) — ต้องให้ 00 ย้าย YUM"
+    },
+    {
+      "pair": "W08/T08",
+      "outfit": "W08",
+      "head": "T08",
+      "actors": [
+        "G02"
+      ],
+      "episodes": [
+        "EP007",
+        "EP008",
+        "EP029"
+      ],
+      "note": "เสื้อเทา·พันหลังมือขวา·แท็กซี่"
+    },
+    {
+      "pair": "W09/T09",
+      "outfit": "W09",
+      "head": "T09",
+      "actors": [
+        "DAN"
+      ],
+      "episodes": [
+        "EP024",
+        "EP025",
+        "EP026",
+        "EP027",
+        "EP030"
+      ],
+      "note": "แดเนียล"
+    },
+    {
+      "pair": "W16/T16",
+      "outfit": "W16",
+      "head": "T16",
+      "actors": [
+        "G03"
+      ],
+      "episodes": [
+        "EP003",
+        "EP009",
+        "EP027",
+        "EP028",
+        "EP029"
+      ],
+      "note": "LEGACY_ARCHIVED_G03: เดิมเป็น G03 ใน cast.csv; เก็บเป็นทรัพยากรเดิมในคลังหลังเปลี่ยน G03 -> W05/T05 (ห้ามใช้ซ้ำกับ G03 ในตอนเดียวกัน)"
+    }
+  ]
+}

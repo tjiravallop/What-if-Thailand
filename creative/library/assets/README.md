@@ -55,12 +55,47 @@ P9 ใช้เท้าที่ waypoint หน่วยเมตร จุด
 2. ตามคิวช็อต ทำป้ายเส้นทาง E4–E5 ป้ายกลับเคหะ ป้าย E5 พร้อมพงษ์ จากแม่แบบ route/wayfinding และหน้าฟีดโทรศัพท์แยก UI จากตัวเครื่อง ดู priority และ shots เดิมในกลุ่ม gap
 3. เสริมผมแยกชิ้นเมื่อบทต้องเปลี่ยนผมแต่คงหน้าเดิม เลือกจากหัวที่มีอยู่ก่อน บัตร G03 มีโมเดลแล้ว จึงเหลืองานตรวจจุดยึดและรอยพับใน runtime
 
+## Phase 2 · ค้นหา 5 แกน, Top 20 ADAPT, Canonical ID 129 กลุ่ม และกฎป้องกันตัวละครชนกัน
+
+สร้างต่อจาก `wit/library/assets @ daf1094` โดย **ไม่ลบไฟล์ต้นฉบับ, ไม่เปลี่ยนทะเบียนนักแสดงจริง (`episodes/S01-story/r02/cast.csv`), ไม่สร้างของขาดเพิ่ม, และคง `internalOnly: true` สำหรับทุกสิทธิ์ที่ยังไม่ผ่าน G7**
+
+- **ไฟล์ Phase 2:** [search_index.json](search_index.json) · [adapt_top20.json](adapt_top20.json) · [canonical_duplicates.json](canonical_duplicates.json) · [cast_collision_rules.json](cast_collision_rules.json) · [build_phase2.py](build_phase2.py)
+
+### 1) ค้นหาและเลือก Asset เดิมตาม 5 แกน (ประเภท / เหตุการณ์ / สี / ตัวละคร / สิทธิ์)
+```sh
+python3 creative/library/assets/library.py --category character --color ฟ้า --character G03
+python3 creative/library/assets/library.py --category environment_3d --event asok_bts --rights safe-internal
+python3 creative/library/assets/library.py --color เหลือง --event evidence_clue --canonical-only
+python3 creative/library/assets/library.py --rights blocked --limit 10
+python3 creative/library/assets/library.py --top-adapt 20
+python3 creative/library/assets/library.py --canonical-of source:prop_t34_rolling_shutter
+python3 creative/library/assets/library.py --check-cast W05/T05 --role YUM --episode EP027
+```
+
+### 2) ลำดับ ADAPT ที่ใช้ซ้ำบ่อยที่สุด 20 รายการ ([adapt_top20.json](adapt_top20.json))
+คัดจากคลัง `ADAPT` ทั้งหมด 1,688 รายการด้วยหลักฐานการอ้างอิงข้ามตอน (`episodes/`), จำนวนช็อต P3-G, จำนวน material bindings (`MATERIAL_CONTRACT.json`) และลดคะแนนรายการที่ติดสิทธิ์ `DRAFT_ONLY` (`T09`/`T10`):
+1. `glb:prop_g03_card_yellow_tape` (ตรวจ runtime attachment กระดุมหน้าเม็ด 3 ของ `W05/T05` ใน OneScene)
+2–5. `kit:shell`, `kit:rail`, `kit:light`, `kit:barrier` (ชุดโครงตู้/ราว/ไฟ/PSD ที่ใช้ซ้ำสูงสุดในฉาก BTS)
+6–10. `map:ivory` (6 bindings), `kit:canopy`, `kit:ceiling`, `kit:wayfinding`, `map:blank`
+11–15. `kit:route`, `kit:slider`, `map:pane`, `map:post`, `kit:stairs`
+16–20. `kit:tactile`, `kit:window`, `map:hatch`, `kit:city`, `kit:deck`
+
+### 3) ข้อเสนอ Canonical ID สำหรับกลุ่มไฟล์ซ้ำ 129 กลุ่ม ([canonical_duplicates.json](canonical_duplicates.json))
+- ครอบคลุมครบ **129 กลุ่ม (354 พาธ · 225 พาธเกิน · `originalsDeleted: false`)** — **ห้ามลบไฟล์ต้นฉบับ**
+- แยกตามรูปแบบ: `EP001/v1.4` คัดลอกข้ามช็อต 56 กลุ่ม, `vehicles_v02` vs `T12` 36 กลุ่ม, `b01/work` vs `revision3/presets` 35 กลุ่ม (`prop:` 17 + `file:` 18), `f3_v2` vs `f3_v3` 1 กลุ่ม, และ **`distinct_semantic_roles_same_blob` 1 กลุ่ม (`source:T34.near` กับ `source:prop_t34_rolling_shutter`) ซึ่งคงแยกทั้ง 2 ID ตามกฎ `SKILL.md`**
+
+### 4) กฎป้องกันตัวละคร ID ชนกัน ([cast_collision_rules.json](cast_collision_rules.json))
+- บังคับ 6 กฎ (`CAST-01..CAST-03` ระดับ `P0_BLOCK`, `CAST-04..CAST-06` ระดับ `P1_WARN`) ตรวจกับ `episodes/S01-story/r02/cast.csv` (168 แถว, **ไม่แก้ไฟล์จริง**)
+- **เคสชนระดับ P0 ที่ตรวจพบ:** `COL-G03-YUM-W05-T05` — ล็อก `G03 = W05/T05` แล้ว แต่ใน `cast.csv` เดิม `YUM` (ยูมิ) ยังใช้ `W05/T05` ใน `EP025, EP026, EP027, EP030` (ชนตรงตอนเดียวกันใน **EP027**) · เสนอ 3 ตัวเลือกหญิง `R02` ว่าง 100% ทั้งซีซันสำหรับรีแคสต์ `YUM` (`W18/T18`, `W07/T07`, `W11/T11`) ให้ `00 ต้น` ตัดสินใจ โดยเก็บ `W16/T16` ไว้ในคลังเดิม
+- **แจ้งเตือนระดับ P1 ที่มีอยู่ใน `cast.csv`:** พบ `CAST-04` (คนละบทบาทใส่ชุดเดียวกันในตอนเดียวกัน) 10 คู่ และ `CAST-05` (ตัวละครปกติกับซอมบี้ชุดเดียวกันใน EP020: `25/25A` vs `25/Z25`) 1 คู่
+
 ## ตรวจซ้ำ
 
 ```sh
+python3 creative/library/assets/build_phase2.py
 python3 creative/library/assets/library.py --check
 python3 creative/library/assets/build.py
 git diff -- creative/library/assets/
 ```
 
-คำสั่งแรกตรวจ ID, คู่ P9, กลุ่มซ้ำและ Git blob ของภาพตัวอย่าง คำสั่งที่สองใช้ Pillow และ Git สร้างเฉพาะไฟล์ทะเบียนสามชุดจาก SHA ที่ตรึงไว้ ตรวจพาธภาพทุกไฟล์ ขนาดและขอบ crop ต้องมีไฟล์ภาพครบใน checkout เดิม หากฐานเปลี่ยนให้ทบทวน BASE และกฎอ่านข้อมูลก่อนสร้างใหม่ ผลตรวจข้อมูลและภาพฉายยังไม่ยืนยันการเรนเดอร์ OneScene จริง Skill อยู่ในโฟลเดอร์นี้เพื่อเปิดอ่านตามพาธโดยตรง
+คำสั่งแรกสร้างไฟล์ดัชนี Phase 2 ทั้ง 4 ชุด คำสั่งที่สองตรวจทั้ง Phase 1 (2,195 ID, คู่ P9, 129 กลุ่มซ้ำ, Git blob 1,359 ภาพ) และ Phase 2 (5 facets, Top 20 ADAPT, Canonical 129 กลุ่มไม่ลบต้นฉบับ, และ Cast Guard `G03` vs `YUM`) คำสั่งที่สามสร้างไฟล์ทะเบียน Phase 1 สามชุดจาก SHA ที่ตรึงไว้ ผลตรวจข้อมูลและภาพฉายยังไม่ยืนยันการเรนเดอร์ OneScene จริง Skill อยู่ในโฟลเดอร์นี้เพื่อเปิดอ่านตามพาธโดยตรง
