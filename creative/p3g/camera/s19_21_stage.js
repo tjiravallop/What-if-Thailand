@@ -496,7 +496,9 @@
 
       // Calibrate scale once from canonical idle pose
       g.setTransform(density, 0, 0, density, X, Y)
-      P9.drawPart(g, {pair, angle: 0, motion: 'idle', turn: 0}, P9.pose({pair, angle: 0, motion: 'idle', turn: 0}, 0, 0), null)
+      const refPose = P9.pose({pair, angle: 0, motion: 'idle', turn: 0}, 0, 0)
+      if (pair === 'W05/T05') refPose.drawSkirt = drawW05Skirt
+      P9.drawPart(g, {pair, angle: 0, motion: 'idle', turn: 0}, refPose, null)
       const refBounds = bleedAlpha(g.getImageData(0, 0, W, W), W)
       mesh.scale.setScalar((heightM / Math.max(1, refBounds.bottom - refBounds.top + 1)) * W)
 
@@ -527,8 +529,41 @@
       }
     }
 
-    const g03Stairs = makeP9Standee(stairsWorld, 'G03_W16_T16_stairs', 'W16/T16', 1.68, 0.21, 0.18)
-    const g03Bts = makeP9Standee(btsWorld, 'G03_W16_T16_bts', 'W16/T16', 1.68, 0.21, 0.18)
+    // Exact W05 pleated skirt expansion from d705c87:creative/p3g/motion/polish.cjs
+    function drawW05Skirt(g, p) {
+      const [x, y] = p.hip
+      const edges = p.legs.map((l) => lerp(l.h[0], l.knee[0], 0.62))
+      const left = Math.min(x - 21, ...edges.map((v) => v - 13))
+      const right = Math.max(x + 21, ...edges.map((v) => v + 13))
+      const hem = y + 39
+      const path = new Path2D(`M${x - 19} ${y - 10} L${x + 19} ${y - 10} L${right} ${hem} Q${x} ${hem + 6} ${left} ${hem} Z`)
+      g.fillStyle = '#f8e0b1'; g.strokeStyle = '#151421'; g.lineWidth = 1.45; g.fill(path); g.stroke(path)
+      g.save()
+      g.clip(path)
+      for (let i = 1; i < 6; i++) {
+        const b = lerp(left, right, i / 6)
+        g.fillStyle = i % 2 ? '#100e2538' : '#100e251f'
+        g.fill(new Path2D(`M${x + (i - 3) * 5} ${y} L${b} ${hem + 4} h-5 Z`))
+      }
+      g.restore()
+    }
+
+    // Exact S21 boarding contact schedule from d705c87:creative/p3g/motion/polish.cjs
+    const BOARD_CONTACTS = [
+      [1164, -1], [1176, 1], [1190, -1], [1200, 1], [1208, -1], [1216, 1], [1222, -1],
+    ]
+    const pulse = (f, a, b) => Math.sin(Math.PI * clamp((f - a) / Math.max(1e-6, b - a))) ** 2
+    function boardStepAt(f) {
+      let i = 0
+      for (let k = 0; k < BOARD_CONTACTS.length; k++) if (f >= BOARD_CONTACTS[k][0]) i = k
+      const [start, side] = BOARD_CONTACTS[i]
+      const end = BOARD_CONTACTS[i + 1]?.[0] ?? 1224
+      const phase = BOARD_CONTACTS[i + 1] ? (f - start) / Math.max(1, end - start) : 0
+      return {i, side, phase}
+    }
+
+    const g03Stairs = makeP9Standee(stairsWorld, 'G03_W05_T05_stairs', 'W05/T05', 1.68, 0.21, 0.18)
+    const g03Bts = makeP9Standee(btsWorld, 'G03_W05_T05_bts', 'W05/T05', 1.68, 0.21, 0.18)
     const victim = makeP9Standee(stairsWorld, 'fallen_victim_02_02A', '02/02A', 1.74, 0.24, 0.20)
     const blocker = makeP9Standee(stairsWorld, 'crowd_blocker_03_03A', '03/03A', 1.74, 0.21, 0.20)
     const bumper = makeP9Standee(stairsWorld, 'crowd_bumper_01_01A', '01/01A', 1.70, 0.20, 0.20)
@@ -561,10 +596,11 @@
 
       // G03 grounding: lock planted foot flush onto exact 3D step tread / landing / car floor
       const stInfo = stepAt(f)
+      const bdInfo = isCar ? boardStepAt(f) : null
       const groundY = isCar ? 0.0 : STEP_FLOOR(stInfo.i)
       const camBearing = Math.atan2(pose.eye[0] - row.x, pose.eye[2] - row.z) / rad
 
-      // Split-yaw P9 rendering (hip / shoulder / gaze independent, matching 6dbbac8 render.cjs)
+      // Split-yaw P9 rendering (hip / shoulder / gaze independent, matching d705c87)
       const relShoulder = wrapDeg(row.shoulderYaw - camBearing)
       const relHip = wrapDeg(row.hipYaw - camBearing)
       const relGaze = wrapDeg(row.gazeYaw - camBearing)
@@ -575,33 +611,58 @@
 
       const activeG03 = isCar ? g03Bts : g03Stairs
       activeG03.renderPose((g) => {
-        const a = {pair: 'W16/T16', angle: relShoulder, motion: 'idle', turn: 0}
+        const a = {pair: 'W05/T05', angle: relShoulder, motion: 'idle', turn: 0}
         const p = P9.pose(a, 0, 0)
-        const legsPose = P9.pose({pair: 'W16/T16', angle: relHip, motion: 'idle', turn: 0}, 0, 0)
+        const legsPose = P9.pose({pair: 'W05/T05', angle: relHip, motion: 'idle', turn: 0}, 0, 0)
         p.legs = legsPose.legs
         p.hip = legsPose.hip
         p.head = relGaze * rad
         p.front = Math.cos(p.yaw) >= 0
+        p.drawSkirt = drawW05Skirt
+
+        // d705c87:polish.cjs upper-body & gait polish (weight shift, knee bend, stair lean, skirt coverage)
+        const footInfo = isCar ? bdInfo : stInfo
+        const settle = pulse(footInfo.phase, 0, 0.55)
+        const weight = pulse(footInfo.phase, 0, 1.0)
+        const stride = Math.cos(Math.PI * (footInfo.i + footInfo.phase))
+        const leftArm = p.arms.find((arm) => arm.s === 1)
+        const leftA = leftArm ? dist3(leftArm.sh, leftArm.elbow) : 0
+        const leftB = leftArm ? dist3(leftArm.elbow, leftArm.hand) : 0
 
         if (!isCar) {
-          const leftArm = p.arms.find((arm) => arm.s === 1)
-          const leftA = leftArm ? dist3(leftArm.sh, leftArm.elbow) : 0
-          const leftB = leftArm ? dist3(leftArm.elbow, leftArm.hand) : 0
-          // Subtle stair-step arm swing fading cleanly into brake (F1118-1126) and resuming on U-turn (F1137-1148)
-          const amp = 1 - ease(f, 1118, 1126) + ease(f, 1137, 1148)
-          const swingPh = Math.PI * (stInfo.i + stInfo.phase)
+          // Stair descent weight compression, forward lean, and natural step alternation
+          const brake = smooth((f - 1119) / 8) * (1 - smooth((f - 1128) / 10))
+          const recover = smooth((f - 1154) / 7)
+          const travel = stInfo.i === 9 ? 0 : 1
+          const pelvDrop = travel * (2.2 * settle - 1.4 * weight) + 4.5 * brake + 3.5 * recover
+          const leanAmt = (-4 + 4 * smooth((f - 1118) / 10) + 3 * smooth((f - 1135) / 13))
+          const leanScreenX = leanAmt * (-Math.sin(p.yaw))
+          const pelvShiftX = (stInfo.side * 2.2 * weight * travel - 2.0 * brake) * Math.cos(legsPose.yaw)
+
+          p.hip[0] += pelvShiftX; p.hip[1] += pelvDrop
+          p.neck[0] += pelvShiftX + leanScreenX; p.neck[1] += pelvDrop
+          p.face[0] += pelvShiftX + leanScreenX * 1.24; p.face[1] += pelvDrop
+
+          const amp = 1 - pulse(f, 1114, 1141)
+          const turn = pulse(f, 1128, 1150)
           for (const arm of p.arms) {
             const wSwing = arm.s === 1 ? (1 - touchWeight) : 1
-            const arc = arm.s * Math.cos(swingPh) * amp * wSwing
-            arm.hand[0] += 14 * arc
-            arm.elbow[0] += 7 * arc
-            arm.hand[1] -= 3 * arc * arc
+            const arc = arm.s * stride * amp * wSwing
+            for (const j of [arm.sh, arm.elbow, arm.hand]) {
+              j[0] += pelvShiftX + leanScreenX
+              j[1] += pelvDrop
+            }
+            arm.hand[0] += (14 * arc + turn * arm.s * 6 * wSwing)
+            arm.elbow[0] += (7 * arc + turn * arm.s * 4 * wSwing)
+            arm.hand[1] -= (4 * arc * arc + turn * 6 * wSwing)
           }
-          // S20 V4 left-arm touch additive blend from 88d5a3c:touch.json (left arm ONLY, weight=0 outside F1118-1135)
-          // Palm target in actor local metres (+X right, +Y up, +Z front): [0.165, 1.240, 0.020], rotated by p.yaw
+
+          // S20 V4 left-arm touch additive blend from d705c87:touch.json (left arm ONLY, weight=0 outside F1118-1135)
           if (touchWeight > 0 && leftArm) {
             const target0 = [-0.165 + 0.034, -1.240 + 0.032, 0.020].map((v) => v / 0.00676)
             const target = rotY(target0, p.yaw)
+            target[0] += pelvShiftX + leanScreenX
+            target[1] += pelvDrop
             const arcFwd = rotY([0, 0, 17 * Math.sin(Math.PI * touchWeight)], p.yaw)
             const hand = leftArm.hand.map((v, i) => v + (target[i] - v) * touchWeight + arcFwd[i])
             const rawD = dist3(hand, leftArm.sh)
@@ -616,26 +677,58 @@
             leftArm.elbow = leftArm.sh.map((v, i) => v + along * axis[i] + scale * bend[i])
             leftArm.hand = hand
           }
-          // Subtle knee-lift alternation for trailing swing foot on upper stairs
-          if (stInfo.i < 9) {
-            const swingLift = Math.sin(Math.PI * clamp(stInfo.phase)) * (stInfo.i < 7 ? 14 : 9)
-            for (const leg of p.legs) {
-              const isPlanted = (leg.s === 1 ? 'L' : 'R') === row.support
-              if (!isPlanted) {
-                leg.foot[1] -= swingLift
-                leg.knee[1] -= swingLift * 0.72
-              }
+
+          // Natural knee bend & trailing-foot swing across stair treads (keeps planted sole flush!)
+          const swingLift = travel * Math.sin(Math.PI * clamp(stInfo.phase)) * (stInfo.i < 7 ? 15 : 10)
+          const strideStep = travel * Math.sin(Math.PI * clamp(stInfo.phase)) * (stInfo.i < 7 ? 11 : 7)
+          const fwdScreenX = -Math.sin(legsPose.yaw)
+          for (const leg of p.legs) {
+            leg.h[0] += pelvShiftX; leg.h[1] += pelvDrop
+            const isPlanted = (leg.s === 1 ? 'L' : 'R') === row.support
+            if (isPlanted) {
+              // Subtle knee flexion under stair descent & F1125 braking load
+              leg.knee[0] += pelvShiftX * 0.6 + fwdScreenX * (4.5 * settle + 7.5 * brake)
+              leg.knee[1] += pelvDrop * 0.65 + 2.5 * brake
+            } else {
+              leg.foot[0] += fwdScreenX * (strideStep * (stInfo.phase - 0.5) * 1.4)
+              leg.foot[1] -= swingLift
+              leg.knee[0] += pelvShiftX * 0.4 + fwdScreenX * (strideStep * 0.9 + 5 * brake)
+              leg.knee[1] -= swingLift * 0.72
             }
           }
         } else {
-          // S21 boarding stride over PSD/train sill (F1164-1200)
+          // S21 BTS boarding stride & short pivot steps (d705c87:polish.cjs)
+          const bShiftX = bdInfo.side * 3.4 * weight * (1 - smooth((f - 1200) / 15))
+          const bDropY = 2.0 * settle - 1.6 * weight
+          const amp = 1 - smooth((f - 1198) / 12)
+          const turn = pulse(f, 1200, 1222)
+
+          p.hip[0] += bShiftX; p.hip[1] += bDropY
+          p.neck[0] += bShiftX; p.neck[1] += bDropY
+          p.face[0] += bShiftX; p.face[1] += bDropY
+
+          for (const arm of p.arms) {
+            const arc = arm.s * stride * amp
+            for (const j of [arm.sh, arm.elbow, arm.hand]) { j[0] += bShiftX; j[1] += bDropY }
+            arm.hand[0] += 3 * arc + turn * arm.s * 6
+            arm.elbow[0] += 2 * arc + turn * arm.s * 4
+            arm.hand[1] -= 4 * arc * arc + turn * 6 + 7 * Math.max(0, arc)
+          }
+
+          const liftAmp = bdInfo.i === 1 ? 16 : (bdInfo.i >= 3 ? 5 : 10)
+          const lift = liftAmp * pulse(bdInfo.phase, 0.06, 0.95)
+          const fwdScreenX = -Math.sin(legsPose.yaw)
           for (const leg of p.legs) {
-            const lift = Math.sin(Math.PI * clamp((f - (leg.s === 1 ? 1164 : 1176)) / (leg.s === 1 ? 12 : 14))) ** 2
-            const finish = leg.s === 1 ? Math.sin(Math.PI * clamp((f - 1190) / 10)) ** 2 : 0
-            const v = (f >= 1164 && f < 1200) ? (lift + finish) : 0
-            leg.foot[1] -= 15 * v
-            leg.knee[1] -= 11 * v
-            leg.knee[0] += 4 * leg.s * v
+            leg.h[0] += bShiftX; leg.h[1] += bDropY
+            const isPlanted = leg.s === bdInfo.side
+            if (isPlanted) {
+              leg.knee[0] += bShiftX * 0.5 + fwdScreenX * 2.5 * settle
+              leg.knee[1] += bDropY * 0.6
+            } else {
+              leg.foot[1] -= lift
+              leg.knee[1] -= lift * 0.72
+              leg.knee[0] += bShiftX * 0.3 + leg.s * 3.5 * (lift / 16) + fwdScreenX * 4.0 * (lift / 16)
+            }
           }
         }
         P9.drawPart(g, a, p, null)

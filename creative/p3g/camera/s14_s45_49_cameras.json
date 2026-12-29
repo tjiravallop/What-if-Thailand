@@ -1,29 +1,30 @@
 {
   "id": "ep001_p3g_s14_s45_49",
-  "title": "EP001 V4 Phase 2 Camera Blocking — S14 + S45-49 with Real Card GLB (1f84135) & V4 Motion (88d5a3c)",
+  "title": "EP001 V4 Phase 2 Camera Blocking — S14 + S45-49 with G03 W05/T05 (c7f4723) & Motion Polish (d705c87)",
   "fps": 24,
   "width": 540,
   "height": 960,
   "silent": true,
   "provenance": {
     "baseSha": "3445461",
-    "phase1CommitSha": "e14e363",
+    "g03Outfit": "W05/T05",
     "directionV4": "2c8d5cf:episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md",
     "artBlockout": "6f07468:creative/p3g/art/ASOK_BLOCKOUT_SPEC.json",
-    "propCardGlb": "1f84135:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
+    "propCardGlb": "c7f4723:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
     "propCardGlbSha256": "b1ee360957c4e95b5a87ae5c9455095d6d4f2c5be7b377fbd6490aae961e7466",
-    "propCardJson": "1f84135:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.json",
-    "motionV4": "88d5a3c:creative/p3g/motion/v4.cjs",
-    "replayScript": "88d5a3c:creative/p3g/motion/replay.py"
+    "propCardJson": "c7f4723:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.json",
+    "motionV4": "d705c87:creative/p3g/motion/v4.cjs",
+    "motionPolish": "d705c87:creative/p3g/motion/polish.cjs",
+    "replayScript": "d705c87:creative/p3g/motion/replay.py"
   },
   "propCard": {
     "heightM": 0.420,
-    "w16BuckleLocalToActor_m": [0.138, 1.158, 0.042],
-    "w16BuckleDims_m": [0.026, 0.032, 0.009],
-    "f2940RawSpecOrigin_m": [0.142, 1.044, 0.050],
-    "f2940RotDeg_xyz": [0.0, 72.0, -14.0],
-    "f2940AdjustedOrigin_m": [0.15121, 1.04739, 0.07058],
-    "f2940AdjustmentNote": "Raw spec Euler XYZ puts clipContactPoint 21.52mm from buckle center (16.08mm from surface). Adjusted test-stage origin ONLY so clipContactPoint clears buckle +X face by 1.50mm (<=4.0mm) with zero penetration, preserving anchor/rotation/F2940 without modifying 02 source files."
+    "w05Button3LocalToActor_m": [0.0, 1.147, 0.096],
+    "w05Button3Dims_m": [0.011, 0.011, 0.003],
+    "f2940RawSpecOrigin_m": [0.008, 1.033, 0.104],
+    "f2940RotDeg_xyz": [0.0, 18.0, -12.0],
+    "f2940AdjustedOrigin_m": [-0.02019, 1.03549, 0.11325],
+    "f2940AdjustmentNote": "Replaced W16 strap buckle with real W05 button #3 [0.0, 1.147, 0.096] (11x11x3mm #FFF0CE). Raw c7f4723 Euler XYZ [0,18,-12]deg puts clipContactPoint 29.052mm from button center (23.249mm from surface). Adjusted test-stage origin ONLY to [-0.02019, 1.03549, 0.11325] so clipContactPoint clears button #3 +Z front face by 1.200mm (center 2.700mm, both <=4.0mm), preserving anchor/rotation/F2940 without modifying 02 source files."
   },
   "doors": {
     "trainL": [{"f": 0, "open": 1}],

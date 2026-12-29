@@ -34,21 +34,21 @@ GLB_LOADER_JS = REPO / '.agents/skills/wit-stage-onescene/engine/glb_loader.js'
 STAGE_JS = HERE / 's14_s45_49_stage.js'
 
 CAM_JSON = HERE / 's14_s45_49_cameras.json'
-REFS_DIR = HERE / 'output/refs_p2'
+REFS_DIR = HERE / 'output/refs_w05'
 PROP_DIR = REFS_DIR / 'prop_card'
 PROP_GLB = PROP_DIR / 'prop_g03_card_yellow_tape.glb'
 PROP_JSON = PROP_DIR / 'prop_g03_card_yellow_tape.json'
 MAT_LIB_JSON = REPO / 'creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json'
 ASOK_SIGN_PNG = REPO / 'creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png'
-REPLAY_PY = REFS_DIR / 'replay_88d5a3c.py'
+REPLAY_PY = REFS_DIR / 'replay_d705c87.py'
 
 
 def ensure_staged_refs():
     PROP_DIR.mkdir(parents=True, exist_ok=True)
     for dst, ref in [
-        (PROP_GLB, '1f84135:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb'),
-        (PROP_JSON, '1f84135:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.json'),
-        (REPLAY_PY, '88d5a3c:creative/p3g/motion/replay.py'),
+        (PROP_GLB, 'c7f4723:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb'),
+        (PROP_JSON, 'c7f4723:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.json'),
+        (REPLAY_PY, 'd705c87:creative/p3g/motion/replay.py'),
     ]:
         if not dst.exists():
             dst.write_bytes(subprocess.check_output(['git', 'show', ref], cwd=str(REPO)))
@@ -141,16 +141,15 @@ def make_f742_vs_s46_compare(f742_path, s46_path, f742_aud, s46_aud, out_path):
         font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 14)
     except Exception:
         font = ImageFont.load_default()
-    # Crosshair on foldCenter for both images (subtle cyan ring)
     for ox, aud in [(10, f742_aud), (W + 20, s46_aud)]:
         fx, fy = aud['foldCenterScreenNorm']
         px, py = ox + int(fx * W), 10 + int(fy * H)
         draw.ellipse([px - 14, py - 14, px + 14, py + 14], outline=(0, 235, 255), width=2)
     f1 = f742_aud['foldCenterScreenNorm']
     f2 = s46_aud['foldCenterScreenNorm']
-    draw.text((14, H + 18), f"S14 F742 (uncropped) | fold=({f1[0]*100:.1f}%, {f1[1]*100:.1f}%) | flipPass={f742_aud['flipCheckPass']}", fill=(235, 245, 250), font=font)
-    draw.text((W + 24, H + 18), f"S46 F3012 (steady>=18f) | fold=({f2[0]*100:.1f}%, {f2[1]*100:.1f}%) | flipPass={s46_aud['flipCheckPass']}", fill=(235, 245, 250), font=font)
-    draw.text((14, H + 40), "Target S46: near X45% Y48%, 28 deg fold pointing down-left, NO horizontal flip", fill=(160, 220, 190), font=font)
+    draw.text((14, H + 18), f"S14 F742 W05/T05 (uncropped) | fold=({f1[0]*100:.1f}%, {f1[1]*100:.1f}%) | flipPass={f742_aud['flipCheckPass']}", fill=(235, 245, 250), font=font)
+    draw.text((W + 24, H + 18), f"S46 F3012 W05/T05 (steady>=18f) | fold=({f2[0]*100:.1f}%, {f2[1]*100:.1f}%) | flipPass={s46_aud['flipCheckPass']}", fill=(235, 245, 250), font=font)
+    draw.text((14, H + 40), "Target S46: near X45% Y48%, 28 deg fold pointing down-left, NO horizontal flip (pink hairpin on left)", fill=(160, 220, 190), font=font)
     canvas.save(out_path, quality=94)
 
 
@@ -182,6 +181,7 @@ def main():
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
+    ensure_staged_refs()
     cam_cfg = json.loads(CAM_JSON.read_text(encoding='utf8'))
     sfx = f'_{args.tag}' if args.tag else ''
     t0 = time.time()
@@ -193,19 +193,16 @@ def main():
         for sk in ('S14', 'S45', 'S46', 'S48_locked', 'S48_dolly', 'S49'):
             for f in cam_cfg['shots'][sk]['probeFrames']:
                 tasks.append((sk, f, f'{sk}_F{f:04d}.png', {}))
-        # Extra S46 steady F3012 + F2940 macro close-up right on buckle contact!
         tasks.append(('S46', 3012, 'S46_F3012.png', {}))
-        tasks.append(('S45', 2940, 'F2940_buckle_closeup.png', {
+        tasks.append(('S45', 2940, 'F2940_button3_closeup.png', {
             'hideForeground': True,
-            'overrideCam': {'eye': [0.34, 1.12, 0.22], 'tgt': [0.148, 1.112, 0.016], 'fov': 20.0, 'rollDeg': 0.0, 'focusDist': 0.28},
+            'overrideCam': {'eye': [0.24, 1.118, 0.06], 'tgt': [0.128, 1.115, 0.016], 'fov': 18.0, 'rollDeg': 0.0, 'focusDist': 0.12},
         }))
         audits, canonical = worker_render_tasks((tasks, str(pdir)))
         by_key = {(a['shot'], a['frame']): a for a in audits}
-        # Save key proof sheets
         make_grid([(pdir / f'S14_F{f:04d}.png', f"S14 F{f} fold={by_key[('S14',f)]['foldCenterScreenNorm']}") for f in cam_cfg['shots']['S14']['probeFrames']], OUT / f'S14_probes{sfx}.jpg', cols=3)
         make_grid([(pdir / f'S45_F{f:04d}.png', f"S45 F{f} surf={by_key[('S45',f)]['f2940LiveSurfaceDistMm']}mm") for f in cam_cfg['shots']['S45']['probeFrames']], OUT / f'S45_probes{sfx}.jpg', cols=3)
         make_grid([(pdir / f'S46_F{f:04d}.png', f"S46 F{f} fold={by_key[('S46',f)]['foldCenterScreenNorm']}") for f in cam_cfg['shots']['S46']['probeFrames']], OUT / f'S46_probes{sfx}.jpg', cols=3)
-        # S48 Locked vs Dolly side-by-side compare at F3072, F3132, F3174, F3191
         s48_entries = []
         for f in (3072, 3132, 3174, 3191):
             al = by_key[('S48_locked', f)]
@@ -216,7 +213,6 @@ def main():
         make_grid([(pdir / f'S49_F{f:04d}.png', f"S49 F{f} yaw={by_key[('S49',f)].get('headYawDeg','BLK')}") for f in cam_cfg['shots']['S49']['probeFrames']], OUT / f'S49_probes{sfx}.jpg', cols=3)
         make_f742_vs_s46_compare(pdir / 'S14_F0742.png', pdir / 'S46_F3012.png', by_key[('S14', 742)], by_key[('S46', 3012)], OUT / f'F742_vs_S46_compare{sfx}.jpg')
 
-        # Verify pure black F3239
         im_blk = Image.open(pdir / 'S49_F3239.png').convert('RGB')
         non_black = sum(1 for b in im_blk.tobytes() if b != 0)
         report = {
@@ -226,19 +222,12 @@ def main():
         }
         (OUT / f'phase2_stills_audit{sfx}.json').write_text(json.dumps(report, indent=2), encoding='utf8')
         print(f'PHASE2_STILLS_OK in {time.time() - t0:.1f}s -> {OUT}')
-        print('F2940_CANONICAL:', json.dumps(canonical['rawSpec']['distToBuckleCenterMm']), 'mm raw center ->', json.dumps(canonical['adjustedStage']['distToBuckleSurfaceMm']), 'mm adj surf')
-        print('F2940_LIVE_SURF_MM:', by_key[('S45', 2940)]['f2940LiveSurfaceDistMm'])
+        print('F2940_BTN3_CANONICAL:', canonical['rawSpec']['distToButton3CenterMm'], 'mm raw ctr ->', canonical['adjustedStage']['distToButton3SurfaceMm'], 'mm adj surf /', canonical['adjustedStage']['distToButton3CenterMm'], 'mm adj ctr')
+        print('F2940_LIVE_SURF_MM:', by_key[('S45', 2940)]['f2940LiveSurfaceDistMm'], 'LIVE_CTR_MM:', by_key[('S45', 2940)]['f2940LiveCenterDistMm'])
         print('F742_FOLD:', by_key[('S14', 742)]['foldCenterScreenNorm'], 'S46_F3012_FOLD:', by_key[('S46', 3012)]['foldCenterScreenNorm'])
         print('S49_F3239_NON_BLACK:', non_black)
         return
 
-    # =========================================================================
-    # FULL PHASE 2 RENDER:
-    #   1) S14 [708, 768) 60f -> save real uncropped F736.png..F742.png + S14 MP4
-    #   2) S47 [3024, 3072) 48f -> call 88d5a3c replay.py --version v4 on S14 F736..F742!
-    #   3) S45 [2892, 2952) 60f + S46 [2952, 3024) 72f + S48 [3072, 3192) 120f + S49 [3192, 3240) 48f
-    #   4) Assemble S14_60f MP4 + S45_49_348f continuous MP4 + S48 locked-vs-dolly proof + F742 vs S46 + F2940 close-up
-    # =========================================================================
     fdir = OUT / f'frames{sfx}'
     fdir.mkdir(parents=True, exist_ok=True)
     s48_key = 'S48_dolly' if args.s48_choice == 'dolly' else 'S48_locked'
@@ -254,13 +243,12 @@ def main():
         tasks.append((s48_key, f, f'F{f:04d}.png', {}))
     for f in range(3192, 3240):
         tasks.append(('S49', f, f'F{f:04d}.png', {}))
-    # Also render S48 comparison opposite variant probes + F2940 macro close-up
     other_s48 = 'S48_locked' if s48_key == 'S48_dolly' else 'S48_dolly'
     for f in (3072, 3090, 3132, 3174, 3191):
         tasks.append((other_s48, f, f'{other_s48}_F{f:04d}.png', {}))
-    tasks.append(('S45', 2940, 'F2940_buckle_closeup.png', {
+    tasks.append(('S45', 2940, 'F2940_button3_closeup.png', {
         'hideForeground': True,
-        'overrideCam': {'eye': [0.34, 1.12, 0.22], 'tgt': [0.148, 1.112, 0.016], 'fov': 20.0, 'rollDeg': 0.0, 'focusDist': 0.28},
+        'overrideCam': {'eye': [0.24, 1.118, 0.06], 'tgt': [0.128, 1.115, 0.016], 'fov': 18.0, 'rollDeg': 0.0, 'focusDist': 0.12},
     }))
 
     nw = max(1, min(args.workers, 4))
@@ -339,7 +327,7 @@ def main():
         (fdir / 'S14_F0744.png', 'S14 F744 finger'),
         (fdir / 'F2926.png', 'S45 F2926 taut'),
         (fdir / 'F2940.png', f"S45 F2940 surf={by_key[('S45',2940)]['f2940LiveSurfaceDistMm']}mm"),
-        (fdir / 'F2940_buckle_closeup.png', 'S45 F2940 macro'),
+        (fdir / 'F2940_button3_closeup.png', 'S45 F2940 btn#3'),
         (fdir / 'F2962.png', 'S46 F2962 swing'),
         (fdir / 'F3012.png', 'S46 F3012 steady'),
         (s47_out_dir / 'F3031.png', 'S47 F3031 hold F742'),
