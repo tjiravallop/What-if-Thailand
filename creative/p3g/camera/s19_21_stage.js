@@ -102,10 +102,16 @@
     return tex
   }
 
-  root.initP3GCameraStage = async ({camCfg, routeRows, materialLibrary, asokSignB64, width = 540, height = 960, showHud = false}) => {
+  root.initP3GCameraStage = async ({camCfg, routeRows, touchRows = [], materialLibrary, asokSignB64, width = 540, height = 960, showHud = false}) => {
     const T = THREE
     const fps = camCfg.fps || 24
     const routeByFrame = new Map(routeRows.map((r) => [r.frame, r]))
+    const touchByFrame = new Map((touchRows || []).map((r) => [r.frame, r]))
+    const rotY = ([x0, y0, z0], yaw) => {
+      const c = Math.cos(yaw), s = Math.sin(yaw)
+      return [c * x0 + s * z0, y0, -s * x0 + c * z0]
+    }
+    const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
     const canvas = document.createElement('canvas')
     const gl = canvas.getContext('webgl2', {antialias: true, preserveDrawingBuffer: true})
@@ -563,6 +569,10 @@
       const relHip = wrapDeg(row.hipYaw - camBearing)
       const relGaze = wrapDeg(row.gazeYaw - camBearing)
 
+      const touchRow = touchByFrame.get(f)
+      const touchWeight = (!isCar && touchRow && touchRow.weight > 0) ? touchRow.weight : 0
+      const touchContact = Boolean(!isCar && touchRow && touchRow.contact)
+
       const activeG03 = isCar ? g03Bts : g03Stairs
       activeG03.renderPose((g) => {
         const a = {pair: 'W16/T16', angle: relShoulder, motion: 'idle', turn: 0}
@@ -574,14 +584,37 @@
         p.front = Math.cos(p.yaw) >= 0
 
         if (!isCar) {
+          const leftArm = p.arms.find((arm) => arm.s === 1)
+          const leftA = leftArm ? dist3(leftArm.sh, leftArm.elbow) : 0
+          const leftB = leftArm ? dist3(leftArm.elbow, leftArm.hand) : 0
           // Subtle stair-step arm swing fading cleanly into brake (F1118-1126) and resuming on U-turn (F1137-1148)
           const amp = 1 - ease(f, 1118, 1126) + ease(f, 1137, 1148)
           const swingPh = Math.PI * (stInfo.i + stInfo.phase)
           for (const arm of p.arms) {
-            const arc = arm.s * Math.cos(swingPh) * amp
+            const wSwing = arm.s === 1 ? (1 - touchWeight) : 1
+            const arc = arm.s * Math.cos(swingPh) * amp * wSwing
             arm.hand[0] += 14 * arc
             arm.elbow[0] += 7 * arc
             arm.hand[1] -= 3 * arc * arc
+          }
+          // S20 V4 left-arm touch additive blend from 88d5a3c:touch.json (left arm ONLY, weight=0 outside F1118-1135)
+          // Palm target in actor local metres (+X right, +Y up, +Z front): [0.165, 1.240, 0.020], rotated by p.yaw
+          if (touchWeight > 0 && leftArm) {
+            const target0 = [-0.165 + 0.034, -1.240 + 0.032, 0.020].map((v) => v / 0.00676)
+            const target = rotY(target0, p.yaw)
+            const arcFwd = rotY([0, 0, 17 * Math.sin(Math.PI * touchWeight)], p.yaw)
+            const hand = leftArm.hand.map((v, i) => v + (target[i] - v) * touchWeight + arcFwd[i])
+            const rawD = dist3(hand, leftArm.sh)
+            const d = clamp(rawD, Math.abs(leftA - leftB) + 1e-3, leftA + leftB - 1e-3)
+            const axis = hand.map((v, i) => (v - leftArm.sh[i]) / Math.max(1e-6, rawD))
+            const along = (d * d + leftA * leftA - leftB * leftB) / (2 * d)
+            const bendHint = rotY([0, 0.55, 0.85], p.yaw)
+            const bDotA = bendHint[0] * axis[0] + bendHint[1] * axis[1] + bendHint[2] * axis[2]
+            const bend = bendHint.map((v, i) => v - axis[i] * bDotA)
+            const bLen = Math.hypot(bend[0], bend[1], bend[2]) || 1
+            const scale = Math.sqrt(Math.max(0, leftA * leftA - along * along)) / bLen
+            leftArm.elbow = leftArm.sh.map((v, i) => v + along * axis[i] + scale * bend[i])
+            leftArm.hand = hand
           }
           // Subtle knee-lift alternation for trailing swing foot on upper stairs
           if (stInfo.i < 9) {
@@ -706,6 +739,8 @@
           chestDotCam,
           chestFacingCam: chestDotCam > 0.15,
           cardAnchorScreenNorm: [+((proj.x + 1) * 0.5).toFixed(3), +((1 - proj.y) * 0.5).toFixed(3)],
+          s20TouchWeight: +touchWeight.toFixed(4),
+          s20TouchContact: touchContact,
           doorOpen: +dOpen.toFixed(3),
           inDoorway,
           doorClearanceOk,
