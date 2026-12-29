@@ -130,7 +130,7 @@ console.log(JSON.stringify({
         resolved = mod.resolve_asset(ROOT / "creative/stage_onescene_demo/ep003_library_showcase", man["deliverables"]["glb"]["path"])
         check(resolved.resolve() == glb_path.resolve(), f"onescene.resolve_asset returned {resolved} != {glb_path}", errors)
 
-    # 4. Manifest hashes, rights, V4 & W16 F2940 checks
+    # 4. Manifest hashes, rights, V4 & W05/T05 F2940 real button checks
     check(man["deliverables"]["glb"]["sha256"] == hashlib.sha256(glb_bytes).hexdigest(), "GLB SHA mismatch", errors)
     check(man["deliverables"]["sprites"]["front"]["sha256"] == hashlib.sha256(front_path.read_bytes()).hexdigest(), "front.png SHA mismatch", errors)
     check(man["deliverables"]["sprites"]["back"]["sha256"] == hashlib.sha256(back_path.read_bytes()).hexdigest(), "back.png SHA mismatch", errors)
@@ -138,7 +138,9 @@ console.log(JSON.stringify({
     check(man["rights"]["internalOnly"] is True, "internalOnly must be true", errors)
     check(man["rights"]["licenseStatus"] == "ORIGINAL_PENDING_REVIEW", "licenseStatus must be ORIGINAL_PENDING_REVIEW", errors)
     check(man["directionSource"]["sha"] == "2c8d5cf", "directionSource SHA must be 2c8d5cf (V4)", errors)
-    check("w16StrapBuckleF2940" in man["coordinateSeparation"], "Missing w16StrapBuckleF2940 section", errors)
+    check(man["coordinateSeparation"]["actorBasis"]["p9Outfit"] == "W05/T05", "actorBasis.p9Outfit must be W05/T05", errors)
+    check(man["coordinateSeparation"]["actorBasis"]["actorId"] == "g03_w05_t05", "actorBasis.actorId must be g03_w05_t05", errors)
+    check("w05FrontButtonF2940" in man["coordinateSeparation"], "Missing w05FrontButtonF2940 section", errors)
     check("worldCoordinateExamples_m" in man["coordinateSeparation"], "Missing worldCoordinateExamples_m section", errors)
     check("localToActorStates_m" in man["coordinateSeparation"], "Missing localToActorStates_m section", errors)
 
@@ -152,17 +154,17 @@ console.log(JSON.stringify({
         check(im.size == exp_sz, f"{sp.name} size {im.size} != {exp_sz}", errors)
         check(im.mode == exp_mode, f"{sp.name} mode {im.mode} != {exp_mode}", errors)
 
-    # 6. Check zero modifications to tracked files in commit 6f07468
+    # 6. Check zero modifications outside creative/p3g/art/ relative to engine base 3445461
     diff_proc = subprocess.run(
-        ["git", "diff", "--name-only", "6f07468"],
+        ["git", "diff", "--name-only", "3445461"],
         cwd=ROOT,
         capture_output=True,
         text=True,
         check=False,
     )
     if diff_proc.returncode == 0:
-        modified = [x.strip() for x in diff_proc.stdout.splitlines() if x.strip()]
-        check(len(modified) == 0, f"Parent 6f07468 tracked files must stay untouched, modified: {modified}", errors)
+        outside = [x.strip() for x in diff_proc.stdout.splitlines() if x.strip() and not x.strip().startswith("creative/p3g/art/")]
+        check(len(outside) == 0, f"Files outside creative/p3g/art/ must stay untouched, modified: {outside}", errors)
 
     if errors:
         print("FAILED prop_g03_card_yellow_tape verify:")
@@ -174,7 +176,7 @@ console.log(JSON.stringify({
         f"PASS prop_g03_card_yellow_tape verify: GLB ({man['deliverables']['glb']['sizeBytes']} B, "
         f"{man['deliverables']['glb']['tris']} tris, 19 FrontSide meshes), "
         f"OneSceneGLB.parseGLB + resolve_asset OK, fold 28.0° (18x12 mm, +3 mm overhang), "
-        f"W16 F2940 buckle & local/world separated, parent 6f07468 SHA preserved."
+        f"W05/T05 F2940 real front button & local/world separated, scope locked to creative/p3g/art/."
     )
     return 0
 

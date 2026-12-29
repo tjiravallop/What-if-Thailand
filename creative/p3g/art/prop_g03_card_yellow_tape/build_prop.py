@@ -721,7 +721,7 @@ def draw_flip_check_sheet(
         "#9CB2C2",
     )
     d.rounded_rectangle([W - 320, 22, W - 28, 70], radius=8, fill="#1E384C", outline="#F2C92E", width=2)
-    ctxt(W - 174, 34, "FLIP-CHECK & W16 F2940", f_bold, "#F2C92E")
+    ctxt(W - 174, 34, "FLIP-CHECK & W05 F2940", f_bold, "#F2C92E")
 
     # Top row: 4 direct 3D GLB renders (Macro focus on card+clip+yellow tape fold: y=0.00..0.165 m)
     card_specs = [
@@ -778,64 +778,70 @@ def draw_flip_check_sheet(
             else:
                 txt((x0 + 16, y_top + 480), "X45% Y48% ให้กล้องจัด (ไม่ bake ใน GLB)", f_tiny, "#96DCE0")
 
-    # Bottom-left: W16 Strap Buckle F2940 Diagram (Local-to-Actor vs Local-to-Prop)
+    # Bottom-left: W05/T05 Real Front Button F2940 Diagram (Local-to-Actor vs Local-to-Prop)
     by0 = 648
     bh = 460
     d.rounded_rectangle([32, by0, 960, by0 + bh], radius=10, fill="#162A3A", outline="#4CC3C8", width=2)
-    txt((52, by0 + 12), "จุดยึดกับชุด W16/T16 (R02 สูง 1.68 ม.) & ตัวล็อกสายสะพายที่ใช้แทนกระดุมใน F2940", f_h2, "#4CC3C8")
+    txt((52, by0 + 12), "จุดยึดกับชุด W05/T05 (R02 สูง 1.68 ม.) & กระดุมหน้าจริงที่กระทบใน F2940", f_h2, "#4CC3C8")
 
-    # Clean schematic of W16 upper torso + crossbody strap + buckle + card at F2940
+    # Clean schematic of W05/T05 upper torso (short-sleeve blue shirt #46749D, collar, 5 front buttons, NO camera/strap)
     sx0, sy0, sx1, sy1 = 52, by0 + 50, 444, by0 + bh - 18
     d.rounded_rectangle([sx0, sy0, sx1, sy1], radius=8, fill="#ECE8DE", outline="#0B1C29", width=2)
-    txt((sx0 + 12, sy0 + 8), "ด้านหน้าขวา W16 (Local-to-Actor)", f_bold, "#0B1C29")
+    txt((sx0 + 12, sy0 + 8), "ด้านหน้า W05/T05 (Local-to-Actor · อกโล่ง)", f_bold, "#0B1C29")
 
-    # Torso W16 sleeveless teal (#11918E) centered with generous left/right callout margins
+    # Torso W05 collared blue shirt (#46749D) centered with generous left/right callout margins
     cx = sx0 + 196
-    d.polygon([(cx - 46, sy0 + 70), (cx + 46, sy0 + 70), (cx + 38, sy1 - 46), (cx - 38, sy1 - 46)], fill="#11918E", outline="#0B1C29")
+    d.polygon([(cx - 46, sy0 + 70), (cx + 46, sy0 + 70), (cx + 38, sy1 - 46), (cx - 38, sy1 - 46)], fill="#46749D", outline="#0B1C29")
     d.line([(cx - 46, sy0 + 70), (cx + 46, sy0 + 70), (cx + 38, sy1 - 46), (cx - 38, sy1 - 46), (cx - 46, sy0 + 70)], fill="#0B1C29", width=3)
-    # Neck + V-neck
-    d.rectangle([cx - 13, sy0 + 44, cx + 13, sy0 + 72], fill="#D99C72", outline="#0B1C29", width=2)
-    d.polygon([(cx - 12, sy0 + 70), (cx + 12, sy0 + 70), (cx, sy0 + 98)], fill="#D99C72", outline="#0B1C29")
-    # Arms (sleeveless W16: right arm is screen LEFT in front view)
-    d.rounded_rectangle([cx - 66, sy0 + 76, cx - 48, sy1 - 54], radius=8, fill="#D99C72", outline="#0B1C29", width=3)
-    d.rounded_rectangle([cx + 48, sy0 + 76, cx + 66, sy1 - 54], radius=8, fill="#D99C72", outline="#0B1C29", width=3)
-    # Crossbody dark strap running from character's left shoulder (screen right) to right hip (screen left)
-    d.line([(cx + 32, sy0 + 72), (cx - 38, sy1 - 52)], fill="#243340", width=11)
-    # W16 STRAP BUCKLE (replaces button in F2940 test!) on right-chest strap
-    bk_x, bk_y = cx - 22, sy0 + 214
-    d.rounded_rectangle([bk_x - 13, bk_y - 15, bk_x + 13, bk_y + 15], radius=4, fill="#4E5B66", outline="#E05A47", width=3)
-    d.rectangle([bk_x - 8, bk_y - 5, bk_x + 8, bk_y + 5], fill="#1D262E")
-    # Lanyard card pulled outward at F2940 so back clip spring hits buckle
-    cd_x, cd_y = cx - 36, sy0 + 222
+    # Neck + collared shirt placket
+    d.rectangle([cx - 13, sy0 + 44, cx + 13, sy0 + 72], fill="#F5B46B", outline="#0B1C29", width=2)
+    d.polygon([(cx - 16, sy0 + 70), (cx - 26, sy0 + 88), (cx - 5, sy0 + 96), (cx, sy0 + 78)], fill="#5B8BB4", outline="#0B1C29")
+    d.polygon([(cx + 16, sy0 + 70), (cx + 26, sy0 + 88), (cx + 5, sy0 + 96), (cx, sy0 + 78)], fill="#5B8BB4", outline="#0B1C29")
+    d.line([(cx, sy0 + 82), (cx, sy1 - 48)], fill="#162838", width=2)
+    # 5 real cream front buttons (matching angle.js R7 y=22,33,44,55,66)
+    btn_ys = [sy0 + 114, sy0 + 148, sy0 + 182, sy0 + 216, sy0 + 250]
+    for bi, by_pt in enumerate(btn_ys):
+        is_hit = bi == 2
+        r_btn = 5 if is_hit else 4
+        d.ellipse([cx - r_btn, by_pt - r_btn, cx + r_btn, by_pt + r_btn], fill="#FFF0CE", outline="#E05A47" if is_hit else "#0B1C29", width=2 if is_hit else 1)
+    # Arms with W05 short sleeves (sleeve=1, right arm is screen LEFT in front view)
+    d.rounded_rectangle([cx - 66, sy0 + 76, cx - 48, sy1 - 54], radius=8, fill="#F5B46B", outline="#0B1C29", width=3)
+    d.rounded_rectangle([cx + 48, sy0 + 76, cx + 66, sy1 - 54], radius=8, fill="#F5B46B", outline="#0B1C29", width=3)
+    d.rounded_rectangle([cx - 69, sy0 + 70, cx - 44, sy0 + 164], radius=7, fill="#46749D", outline="#0B1C29", width=3)
+    d.rounded_rectangle([cx + 44, sy0 + 70, cx + 69, sy0 + 164], radius=7, fill="#46749D", outline="#0B1C29", width=3)
+    # Target 3rd front button (F2940 real button hit)
+    bk_x, bk_y = cx, btn_ys[2]
+    d.ellipse([bk_x - 16, bk_y - 16, bk_x + 16, bk_y + 16], outline="#E05A47", width=2)
+    # Lanyard card pulled across chest at F2940 so back clip spring hits 3rd button
+    cd_x, cd_y = cx - 10, bk_y + 8
     d.line([(cx - 10, sy0 + 68), (cd_x, cd_y - 12)], fill="#1D2B3D", width=4)
+    d.line([(cx + 10, sy0 + 68), (cd_x + 2, cd_y - 12)], fill="#1D2B3D", width=3)
     d.rectangle([cd_x - 9, cd_y - 24, cd_x + 9, cd_y - 6], fill="#F2C92E", outline="#0B1C29", width=2)
     d.polygon([(cd_x + 9, cd_y - 22), (cd_x - 4, cd_y - 13), (cd_x + 11, cd_y - 12)], fill="#FFF1A8", outline="#0B1C29")
     d.rectangle([cd_x - 12, cd_y + 6, cd_x + 12, cd_y + 46], fill="#F3EFE4", outline="#0B1C29", width=2)
-    # Contact ring at F2940
-    d.ellipse([bk_x - 19, bk_y - 19, bk_x + 19, bk_y + 19], outline="#E05A47", width=2)
 
     # Clean non-overlapping callouts with leader lines
-    txt((sx0 + 10, sy0 + 96), "ต้นแขนขวา\n[+0.165, 1.240,\n +0.020] ม.", f_tiny, "#0B1C29")
-    d.line([(sx0 + 100, sy0 + 122), (cx - 66, sy0 + 132)], fill="#0B1C29", width=2)
+    txt((sx0 + 10, sy0 + 88), "แขนสั้นขวา W05\n(S45 มือซ้ายกุม)\n[+0.165, 1.240,\n +0.020] ม.", f_tiny, "#0B1C29")
+    d.line([(sx0 + 108, sy0 + 122), (cx - 69, sy0 + 126)], fill="#0B1C29", width=2)
 
-    txt((sx0 + 10, sy0 + 244), "บัตรรั้งออก F2940\n[+0.142, 1.044,\n +0.050] ม.", f_tiny, "#9C6B14")
-    d.line([(sx0 + 106, sy0 + 266), (cd_x - 13, cd_y + 20)], fill="#9C6B14", width=2)
+    txt((sx0 + 10, sy0 + 236), "บัตรรั้ง F2940\n[+0.008, 1.033,\n +0.104] ม.", f_tiny, "#9C6B14")
+    d.line([(sx0 + 106, sy0 + 258), (cd_x - 13, cd_y + 22)], fill="#9C6B14", width=2)
 
-    txt((cx + 76, sy0 + 98), "ตัวล็อกสาย W16\n(ใช้แทนกระดุม)\n[+0.138, 1.158,\n +0.042] ม.", f_tiny, "#B03A2E")
-    d.line([(cx + 74, sy0 + 140), (bk_x + 15, bk_y - 6)], fill="#E05A47", width=2)
+    txt((cx + 76, sy0 + 96), "กระดุมจริงเม็ด 3\n(W05 หน้าอก)\n[0.000, 1.147,\n +0.096] ม.", f_tiny, "#B03A2E")
+    d.line([(cx + 74, sy0 + 138), (bk_x + 15, bk_y - 4)], fill="#E05A47", width=2)
 
-    txt((cx + 76, sy0 + 234), "สายสะพายเดิม W16\n(sleeve=0 ไม่มีกระดุม)", f_tiny, "#243340")
+    txt((cx + 76, sy0 + 226), "อกโล่ง ไม่มีกล้อง\nไม่มีสายสะพาย\n(CR เทป 3.10:1)", f_tiny, "#1C6644")
 
     # Bottom caption strip cleanly below torso
-    d.rounded_rectangle([sx0 + 10, sy1 - 36, sx1 - 10, sy1 - 8], radius=5, fill="#2E1917", outline="#E05A47")
-    ctxt((sx0 + sx1) / 2, sy1 - 31, "F2940: ลิ้นสปริงหลังคลิป (clipContactPoint) กระทบตัวล็อกสาย W16", f_tiny, "#FFB4A8")
+    d.rounded_rectangle([sx0 + 10, sy1 - 36, sx1 - 10, sy1 - 8], radius=5, fill="#163529", outline="#4CC38A")
+    ctxt((sx0 + sx1) / 2, sy1 - 31, "F2940: ลิ้นสปริงคลิป (clipContactPoint) กระทบกระดุมจริง W05", f_tiny, "#A8F0CE")
 
     # Coordinate Separation Table (Local-to-Prop vs Local-to-Actor vs World)
     tx = 462
     txt((tx, by0 + 52), "แยกพิกัดชัดเจน (ไม่ปะปน Local กับ World)", f_bold, "#F2C92E")
     coord_rows = [
-        ("1) Local-to-Prop (ใน GLB 0.42 ม.)", "cardCenter [0, 0.051, 0.004]\nclipContactPoint [0, 0.114, -0.007]\nfoldCenter [0.0035, 0.1305, 0.0080]\nneckPivot [0, 0.420, 0]"),
-        ("2) Local-to-Actor (W16 สูง 1.68 ม.)", "เท้า=(0,0,0) | +X ขวา, +Y ขึ้น, +Z หน้า\n• ตัวล็อกสาย W16: [+0.138, 1.158, +0.042]\n• S14 พักอก: propOrigin [+0.065, 1.050, +0.105]\n• F2940 กระทบ: propOrigin [+0.142, 1.044, +0.050]\n• S46 พักหลังแกว่ง: propOrigin [+0.155, 1.025, +0.015]"),
+        ("1) Local-to-Prop (ใน GLB 0.42 ม.)", "cardCenter [0, 0.051, 0.004]\nclipContactPoint [0, 0.114, -0.0076]\nfoldCenter [0.0035, 0.1305, 0.0076]\nneckPivot [0, 0.420, 0]"),
+        ("2) Local-to-Actor (W05/T05 สูง 1.68 ม.)", "เท้า=(0,0,0) | +X ขวา, +Y ขึ้น, +Z หน้า\n• กระดุมจริงเม็ด 3: [0.000, 1.147, +0.096]\n• S14 พักอก: propOrigin [+0.065, 1.050, +0.105]\n• F2940 กระทบ: propOrigin [+0.008, 1.033, +0.104]\n• S46 พักหลังแกว่ง: propOrigin [+0.155, 1.025, +0.015]"),
         ("3) World (เมตร, +Y ขึ้น)", "world = actorPos + RotY(yaw) * local\n• S14 อโศก (actor [2.95, 0, -0.95] yaw +90°):\n  foldCenter ~ [3.063, 1.181, -1.019]\n• S45–47 คิววิน E5: ผูกตาม e5ActorRoot ของ 03/OneScene"),
     ]
     ry = by0 + 82
@@ -850,21 +856,21 @@ def draw_flip_check_sheet(
     # Bottom-right: Existing Asset Audit + V4 Timing + Rights & Import Snippet
     rx0 = 984
     d.rounded_rectangle([rx0, by0, W - 32, by0 + bh], radius=10, fill="#162A3A", outline="#F2B643", width=2)
-    txt((rx0 + 20, by0 + 12), "ผลตรวจของเดิมในคลัง • บท V4 (2c8d5cf) • สิทธิ์ & การนำเข้าเดโม", f_h2, "#F2B643")
+    txt((rx0 + 20, by0 + 12), "ผลตรวจของเดิม • อัปเดตชุด W05/T05 • บท V4 (2c8d5cf) • สิทธิ์ & นำเข้า", f_h2, "#F2B643")
 
     sections = [
         (
-            "ตรวจของที่มีอยู่ก่อน: staff_lanyard_badge.glb (OneScene assets/ep003)",
-            "• พบไฟล์เดิมขนาด 9,668 B (156 tris, 5 meshes) แต่เทปเหลืองเป็นกล่องสมมาตร ไม่มีรอยพับ 28°\n"
-            "• ด้านหลังบัตรว่างเปล่า ไม่มีแถบแม่เหล็ก/ลิ้นสปริงคลิปสำหรับ F2940 และสเกลต่างจากสเปก\n"
-            "• จึงสร้าง prop_g03_card_yellow_tape.glb แยกใน creative/p3g/art/ โดยไม่แก้ไฟล์ทีมอื่น",
+            "ตรวจของเดิมในคลัง & มติเปลี่ยนชุดเป็น W05/T05 (อนุมัติโดยเจ้าของ)",
+            "• staff_lanyard_badge.glb เดิมไม่มีรอยพับ 28°/ลิ้นสปริงหลัง จึงใช้ GLB ใหม่ในโฟลเดอร์นี้\n"
+            "• เปลี่ยน G03 จาก W16/T16 (มีกล้อง, แขนกุด) -> W05/T05 (เชิ้ตฟ้า #46749D แขนสั้น มีกระดุมหน้า)\n"
+            "• อกโล่งไม่มีสายสะพาย คงคำว่า 'เสื้อฟ้า' ใน V4 100% และเทปเหลืองเด่นขึ้น (CR 3.10:1)",
             "#96DCE0",
         ),
         (
             "คิว V4 (2c8d5cf) เฉพาะพร็อพนี้ (ไม่ทำช็อต F742 เอง / X45% Y48% ให้กล้องจัด)",
             "• S14 (F708–767): เห็นชัด F724–743, นิ้วบัง F744, เก็บหลักฐาน F742\n"
             "• S20 (F1104–1163): แตะต้นแขนขวาแวบเดียว ซ่อนสายบัตร • S21: ซ่อนหลังไหล่\n"
-            "• S45 (F2892–2951): ยกมือ F2904, แตะ F2922, ผ้าตึง F2926, คลิปกระทบตัวล็อกสาย F2940\n"
+            "• S45 (F2892–2951): ยกมือ F2904, แตะ F2922, ผ้าตึง F2926, คลิปกระทบกระดุมจริง F2940\n"
             "• S46 (F2952–3023): แกว่งคืนครึ่งระยะ นิ่ง >=18f • S47 (F3024–3071): เล่น F736–742 (7f)+ค้าง 41f",
             "#F2C92E",
         ),
@@ -922,11 +928,11 @@ def main() -> None:
     s14_fold_local = [round(s14_prop_local[i] + fc[i], 4) for i in range(3)]
 
     manifest = {
-        "schemaVersion": "P3-G-PROP-1.0",
+        "schemaVersion": "P3-G-PROP-1.1",
         "propId": "prop_g03_card_yellow_tape",
-        "thaiName": "สายคล้องบัตรพนักงาน G03 พันเทปเหลือง (รุ่นนำเข้าเดโม P3-G)",
+        "thaiName": "สายคล้องบัตรพนักงาน G03 พันเทปเหลือง (รุ่นนำเข้าเดโม P3-G · อัปเดตจุดยึด W05/T05)",
         "branch": "wit/p3/g-art",
-        "parentCommitSha": "6f07468",
+        "parentCommitSha": "7bb6729",
         "directionSource": {
             "branch": "wit/onescene/ep001-003-revision",
             "sha": "2c8d5cf",
@@ -992,31 +998,40 @@ def main() -> None:
         "flipCheckRules": {
             "frontViewCheck": "มองเข้าด้านหน้า (+Z): สามเหลี่ยมรอยพับ 28° ชี้ลงซ้าย (-X), ปลายเทปโผล่ 3 มม. อยู่ด้านขวา (+X), แถบบาร์โค้ดหนาสุดอยู่ขวาสุด",
             "backViewCheck": "มองเข้าด้านหลัง (-Z): เห็นแถบแม่เหล็กสีดำด้านบน, ลิ้นสปริงคลิปด้านหลัง, รอยซ้อนปลายเทปแนวตั้งและปลายพับโผล่ 3 มม. อยู่ด้านซ้ายจอ (+X โลก)",
-            "failCondition": "หากมองด้านหน้าแล้วสามเหลี่ยมชี้ลงขวาหรือปลายโผล่อยู่ซ้าย = เกิด horizontal flip / mirror error (ห้ามใช้ใน S14/S46/S47)",
+            "failCondition": "หากมองด้านหน้าแล้วสามเหลี่ยมชี้ลงขวาหรือปลายโผล่อยู่ซ้าย = เกิด horizontal flip / mirror error (ห้ามใช้ใน S14/S46/S47; บนหัว T05 กิ๊บชมพูอยู่ซ้ายของมวยผมด้วย)",
             "cameraFramingOwnership": "จุด X 45%, Y 48% บนจอ 1080x1920 ให้กล้อง (OneScene/03) เป็นผู้จัดผ่าน anchor foldCenter; พร็อพไม่ bake screen offset และไม่สร้างช็อต F742 เอง",
         },
         "coordinateSeparation": {
-            "rule": "แยกพิกัด 3 ชั้นชัดเจน: (1) local-to-prop ภายใน GLB, (2) local-to-actor บนตัวละคร W16/T16, (3) world_pos_m ในฉากจริง",
+            "rule": "แยกพิกัด 3 ชั้นชัดเจน: (1) local-to-prop ภายใน GLB, (2) local-to-actor บนตัวละคร W05/T05, (3) world_pos_m ในฉากจริง",
             "actorBasis": {
-                "actorId": "g03_w16_t16",
-                "p9Outfit": "W16/T16",
+                "actorId": "g03_w05_t05",
+                "replacesActorId": "g03_w16_t16",
+                "p9Outfit": "W05/T05",
                 "profile": "R02",
+                "sleeve": 1,
+                "style": "skirt",
+                "shirtHex": "#46749d",
+                "pantsHex": "#f8e0b1",
+                "yellowTapeContrastRatio": 3.10,
                 "heightM": 1.680,
                 "origin": "จุดศูนย์กลางเท้าบนพื้น [0, 0, 0]",
                 "axes": "+X ขวาตัวละคร, +Y ขึ้น, +Z หน้าตัวละคร",
             },
-            "w16StrapBuckleF2940": {
-                "purpose": "ใช้ตัวล็อกสายสะพายเฉียงของชุด W16 (sleeve=0 ไม่มีกระดุมหน้า) แทนกระดุมในรอบทดลอง F2940 ตามคำสั่ง 00 ต้น",
-                "buckleLocalToActor_m": [0.138, 1.158, 0.042],
-                "buckleDimensions_m": [0.026, 0.032, 0.009],
+            "w05FrontButtonF2940": {
+                "purpose": "ใช้กระดุมหน้าจริงเม็ดที่ 3 (จาก 5 เม็ดใน angle.js R7 y=44/80 สี #FFF0CE) ของเสื้อเชิ้ตฟ้าแขนสั้น W05/T05 (#46749d) ตามมติเจมส์อนุมัติเปลี่ยนจาก W16/T16 ตรงตามบท V4 S45",
+                "buttonIndex": 3,
+                "buttonLocalToActor_m": [0.000, 1.147, 0.096],
+                "allFiveButtonsLocalY_m": [1.248, 1.197, 1.147, 1.096, 1.045],
+                "buttonDimensions_m": [0.011, 0.011, 0.003],
                 "propClipAnchorLocalToProp_m": glb_info["normalizedAnchors_m"]["clipContactPoint"],
                 "contactStateAtF2940": {
                     "frameInclusive": "F2940",
-                    "propOriginLocalToActor_m": [0.142, 1.044, 0.050],
-                    "propRotationDeg_xyz": [0.0, 72.0, -14.0],
+                    "propOriginLocalToActor_m": [0.008, 1.033, 0.104],
+                    "propRotationDeg_xyz": [0.0, 18.0, -12.0],
                     "contactClearanceM": 0.004,
-                    "audioCueNote": "คลิปพลาสติกด้านหลัง (clipContactPoint) กระทบตัวล็อกสายสะพายแข็งของ W16 ที่ F2940",
+                    "audioCueNote": "คลิปพลาสติกด้านหลัง (clipContactPoint) กระทบกระดุมหน้าจริงเม็ดที่ 3 ของเสื้อเชิ้ตฟ้า W05 ที่ F2940 (ตรงบท V4 ไม่ต้องเลี่ยงเป็นตัวล็อกสาย)",
                 },
+                "legacyW16Note": "รุ่นก่อนหน้า (1f84135) ใช้ตัวล็อกสายสะพาย W16 [+0.138, 1.158, +0.042] แทนกระดุม; ยกเลิกแล้วหลังเจ้าของเลือก W05/T05",
             },
             "localToActorStates_m": {
                 "neckCollarAnchor": [0.000, 1.385, -0.055],
@@ -1028,15 +1043,15 @@ def main() -> None:
                     "foldCenterLocalToActor_m": s14_fold_local,
                 },
                 "S20_S21_hiddenBehindShoulder": {
-                    "framesV4": "S20 F1104-1163 [1104,1164) แตะต้นแขนซ้าย-ขวาแวบเดียวซ่อนสาย • S21 F1164-1223 [1164,1224)",
+                    "framesV4": "S20 F1104-1163 [1104,1164) แตะต้นแขนขวาแวบเดียวซ่อนสาย • S21 F1164-1223 [1164,1224)",
                     "propOriginLocalToActor_m": [0.055, 1.045, 0.095],
                     "propRotationDeg_xyz": [0.0, 0.0, 0.0],
                     "visibilityRule": "ซุกหน้าอกชิดลำตัว ถูกบังด้วยมุมหลัง/ไหล่",
                 },
-                "S45_pulledAndBuckleHit_F2940": {
-                    "framesV4": "F2892-2951 [2892,2952) • ยกมือ F2904, แตะแขน F2922, ผ้าตึง F2926, คลิปกระทบตัวล็อกสาย F2940",
-                    "propOriginLocalToActor_m": [0.142, 1.044, 0.050],
-                    "propRotationDeg_xyz": [0.0, 72.0, -14.0],
+                "S45_pulledAndButtonHit_F2940": {
+                    "framesV4": "F2892-2951 [2892,2952) • ยกมือ F2904, แตะแขนสั้นขวา F2922, ผ้าตึง F2926, คลิปกระทบกระดุมจริงเม็ด 3 F2940",
+                    "propOriginLocalToActor_m": [0.008, 1.033, 0.104],
+                    "propRotationDeg_xyz": [0.0, 18.0, -12.0],
                 },
                 "S46_swingRestMacro": {
                     "framesV4": "F2952-3023 [2952,3024) • แกว่งเลยจุดพักคืนครึ่งระยะ นิ่ง >=18f",
@@ -1062,8 +1077,8 @@ def main() -> None:
                     "status": "WAIT_E5_WORLD_SURVEY_AND_03_ACTOR_ROOT",
                     "referenceActorRoot_m": [0.000, 0.000, 0.000],
                     "referenceActorYawDeg": 0.0,
-                    "buckleWorldAtOrigin_m": [0.138, 1.158, 0.042],
-                    "f2940PropOriginWorldAtOrigin_m": [0.142, 1.044, 0.050],
+                    "frontButton3WorldAtOrigin_m": [0.000, 1.147, 0.096],
+                    "f2940PropOriginWorldAtOrigin_m": [0.008, 1.033, 0.104],
                     "s46FoldCenterWorldAtOrigin_m": [round(0.155 + fc[0], 4), round(1.025 + fc[1], 4), round(0.015 + fc[2], 4)],
                 },
             },

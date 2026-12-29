@@ -90,7 +90,8 @@ def main() -> int:
     check(card["foldContinuityLock"]["screenAlignmentTarget_1080x1920"]["normalizedXY"] == [0.45, 0.48], "Fold alignment target must be [0.45, 0.48]", errors)
     check("F742" in card["foldContinuityLock"]["screenAlignmentTarget_1080x1920"]["s14SourceFrame"], "S14 source frame F742 missing", errors)
     check("38f" in card["foldContinuityLock"]["screenAlignmentTarget_1080x1920"]["s47PlaybackRule"], "S47 38f hold missing", errors)
-    check(card["garmentMountAndRigConflict"]["w16OutfitConflictFlagFor00"]["severity"] == "P1_DECISION_NEEDED_BEFORE_PRODUCTION", "W16 outfit conflict flag missing", errors)
+    check(card["ownerActorId"] == "g03_w05_t05", "G03 ownerActorId must be g03_w05_t05", errors)
+    check(card["garmentMountAndRigConflict"]["w16OutfitConflictFlagFor00"]["severity"] == "RESOLVED_OWNER_APPROVED_W05_T05", "W05/T05 recast resolution missing", errors)
 
     # 4. Check Kit/Material/Asset ID preservation against P3-A and P3-E.2
     p3a_kit_ids = [k["id"] for k in p3a["kits"]]

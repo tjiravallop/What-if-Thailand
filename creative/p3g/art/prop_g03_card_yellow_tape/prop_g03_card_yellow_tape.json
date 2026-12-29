@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "P3-G-PROP-1.0",
+  "schemaVersion": "P3-G-PROP-1.1",
   "propId": "prop_g03_card_yellow_tape",
-  "thaiName": "สายคล้องบัตรพนักงาน G03 พันเทปเหลือง (รุ่นนำเข้าเดโม P3-G)",
+  "thaiName": "สายคล้องบัตรพนักงาน G03 พันเทปเหลือง (รุ่นนำเข้าเดโม P3-G · อัปเดตจุดยึด W05/T05)",
   "branch": "wit/p3/g-art",
-  "parentCommitSha": "6f07468",
+  "parentCommitSha": "7bb6729",
   "directionSource": {
     "branch": "wit/onescene/ep001-003-revision",
     "sha": "2c8d5cf",
@@ -102,7 +102,7 @@
         1920,
         1140
       ],
-      "sha256": "24e88c53fd356c8a830a71514945409b421cf1a3fd54f482ed45b9aaa520ff0f"
+      "sha256": "85968084ce7ce11eca3cd7ed00e511d55c4469b9d57892934f398c4ab2959519"
     }
   },
   "physicalScale_m": {
@@ -158,30 +158,44 @@
   "flipCheckRules": {
     "frontViewCheck": "มองเข้าด้านหน้า (+Z): สามเหลี่ยมรอยพับ 28° ชี้ลงซ้าย (-X), ปลายเทปโผล่ 3 มม. อยู่ด้านขวา (+X), แถบบาร์โค้ดหนาสุดอยู่ขวาสุด",
     "backViewCheck": "มองเข้าด้านหลัง (-Z): เห็นแถบแม่เหล็กสีดำด้านบน, ลิ้นสปริงคลิปด้านหลัง, รอยซ้อนปลายเทปแนวตั้งและปลายพับโผล่ 3 มม. อยู่ด้านซ้ายจอ (+X โลก)",
-    "failCondition": "หากมองด้านหน้าแล้วสามเหลี่ยมชี้ลงขวาหรือปลายโผล่อยู่ซ้าย = เกิด horizontal flip / mirror error (ห้ามใช้ใน S14/S46/S47)",
+    "failCondition": "หากมองด้านหน้าแล้วสามเหลี่ยมชี้ลงขวาหรือปลายโผล่อยู่ซ้าย = เกิด horizontal flip / mirror error (ห้ามใช้ใน S14/S46/S47; บนหัว T05 กิ๊บชมพูอยู่ซ้ายของมวยผมด้วย)",
     "cameraFramingOwnership": "จุด X 45%, Y 48% บนจอ 1080x1920 ให้กล้อง (OneScene/03) เป็นผู้จัดผ่าน anchor foldCenter; พร็อพไม่ bake screen offset และไม่สร้างช็อต F742 เอง"
   },
   "coordinateSeparation": {
-    "rule": "แยกพิกัด 3 ชั้นชัดเจน: (1) local-to-prop ภายใน GLB, (2) local-to-actor บนตัวละคร W16/T16, (3) world_pos_m ในฉากจริง",
+    "rule": "แยกพิกัด 3 ชั้นชัดเจน: (1) local-to-prop ภายใน GLB, (2) local-to-actor บนตัวละคร W05/T05, (3) world_pos_m ในฉากจริง",
     "actorBasis": {
-      "actorId": "g03_w16_t16",
-      "p9Outfit": "W16/T16",
+      "actorId": "g03_w05_t05",
+      "replacesActorId": "g03_w16_t16",
+      "p9Outfit": "W05/T05",
       "profile": "R02",
+      "sleeve": 1,
+      "style": "skirt",
+      "shirtHex": "#46749d",
+      "pantsHex": "#f8e0b1",
+      "yellowTapeContrastRatio": 3.1,
       "heightM": 1.68,
       "origin": "จุดศูนย์กลางเท้าบนพื้น [0, 0, 0]",
       "axes": "+X ขวาตัวละคร, +Y ขึ้น, +Z หน้าตัวละคร"
     },
-    "w16StrapBuckleF2940": {
-      "purpose": "ใช้ตัวล็อกสายสะพายเฉียงของชุด W16 (sleeve=0 ไม่มีกระดุมหน้า) แทนกระดุมในรอบทดลอง F2940 ตามคำสั่ง 00 ต้น",
-      "buckleLocalToActor_m": [
-        0.138,
-        1.158,
-        0.042
+    "w05FrontButtonF2940": {
+      "purpose": "ใช้กระดุมหน้าจริงเม็ดที่ 3 (จาก 5 เม็ดใน angle.js R7 y=44/80 สี #FFF0CE) ของเสื้อเชิ้ตฟ้าแขนสั้น W05/T05 (#46749d) ตามมติเจมส์อนุมัติเปลี่ยนจาก W16/T16 ตรงตามบท V4 S45",
+      "buttonIndex": 3,
+      "buttonLocalToActor_m": [
+        0.0,
+        1.147,
+        0.096
       ],
-      "buckleDimensions_m": [
-        0.026,
-        0.032,
-        0.009
+      "allFiveButtonsLocalY_m": [
+        1.248,
+        1.197,
+        1.147,
+        1.096,
+        1.045
+      ],
+      "buttonDimensions_m": [
+        0.011,
+        0.011,
+        0.003
       ],
       "propClipAnchorLocalToProp_m": [
         0.0,
@@ -191,18 +205,19 @@
       "contactStateAtF2940": {
         "frameInclusive": "F2940",
         "propOriginLocalToActor_m": [
-          0.142,
-          1.044,
-          0.05
+          0.008,
+          1.033,
+          0.104
         ],
         "propRotationDeg_xyz": [
           0.0,
-          72.0,
-          -14.0
+          18.0,
+          -12.0
         ],
         "contactClearanceM": 0.004,
-        "audioCueNote": "คลิปพลาสติกด้านหลัง (clipContactPoint) กระทบตัวล็อกสายสะพายแข็งของ W16 ที่ F2940"
-      }
+        "audioCueNote": "คลิปพลาสติกด้านหลัง (clipContactPoint) กระทบกระดุมหน้าจริงเม็ดที่ 3 ของเสื้อเชิ้ตฟ้า W05 ที่ F2940 (ตรงบท V4 ไม่ต้องเลี่ยงเป็นตัวล็อกสาย)"
+      },
+      "legacyW16Note": "รุ่นก่อนหน้า (1f84135) ใช้ตัวล็อกสายสะพาย W16 [+0.138, 1.158, +0.042] แทนกระดุม; ยกเลิกแล้วหลังเจ้าของเลือก W05/T05"
     },
     "localToActorStates_m": {
       "neckCollarAnchor": [
@@ -234,7 +249,7 @@
         ]
       },
       "S20_S21_hiddenBehindShoulder": {
-        "framesV4": "S20 F1104-1163 [1104,1164) แตะต้นแขนซ้าย-ขวาแวบเดียวซ่อนสาย • S21 F1164-1223 [1164,1224)",
+        "framesV4": "S20 F1104-1163 [1104,1164) แตะต้นแขนขวาแวบเดียวซ่อนสาย • S21 F1164-1223 [1164,1224)",
         "propOriginLocalToActor_m": [
           0.055,
           1.045,
@@ -247,17 +262,17 @@
         ],
         "visibilityRule": "ซุกหน้าอกชิดลำตัว ถูกบังด้วยมุมหลัง/ไหล่"
       },
-      "S45_pulledAndBuckleHit_F2940": {
-        "framesV4": "F2892-2951 [2892,2952) • ยกมือ F2904, แตะแขน F2922, ผ้าตึง F2926, คลิปกระทบตัวล็อกสาย F2940",
+      "S45_pulledAndButtonHit_F2940": {
+        "framesV4": "F2892-2951 [2892,2952) • ยกมือ F2904, แตะแขนสั้นขวา F2922, ผ้าตึง F2926, คลิปกระทบกระดุมจริงเม็ด 3 F2940",
         "propOriginLocalToActor_m": [
-          0.142,
-          1.044,
-          0.05
+          0.008,
+          1.033,
+          0.104
         ],
         "propRotationDeg_xyz": [
           0.0,
-          72.0,
-          -14.0
+          18.0,
+          -12.0
         ]
       },
       "S46_swingRestMacro": {
@@ -312,15 +327,15 @@
           0.0
         ],
         "referenceActorYawDeg": 0.0,
-        "buckleWorldAtOrigin_m": [
-          0.138,
-          1.158,
-          0.042
+        "frontButton3WorldAtOrigin_m": [
+          0.0,
+          1.147,
+          0.096
         ],
         "f2940PropOriginWorldAtOrigin_m": [
-          0.142,
-          1.044,
-          0.05
+          0.008,
+          1.033,
+          0.104
         ],
         "s46FoldCenterWorldAtOrigin_m": [
           0.1585,

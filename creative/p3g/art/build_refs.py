@@ -43,9 +43,9 @@ PINK_HI = "#F9A8CB"
 YELLOW_TAPE = "#F2C92E"
 YELLOW_SHADOW = "#C79A18"
 YELLOW_HI = "#FFF1A8"
-W16_BLUE = "#11918E"
-W16_BLUE_DARK = "#0B6664"
-W16_PANTS = "#F4DDAD"
+W16_BLUE = "#46749D"  # Updated to W05/T05 collared blue shirt (owner approved)
+W16_BLUE_DARK = "#2B4D6B"
+W16_PANTS = "#F8E0B1"  # W05 cream pleated skirt
 GUARD_SHIRT = "#FFD99D"
 GUARD_PANTS = "#232435"
 SKIN = "#D99C72"
@@ -1158,12 +1158,26 @@ def draw_person_schematic(
     waist_hw = int((0.152 if is_guard else 0.12) * ppm)
     neck_hw = int((0.045 if is_guard else 0.036) * ppm)
 
-    # Tapered legs & shoes on y=0
-    l_leg = [(cx - waist_hw, hip_y - 4), (cx - 4, hip_y - 4), (cx - 7, foot_y - 12), (cx - waist_hw + 6, foot_y - 12)]
-    r_leg = [(cx + 4, hip_y - 4), (cx + waist_hw, hip_y - 4), (cx + waist_hw - 6, foot_y - 12), (cx + 7, foot_y - 12)]
-    for leg in (l_leg, r_leg):
-        d.polygon(leg, fill=pants_col, outline=INK)
-        d.line(leg + [leg[0]], fill=INK, width=3)
+    # Lower garment: W05 pleated cream skirt + bare shins vs Guard trousers
+    if is_guard:
+        l_leg = [(cx - waist_hw, hip_y - 4), (cx - 4, hip_y - 4), (cx - 7, foot_y - 12), (cx - waist_hw + 6, foot_y - 12)]
+        r_leg = [(cx + 4, hip_y - 4), (cx + waist_hw, hip_y - 4), (cx + waist_hw - 6, foot_y - 12), (cx + 7, foot_y - 12)]
+        for leg in (l_leg, r_leg):
+            d.polygon(leg, fill=pants_col, outline=INK)
+            d.line(leg + [leg[0]], fill=INK, width=3)
+    else:
+        knee_y = foot_y - int(height_m * 0.27 * ppm)
+        for lx_off in (-waist_hw + 12, 8):
+            d.rectangle([cx + lx_off, knee_y - 8, cx + lx_off + int(0.055 * ppm), foot_y - 12], fill=SKIN, outline=INK, width=3)
+        skirt_pts = [(cx - waist_hw, hip_y - 4), (cx + waist_hw, hip_y - 4), (cx + waist_hw + 18, knee_y + 12), (cx - waist_hw - 18, knee_y + 12)]
+        d.polygon(skirt_pts, fill=pants_col, outline=INK)
+        d.line(skirt_pts + [skirt_pts[0]], fill=INK, width=3)
+        for p_frac in (-0.6, -0.2, 0.2, 0.6):
+            d.line([(cx + int(waist_hw * p_frac), hip_y + 2), (cx + int((waist_hw + 14) * p_frac), knee_y + 10)], fill="#BFA882", width=2)
+        # Black waist belt with gold buckle
+        d.rectangle([cx - waist_hw - 1, hip_y - 9, cx + waist_hw + 1, hip_y + 1], fill="#1D2229", outline=INK, width=2)
+        if view == "0":
+            d.rectangle([cx - 6, hip_y - 8, cx + 6, hip_y], fill=ACCENT_AMBER, outline=INK, width=1)
     d.rounded_rectangle([cx - waist_hw, foot_y - 14, cx - 2, foot_y], radius=5, fill="#262E36", outline=INK, width=2)
     d.rounded_rectangle([cx + 2, foot_y - 14, cx + waist_hw, foot_y], radius=5, fill="#262E36", outline=INK, width=2)
 
@@ -1182,46 +1196,43 @@ def draw_person_schematic(
     d.polygon(torso, fill=shirt_col, outline=INK)
     d.line(torso + [torso[0]], fill=INK, width=3)
 
-    # W16 V-neck collar detail (matches P9 review/18.webp)
+    # W05 collared shirt + 5 real cream front buttons (matches angle.js R7)
     if not is_guard and view == "0":
-        d.polygon([(cx - neck_hw + 2, sh_y - 6), (cx + neck_hw - 2, sh_y - 6), (cx, sh_y + 24)], fill=SKIN, outline=INK)
-        d.line([(cx - neck_hw + 2, sh_y - 6), (cx, sh_y + 24), (cx + neck_hw - 2, sh_y - 6)], fill=INK, width=2)
+        d.polygon([(cx - neck_hw - 2, sh_y - 6), (cx - neck_hw - 10, sh_y + 12), (cx - 3, sh_y + 16), (cx, sh_y + 4)], fill="#5B8BB4", outline=INK)
+        d.polygon([(cx + neck_hw + 2, sh_y - 6), (cx + neck_hw + 10, sh_y + 12), (cx + 3, sh_y + 16), (cx, sh_y + 4)], fill="#5B8BB4", outline=INK)
+        d.line([(cx, sh_y + 8), (cx, hip_y - 10)], fill="#1C3347", width=2)
+        for bi, b_ym in enumerate((1.248, 1.197, 1.147, 1.096, 1.045)):
+            by_b = foot_y - int(b_ym * ppm)
+            r_b = 4 if bi == 2 else 3
+            d.ellipse([cx - r_b, by_b - r_b, cx + r_b, by_b + r_b], fill="#FFF0CE", outline=ACCENT_RED if bi == 2 else INK, width=2 if bi == 2 else 1)
     elif is_guard:
         # Guard shirt collar & shoulder epaulettes
         d.polygon([(cx - neck_hw, sh_y - 6), (cx + neck_hw, sh_y - 6), (cx, sh_y + 14)], fill="#EBC184", outline=INK)
         d.rectangle([cx - sh_hw + 4, sh_y + 2, cx - neck_hw - 12, sh_y + 11], fill="#1E283B", outline=INK, width=2)
         d.rectangle([cx + neck_hw + 12, sh_y + 2, cx + sh_hw - 4, sh_y + 11], fill="#1E283B", outline=INK, width=2)
 
-    # Arms
+    # Arms (W05 has short sleeves sleeve=1 on both arms!)
     arm_w = int(0.052 * ppm)
     if show_card_mode == "back_right_s45_46":
         # 135-deg back-right S45: right arm hangs slightly out; LEFT arm reaches across front to grip right upper arm at y=1.24m!
-        # Right arm (screen right)
         rx_a = cx + sh_hw + arm_w // 2 - 4
         d.rounded_rectangle([rx_a - arm_w // 2, sh_y + 10, rx_a + arm_w // 2, hip_y + int(0.07 * ppm)], radius=9, fill=SKIN, outline=INK, width=3)
-        # Left arm (screen left upper stub curving across torso toward right upper arm)
+        d.rounded_rectangle([rx_a - arm_w // 2 - 3, sh_y + 8, rx_a + arm_w // 2 + 3, sh_y + int(0.18 * ppm)], radius=6, fill=shirt_col, outline=INK, width=3)
         grip_y = foot_y - int(1.24 * ppm)
         grip_x = rx_a
         lx_a = cx - sh_hw - arm_w // 2 + 6
         d.rounded_rectangle([lx_a - arm_w // 2, sh_y + 10, lx_a + arm_w // 2, sh_y + int(0.24 * ppm)], radius=9, fill=SKIN, outline=INK, width=3)
-        # Bent forearm sweeping across toward right upper arm (shown behind edge as dashed cue for 135° depth)
+        d.rounded_rectangle([lx_a - arm_w // 2 - 3, sh_y + 8, lx_a + arm_w // 2 + 3, sh_y + int(0.17 * ppm)], radius=6, fill=shirt_col, outline=INK, width=3)
         d.line([(lx_a, sh_y + int(0.21 * ppm)), (cx + 12, grip_y + 8), (grip_x - 4, grip_y)], fill=INK, width=int(0.044 * ppm), joint="curve")
         d.line([(lx_a, sh_y + int(0.21 * ppm)), (cx + 12, grip_y + 8), (grip_x - 4, grip_y)], fill=SKIN_DARK, width=int(0.032 * ppm), joint="curve")
     else:
         for side in (-1, 1):
             ax = cx + side * (sh_hw + arm_w // 2 - 4)
             d.rounded_rectangle([ax - arm_w // 2, sh_y + 10, ax + arm_w // 2, hip_y + int(0.07 * ppm)], radius=9, fill=SKIN, outline=INK, width=3)
-            if is_guard:
-                d.rounded_rectangle([ax - arm_w // 2 - 3, sh_y + 8, ax + arm_w // 2 + 3, sh_y + int(0.18 * ppm)], radius=6, fill=shirt_col, outline=INK, width=3)
+            # Both W05 (sleeve=1) and Guard (sleeve=1) have short sleeves
+            d.rounded_rectangle([ax - arm_w // 2 - 3, sh_y + 8, ax + arm_w // 2 + 3, sh_y + int(0.18 * ppm)], radius=6, fill=shirt_col, outline=INK, width=3)
 
-    # W16 crossbody dark strap
-    if not is_guard:
-        if view == "0":
-            d.line([(cx - sh_hw + 14, sh_y + 6), (cx + waist_hw - 4, hip_y - 8)], fill="#2D3D4A", width=8)
-        elif view == "180":
-            d.line([(cx + sh_hw - 14, sh_y + 6), (cx - waist_hw + 4, hip_y - 8)], fill="#2D3D4A", width=8)
-        elif view == "135":
-            d.line([(cx + sh_hw - 18, sh_y + 8), (cx - waist_hw + 10, hip_y - 6)], fill="#2D3D4A", width=7)
+    # Note: W05/T05 has NO crossbody strap and NO neck camera (clean chest & back!)
 
     # Guard belt + pink-tape radio on right hip (screen LEFT in 0° front view)
     if is_guard:
@@ -1233,22 +1244,23 @@ def draw_person_schematic(
         d.line([(rx + 5, ry - 18), (rx + 5, ry - 40)], fill=INK, width=3)
         d.rectangle([rx - 11, ry - 2, rx + 11, ry + 10], fill=PINK_TAPE, outline=INK, width=2)
 
-    # Head & hair / cap (proper anatomy)
+    # Head & hair / cap (proper anatomy — T05 neat brown bun with small pink clip on actor's LEFT)
     if view == "180":
-        # Full back of head dark hair + braided bun on top/back (T16)
-        d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill="#241D1B", outline=INK, width=3)
-        d.ellipse([cx - 18, head_cy - head_r - 12, cx + 18, head_cy - head_r + 18], fill="#302623", outline=INK, width=3)
+        # Full back of head brown hair + bun on top/back (T05; clip on actor's LEFT = screen LEFT in 180°)
+        d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill="#4A3224", outline=INK, width=3)
+        d.ellipse([cx - 18, head_cy - head_r - 12, cx + 18, head_cy - head_r + 18], fill="#5E402E", outline=INK, width=3)
+        d.ellipse([cx - 21, head_cy - head_r - 6, cx - 11, head_cy - head_r + 4], fill="#F5A6B8", outline=INK, width=1)
     elif view == "135":
         # Back-right 3/4: hair + bun, slight right cheek edge facing right
         d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill=SKIN, outline=INK, width=3)
-        d.pieslice([cx - head_r - 2, head_cy - head_r - 2, cx + head_r + 2, head_cy + head_r + 2], 70, 318, fill="#241D1B", outline=INK)
-        d.ellipse([cx - 24, head_cy - head_r - 10, cx + 8, head_cy - head_r + 18], fill="#302623", outline=INK, width=3)
+        d.pieslice([cx - head_r - 2, head_cy - head_r - 2, cx + head_r + 2, head_cy + head_r + 2], 70, 318, fill="#4A3224", outline=INK)
+        d.ellipse([cx - 24, head_cy - head_r - 10, cx + 8, head_cy - head_r + 18], fill="#5E402E", outline=INK, width=3)
+        d.ellipse([cx - 22, head_cy - head_r - 4, cx - 12, head_cy - head_r + 6], fill="#F5A6B8", outline=INK, width=1)
         # Cheek edge highlight dot (S48 rack focus target)
         d.ellipse([cx + head_r - 11, head_cy + 5, cx + head_r - 3, head_cy + 13], fill=ACCENT_CYAN, outline=INK, width=1)
     else:
         d.ellipse([cx - head_r, head_cy - head_r, cx + head_r, head_cy + head_r], fill=SKIN, outline=INK, width=3)
         if is_guard:
-            # Peaked security cap sitting properly ON TOP of cranium (visor at brow level, NOT across face!)
             cap_bot = head_cy - int(head_r * 0.36)
             cap_top = head_cy - head_r - 14
             cap_pts = [
@@ -1259,15 +1271,14 @@ def draw_person_schematic(
             ]
             d.polygon(cap_pts, fill="#1E283B", outline=INK)
             d.line(cap_pts + [cap_pts[0]], fill=INK, width=3)
-            # Crown rounded arch & badge
             d.pieslice([cx - head_r - 6, cap_top, cx + head_r + 6, cap_top + 28], 180, 360, fill="#1E283B", outline=INK)
             d.ellipse([cx - 5, cap_top + 10, cx + 5, cap_top + 20], fill=ACCENT_AMBER, outline=INK, width=1)
-            # Visor bill jutting neatly at brow level
             d.rounded_rectangle([cx - head_r - 3, cap_bot - 3, cx + head_r + 3, cap_bot + 5], radius=3, fill="#111722", outline=INK, width=2)
         else:
-            # T16 front hair + braided top bun
-            d.ellipse([cx - 17, head_cy - head_r - 12, cx + 17, head_cy - head_r + 12], fill="#302623", outline=INK, width=3)
-            d.pieslice([cx - head_r - 2, head_cy - head_r - 3, cx + head_r + 2, head_cy + 14], 188, 352, fill="#241D1B", outline=INK)
+            # T05 front brown hair + top bun + small pink clip on actor's LEFT (screen RIGHT in 0° front view)
+            d.ellipse([cx - 17, head_cy - head_r - 12, cx + 17, head_cy - head_r + 12], fill="#5E402E", outline=INK, width=3)
+            d.ellipse([cx + 10, head_cy - head_r - 6, cx + 20, head_cy - head_r + 4], fill="#F5A6B8", outline=INK, width=1)
+            d.pieslice([cx - head_r - 2, head_cy - head_r - 3, cx + head_r + 2, head_cy + 14], 188, 352, fill="#4A3224", outline=INK)
 
     # G03 Lanyard + Yellow Tape Card states
     if show_card_mode == "front_s14":
@@ -1287,10 +1298,8 @@ def draw_person_schematic(
         grip_y = foot_y - int(1.24 * ppm)
         grip_x = cx + sh_hw + int(0.02 * ppm)
         d.ellipse([grip_x - 13, grip_y - 10, grip_x + 13, grip_y + 10], fill=SKIN_DARK, outline=ACCENT_AMBER, width=3)
-        # Leader pointing cleanly from empty space left of shoulder to grip
-        draw_text(d, (cx - 122, grip_y - 68), "S45 มือซ้ายกุม\nต้นแขนขวา", font=F_TINY_B, fill="#9C6B14")
+        draw_text(d, (cx - 122, grip_y - 68), "S45 มือซ้ายกุม\nแขนสั้นขวา", font=F_TINY_B, fill="#9C6B14")
         draw_arrow(d, (cx - 46, grip_y - 40), (grip_x - 14, grip_y - 4), "#9C6B14", width=2, head=8)
-        # S49 eye-cut pillar line at y=1.54m
         eye_y = foot_y - int(1.54 * ppm)
         d.line([(cx - 88, eye_y), (cx + 114, eye_y)], fill=ACCENT_RED, width=2)
         px_l, px_r = cx + 76, cx + 106
@@ -1323,9 +1332,9 @@ def build_04_garment_anchors() -> Path:
     draw_header(
         d,
         W,
-        "02 อาร์ต • จุดยึดบัตรกับเสื้อ G03 (W16/T16) & จุดยึดวิทยุ รปภ. (05/Z05)",
-        "เทียบสเกลเมตรจริงจาก profiles.js (R02 สูง 1.68 ม., R06 สูง 1.80 ม.) | ระบุพิกัด local-to-actor จากพื้นเท้า y=0",
-        "GARMENT ANCHORS • P3-G",
+        "02 อาร์ต • จุดยึดบัตรกับเสื้อ G03 (W05/T05) & จุดยึดวิทยุ รปภ. (05/Z05)",
+        "อัปเดตตามมติเจ้าของเลือก W05/T05 (R02 สูง 1.68 ม., เชิ้ตฟ้าแขนสั้น+กระดุมจริง, อกโล่งไม่มีกล้อง) | พิกัด local จากพื้นเท้า y=0",
+        "GARMENT ANCHORS • W05/T05",
     )
 
     d.rounded_rectangle([32, 118, 1090, 968], radius=10, fill=BG_PAPER, outline="#3B566B", width=3)
@@ -1340,8 +1349,8 @@ def build_04_garment_anchors() -> Path:
         (1.68, "1.68 ม. ยอดหัว G03 (R02)", W16_BLUE_DARK),
         (1.54, "1.54 ม. แนวตา G03 (S49)", ACCENT_RED),
         (1.38, "1.38 ม. ปกคอสายบัตร", "#5D6C75"),
-        (1.24, "1.24 ม. ต้นแขนขวา S45", "#9C6B14"),
-        (1.16, "1.16 ม. รอยพับเทปเหลือง S46", "#9C6B14"),
+        (1.24, "1.24 ม. แขนสั้นขวา S45", "#9C6B14"),
+        (1.15, "1.15 ม. กระดุม 3 / เทป S46", "#9C6B14"),
         (0.98, "0.98 ม. เอวขวา รปภ. S03", PINK_SHADOW),
         (0.00, "0.00 ม. พื้นรองเท้า", INK),
     ]:
@@ -1356,9 +1365,9 @@ def build_04_garment_anchors() -> Path:
     draw_person_schematic(d, 965, foot_y, 1.80, ppm, GUARD_SHIRT, GUARD_PANTS, "0", "none", True)
 
     labels = [
-        (325, "G03 • 0° หน้า\nS14 (F742 เห็นชัด)"),
-        (550, "G03 • 135° หลังขวา\nS45–46 รั้งออก / S49 บังตา"),
-        (770, "G03 • 180° หลัง\nS21 ซ่อนสายหลังไหล่"),
+        (325, "G03 W05/T05 • 0° หน้า\nS14 (อกโล่ง · กระดุมจริง)"),
+        (550, "G03 W05/T05 • 135° หลังขวา\nS45–46 รั้งออก / S49 บังตา"),
+        (770, "G03 W05/T05 • 180° หลัง\nS21 ซ่อนสายหลังไหล่"),
         (965, "รปภ. 05 • 0° หน้า\nS03/10 วิทยุชมพูเอวขวา"),
     ]
     for lx, ltxt in labels:
@@ -1367,45 +1376,43 @@ def build_04_garment_anchors() -> Path:
     rx = 1112
     d.rounded_rectangle([rx, 118, 1568, 968], radius=10, fill=BG_CARD, outline="#2D4A60", width=2)
     draw_text(d, (rx + 20, 134), "พิกัดจุดยึด local-to-actor (เมตร)", font=F_H2, fill=ACCENT_CYAN)
-    draw_text(d, (rx + 20, 162), "แกนตัวละคร: +X ขวา, +Y ขึ้นจากเท้า, +Z หน้า", font=F_TINY, fill=TEXT_MUTED)
+    draw_text(d, (rx + 20, 162), "แกนตัวละคร W05/T05: +X ขวา, +Y ขึ้น, +Z หน้า", font=F_TINY, fill=TEXT_MUTED)
 
     anchors = [
         ("G03 ปกคอสายคล้อง", "[0.000, 1.385, -0.055]"),
         ("G03 ยอดไหล่ขวา (บังหน้า S46)", "[+0.150, 1.355, 0.000]"),
-        ("G03 ต้นแขนขวา (S45 มือซ้ายกุม)", "[+0.165, 1.240, +0.020]"),
+        ("G03 แขนสั้นขวา (S45 มือซ้ายกุม)", "[+0.165, 1.240, +0.020]"),
+        ("G03 กระดุมหน้า 3 (F2940 กระทบ)", "[0.000, 1.147, +0.096]"),
         ("G03 บัตรพักหน้าอก (S14 F742)", "[+0.065, 1.180, +0.105]"),
-        ("G03 บัตรรั้งออกขวา (S45–46)", "[+0.155, 1.155, +0.015]"),
-        ("G03 ขอบแก้มขวา (S48 โฟกัส)", "[+0.055, 1.490, +0.045]"),
-        ("G03 แนวดวงตา (S49 เสาเฉือน)", "[0.000, 1.540, +0.065]"),
+        ("G03 บัตรรั้งออกขวา (S46 มาโคร)", "[+0.155, 1.155, +0.015]"),
+        ("G03 ขอบแก้มขวา / แนวตา S49", "[+0.055,1.49] / y=1.54"),
         ("รปภ. 05 วิทยุชมพูเอวขวา", "[+0.175, 0.980, +0.055]"),
     ]
     ay = 188
     for name, val in anchors:
         d.rounded_rectangle([rx + 18, ay, 1550, ay + 40], radius=5, fill="#122433", outline="#243D52")
         draw_text(d, (rx + 26, ay + 10), name, font=F_SMALL, fill=TEXT_LIGHT)
-        draw_text(d, (rx + 262, ay + 10), val, font=F_SMALL, fill=ACCENT_AMBER)
+        draw_text(d, (rx + 266, ay + 10), val, font=F_SMALL, fill=ACCENT_AMBER)
         ay += 46
 
     fy = ay + 14
-    d.rounded_rectangle([rx + 18, fy, 1550, 950], radius=8, fill="#2E1C1A", outline=ACCENT_RED, width=2)
-    draw_text(d, (rx + 30, fy + 12), "ข้อขัดแย้งชุด W16/T16 (ส่ง 00 ตัดสิน)", font=F_H2, fill="#FF8C7A")
+    d.rounded_rectangle([rx + 18, fy, 1550, 950], radius=8, fill="#143026", outline="#4CC38A", width=2)
+    draw_text(d, (rx + 30, fy + 12), "RESOLVED • เจ้าของเลือก W05/T05", font=F_H2, fill="#7EF0B8")
     flag_lines = [
-        "ตรวจจาก P9 outfits.json + review/18.webp:",
-        "• W16 เสื้อฟ้า (#11918e) มี sleeve=0 (แขนกุดคอวี)",
-        "• ไม่มีกระดุมหน้า แต่มีสายสะพายเฉียงสีเข้มอยู่เดิม",
-        "• ขณะที่บท V3 S45 ระบุ: 'จีบผ้ารั้งสายบัตรออกมา'",
-        "  และ 'ผ้าตึง คลิปพลาสติกกระทบกระดุม'",
-        "",
-        "ทางเลือกเสนอ 00 ต้น (02 ไม่แก้ Rig P9 เอง):",
-        "Option A (คง W16 เดิม): ให้คลิปรั้งออกจากสายสะพาย",
-        "  และกระทบตัวล็อกสายแทนกระดุม (แจ้ง 04 ปรับเสียง)",
-        "Option B (คงบทกระดุม+จีบผ้า): ใช้เสื้อเชิ้ต #11918e",
-        "  แขนสั้นมีกระดุมเฉพาะ insert S45–49 หรือเปลี่ยนชุด",
-        "  โดยคงสี #11918e ให้ต่อเนื่องกับ S14/S19–21",
+        "มติเจ้าของ (เจมส์) เปลี่ยน G03 จาก W16/T16 -> W05/T05:",
+        "• เชิ้ตฟ้าแขนสั้น (#46749d, sleeve=1) + กระโปรงครีม (#f8e0b1)",
+        "• อกโล่ง 100% ไม่มีกล้องคล้องคอ ไม่มีสายสะพายเฉียง",
+        "• มีกระดุมหน้า 5 เม็ดจริง (angle.js R7 y=22..66/80)",
+        "• F2940: ลิ้นสปริงคลิปกระทบกระดุมเม็ด 3 [0, 1.147, +0.096]",
+        "• คงคำว่า 'เสื้อฟ้า' ในบท V4 100% และเทปเหลือง CR 3.10:1",
+        "• Profile R02 เดิม (78 ท่า / 8 มุม / 9 สีหน้า) ไม่กระทบ blocking",
+        "• หมายเหตุ S47: ห้ามกลับซ้ายขวา (กิ๊บชมพู T05 อยู่ซ้ายมวยผม",
+        "  และรอยพับเทป 28° ชี้ลงซ้ายต้องคงทิศเดิมทุกช็อต)",
+        "• 00 ต้น รับช่วงรีแคสต์ YUM (EP025-030) ออกจาก W05/T05",
     ]
     ly = fy + 48
     for line in flag_lines:
-        draw_text(d, (rx + 30, ly), line, font=F_SMALL, fill="#F8E7E4")
+        draw_text(d, (rx + 30, ly), line, font=F_SMALL, fill="#E4F7EE")
         ly += 26
 
     out = OUT_DIR / "04_g03_garment_anchors.png"
