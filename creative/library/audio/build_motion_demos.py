@@ -44,6 +44,15 @@ def render_cue(rng: np.random.Generator, cue: dict) -> np.ndarray:
         env = np.sin(np.pi * np.clip(t / dur, 0.0, 1.0)) ** 0.8
         return _bp(rng.standard_normal(n), 1200, 4800) * env * 0.45
 
+    if sid == "IMP_BODY_FALL_IMPACT":
+        dur = float(p.get("dur_s", 0.26))
+        n = int(dur * SR)
+        t = np.arange(n) / SR
+        palm_slap = _bp(rng.standard_normal(n), 320, 1800) * np.exp(-t * 36) * 0.65
+        body_thud = np.sin(2 * np.pi * 68.0 * t * np.exp(-t * 10)) * np.exp(-t * 18) * 0.80
+        settle = _lp(rng.standard_normal(n), 240) * np.exp(-t * 16) * 0.45
+        return (palm_slap + body_thud + settle) * float(p.get("weight", 0.88))
+
     if sid == "IMP_CAMERA_BUMP":
         dur = float(p.get("dur_s", 0.22))
         n = int(dur * SR)

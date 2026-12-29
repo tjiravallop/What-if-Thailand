@@ -316,6 +316,19 @@
       "anti_collision_note": "สั้นคม 1-2 เฟรม ไม่ลากหางเสียงเข้าช็อตเงียบ"
     },
     {
+      "sound_id": "IMP_BODY_FALL_IMPACT",
+      "name_th": "เสียงร่างกาย/มือล้มกระแทกพื้น (Prototype DSP แยกจากกล้องกระแทก)",
+      "category": "IMPACT",
+      "source_type": "PROCEDURAL_DSP",
+      "status": "ADAPT",
+      "source_ref": "creative/library/audio/motion_audio_selector.py#fall_impact + integrate_motion_21.py",
+      "license": "Internal procedural DSP prototype (pending commercial-safe recorded body-fall SFX for Final Mix)",
+      "bus": "SFX_IMPACT",
+      "usage": "ใช้เมื่อตัวละครล้มหรือมือยันพื้น (fall_impact) แยกจาก IMP_CAMERA_BUMP",
+      "params": {"dur_s": "0.26", "surface": "landing_tile|concrete_stairs|street_asphalt", "weight": "0.80-0.95"},
+      "anti_collision_note": "แยกจาก IMP_CAMERA_BUMP โดยเพิ่มเสียงฝ่ามือ/เนื้อกระทบพื้น + เสื้อผ้าตามหลัง 1-2f"
+    },
+    {
       "sound_id": "IMP_BODY_FALL_GLASS_CRACK",
       "name_th": "เสียงคนล้มกระแทกพื้น / กระจกร้าวหรือแตก",
       "category": "IMPACT",
