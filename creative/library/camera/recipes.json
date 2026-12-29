@@ -1,0 +1,115 @@
+{
+  "library": "wit-camera-library",
+  "version": "1.0.0",
+  "recipes": [
+    {
+      "id": "RCP-CAM-01",
+      "name": "Visual Shock → Crane Open (0–3s Hook)",
+      "directionLinks": ["DIR-HK-01"],
+      "durationSec": 3.0,
+      "frames24": 72,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-FR-03", "frames": 36, "note": "CU ต่ำชิดหลักยึด (มือ/วัตถุสั่น) ขยับตั้งแต่ F0"},
+        {"step": 2, "preset": "CAM-MV-02", "frames": 36, "note": "Crane drop จากมุมสูงลงหาหลักยึดเดิม หยุดก่อนหัวบัง"}
+      ],
+      "qaChecks": ["ปิดเสียงที่ 3 วิชี้ภัยและข้อจำกัดได้", "360° enclosure ไม่มีขอบโลกแหว่ง"]
+    },
+    {
+      "id": "RCP-CAM-02",
+      "name": "Stair POV Stumble → Lateral Pivot → Time-Cut Boarding",
+      "directionLinks": ["DIR-CH-03", "DIR-RX-03", "DIR-MD-03", "DIR-CT-03"],
+      "durationSec": 8.0,
+      "frames24": 192,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-PV-03", "frames": 72, "note": "POV ก้มตามราวซ้าย + เอียงเสียหลัก 10f ตอนโดนชน"},
+        {"step": 2, "preset": "CAM-MV-03", "frames": 60, "note": "Lateral track จับเท้าปัก ไหล่ก่อนสะโพก จบที่ป้ายกลับทาง (chestDotCam < 0)"},
+        {"step": 3, "preset": "CAM-MV-04", "frames": 60, "note": "Time-Cut ข้ามชั้นเข้าระดับประตูรถไฟฟ้า รับคนก้าวเข้าและประตูปิดสนิท"}
+      ],
+      "qaChecks": ["ตรวจด้วย CAM-QA-01 (1x & 0.5x) ไม่มีตัวตกเป็นขั้นหรือเท้าไถล", "doorOpen >= 0.999 ช่วงข้ามประตู"]
+    },
+    {
+      "id": "RCP-CAM-03",
+      "name": "Peek → Macro Reveal → Uncropped Replay → Dolly-Zoom → Blocked-Eyes Finale",
+      "directionLinks": ["DIR-MD-01", "DIR-RV-01", "DIR-FP-02", "DIR-RV-02", "DIR-EN-02"],
+      "durationSec": 14.5,
+      "frames24": 348,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-PV-01", "frames": 60, "note": "เลื่อนผ่านช่องไหล่จริง หยุดก่อนเห็นหน้า ตรวจจุดสัมผัสด้วย CAM-QA-02"},
+        {"step": 2, "preset": "CAM-FR-03", "frames": 72, "note": "มาโครดันเข้าพร็อพ นิ่งอย่างน้อย 18f ไร้พากย์/ซับ"},
+        {"step": 3, "preset": "CAM-FR-01", "frames": 48, "note": "Match Cut ย้อนภาพต้นฉบับเต็มเฟรม (7f + ค้าง 41f) ตรวจด้วย CAM-QA-03"},
+        {"step": 4, "preset": "CAM-OP-01", "frames": 120, "note": "Dolly-Zoom 2.4->3.6m + CAM-OP-02 ย้ายโฟกัส 18f แรก (เทียบ A/B กับ CAM-FR-02)"},
+        {"step": 5, "preset": "CAM-FR-04", "frames": 48, "note": "ล็อก CU เสาจริงบังตา คางหยุดค้าง 12f แล้วตัดดำสนิท 1f"}
+      ],
+      "qaChecks": ["ระยะสัมผัสพร็อพ <= 4mm", "ไม่กลับซ้าย-ขวา", "ไหล่ S48 drift < 2px", "เฟรมสุดท้าย 0 พิกเซลสว่าง"]
+    },
+    {
+      "id": "RCP-CAM-04",
+      "name": "Locked A/B vs Dolly-Zoom Safety Audit",
+      "directionLinks": ["DIR-RV-02"],
+      "durationSec": 5.0,
+      "frames24": 120,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-FR-02", "frames": 120, "note": "เรนเดอร์เทคล็อกฐานอ้างอิง วัดขนาดไหล่และแนวตา"},
+        {"step": 2, "preset": "CAM-OP-01", "frames": 120, "note": "เรนเดอร์เทค Dolly-Zoom เทียบไหล่และแนวตา ถ้าไหล่ลอยให้ใช้เทคล็อก"}
+      ],
+      "qaChecks": ["Shoulder width drift <= 2px", "Eye normY drift <= 0.01"]
+    },
+    {
+      "id": "RCP-CAM-05",
+      "name": "False Calm → Audio-First Jump Scare + Impact Shake",
+      "directionLinks": ["DIR-JS-01", "DIR-JS-03"],
+      "durationSec": 3.5,
+      "frames24": 84,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-FR-02", "frames": 48, "note": "ล็อกกล้องสงบ ตัวละครหันถามคำถามปกติ"},
+        {"step": 2, "preset": "CAM-AC-02", "frames": 36, "note": "ตัดเข้า CU ภัยพุ่ง + impact freeze 1-2f + shake คลายตัวใน 6f"}
+      ],
+      "qaChecks": ["ลำดับคิวเสียงต้องเป็น ถามปกติ -> คำราม -> ร้องช่วยด้วย", "ไม่มีเสียงติ๊ดคั่นอารมณ์"]
+    },
+    {
+      "id": "RCP-CAM-06",
+      "name": "Deadpan Thai Gag Jump-Cut (Same Anchor)",
+      "directionLinks": ["DIR-RX-02", "DIR-RV-03"],
+      "durationSec": 6.0,
+      "frames24": 144,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-FR-01", "frames": 72, "note": "WS เก็บตัวละครกับหลักยึด (เสาป้าย/รถเมล์) ชัดเจน"},
+        {"step": 2, "preset": "CAM-FR-02", "frames": 72, "note": "Jump-Cut ข้ามเวลา มุมเดิมแน่นขึ้น 10-15% ยืนยันรถไม่ขยับจากเสาเดิม"}
+      ],
+      "qaChecks": ["ตำแหน่งเสาอ้างอิงอ่านเทียบได้ใน 0.5 วิ", "ไม่ใส่เสียงหัวเราะ"]
+    },
+    {
+      "id": "RCP-CAM-07",
+      "name": "Falling Prop Physics Track → Landing Payoff",
+      "directionLinks": ["DIR-HK-02", "DIR-FP-01"],
+      "durationSec": 4.0,
+      "frames24": 96,
+      "status": "READY",
+      "sequence": [
+        {"step": 1, "preset": "CAM-AC-01", "frames": 60, "note": "Object-lock track เกาะวัตถุที่ร่วง/ปลิวพร้อมแรงลม"},
+        {"step": 2, "preset": "CAM-FR-03", "frames": 36, "note": "ค้างมาโครที่จุดตกกระทบเพื่ออ่านข้อความหรือรายละเอียดบนวัตถุ"}
+      ],
+      "qaChecks": ["กล้องไม่ทะลุพื้น (minY >= 0.24m)", "เฟรมปลายนิ่งพอให้อ่านรายละเอียด"]
+    },
+    {
+      "id": "RCP-CAM-08",
+      "name": "Crowd Escape Side View → Top-Down Bottleneck Map",
+      "directionLinks": ["DIR-CH-02", "DIR-CT-01"],
+      "durationSec": 6.0,
+      "frames24": 144,
+      "status": "ADAPT",
+      "sequence": [
+        {"step": 1, "preset": "CAM-MV-03", "frames": 60, "note": "ภาพข้างแยกผู้หนีกับภัยคนละระยะ"},
+        {"step": 2, "preset": "CAM-AC-04", "frames": 48, "note": "มุมสูง 65-75° ชี้ช่องทางออกเมื่อฝูงชนบัง (คงด้านซ้าย-ขวาเดิม)"},
+        {"step": 3, "preset": "CAM-PV-03", "frames": 36, "note": "กลับระดับสายตาพุ่งเข้าสู่คอขวด"}
+      ],
+      "qaChecks": ["ADAPT: ตรวจซ่อนหลังคา 3D และไม่ให้ Standee แบนหาย", "ด้านทางออกตรงกันทั้งสองมุม"]
+    }
+  ]
+}
