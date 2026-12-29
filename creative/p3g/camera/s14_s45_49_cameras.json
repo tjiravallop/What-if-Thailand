@@ -1,0 +1,121 @@
+{
+  "id": "ep001_p3g_s14_s45_49",
+  "title": "EP001 V4 Phase 2 Camera Blocking — S14 + S45-49 with Real Card GLB (1f84135) & V4 Motion (88d5a3c)",
+  "fps": 24,
+  "width": 540,
+  "height": 960,
+  "silent": true,
+  "provenance": {
+    "baseSha": "3445461",
+    "phase1CommitSha": "e14e363",
+    "directionV4": "2c8d5cf:episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md",
+    "artBlockout": "6f07468:creative/p3g/art/ASOK_BLOCKOUT_SPEC.json",
+    "propCardGlb": "1f84135:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
+    "propCardGlbSha256": "b1ee360957c4e95b5a87ae5c9455095d6d4f2c5be7b377fbd6490aae961e7466",
+    "propCardJson": "1f84135:creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.json",
+    "motionV4": "88d5a3c:creative/p3g/motion/v4.cjs",
+    "replayScript": "88d5a3c:creative/p3g/motion/replay.py"
+  },
+  "propCard": {
+    "heightM": 0.420,
+    "w16BuckleLocalToActor_m": [0.138, 1.158, 0.042],
+    "w16BuckleDims_m": [0.026, 0.032, 0.009],
+    "f2940RawSpecOrigin_m": [0.142, 1.044, 0.050],
+    "f2940RotDeg_xyz": [0.0, 72.0, -14.0],
+    "f2940AdjustedOrigin_m": [0.15121, 1.04739, 0.07058],
+    "f2940AdjustmentNote": "Raw spec Euler XYZ puts clipContactPoint 21.52mm from buckle center (16.08mm from surface). Adjusted test-stage origin ONLY so clipContactPoint clears buckle +X face by 1.50mm (<=4.0mm) with zero penetration, preserving anchor/rotation/F2940 without modifying 02 source files."
+  },
+  "doors": {
+    "trainL": [{"f": 0, "open": 1}],
+    "trainR": [{"f": 0, "open": 1}],
+    "barrierL": [{"f": 0, "open": 1}],
+    "barrierR": [{"f": 0, "open": 1}]
+  },
+  "shots": {
+    "S14": {
+      "label": "ก่อนนิ้วบัง",
+      "codeRange": [708, 768],
+      "world": "asok_platform",
+      "keys": [
+        {"frame": 708, "eye": [5.88, 1.14, -1.00], "target": [2.95, 1.08, -1.00], "fov": 50.0, "rollDeg": 0.0, "focusDist": 2.93},
+        {"frame": 742, "eye": [5.88, 1.14, -1.00], "target": [2.95, 1.08, -1.00], "fov": 50.0, "rollDeg": 0.0, "focusDist": 2.93},
+        {"frame": 767, "eye": [5.88, 1.14, -1.00], "target": [2.95, 1.08, -1.00], "fov": 50.0, "rollDeg": 0.0, "focusDist": 2.93}
+      ],
+      "evidenceFrames": [736, 737, 738, 739, 740, 741, 742],
+      "probeFrames": [708, 724, 736, 742, 744, 756]
+    },
+    "S45": {
+      "label": "อะไรที่แขน",
+      "codeRange": [2892, 2952],
+      "world": "e5_queue",
+      "keys": [
+        {"frame": 2892, "eye": [0.76, 1.14, 1.18], "target": [0.14, 1.09, 0.01], "fov": 38.0, "rollDeg": 0.0, "focusDist": 1.32},
+        {"frame": 2922, "eye": [0.64, 1.13, 0.98], "target": [0.15, 1.09, 0.02], "fov": 34.0, "rollDeg": 0.0, "focusDist": 1.08},
+        {"frame": 2926, "eye": [0.60, 1.12, 0.92], "target": [0.15, 1.09, 0.02], "fov": 32.0, "rollDeg": 0.0, "focusDist": 1.00},
+        {"frame": 2940, "eye": [0.54, 1.12, 0.78], "target": [0.15, 1.09, 0.02], "fov": 28.0, "rollDeg": 0.0, "focusDist": 0.85},
+        {"frame": 2951, "eye": [0.52, 1.11, 0.72], "target": [0.16, 1.09, 0.02], "fov": 27.0, "rollDeg": 0.0, "focusDist": 0.79}
+      ],
+      "probeFrames": [2892, 2904, 2922, 2926, 2940, 2951]
+    },
+    "S46": {
+      "label": "เทปเหลือง",
+      "codeRange": [2952, 3024],
+      "world": "e5_queue",
+      "keys": [
+        {"frame": 2952, "eye": [0.50, 1.10, 0.58], "target": [0.185, 1.092, 0.030], "fov": 25.0, "rollDeg": 0.0, "focusDist": 0.64},
+        {"frame": 2990, "eye": [0.46, 1.094, 0.44], "target": [0.188, 1.090, 0.028], "fov": 21.5, "rollDeg": 0.0, "focusDist": 0.49},
+        {"frame": 3000, "eye": [0.45, 1.093, 0.42], "target": [0.188, 1.090, 0.028], "fov": 21.0, "rollDeg": 0.0, "focusDist": 0.47},
+        {"frame": 3023, "eye": [0.45, 1.093, 0.42], "target": [0.188, 1.090, 0.028], "fov": 21.0, "rollDeg": 0.0, "focusDist": 0.47}
+      ],
+      "steadyRange": [3000, 3023],
+      "probeFrames": [2952, 2962, 2973, 2994, 3006, 3023]
+    },
+    "S47": {
+      "label": "ภาพก่อนถูกบัง (replay.py --version v4)",
+      "codeRange": [3024, 3072],
+      "world": "replay_v4_from_s14",
+      "sourceFrames": [736, 737, 738, 739, 740, 741, 742],
+      "holdFrame": 742,
+      "holdCount": 41
+    },
+    "S48_locked": {
+      "label": "จำได้แล้ว (Locked Compare)",
+      "codeRange": [3072, 3192],
+      "world": "e5_queue",
+      "keys": [
+        {"frame": 3072, "eye": [0.06, 1.46, 2.40], "target": [0.04, 1.38, 0.0], "fov": 44.0, "rollDeg": 0.0, "focusDist": 2.40},
+        {"frame": 3090, "eye": [0.06, 1.46, 2.40], "target": [0.04, 1.38, 0.0], "fov": 44.0, "rollDeg": 0.0, "focusDist": 2.38},
+        {"frame": 3132, "eye": [0.06, 1.46, 2.40], "target": [0.04, 1.38, 0.0], "fov": 44.0, "rollDeg": 0.0, "focusDist": 2.38},
+        {"frame": 3174, "eye": [0.06, 1.46, 2.40], "target": [0.04, 1.38, 0.0], "fov": 44.0, "rollDeg": 0.0, "focusDist": 2.38},
+        {"frame": 3191, "eye": [0.06, 1.46, 2.40], "target": [0.04, 1.38, 0.0], "fov": 44.0, "rollDeg": 0.0, "focusDist": 2.38}
+      ],
+      "probeFrames": [3072, 3090, 3120, 3132, 3174, 3191]
+    },
+    "S48_dolly": {
+      "label": "จำได้แล้ว (Dolly-Zoom 2.4->3.6m, FOV 44->30.1deg)",
+      "codeRange": [3072, 3192],
+      "world": "e5_queue",
+      "keys": [
+        {"frame": 3072, "eye": [0.06, 1.46, 2.40], "target": [0.04, 1.38, 0.0], "fov": 44.0,  "rollDeg": 0.0, "focusDist": 2.40},
+        {"frame": 3090, "eye": [0.06, 1.45, 2.58], "target": [0.04, 1.38, 0.0], "fov": 41.15, "rollDeg": 0.0, "focusDist": 2.56},
+        {"frame": 3132, "eye": [0.06, 1.44, 3.00], "target": [0.04, 1.38, 0.0], "fov": 35.80, "rollDeg": 0.0, "focusDist": 2.98},
+        {"frame": 3174, "eye": [0.06, 1.43, 3.43], "target": [0.04, 1.38, 0.0], "fov": 31.52, "rollDeg": 0.0, "focusDist": 3.41},
+        {"frame": 3191, "eye": [0.06, 1.43, 3.60], "target": [0.04, 1.38, 0.0], "fov": 30.10, "rollDeg": 0.0, "focusDist": 3.58}
+      ],
+      "probeFrames": [3072, 3090, 3120, 3132, 3174, 3191]
+    },
+    "S49": {
+      "label": "ไม่ให้เห็นตา",
+      "codeRange": [3192, 3240],
+      "world": "e5_queue",
+      "keys": [
+        {"frame": 3192, "eye": [0.06, 1.43, 3.60], "target": [0.05, 1.38, 0.0], "fov": 19.5, "rollDeg": 0.0, "focusDist": 3.58},
+        {"frame": 3226, "eye": [0.06, 1.43, 3.60], "target": [0.05, 1.38, 0.0], "fov": 19.5, "rollDeg": 0.0, "focusDist": 3.58},
+        {"frame": 3227, "eye": [0.06, 1.43, 3.60], "target": [0.05, 1.38, 0.0], "fov": 19.5, "rollDeg": 0.0, "focusDist": 3.58},
+        {"frame": 3238, "eye": [0.06, 1.43, 3.60], "target": [0.05, 1.38, 0.0], "fov": 19.5, "rollDeg": 0.0, "focusDist": 3.58},
+        {"frame": 3239, "eye": [0.06, 1.43, 3.60], "target": [0.05, 1.38, 0.0], "fov": 19.5, "rollDeg": 0.0, "focusDist": 3.58}
+      ],
+      "probeFrames": [3192, 3210, 3226, 3227, 3238, 3239]
+    }
+  }
+}
