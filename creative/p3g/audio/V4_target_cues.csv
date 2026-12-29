@@ -1,0 +1,27 @@
+shot,range_24fps,layer,cue_id,frame_start,frame_end_exclusive,speaker_voice,text_or_sub,sfx_action,take_status,wait_visual_lock
+S01,[0,36),VO+SUB,P3G_S01_VO,0,32,NARRATOR (Charon B),ถ้าเกิดว่า…,"โทน B เปิดเรื่อง",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่ (เทค v1.4 เดิมเป็นคนละบท)
+S01,[0,36),SFX,P3G_S01_RAIL_RING,18,36,SFX_ENV,,"เหล็กกังวาน ตัดตามมือหลุด F18–28 ราวสั่นต่อจาก F29",PLAN_READY,WAIT_VISUAL_LOCK: รอภาพล็อกจังหวะมือหลุดและราวสั่น
+S02,[36,72),VO+SUB,P3G_S02_SILENT,36,72,NONE,,"งด VO และซับ 100%",LOCKED_SILENT,ไม่ต้องเจนเสียงพูด
+S02,[36,72),SFX,P3G_S02_RAIN_CROWD,36,72,AMB_SFX,,"ฝนเปิดกว้าง • เบรก F56 สวน F68",PLAN_READY,WAIT_VISUAL_LOCK: รอภาพล็อกแรงชนไหล่
+S03,[72,120),VO+SUB,P3G_S03_VO,72,114,NARRATOR (Charon B),ซอมบี้ลงที่อโศก,"อโศก -> อะโศก",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่
+S03,[72,120),SFX,P3G_S03_RADIO_CRACK,115,120,SFX_PROP,,"แกร๊กตัดฉับ วิทยุเทปชมพูกระทบขอบประตู F115",PLAN_READY,WAIT_VISUAL_LOCK: รอภาพล็อก F115 จาก OneScene
+S04,[120,180),VO+SUB,P3G_S04_VO,120,174,NARRATOR (Charon C),คุณจะลงพร้อมพงษ์…,"โทน C กดเสียง",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่
+S04,[120,180),SFX,P3G_S04_WHEEL_IN,162,180,AMB_TRAIN,,"เสียงล้อรถไฟฟ้าเข้าก่อนคัต",PLAN_READY,รอภาพล็อกก่อนมิกซ์
+S05,[180,216),VO+SUB,P3G_S05_VO,180,204,NARRATOR (Charon C),หรือไปต่อครับ,"จบก่อน F204 เพื่อเว้นท้าย 12f [204,216) ก่อนเสียงแตร",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่
+S05,[180,216),SFX,P3G_S05_TAIL_HOLD,204,216,AMB_TRAIN,,"เว้นเสียงพูด 12f ท้ายก่อนเสียงแตรช็อตถัดไป",PLAN_READY,รอภาพล็อกก่อนมิกซ์
+S14,[708,768),VO+SUB,P3G_S14_VO,708,762,NARRATOR (Charon C),แกคว้าแขนลุงไว้เลยครับ,"โทน C เร่งจังหวะ",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่
+S14,[708,768),SFX,P3G_S14_GASP_MUFFLE,740,768,SFX_ENV,,"เสียงสูดลม กลบเสียงคลิปเมื่อนิ้วบังจอ F744",PLAN_READY,WAIT_VISUAL_LOCK: รอยืนยัน F744 จาก OneScene
+S34,[2016,2112),PA,P3G_S34_PA_PREFIX,2024,2064,PA_TRAIN,สถานีต่อไป…,"PA ในขบวน จบก่อน F2064",MISSING_TAKE,รอเจน/อัดเทค PA ใหม่
+S34,[2016,2112),PA+SUB,P3G_S34_PA_BANGCHAK,2064,2104,PA_TRAIN,บางจาก,"คำว่า บางจาก และซับเริ่มพร้อมกันที่ F2064 ห้ามขึ้นล่วงหน้า",MISSING_TAKE,LOCKED_FRAME: F2064 ตาม V4; รอภาพเงยถึงลำโพงก่อน F2064
+S45,[2892,2952),VO+SUB,P3G_S45_VO,2892,2946,NARRATOR (Charon F),คนที่ยืนข้างหน้าคุณ…,"โทน F ชิดไมค์ จบคำ คุณ ก่อนตัด F2952 ซับหลบมือ",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่
+S45,[2892,2952),SFX,P3G_S45_CLOTH_PULL,2926,2934,SFX_FOLEY,,"เสียงผ้าตัวเสื้อตึง F2926",PLAN_READY,รอภาพล็อกก่อนมิกซ์
+S45,[2892,2952),SFX,P3G_S45_CLIP_CLICK,2940,2943,SFX_PROP,,"คลิกพลาสติกสั้นครั้งเดียว F2940 (คลิปแตะตัวล็อกสายสะพาย)",PLAN_READY,LOCKED_FRAME: F2940 ตาม V4 & 6dbbac8; รอภาพล็อกก่อนมิกซ์
+S46,[2952,3024),VO+SUB,P3G_S46_SILENT,2952,3024,NONE,,"งด VO และซับ 100% ตลอด S46–47",LOCKED_SILENT,ไม่ต้องเจนเสียงพูด
+S46,[2952,3024),SFX,P3G_S46_LANYARD_TAP,2962,2976,SFX_PROP,,"ลดฝน เปิดเสียงสายบัตรกระทบครั้งเดียว",PLAN_READY,WAIT_VISUAL_LOCK: รอภาพล็อกจังหวะแกว่ง F2962/F2973
+S47,[3024,3072),VO+SUB,P3G_S47_SILENT,3024,3072,NONE,,"งด VO และซับ 100% ตลอด S46–47",LOCKED_SILENT,ไม่ต้องเจนเสียงพูด
+S47,[3024,3072),SFX,P3G_S47_CUT_CRACK,3024,3030,SFX_PROP,,"แกร๊กจาก S11 ตรงคัตเข้าคลิป F3024",PLAN_READY,รอภาพล็อก S47 ก่อนมิกซ์
+S48,[3072,3192),VO+SUB,P3G_S48_VO_PART1,3072,3120,NARRATOR (Charon F),ถ้าเขาหันมา…,"โทน F ชิดไมค์ จบก่อนพัก F3120",MISSING_TAKE,รอเจน/อัดเทค V4 ใหม่
+S48,[3072,3192),PAUSE,P3G_S48_PAUSE_12F,3120,3132,SILENCE,,"พัก 12 เฟรมเต็ม F3120–3131",LOCKED_FRAME,ล็อกตาม V4
+S48,[3072,3192),VO+SUB,P3G_S48_VO_PART2,3132,3190,NARRATOR (Charon F),คุณจะยังยืนรอตรงนี้ไหมครับ?,"เริ่มคำว่า คุณ ที่ F3132 ตรงคางขยับ เน้น ยังยืนรอ จบก่อน F3192",MISSING_TAKE,LOCKED_FRAME: F3132..F3191 ตาม V4; รอภาพล็อกก่อนมิกซ์
+S49,[3192,3240),VO+SUB,P3G_S49_SILENT,3192,3240,NONE,,"ไม่มีคำพูดและงดซับ 100% (48f สุดท้าย)",LOCKED_SILENT,ไม่ต้องเจนเสียงพูด
+S49,[3192,3240),SFX,P3G_S49_HARD_CUT_BLACK,3239,3240,ALL_BUS,,"หยุดทุกเสียงสนิทตอนตัดดำ F3239",PLAN_READY,WAIT_VISUAL_LOCK: รอภาพล็อก F3239 ก่อนมิกซ์จริง

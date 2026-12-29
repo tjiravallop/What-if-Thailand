@@ -1,0 +1,27 @@
+shot,range_24fps,layer,cue_id,frame_start,frame_end_exclusive,speaker_voice,text_or_sub,sfx_action,take_status,wait_visual_lock
+S19,[1032,1104),VO,P3G_S19_VO,1032,1096,NARRATOR (Charon C),ซอมบี้ยังอยู่ข้างบน…,"โทน C กดเสียง",MISSING_TAKE,รอภาพล็อกเพื่อเทียบจังหวะจบคำก่อน S20
+S19,[1032,1104),SUB,P3G_S19_SUB,1032,1096,SUB,ซอมบี้ยังอยู่ข้างบน…,"ขึ้นพร้อม VO",PLAN_READY,รอความยาว VO จริง
+S19,[1032,1104),FOLEY_G03_STEP,P3G_S19_STEP_L1040,1040,1044,FOLEY_SOLO,,"เท้าซ้าย G03 ลงขั้น (แยกจากฝูงชน ห้ามซ้ำ)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S19,[1032,1104),FOLEY_G03_STEP,P3G_S19_STEP_R1055,1055,1059,FOLEY_SOLO,,"เท้าขวา G03 ลงขั้น (แยกจากฝูงชน ห้ามซ้ำ)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S19,[1032,1104),FOLEY_G03_STEP,P3G_S19_STEP_L1070,1070,1074,FOLEY_SOLO,,"เท้าซ้าย G03 ลงขั้น (แยกจากฝูงชน ห้ามซ้ำ)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S19,[1032,1104),FOLEY_G03_STEP,P3G_S19_STEP_R1084,1084,1088,FOLEY_SOLO,,"เท้าขวา G03 ลงขั้น (แยกจากฝูงชน ห้ามซ้ำ)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S19,[1032,1104),FOLEY_G03_STEP,P3G_S19_STEP_L1097,1097,1101,FOLEY_SOLO,,"เท้าซ้าย G03 ลงขั้น (แยกจากฝูงชน ห้ามซ้ำ)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S19,[1032,1104),SFX,P3G_S19_SHOE_SCUFF,1088,1096,SFX_HERO,,"เสียงพื้นรองเท้าปัดก่อนกล้องเสียหลัก",PLAN_READY,WAIT_VISUAL_LOCK: รอเฟรมกล้องเอียง/เสียหลักจริงจาก OneScene เพื่อวางปัดนำหน้า 2–4f
+S19,[1032,1104),AMB_CROWD,P3G_S19_CROWD_BED,1032,1104,AMB_BUS,,"เสียงฝูงชนเบียดสวนทางบนบันได (แยกบัสจาก FOLEY_G03_STEP ไม่ปนเสียงก้าวเดี่ยว)",PLAN_READY,รอภาพล็อกจำนวนคนใกล้กล้องเพื่อตั้งระดับ duck
+S20,[1104,1164),VO,P3G_S20_VO,1104,1158,NARRATOR (Charon C),แต่ข้างล่างมีคนล้มแล้วครับ,"โทน C รับจังหวะเบรก",MISSING_TAKE,รอภาพล็อกและเสียงจริงก่อนมิกซ์
+S20,[1104,1164),SUB,P3G_S20_SUB,1104,1158,SUB,แต่ข้างล่างมีคนล้มแล้วครับ,"ขึ้นพร้อม VO",PLAN_READY,รอความยาว VO จริง
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_R1106,1106,1110,FOLEY_SOLO,,"เท้าขวา G03 ขั้นก่อนสุดท้าย",PLAN_READY,WAIT_VISUAL_LOCK: รอ OneScene ตรวจจังหวะ root F1109/F1115
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_L1114,1114,1118,FOLEY_SOLO,,"เท้าซ้าย G03 ขั้นสุดท้าย",PLAN_READY,WAIT_VISUAL_LOCK: รอ OneScene ตรวจจังหวะ root F1109/F1115
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_R1120,1120,1124,FOLEY_SOLO,,"เท้าขวา G03 แตะพื้นชานพัก",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_HEEL_PLANT_L1125,1125,1130,FOLEY_SOLO,,"เท้าซ้าย G03 ปักเบรก F1125 ชัด (ค้างรับน้ำหนักถึง F1138 ห้ามสร้างเสียงก้าวซ้ำในช่วง F1125–1138)",PLAN_READY,ล็อกจุดปัก F1125 ตาม G03.csv @ 6dbbac8; รอภาพล็อกเพื่อจูนความดัง
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_R1139,1139,1144,FOLEY_SOLO,,"เท้าขวา G03 เข้ารับต่อ pivot F1139–1142",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_L1146,1146,1150,FOLEY_SOLO,,"เท้าซ้าย G03 หมุนเข้าเลนกลับ",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_R1153,1153,1157,FOLEY_SOLO,,"เท้าขวา G03 ขึ้นเลนกลับ",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S20,[1104,1164),FOLEY_G03_STEP,P3G_S20_STEP_L1160,1160,1164,FOLEY_SOLO,,"เท้าซ้าย G03 จบที่เชิงบันได F1163",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S20,[1104,1164),AMB_CROWD,P3G_S20_CROWD_BED,1104,1164,AMB_BUS,,"เสียงฝีเท้าฝูงชนสวนทาง (แยกบัสและลดระดับช่วง F1125 เพื่อให้ส้นปักชัด)",PLAN_READY,รอภาพล็อกก่อนมิกซ์
+S21,[1164,1224),VO,P3G_S21_VO_NONE,1164,1224,NONE,,"งด VO 100% (คัตข้ามเวลา F1164)",LOCKED_SILENT,ไม่ต้องเจนเสียงพูด
+S21,[1164,1224),SUB,P3G_S21_SUB_NONE,1164,1224,NONE,,"งดซับ 100%",LOCKED_SILENT,ไม่ต้องขึ้นซับ
+S21,[1164,1224),FOLEY_G03_STEP,P3G_S21_STEP_L1176,1176,1180,FOLEY_SOLO,,"เท้าซ้าย G03 ก้าวเข้าขบวน (L ส่ง x=1.55 F1184)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8 (คัต F1164 ไม่เชื่อมก้าวจาก F1163)
+S21,[1164,1224),FOLEY_G03_STEP,P3G_S21_STEP_R1190,1190,1194,FOLEY_SOLO,,"เท้าขวา G03 รับน้ำหนัก x=1.28",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S21,[1164,1224),FOLEY_G03_STEP,P3G_S21_STEP_L1200,1200,1204,FOLEY_SOLO,,"เท้าซ้าย G03 หยุดก้าวที่ x=0.85 F1200 (ห้ามใส่เสียงก้าวเพิ่มช่วงหมุน F1201–1223)",PLAN_READY,ล็อกตาม G03.csv @ 6dbbac8
+S21,[1164,1224),SFX,P3G_S21_DOOR_CLOSE,1208,1224,SFX_TRAIN,,"เสียงเตือนสั้นและประตูปิดสนิทจบช็อต S21",PLAN_READY,WAIT_VISUAL_LOCK: รอเฟรมประตูปิดสนิทจริงจาก OneScene เพื่อล็อกจังหวะปิด
