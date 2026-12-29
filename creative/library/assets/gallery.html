@@ -1,0 +1,109 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Studio · คลังภาพ</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1500px;padding:3vw;background:#0b1c29;color:#f5f0de;font:16px/1.45 system-ui}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font-size:clamp(24px,4vw,42px)}small,#count{color:#abbdca}nav{margin:20px 0}
+input,select,button{font:inherit;padding:10px 14px;border:1px solid #475e70;border-radius:8px;background:#142c3c;color:inherit;min-width:0}
+input{flex:2;min-width:min(250px,100%)}button{cursor:pointer}button:hover,button:focus{border-color:#ffbf74}button:disabled{opacity:.45}main{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}main button{padding:12px;text-align:left;overflow-wrap:anywhere}
+figure{margin:0 0 8px;display:grid;place-items:center;background:#d4dadb;color:#243946;height:170px;border-radius:5px;overflow:hidden}img,canvas{width:100%;height:170px;object-fit:contain}b{display:block;color:#ffcb89}i{font:12px monospace;color:#ffbc79}i.READY{color:#82e0c7}i.MISSING{color:#ff9696}span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer{justify-content:center;margin-top:24px}dialog{background:#112837;color:inherit;border:1px solid #577186;border-radius:12px;width:min(750px,95vw)}dialog::backdrop{background:#05121dd9}pre{white-space:pre-wrap;overflow-wrap:anywhere}dialog figure,dialog img,dialog canvas{height:34vh}dialog button{float:right}em{display:inline-block;width:25px;height:12px;margin-right:2px;border-radius:2px}
+</style>
+<header><div><small>SIGNAL STUDIO　 /　 02 ART</small><h1>คลังภาพทุกตอน</h1></div><small>ใช้ภายใน · READY ระบุความพร้อมทางเทคนิคเท่านั้น</small></header>
+<nav><input id="q" placeholder="ค้นหา ID ชื่อ วัสดุ หรือจุดยึด" aria-label="ค้นหา"><select aria-label="หมวด" id="kind"><option value="">ทุกหมวด</option></select><select aria-label="ความพร้อม" id="status"><option value="">ทุกสถานะ</option><option>READY</option><option>ADAPT</option><option>MISSING</option></select><small id="count"></small></nav>
+<main></main><footer><button id="prev">ก่อนหน้า</button><span id="page"></span><button id="next">ถัดไป</button></footer>
+<dialog><button id="close">ปิด</button><h2></h2><div></div><small>ภาพตัวละครแสดงหัวและสีชุด · ภาพโมเดลเป็นแบบฉายจาก GLB · ดูชนิดภาพในข้อมูล</small><pre></pre></dialog>
+<script type="module">
+const $=s=>document.querySelector(s), make=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e}
+const rows=(await (await fetch('/data')).text()).trim().split('\n').map(s=>JSON.parse(s))
+const order=['READY','ADAPT','MISSING']
+rows.sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)||Number(b.id.startsWith('glb:'))-Number(a.id.startsWith('glb:'))||Number(a.id.startsWith('file:'))-Number(b.id.startsWith('file:')))
+for (const k of [...new Set(rows.map(a=>a.id.split(':')[0]))].sort()) $('#kind').add(new Option(k,k))
+// Orthographic reading of indexed glTF triangles for the pinned, untransformed meshes.
+async function model(canvas,url){
+ const buf=await (await fetch(url)).arrayBuffer(), dv=new DataView(buf), n=dv.getUint32(12,true)
+ const g=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,n))),faces=[]
+ function array(i){
+  const a=g.accessors[i],v=g.bufferViews[a.bufferView],T=({5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array})[a.componentType]
+  if(v.byteStride)throw Error('interleaved')
+  return new T(buf,28+n+(v.byteOffset||0)+(a.byteOffset||0),a.count*(a.type==='VEC3'?3:1))
+ }
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+ for(const mesh of g.meshes)for(const p of mesh.primitives){
+  const pos=array(p.attributes.POSITION),idx=array(p.indices)
+  const rgb=g.materials[p.material].pbrMetallicRoughness.baseColorFactor.slice(0,3)
+  const pts=[]
+  for(let i=0;i<pos.length;i+=3){
+   const x=pos[i]*.87+pos[i+2]*.5,z=pos[i+2]*.87-pos[i]*.5,y=-pos[i+1]*.94+z*.34
+   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
+   pts.push([x,y,z*.94+pos[i+1]*.34])
+  }
+  for(let i=0;i<idx.length;i+=3){
+   const tri=[pts[idx[i]],pts[idx[i+1]],pts[idx[i+2]]]
+   faces.push({tri,rgb,z:tri.reduce((v,p)=>v+p[2],0)})
+  }
+ }
+ canvas.width=480;canvas.height=400
+ const ctx=canvas.getContext('2d'),s=Math.min(430/(right-left),350/(bottom-top))
+ const pixels=ctx.createImageData(480,400),depth=new Float32Array(480*400).fill(-Infinity)
+ for(const {tri,rgb} of faces){
+  const [[ax,ay,az],[bx,by,bz],[cx,cy,cz]]=tri.map(([x,y,z])=>[240+s*(x-(left+right)/2),200+s*(y-(top+bottom)/2),z*s])
+  const area=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy)
+  if(Math.abs(area)<1e-6)continue
+  const nx=(by-ay)*(cz-az)-(bz-az)*(cy-ay),ny=(bz-az)*(cx-ax)-(bx-ax)*(cz-az)
+  const light=.64+.36*Math.abs(-.35*nx-.52*ny+.78*area)/Math.hypot(nx,ny,area)
+  const color=rgb.map(v=>Math.round(v**.45*255*light))
+  for(let y=Math.ceil(Math.min(ay,by,cy));y<=Math.max(ay,by,cy);y++){
+   for(let x=Math.ceil(Math.min(ax,bx,cx));x<=Math.max(ax,bx,cx);x++){
+    const a=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/area
+    const b=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/area,c=1-a-b
+    if(Math.min(a,b,c)<-1e-6)continue
+    const z=a*az+b*bz+c*cz,i=y*480+x
+    if(z<=depth[i])continue
+    depth[i]=z;pixels.data.set(color,i*4);pixels.data[i*4+3]=255
+   }
+  }
+ }
+ ctx.putImageData(pixels,0,0)
+ canvas.dataset.faces=faces.length
+}
+function picture(r){
+ const f=make('figure'),url='/image/'+r.previewBlob,fail=()=>f.replaceChildren('เปิดภาพไม่ได้')
+ if(!r.preview){
+  if(r.swatch){f.style.background='linear-gradient(120deg,'+r.swatch.join(',')+')'}
+  else f.textContent=r.status==='MISSING'?'ยังขาดชิ้นงาน':'ดูข้อมูลประกอบ'
+  return f
+ }
+ const c=make('canvas')
+ if(r.preview.endsWith('.glb')){f.append(c);model(c,url).catch(fail);return f}
+ const im=new Image();im.alt=r.name;im.onerror=fail
+ if(r.crop){
+  const [x,y,w,h]=r.crop;c.width=w;c.height=h
+  im.onload=()=>c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h)
+  f.append(c)
+ }else f.append(im)
+ im.src=url
+ return f
+}
+function colors(r){
+ const bar=make('div')
+ for(const hex of r.swatch||[]){const e=make('em');e.style.backgroundColor=hex;e.title=hex;bar.append(e)}
+ return bar
+}
+let page=0
+function render(){
+ const terms=$('#q').value.trim().toLowerCase().split(/\s+/),kind=$('#kind').value,status=$('#status').value
+ const list=rows.filter(a=>(!kind||a.id.startsWith(kind+':'))&&(!status||a.status===status)&&terms.every(w=>!w||JSON.stringify(a).toLowerCase().includes(w)))
+ $('main').replaceChildren();$('#count').textContent=list.length+' รายการ'
+ $('#prev').disabled=!page;$('#next').disabled=(page+1)*24>=list.length;$('#page').textContent=(list.length?page+1:0)+' / '+Math.ceil(list.length/24)
+ for(const r of list.slice(page*24,page*24+24)){
+  const b=make('button'),tag=make('i',r.status+(r.duplicateGroup?' · ไฟล์ซ้ำ':''))
+  tag.className=r.status;b.append(picture(r),tag,make('b',r.id),make('span',r.name),colors(r));if(r.previewKind)b.append(make('small',r.previewKind))
+  b.onclick=()=>{$('dialog h2').textContent=r.id;$('dialog div').replaceChildren(picture(r),colors(r));$('pre').textContent=JSON.stringify(r,null,2);$('dialog').showModal();$('dialog').scrollTop=0}
+  $('main').append(b)
+ }
+}
+$('#close').onclick=()=>$('dialog').close()
+for(const e of document.querySelectorAll('input,select'))e.oninput=()=>{page=0;render()}
+$('#next').onclick=()=>{page++;render();scrollTo(0,0)}
+$('#prev').onclick=()=>{page--;render();scrollTo(0,0)}
+render()
+</script></html>

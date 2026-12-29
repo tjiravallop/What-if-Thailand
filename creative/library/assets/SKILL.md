@@ -1,0 +1,27 @@
+---
+name: wit-universal-assets
+description: ค้นหาและเลือกตัวละคร P9 ชุด ทรงผม ฉาก BTS อาคาร ร้านค้า พร็อพ GLB ภาพ วัสดุ แสง และสีเดิมสำหรับทุก EP ของ Signal Studio ก่อนเสนอสร้างใหม่
+---
+
+# เลือกของเดิมก่อนสร้าง
+
+ทำงานจากรากโครงการ ค้นทีละคำที่แยกชนิดได้ ใช้ 5–12 ผลแรก อ่านแถวเต็มเฉพาะตัวเลือกที่เกี่ยวข้อง
+
+```sh
+python3 creative/library/assets/library.py --kind head มวยสูง
+python3 creative/library/assets/library.py --kind actor W05 T05
+python3 creative/library/assets/library.py --kind glb phone
+python3 creative/library/assets/library.py --kind module ร้านค้า
+python3 creative/library/assets/library.py --kind map panel
+python3 creative/library/assets/library.py --id glb:walkie_talkie
+python3 creative/library/assets/library.py --status MISSING
+```
+
+1. ระบุช็อต ระยะกล้อง ทิศย้อน จุดสัมผัส และสิ่งที่ต้องอ่านบนจอ ลองคำไทยและชื่ออังกฤษหรือ ID เดิม ถ้าหาไม่พบให้เอาตัวกรองออกแล้วค้นชื่อไฟล์ด้วย `file` รวมภาพเก่าและภาพ QC
+2. เลือก READY ที่ตรงหน้าที่ก่อน ตรวจ `oneScene`, `use`, `size`, `anchor`, `previewKind` และหลักฐานใน `path` ทุกครั้ง เช็ก `rights` แยกจากสถานะ ทั้งชุดใช้ตรวจภายใน ห้ามส่งไฟล์ออกภายนอกหรือสรุปว่าเผยแพร่ได้จาก OWNER_APPROVED
+3. ใช้ `--id` ดู sameBytes และตรวจภาพผ่าน `python3 creative/library/assets/library.py --serve 8793` ที่ 127.0.0.1:8793 ถ้าต้องดูตัวอย่าง เลือกต้นทางตามบริบท ห้ามสร้างสำเนา binary ห้ามรวมคนละ crop หรือคนละ anchor เพียงเพราะ SHA ตรงกัน
+4. คนต้องมี `actor:ชุด/หัว` ในทะเบียน ดู `head` เพื่อเลือกทรงผมติดหัว ใช้ `outfit` ตรวจสีและโปรไฟล์ กำหนดความสูงจากบทและสเกลฉาก ห้ามเปลี่ยนหัวเพื่อแก้สีเสื้อ ห้าม tint P9 ซ้ำ G03 คือ W05/T05 และบัตรเทปเหลืองรุ่นมีรอยพับ ส่วนวิทยุเทปชมพูเป็นของ รปภ.
+5. กล้องลอดหรือเห็นด้านหลังเลือก pack, module หรือ glb ที่มีรูปทรงจริง ประกอบจากไฟล์เดิม คง pivot ล่างกลางของ GLB แปลง anchor จาก local หลังอัปเดต transform ตรวจการบังและเงา ภาพแบนใช้เป็นเรฟหรือ decal บน solid ตามสิทธิ์เท่านั้น ตรวจ `map` ตาม kitId + part + assetId ตรวจ UV และ alpha กับสัญญา P3-E
+6. ถ้าใช้ได้บางส่วน ระบุ ADAPT พร้อมชิ้นตั้งต้นและงานที่ยังขาด ถ้าขาดจริงตรวจ `gap` และ `adaptFrom` ก่อนเสนอ MISSING ห้ามสร้างอัตโนมัติ หากข้ามสาขาให้ตรวจว่าพาธและ blob ในปลายทางตรงกับฐานก่อนใช้
+
+ส่งต่อหนึ่งแถวต่อชิ้น **ช็อต | ID | พาธ | วิธีเรียก | พิกัดและหน่วย | สิทธิ์ | สถานะ | วิธีตรวจที่ยังค้าง** ถ้าข้อมูลเป็น null ให้ระบุว่าต้องวัด ห้ามเดาค่าจากภาพหรือถือว่า Mockup ผ่าน runtime
