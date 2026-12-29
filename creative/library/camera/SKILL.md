@@ -14,7 +14,7 @@ description: Select, configure, and audit reusable 9:16 2.5D/OneScene camera pre
 | เจตนาในช็อต / รหัสกำกับ | พรีเซ็ตแนะนำ | สถานะ | Engine / วิธีเรียกใช้ |
 | :--- | :--- | :---: | :--- |
 | เปิดฉากกว้างเห็นพื้นที่ / ทางตัน (`DIR-HK-01`) | `CAM-MV-02` (`craneDrop`), `CAM-FR-01` | `READY` | `OneSceneCamera.craneDrop` / keyframes |
-| แฟลชหน้าจอมือถือ / ตาแมว (`DIR-HK-02`) | `CAM-PV-04` (Feed/Peephole Insert) | `ADAPT` | `Locked Insert` + UI/Fisheye overlay |
+| แฟลชหน้าจอมือถือ / ตาแมว (`DIR-HK-02`) | `CAM-PV-04` (Feed/Peephole Insert) | `READY` | `WITCameraAdapters.phonePeepholePOV` |
 | ดันเข้าหาตา / ความสงสัย (`DIR-HK-03`, `DIR-SP-02`) | `CAM-MV-01` (Slow Push-In), `CAM-FR-02` | `READY` | Keyframe `smoothstep` eye/fov push |
 | แอบมองผ่านช่องไหล่/เสา (`DIR-MD-01`) | `CAM-PV-01` (`peekThroughGap`) | `READY` | `OneSceneCamera.peekThroughGap` |
 | เดินลงบันได / โดนชนเสียหลัก (`DIR-CH-03`) | `CAM-PV-03` (`handheldPOV`) | `READY` | `OneSceneCamera.handheldPOV` + roll key |
@@ -23,9 +23,11 @@ description: Select, configure, and audit reusable 9:16 2.5D/OneScene camera pre
 | มาโครพร็อพ / เฉลยหลักฐาน (`DIR-RV-01`) | `CAM-FR-03` (Macro Prop Push-Hold) | `READY` | Keyframe push → steady `>=18f` |
 | จำได้แล้ว / พื้นยวบ (`DIR-RV-02`) | `CAM-OP-01` (`dollyZoomVertigo`) + `CAM-OP-02` | `READY` | `OneSceneCamera.dollyZoomVertigo` + `depthOfFieldAt` |
 | ตัดดำก่อนเห็นตา (`DIR-EN-02`) | `CAM-FR-04` (Blocked-Eyes Pole-Cut CU) | `READY` | Locked CU continuations + 3D pole depth |
-| ปะทะ / กระจกร้าว / ช็อก (`DIR-JS-03`) | `CAM-AC-02` (`impactStateAt` + `applyImpactShake`) | `READY` | `OneSceneCamera.impactStateAt` / `applyImpactShake` |
+| ปะทะ / กระจกร้าว / ช็อก (`DIR-JS-03`) | `CAM-AC-02` (`impactStateAt`) / `CAM-AC-05` (`cameraFall`) | `READY` | `OneSceneCamera.applyImpactShake` / `WITCameraAdapters.cameraFall` |
+| สวิงกล้องเร็วข้ามคัต (`DIR-RV-03`) | `CAM-AC-03` (`whipCut`) | `READY` | `WITCameraAdapters.whipCut` + `applyWhipBlur` |
+| ผังมุมบนฝ่าฝูงชน (`DIR-CH-02`) | `CAM-AC-04` (`topDownCutaway`) | `READY` | `WITCameraAdapters.topDownCutaway` (`hideRoof=true`) |
 | ติดตามวัตถุร่วง (ใบไม้/กระดาษ/แก้ว) | `CAM-AC-01` (`objectLockTrack`) | `READY` | `OneSceneCamera.objectLockTrack` |
-| ตรวจการเดินลงบันได/เท้าติดพื้น (`QA`) | `CAM-QA-01` (Static Side Walk-Audit) | `READY` | `overrideCam` static side + `hideNearRail` |
+| ตรวจการเดิน / ตรวจ 8 มุม P9 (`QA`) | `CAM-QA-01` / `CAM-QA-04` (`orbit8ViewQA`) | `READY` | `overrideCam` static side / `WITCameraAdapters.orbit8ViewQA` |
 
 ---
 

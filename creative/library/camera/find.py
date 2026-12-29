@@ -12,9 +12,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
 CAMERAS_JSON = HERE / 'cameras.json'
 RECIPES_JSON = HERE / 'recipes.json'
 
@@ -32,11 +34,23 @@ def load_data():
     return cams, rcps
 
 
-def verify() -> int:
+def load_direction_ids(dir_ref: str = 'fa1de89') -> set[str]:
+    raw = subprocess.check_output(
+        ['git', 'show', f'{dir_ref}:creative/library/direction/catalog.json'],
+        cwd=str(REPO),
+        text=True,
+    )
+    cat = json.loads(raw)
+    return {p['id'] for c in cat['categories'] for p in c['patterns']}
+
+
+def verify(dir_ref: str = 'fa1de89') -> int:
     cams, rcps = load_data()
+    dir_ids = load_direction_ids(dir_ref)
     presets = cams['presets']
     ids = set()
     counts = {'READY': 0, 'ADAPT': 0, 'MISSING': 0}
+    checked_links = 0
     for p in presets:
         missing = REQ_PRESET_KEYS - set(p.keys())
         assert not missing, f"{p.get('id')} missing keys: {missing}"
@@ -45,6 +59,9 @@ def verify() -> int:
         assert len(p['fovDeg']) == 2 and p['fovDeg'][0] <= p['fovDeg'][1], f"{p['id']} invalid fovDeg"
         assert len(p['distanceM']) == 2 and p['distanceM'][0] <= p['distanceM'][1], f"{p['id']} invalid distanceM"
         assert p['guardrails'], f"{p['id']} must have guardrails"
+        for dl in p['directionLinks']:
+            assert dl in dir_ids, f"{p['id']} references unknown DIR id {dl} (checked vs {dir_ref})"
+            checked_links += 1
         ids.add(p['id'])
         counts[p['status']] += 1
 
@@ -55,6 +72,9 @@ def verify() -> int:
         assert r['status'] in VALID_STATUS, f"{r['id']} invalid status"
         for st in r['sequence']:
             assert st['preset'] in ids, f"{r['id']} references unknown preset {st['preset']}"
+        for dl in r['directionLinks']:
+            assert dl in dir_ids, f"{r['id']} references unknown DIR id {dl} (checked vs {dir_ref})"
+            checked_links += 1
         r_ids.add(r['id'])
         r_counts[r['status']] += 1
 
@@ -62,7 +82,8 @@ def verify() -> int:
     print(
         f"CAMERA_LIB_VERIFY_OK: {len(presets)} presets "
         f"(READY={counts['READY']}, ADAPT={counts['ADAPT']}, MISSING={counts['MISSING']}) | "
-        f"{len(r_ids)} recipes (READY={r_counts['READY']}, ADAPT={r_counts['ADAPT']}, MISSING={r_counts['MISSING']})"
+        f"{len(r_ids)} recipes (READY={r_counts['READY']}, ADAPT={r_counts['ADAPT']}, MISSING={r_counts['MISSING']}) | "
+        f"DIR_LINKS_OK={checked_links} (verified vs {dir_ref}, {len(dir_ids)} DIR patterns)"
     )
     return 0
 
@@ -70,6 +91,7 @@ def verify() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--verify', action='store_true')
+    ap.add_argument('--dir-ref', default='fa1de89')
     ap.add_argument('--category', default='')
     ap.add_argument('--status', default='')
     ap.add_argument('--direction', default='')
@@ -77,7 +99,7 @@ def main() -> int:
     args = ap.parse_args()
 
     if args.verify:
-        return verify()
+        return verify(args.dir_ref)
 
     cams, rcps = load_data()
     q = args.query.lower()

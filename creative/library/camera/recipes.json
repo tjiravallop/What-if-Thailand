@@ -103,13 +103,13 @@
       "directionLinks": ["DIR-CH-02", "DIR-CT-01"],
       "durationSec": 6.0,
       "frames24": 144,
-      "status": "ADAPT",
+      "status": "READY",
       "sequence": [
         {"step": 1, "preset": "CAM-MV-03", "frames": 60, "note": "ภาพข้างแยกผู้หนีกับภัยคนละระยะ"},
-        {"step": 2, "preset": "CAM-AC-04", "frames": 48, "note": "มุมสูง 65-75° ชี้ช่องทางออกเมื่อฝูงชนบัง (คงด้านซ้าย-ขวาเดิม)"},
+        {"step": 2, "preset": "CAM-AC-04", "frames": 48, "note": "มุมสูง 68° ชี้ช่องทางออกเมื่อฝูงชนบัง (hideRoof=true คงด้านซ้าย-ขวาเดิม)"},
         {"step": 3, "preset": "CAM-PV-03", "frames": 36, "note": "กลับระดับสายตาพุ่งเข้าสู่คอขวด"}
       ],
-      "qaChecks": ["ADAPT: ตรวจซ่อนหลังคา 3D และไม่ให้ Standee แบนหาย", "ด้านทางออกตรงกันทั้งสองมุม"]
+      "qaChecks": ["ตรวจสอบ hideRoof=true และไม่ให้ Standee แบนหาย", "ด้านทางออกตรงกันทั้งสองมุม"]
     }
   ]
 }
