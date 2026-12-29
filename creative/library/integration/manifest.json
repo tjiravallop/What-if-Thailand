@@ -1,0 +1,568 @@
+{
+  "pilotId": "WIT-LIBRARY-INTEGRATION-PILOT-01",
+  "branch": "wit/library/integration-pilot",
+  "baseSha": "34454611e939697471028319316fea24394e624b",
+  "internalOnly": true,
+  "commercialLicenseApproved": false,
+  "libraries": {
+    "direction": {
+      "branch": "wit/library/direction",
+      "sha": "fa1de89acbe4a2a8ad15c27e619c36adab7149ab",
+      "shortSha": "fa1de89"
+    },
+    "assets": {
+      "branch": "wit/library/assets",
+      "sha": "66df1a7da81434f1306d2f1f9582a10977f53cbf",
+      "shortSha": "66df1a7"
+    },
+    "motion": {
+      "branch": "wit/library/motion",
+      "sha": "d376b10dccf45b0edc671861ebf78a5d89a2bf54",
+      "shortSha": "d376b10"
+    },
+    "camera": {
+      "branch": "wit/library/camera",
+      "sha": "5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892",
+      "shortSha": "5390d9b"
+    },
+    "audio": {
+      "branch": "wit/library/audio",
+      "sha": "81afe9119dceb3136aed9338c3557875d2d643fd",
+      "shortSha": "81afe91"
+    }
+  },
+  "selectedIds": {
+    "direction": [
+      "DIR-CH-01",
+      "DIR-RX-03",
+      "DIR-ST-02",
+      "DIR-CT-01"
+    ],
+    "assets": {
+      "actorId": "actor:W05/T05",
+      "role": "G03",
+      "pair": "W05/T05",
+      "status": "READY",
+      "rights": "VERIFY_BEFORE_RELEASE",
+      "heightM": 1.68,
+      "castCollisionGuard": {
+        "pair": "W05/T05",
+        "role": "G03",
+        "episode": "EP001",
+        "verdict": "BLOCK",
+        "internalOnly": true,
+        "castCsvModified": false,
+        "findings": [
+          {
+            "ruleId": "CAST-01",
+            "severity": "P0_BLOCK",
+            "message": "Pair W05/T05 ถูกใช้/จองแล้วโดยบทบาท ['YUM'] (ตอน: ['EP001', 'EP002', 'EP003', 'EP009', 'EP025', 'EP026', 'EP027', 'EP028', 'EP029', 'EP030'])",
+            "episodeOverlap": [
+              "EP001"
+            ],
+            "note": "CONFLICT_PENDING_00: ล็อกให้ G03 (EP001 V4, c7f4723) แล้ว แต่ใน cast.csv เดิมยังผูก YUM (EP025-27, EP030) — ต้องให้ 00 ย้าย YUM"
+          }
+        ]
+      }
+    },
+    "motion": {
+      "ids": [
+        "f3.walk",
+        "f3.run",
+        "f3.brake",
+        "f3.turn",
+        "idleBreath"
+      ],
+      "blendMethod": "F3Rig.sequence F3 Blend + hem() skirt + planted-foot root lock (adapted from d376b10:transition.cjs/adapter.js)",
+      "timeline": [
+        {
+          "frames": [
+            0,
+            24
+          ],
+          "motion": "idleBreath",
+          "cam": "CAM-MV-03",
+          "dir": "DIR-CT-01"
+        },
+        {
+          "frames": [
+            24,
+            76
+          ],
+          "motion": "f3.walk",
+          "cycles": 2,
+          "blend": 6,
+          "cam": "CAM-MV-03",
+          "dir": "DIR-CH-01"
+        },
+        {
+          "frames": [
+            76,
+            110
+          ],
+          "motion": "f3.run",
+          "cycles": 2,
+          "blend": 8,
+          "cam": "CAM-AC-01",
+          "dir": "DIR-CH-01"
+        },
+        {
+          "frames": [
+            110,
+            142
+          ],
+          "motion": "f3.brake",
+          "cycles": 1,
+          "blend": 8,
+          "cam": "CAM-MV-01",
+          "dir": "DIR-RX-03"
+        },
+        {
+          "frames": [
+            142,
+            178
+          ],
+          "motion": "f3.turn",
+          "cycles": 1,
+          "blend": 8,
+          "cam": "CAM-MV-01",
+          "dir": "DIR-RX-03"
+        },
+        {
+          "frames": [
+            178,
+            216
+          ],
+          "motion": "idleBreath",
+          "cycles": 1,
+          "blend": 6,
+          "cam": "CAM-FR-02",
+          "dir": "DIR-ST-02"
+        }
+      ]
+    },
+    "camera": {
+      "stage": "WIT CAMERA BAY 01 (reused from 5390d9b:test_stage.js)",
+      "presets": [
+        "CAM-MV-03",
+        "CAM-AC-01",
+        "CAM-MV-01",
+        "CAM-FR-02"
+      ],
+      "engineApi": "3445461:.agents/skills/wit-stage-onescene/engine/camera_rig.js"
+    },
+    "audio": {
+      "selector": "81afe91:creative/library/audio/motion_audio_selector.py",
+      "surface": "landing_tile",
+      "holdWindows": {
+        "G03": [
+          [
+            0,
+            24
+          ],
+          [
+            131,
+            142
+          ],
+          [
+            178,
+            216
+          ]
+        ]
+      },
+      "soundIdsUsed": [
+        "FL_CLOTH_MOVEMENT_RUSTLE",
+        "FT_HEEL_PLANT_BRAKE",
+        "FT_LANDING_TILE_RUBBER",
+        "SYS_MIX_LOUDNORM_14"
+      ],
+      "old32EventsReused": false,
+      "syntheticGuardProbePass": true
+    }
+  },
+  "deliverable": {
+    "mp4": "output/pilot01_5lib_integration_540x960_24fps.mp4",
+    "mp4Sha256": "5220233fa78001dd41fa38d975f88bfab7bf60c15d9d45cfe69b0ae5603aad3b",
+    "width": 540,
+    "height": 960,
+    "fps": 24,
+    "frames": 216,
+    "durationSec": 9.0,
+    "masterWav": {
+      "file": "pilot01_master.wav",
+      "duration_sec": 9.0,
+      "size_bytes": 1728078
+    },
+    "stems": [
+      {
+        "file": "stem_01_footsteps.wav",
+        "duration_sec": 9.0,
+        "size_bytes": 1728078
+      },
+      {
+        "file": "stem_02_brake_impact.wav",
+        "duration_sec": 9.0,
+        "size_bytes": 1728078
+      },
+      {
+        "file": "stem_03_cloth_follow.wav",
+        "duration_sec": 9.0,
+        "size_bytes": 1728078
+      }
+    ],
+    "contactSheet": "output/pilot01_contact_sheet.jpg",
+    "driveFolderUrl": "https://drive.google.com/drive/folders/1Lsijrk5EWvSg7KNvpKjgFInno9wjliXK",
+    "driveMp4Url": "https://drive.google.com/file/d/10OfGQGpqYtfAgnKV0EGsEokZjcX5oRwo/view",
+    "driveContactSheetUrl": "https://drive.google.com/file/d/19FuIEacGl8VJMUWG6tlDFh1y0OLz_TrG/view"
+  },
+  "qa": {
+    "seekDeterminismHashes": {
+      "F050": "15d6656e6ec1",
+      "F155": "0b29152fb55d"
+    },
+    "travelSpanM": 6.768,
+    "laneZ_m": 1.35,
+    "xRangeM": [
+      -3.384,
+      3.384
+    ],
+    "maxHipStepDxM": 0.1418,
+    "maxPlantedSlipMm": 0,
+    "maxRawSlipBeforeLockMm": 22.9409,
+    "clippedFrames": [],
+    "minObstacleClearanceM": 0.86,
+    "actorOutOfFrame": [],
+    "eventsExtracted": 10,
+    "audioAccepted": 10,
+    "audioRejected": 0,
+    "audioSoundCounts": {
+      "FT_LANDING_TILE_RUBBER": 9,
+      "FT_HEEL_PLANT_BRAKE": 1
+    },
+    "audioMaxSyncDriftMs": 0.17,
+    "audioMaxSyncDriftFrames": 0.004,
+    "audioWithin1Frame": true,
+    "audioHoldWindowViolations": [],
+    "uncoveredMotionNotes": [
+      {
+        "frame": 162,
+        "motion": "f3.turn",
+        "note": "180° pivot toe rotation has no dedicated turn_pivot event in d376b10:contacts.cjs; Audio Selector supports scuff (FT_SHOE_SCUFF_WET_TILE) but left un-synthesized here per zero-guessing rule."
+      }
+    ]
+  },
+  "events": [
+    {
+      "frame": 27,
+      "time_sec": 1.125,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.walk",
+      "part": "L.toe",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 1.093,
+        "pace_tier": "walk",
+        "weight": 0.488,
+        "attack_scale": 1.0,
+        "pan": -0.08
+      }
+    },
+    {
+      "frame": 44,
+      "time_sec": 1.833,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.walk",
+      "part": "L.heel",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 1.11,
+        "pace_tier": "walk",
+        "weight": 0.489,
+        "attack_scale": 1.0,
+        "pan": -0.08
+      }
+    },
+    {
+      "frame": 54,
+      "time_sec": 2.25,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.walk",
+      "part": "R.heel",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 1.088,
+        "pace_tier": "walk",
+        "weight": 0.487,
+        "attack_scale": 1.0,
+        "pan": -0.08
+      }
+    },
+    {
+      "frame": 65,
+      "time_sec": 2.708,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.walk",
+      "part": "L.heel",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 1.096,
+        "pace_tier": "walk",
+        "weight": 0.488,
+        "attack_scale": 1.0,
+        "pan": -0.08
+      }
+    },
+    {
+      "frame": 76,
+      "time_sec": 3.167,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.run",
+      "part": "R.heel",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 1.057,
+        "pace_tier": "walk",
+        "weight": 0.485,
+        "attack_scale": 1.0,
+        "pan": -0.08
+      }
+    },
+    {
+      "frame": 87,
+      "time_sec": 3.625,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.run",
+      "part": "L.toe",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 2.914,
+        "pace_tier": "sprint",
+        "weight": 0.643,
+        "attack_scale": 0.871,
+        "pan": 0.03
+      }
+    },
+    {
+      "frame": 94,
+      "time_sec": 3.917,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.run",
+      "part": "R.toe",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 2.935,
+        "pace_tier": "sprint",
+        "weight": 0.644,
+        "attack_scale": 0.87,
+        "pan": 0.03
+      }
+    },
+    {
+      "frame": 101,
+      "time_sec": 4.208,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.run",
+      "part": "L.toe",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 2.825,
+        "pace_tier": "sprint",
+        "weight": 0.635,
+        "attack_scale": 0.878,
+        "pan": 0.03
+      }
+    },
+    {
+      "frame": 109,
+      "time_sec": 4.542,
+      "actor": "G03",
+      "type": "foot_contact",
+      "motion": "f3.run",
+      "part": "R.toe",
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "landing",
+        "speed_mps": 1.055,
+        "pace_tier": "walk",
+        "weight": 0.485,
+        "attack_scale": 1.0,
+        "pan": 0.019
+      }
+    },
+    {
+      "frame": 114,
+      "time_sec": 4.75,
+      "actor": "G03",
+      "type": "brake_stop",
+      "motion": "f3.brake",
+      "part": "R.heel",
+      "sound_id": "FT_HEEL_PLANT_BRAKE",
+      "bus": "FOLEY_SOLO",
+      "catalog_status": "ADAPT",
+      "source_type": "PROCEDURAL_DSP",
+      "commercial_license_approved": false,
+      "params": {
+        "surface": "landing_tile",
+        "material": "heel_plant",
+        "speed_mps": 0.508,
+        "weight": 0.84,
+        "pan": -0.002
+      }
+    }
+  ],
+  "clothFollowEvents": [
+    {
+      "frame": 115,
+      "time_sec": 4.792,
+      "sound_id": "FL_CLOTH_MOVEMENT_RUSTLE",
+      "params": {
+        "dur_s": 0.22,
+        "amp": 0.16,
+        "pan": -0.002
+      }
+    }
+  ],
+  "acousticSync": [
+    {
+      "frame": 27,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 1.125,
+      "onset_s": 1.1252,
+      "drift_ms": 0.17,
+      "drift_frames": 0.004
+    },
+    {
+      "frame": 44,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 1.833,
+      "onset_s": 1.833,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 54,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 2.25,
+      "onset_s": 2.25,
+      "drift_ms": 0.0,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 65,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 2.708,
+      "onset_s": 2.708,
+      "drift_ms": 0.02,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 76,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 3.167,
+      "onset_s": 3.167,
+      "drift_ms": 0.0,
+      "drift_frames": 0.0
+    },
+    {
+      "frame": 87,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 3.625,
+      "onset_s": 3.6251,
+      "drift_ms": 0.13,
+      "drift_frames": 0.003
+    },
+    {
+      "frame": 94,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 3.917,
+      "onset_s": 3.9171,
+      "drift_ms": 0.06,
+      "drift_frames": 0.002
+    },
+    {
+      "frame": 101,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 4.208,
+      "onset_s": 4.208,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 109,
+      "sound_id": "FT_LANDING_TILE_RUBBER",
+      "expected_s": 4.542,
+      "onset_s": 4.542,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    },
+    {
+      "frame": 114,
+      "sound_id": "FT_HEEL_PLANT_BRAKE",
+      "expected_s": 4.75,
+      "onset_s": 4.75,
+      "drift_ms": 0.04,
+      "drift_frames": 0.001
+    }
+  ]
+}
