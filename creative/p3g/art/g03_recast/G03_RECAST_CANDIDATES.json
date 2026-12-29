@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "task": "EP001_G03_CHARACTER_RECASTING",
+  "status": "HOLD_FOR_OWNER_SELECTION",
+  "direction_source": "wit/onescene/ep001-003-revision @ 2c8d5cf:episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md",
+  "base_branch": "wit/p3/g-art @ 1f84135",
+  "engine_base": "wit/p3/unified-integration @ 3445461",
+  "scope_guard": {
+    "scene_files_modified": false,
+    "pose_rig_modified": false,
+    "new_character_created": false,
+    "existing_catalog_searched_total_outfits": 50,
+    "existing_catalog_r02_outfits": 18
+  },
+  "target_prop": {
+    "prop_id": "prop_g03_card_yellow_tape",
+    "tape_hex": "#F2C92E",
+    "ref_path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.json",
+    "critical_shots_v4": ["S14 (F708-767, F742)", "S19-21 (F1032-1223)", "S45-49 (F2892-3239)"]
+  },
+  "outgoing_character": {
+    "character_id": "W16/T16",
+    "outfit_id": "W16",
+    "head_id": "T16",
+    "catalog_label": "เสื้อฟ้า",
+    "profile": "R02",
+    "sleeve": 0,
+    "style": "camera",
+    "shirt_hex": "#11918e",
+    "pants_hex": "#f4ddad",
+    "yellow_tape_contrast_ratio": 2.41,
+    "reason_for_recast": [
+      "มีกล้องถ่ายรูปห้อยกลางอกและสายสะพายกล้อง (style=camera) ทำให้ดูเหมือนนักท่องเที่ยวมากกว่าผู้โดยสาร BTS ประจำวัน",
+      "เสื้อแขนกุด (sleeve=0) และไม่มีกระดุมหน้า ขัดกับบท V4 S45 (จีบผ้ารั้งสายบัตรออกมา / คลิปพลาสติกกระทบกระดุม)"
+    ]
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "tag": "แนะนำอันดับ 1 · ตรงบท V4 ที่สุด",
+      "character_id": "W05/T05",
+      "outfit_id": "W05",
+      "head_id": "T05",
+      "alternate_female_heads": ["T01"],
+      "catalog_label": "กระโปรงขาว (เสื้อเชิ้ตฟ้า)",
+      "profile": "R02",
+      "sleeve": 1,
+      "style": "skirt",
+      "shirt_hex": "#46749d",
+      "pants_hex": "#f8e0b1",
+      "yellow_tape_contrast_ratio": 3.10,
+      "criteria_evaluation": {
+        "no_neck_camera": "PASS",
+        "natural_bts_commuter_attire": "PASS",
+        "supports_lanyard_and_yellow_tape": "PASS",
+        "no_distracting_chest_accessories": "PASS",
+        "supports_arm_grip_and_turn_s20_s45_s48": "PASS",
+        "rig_and_motion_compatible": "PASS",
+        "preserves_g03_role_and_v4_script": "PASS"
+      },
+      "rig_verification": {
+        "valid_wardrobe_pair": true,
+        "in_p5_pairs_csv": true,
+        "profile_matches_r02": true,
+        "actions_verified_count": 78,
+        "head_angles_r3": [0, 45, 90, 135, 180, 225, 270, 315],
+        "front_expressions_r4": 9,
+        "has_premade_z_head": false,
+        "ep003_zombie_note": "ตระกูล W ไม่มีหัว Z สำเร็จรูป (เหมือน W16 เดิม ใช้ R08 sampleZombie + หัว/แผลเฉพาะตอนใน EP003)"
+      },
+      "visual_details": {
+        "front_buttons": true,
+        "chest_strap_or_bag": false,
+        "camera_prop": false,
+        "sleeves": "แขนสั้นผ้าสีฟ้า (sleeve=1)",
+        "lower_garment": "กระโปรงพลีทสีครีมคลุมเข่า + เข็มขัดดำ + รองเท้าคัทชูดำ",
+        "hair_detail": "ผมสีน้ำตาลเข้มเกล้ามวยเรียบร้อย (มีกิ๊บดอกไม้ชมพูเล็กด้านซ้ายของมวย)"
+      },
+      "script_v4_impact": "ไม่ต้องแก้บท V4 เลย — คงคำเรียก 'เสื้อฟ้า' ทุกช็อต (S19-21, S42-44, S47) รวมถึง EP002/EP003 และมีกระดุมหน้าจริงตรง S45 (F2940)",
+      "season_cast_collision": {
+        "ep001_ep003": "ไม่มีใน EP001 V4 / EP002 / EP003 (เคยใส่ชื่อ YUM ในเอกสารเก่า EP001 v1.4/missing_register เท่านั้น)",
+        "ep004_ep030": "ชน YUM (ยูมิ) ใน episodes/S01-story/r02/cast.csv (EP025, EP026, EP027, EP030 — โดยเฉพาะ EP027 มีทั้ง YUM และ G03)",
+        "mitigation": "หากเลือก W05/T05 เป็น G03 ให้ย้าย/รีแคสต์ตัวละคร YUM ใน EP025-030 (ซึ่งยังไม่ผลิต) ไปใช้ชุดอื่น เช่น W18/T18 หรือ W07/T07"
+      },
+      "pros": [
+        "หน้าอกและแผ่นหลังโล่งสะอาด 100% ไม่มีกล้อง ไม่มีสายสะพายกระเป๋าพาดอก เห็นสายบัตรเทปเหลืองชัดทุกมุม",
+        "เสื้อเชิ้ตฟ้า (#46749d) คงคำว่า 'เสื้อฟ้า' ในบท V4 และต่อเนื่อง EP002-003 ได้ทันทีโดยไม่ต้องแก้บทพากย์/ซับ",
+        "ตัดสีกับเทปเหลือง #F2C92E ได้ดี (CR 3.10:1 ชัดกว่า W16 เดิมที่ 2.41:1)",
+        "มีแขนสั้น (sleeve=1) และกระดุมหน้า 3 เม็ดจริง รองรับ S20 แตะต้นแขนและ S45 จีบผ้ารั้งสาย+คลิปกระทบกระดุมตรงบทเป๊ะ",
+        "ลุคพนักงานออฟฟิศ/ผู้โดยสาร BTS กรุงเทพฯ ธรรมชาติ สุภาพ ไม่ดูเหมือนนักท่องเที่ยว"
+      ],
+      "limitations": [
+        "ต้องย้ายรหัสตัวละคร YUM (ยูมิ) ในทะเบียน S01 (EP025-030) ไปใช้ชุดอื่นแทนเพื่อไม่ให้ชนใน EP027",
+        "มีกิ๊บดอกไม้ชมพูเล็กด้านซ้ายของมวยผม ต้องคงกฎไม่กลับซ้ายขวาใน S47 (ล็อกอยู่แล้ว)",
+        "ตระกูล W ไม่มีหัวซอมบี้ Z สำเร็จรูป (เงื่อนไขเดียวกับ W16 เดิม)"
+      ]
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "tag": "ตัวเลือก 2 · สาวออฟฟิศ BTS ตรงตัว + มีหัว Z01",
+      "character_id": "01/01B",
+      "outfit_id": "01",
+      "head_id": "01B",
+      "alternate_female_heads": ["C04", "C05"],
+      "catalog_label": "สาวออฟฟิศ",
+      "profile": "R02",
+      "sleeve": 1,
+      "style": "native",
+      "shirt_hex": "#f8d39b",
+      "pants_hex": "#174747",
+      "yellow_tape_contrast_ratio": 1.12,
+      "criteria_evaluation": {
+        "no_neck_camera": "PASS",
+        "natural_bts_commuter_attire": "PASS",
+        "supports_lanyard_and_yellow_tape": "WARN",
+        "no_distracting_chest_accessories": "WARN",
+        "supports_arm_grip_and_turn_s20_s45_s48": "PASS",
+        "rig_and_motion_compatible": "PASS",
+        "preserves_g03_role_and_v4_script": "WARN"
+      },
+      "rig_verification": {
+        "valid_wardrobe_pair": true,
+        "in_p5_pairs_csv": true,
+        "profile_matches_r02": true,
+        "actions_verified_count": 78,
+        "head_angles_r3": [0, 45, 90, 135, 180, 225, 270, 315],
+        "front_expressions_r4": 9,
+        "has_premade_z_head": true,
+        "ep003_zombie_note": "มี 01/Z01 สำเร็จรูปครบในตระกูล 01-30"
+      },
+      "visual_details": {
+        "front_buttons": true,
+        "chest_strap_or_bag": true,
+        "camera_prop": false,
+        "baked_in_lanyard": true,
+        "sleeves": "เชิ้ตแขนพับสีครีม (sleeve=1)",
+        "lower_garment": "กางเกงสแล็คสีเขียวเข้ม + รองเท้าคัทชูดำ",
+        "hair_detail": "ผมดำเกล้ามวยสูงเรียบร้อย ไม่มีเครื่องประดับรบกวน (01B)"
+      },
+      "script_v4_impact": "ต้องเปลี่ยนคำเรียก 'เสื้อฟ้า' ในบท V4 (S19-21, S42-44, S47) เป็น 'เสื้อครีม/สาวออฟฟิศ' และปรับความต่างชุดใน EP003",
+      "season_cast_collision": {
+        "ep001_ep003": "หัว 01B ว่าง 100% แต่ชุด '01' (เสื้อครีม) ซ้ำกับ WORK 01/C01 ที่ยืนในเฟรมเดียวกันกับ G03 ใน EP003 (Q14: เสื้อฟ้าและเสื้อครีมหันหาจุดสั่น) และซ้ำชุด 01/01A ฟ้าใสใน EP002 SH08",
+        "ep004_ep030": "หัว 01B ไม่ชนใครใน EP004-030 (EP030 ใช้ 01/C01)",
+        "mitigation": "หากเลือก 01/01B ต้องให้ 00/เจมส์ อนุมัติเปลี่ยนชุด WORK ใน EP003 เป็นชุดอื่น และแก้คำเรียกสีเสื้อในบท V4"
+      },
+      "pros": [
+        "เป็นชุด 'สาวออฟฟิศ' native หลักของโปรเจกต์ ลุคผู้โดยสาร BTS ย่านอโศก-พร้อมพงษ์สมจริงที่สุด",
+        "ไม่มีกล้องคล้องคอ มีแขนเสื้อพับและกระดุมหน้า 4 เม็ดจริง รองรับ S20/S45/S48-49 เต็มรูปแบบ",
+        "หัว 01B ว่าง 100% ใน S01 และมีร่างซอมบี้ 01/Z01 สำเร็จรูปในระบบ Rig"
+      ],
+      "limitations": [
+        "สไปรต์ native 01 มีสายสะพายกระเป๋าสีน้ำตาลพาดเฉียง + สายบัตรสีแดง/บัตรขาววาดติดอกอยู่แล้ว (baked-in) ต้องจัดตำแหน่ง prop_g03_card_yellow_tape ทับบัตรเดิมใน S45-46 เพื่อไม่ให้เห็นบัตรซ้อน 2 ใบ",
+        "เสื้อสีครีมอ่อน (#f8d39b) ตัดสีเทปเหลือง #F2C92E ต่ำมาก (CR 1.12:1) อ่านเบาะแสยากในมุมกว้าง S14",
+        "ชนชุดเสื้อครีมกับ WORK 01/C01 ที่เข้าฉากเดียวกันใน EP003 และต้องแก้คำเรียก 'เสื้อฟ้า' ในบท V4"
+      ]
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "tag": "ตัวเลือก 3 · ว่าง 100% ทั้งซีซัน + คงหน้าเดิม T16",
+      "character_id": "W18/T16",
+      "outfit_id": "W18",
+      "head_id": "T16",
+      "alternate_female_heads": ["T18"],
+      "catalog_label": "เชิ้ตแดง (จับคู่หัวเดิม T16 ของ G03)",
+      "profile": "R02",
+      "sleeve": 1,
+      "style": "pleat",
+      "shirt_hex": "#c8301b",
+      "pants_hex": "#282844",
+      "yellow_tape_contrast_ratio": 3.38,
+      "criteria_evaluation": {
+        "no_neck_camera": "PASS",
+        "natural_bts_commuter_attire": "PASS",
+        "supports_lanyard_and_yellow_tape": "WARN",
+        "no_distracting_chest_accessories": "WARN",
+        "supports_arm_grip_and_turn_s20_s45_s48": "PASS",
+        "rig_and_motion_compatible": "PASS",
+        "preserves_g03_role_and_v4_script": "WARN"
+      },
+      "rig_verification": {
+        "valid_wardrobe_pair": true,
+        "in_p5_pairs_csv": true,
+        "profile_matches_r02": true,
+        "actions_verified_count": 78,
+        "head_angles_r3": [0, 45, 90, 135, 180, 225, 270, 315],
+        "front_expressions_r4": 9,
+        "has_premade_z_head": false,
+        "ep003_zombie_note": "ตระกูล W ไม่มีหัว Z สำเร็จรูป (เหมือน W16 เดิม)"
+      },
+      "visual_details": {
+        "front_buttons": false,
+        "chest_strap_or_bag": true,
+        "camera_prop": false,
+        "sleeves": "เชิ้ตแขนสั้นสีแดงเข้ม (sleeve=1)",
+        "lower_garment": "กระโปรงพลีทกรมท่า + เข็มขัดดำ + รองเท้าคัทชูดำ",
+        "hair_detail": "คงหัว T16 เดิมของ G03 (ผมเปียเกล้ามวยเรียบร้อย ไม่มีดอกไม้ทัดหู; หากต้องการเปลี่ยนหน้าด้วยสามารถใช้ T18 ได้แต่ T18 มีดอกไม้ชมพูทัดหู)"
+      },
+      "script_v4_impact": "ต้องเปลี่ยนคำเรียก 'เสื้อฟ้า' ในบท V4 (S19-21, S42-44, S47) และ EP002-003 เป็น 'เสื้อแดง' (พร้อมคุมโทนให้แยกชัดจาก G01 เสื้อส้ม #f2a214)",
+      "season_cast_collision": {
+        "ep001_ep003": "ชุด W18 ว่าง 100% ไม่ชนใครเลย และหัว T16 คือหัวเดิมของ G03 อยู่แล้ว",
+        "ep004_ep030": "ชุด W18 ว่าง 100% ทั้ง 30 ตอน (EP001-EP030)",
+        "mitigation": "ไม่ต้องย้าย cast ตัวละครอื่นในซีซันเลย เปลี่ยนเฉพาะคำเรียกสีเสื้อในบทจาก 'เสื้อฟ้า' เป็น 'เสื้อแดง'"
+      },
+      "pros": [
+        "ชุด W18 ว่าง 100% ทั้ง 30 ตอนใน S01 ไม่ชนตัวละครอื่นเลย และคงใบหน้าเดิม T16 ของ G03 ได้ต่อเนื่อง",
+        "ไม่มีกล้องคล้องคอ เป็นเชิ้ตแขนสั้นสีแดงเข้ม + กระโปรงพลีทกรมท่า ลุคหญิงทำงาน BTS สุภาพชัดเจน",
+        "ตัดสีกับเทปเหลือง #F2C92E สูงมาก (CR 3.38:1 สูงสุดใน 3 ตัวเลือกที่เสนอ) เห็นเบาะแสชัดในทุกช็อต",
+        "มีแขนสั้นจริง (sleeve=1) รองรับ S20 แตะต้นแขนและ S45 จีบผ้ารั้งแขนได้เป็นธรรมชาติ"
+      ],
+      "limitations": [
+        "ชุด W18 (style=pleat) มีสายสะพายกระเป๋าสีน้ำตาลพาดเฉียงและกระเป๋าข้างเอว ต้องจัดสายบัตรเทปเหลืองวางเหนือสายกระเป๋าให้ไม่ทับซ้อน",
+        "ไม่มีเม็ดกระดุมหน้าวาดบนอกใน R7 ต้องใช้ตัวล็อกสาย/แนวสาบปกเสื้อแทนจุดคลิก F2940 (คล้ายข้อตกลงของ W16)",
+        "ต้องขอเจมส์/00 อนุมัติเปลี่ยนคำเรียก 'เสื้อฟ้า' เป็น 'เสื้อแดง' ในบท V4 และระวังไม่ให้โทนร้อนใกล้ G01 เสื้อส้ม (#f2a214)"
+      ]
+    }
+  ],
+  "excluded_r02_r03_summary": [
+    {"id": "27/27B, 27/C05", "label": "คุณแม่ (เชิ้ตเขียวลายดอก)", "reason": "ชุดลายดอกไม้+กางเกงแดงดูเป็นชุดอยู่บ้าน/คุณแม่มากกว่าคนทำงาน BTS, ลายดอกสีครีม-ทองอาจกวนเทปเหลืองในมุมกว้าง, และชนชุด HOME 27/27A ใน EP003"},
+    {"id": "W11/T11", "label": "เสื้อครีมแขนกุด+กางเกงแดง", "reason": "แขนกุด (sleeve=0) + แว่นกันแดดคาดหัว + สายสะพายเฉียง ดูเป็นนักท่องเที่ยว/วันหยุด, สีครีมตัดเทปเหลืองต่ำ (CR 1.19:1)"},
+    {"id": "W07/T07", "label": "เอี๊ยมยีนส์ขาสั้น", "reason": "สวมหมวกแก๊ปเปิดหัว (sun visor) และเอี๊ยมยีนส์ขาสั้น ดูลำลอง/ท่องเที่ยว ไม่ใช่ผู้โดยสารวัยทำงาน"},
+    {"id": "14/14A", "label": "นักศึกษาหญิง", "reason": "เป็นชุดนักศึกษาไม่ใช่หญิงวัยทำงาน, มีกระเป๋าสีเหลืองชนสีเบาะแสเทปเหลือง, และชุด 14 ถูกใช้แล้ว (MATE/NEW)"},
+    {"id": "W01, W10, W14, 29", "label": "ชุดโทนเหลือง (เดรส/กันลม/เสื้อกันฝน)", "reason": "สีเสื้อโทนเหลืองกลืนกับเทปเหลือง #F2C92E (W01 ยังมีกล้องคล้องคอด้วย)"},
+    {"id": "W20", "label": "เสื้อคลุมลายรีสอร์ต", "reason": "ชุดรีสอร์ต/ท่องเที่ยว + ผ้าโพกศีรษะลายดอก ไม่ตรงบริบทวัยทำงาน BTS"},
+    {"id": "06, 08, 12, 17, 19, 25, 10", "label": "ชุดอาชีพ/นักเรียน/ผู้สูงวัย", "reason": "เครื่องแบบเฉพาะทาง (แพทย์/แม่ค้า/นักเรียน/ทหาร/พยาบาล/ช่างซ่อม/คุณยาย R05) ไม่ใช่ผู้โดยสารทั่วไป"}
+  ]
+}
