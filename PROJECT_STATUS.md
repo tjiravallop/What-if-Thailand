@@ -4,6 +4,10 @@
 
 ---
 
+## ข้อเสนอมินิซีรีส์หกตอน · รอเจ้าของรีวิว
+
+[บท EP004–006 V1 และรอยต่อหกตอน](episodes/S01-story/ONESCENE_FINALE_EP004-006.md) บน `wit/onescene/ep004-006-finale-proposal` ต่อจากชุดเสนอ V5/V4/V3 ที่ `fda8474` รวมบทใหม่ 140 ช็อต 6:57 นาที จบปลายเปิดที่รถ A ยังไม่ล็อกผลิต ไม่แทนแผนยาว R02 ไม่มีการสร้างเสียง ภาพ หรือเพิ่ม Asset จริง
+
 ## ข้อเสนอ OneScene แยกสาขา · รอเจ้าของรีวิว
 
 [EP001 V5](episodes/EP001/onescene_v1/EP001_DIRECTION_V5_PROPOSAL.md) · [EP002 V4](episodes/EP002/onescene_v1/EP002_STORY_V4_PROPOSAL.md) · [EP003 V3](episodes/EP003/onescene_v1/EP003_STORY_V3_PROPOSAL.md)
