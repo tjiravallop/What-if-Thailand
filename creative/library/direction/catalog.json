@@ -1,0 +1,388 @@
+{
+  "library": "wit-cinematic-direction-library",
+  "version": "1.0.0",
+  "brand": "What If Thailand",
+  "format": {
+    "aspectRatio": "9:16",
+    "fps": 24,
+    "frameRangeConvention": "[start, end)",
+    "subtitleSafeZoneYPercent": [65, 74],
+    "narratorVoices": ["B", "C", "D", "F"]
+  },
+  "categories": [
+    {
+      "id": "01_hook",
+      "name": "Hook เปิดเรื่อง",
+      "file": "patterns/01_hook.md",
+      "patterns": [
+        {
+          "id": "DIR-HK-01",
+          "name": "Visual Shock → Crane Open",
+          "thaiName": "ใกล้จุดคุกคามแล้วเปิดกว้างเห็นทางตัน",
+          "durationSec": [2.5, 3.5],
+          "frames24": [60, 84],
+          "emotions": ["shock", "curiosity", "urgency"],
+          "situations": ["opening_0_3s", "confined_danger", "crowd_chaos"]
+        },
+        {
+          "id": "DIR-HK-02",
+          "name": "Feed / Prop Flash Shock",
+          "thaiName": "แฟลชหลักฐานในฟีด",
+          "durationSec": [1.5, 2.5],
+          "frames24": [36, 60],
+          "emotions": ["alarm", "intrigue"],
+          "situations": ["viral_clip_insert", "inciting_incident", "time_anchor"]
+        },
+        {
+          "id": "DIR-HK-03",
+          "name": "Hook Subversion & Viewer Choice",
+          "thaiName": "หักความเชื่อเดิมและโยนทางเลือกให้คนดู",
+          "durationSec": [3.5, 5.0],
+          "frames24": [84, 120],
+          "emotions": ["challenge", "suspense", "engagement"],
+          "situations": ["what_if_premise", "decision_hook", "subvert_safety"]
+        }
+      ]
+    },
+    {
+      "id": "02_suspense",
+      "name": "Suspense และการสะสมความกดดัน",
+      "file": "patterns/02_suspense.md",
+      "patterns": [
+        {
+          "id": "DIR-SP-01",
+          "name": "Narrow → Wide → Tight",
+          "thaiName": "บีบสเกล แคบ → กว้างทั้งระบบ → ประชิดตัว",
+          "durationSec": [15.0, 25.0],
+          "frames24": [360, 600],
+          "emotions": ["claustrophobia", "dread", "helplessness"],
+          "situations": ["mid_story_escalation", "systemic_crisis", "trapped"]
+        },
+        {
+          "id": "DIR-SP-02",
+          "name": "3-Step Escalation Ladder",
+          "thaiName": "ไต่แรงกดสามขั้น",
+          "durationSec": [9.0, 15.0],
+          "frames24": [216, 360],
+          "emotions": ["tension", "suspicion", "impending_danger"],
+          "situations": ["pre_reveal_buildup", "rule_of_three", "closer_inspection"]
+        },
+        {
+          "id": "DIR-SP-03",
+          "name": "Deadline / Counter Squeeze",
+          "thaiName": "นาฬิกานับถอยหลังและคอขวด",
+          "durationSec": [4.0, 8.0],
+          "frames24": [96, 192],
+          "emotions": ["urgency", "anxiety"],
+          "situations": ["closing_door", "countdown", "limited_resource"]
+        }
+      ]
+    },
+    {
+      "id": "03_misdirection",
+      "name": "การหลอกสายตาและซ่อนข้อมูล",
+      "file": "patterns/03_misdirection.md",
+      "patterns": [
+        {
+          "id": "DIR-MD-01",
+          "name": "Foreground Occlusion",
+          "thaiName": "ใช้ฉากหน้าบังข้อมูลอย่างมีเหตุผล",
+          "durationSec": [2.0, 5.0],
+          "frames24": [48, 120],
+          "emotions": ["unease", "voyeuristic_tension"],
+          "situations": ["hide_face_or_eyes", "peek_through_crowd", "partial_clue"]
+        },
+        {
+          "id": "DIR-MD-02",
+          "name": "Decoy Focus / False Relief",
+          "thaiName": "ให้คำตอบลวงที่ดูน่าเชื่อก่อนหักทิ้ง",
+          "durationSec": [6.0, 12.0],
+          "frames24": [144, 288],
+          "emotions": ["false_relief", "doubt", "surprise"],
+          "situations": ["red_herring", "pre_twist_setup", "false_safety"]
+        },
+        {
+          "id": "DIR-MD-03",
+          "name": "Back-Turned / Angle Mask",
+          "thaiName": "ซ่อนความลับด้วยทิศลำตัวและระยะห่าง",
+          "durationSec": [3.0, 8.0],
+          "frames24": [72, 192],
+          "emotions": ["mystery", "subtle_foreshadowing"],
+          "situations": ["hide_chest_prop", "anonymous_suspect", "boarding_crowd"]
+        }
+      ]
+    },
+    {
+      "id": "04_reveal_twist",
+      "name": "Reveal และ Plot Twist",
+      "file": "patterns/04_reveal_twist.md",
+      "patterns": [
+        {
+          "id": "DIR-RV-01",
+          "name": "Prop Re-contextualization",
+          "thaiName": "เปลี่ยนความหมายของพร็อพเดิมระยะมาโคร",
+          "durationSec": [2.5, 3.5],
+          "frames24": [60, 84],
+          "emotions": ["realization", "chills"],
+          "situations": ["macro_clue_reveal", "identity_proof", "twist_payoff"]
+        },
+        {
+          "id": "DIR-RV-02",
+          "name": "Dolly-Zoom / Rack-Focus Realization",
+          "thaiName": "ถอยกล้องชดเชย FOV + ย้ายจุดชัดเมื่อ นึกออกแล้ว",
+          "durationSec": [4.0, 5.5],
+          "frames24": [96, 132],
+          "emotions": ["dread", "vertigo", "realization"],
+          "situations": ["climax_recognition", "frozen_protagonist", "high_stakes_twist"]
+        },
+        {
+          "id": "DIR-RV-03",
+          "name": "Hard Tone-Cut Irony",
+          "thaiName": "ตัดหักอารมณ์ฉับพลัน",
+          "durationSec": [2.5, 4.0],
+          "frames24": [60, 96],
+          "emotions": ["irony", "deadpan_shock", "satire"],
+          "situations": ["claim_vs_reality", "thai_satire", "sudden_contradiction"]
+        }
+      ]
+    },
+    {
+      "id": "05_jump_scare",
+      "name": "Jump Scare",
+      "file": "patterns/05_jump_scare.md",
+      "patterns": [
+        {
+          "id": "DIR-JS-01",
+          "name": "False Calm → Audio-First Strike",
+          "thaiName": "ความสงบหลอก → เสียงมาก่อนภาพ",
+          "durationSec": [2.5, 4.0],
+          "frames24": [60, 96],
+          "emotions": ["startle", "panic"],
+          "situations": ["confined_vehicle", "turn_around_scare", "zombie_lunge"]
+        },
+        {
+          "id": "DIR-JS-02",
+          "name": "Frame-Edge / Blind-Spot Intrusion",
+          "thaiName": "ภัยโผล่จากขอบเฟรมหรือจุดอับสายตา",
+          "durationSec": [2.0, 3.5],
+          "frames24": [48, 84],
+          "emotions": ["shock", "vulnerability"],
+          "situations": ["window_or_mirror", "unaware_character", "sudden_intrusion"]
+        },
+        {
+          "id": "DIR-JS-03",
+          "name": "Micro Impact-Frame Shock",
+          "thaiName": "แฟลชกระแทก 1–2 เฟรมพร้อมหน่วงจังหวะ",
+          "durationSec": [0.5, 1.5],
+          "frames24": [12, 36],
+          "emotions": ["jolt", "visceral_impact"],
+          "situations": ["glass_shatter", "object_smash", "critical_collision"]
+        }
+      ]
+    },
+    {
+      "id": "06_chase_sequence",
+      "name": "Chase Sequence",
+      "file": "patterns/06_chase_sequence.md",
+      "patterns": [
+        {
+          "id": "DIR-CH-01",
+          "name": "Landmark-Anchored Pursuit",
+          "thaiName": "วิ่งโดยมีจุดหมายและหลักเทียบระยะ",
+          "durationSec": [5.0, 10.0],
+          "frames24": [120, 240],
+          "emotions": ["adrenaline", "urgency"],
+          "situations": ["running_escape", "street_or_platform_chase", "distance_tracking"]
+        },
+        {
+          "id": "DIR-CH-02",
+          "name": "Bottleneck & Side-to-Top Map",
+          "thaiName": "ฝ่าคอขวดและผังมุมบนเมื่อคนเยอะ",
+          "durationSec": [4.0, 8.0],
+          "frames24": [96, 192],
+          "emotions": ["chaos", "spatial_clarity"],
+          "situations": ["dense_crowd_escape", "blocked_exit", "multi_path_navigation"]
+        },
+        {
+          "id": "DIR-CH-03",
+          "name": "POV Stumble & Route Pivot",
+          "thaiName": "เสียหลักระหว่างหนีแล้วหักเลี้ยวเปลี่ยนแผน",
+          "durationSec": [4.0, 6.0],
+          "frames24": [96, 144],
+          "emotions": ["panic", "split_second_decision"],
+          "situations": ["stair_descent", "crowd_bump", "abrupt_route_reversal"]
+        }
+      ]
+    },
+    {
+      "id": "07_stillness_silence",
+      "name": "จังหวะหยุดนิ่ง ความเงียบ",
+      "file": "patterns/07_stillness_silence.md",
+      "patterns": [
+        {
+          "id": "DIR-ST-01",
+          "name": "Pre-Twist Audio Vacuum",
+          "thaiName": "สุญญากาศเสียงก่อนหักมุม",
+          "durationSec": [2.0, 4.0],
+          "frames24": [48, 96],
+          "emotions": ["chills", "hyper_focus"],
+          "situations": ["silent_evidence_read", "pre_climax_drop", "no_subtitle_beat"]
+        },
+        {
+          "id": "DIR-ST-02",
+          "name": "Locked-Frame Dread",
+          "thaiName": "ล็อกเฟรมแช่ความตึงเครียด",
+          "durationSec": [2.0, 3.5],
+          "frames24": [48, 84],
+          "emotions": ["dread", "paralysis"],
+          "situations": ["slow_head_turn", "final_confrontation", "micro_movement"]
+        },
+        {
+          "id": "DIR-ST-03",
+          "name": "Question Hold Gap",
+          "thaiName": "ช่องว่าง 12 เฟรมหลังคำถาม",
+          "durationSec": [0.5, 0.5],
+          "frames24": [12, 12],
+          "emotions": ["contemplation", "suspense"],
+          "situations": ["post_question_pause", "mid_sentence_breath", "viewer_choice_beat"]
+        }
+      ]
+    },
+    {
+      "id": "08_reaction_emotion",
+      "name": "Reaction และการแสดงอารมณ์",
+      "file": "patterns/08_reaction_emotion.md",
+      "patterns": [
+        {
+          "id": "DIR-RX-01",
+          "name": "Eye-Line → Micro-Action → Consequence",
+          "thaiName": "ตานำ → มือตาม → ตัดไปผลกระทบ",
+          "durationSec": [2.5, 4.5],
+          "frames24": [60, 108],
+          "emotions": ["realization", "empathy", "alertness"],
+          "situations": ["character_reaction", "stiff_rig_fix", "cause_and_effect"]
+        },
+        {
+          "id": "DIR-RX-02",
+          "name": "Deadpan Freeze vs Chaos",
+          "thaiName": "มุกหน้าตายตัดกับความโกลาหล",
+          "durationSec": [4.0, 6.0],
+          "frames24": [96, 144],
+          "emotions": ["deadpan_humor", "thai_relatability"],
+          "situations": ["thai_everyday_irony", "pacing_breather", "traffic_or_work_gag"]
+        },
+        {
+          "id": "DIR-RX-03",
+          "name": "Two-Beat Decision Pivot",
+          "thaiName": "จุดเปลี่ยนใจ 2 จังหวะ ไหล่หันก่อนสะโพก",
+          "durationSec": [1.5, 2.5],
+          "frames24": [36, 60],
+          "emotions": ["hesitation", "resolve"],
+          "situations": ["change_of_mind", "braking_turn", "physical_acting"]
+        }
+      ]
+    },
+    {
+      "id": "09_foreshadowing_payoff",
+      "name": "การปูเบาะแสและย้อนเฉลย",
+      "file": "patterns/09_foreshadowing_payoff.md",
+      "patterns": [
+        {
+          "id": "DIR-FP-01",
+          "name": "Ordinary Prop Plant → Meaning Flip",
+          "thaiName": "หย่อนพร็อพปกติกลางเรื่อง → พลิกความหมายตอนจบ",
+          "durationSec": [4.0, 6.5],
+          "frames24": [96, 156],
+          "emotions": ["aha_moment", "rewatch_urge"],
+          "situations": ["clue_planting", "long_term_payoff", "object_continuity"]
+        },
+        {
+          "id": "DIR-FP-02",
+          "name": "Exact Uncropped Replay Freeze",
+          "thaiName": "ย้อนภาพต้นฉบับเต็มเฟรมแล้วค้างหลักฐาน",
+          "durationSec": [2.0, 2.0],
+          "frames24": [48, 48],
+          "emotions": ["shock", "validation", "rewatch_urge"],
+          "situations": ["flashback_proof", "match_cut_replay", "no_red_circle_reveal"]
+        },
+        {
+          "id": "DIR-FP-03",
+          "name": "Recurring Audio Motif",
+          "thaiName": "เสียงซ้ำที่เปลี่ยนความหมาย",
+          "durationSec": [0.5, 1.5],
+          "frames24": [12, 36],
+          "emotions": ["recognition", "unease"],
+          "situations": ["audio_callback", "memory_trigger", "time_bridge"]
+        }
+      ]
+    },
+    {
+      "id": "10_ending_cliffhanger",
+      "name": "Ending และ Cliffhanger",
+      "file": "patterns/10_ending_cliffhanger.md",
+      "patterns": [
+        {
+          "id": "DIR-EN-01",
+          "name": "Payoff + Bigger Threat Cold-Cut",
+          "thaiName": "จ่ายคำตอบแล้วเปิดปมใหญ่กว่าแบบ Cold-Cut",
+          "durationSec": [5.0, 8.0],
+          "frames24": [120, 192],
+          "emotions": ["satisfaction", "anticipation"],
+          "situations": ["episode_finale", "compilation_ready_cut", "series_hook"]
+        },
+        {
+          "id": "DIR-EN-02",
+          "name": "Blocked-Eyes Cut-to-Black",
+          "thaiName": "ตัดดำก่อนเห็นดวงตา",
+          "durationSec": [2.0, 2.0],
+          "frames24": [48, 48],
+          "emotions": ["dread", "lingering_chill"],
+          "situations": ["horror_cliffhanger", "unseen_face_reveal", "hard_black_ending"]
+        },
+        {
+          "id": "DIR-EN-03",
+          "name": "Direct-to-Viewer Dilemma",
+          "thaiName": "ยิงคำถามปลายเปิดคืนคนดู",
+          "durationSec": [3.0, 5.0],
+          "frames24": [72, 120],
+          "emotions": ["debate", "immersion"],
+          "situations": ["comment_driver", "moral_or_survival_choice", "direct_address"]
+        }
+      ]
+    },
+    {
+      "id": "11_continuity_screen_direction",
+      "name": "Continuity และ Screen Direction",
+      "file": "patterns/11_continuity_screen_direction.md",
+      "patterns": [
+        {
+          "id": "DIR-CT-01",
+          "name": "180° Axis & Travel-Vector Lock",
+          "thaiName": "ล็อกแกน 180° และทิศทางเดินทาง",
+          "durationSec": [0.0, 0.0],
+          "frames24": [0, 0],
+          "emotions": ["clarity", "immersion"],
+          "situations": ["multi_cut_sequence", "crowd_movement", "spatial_orientation"]
+        },
+        {
+          "id": "DIR-CT-02",
+          "name": "Cross-Shot Prop & Body Continuity",
+          "thaiName": "คุมทิศพร็อพ จุดสัมผัส และเครื่องแต่งกายข้ามช็อต/ข้ามตอน",
+          "durationSec": [0.0, 0.0],
+          "frames24": [0, 0],
+          "emotions": ["credibility", "precision"],
+          "situations": ["wide_to_macro", "prop_contact_check", "cross_episode_arc"]
+        },
+        {
+          "id": "DIR-CT-03",
+          "name": "Time-Cut Over Impossible Bridge",
+          "thaiName": "ตัดข้ามเวลาแทนการลากตัวละครข้ามชั้น",
+          "durationSec": [0.0, 0.0],
+          "frames24": [0, 0],
+          "emotions": ["momentum", "spatial_believability"],
+          "situations": ["scene_level_change", "stairs_to_train", "pacing_compression"]
+        }
+      ]
+    }
+  ]
+}
