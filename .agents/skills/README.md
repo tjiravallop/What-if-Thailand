@@ -2,10 +2,11 @@
 
 เลือกเปิดเฉพาะสกิลที่ตรงงาน และเปิดเฉพาะไฟล์ `references/*.md` ที่ต้องใช้ในเทิร์นนั้นเพื่อประหยัด Usage — ยึดคำสั่งล่าสุดของเจ้าของ, [PROJECT_STATUS.md](../../PROJECT_STATUS.md) และ [ASSET_INDEX.md](../../ASSET_INDEX.md) เป็นหลัก
 
-## สกิล Active (4 ตัวใน `.agents/skills/`)
+## สกิล Active (5 ตัวใน `.agents/skills/`)
 
 | งาน | สกิล |
 | --- | --- |
+| ค้นท่าเดิมก่อนสร้างใหม่ | [wit-motion-reuse](wit-motion-reuse/SKILL.md) |
 | ผลิตคลิป F3 2.5D (`Stage 2.5D`, `P9`, `Studio`, `Gemini TTS`, `QC`, `check_delivery`) | [wit-production](wit-production/SKILL.md) · [วิธีอัปเดต](wit-production/README.md) |
 | กำกับบท ภาพ กล้อง การแสดง เสียง และตารางซิงก์ 2.5D | [wit-reel-direction](wit-reel-direction/SKILL.md) |
 | ตรวจมาสเตอร์หลังประกอบ ซับ ความดัง และส่งออก (`production/post_qc.py` อ้างพาธนี้) | [ffmpeg-skill](ffmpeg-skill/SKILL.md) |

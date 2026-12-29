@@ -121,7 +121,16 @@ const requests=json(rig+'p6_catalog.json').map(({code,label,domain,src,scene,ran
  for(const k of ids)assert(rows.some(x=>x.id===k),code+' '+k)
  return {code,label,ids,prior:status,...(scene?{scene,range}:{})}
 })
+require('./adapter.js')
+for(const id of WitMotion.ids){
+ const row=rows.find(r=>r.id===id)
+ assert(row?.scene && row.status==='ADAPT' && row.domain==='human')
+ Object.assign(row,{status:'READY',controls:'adapter',
+  adapter:{script:'creative/library/motion/adapter.js',entry:'WitMotion.init',clip:id,
+   frames:F3Scenes.index[id].frames,fps:24},rigTest:'see phase2-qa.json'})
+}
 const controls={
+ adapter:['frames ต่อท่า + blend ก่อนเข้า','ระยะตามก้าว พื้นราบ ไม่มีอิสระยืดระยะ','yaw คงแกนเริ่ม ท่าหันภายในคงเดิม','pair คนเท่านั้น ตรวจจุดสัมผัสเมื่อเปลี่ยนสัดส่วน'],
  loop:['คาบ Rig ตามเวลาโลก t ปรับ phase เริ่มได้','at แยกจากก้าว ตรวจเท้า','yaw หรือ autoYaw','pair ในประเภทเดียวกัน'],
  once:['ปรับช่วงเฟรม u0→u1','at แยกจากท่า','yaw หรือ autoYaw','pair ในประเภทเดียวกัน'],
  scene:['ปรับ u 0–1 ใน sample','แยก root ก่อนวางโลก','project ตามมุมมอง','pair ชนิดเดิม ตรวจมือและอุปกรณ์'],

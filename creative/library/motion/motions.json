@@ -2,13 +2,19 @@
   "base": "d705c8713d874f913227e7f69e756fe8d9564a7e",
   "core": ".agents/skills/wit-stage-onescene/engine/toon_3d_core.js",
   "count": {
-    "READY": 26,
-    "ADAPT": 195,
+    "READY": 34,
+    "ADAPT": 187,
     "MISSING": 12
   },
   "samples": 10710,
   "projected": 885,
   "controls": {
+    "adapter": {
+      "speed": "frames ต่อท่า + blend ก่อนเข้า",
+      "distance": "ระยะตามก้าว พื้นราบ ไม่มีอิสระยืดระยะ",
+      "direction": "yaw คงแกนเริ่ม ท่าหันภายในคงเดิม",
+      "character": "pair คนเท่านั้น ตรวจจุดสัมผัสเมื่อเปลี่ยนสัดส่วน"
+    },
     "loop": {
       "speed": "คาบ Rig ตามเวลาโลก t ปรับ phase เริ่มได้",
       "distance": "at แยกจากก้าว ตรวจเท้า",
@@ -76,8 +82,8 @@
       "label": "ชะงักกลางก้าว",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.5,
@@ -87,15 +93,22 @@
         ],
         "angle": 45
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "freeze",
+        "frames": 36,
+        "fps": 24
+      }
     },
     {
       "id": "flinch",
       "label": "สะดุ้งยกมือป้อง",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.25,
@@ -105,15 +118,22 @@
         ],
         "angle": 0
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "flinch",
+        "frames": 30,
+        "fps": 24
+      }
     },
     {
       "id": "retreat",
       "label": "ก้าวถอยหนี",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.96,
@@ -123,7 +143,14 @@
         ],
         "angle": 90
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "retreat",
+        "frames": 47,
+        "fps": 24
+      }
     },
     {
       "id": "whip",
@@ -148,8 +175,8 @@
       "label": "วิ่งหนีสุดแรง",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.5,
@@ -159,15 +186,22 @@
         ],
         "angle": 90
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "flee",
+        "frames": 36,
+        "fps": 24
+      }
     },
     {
       "id": "glance",
       "label": "เหลียวหลังขณะวิ่ง",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.86,
@@ -177,15 +211,22 @@
         ],
         "angle": 270
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "glance",
+        "frames": 45,
+        "fps": 24
+      }
     },
     {
       "id": "stop",
       "label": "เบรกกะทันหัน",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.25,
@@ -195,15 +236,22 @@
         ],
         "angle": 90
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "stop",
+        "frames": 30,
+        "fps": 24
+      }
     },
     {
       "id": "escape",
       "label": "เห็นภัยแล้วหนี",
       "group": "R9",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 9,
@@ -213,7 +261,14 @@
         ],
         "angle": 90
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "escape",
+        "frames": 216,
+        "fps": 24
+      }
     },
     {
       "id": "riseFront",
@@ -274,8 +329,8 @@
       "label": "หมอบหลบ",
       "group": "R10",
       "domain": "human",
-      "status": "ADAPT",
-      "controls": "scene",
+      "status": "READY",
+      "controls": "adapter",
       "source": "creative/pose_rig/p9/scenes/actions.js",
       "scene": {
         "seconds": 1.6,
@@ -285,7 +340,14 @@
         ],
         "angle": 45
       },
-      "rigTest": "sample+project"
+      "rigTest": "see phase2-qa.json",
+      "adapter": {
+        "script": "creative/library/motion/adapter.js",
+        "entry": "WitMotion.init",
+        "clip": "cover",
+        "frames": 38,
+        "fps": 24
+      }
     },
     {
       "id": "sneak",
