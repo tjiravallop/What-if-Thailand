@@ -57,3 +57,5 @@
 - **ก่อนเผยแพร่ (G7):** ตรวจบนมือถือจริงทั้งเปิด/ปิดเสียงและหลักฐานสิทธิ์เชิงพาณิชย์ตาม [PRODUCTION_COMPLIANCE.md](PRODUCTION_COMPLIANCE.md) — เจ้าของอนุมัติการเผยแพร่เท่านั้น
 
 - OneScene EP001–006 • รอรีวิว [REF_004](docs/onescene/ref004/README.md) คิวกำกับเสริม 29 จุดบนบทเสนอ 4d85d78 ตรวจเวลาแล้ว ยังไม่ทดสอบภาพเสียงจริง
+
+- EP001 V5 ล็อกบทโดย 00 @fda8474 • ตาราง 49 ช็อตใน episodes/EP001/onescene_v1/production • HOLD ตรวจ VM, S02/34 และฉากก่อน Render ไม่มี Paid API
