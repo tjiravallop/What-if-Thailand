@@ -1,3 +1,5 @@
+[Phase 2 · Adaptive Emotion FX และวิธีตรวจ](PHASE2.md)
+
 # Universal Facial Expression & Emotion FX • Phase 1
 
 02 อาร์ต → 00 ต้น · internalOnly · ฐาน Assets 6d97fc6 · [Drive โครงการ](https://drive.google.com/drive/folders/1GyjYGl_BuVjv6EFOrSZCjzqQo-3-N8u1)

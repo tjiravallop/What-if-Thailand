@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "emotion",
+    "intensity",
+    "gazeTarget",
+    "blink",
+    "onsetFrames",
+    "holdFrames",
+    "releaseFrames"
+  ],
+  "properties": {
+    "emotion": {
+      "enum": [
+        "Neutral",
+        "Happy",
+        "Angry",
+        "Sad",
+        "Fear",
+        "Surprise",
+        "Suspicious",
+        "Confused",
+        "Embarrassed",
+        "Shock",
+        "Exhausted",
+        "Determined"
+      ]
+    },
+    "fromEmotion": {
+      "enum": [
+        "Neutral",
+        "Happy",
+        "Angry",
+        "Sad",
+        "Fear",
+        "Surprise",
+        "Suspicious",
+        "Confused",
+        "Embarrassed",
+        "Shock",
+        "Exhausted",
+        "Determined"
+      ]
+    },
+    "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "startFrame": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actingStyle": {
+      "enum": [
+        "Subtle",
+        "Cinematic",
+        "Cartoon",
+        "Comedy",
+        "Suspense"
+      ],
+      "default": "Cinematic"
+    },
+    "gazeTarget": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      }
+    },
+    "blink": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "onsetFrames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "holdFrames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "releaseFrames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "emotionFX": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "enabled"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "angerMark",
+              "sweatDrop",
+              "surpriseLines",
+              "questionMark",
+              "exclamationMark",
+              "stressShadow",
+              "blush",
+              "tears",
+              "sparkle",
+              "shockLines",
+              "dizzyStars",
+              "ideaBulb"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[a-fA-F0-9]{6}$"
+          },
+          "size": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 2
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "placement": {
+            "enum": [
+              "Forehead",
+              "Temple",
+              "Cheek",
+              "Eye",
+              "Mouth",
+              "Beside Head",
+              "Above Head",
+              "Behind Character",
+              "Around Body",
+              "Screen Space",
+              "None"
+            ]
+          }
+        }
+      }
+    },
+    "fxIntensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 78
+    },
+    "micro": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sideGlance": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "mouth": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "browRaise": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "squint": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "widen": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "tremble": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "fxMode": {
+      "enum": [
+        "off",
+        "auto",
+        "manual"
+      ],
+      "default": "auto"
+    },
+    "fxPlacement": {
+      "enum": [
+        "Forehead",
+        "Temple",
+        "Cheek",
+        "Eye",
+        "Mouth",
+        "Beside Head",
+        "Above Head",
+        "Behind Character",
+        "Around Body",
+        "Screen Space",
+        "None"
+      ]
+    },
+    "fxDuration": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 24
+    },
+    "fxCooldown": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 48
+    },
+    "allowNoFX": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

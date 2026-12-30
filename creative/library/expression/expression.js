@@ -2,7 +2,7 @@
 globalThis.WitExpression = (() => {
  const ink='#181320', clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
  const ease=x=>clamp(x)**2*(3-2*clamp(x))
- const styles={Subtle:.62,Cinematic:1,Cartoon:1.18,Comedy:1.32}
+ const styles={Subtle:.62,Cinematic:1,Cartoon:1.18,Comedy:1.32,Suspense:.9}
  // Measured on P9 front 224px tiles. Eye centres, half width, mouth centre, painted skin and masks.
  const heads={
   T05:[94,151,142,17,123,187,'#fbae61','M73 125 L90 111 L118 104 L121 127 L112 155 L82 156 L72 144Z M129 106 L153 109 L171 126 L173 140 L163 155 L133 155Z'],
@@ -110,7 +110,7 @@ globalThis.WitExpression = (() => {
   return placed
  }
  // Intercept only this canvas during P9.draw. Never change the shared rig or its assets.
- function draw(c,actor,q,f,t,u,mode='D'){
+ function draw(c,actor,q,f,t,u,mode='D',capture=null){
   const id=actor.pair.split('/')[1], original=c.drawImage,view=actor.angle
   const old=Object.getOwnPropertyDescriptor(c,'drawImage')
   const yaw=(P9.pose(actor,t,u).head*180/Math.PI+360)%360
@@ -126,6 +126,7 @@ globalThis.WitExpression = (() => {
     if((w===224||w===176)&&h===w&&heads[id]&&visible&&mode!=='A'){
      const m=c.getTransform(),pt=m.transformPoint({x:x+dw/2,y:y+dh/2})
      box={x:pt.x,y:pt.y,r:dw*.59*Math.hypot(m.a,m.b)}
+     if(capture)capture({box,yaw,id,front,transform:m.translate(x,y).scale(dw/224,dh/224)})
      original.call(c,img,...p)
      if(!front||w!==224)return
      c.save();c.translate(x,y);c.scale(dw/224,dh/224);face(c,id,q,f);c.restore();painted=true
