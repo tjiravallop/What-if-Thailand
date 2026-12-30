@@ -30,7 +30,7 @@ function grip(c,a,skin){
  }
  if(kind==='phone'||kind==='radio'){
  // The back of the device faces the lens. Hide the far thumb behind its rim.
- c.rotate(-theta+(kind==='phone'?-.116:-.09))
+ c.rotate(-theta+(kind==='phone'?-.116:n===13?3.58:-.09))
  const mobile=kind==='phone',dir=mobile?-1:1
  path('M-5 2 L-7 -6 Q-8 -12 2 -12 L7 -9 Q9 2 3 4 L-3 4 Z')
  if(mobile){
@@ -73,10 +73,16 @@ function setupHands(p,id){
  reach(p,1,[28,-143],[25,-106])
  if(n===9)reach(p,1,[36,-152],[62,-140])
  if(n===10)reach(p,0,[-39,-149],[-23,-130])
- if(n===2||n===13)reach(p,1,[34,-152],[51,-150],'grasp')
+ if(n===13){
+ reach(p,0,[51,-132],[79,-134],'grasp')
+ reach(p,1,[16,-126],[19,-91])
+ p.arms[1].forceBehind=true;p.arms[1].layer=-10
+ }
+ if(n===2)reach(p,1,[34,-152],[51,-150],'grasp')
  }
  if(id==='26'&&(n===2||n===13)){
- reach(p,0,[-27,-146],[-61,-144],'hold')
+ if(n===13)reach(p,0,[-26,-145],[-62,-110],'radio')
+ else reach(p,0,[-27,-146],[-61,-144],'hold')
  reach(p,1,[31,-148],[36,-108])
  }
  if(id==='05'){
@@ -90,6 +96,16 @@ function setupHands(p,id){
  const base=p.palm
  p.palm=(c,side,col)=>{
  const a=p.arms[side>0?1:0]
+ if(n===13&&side<0&&(id==="Z"||id==="26")){
+ // Blend the two rigid limb segments across the elbow crease.
+ c.save();c.translate(...a.elbow.slice(0,2))
+ const z=id==="Z"
+ const joint=new Path2D(z?"M-8 -4 Q-7 5 -4 6 Q-2 8 7 8 L6 -4 L-2 -6 L-4 -6":"M-6 -4 L-6 4 L4 5 L6 -2 L5 -6")
+ c.fillStyle=col;c.fill(joint)
+ c.strokeStyle=ink;c.lineWidth=1
+ c.stroke(new Path2D(z?"M-9 -8 Q-7 4 -4 6 Q-2 8 7 8 M-1 -7 Q2 -9 6 -8":"M7 -6 Q7 1 4 5 M-7 -2 L-5 -5"))
+ c.restore()
+ }
  if(a.grip)grip(c,a,col)
  else base(c,side,col)
  }
