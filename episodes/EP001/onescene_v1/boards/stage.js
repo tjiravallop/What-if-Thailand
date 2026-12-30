@@ -49,6 +49,7 @@ function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,
  ctx.restore()
  }
  }
+ setupHands(p,id)
  c.setTransform(k,0,0,k,540,1184);P9.drawPart(c,{angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action},p,'motion')
  const o=plane(c.canvas,x,y+134*r,z,270*r,324*r)
  o.rotation.y=Math.atan2(cam.position.x-x,cam.position.z-z);o.renderOrder=3
@@ -64,16 +65,10 @@ function bts(open=1){
 function radio(x,y,z,yaw=0,rz=0,rx=0,sz=1){
  let r=OneSceneGLB.parseGLB(T,radioData,{ink:true}).group;r.position.set(x,y,z);r.rotation.set(rx,yaw,rz,'YXZ');r.scale.setScalar(sz);sc.add(r)
 }
-function phone(pos,angle=0){
- const a=new T.Group();a.position.copy(pos);a.rotation.y=angle;a.rotation.x=.19;sc.add(a)
- box(0,.047,0,.083,.161,.012,'#495268',true,a)
- box(0,.047,.007,.078,.156,.004,ink,false,a)
- for(let y of [.085,.108])bar([-.022,y,.008],[-.022,y,.014],.009,'#657384',a)
-}
 function draw(i,f){
  n=i;cue=sample(f);over=[];sc=new T.Scene();sc.background=new T.Color('#667f99');sc.fog=new T.Fog('#91a0b1',6,24)
  sc.add(new T.AmbientLight(0xffffff,.78));let l=new T.DirectionalLight(0xffebcc,1.27);l.position.set(2,6,3);sc.add(l)
- if([1,2,3,4,5,9,10,11,12,13,29,30,32,34].includes(n))station()
+ if([1,2,3,4,5,9,10,11,12,13,20,29,30,32,34].includes(n))station()
  else if([6,7,8,15,16,17,18].includes(n))street()
  else outside()
  renderer.render(sc,cam);g.drawImage(renderer.domElement,0,0)
@@ -84,6 +79,7 @@ function draw(i,f){
  return g.canvas.toDataURL()
 }
 function station(){
+ if(n===20){landing();return}
  bts(n<=13&&![4,5,12].includes(n)?1:0)
  if(n===1){
  const kit=EP001AsokStairsKit.buildAsokStairs3D(T,{heroS01Rail:true,skywalkS02:true,gridlockStreet:true});sc.add(kit.group)
@@ -96,21 +92,20 @@ function station(){
  actor('Z',1.36,0,.05,0,'zWalkLurch',.24)
  }else if(n===10){
  view([4.36,1.28,.22],[1.4,1.06,.05],43,.065)
- actor('Z',1.72,0,0,0,'zWalkLurch',.31,'worry',p=>{p.headRoll=.18;arm(p,0,-29,-132,-.7)})
- radio(1.86,.82,.18,1.55,-.21)
+ actor('Z',1.72,0,0,0,'zWalkLurch',.31,'worry',p=>{p.headRoll=.18})
+ radio(1.86,.73,.23,1.55,-.21)
  }else if(n===11||n===3){
  view(n===11?[2.22,.19,.38]:[2.71,.81,.27],n===11?[1.89,.06,0]:[1.88,.58,0],n===11?33:48,.04)
  actor('Z',1.49,0,-.04,0,'zWalkLurch',.35)
  radio(1.88,n===11?.025:.36,.03,1.05,n===11?-.4:.48,n===11?-1.43:.05,1.2);shadow(1.89,0,0,.07,.17)
  }else if(n===2||n===13){
- view([4.56,.89,0],[2.27,1.063,-.107],n===2?12:48,-.025)
- actor('26',2.25,0,-.365,315,'idleBreath',.24,'fear',p=>arm(p,0,-60,-139,-.66))
- actor('Z',2.28,0,.32,45,'zWalkLurch',.19,'worry',p=>arm(p,1,62,-152,.45))
- radio(2.39,.89,.075,1.5,-.24)
+ view([4.56,.89,0],[2.27,1.044,-.115],n===2?12:48,-.025)
+ actor('26',2.25,0,-.365,315,'idleBreath',.24,'fear')
+ actor('Z',2.46,0,.32,45,'zWalkLurch',.19,'worry')
+ radio(2.39,.895,.078,1.5,-.24)
  }else if(n===4||n===12){
  view([.34,1.51,n===4?1.21:.82],[.18,1.414,0],n===4?39:43)
- let a=actor('02',.18,0,0,0,'idleBreath',.22,n===4?'worry':'fear',p=>{p.headRoll=n===4?-.08:.11;arm(p,0,-11,-174,1);p.arms[0].elbow.splice(0,2,-32,-137)})
- phone(V(.112,1.165,.09),.12)
+ let a=actor('02',.18,0,0,0,'idleBreath',.22,n===4?'worry':'fear',p=>{p.headRoll=n===4?-.08:.11})
  }else if(n===5){
  view([.22,1.57,.12],[1.3,2.12,0],43)
  plane(img.sign_route_strip_e4_e5_overhead,1.19,2.12,.48,2.14,.27,-PI/2)
@@ -119,10 +114,9 @@ function station(){
  box(.13,2.287,0,.45,.05,.41,'#ccd4d0',true)
  for(let i=-13;i<=13;i++)box(.13+.012*i,2.258,0,.006,.008,Math.sqrt(196-i*i)*.023,ink)
  }else{
- view(n===30?[.48,1.53,.62]:n===32?[.5,1.48,2.35]:[.66,1.24,1.57],n===30?[.114,1.315,.068]:[0,1.36,0],n===30?31:44,-.045)
- let a=actor('05',0,0,0,0,'idleBreath',.25,'strain',p=>{p.headRoll=.12;arm(p,1,13,n===32?-141:-189,.82);p.arms[1].elbow.splice(0,2,32,-141);arm(p,0,-47,-154,-.64)})
- radio(.11,n===32?.91:1.284,.068,.32,.16)
- bar([-.34,0,.19],[-.34,2.29,.19],.02,'#9eacb7')
+ view(n===30?[.48,1.53,.62]:n===32?[.5,1.48,2.35]:[.66,1.24,1.57],n===30?[.114,1.37,.068]:[0,1.36,0],n===30?38:44,-.045)
+ let a=actor('05',0,0,0,0,'idleBreath',.25,'strain',p=>{p.headRoll=.12})
+ let v=a.point(-49,-169,-.022);bar([v.x,0,v.z],[v.x,2.29,v.z],.02,'#9eacb7')
  actor('01',.42,0,-1.26,315,'idleBreath',.24)
  }
 }
@@ -225,10 +219,9 @@ function street(){
  plane(sign.canvas,-.135,2.44,.71,.33,.37)
  view(n===8?[-.16,.63,3.89]:n===6?[.12,1.45,5.65]:[-.26,1.32,4.82],n===8?[.42,3.29,-1.88]:[n===7?-.195:.12,1.29,.72],n===8?70:53)
  if(n!==8){
- actor('01',n===6?-.305:-.585,.08,1.13,n===6?45:315,'idleBreath',.15,'worry',p=>arm(p,1,n===6?62:-43,-158,.59))
- skewer(n===6?.124:-.866,1.17,1.34,.04,n===6?3:1)
+ actor('01',n===6?-.305:-.585,.08,1.13,n===6?45:315,'idleBreath',.15,'worry')
  }
- actor('08',.54,.08,.91,315,'idleBreath',.24,'worry',p=>{arm(p,0,-58,-155,-.61);p.headRoll=n===8?-.23:.03})
+ actor('08',.54,.08,.91,315,'idleBreath',.24,'worry',p=>{p.headRoll=n===8?-.23:.03})
  }else{
  bus(1,-4.9);taxi(.04,-1,false,n===17);taxi(-3,-3.21,true);taxi(3,-3.3,true)
  if(n===15||n===18){
@@ -318,11 +311,17 @@ function handScreen(){
  let close=n===23,k=close?1.7:n===38?.96:1.24
  let x=n===36?232:294,y=n===38?710:509
  g.save();g.translate(x,y);g.rotate(close?0:n===36?.07:-.05);g.scale(k,k)
+ if(!close)strokeHand(g,'M-168 79 Q-166 49 -126 30 L100 66 Q178 115 209 267 L269 542 L-59 542 L-53 327 Q-157 286 -165 181 Z','#dc904f',4)
  rect(g,-146,-269,292,545,'#111621',22);rect(g,-143,-266,286,539,'#8998a7',21);rect(g,-141,-264,282,535,ink,20)
  g.drawImage(screen(n),-132,-250,264,495)
  if(!close){
  const skin='#f2b16e'
- for(let j=0;j<3;j++){rect(g,-164,44+43*j,45,44,ink,16);rect(g,-161,47+43*j,39,38,skin,16)}
+ for(let j=0;j<4;j++){
+ g.save();g.translate(-168+j*j,50+40*j);g.rotate(-.14+j*.07)
+ const l=[51,57,52,40][j]
+ strokeHand(g,'M0 23 Q0 0 21 0 L'+l+' 0 q26 15 0 37 L17 40 Q0 40 0 23Z',skin,3.5)
+ rect(g,l-15,7,21,21,'#ffd394',8);g.restore()
+ }
  g.translate(n===36?49:123,n===36?46:96);g.rotate(-.44)
  rect(g,-29,-14,61,293,ink,26);rect(g,-26,-11,55,291,skin,25);rect(g,-16,1,34,44,'#ffd394',16);rect(g,-14,65,31,2,'#b67042')
  rect(g,-35,136,188,239,ink,53);rect(g,-32,139,181,236,skin,52)
@@ -388,10 +387,7 @@ function outside(){
  forecourt()
  actor('02',0,.08,2,angle,'idleBreath',.1,n===26?'smirk':n===28?'worry':n===31?'shock':n===44?'worry':'worry',p=>{
  p.headRoll=n===33?.16:n===39?-.08:.061
- if([28,31].includes(n)){arm(p,0,-7,-180);p.arms[0].elbow.splice(0,2,-26,-143)}
  })
- if([28,31].includes(n))phone(V(-.058,1.306,2.089),.13)
- if(n===33)phone(V(.076,1.503,2.086),.56)
  if(n===44)actor('W05',-.20,.08,2.41,180)
  }
  if(n>=41)over.push(()=>{

@@ -17,7 +17,7 @@ out.mkdir(exist_ok=True)
 plan=json.loads((mot/'motion-manifest.json').read_text())
 rows=json.loads((here.parent/'production/EP001_V5_1.json').read_text())['shots']
 frames=[17,43,103,160,193,249,319,391,458,509,570,631,691,742,801,858,896,967,1084,1127,1205,1257,1344,1447,1495,1552,1648,1683,1796,1824,1912,1981,2005,2072,2160,2252,2336,2417,2474,2601,2687,2732,2800,2873,2934,2972,3049,3168,3227]
-locked={14,19,20,21,45,46,47,48,49}
+locked={14,19,21,45,46,47,48,49}
 assets={}
 class Files(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -29,7 +29,7 @@ def url(v):
  assets[name]=str(v)
  return 'http://127.0.0.1:'+str(server.server_port)+name
 def run(args):
- p.evaluate('(s)=>{window.board=Function("return (async()=>{"+s+";return draw})()")()}',(here/'stage.js').read_text())
+ p.evaluate('(s)=>{window.board=Function("return (async()=>{"+s+";return draw})()")()}',(here/'stage.js').read_text()+(here/'grip.js').read_text())
  order=list(range(1,50)) if 'all' in args else list(map(int,args))
  if 29 in order and 27 in order:order.remove(29);order.insert(order.index(27),29)
  for n in order:

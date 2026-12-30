@@ -1,0 +1,113 @@
+// Elbow and wrist in projected P9 units. Forearm direction is also the palm axis.
+function reach(p,i,elbow,wrist,kind='loose'){
+ const a=p.arms[i]
+ a.elbow.splice(0,2,...elbow);a.hand.splice(0,2,...wrist)
+ a.layer=1100+i;a.grip=kind;a.forceBehind=false
+}
+function strokeHand(c,d,color,w=.94){
+ let path=new Path2D(d);c.fillStyle=color;c.fill(path);c.strokeStyle=ink;c.lineWidth=w;c.stroke(path)
+}
+function grip(c,a,skin){
+ const [x,y]=a.hand,dx=x-a.elbow[0],dy=y-a.elbow[1],theta=Math.atan2(dy,dx)
+ if(Math.hypot(dx,dy)<4)throw Error('degenerate wrist')
+ const kind=a.grip
+ c.save();c.translate(x,y);c.rotate(theta)
+ const path=(d,col=skin,w)=>strokeHand(c,d,col,w)
+ if(kind==='loose'){
+ path('M-3 -4 L4 -5 Q7 -6 13 -3 L18 0 Q19 2 17 2 L14 1 Q17 5 13 5 L5 5 L-3 4')
+ path('M3 0 Q8 -1 11 2 L14 4 Q13 6 10 5 L6 4',skin,.65)
+ path('M9 -3 L15 1 M8 -1 L13 2',skin,.45)
+ }else{
+ if(kind!=='phone'&&kind!=='radio')path('M-3 -4 L1 -4 Q7 -9 13 -5 L15 2 Q13 7 6 7 L-3 4')
+ if(kind==='skewer'){
+ c.save();c.rotate(-theta-.16)
+ rect(c,2,-37,2,42,ink);rect(c,2.5,-36,1,40,'#ffdc89')
+ for(let j=0;j<(n===6?3:1);j++){
+ const y=-30+9*j
+ dot(c,3,y,5,ink);dot(c,3,y,4.2,'#bc602d');dot(c,2,y-1,2.2,'#ecaa5a')
+ }
+ c.restore()
+ }
+ if(kind==='phone'||kind==='radio'){
+ // The back of the device faces the lens. Hide the far thumb behind its rim.
+ c.rotate(-theta+(kind==='phone'?-.116:-.09))
+ const mobile=kind==='phone',dir=mobile?-1:1
+ path('M-5 2 L-7 -6 Q-8 -12 2 -12 L7 -9 Q9 2 3 4 L-3 4 Z')
+ if(mobile){
+ rect(c,-7.6,-25,14.1,28.2,ink,2)
+ rect(c,-6.94,-24.37,12.8,26.75,'#657e92',1.6)
+ rect(c,-6.52,-24,12,25.9,'#23374c',1.4)
+ rect(c,-5.9,-23.4,6.1,7.5,'#384d5d',1)
+ for(let j=0;j<2;j++){dot(c,-4,-21.5+j*3.4,1.52,'#101520');dot(c,-4.23,-21.85+j*3.4,.58,'#b1d2e1')}
+ dot(c,-1.3,-20,.7,white)
+ }else{
+ c.drawImage(img.front,-10,-38,20,40)
+ }
+ c.scale(dir,1)
+ // Four fingers curl around the near edge, leaving the lens or pink tape exposed.
+ const edge=mobile?6.65:6.05
+ path('M4 -11 Q9 -11 9 -6 L8 0 Q7 5 2 5 L-1 4 L4 0')
+ for(let j=0;j<4;j++){
+ let yy=(mobile?-10:-6.4)+j*(mobile?2.96:2.55),left=edge-[7.8,9.1,8.5,6.4][j]
+ path('M'+edge+' '+yy+' q-3 -1 -5 -.6 L'+left+' '+(yy+.19)+' q-2.2 1.25 0 2.45 L'+(edge+.2)+' '+(yy+2.55)+' q2 -1.3 -.2 -2.55',skin,.6)
+ rect(c,left-.24,yy+.71,1.64,1.12,'#ffce94',.46)
+ }
+ }else if(kind==='grasp'){
+ path('M0 -4 Q6 -10 12 -9 L16 -5 L16 4 Q12 8 6 6 L0 4')
+ for(let i=0;i<4;i++){let h=-6+i*3.2;path('M8 '+h+' l6 -1 q4 0 4 2 l-1 2 -8 .2',skin,.65)}
+ path('M2 -3 Q6 -10 10 -10 L15 -9 Q17 -6 14 -6 L10 -6 L7 -2')
+ }else{
+ for(let i=0;i<3;i++){let yy=-3+i*3;path('M6 '+yy+' q9 -3 8 1 l-1 2 -6 0',skin,.65)}
+ path('M2 -2 Q4 -8 11 -6 Q15 -4 11 -3 L7 -2 L6 1')
+ }
+ }
+ c.restore()
+}
+function handset(p,ear=false){
+ if(ear)reach(p,0,[39,-152],[19,-204],'phone')
+ else reach(p,0,[-33,-141],[-15,-179],'phone')
+}
+function setupHands(p,id){
+ if(id==='Z'){
+ reach(p,0,[-27,-142],[-36,-109])
+ reach(p,1,[28,-143],[25,-106])
+ if(n===9)reach(p,1,[36,-152],[62,-140])
+ if(n===10)reach(p,0,[-39,-149],[-23,-130])
+ if(n===2||n===13)reach(p,1,[34,-152],[51,-150],'grasp')
+ }
+ if(id==='26'&&(n===2||n===13)){
+ reach(p,0,[-27,-146],[-61,-144],'hold')
+ reach(p,1,[31,-148],[36,-108])
+ }
+ if(id==='05'){
+ reach(p,1,[38,-147],n===32?[16,-158]:[14,-191],'radio')
+ reach(p,0,[-31,-143],[-44,-162],'hold')
+ }
+ if(id==='02'&&[4,12,28,31,33].includes(n))handset(p,n===33)
+ if(id==='01'&&[6,7].includes(n))reach(p,n===6?1:0,n===6?[29,-145]:[-26,-140],n===6?[53,-156]:[-38,-167],'skewer')
+ if(id==='01'&&n===7)reach(p,1,[24,-146],[21,-106])
+ if(id==='08'&&[6,7,8].includes(n))reach(p,0,[-26,-144],n===6?[-51,-158]:[-36,-124],n===6?'hold':'loose')
+ const base=p.palm
+ p.palm=(c,side,col)=>{
+ const a=p.arms[side>0?1:0]
+ if(a.grip)grip(c,a,col)
+ else base(c,side,col)
+ }
+}
+function landing(){
+ const kit=EP001AsokStairsKit.buildAsokStairs3D(T,{heroS01Rail:true,skywalkS02:true,gridlockStreet:true})
+ kit.s20CutawayRail.visible=false
+ kit.mountSigns({khehaTex:tex(img.sign_return_to_kheha_landing_decal),exitStreetTex:tex(img.sign_exit_street_landing_decal)})
+ sc.add(kit.group)
+ view([8.15,.04,13.23],[4.91,-.50,11.19],52)
+ const uncle=actor('03',4.49,-1.60,11.49,45,'idleBreath',.33,'worry',p=>{
+ reach(p,0,[-24,-154],[-46,-144],'hold')
+ reach(p,1,[25,-145],[18,-109])
+ })
+ let v=uncle.point(-54,-141,-.02)
+ bar([v.x,-1.59,v.z],[v.x,v.y,v.z],.021,'#8e9dac')
+ bar([v.x,v.y,v.z],[v.x-1.13,v.y-.63,v.z],.031,'#cbd4da')
+ actor('W05',5.27,-1.60,10.98,315,'idleBreath',.025,'worry',p=>{
+ reach(p,1,[31,-151],[-15,-178],'hold')
+ })
+}

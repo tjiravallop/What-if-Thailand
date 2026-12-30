@@ -2,7 +2,7 @@
 
 ## EP001 V5.1 • ตรวจภาพนิ่ง
 
-สาขา wit/ep001/contact-v2 ใช้บท 47b18b5 จัดภาพใหม่ 40 ช็อตและเก็บภาพต้นทาง 9 ช็อต รอเจ้าของตรวจคอนแทคชีตก่อนเรนเดอร์จริง
+สาขา wit/ep001/grip-review ใช้บท 47b18b5 ปรับแขน มือจับอุปกรณ์ และ S20 รวมภาพจัดใหม่ 41 ช็อตและเก็บภาพต้นทาง 8 ช็อต รอเจ้าของตรวจคอนแทคชีตก่อนเรนเดอร์จริง
 
 > **ทิศทางล่าสุดจากเจ้าของ:** ระบบผลิตหลักคือ **Stage 2.5D (HD-2D, Three.js + SwiftShader) + P9 + Studio + Gemini TTS + QC/Delivery** · **EP001 จะรีบูตใหม่ทั้งหมดบนระบบ 2.5D** (งาน EP001 2D ยุคเก่า V1/V2/v1.4 และประวัติก่อน 2.5D ปิดเข้า Archive ที่ [`docs/archive/PROJECT_STATUS_PRE_25D.md`](docs/archive/PROJECT_STATUS_PRE_25D.md) — ไม่ต้องเปิดอ่านเป็นค่าเริ่มต้น) · **เสียงและ Asset ที่ใช้ซ้ำได้** (Signature B, Charon TTS, Casting, P9, `T14–T48`) รวมไว้ใน [ASSET_INDEX.md](ASSET_INDEX.md) · โฟลเดอร์ Drive หลัก: [`What if : Thailand`](https://drive.google.com/drive/folders/1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD) (`1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD`)
 
