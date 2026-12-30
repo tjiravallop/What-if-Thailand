@@ -1,0 +1,57 @@
+{
+  "assetId": "prop_phone_feed_screen",
+  "priority": "P1",
+  "category": "UI_Phone_Feed",
+  "targetPhoneGlb": ".agents/skills/wit-stage-onescene/assets/ep003/phone_light.glb",
+  "targetPhoneBoundsMeters": {
+    "min": [
+      -0.038,
+      0.0,
+      -0.011
+    ],
+    "max": [
+      0.0415,
+      0.158,
+      0.0095
+    ],
+    "dims": [
+      0.0795,
+      0.158,
+      0.0205
+    ]
+  },
+  "screenPlaneOverlayMeters": {
+    "width": 0.071,
+    "height": 0.144,
+    "localCenter": [
+      0.00175,
+      0.08,
+      0.0102
+    ],
+    "normalAxis": "+Z",
+    "note": "Place a MeshBasicMaterial plane at localCenter (+0.7mm proud of front glass z=0.0095) as child of phone_light.glb."
+  },
+  "shotsUsed": [
+    "S03",
+    "S04",
+    "S22",
+    "S23",
+    "S27",
+    "S36"
+  ],
+  "files": {
+    "feed1750Opaque3DScreen": "episodes/EP001/art_production/ui/phone_feed_1750_asok.png",
+    "feed1750TransparentOverlay": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
+    "feed1809Warning18_4K": "episodes/EP001/art_production/ui/phone_feed_1809_warning.png",
+    "feed1733Map6Stations": "episodes/EP001/art_production/ui/phone_feed_1733_clip_map.png"
+  },
+  "brandSafety": {
+    "unbranded": true,
+    "note": "Zero third-party social platform logos or watermarks; mock share count 18.4K matches EP001_DIRECTION_V4.md S23."
+  },
+  "rights": {
+    "status": "ORIGINAL_PENDING_REVIEW",
+    "internalOnly": true,
+    "verifiedForExternalRelease": false
+  }
+}

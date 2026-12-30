@@ -1,0 +1,36 @@
+{
+  "assetId": "asok_stairs_ep001_kit",
+  "priority": "P0",
+  "category": "BTS_Set_Module",
+  "modulePath": "episodes/EP001/art_production/sets/asok_stairs_ep001_kit.js",
+  "globalExport": "window.EP001AsokStairsKit.buildAsokStairs3D(T, opts)",
+  "coordinateSourceOfTruth": {
+    "artBlockoutSpec": "creative/p3g/art/ASOK_BLOCKOUT_SPEC.json (SHA 6f07468)",
+    "oneSceneStageRef": "origin/wit/p3/g-camera:creative/p3g/camera/s19_21_stage.js (SHA bf54b40)",
+    "columnOmissionRule": "Platform column at (4.65, y, 7.20) is STRICTLY OMITTED so stair entry and x=4.70 return lane stay clear; only column (4.65, 1.80, 2.40) exists."
+  },
+  "shotsUsed": ["S01", "S02", "S19", "S20"],
+  "replacesOrExtends": "Extends inline stairsWorld proxy in s19_21_stage.js into a reusable importable JS kit with S01 Hero Wet Rail detail, S02 Skywalk canopy framing, and real PNG sign mounts.",
+  "anchorsMeters": {
+    "s01HeroRailGrip": [6.0, 0.2686, 8.68],
+    "stairTopEntry": [5.15, 0.0, 7.54],
+    "landingTurnPoint": [5.165, -1.6, 11.05],
+    "khehaSignMount": [4.58, 0.85, 10.12],
+    "asokSignMount": [5.15, 2.75, 7.12],
+    "lowerStreetExit": [1.25, -3.2, 11.425]
+  },
+  "mountedSignTextures": {
+    "khehaTex": "episodes/EP001/art_production/signs/sign_return_to_kheha_landing_decal.png",
+    "asokTex": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png"
+  },
+  "cutawayGroups": {
+    "s20CutawayRail": "Set visible=false in S20 MS side view so G03 feet/hips/turn read unobstructed.",
+    "staticSideCutaway": "Set visible=false only in diagnostic side elevation renders."
+  },
+  "s01VibrationHook": "setRailVibration(phaseRad, ampM=0.0045) oscillates heroRailGrp along X/Y for S01 F0-35.",
+  "rights": {
+    "status": "ORIGINAL_PENDING_REVIEW",
+    "internalOnly": true,
+    "verifiedForExternalRelease": false
+  }
+}

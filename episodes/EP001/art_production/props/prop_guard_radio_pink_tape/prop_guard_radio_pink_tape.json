@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "EP001-PROD-PROP-1.0",
+  "propId": "prop_guard_radio_pink_tape",
+  "replacesGapId": "gap:prop_guard_radio_pink_tape",
+  "thaiName": "วิทยุสื่อสาร รปภ. พันเทปชมพู (ล็อกปลายพับ 22° S03/S11/S30)",
+  "branch": "wit/ep001/art-production",
+  "priority": "P0",
+  "shots": [
+    "S03",
+    "S10",
+    "S11",
+    "S13",
+    "S29",
+    "S30"
+  ],
+  "rights": {
+    "internalOnly": true,
+    "licenseStatus": "ORIGINAL_PENDING_REVIEW",
+    "rightsFlag": "ORIGINAL_PENDING_REVIEW",
+    "note": "สร้างใหม่แบบออฟไลน์ไม่มีโลโก้แบรนด์จริง ใช้ภายในสำหรับ EP001 Rough Cut เท่านั้น ห้ามเผยแพร่ก่อนผ่าน G7"
+  },
+  "separationRule": {
+    "strictSeparationFrom": "glb:prop_g03_card_yellow_tape",
+    "pinkTapeHex": "#E0488A",
+    "g03YellowTapeHex": "#F2C92E",
+    "hueSeparationDeg": 275,
+    "rule": "วิทยุเทปชมพูเป็นของ รปภ. 05/05A/Z05 เท่านั้น ห้ามสลับกับสายบัตรเทปเหลืองของ G03 (W05/T05)"
+  },
+  "deliverables": {
+    "glb": {
+      "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
+      "format": "glTF 2.0 Binary (.glb)",
+      "loaderCompatibility": [
+        "OneSceneGLB.parseGLB",
+        "onescene.py resolve_asset",
+        "Stage 2.5D unlit FrontSide"
+      ],
+      "defaultHeightM": 0.245,
+      "sizeBytes": 53424,
+      "sha256": "aead6499fd16ae170d63c092bf3f1cb20fcaf1f4e40be69ef9d4337fd145b106",
+      "verts": 1546,
+      "tris": 716,
+      "primitives": 17,
+      "dims_m": [
+        0.088,
+        0.245,
+        0.0524
+      ],
+      "normalizedAnchors_m": {
+        "beltClipBack": [
+          0.0082,
+          0.095,
+          -0.0253
+        ],
+        "handGrip": [
+          0.0082,
+          0.068,
+          -0.0128
+        ],
+        "pttButton": [
+          -0.0273,
+          0.095,
+          0.0012
+        ],
+        "pinkTapeCenter": [
+          0.0082,
+          0.048,
+          0.0236
+        ],
+        "pinkTapeFoldCenter": [
+          0.0377,
+          0.036,
+          0.0258
+        ],
+        "pinkTapeFoldTip": [
+          0.044,
+          0.0355,
+          0.0258
+        ],
+        "antennaTip": [
+          0.0262,
+          0.245,
+          0.0012
+        ],
+        "wristStrapLoop": [
+          -0.0388,
+          0.074,
+          -0.0068
+        ]
+      }
+    },
+    "sprites": {
+      "front": {
+        "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/sprites/front.png",
+        "dimensions": [
+          512,
+          1024
+        ],
+        "alphaMode": "straight_alpha",
+        "sha256": "1cd7c86461bde16609633a25b57e6a1d5c9ed07c4d908537a37e7d4bb0bb9a0a"
+      },
+      "back": {
+        "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/sprites/back.png",
+        "dimensions": [
+          512,
+          1024
+        ],
+        "alphaMode": "straight_alpha",
+        "sha256": "6a47c45eadf47ae8cbc0e68b9d84d702a4ca816962e69e341ec173f3c94436b9"
+      }
+    }
+  },
+  "continuityLock": {
+    "foldLocation": "มุมล่างขวาด้านหน้า (+X) ของแถบเทปชมพู #E0488A สูง 34 มม.",
+    "foldGeometry": "ปลายเทปพับย้อนขนาด 12x9 มม. มุมเผย 22° โผล่พ้นขอบขวา +3.4 มม.",
+    "flipCheckRule": "มองด้านหน้า (+Z): ปุ่ม PTT และสายคล้องอยู่ซ้าย (-X), เสาอากาศและปลายเทปพับชมพูอยู่ขวา (+X) — ห้ามใช้ scale.x = -1",
+    "shotsVerified": [
+      "S03",
+      "S11",
+      "S30"
+    ]
+  },
+  "coordinateSeparation": {
+    "handedness": "right_handed_threejs",
+    "axes": "+X anatomical left (viewer right at front 0°), -X anatomical right, +Y up, +Z front",
+    "ownerActor": {
+      "pair": "05/05A (S29-30) & 05/Z05 (S10-13)",
+      "profile": "R06",
+      "heightM": 1.8
+    },
+    "sockets": {
+      "waist_belt_right": {
+        "anchor": "beltClipBack",
+        "localPos_m": [
+          -0.149,
+          0.968,
+          0.045
+        ],
+        "rotationDeg_xyz": [
+          0.0,
+          -25.0,
+          0.0
+        ]
+      },
+      "hand_right_ptt_s30": {
+        "anchor": "handGrip",
+        "localPos_m": [
+          -0.125,
+          1.38,
+          0.235
+        ],
+        "rotationDeg_xyz": [
+          -10.0,
+          -18.0,
+          0.0
+        ]
+      },
+      "door_sill_drop_s03_s11": {
+        "anchor": "pinkTapeFoldCenter",
+        "note": "ตกกระทบขอบร่องประตู/พื้นแล้วหมุนให้ด้านหน้า (+Z) หงายขึ้นเห็นปลายเทปพับ 22° ชัด"
+      }
+    }
+  },
+  "oneSceneImportSnippet": {
+    "id": "prop_guard_radio_pink_tape",
+    "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
+    "heightM": 0.245,
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "anchors": {
+      "beltClipBack": [
+        0.0082,
+        0.095,
+        -0.0253
+      ],
+      "handGrip": [
+        0.0082,
+        0.068,
+        -0.0128
+      ],
+      "pttButton": [
+        -0.0273,
+        0.095,
+        0.0012
+      ],
+      "pinkTapeCenter": [
+        0.0082,
+        0.048,
+        0.0236
+      ],
+      "pinkTapeFoldCenter": [
+        0.0377,
+        0.036,
+        0.0258
+      ],
+      "pinkTapeFoldTip": [
+        0.044,
+        0.0355,
+        0.0258
+      ],
+      "antennaTip": [
+        0.0262,
+        0.245,
+        0.0012
+      ],
+      "wristStrapLoop": [
+        -0.0388,
+        0.074,
+        -0.0068
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "assetId": "sign_route_strip_e4_e5",
+  "priority": "P0",
+  "category": "Thai_Signs_BTS",
+  "shotsUsed": [
+    "S04",
+    "S05",
+    "S21",
+    "S24",
+    "S35",
+    "S37",
+    "S40"
+  ],
+  "files": {
+    "overheadStandard": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_overhead.png",
+    "safeTrapGreen": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_green.png",
+    "sixStationsRed": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_red.png"
+  },
+  "stationOrderLeftToRight": [
+    "E3 นานา",
+    "E4 อโศก",
+    "E5 พร้อมพงษ์",
+    "E6 ทองหล่อ",
+    "E7 เอกมัย",
+    "E8 พระโขนง",
+    "E9 อ่อนนุช",
+    "E10 บางจาก"
+  ],
+  "directionalContinuity": {
+    "S05_S21_S24": "E5 พร้อมพงษ์ sits strictly 1 stop RIGHT of E4 อโศก.",
+    "S35_S40": "Inbound train moves RIGHT-TO-LEFT from E10 บางจาก (#1) -> E9 -> E8 -> E7 -> E6 -> E5 พร้อมพงษ์ (#6); E4 อโศก stays greyed outside the 6-station count."
+  },
+  "dimensionsMeters": {
+    "width": 1.42,
+    "height": 0.175,
+    "depth": 0.03
+  },
+  "kitCompatible": "kit:route",
+  "mountHint": {
+    "trainHeaderWorldPosM": [
+      1.31,
+      2.38,
+      0.0
+    ],
+    "note": "Exact aspect 2048x256 (8:1) matching kit:route header plane in s19_21_stage.js."
+  },
+  "rights": {
+    "status": "ORIGINAL_PENDING_REVIEW",
+    "internalOnly": true,
+    "verifiedForExternalRelease": false
+  }
+}
