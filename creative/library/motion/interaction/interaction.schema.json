@@ -1,0 +1,23 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "oneOf":[{"$ref":"#/$defs/recipe"},{"$ref":"#/$defs/attachment"}],
+ "$defs":{
+  "recipe":{"type":"array","minItems":6,"maxItems":6,"prefixItems":[
+   {"type":"string","pattern":"^I(0[1-9]|1[0-2])$"},
+   {"type":"string"},{"type":"string"},
+   {"type":"number","minimum":0.44},
+   {"type":"integer","minimum":0,"maximum":18},
+   {"type":"array","minItems":2,"maxItems":5,"items":{"enum":["walk","idle","stop","run","turn","talk","wave"]}}
+  ]},
+  "attachment":{"type":"object","additionalProperties":false,
+   "required":["scene","frame","actor","type","prop","attachment","at_m","status"],
+   "properties":{
+    "scene":{"type":"string"},"frame":{"type":"integer","minimum":0},
+    "actor":{"type":"string"},"prop":{"type":"string"},
+    "type":{"enum":["reach","grasp","hold","handoff","release"]},
+    "attachment":{"enum":["R.hand","L.hand"]},
+    "at_m":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
+    "status":{"const":"FIXTURE"}
+   }}
+ }
+}

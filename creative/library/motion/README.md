@@ -112,3 +112,7 @@ node acting-preview.cjs /tmp/acting-output
 - โหมด blind ใช้ภาพศีรษะพื้นฐานที่ไม่เรียก expression ตามอารมณ์ เนื่องจาก Rig รุ่นนี้ไม่มี neutral ในแผ่นหน้าด้านข้าง จึงใช้มุม 45° แทนช่วงที่ต้องเรียกแผ่นนั้น ความละเอียดของทิศมองจึงลดลง สัญญา 02 ยังรอเทียบกับไฟล์จริง ตรวจ assets 6d97fc6 แล้ว
 - ทดสอบจากโฟลเดอร์ motion ด้วย node emotional/test.cjs และ node emotional/trials.cjs แบบไม่เรนเดอร์ หากต้องสร้างใหม่ให้ส่ง path โฟลเดอร์ว่างต่อท้าย trials.cjs ผลอยู่ใน emotional/qa.json หน่วยเดียวกับ Phase 1 โดย peakAt นับจากต้นข้อ ทดสอบ seek กลับจากปลายข้อไปกึ่งกลาง
 - รวม 1,505 เฟรม ล็อกเท้า 1,426 ช่วง คลาดต่ำกว่า 0.001 มม. เท้าอิสระใกล้พื้นขยับสูงสุด 9.1 มม./เฟรม ไม่พบแขนผ่านแกนลำตัวตามเกณฑ์ประมาณใน ACTING.md การขยับปลายเท้าซ้ายใน Sequence 1 F159 มีผลต่างอันดับสองสูงสุด 214.7 มม./เฟรม² จากท่าวิ่งเดิม ตรวจด้วยสายตาก่อนใช้จริง การทายอารมณ์ยังต้องทดสอบกับผู้ชม
+
+## Multi-Actor Interaction Phase 1
+
+[สกิล](interaction/SKILL.md) · [สูตร](interaction/recipes.json) · [สัญญาและผลตรวจ](interaction/README.md) · [JSON Schema](interaction/interaction.schema.json)

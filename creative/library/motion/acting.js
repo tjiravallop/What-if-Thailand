@@ -2,7 +2,7 @@
 ;(function(root){
  'use strict'
  const gait=['f3.walk','f3.walkSlow','f3.run']
- const allowed=[...gait,'f3.idleBreath','f3.brake','stop','flinch','retreat','freeze','cover','flee','pick','scroll','pant']
+ const allowed=['talk','wave',...gait,'f3.idleBreath','f3.brake','stop','flinch','retreat','freeze','cover','flee','pick','scroll','pant']
  const overlays=['whip','glance','view.h.look']
  const checked=(x,min,max,int=false)=>{
   if(!Number.isFinite(x)||x<min||x>max||int&&!Number.isInteger(x))throw Error('Invalid acting control '+x)

@@ -338,5 +338,5 @@
   try{root.OneSceneCore=prepared.facade;return root.initOneScene(prepared.payload)}
   finally{root.OneSceneCore=core}
  }
- root.WitMotion=Object.freeze({ids,masterIds,projectMaster,compile,prepare,init,joints})
+ root.WitMotion=Object.freeze({ids,masterIds,projectMaster,compile,prepare,init,joints,paint})
 })(globalThis)
