@@ -32,7 +32,7 @@ function track(pair,kind,delay,emotion,tempo){
  cache.set(key,t)
  return t
 }
-function compile(row,seed=17){
+function compile(row,seed=17,attachment=null){
  const [id,title,,gap,delay,kinds]=row,n=+id.slice(1)
  if(gap<.44||gap>3||delay<0)throw Error('Unsafe spacing or delay')
  const actors=kinds.map((kind,j)=>{
@@ -85,7 +85,7 @@ function compile(row,seed=17){
   }
   let anchor
   if(n===7||n===8){
-   anchor=n===7?[0,1.18,0]:b.point(b.p.arms[0].sh)
+   anchor=n===7?[0,1.18,0]:b.point(attachment?attachment.anchors(b.p).rightShoulder:b.p.arms[0].sh)
    // Two-link solve, reach limited by actual arm length.
    for(const [j,u] of (n===7?people:[a]).entries()){
     const w=n===7?smooth((frame-(j?26:8))/18)*(1-smooth((frame-(j?76:56))/16)):

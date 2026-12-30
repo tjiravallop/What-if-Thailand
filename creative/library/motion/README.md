@@ -116,3 +116,7 @@ node acting-preview.cjs /tmp/acting-output
 ## Multi-Actor Interaction Phase 1
 
 [สกิล](interaction/SKILL.md) · [สูตร](interaction/recipes.json) · [สัญญาและผลตรวจ](interaction/README.md) · [JSON Schema](interaction/interaction.schema.json)
+
+## Multi-Actor Interaction Phase 2
+
+[Skill](interaction2/SKILL.md) · [QA และ Performance](interaction2/REPORT.md) · [สัญญา Anchor และ Audio](interaction2/contract.schema.json) · [ข้อมูลวัด](interaction2/performance.json)

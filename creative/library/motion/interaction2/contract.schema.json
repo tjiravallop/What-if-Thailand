@@ -1,0 +1,18 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"Interaction 2 | 24 fps | +Y up, metres",
+ "$defs":{
+  "xyz":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
+  "anchor":{"type":"object","required":["shot","frame","owner","at_m"],"properties":{
+   "shot":{"enum":[0,2,3]},"frame":{"type":"integer","minimum":0,"maximum":95},
+   "owner":{"enum":["world","A","B"]},"at_m":{"$ref":"#/$defs/xyz"}}},
+  "step":{"type":"object","required":["scene","actor","frame","motion","type","foot","part","surface","speed_mps","at_m","distance_m","pan"],"properties":{
+   "scene":{"type":"string"},"actor":{"type":"string"},"frame":{"type":"integer","minimum":0},
+   "motion":{"enum":["f3.walk","f3.run"]},"type":{"const":"foot_contact"},
+   "foot":{"enum":["R","L"]},"part":{"enum":["R.heel","L.heel","R.toe","L.toe"]},
+   "surface":{"type":"string"},"speed_mps":{"type":"number","minimum":0},
+   "at_m":{"$ref":"#/$defs/xyz"},"distance_m":{"type":"number","minimum":0},
+   "pan":{"type":"number","minimum":-1,"maximum":1}}}
+ },
+ "oneOf":[{"$ref":"#/$defs/anchor"},{"$ref":"#/$defs/step"}]
+}
