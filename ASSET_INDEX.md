@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- EP001 V5.1 • ชุดภาพตรวจ 49 ช็อต สำหรับใช้ภายใน ดู episodes/EP001/onescene_v1/boards/README.md
+
 สารบัญ Ref กลางจุดเดียวสำหรับ **Antigravity ↔ Codex** ใช้หยิบ **เสียง/Rig/ฉากที่ใช้ซ้ำได้** (รวมถึงสำหรับรีบูต **EP001 2.5D**) และหา File ID บน Google Drive โดยไม่ต้องอ่านประวัติเก่าใน `docs/archive/`
 
 - **GitHub Repo (Source of Truth งานโค้ด/สกิล/สเปก/สถานะ):** ยึดฐานล่าสุดสาย **`wit/p2/integration` / `wit/p2/slim-25d` / `work`** *(อย่าทำงานจาก `main` เก่า)*
