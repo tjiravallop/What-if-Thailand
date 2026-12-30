@@ -8,6 +8,8 @@
 
 [แม่กินแล้ว V1](episodes/standalone/three-stories-v1/03-rain.md) ผ่านบทแล้ว [ชุดรอบสอง](episodes/standalone/three-stories-v2/README.md) แยกตัวเลือกเล่าคนเดียวของแม่กินแล้ว พร้อมลงฝั่งไหน V2 และเงาตัวสุดท้าย V2 รอรีวิว บน `wit/standalone/three-stories-v1` แยกจาก EP001–006 ยังไม่ได้อัดเสียงหรือเรนเดอร์
 
+[05 ข้ามรถติด V1](episodes/standalone/05-skip-traffic/05-skip-traffic.md) บทตอนเดียวจบ 02:10 ใช้ผู้เล่าคนเดียว รอเจ้าของรีวิว ยังไม่ได้ทดสอบเสียงจริงหรือเรนเดอร์
+
 ---
 
 ## ส่งต่อ EP001 · 28 ธ.ค. 2026
