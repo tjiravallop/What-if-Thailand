@@ -1,7 +1,7 @@
 const T=THREE,V=(...a)=>new T.Vector3(...a),ink='#182337',lime='#abe044',gold='#ffd35a',white='#fff8e4'
-const canvas=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a.getContext('2d')}
+const canvas=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a.getContext('2d',{willReadFrequently:true})}
 const g=canvas(540,960),{sin,cos,PI}=Math
-let sc,cam,n,cue,over,dispose=[]
+let projection,parts,sc,cam,n,cue,over,dispose=[]
 function mesh(geo,color,x,y,z,parent=sc) {
  const m=new T.Mesh(geo,new T.MeshBasicMaterial(typeof color=='object'?color:{color}))
  m.position.set(x,y,z);parent.add(m);return m
@@ -33,11 +33,11 @@ function arm(p,i,x,y,bend=1){
 function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,grey=false){
  const pair=id=='Z'?['05','Z05']:[id,id.startsWith('W')?'T'+id.slice(1):id+'A']
  const rig=F3Wardrobe.bind(...pair),pose=rig.sample(action,u),p=F3Motion.project(angle,action,u,rig,pose,{elevation:.045})
- const c=canvas(1080,1296),k=4,r=.00692
- if(n===13&&rig.zombie){
+ const c=projection?g:canvas(1080,1296),k=4,r=.00692
+ if(rig.zombie){
   // F3Motion.project omits the infected flag consumed by P9.drawPart.
   p.z=rig.zombie
-  p.zHeadScale=.86 // Profile cap clearance in this framing only.
+  p.zHeadScale=.86*(p.zHeadScale??1)
  }
  if(mod)mod(p)
  if(mod){
@@ -55,7 +55,9 @@ function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,
  }
  }
  setupHands(p,id)
- c.setTransform(k,0,0,k,540,1184);P9.drawPart(c,{angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action},p,'motion')
+ if(projection)projection(c,p);else c.setTransform(k,0,0,k,540,1184)
+ P9.drawPart(c,{angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action},p,'motion')
+ if(projection)return
  const o=plane(c.canvas,x,y+134*r,z,270*r,324*r)
  o.rotation.y=Math.atan2(cam.position.x-x,cam.position.z-z);o.renderOrder=3
  if(grey)o.material.color.set('#63758e')
@@ -76,6 +78,7 @@ function draw(i,f){
  if([1,2,3,4,5,9,10,11,12,13,20,29,30,32,34].includes(n))station()
  else if([6,7,8,15,16,17,18].includes(n))street()
  else outside()
+ if(parts)prepareParts()
  renderer.render(sc,cam);g.drawImage(renderer.domElement,0,0)
  for(let fn of over)fn()
  const vig=g.createRadialGradient(270,450,180,270,450,620);vig.addColorStop(0,'#15223b00');vig.addColorStop(1,'#0e1a313f');g.fillStyle=vig;g.fillRect(0,0,540,960)
@@ -198,7 +201,7 @@ function taxi(x,z,pink=false,open=false){
  box(x-1.95,.707,z+.755,.18,.19,.26,'#ff4c34',true)
  if(open){
  box(x-.84,.91,z+.93,1.01,1.14,.044,ink)
- const a=new T.Group();a.position.set(x-.31,0,z+.96);a.rotation.y=1.02;sc.add(a)
+ const a=new T.Group();a.position.set(x-.31,0,z+.96);a.rotation.y=1.02;sc.add(a);if(parts)parts.door=a
  for(let [y,h,c] of [[.606,.61,col],[1.17,.54,gold],[1.186,.42,'#41556a']])box(-.51,y,0,1,h,.08,c,true,a)
  box(-.49,1.18,.06,.9,.38,.02,'#41556a',true,a)
  }
@@ -238,7 +241,7 @@ function street(){
  if(n===15||n===18){
  view([3.78,6.15,4.19],[0,.58,-1.11],53)
  for(let j=0;j<4;j++)actor(['13','01','07','03'][j],-1.75+j*1.15,.078,.62+j*.29,45,'runPanic',.13+j*.23,'fear')
- if(n===18)over.push(()=>{g.strokeStyle='#ff6046';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(21,563);g.lineTo(91,489);g.lineTo(122,429);g.stroke();circle(122,429,12,'#ff6046')})
+ if(n===18)over.push(()=>{g.strokeStyle='#ff6046';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(21,563);g.lineTo(21+70*Math.min(1,cue.phase*3),563-74*Math.min(1,cue.phase*3));const t=Math.max(0,Math.min(1,cue.phase*3-1));if(cue.phase>=1/3)g.lineTo(91+31*t,489-60*t);g.stroke();if(t>0)circle(91+31*t,489-60*t,12,'#ff6046')})
  }else{
  view(n===17?[-2.38,.56,2.86]:[-.49,1.46,4.63],[n===17?-.69:-.375,.93,.46],n===17?53:51)
  actor('W08',-.91,.01,.31,135,n===17?'pickupLow':'idleBreath',n===17?.266:.12,'worry',p=>arm(p,1,37,-118,-.6))
@@ -277,6 +280,11 @@ function forecourt(){
 function rect(c,x,y,w,h,col,r=0){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
 function route(c,x,y,scale,count,light=false){
+ const ch=cue.channels
+ if(n===35)count=ch.station1
+ if(n===36)count=Math.floor(ch.fingerStop)
+ if(n===37)count=3+ch.station4+ch.station5
+ if(n===40)count=5+Math.round(ch.door6)
  c.save();c.translate(x,y);c.scale(scale,scale)
  let labels=['อโศก','พร้อมพงษ์','ทองหล่อ','เอกมัย','พระโขนง','อ่อนนุช','บางจาก']
  rect(c,-86,-147,1132,285,light?'#efece1':'#142238',8)
@@ -333,7 +341,7 @@ function handScreen(){
  strokeHand(g,'M0 23 Q0 0 21 0 L'+l+' 0 q26 15 0 37 L17 40 Q0 40 0 23Z',skin,3.5)
  rect(g,l-15,7,21,21,'#ffd394',8);g.restore()
  }
- g.translate(n===36?49:123,n===36?46:96);g.rotate(-.44)
+ g.translate(n===36?49-36*(cue.channels.fingerStop-2):123,n===36?46:96-108*(cue.channels.swipe||cue.channels.closeAttempt||0));g.rotate(-.44)
  rect(g,-29,-14,61,293,ink,26);rect(g,-26,-11,55,291,skin,25);rect(g,-16,1,34,44,'#ffd394',16);rect(g,-14,65,31,2,'#b67042')
  rect(g,-35,136,188,239,ink,53);rect(g,-32,139,181,236,skin,52)
  }
@@ -348,11 +356,11 @@ function outside(){
  rect(g,0,0,540,960,'#0c1831a5')
  if(n===24){route(g,118,390,1.83,0,true);rect(g,164,381,202,17,'#94c935',8);dot(g,411,390,44,lime);letter(g,'E5',411,404,34,ink);letter(g,'ลงก่อนหนึ่งสถานี',270,764,31)}
  else if(n===40){
- rect(g,0,265,540,423,'#142238');letter(g,'ประตูเปิดแล้ว',270,348,38);route(g,45,486,.47,6);letter(g,'6 / 6',270,635,54,lime)
+ rect(g,0,265,540,423,'#142238');letter(g,'ประตูเปิดแล้ว',270,348,38);route(g,45,486,.47,6);letter(g,(5+Math.round(cue.channels.door6))+' / 6',270,635,54,lime)
  }else{
  rect(g,-2,238,544,482,'#142238');letter(g,'สายสุขุมวิท',270,301,32,white)
  route(g,n===35?-584:-217,474,1.01,n===35?1:5)
- letter(g,n===35?'1 / 6':'5 / 6',270,665,36,lime)
+ letter(g,(n===35?cue.channels.station1:3+cue.channels.station4+cue.channels.station5)+' / 6',270,665,36,lime)
  }
  })
  return
@@ -369,6 +377,7 @@ function outside(){
  box(0,1.157,1.63,.28,.025,.27,lime,true)
  box(0,1.175,1.63,.24,.015,.24,ink,true)
  box(.021,1.193,1.65,.192,.013,.117,'#599db5',true).rotation.y=.22
+ const handStart=sc.children.length
  const ball=(x,y,z,w,h,d,color)=>{let o=mesh(new T.SphereGeometry(1,20,14),color,x,y,z);o.scale.set(w,h,d);return o}
  for(let i=0;i<4;i++){
  const z=1.63+i*.026
@@ -383,6 +392,7 @@ function outside(){
  ball(.084,1.241,1.682,.019,.004,.013,'#ffdfb0')
 
  bar([.238,1.193,1.723],[.461,1.125,1.82],.053,'#eaa465');bar([.297,1.174,1.749],[.46,1.125,1.82],.07,'#176568')
+ if(parts)parts.hand=sc.children.slice(handStart)
  return
  }
  if(n>=41&&n<=43){
@@ -403,7 +413,7 @@ function outside(){
  }
  if(n>=41)over.push(()=>{
  for(let j=0;j<95;j++){
- let x=j*139%547,y=j*283%941
+ let x=(j*139+547-cue.frame*3%547)%547,y=(j*283+cue.frame*17)%941
  g.strokeStyle='#dbedff62';g.lineWidth=j%3===0?2:1;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+14);g.stroke()
  }
  })

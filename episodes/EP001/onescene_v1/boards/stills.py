@@ -49,7 +49,7 @@ if __name__=='__main__':
  server=ThreadingHTTPServer(('127.0.0.1',0),Files)
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as pw:
-  b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+  b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--disable-accelerated-2d-canvas','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
   p=b.new_page()
   p.on('pageerror',lambda e:print(e,flush=True))
   p.goto(url(here/'index.html'))
@@ -60,9 +60,12 @@ if __name__=='__main__':
    if (out/f"S{i:02}.png").exists():images[k]=url(out/f"S{i:02}.png")
   radio=base64.b64encode(next(art.rglob('*.glb')).read_bytes()).decode()
   mat=json.loads((rig.parent/'environments/stage_25d_art/p3/MATERIAL_LIBRARY.json').read_text())
-  p.evaluate("""async ([img,r,m,s,plan])=>{window.sample=(await import(s)).prepare(plan).sample;window.img={};window.radioData=r;window.library=m; await Promise.all([F3Rig.ready,F3Wardrobe.ready,...Object.entries(img).map(([k,v])=>{let el=window.img[k]=new Image();el.src=v;return el.decode()})]);window.renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(540,960);renderer.outputColorSpace=THREE.SRGBColorSpace}""",[images,radio,mat,url(mot/'onescene.mjs'),plan])
+  p.evaluate("""async ([img,r,m,s,plan])=>{window.sample=(await import(s)).prepare(plan).sample;window.img={};window.radioData=r;window.library=m; await Promise.all([F3Rig.ready,F3Wardrobe.ready,...Object.entries(img).map(([k,v])=>{let el=window.img[k]=new Image();el.src=v;return el.decode()})]);window.renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setSize(540,960);renderer.outputColorSpace=THREE.SRGBColorSpace}""",[images,radio,mat,url(mot/'onescene.mjs'),plan])
   print('READY',flush=True)
-  if sys.argv[1]=='review':
+  if sys.argv[1]=='motion':
+   from motion import render
+   render(p,here,root,rows,locked,frames,sys.argv[2:])
+  elif sys.argv[1]=='review':
    while True:
     req=out/'request'
     if not req.exists():time.sleep(.25);continue

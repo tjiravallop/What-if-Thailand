@@ -69,13 +69,20 @@ function handset(p,ear=false){
 }
 function setupHands(p,id){
  if(id==='Z'){
+ if(n!==13){
  reach(p,0,[-27,-142],[-36,-109])
  reach(p,1,[28,-143],[25,-106])
+ }
  if(n===9)reach(p,1,[36,-152],[62,-140])
  if(n===10)reach(p,0,[-39,-149],[-23,-130])
  if(n===13){
  // Retain the rig's approach, pinning the near hand as the grip closes.
  const t=Math.min(1,cue.channels.guardGrip/.65),arm=p.arms[0]
+ if(projection){
+  const lift=Math.min(1,cue.phase*1.48)
+  arm.elbow[0]=30+lift*7;arm.elbow[1]=-116-13*lift
+  arm.hand[0]=39+lift*15;arm.hand[1]=-87-46*lift
+ }
  const blend=(from,x,y)=>[from[0]*(1-t)+x*t,from[1]*(1-t)+y*t]
  reach(p,0,blend(arm.elbow,51,-132),blend(arm.hand,79,-134),'grasp')
  reach(p,1,[16,-126],[19,-91])
@@ -84,7 +91,10 @@ function setupHands(p,id){
  if(n===2)reach(p,1,[34,-152],[51,-150],'grasp')
  }
  if(id==='26'&&(n===2||n===13)){
- if(n===13)reach(p,0,[-26,-145],[-62,-110],'radio')
+ if(n===13){
+ const offer=projection?cue.channels.offerLeft:1
+ reach(p,0,[-26,-145],[-28-34*offer,-94-16*offer],'radio')
+ }
  else reach(p,0,[-27,-146],[-61,-144],'hold')
  reach(p,1,[31,-148],[36,-108])
  }
