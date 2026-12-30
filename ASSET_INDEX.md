@@ -11,7 +11,7 @@
 
 [ชุดแรก](episodes/standalone/three-stories-v1/README.md) และ [รอบสอง](episodes/standalone/three-stories-v2/README.md) ใช้ T47/T48 เป็นฐานโรงงาน T17/T25 เป็นฐานรถไฟฟ้า T28/T29 เป็นฐานครัว รายการเพิ่มใน V2 รวมกระดานรายชื่อ รถรับส่ง และแผงจอโฆษณาเต็มผนัง ดูท้ายบทแต่ละเรื่อง ยังไม่ผูกตัวละครหรือสร้างแอสเซ็ตเพิ่ม
 
-[05 ข้ามรถติด V1](episodes/standalone/05-skip-traffic/05-skip-traffic.md) อ้างอิง T31/T32 สำหรับแท็กซี่ รายการภาพที่ต้องเตรียมเพิ่มอยู่ท้ายบท ยังไม่ผูก ID หรือผลิตแอสเซ็ตใหม่
+[05 ข้ามรถติด V2](episodes/standalone/05-skip-traffic/05-skip-traffic-V2.md) แทน [V1](episodes/standalone/05-skip-traffic/05-skip-traffic.md) อ้างอิง T31/T32 เพิ่มป้าย “พ่อหยอด หนูแคะ” ปากกาน้ำเงินและรอยหมึกที่นิ้วโป้ง รายการอื่นอยู่ท้ายบท ยังไม่ผูก ID หรือผลิตแอสเซ็ตใหม่
 
 ---
 
