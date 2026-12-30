@@ -4,9 +4,9 @@
 
 ---
 
-## สิบเรื่องจบในตอน • ไอเดียผ่านทั้งชุด
+## สิบเรื่องจบในตอน • ไอเดียผ่านทั้งชุด มีบทขยาย V1 ครบสิบเรื่อง
 
-[สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต อีกหนึ่งเรื่องอยู่ขั้นแนวคิด
+[สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต
 
 [ผู้โดยสารคนสุดท้าย V1](episodes/standalone/ten/02-last-bus/README.md) บน `wit/standalone/ten-02-bus` รอ 00 ตรวจบทและช็อต 45 ช็อต 3,240 เฟรม 29 คิว Charon 16 ช็อตเว้นเสียง ยังขาดฉากในรถ ลานสะพาน และเสียงจริง
 
@@ -23,6 +23,8 @@
 [ร้านรับซ่อมความทรงจำ V1](episodes/standalone/ten/08-memory/README.md) บน `wit/standalone/ten-08-memory` รอ 00 ตรวจ 45 ช็อต 3,240 เฟรม 28 คิว Charon 17 ช็อตเว้นเสียง ตรวจแคช VM ก่อนผลิต
 
 [คะแนนความดี V1](episodes/standalone/ten/09-good-points/README.md) บน `wit/standalone/ten-09-good-points` รอ 00 ตรวจ 45 ช็อต 3,240 เฟรม 29 คิว Charon 16 ช็อตเว้นเสียง ตรวจแต้มและช่วงปิดระบบแล้ว รอตรวจ VM และผลิตภาพเสียง
+
+[วันนี้ลูกจะกลับบ้านไหม V1](episodes/standalone/ten/10-home/README.md) บน `wit/standalone/ten-10-home` รอ 00 ตรวจ 45 ช็อต 3,240 เฟรม 28 คิว Charon 17 ช็อตเว้นเสียง ตรวจเวลาโทรและคีย์เสียงซ้ำแล้ว รอตรวจ VM และผลิตภาพเสียง
 
 ---
 
