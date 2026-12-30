@@ -34,6 +34,11 @@ function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,
  const pair=id=='Z'?['05','Z05']:[id,id.startsWith('W')?'T'+id.slice(1):id+'A']
  const rig=F3Wardrobe.bind(...pair),pose=rig.sample(action,u),p=F3Motion.project(angle,action,u,rig,pose,{elevation:.045})
  const c=canvas(1080,1296),k=4,r=.00692
+ if(n===13&&rig.zombie){
+  // F3Motion.project omits the infected flag consumed by P9.drawPart.
+  p.z=rig.zombie
+  p.zHeadScale=.86 // Profile cap clearance in this framing only.
+ }
  if(mod)mod(p)
  if(mod){
  const palm=p.palm
@@ -101,7 +106,9 @@ function station(){
  }else if(n===13){
  view([4.8,.89,0],[2.27,1.044,-.1],50,-.025)
  actor("26",2.25,0,-.438,315,"idleBreath",.24,"fear")
- actor("Z",2.46,0,.457,90,"zWalkLurch",.19,"worry")
+ const guard=cue.actors.find(a=>a.actorId==='GUARD')
+ if(guard.pair!=="05/Z05"||!guard.zombie)throw Error("S13 guard mismatch")
+ actor("Z",2.46,0,.457,90,guard.motionIds[0].replace(/^f3\./,""),cue.phase,"infected")
  }else if(n===2){
  view([4.56,.89,0],[2.27,1.044,-.115],12,-.025)
  actor('26',2.25,0,-.365,315,'idleBreath',.24,'fear')

@@ -1,6 +1,6 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
-- EP001 V5.1 • ภาพเทียบมือและท่าจับอุปกรณ์ รวม S13 F0691 รอบ 3 สร้างด้วย episodes/EP001/onescene_v1/boards/grip.js และ sheets.py สำหรับตรวจภายใน
+- EP001 V5.1 • ภาพเทียบมือและท่าจับอุปกรณ์ รวม S13 F0691 รอบ 4 (P9 05/Z05 • zWalkReach) สร้างด้วย episodes/EP001/onescene_v1/boards/grip.js และ sheets.py สำหรับตรวจภายใน
 - EP001 V5.1 • ชุดภาพตรวจ 49 ช็อต สำหรับใช้ภายใน ดู episodes/EP001/onescene_v1/boards/README.md
 
 สารบัญ Ref กลางจุดเดียวสำหรับ **Antigravity ↔ Codex** ใช้หยิบ **เสียง/Rig/ฉากที่ใช้ซ้ำได้** (รวมถึงสำหรับรีบูต **EP001 2.5D**) และหา File ID บน Google Drive โดยไม่ต้องอ่านประวัติเก่าใน `docs/archive/`

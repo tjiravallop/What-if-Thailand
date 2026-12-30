@@ -74,7 +74,10 @@ function setupHands(p,id){
  if(n===9)reach(p,1,[36,-152],[62,-140])
  if(n===10)reach(p,0,[-39,-149],[-23,-130])
  if(n===13){
- reach(p,0,[51,-132],[79,-134],'grasp')
+ // Retain the rig's approach, pinning the near hand as the grip closes.
+ const t=Math.min(1,cue.channels.guardGrip/.65),arm=p.arms[0]
+ const blend=(from,x,y)=>[from[0]*(1-t)+x*t,from[1]*(1-t)+y*t]
+ reach(p,0,blend(arm.elbow,51,-132),blend(arm.hand,79,-134),'grasp')
  reach(p,1,[16,-126],[19,-91])
  p.arms[1].forceBehind=true;p.arms[1].layer=-10
  }
