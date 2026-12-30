@@ -6,6 +6,8 @@
 
 ## สิบเรื่องจบในตอน • ไอเดียผ่านทั้งชุด มีบทขยาย V1 ครบสิบเรื่อง
 
+[Audit R1 ครบสิบเรื่อง](episodes/standalone/ten/audit-v1/README.md) • ฐาน f097acf ตรวจบท ภาพ เสียงและเวลา 448 ช็อต เสนอทดลอง 87–124 วินาทีต่อตอน รวม 17:49 รอ 00 พิจารณา คง V1 เดิม ยังไม่เจนเสียงหรือเรนเดอร์
+
 [สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต
 
 [ผู้โดยสารคนสุดท้าย V1](episodes/standalone/ten/02-last-bus/README.md) บน `wit/standalone/ten-02-bus` รอ 00 ตรวจบทและช็อต 45 ช็อต 3,240 เฟรม 29 คิว Charon 16 ช็อตเว้นเสียง ยังขาดฉากในรถ ลานสะพาน และเสียงจริง
