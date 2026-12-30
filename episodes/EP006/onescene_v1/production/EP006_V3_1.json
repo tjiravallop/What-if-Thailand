@@ -1,0 +1,4336 @@
+{
+  "id": "EP006",
+  "version": "V3.1",
+  "gate": "HOLD",
+  "scriptStatus": "PROPOSAL",
+  "source": "episodes/EP006/onescene_v1/EP006_STORY_V3_PROPOSAL.md",
+  "commit": "4d85d78",
+  "sourceSHA256": "edc6f40acd728a1e849006eaa7dcd164e3315922b6f0cfac94acddbfb3b77641",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 3576,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {
+      "characters": {
+        "TAXI": {
+          "voice": "Fenrir",
+          "experimental": false,
+          "casting_ref": "Casting 01 (Fenrir - slightly accented, comedic timing)",
+          "description": "พี่แท็กซี่ (24/24A) เหน่อเล็กน้อย หน้าตาย มีจังหวะตลก",
+          "style": "Native Thai male Bangkok taxi driver in his 40s. Natural spoken Thai with a subtle, authentic upcountry-tinged Bangkok inflection, dry everyday comedic timing, relaxed and grounded. No caricature or exaggerated shouting."
+        }
+      }
+    },
+    "reuseOnly": [
+      "EP006_V31_S43",
+      "EP006_V31_S44"
+    ],
+    "unresolved": [
+      "S01",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S26",
+      "S30",
+      "S33",
+      "S35",
+      "S36",
+      "S38",
+      "S39",
+      "S42",
+      "S43"
+    ],
+    "note": "Only take.speech is eligible. Preserve silent entries for timing. No automatic signature splice."
+  },
+  "mixWindows": [
+    {
+      "mode": "noMusic",
+      "f0": 1520,
+      "f1": 2087
+    },
+    {
+      "mode": "noMusic",
+      "f0": 2580,
+      "f1": 3575
+    },
+    {
+      "mode": "silence",
+      "f0": 3528,
+      "f1": 3575
+    }
+  ],
+  "proposedEventNames": [
+    "hold",
+    "pause",
+    "resume",
+    "wheelSqueak"
+  ],
+  "syncNote": "Absolute frames. Proposed event positions are provisional. skipSecondTap is a rest, never play a sound. Keep the 10-frame pause in S50.",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "ต่อแสงสะท้อนใต้คาง ป้าดึงไรเดอร์ลงพ้นขอบหน้าต่าง มือซ้ายเขาปล่อยบิลที่ติดถุงริมโต๊ะ มือขวายังถือมือถือ",
+      "tc": "00:00+00–00:01+12",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "sourceLine": "CARE　ก้มลูก!",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 0,
+      "tail": 13,
+      "camera": "รับระยะหน้าและแสงใต้คาง EP005 S44 ย่อตามแรงดึงต่ำกว่าขอบหน้าต่าง",
+      "acting": "ต่อแสงสะท้อนใต้คาง ป้าดึงไรเดอร์ลงพ้นขอบหน้าต่าง มือซ้ายเขาปล่อยบิลที่ติดถุงริมโต๊ะ มือขวายังถือมือถือ",
+      "sfx": "เสียงผู้หญิงในหูฟังขาดห้วง ชายเสื้อรูด",
+      "direction": "CARE เตือนสั้นหลุดลมหายใจในหูฟัง คนดึงคือป้าข้างตัว",
+      "anchor": "F0 ต่อ CARE กับแสงใต้คาง EP005 S44",
+      "environment": "T27",
+      "assetNeeds": "หูฟัง มือถือขวา บิลถุงดอกไม้ซ้าย โต๊ะเตี้ย ราวผ้า • เหตุการณ์สมมติมุมบนซ้าย",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ก้มลูก!",
+      "speaker": "ผู้ดูแล B 501",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        0,
+        22
+      ],
+      "voiceBudgetFrames": 23,
+      "pause": "ท้าย 13f",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "ก้มลูก!",
+          "firstFrame": 0,
+          "lastFrame": 22
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S01"
+      ],
+      "takeId": "EP006_V31_S01"
+    },
+    {
+      "id": "S02",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "มือถือพลิก ไฟฉายแวบขึ้นโดนหน้า ZH ที่ชะโงกข้ามราว นิ้วโป้งไรเดอร์ดับไฟทันที",
+      "tc": "00:01+12–00:03+00",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เงยตามลำแสงสั้นถึงราวชั้นหก เปิดหน้าเสื้อขาดเพียงแวบเดียว ตัดกลับนิ้วโป้ง",
+      "acting": "มือถือพลิก ไฟฉายแวบขึ้นโดนหน้า ZH ที่ชะโงกข้ามราว นิ้วโป้งไรเดอร์ดับไฟทันที",
+      "sfx": "สูดลมค้าง แสงดับก่อนเสียงเล็บเริ่มครูดลง",
+      "direction": "แสงดับก่อนเล็บครูด เก็บเสียงหายใจที่กลั้นกลางคัน",
+      "anchor": "ดับไฟฉายครั้งเดียว ไม่เปิดอีก",
+      "environment": "T27",
+      "assetNeeds": "มือถือขวา ไฟฉาย ราวเหนือหน้าต่าง เสื้อขาด",
+      "cast": {
+        "RID": "23/23B",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 36f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S02"
+      ],
+      "takeId": "EP006_V31_S02"
+    },
+    {
+      "id": "S03",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "เกาะระดับสายตาไรเดอร์ใต้ขอบหน้าต่าง เห็นเงาแขนถอยจากราวชั้นหก ตามด้วยเงาเท้าลากลงบันไดข้างห้อง",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… ซอมบี้ระบาดในไทย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "อยู่ต่ำข้างแก้ม มองตามเงาแขนที่ถอยไปจนถึงผนังบันได",
+      "acting": "เกาะระดับสายตาไรเดอร์ใต้ขอบหน้าต่าง เห็นเงาแขนถอยจากราวชั้นหก ตามด้วยเงาเท้าลากลงบันไดข้างห้อง",
+      "sfx": "ชื่อช่องบนพื้นที่ผนัง เสียงลงน้ำหนักข้างเดียว",
+      "direction": "B พูดกับคนดูใกล้ ๆ พักสั้นหลังว่า ไม่อธิบายกฎเรื่องแสง",
+      "anchor": "WHAT IF THAILAND F72–239",
+      "environment": "T27 N06",
+      "assetNeeds": "เงาราวและแขน เท้าซ้ายลาก ชื่อช่องบนผนัง",
+      "cast": {
+        "RID": "23/23B",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [
+        "ชานพักบันได"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… ซอมบี้ระบาดในไทย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        72,
+        141
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "พักตาม … • ท้าย 2f",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… ซอมบี้ระบาดในไทย",
+          "firstFrame": 72,
+          "lastFrame": 141
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S03"
+      ],
+      "takeId": "EP006_V31_S03"
+    },
+    {
+      "id": "S04",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "เลื่อนตามสายตาไปที่แสงใต้ประตูหน้า A 501 เงาบังช่องแสงครึ่งหนึ่ง เขาคว้าหูถุงหกใบจากโต๊ะเตี้ย ดึงลงแนบอก",
+      "tc": "00:06+00–00:10+00",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "sourceLine": "C　คุณจะส่งข้าวยังไง… ถ้ามันเฝ้าอยู่หน้าห้องล่ะครับ?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "แพนตามตาไปช่องแสงใต้บานหน้า แล้วรับมือรวบถุงจากโต๊ะลงตัก",
+      "acting": "เลื่อนตามสายตาไปที่แสงใต้ประตูหน้า A 501 เงาบังช่องแสงครึ่งหนึ่ง เขาคว้าหูถุงหกใบจากโต๊ะเตี้ย ดึงลงแนบอก",
+      "sfx": "ฝีเท้าหยุด เหลือถุงเสียดกันครั้งเดียว",
+      "direction": "C ขึ้นคำถามให้ชัด พักฟังฝีเท้า เน้นเฝ้า ปล่อยถุงดังปิดท้าย",
+      "anchor": "จบชื่อช่อง F239",
+      "environment": "T27",
+      "assetNeeds": "กลอนหน้า เงาเท้า ถุงหกใบ มือถือพักบนเข่า ชื่อช่อง",
+      "cast": {
+        "RID": "23/23B",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "แล้วมันยืนเฝ้าหน้าห้อง… คุณจะส่งข้าวยังไงล่ะครับ?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        144,
+        234
+      ],
+      "voiceBudgetFrames": 91,
+      "pause": "พักตาม … • ท้าย 5f",
+      "syncEvents": [
+        [
+          239,
+          "titleLastFrame"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แล้วมันยืนเฝ้าหน้าห้อง… คุณจะส่งข้าวยังไงล่ะครับ?",
+          "firstFrame": 144,
+          "lastFrame": 234
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S04"
+      ],
+      "takeId": "EP006_V31_S04"
+    },
+    {
+      "id": "S05",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "เขายังนั่งพื้น หลบหลังผ้าห้อย ป้ายซักรีด A 501 ด้านในอยู่เหนือไหล่ ป้าใช้นิ้วกดตรวจก้านกลอน",
+      "tc": "00:10+00–00:13+00",
+      "f0": 240,
+      "f1": 311,
+      "frames": 72,
+      "sourceLine": "B　ไรเดอร์หลบอยู่ในร้านซักผ้าตึกเอ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 1,
+      "tail": 0,
+      "camera": "กลางต่ำผ่านผ้าที่ห้อย เห็นป้าย A 501 เหนือไหล่และป้าตรวจกลอน",
+      "acting": "เขายังนั่งพื้น หลบหลังผ้าห้อย ป้ายซักรีด A 501 ด้านในอยู่เหนือไหล่ ป้าใช้นิ้วกดตรวจก้านกลอน",
+      "sfx": "เสียงฝนบนกันสาด ย้ำว่ายังได้ยินสายลูกค้า",
+      "direction": "B เปิดบริบทให้คนดูใหม่ เน้นเอแล้วส่งต่อ S06 ในลมเดียว",
+      "anchor": "A 501 • ไม่ตัดไป B",
+      "environment": "T27",
+      "assetNeeds": "ผ้าตาก ป้าย A 501 กลอนหน้า หูฟังยังต่อ",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ไรเดอร์หลบอยู่ในร้านซักผ้าตึกเอ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        241,
+        311
+      ],
+      "voiceBudgetFrames": 71,
+      "pause": "ต้น 1f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไรเดอร์หลบอยู่ในร้านซักผ้าตึกเอ",
+          "firstFrame": 241,
+          "lastFrame": 311
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S05"
+      ],
+      "takeId": "EP006_V31_S05"
+    },
+    {
+      "id": "S06",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "ผ่านบ่าเขาเห็น B 501 บนบิลยับ เขาใช้นิ้วโป้งกดรอยพับที่ลูกบิดทิ้งไว้",
+      "tc": "00:13+00–00:16+00",
+      "f0": 312,
+      "f1": 383,
+      "frames": 72,
+      "sourceLine": "B　ข้าวหกถุงนี่ ต้องไปส่งตึกบี",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "ข้ามบ่าตามนิ้วรีดรอยพับ ค้าง B 501 ให้คนอ่านทัน",
+      "acting": "ผ่านบ่าเขาเห็น B 501 บนบิลยับ เขาใช้นิ้วโป้งกดรอยพับที่ลูกบิดทิ้งไว้",
+      "sfx": "ปล่อยให้คนดูอ่านตามนิ้ว",
+      "direction": "B เบรกสั้นหลังหกถุง เน้นบีคู่กับเอ",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "บิล B 501 ยับจากก้านโยก ดอกไม้ ถุงหกใบ",
+      "cast": {
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "แต่ข้าวทั้งหกถุง… ต้องไปส่งตึกบี",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        312,
+        378
+      ],
+      "voiceBudgetFrames": 67,
+      "pause": "พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แต่ข้าวทั้งหกถุง… ต้องไปส่งตึกบี",
+          "firstFrame": 312,
+          "lastFrame": 378
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S06"
+      ],
+      "takeId": "EP006_V31_S06"
+    },
+    {
+      "id": "S07",
+      "scene": "ที่หน้าต่าง • หอ A ชั้นห้า มองไปหอ B • 23:40",
+      "visual": "เลื่อนชัดจากตัว B บนบิลผ่านราวผ้าไปยังตึก B ฝั่งมืด แสงจอมือถือหลังม่านบานเดียวระดับเดียวกัน",
+      "tc": "00:16+00–00:19+00",
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "sourceLine": "C　แล้วไฟตึกบี… ก็ดับไปหมดแล้ว",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 10,
+      "camera": "ดึงชัดจากตัว B ผ่านช่องราวผ้าถึงแสงมือถือบานเดียวที่ชั้นเดียวกัน",
+      "acting": "เลื่อนชัดจากตัว B บนบิลผ่านราวผ้าไปยังตึก B ฝั่งมืด แสงจอมือถือหลังม่านบานเดียวระดับเดียวกัน",
+      "sfx": "เสียงคนปลายสายสูดลมนำช็อตถัดไป",
+      "direction": "C ลงเสียงตอนดับ เว้นให้ได้ยินลมหายใจปลายสาย",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "บิล ม่านฝั่ง B จอโทรศัพท์จุดเดียว ไฟฉาย RID ปิดอยู่",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "แล้วตึกบี… ไฟดับทั้งตึกครับ",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        387,
+        445
+      ],
+      "voiceBudgetFrames": 59,
+      "pause": "ต้น 3f • พักตาม … • ท้าย 10f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แล้วตึกบี… ไฟดับทั้งตึกครับ",
+          "firstFrame": 387,
+          "lastFrame": 445
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S07"
+      ],
+      "takeId": "EP006_V31_S07"
+    },
+    {
+      "id": "S08",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "อยู่กับหน้าไรเดอร์ แสงจอหรี่ลงเมื่อเขาหันเข้าหาผนัง อีกมือกำหูถุงไว้",
+      "tc": "00:19+00–00:22+00",
+      "f0": 456,
+      "f1": 527,
+      "frames": 72,
+      "sourceLine": "CARE　ไม่ต้องข้ามมานะลูก กดยกเลิกเลย",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 0,
+      "tail": 7,
+      "camera": "แนบหน้า RID จากหลังผ้า จอหรี่ตามการหัน เก็บมืออีกข้างที่กำถุง",
+      "acting": "อยู่กับหน้าไรเดอร์ แสงจอหรี่ลงเมื่อเขาหันเข้าหาผนัง อีกมือกำหูถุงไว้",
+      "sfx": "ลูกค้ายังเป็นเสียงในหูฟัง ไม่ตัดไปอีกตึก",
+      "direction": "เสียงในหูฟัง รีบห้ามเพราะห่วง ลดเสียงท้ายเพื่อให้เขายอม",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "มือถือจอหรี่ หูฟัง ถุงข้าว แสงกันสาด",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ไม่ต้องข้ามมาลูก… ยกเลิกเลย",
+      "speaker": "ผู้ดูแล B 501",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        456,
+        520
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "พักตาม … • ท้าย 7f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "ไม่ต้องข้ามมาลูก… ยกเลิกเลย",
+          "firstFrame": 456,
+          "lastFrame": 520
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S08"
+      ],
+      "takeId": "EP006_V31_S08"
+    },
+    {
+      "id": "S09",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "หน้าแจ้งปัญหาการส่ง นิ้วหยุดเหนือปุ่มยืนยันเมื่อได้ยินป้าอุทานเบา ๆ",
+      "tc": "00:22+00–00:24+12",
+      "f0": 528,
+      "f1": 587,
+      "frames": 60,
+      "sourceLine": "RID　ครับ… เดี๋ยวผมกดยกเลิกให้",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 2,
+      "tail": 7,
+      "camera": "แทนสายตา RID บนจอ องศาเฉียงเห็นระยะนิ้วค้างเหนือปุ่ม ไม่มีสถานะสำเร็จ",
+      "acting": "หน้าแจ้งปัญหาการส่ง นิ้วหยุดเหนือปุ่มยืนยันเมื่อได้ยินป้าอุทานเบา ๆ",
+      "sfx": "เว้นก่อนนิ้วแตะจอ งดเสียงยืนยัน",
+      "direction": "รับคำตามหน้าที่ หยุดเมื่อเสียงป้าข้างตัวเข้ามา",
+      "anchor": "ยังไม่กดยืนยัน",
+      "environment": "T27",
+      "assetNeeds": "หน้าจอแจ้งปัญหาจำลอง ปุ่มยืนยัน ป้ายเหตุการณ์สมมติ",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ครับ… เดี๋ยวผมยกเลิกให้",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        530,
+        580
+      ],
+      "voiceBudgetFrames": 51,
+      "pause": "ต้น 2f • พักตาม … • ท้าย 7f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "ครับ… เดี๋ยวผมยกเลิกให้",
+          "firstFrame": 530,
+          "lastFrame": 580
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S09"
+      ],
+      "takeId": "EP006_V31_S09"
+    },
+    {
+      "id": "S10",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "จากข้างตัวเขา มือป้าซักรีดจับบิลถุงที่หกให้ดู เห็นรูปดอกไม้กับคำว่า “ไม่ใส่ต้นหอม”",
+      "tc": "00:24+12–00:27+12",
+      "f0": 588,
+      "f1": 659,
+      "frames": 72,
+      "sourceLine": "LAUN　อ้าว… ข้าวต้มยายบัวนี่",
+      "role": "LAUN",
+      "roles": [
+        "LAUN"
+      ],
+      "lead": 3,
+      "tail": 10,
+      "camera": "รับมือป้าเข้าจากขอบภาพ ดันสั้นถึงบิล ให้ดอกไม้กับข้อความอยู่ชัดพร้อมกัน",
+      "acting": "จากข้างตัวเขา มือป้าซักรีดจับบิลถุงที่หกให้ดู เห็นรูปดอกไม้กับคำว่า “ไม่ใส่ต้นหอม”",
+      "sfx": "เสียงป้าจริงอยู่ใกล้กว่าสายสนทนา",
+      "direction": "LAUN ทักอย่างคนจำของคุ้นตา เสียงข้างตัวชัดกว่าหูฟัง",
+      "anchor": "ดอกไม้ • ไม่ใส่ต้นหอม",
+      "environment": "T27",
+      "assetNeeds": "ถุงที่หก บิลยับลายดอกไม้ “ไม่ใส่ต้นหอม” เว้นซับใต้บิล",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "อ้าว… นี่ข้าวต้มยายบัวนี่นา",
+      "speaker": "ป้าซักรีด",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        591,
+        649
+      ],
+      "voiceBudgetFrames": 59,
+      "pause": "ต้น 3f • พักตาม … • ท้าย 10f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "LAUN",
+          "text": "อ้าว… นี่ข้าวต้มยายบัวนี่นา",
+          "firstFrame": 591,
+          "lastFrame": 649
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S10"
+      ],
+      "takeId": "EP006_V31_S10"
+    },
+    {
+      "id": "S11",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "เขามองตามมือป้าไปที่ห่อผ้าปักดอกไม้ลายเดียวกัน เธอดึงห่ออื่นออกวางข้าง ๆ",
+      "tc": "00:27+12–00:30+12",
+      "f0": 660,
+      "f1": 731,
+      "frames": 72,
+      "sourceLine": "LAUN　ป้าซักผ้าให้แกทุกวัน",
+      "role": "LAUN",
+      "roles": [
+        "LAUN"
+      ],
+      "lead": 3,
+      "tail": 13,
+      "camera": "ตามมือจากป้ายดอกไม้ไปลายปักเดียวกัน กว้างพอให้ห่ออื่นเข้าภาพ",
+      "acting": "เขามองตามมือป้าไปที่ห่อผ้าปักดอกไม้ลายเดียวกัน เธอดึงห่ออื่นออกวางข้าง ๆ",
+      "sfx": "ผ้าคลี่ เสียงเล็บครูดบานหน้าห้องดังขึ้นอีกครั้ง",
+      "direction": "บอกคนข้างตัวเบา ๆ จบคำก่อนเสียงครูด",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "ห่อผ้าหกลาย ถุงหกลาย ราวผ้า",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ป้าซักผ้าให้แกอยู่ทุกวัน",
+      "speaker": "ป้าซักรีด",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        663,
+        718
+      ],
+      "voiceBudgetFrames": 56,
+      "pause": "ต้น 3f • ท้าย 13f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "LAUN",
+          "text": "ป้าซักผ้าให้แกอยู่ทุกวัน",
+          "firstFrame": 663,
+          "lastFrame": 718
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S11"
+      ],
+      "takeId": "EP006_V31_S11"
+    },
+    {
+      "id": "S12",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "ไรเดอร์หยุดฟัง เงาเท้ายังอยู่ใต้บาน เขาก้มกลับมามองผ้าหกลายที่ตรงกับป้ายหกถุง",
+      "tc": "00:30+12–00:33+00",
+      "f0": 732,
+      "f1": 791,
+      "frames": 60,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มองช่องแสงหน้าแล้วก้มรับมุมสูงเหนือห่อผ้าสองแถว ถุงกับผ้าลายเดียวกันวางชิดกัน",
+      "acting": "ไรเดอร์หยุดฟัง เงาเท้ายังอยู่ใต้บาน เขาก้มกลับมามองผ้าหกลายที่ตรงกับป้ายหกถุง",
+      "sfx": "ค้างเสียงเท้าลากก่อนเงียบ เว้นให้จับคู่ลายดอกไม้เอง",
+      "direction": "ให้เสียงลากตัดการนับชั่วครู่ ก่อนคืนความเงียบให้จับคู่",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "หกคู่ลาย เงาเท้าใต้บาน ดอกไม้ริมสุด",
+      "cast": {
+        "RID": "23/23B",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 60f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S12"
+      ],
+      "takeId": "EP006_V31_S12"
+    },
+    {
+      "id": "S13",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "เขาแตะหูฟัง เหลือบมองเลขเดียวบนบิลใหญ่กับถุงหกใบ",
+      "tc": "00:33+00–00:35+00",
+      "f0": 792,
+      "f1": 839,
+      "frames": 48,
+      "sourceLine": "RID　หกห้องเลยเหรอครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 1,
+      "tail": 6,
+      "camera": "กลางใกล้รับนิ้วแตะหูฟัง สายตาย้ายจากบิลเดียวไปหกถุง",
+      "acting": "เขาแตะหูฟัง เหลือบมองเลขเดียวบนบิลใหญ่กับถุงหกใบ",
+      "sfx": "เว้นช่องให้คนในสายตอบ",
+      "direction": "ประหลาดใจแต่กลัวดัง ยกหางคำให้รู้ว่าถามคนในสาย",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "หูฟัง บิลใหญ่ หกถุง",
+      "cast": {
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "หกห้องเลยเหรอครับ?",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        793,
+        833
+      ],
+      "voiceBudgetFrames": 41,
+      "pause": "ต้น 1f • ท้าย 6f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "หกห้องเลยเหรอครับ?",
+          "firstFrame": 793,
+          "lastFrame": 833
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S13"
+      ],
+      "takeId": "EP006_V31_S13"
+    },
+    {
+      "id": "S14",
+      "scene": "ขอคืนเงิน • คนรออยู่อีกฝั่ง",
+      "visual": "ผ่านไหล่เขาไปยังหน้าต่างตึก B คนถือจอขยับเปิดม่านแค่ฝ่ามือ เห็นเคาน์เตอร์รับของ",
+      "tc": "00:35+00–00:38+00",
+      "f0": 840,
+      "f1": 911,
+      "frames": 72,
+      "sourceLine": "CARE　จ้ะ ห้าศูนย์หนึ่งเป็นห้องเวร",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 1,
+      "tail": 5,
+      "camera": "จากไหล่เขาที่ตึก A ใช้กรอบม่านฝั่ง B เปิดแค่ฝ่ามือ เห็นโต๊ะรับของไกล ๆ",
+      "acting": "ผ่านไหล่เขาไปยังหน้าต่างตึก B คนถือจอขยับเปิดม่านแค่ฝ่ามือ เห็นเคาน์เตอร์รับของ",
+      "sfx": "เสียงปลายสายเบาลงเมื่อหันไปมองในห้อง",
+      "direction": "ตอบผ่านหูฟัง อ่านเลขแยกทีละตัว หันไปด้านข้างตอนจบ",
+      "anchor": "",
+      "environment": "T27 T43",
+      "assetNeeds": "ม่าน B เคาน์เตอร์ห้องเวร แสงจอ ไม่มีป้ายโรงพยาบาล",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "จ้ะ… ห้าศูนย์หนึ่งเป็นห้องเวร",
+      "speaker": "ผู้ดูแล B 501",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        841,
+        906
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "ต้น 1f • พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "จ้ะ… ห้าศูนย์หนึ่งเป็นห้องเวร",
+          "firstFrame": 841,
+          "lastFrame": 906
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S14"
+      ],
+      "takeId": "EP006_V31_S14"
+    },
+    {
+      "id": "S15",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "ไรเดอร์ขยับจะถาม เห็นมือผู้สูงอายุหลังม่านส่งชามเปล่าให้คนถือจอ เขาเงียบ",
+      "tc": "00:38+00–00:41+00",
+      "f0": 912,
+      "f1": 983,
+      "frames": 72,
+      "sourceLine": "CARE　ป้าอยู่เวรคนเดียว ทิ้งเขาไปไม่ได้",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "ค้างแนวเดิม เห็นมือยื่นชามเปล่าผ่านม่าน ดึงชัดกลับปาก RID ที่กำลังจะถาม",
+      "acting": "ไรเดอร์ขยับจะถาม เห็นมือผู้สูงอายุหลังม่านส่งชามเปล่าให้คนถือจอ เขาเงียบ",
+      "sfx": "เสียงชามกระเบื้องลอดสายเบามาก",
+      "direction": "อ่อนแรงนิดเดียว ให้เสียงชามลอดสายโดยไม่เน้นความเศร้า",
+      "anchor": "ชามเปล่าก่อนเปลี่ยนใจ",
+      "environment": "T27 T43",
+      "assetNeeds": "ชามเปล่า มือผู้สูงอายุหลังม่าน หูฟัง จอหน้ายกเลิกยังเปิด",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "คืนนี้ป้าอยู่คนเดียว… ทิ้งเขาไม่ได้ลูก",
+      "speaker": "ผู้ดูแล B 501",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        912,
+        978
+      ],
+      "voiceBudgetFrames": 67,
+      "pause": "พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "คืนนี้ป้าอยู่คนเดียว… ทิ้งเขาไม่ได้ลูก",
+          "firstFrame": 912,
+          "lastFrame": 978
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S15"
+      ],
+      "takeId": "EP006_V31_S15"
+    },
+    {
+      "id": "S16",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "ค้างหน้าเขา พูดถามจริง กดออกจากหน้ายกเลิก วางมือถือคว่ำลงบนเข่า",
+      "tc": "00:41+00–00:45+00",
+      "f0": 984,
+      "f1": 1079,
+      "frames": 96,
+      "sourceLine": "RID　ถ้าผมกดยกเลิก… คืนนี้เขาจะกินอะไรกันครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 3,
+      "tail": 13,
+      "camera": "ใกล้หน้าไม่ดันซ้ำ ลดตามนิ้วกดย้อนกลับแล้วพลิกมือถือคว่ำบนเข่า",
+      "acting": "ค้างหน้าเขา พูดถามจริง กดออกจากหน้ายกเลิก วางมือถือคว่ำลงบนเข่า",
+      "sfx": "ปล่อยเงียบหลังคำถาม ไม่มีเสียงเตือนจากแอป",
+      "direction": "ถามจริง เสียงตกตรงกินอะไร เว้นหลังคำถามให้เห็นว่าเปลี่ยนใจ",
+      "anchor": "ออกจากหน้ายกเลิก สายยังอยู่",
+      "environment": "T27",
+      "assetNeeds": "จอปิดหน้ายกเลิก ไม่มีการยืนยัน เข่า หูฟัง",
+      "cast": {
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ถ้าผมยกเลิก… แล้วคืนนี้เขาจะกินอะไรกันครับ?",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        987,
+        1066
+      ],
+      "voiceBudgetFrames": 80,
+      "pause": "ต้น 3f • พักตาม … • ท้าย 13f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "ถ้าผมยกเลิก… แล้วคืนนี้เขาจะกินอะไรกันครับ?",
+          "firstFrame": 987,
+          "lastFrame": 1066
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S16"
+      ],
+      "takeId": "EP006_V31_S16"
+    },
+    {
+      "id": "S17",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "เงาเท้าใต้บานหน้าห้องยังอยู่ เขาไล่สายตาจากกลอนไปตามรอยล้อบนพื้นซึ่งหักเลี้ยวไปด้านหลัง",
+      "tc": "00:45+00–00:48+00",
+      "f0": 1080,
+      "f1": 1151,
+      "frames": 72,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "จากกลอนหน้าลงรอยล้อบนพื้น ตามรอยหักไปหลังห้องโดยไม่ข้ามแกน",
+      "acting": "เงาเท้าใต้บานหน้าห้องยังอยู่ เขาไล่สายตาจากกลอนไปตามรอยล้อบนพื้นซึ่งหักเลี้ยวไปด้านหลัง",
+      "sfx": "ฝ่าเท้าซ้ายครูดนิดเดียว แล้วนิ่ง",
+      "direction": "ให้ครูดซ้ายครั้งเดียว ปล่อยที่ว่างให้คิดหาทางออก",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "กลอนหน้า เงา รอยล้อ ผ้าปูบังประตูหลัง",
+      "cast": {
+        "RID": "23/23B",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S17"
+      ],
+      "takeId": "EP006_V31_S17"
+    },
+    {
+      "id": "S18",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "เขาหันเข้าหาป้าซักรีด เห็นประตูแคบที่ซ่อนหลังผ้าปู ป้าเอียงคอเข้าใจ",
+      "tc": "00:48+00–00:50+12",
+      "f0": 1152,
+      "f1": 1211,
+      "frames": 60,
+      "sourceLine": "RID　ป้าไปส่งผ้าทางไหนครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 0,
+      "tail": 6,
+      "camera": "กลางสองคน รับสายตาเข้าใจกัน ดึงผ้าพ้นแนวประตูแคบ",
+      "acting": "เขาหันเข้าหาป้าซักรีด เห็นประตูแคบที่ซ่อนหลังผ้าปู ป้าเอียงคอเข้าใจ",
+      "sfx": "เสียงราวเลื่อนสั้น ๆ หยุดเมื่อเขาเอื้อมมาช่วย",
+      "direction": "หันมาถามป้าข้างตัวเร็วขึ้นเหมือนเพิ่งนึกได้",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "ราวเลื่อน ผ้าปู ช่องกระจกหลัง",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ป้าครับ ปกติส่งผ้าทางไหน?",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        1152,
+        1205
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "ท้าย 6f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "ป้าครับ ปกติส่งผ้าทางไหน?",
+          "firstFrame": 1152,
+          "lastFrame": 1205
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S18"
+      ],
+      "takeId": "EP006_V31_S18"
+    },
+    {
+      "id": "S19",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "ป้าชี้ผ่านช่องกระจกหลังห้องไปตามทางส่งผ้าติดกระจกที่เชื่อมสองตึกชั้นห้า มือไรเดอร์แตะตะกร้า",
+      "tc": "00:50+12–00:53+00",
+      "f0": 1212,
+      "f1": 1271,
+      "frames": 60,
+      "sourceLine": "LAUN　ทางนี้… ปกติไปตีห้า",
+      "role": "LAUN",
+      "roles": [
+        "LAUN"
+      ],
+      "lead": 2,
+      "tail": 6,
+      "camera": "ข้ามไหล่ป้าตามนิ้วผ่านกระจกไปสะพานชั้นห้า มือ RID เข้าจับขอบตะกร้า",
+      "acting": "ป้าชี้ผ่านช่องกระจกหลังห้องไปตามทางส่งผ้าติดกระจกที่เชื่อมสองตึกชั้นห้า มือไรเดอร์แตะตะกร้า",
+      "sfx": "เสียงฝนจากข้างทางเชื่อม",
+      "direction": "ตอบเหมือนบอกเวลางานปกติ ทิ้งตีห้าไว้รับมุก",
+      "anchor": "",
+      "environment": "T27 N07",
+      "assetNeeds": "กระจกหลัง สะพานฝน ตะกร้าผ้า ฐานล้อ",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "ทางนี้… ป้าไปตอนตีห้า",
+      "speaker": "ป้าซักรีด",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        1214,
+        1265
+      ],
+      "voiceBudgetFrames": 52,
+      "pause": "ต้น 2f • พักตาม … • ท้าย 6f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "LAUN",
+          "text": "ทางนี้… ป้าไปตอนตีห้า",
+          "firstFrame": 1214,
+          "lastFrame": 1265
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S19"
+      ],
+      "takeId": "EP006_V31_S19"
+    },
+    {
+      "id": "S20",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "เขายกผ้าพับออก ป้าเลื่อนตะกร้าเปล่าบนฐานล้อมาให้ รับมุกด้วยสายตา",
+      "tc": "00:53+00–00:55+00",
+      "f0": 1272,
+      "f1": 1319,
+      "frames": 48,
+      "sourceLine": "RID　วันนี้ขอส่งก่อนนะป้า",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 0,
+      "tail": 3,
+      "camera": "ด้านข้างระดับมือ ตามผ้าพับออกแล้วรับตะกร้าเปล่า ป้าเงยตารับมุก",
+      "acting": "เขายกผ้าพับออก ป้าเลื่อนตะกร้าเปล่าบนฐานล้อมาให้ รับมุกด้วยสายตา",
+      "sfx": "เสียงยิ้มครั้งแรก สั้นพอให้ได้ยินฝนต่อ",
+      "direction": "ยิ้มครั้งแรก กระชับให้ทันสองวินาที ไม่ใส่เสียงหัวเราะ",
+      "anchor": "",
+      "environment": "T27",
+      "assetNeeds": "ผ้าพับ ตะกร้าถอดฐานได้ ตัวล็อก",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "งั้นวันนี้ขอส่งก่อนนะป้า",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        1272,
+        1316
+      ],
+      "voiceBudgetFrames": 45,
+      "pause": "ท้าย 3f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "งั้นวันนี้ขอส่งก่อนนะป้า",
+          "firstFrame": 1272,
+          "lastFrame": 1316
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S20"
+      ],
+      "takeId": "EP006_V31_S20"
+    },
+    {
+      "id": "S21",
+      "scene": "มื้อเย็น • ใช้ทางของคนส่งผ้า",
+      "visual": "ตัดข้ามการจัดถุง เห็นหกถุงตั้งตรงในช่องตะกร้า เขาเก็บถุงดอกไม้ริมสุด กดวางสาย เก็บมือถือเข้ากระเป๋า",
+      "tc": "00:55+00–00:58+00",
+      "f0": 1320,
+      "f1": 1391,
+      "frames": 72,
+      "sourceLine": "RID　รอที่ประตูส่งผ้านะครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 1,
+      "tail": 12,
+      "camera": "ตัดข้ามการบรรจุ เห็นถุงครบในมุมสูงแล้วตามมือถือกลับกระเป๋า",
+      "acting": "ตัดข้ามการจัดถุง เห็นหกถุงตั้งตรงในช่องตะกร้า เขาเก็บถุงดอกไม้ริมสุด กดวางสาย เก็บมือถือเข้ากระเป๋า",
+      "sfx": "เสียงจบสาย ดึงเสียงเท้าด้านหน้ากลับมา",
+      "direction": "กลับไปพูดกับหูฟัง จบก่อนกดวางสาย",
+      "anchor": "หกถุง • จบสายก่อนเดิน",
+      "environment": "T27",
+      "assetNeeds": "หกถุงแยกช่อง ดอกไม้ริมสุด ตะกร้าและฐาน มือถือ",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B",
+        "LAUN": "08/C08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "รอผมที่ประตูส่งผ้านะครับ",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        1321,
+        1379
+      ],
+      "voiceBudgetFrames": 59,
+      "pause": "ต้น 1f • ท้าย 12f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "รอผมที่ประตูส่งผ้านะครับ",
+          "firstFrame": 1321,
+          "lastFrame": 1379
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S21"
+      ],
+      "takeId": "EP006_V31_S21"
+    },
+    {
+      "id": "S22",
+      "scene": "ล้อที่ติด • ทางเชื่อมชั้นห้า",
+      "visual": "มองผ่านไหล่ไรเดอร์ลงไปที่ลานมืด เงยตามกระจกทางเชื่อมชั้นห้า เห็นมือคนรอหลังประตูฝั่ง B",
+      "tc": "00:58+00–01:00+12",
+      "f0": 1392,
+      "f1": 1451,
+      "frames": 60,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ผ่านไหล่ลงลานดำแล้วเงยตามกรอบกระจกไปมือรอที่ประตู B",
+      "acting": "มองผ่านไหล่ไรเดอร์ลงไปที่ลานมืด เงยตามกระจกทางเชื่อมชั้นห้า เห็นมือคนรอหลังประตูฝั่ง B",
+      "sfx": "ฝนดังขึ้นเมื่อป้าเปิดประตูหลัง แยกจากเสียงข่วนบานหน้า",
+      "direction": "เปิดเสียงฝนจากด้านหลัง แยกข่วนด้านหน้าที่ยังปิด",
+      "anchor": "",
+      "environment": "T27 N07",
+      "assetNeeds": "บานหลัง A เปิด บานหน้าล็อก ลานล่าง สะพานชั้นห้า",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 60f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S22"
+      ],
+      "takeId": "EP006_V31_S22"
+    },
+    {
+      "id": "S23",
+      "scene": "ล้อที่ติด • ทางเชื่อมชั้นห้า",
+      "visual": "ผู้ดูแลแง้มบาน B ส่งมือกวัก ไรเดอร์พยักหน้า จับราวเข็นค่อย ๆ ดันล้อหน้าถึงธรณี",
+      "tc": "01:00+12–01:03+00",
+      "f0": 1452,
+      "f1": 1511,
+      "frames": 60,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามตา RID เห็นมือเรียกจาก B รับพยักหน้าแล้วเลื่อนมาที่ล้อหน้ากำลังแตะธรณี",
+      "acting": "ผู้ดูแลแง้มบาน B ส่งมือกวัก ไรเดอร์พยักหน้า จับราวเข็นค่อย ๆ ดันล้อหน้าถึงธรณี",
+      "sfx": "ลดดนตรีจนได้ยินยางล้อเสียดพื้น",
+      "direction": "ลดดนตรี ให้ยางล้อเริ่มเสียดพื้นก่อนเสียงฝืด",
+      "anchor": "",
+      "environment": "T27 N07 T43",
+      "assetNeeds": "ประตู B แง้ม ราวเข็น ล้อคู่หน้า ขอบธรณี A",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T43/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 60f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S23"
+      ],
+      "takeId": "EP006_V31_S23"
+    },
+    {
+      "id": "S24",
+      "scene": "ล้อที่ติด • ทางเชื่อมชั้นห้า",
+      "visual": "ต่ำชิดพื้น ล้อหน้าฝืดตรงรอยต่อธรณี ยังไม่พ้นห้อง เขาหยุดก่อนล้อหมุนครบรอบ",
+      "tc": "01:03+00–01:05+12",
+      "f0": 1512,
+      "f1": 1571,
+      "frames": 60,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ต่ำชิดพื้นฝั่ง A ให้เห็นล้อหยุดก่อนพ้นธรณีและก่อนหมุนครบรอบ",
+      "acting": "ต่ำชิดพื้น ล้อหน้าฝืดตรงรอยต่อธรณี ยังไม่พ้นห้อง เขาหยุดก่อนล้อหมุนครบรอบ",
+      "sfx": "เอี๊ยดแหลมครั้งเดียว ดนตรีขาดทันที",
+      "direction": "ล้อเอี๊ยดครั้งเดียว ตัดเพลงตรงจุดนั้น ค้างความเงียบหลังล้อหยุด",
+      "anchor": "เสนอ F1520 ล้อเอี๊ยด ตัดเพลงจนจบ S31",
+      "environment": "T27 N07",
+      "assetNeeds": "ล้อฝืด ฐานตะกร้า รอยต่อธรณี",
+      "cast": {
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 60f",
+      "syncEvents": [
+        [
+          1520,
+          "wheelSqueak"
+        ]
+      ],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S24"
+      ],
+      "takeId": "EP006_V31_S24"
+    },
+    {
+      "id": "S25",
+      "scene": "ล้อที่ติด • ทางเชื่อมชั้นห้า",
+      "visual": "เงาใต้บานหน้าหายไป ผ่านช่องกระจกข้างทางส่งผ้าเห็นเสื้อขาดเลี้ยวพ้นมุมมายังบานทางเข้าจากชานพัก",
+      "tc": "01:05+12–01:07+12",
+      "f0": 1572,
+      "f1": 1619,
+      "frames": 48,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตัดจากแถบแสงใต้บานหน้าที่ว่างไปช่องกระจก เห็น ZH อ้อมมาทางชานพักขวา",
+      "acting": "เงาใต้บานหน้าหายไป ผ่านช่องกระจกข้างทางส่งผ้าเห็นเสื้อขาดเลี้ยวพ้นมุมมายังบานทางเข้าจากชานพัก",
+      "sfx": "เสียงลากเท้าย้ายจากหลังเขามาทางขวา",
+      "direction": "เสียงลากย้ายจากหลัง RID มาขวา ยืนยันตำแหน่งด้วยภาพ",
+      "anchor": "",
+      "environment": "T27 N06 N07",
+      "assetNeeds": "เงาเท้าซ้าย ประตูกระจกกั้นทางเข้าของชานพัก A แยกจากบานหลัง",
+      "cast": {
+        "ZH": "22/Z22",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "ชานพักบันได",
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S25"
+      ],
+      "takeId": "EP006_V31_S25"
+    },
+    {
+      "id": "S26",
+      "scene": "ล้อที่ติด • ทางเชื่อมชั้นห้า",
+      "visual": "เขาจะยกทั้งคัน ป้ากดปลดตัวล็อกแล้วสอดมือเข้าหูฝั่งตรงข้าม เขาเปลี่ยนมือรับน้ำหนัก",
+      "tc": "01:07+12–01:10+00",
+      "f0": 1620,
+      "f1": 1679,
+      "frames": 60,
+      "sourceLine": "LAUN　ยกแต่ตะกร้าลูก!",
+      "role": "LAUN",
+      "roles": [
+        "LAUN"
+      ],
+      "lead": 2,
+      "tail": 19,
+      "camera": "ใกล้มือป้ากดตัวปลด เปลี่ยนชัดไปมือ RID ย้ายจากราวเข็นมาหูหลัง",
+      "acting": "เขาจะยกทั้งคัน ป้ากดปลดตัวล็อกแล้วสอดมือเข้าหูฝั่งตรงข้าม เขาเปลี่ยนมือรับน้ำหนัก",
+      "sfx": "กระซิบเร็ว คลิกเล็กทันทีที่ยกพ้น",
+      "direction": "กระซิบห้ามเร็ว ให้คลิกปลดฐานดังหลังคำสุดท้าย",
+      "anchor": "ปลดตะกร้าก่อนยก",
+      "environment": "T27 N07",
+      "assetNeeds": "ตัวปลด หูหน้าหลัง ถุงหกใบ ฐานล้อแยก",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "ยกแค่ตะกร้าลูก!",
+      "speaker": "ป้าซักรีด",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        1622,
+        1660
+      ],
+      "voiceBudgetFrames": 39,
+      "pause": "ต้น 2f • ท้าย 19f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "LAUN",
+          "text": "ยกแค่ตะกร้าลูก!",
+          "firstFrame": 1622,
+          "lastFrame": 1660
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S26"
+      ],
+      "takeId": "EP006_V31_S26"
+    },
+    {
+      "id": "S27",
+      "scene": "ล้อที่ติด • ทางเชื่อมชั้นห้า",
+      "visual": "กล้องตามหลังไรเดอร์ ป้าเดินนำ เขาถือหูหลังผ่านธรณี ฐานล้ออยู่ในห้อง A บานหลังค่อย ๆ คืนตัว เห็นบานกระจกชานพักข้างสะพานเริ่มสั่น",
+      "tc": "01:10+00–01:14+00",
+      "f0": 1680,
+      "f1": 1775,
+      "frames": 96,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามหลัง RID 180° ป้านำ เห็นฐานค้างใน A ก่อนบานหลังคืนตัว เปิดทางเห็นกระจกข้าง",
+      "acting": "กล้องตามหลังไรเดอร์ ป้าเดินนำ เขาถือหูหลังผ่านธรณี ฐานล้ออยู่ในห้อง A บานหลังค่อย ๆ คืนตัว เห็นบานกระจกชานพักข้างสะพานเริ่มสั่น",
+      "sfx": "เสียงหอบสองคน บานกระจกกระทบกรอบครั้งแรก",
+      "direction": "หอบสองจังหวะ กระจกกั้นกระทบกรอบครั้งแรก",
+      "anchor": "ฐานอยู่ A • ป้าหน้า RID หลัง",
+      "environment": "T27 N07",
+      "assetNeeds": "หูหน้าอยู่กับ LAUN หูหลัง RID ฐานล้อทิ้งใน A บานกระจกเริ่มสั่น",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 96f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S27"
+      ],
+      "takeId": "EP006_V31_S27"
+    },
+    {
+      "id": "S28",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "กล้องถอยเท่าฝีเท้า เห็น ZH กระแทกกระจกจากชานพักฝั่ง A หลังไหล่เขา ไรเดอร์สะดุ้ง ถุงดอกไม้เอียงจนปมหลุดพ้นขอบ",
+      "tc": "01:14+00–01:18+00",
+      "f0": 1776,
+      "f1": 1871,
+      "frames": 96,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยเท่าก้าวจากฝั่ง B เห็น ZH หลังกระจก A เหนือไหล่ RID แล้วลดตามปมถุงที่ไหล",
+      "acting": "กล้องถอยเท่าฝีเท้า เห็น ZH กระแทกกระจกจากชานพักฝั่ง A หลังไหล่เขา ไรเดอร์สะดุ้ง ถุงดอกไม้เอียงจนปมหลุดพ้นขอบ",
+      "sfx": "กระจกสั่นอีกครั้ง ถุงไถตะแกรง ไม่มีเสียงขู่เสริม",
+      "direction": "กระจกสั่นครั้งที่สอง ชัดก่อนถุงไถขอบ งดเสียงขู่",
+      "anchor": "ZH อยู่ชานพัก A",
+      "environment": "N07",
+      "assetNeeds": "ตะกร้าไร้ฐาน ถุงดอกไม้ขอบฝั่งไรเดอร์ กระจกข้างล็อก",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08",
+        "ZH": "22/Z22"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 96f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S28"
+      ],
+      "takeId": "EP006_V31_S28"
+    },
+    {
+      "id": "S29",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "ใกล้มือเขาที่รับน้ำหนัก นิ้วก้อยเกี่ยวปมหูถุงค้างไว้ก่อนร่วง เขาชะลอเท้า ประคองตะกร้าให้กลับตรง",
+      "tc": "01:18+00–01:20+00",
+      "f0": 1872,
+      "f1": 1919,
+      "frames": 48,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้นิ้วก้อยเกี่ยวปม มือที่เหลือยังรับน้ำหนัก ค้างจนตะกร้ากลับระดับ",
+      "acting": "ใกล้มือเขาที่รับน้ำหนัก นิ้วก้อยเกี่ยวปมหูถุงค้างไว้ก่อนร่วง เขาชะลอเท้า ประคองตะกร้าให้กลับตรง",
+      "sfx": "สูดลมหยุดชั่วอึดใจ",
+      "direction": "ลมหายใจขาดตอน ไม่ต้องเสริมเสียงกระแทก",
+      "anchor": "",
+      "environment": "N07",
+      "assetNeeds": "ปมหูถุงดอกไม้ ตะแกรง หูหลัง หูหน้าอยู่กับป้า",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S29"
+      ],
+      "takeId": "EP006_V31_S29"
+    },
+    {
+      "id": "S30",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "บาน B เปิดกว้าง มือผู้ดูแลรับหูหน้าแทนป้าซักรีด ป้าว่างมือจึงจับบานรอไรเดอร์ข้าม เขาเดินต่อจนพ้น",
+      "tc": "01:20+00–01:24+00",
+      "f0": 1920,
+      "f1": 2015,
+      "frames": 96,
+      "sourceLine": "CARE　ส่งมาเลยลูก… ป้ารับแล้ว",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 4,
+      "tail": 14,
+      "camera": "ระดับหูตะกร้า เก็บสองมือแตะหูหน้าพร้อมกันก่อน LAUN ปล่อยไปจับบาน ถอยให้ RID พ้น",
+      "acting": "บาน B เปิดกว้าง มือผู้ดูแลรับหูหน้าแทนป้าซักรีด ป้าว่างมือจึงจับบานรอไรเดอร์ข้าม เขาเดินต่อจนพ้น",
+      "sfx": "ได้ยินเสียงลูกค้าตรงหน้าครั้งแรก ไม่มีเสียงผ่านโทรศัพท์",
+      "direction": "เสียง CARE ตรงหน้าเต็มระยะครั้งแรก พักให้ตรงจังหวะรับน้ำหนัก",
+      "anchor": "CARE รับหูหน้า • เสียงตรง",
+      "environment": "N07 T43",
+      "assetNeeds": "บาน B เปิดกว้าง มือ CARE รับหน้า RID ยังถือหลัง",
+      "cast": {
+        "CARE": "10/10B",
+        "LAUN": "08/C08",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [
+        "สะพานหลังร้านซักรีด • ADAPT ยกเฉพาะตะกร้า ฐานล้ออยู่ใน A"
+      ],
+      "renderReady": false,
+      "spokenText": "ส่งมาเลยลูก… ป้ารับเอง",
+      "speaker": "ผู้ดูแล B 501",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        1924,
+        2001
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "ต้น 4f • พักตาม … • ท้าย 14f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "ส่งมาเลยลูก… ป้ารับเอง",
+          "firstFrame": 1924,
+          "lastFrame": 2001
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S30"
+      ],
+      "takeId": "EP006_V31_S30"
+    },
+    {
+      "id": "S31",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "กลอนฝั่ง B ปิด ตะกร้าลงโต๊ะ มือถือผู้ดูแลสั่นขึ้นชื่อ “ลูกชาย” สองมือเธอยังประคองชามร้อน วางสายตาที่จอครู่เดียว",
+      "tc": "01:24+00–01:27+00",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "จากกลอนใน B ตามตะกร้าลงโต๊ะ แล้วย้ายชัดจากมือประคองชามไปจอลูกชาย",
+      "acting": "กลอนฝั่ง B ปิด ตะกร้าลงโต๊ะ มือถือผู้ดูแลสั่นขึ้นชื่อ “ลูกชาย” สองมือเธอยังประคองชามร้อน วางสายตาที่จอครู่เดียว",
+      "sfx": "ตัดเสียงกระแทกเมื่อกลอนเข้า โทรศัพท์สั่นหนึ่งครั้ง",
+      "direction": "กลอนตัดเสียงฝั่ง A โต๊ะรับตะกร้าก่อนมือถือสั่นหนเดียว",
+      "anchor": "กลอน B ก่อนโทรศัพท์สั่น",
+      "environment": "T43",
+      "assetNeeds": "โต๊ะห้องเวร ตะกร้าครบหก กลอน B มือถือ CARE จอจำลองลูกชาย",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json",
+        "creative/environments/handoff/props_library/EP002_Furniture_Props/furn_laundry_basket_clothes.png"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S31"
+      ],
+      "takeId": "EP006_V31_S31"
+    },
+    {
+      "id": "S32",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "ตัดย่นเวลาตามมือรับถาด ป้ายพลิกครบห้าลาย ขึ้น “23:55 • ตึก B” เมื่อไรเดอร์ยื่นถาดดอกไม้ใบสุดท้ายให้ยายบัว ป้ากางบิลข้างชาม",
+      "tc": "01:27+00–01:31+12",
+      "f0": 2088,
+      "f1": 2195,
+      "frames": 108,
+      "sourceLine": "B　หกห้อง… ครบครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 32,
+      "tail": 9,
+      "camera": "ตัดตามท่ารับถาดห้าครั้งสั้น ๆ ชะลอถาดสุดท้ายจนยายรับ เห็นบิลและชามตรงกัน",
+      "acting": "ตัดย่นเวลาตามมือรับถาด ป้ายพลิกครบห้าลาย ขึ้น “23:55 • ตึก B” เมื่อไรเดอร์ยื่นถาดดอกไม้ใบสุดท้ายให้ยายบัว ป้ากางบิลข้างชาม",
+      "sfx": "ชามวางลงบนผ้า เสียงฝนเบาลง",
+      "direction": "B อุ่นลงแต่ไม่สรุปสอน วางหกห้องตอนถาดดอกไม้ถึงมือ",
+      "anchor": "23:55 หลังแจกห้าถาด • ดอกไม้ที่หก",
+      "environment": "T43",
+      "assetNeeds": "ถาดหกลาย มือผู้รับอีกห้าห้อง บิลดอกไม้ยับ ป้าย 23:55 ตึก B",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B",
+        "LAUN": "08/C08",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ครบแล้วครับ… ทั้งหกห้อง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        2120,
+        2186
+      ],
+      "voiceBudgetFrames": 67,
+      "pause": "ต้น 32f • พักตาม … • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ครบแล้วครับ… ทั้งหกห้อง",
+          "firstFrame": 2120,
+          "lastFrame": 2186
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S32"
+      ],
+      "takeId": "EP006_V31_S32"
+    },
+    {
+      "id": "S33",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "เขาเอื้อมหากระปุกเครื่องปรุง ยายบัวยกคิ้ว ป้าซักรีดชี้บิลที่เขาตามเก็บมาตลอดทาง",
+      "tc": "01:31+12–01:34+12",
+      "f0": 2196,
+      "f1": 2267,
+      "frames": 72,
+      "sourceLine": "RID　ยาย… เอาต้นหอมเพิ่มไหมครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 1,
+      "tail": 12,
+      "camera": "กลางคู่ระดับโต๊ะ ยายยกคิ้วขณะมือเขาไปหากระปุก ป้าชี้บิลที่ขอบภาพ",
+      "acting": "เขาเอื้อมหากระปุกเครื่องปรุง ยายบัวยกคิ้ว ป้าซักรีดชี้บิลที่เขาตามเก็บมาตลอดทาง",
+      "sfx": "พูดตามความเคยชิน เว้นให้ยายตอบ",
+      "direction": "ถามติดปากก่อนทันเห็นบิล จบแล้วรอคำตอบจริง",
+      "anchor": "",
+      "environment": "T43",
+      "assetNeeds": "บิล ถ้วยข้าวต้ม กระปุกต้นหอม ช้อน",
+      "cast": {
+        "RID": "23/23B",
+        "LAUN": "08/C08",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ยายครับ… เอาต้นหอมเพิ่มมั้ยครับ?",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        2197,
+        2255
+      ],
+      "voiceBudgetFrames": 59,
+      "pause": "ต้น 1f • พักตาม … • ท้าย 12f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "ยายครับ… เอาต้นหอมเพิ่มมั้ยครับ?",
+          "firstFrame": 2197,
+          "lastFrame": 2255
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S33"
+      ],
+      "takeId": "EP006_V31_S33"
+    },
+    {
+      "id": "S34",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "ช้อนในมือยายแตะโต๊ะสองที ย่นจมูก ไรเดอร์ชะงักแล้วเห็นคำว่า “ไม่ใส่ต้นหอม”",
+      "tc": "01:34+12–01:36+12",
+      "f0": 2268,
+      "f1": 2315,
+      "frames": 48,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างช้อนกับข้อมือให้เห็นการยกคืนสองครั้ง แล้วรับจมูกย่นกับคำบนบิล",
+      "acting": "ช้อนในมือยายแตะโต๊ะสองที ย่นจมูก ไรเดอร์ชะงักแล้วเห็นคำว่า “ไม่ใส่ต้นหอม”",
+      "sfx": "ช้อนกระทบโต๊ะไม้ที่ +8 และ +20 เฟรม ห่างครึ่งวินาที ไม่มีดนตรีจับจังหวะ",
+      "direction": "สองทีห่างครึ่งวินาที ปล่อยเสียงไม้เปล่าไม่ให้ดนตรีช่วยนับ",
+      "anchor": "ช้อน F2276/2288 • สองครั้ง",
+      "environment": "T43",
+      "assetNeeds": "ช้อน โลหะกระทบโต๊ะไม้ บิลไม่ใส่ต้นหอม",
+      "cast": {
+        "ยายบัว": "MISSING",
+        "RID": "23/23B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [
+        [
+          2276,
+          "spoon"
+        ],
+        [
+          2288,
+          "spoon"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S34"
+      ],
+      "takeId": "EP006_V31_S34"
+    },
+    {
+      "id": "S35",
+      "scene": "อีกก้าวเดียว • หน้าห้องเวร B 501",
+      "visual": "ป้าเลื่อนกระปุกพ้นถาด ไรเดอร์ยกมือไหว้ขอโทษ ยายหัวเราะไหล่สั่น คนดูแลยิ้มอยู่ข้างโต๊ะ",
+      "tc": "01:36+12–01:39+12",
+      "f0": 2316,
+      "f1": 2387,
+      "frames": 72,
+      "sourceLine": "LAUN　สองทีคือไม่เอา… จำไว้ล่ะ",
+      "role": "LAUN",
+      "roles": [
+        "LAUN"
+      ],
+      "lead": 1,
+      "tail": 9,
+      "camera": "กว้างขึ้นเห็นป้าเลื่อนกระปุก RID ไหว้ ยายขำ และ CARE มองช้อนจากข้างโต๊ะ",
+      "acting": "ป้าเลื่อนกระปุกพ้นถาด ไรเดอร์ยกมือไหว้ขอโทษ ยายหัวเราะไหล่สั่น คนดูแลยิ้มอยู่ข้างโต๊ะ",
+      "sfx": "ให้ได้ยินเสียงหัวเราะของคนในห้อง ไม่มีเสียงหัวเราะสำเร็จ",
+      "direction": "ป้าแซวเบา ๆ แล้วถอยให้ได้ยินยายหัวเราะจริง",
+      "anchor": "",
+      "environment": "T43",
+      "assetNeeds": "กระปุกพ้นถาด ช้อนในมือยาย เก้าอี้ข้างโต๊ะ",
+      "cast": {
+        "LAUN": "08/C08",
+        "RID": "23/23B",
+        "ยายบัว": "MISSING",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "สองทีแปลว่าไม่เอา… จำไว้นะ",
+      "speaker": "ป้าซักรีด",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        2317,
+        2378
+      ],
+      "voiceBudgetFrames": 62,
+      "pause": "ต้น 1f • พักตาม … • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "LAUN",
+          "text": "สองทีแปลว่าไม่เอา… จำไว้นะ",
+          "firstFrame": 2317,
+          "lastFrame": 2378
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S35"
+      ],
+      "takeId": "EP006_V31_S35"
+    },
+    {
+      "id": "S36",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "เขาชี้ตัวเองแล้วชี้ชาม ยายยกช้อนขึ้นตั้งใจรอจนเขาพูดจบ",
+      "tc": "01:39+12–01:42+12",
+      "f0": 2388,
+      "f1": 2459,
+      "frames": 72,
+      "sourceLine": "RID　งั้นพรุ่งนี้… ให้ผมมาส่งอีกไหมครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 2,
+      "tail": 6,
+      "camera": "สายตาระดับยาย เก็บนิ้วชี้ตัวแล้วชี้ชามพร้อมช้อนที่ยกค้าง",
+      "acting": "เขาชี้ตัวเองแล้วชี้ชาม ยายยกช้อนขึ้นตั้งใจรอจนเขาพูดจบ",
+      "sfx": "ยกบรรยากาศห้องออกนิดเดียว",
+      "direction": "ถามด้วยรอยยิ้ม เว้นหลังพรุ่งนี้ให้ยายตั้งช้อนรอ",
+      "anchor": "",
+      "environment": "T43",
+      "assetNeeds": "ชามเดิม ช้อนยกพ้นโต๊ะ",
+      "cast": {
+        "RID": "23/23B",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "งั้นพรุ่งนี้… ผมมาส่งอีกได้มั้ยครับ?",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        2390,
+        2453
+      ],
+      "voiceBudgetFrames": 64,
+      "pause": "ต้น 2f • พักตาม … • ท้าย 6f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "งั้นพรุ่งนี้… ผมมาส่งอีกได้มั้ยครับ?",
+          "firstFrame": 2390,
+          "lastFrame": 2453
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S36"
+      ],
+      "takeId": "EP006_V31_S36"
+    },
+    {
+      "id": "S37",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "ยายเคาะทีเดียว พยักหน้า ไรเดอร์ค้อมหัวรับ ป้าซักรีดวางมือบนบ่าเขา",
+      "tc": "01:42+12–01:44+12",
+      "f0": 2460,
+      "f1": 2507,
+      "frames": 48,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบตำแหน่งช้อนตาม S34 ค้างผ่านจังหวะว่างแล้วเงยรับการค้อมหัวและมือบนบ่า",
+      "acting": "ยายเคาะทีเดียว พยักหน้า ไรเดอร์ค้อมหัวรับ ป้าซักรีดวางมือบนบ่าเขา",
+      "sfx": "ช้อนแตะไม้ที่ +8 เพียงครั้งเดียว เว้นตำแหน่ง +20 ให้ได้ยินว่าครั้งที่สองหายไป",
+      "direction": "เคาะทีเดียว รอผ่านตำแหน่งที่ควรมีทีสอง ให้พยักหน้าแทน",
+      "anchor": "ช้อน F2468 • เว้น F2480",
+      "environment": "T43",
+      "assetNeeds": "ช้อนเดิม โต๊ะไม้ มือบนบ่า CARE เห็นวิธีตอบ",
+      "cast": {
+        "ยายบัว": "MISSING",
+        "RID": "23/23B",
+        "LAUN": "08/C08",
+        "CARE": "10/10B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [
+        [
+          2468,
+          "spoon"
+        ],
+        [
+          2480,
+          "skipSecondTap"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S37"
+      ],
+      "takeId": "EP006_V31_S37"
+    },
+    {
+      "id": "S38",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "เขาบันทึกที่อยู่รับของ ยายเริ่มกิน เลื่อนชัดจากมือถือเขาไปยังมือถือผู้ดูแลที่มีสายไม่ได้รับจากลูกชาย เธอกดโทรกลับ",
+      "tc": "01:44+12–01:47+12",
+      "f0": 2508,
+      "f1": 2579,
+      "frames": 72,
+      "sourceLine": "RID　ตึกบี… ไม่หลงแล้วครับ",
+      "role": "RID",
+      "roles": [
+        "RID"
+      ],
+      "lead": 1,
+      "tail": 11,
+      "camera": "ย้ายชัดจากมือถือ RID ที่บันทึกที่อยู่ไปจอ CARE กดโทรกลับ แยกสองเครื่องให้ชัด",
+      "acting": "เขาบันทึกที่อยู่รับของ ยายเริ่มกิน เลื่อนชัดจากมือถือเขาไปยังมือถือผู้ดูแลที่มีสายไม่ได้รับจากลูกชาย เธอกดโทรกลับ",
+      "sfx": "จบดนตรีพร้อมรอยยิ้มของไรเดอร์ เสียงรอสายสั้น",
+      "direction": "ยิ้มกับยาย ลงท้ายแบบสัญญา จบเพลงพร้อมรอยยิ้ม",
+      "anchor": "เพลงจบพร้อมรอยยิ้ม",
+      "environment": "T43",
+      "assetNeeds": "มือถือสองเครื่อง จอจำลองที่อยู่ B และสายไม่ได้รับลูกชาย ชาม",
+      "cast": {
+        "RID": "23/23B",
+        "CARE": "10/10B",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ตึกบี… คราวนี้ไม่หลงแล้วครับ",
+      "speaker": "ไรเดอร์",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        2509,
+        2568
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "ต้น 1f • พักตาม … • ท้าย 11f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "RID",
+          "text": "ตึกบี… คราวนี้ไม่หลงแล้วครับ",
+          "firstFrame": 2509,
+          "lastFrame": 2568
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S38"
+      ],
+      "takeId": "EP006_V31_S38"
+    },
+    {
+      "id": "S39",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "อยู่ฝั่งโต๊ะ ภาพคู่แม่ลูกข้างแท็กซี่เขียวเหลืองเต็มจอขณะโทรติด ผู้ดูแลแนบหู มองตามมือยายที่กำลังตักข้าว",
+      "tc": "01:47+12–01:51+12",
+      "f0": 2580,
+      "f1": 2675,
+      "frames": 96,
+      "sourceLine": "CARE　ลูก… แม่เพิ่งเห็นสาย ยังอยู่ที่เดิมเหรอ",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 4,
+      "tail": 9,
+      "camera": "เปิดรูปคู่แม่ลูกกับแท็กซี่บนจอแล้วถอยมาที่แม่แนบหู ยังอยู่โต๊ะข้าว",
+      "acting": "อยู่ฝั่งโต๊ะ ภาพคู่แม่ลูกข้างแท็กซี่เขียวเหลืองเต็มจอขณะโทรติด ผู้ดูแลแนบหู มองตามมือยายที่กำลังตักข้าว",
+      "sfx": "เสียงคนในห้องถอยไกล ปลายสายเข้าชัด",
+      "direction": "แม่เสียงอุ่นแต่เริ่มกังวล ถามเหมือนคุยกับลูกจริง รอฟังเขา",
+      "anchor": "งดเพลง F2580–3575",
+      "environment": "T43",
+      "assetNeeds": "จอจำลองสายลูกชาย รูปคู่ข้างรถ A เขียวเหลือง ช้อน",
+      "cast": {
+        "CARE": "10/10B",
+        "TAX": "24/24A",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ลูก… แม่เพิ่งว่างโทรกลับ ยังอยู่ที่เดิมมั้ย?",
+      "speaker": "แม่คนขับรถ A",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        2584,
+        2666
+      ],
+      "voiceBudgetFrames": 83,
+      "pause": "ต้น 4f • พักตาม … • ท้าย 9f",
+      "syncEvents": [
+        [
+          2580,
+          "musicOff"
+        ]
+      ],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "ลูก… แม่เพิ่งว่างโทรกลับ ยังอยู่ที่เดิมมั้ย?",
+          "firstFrame": 2584,
+          "lastFrame": 2666
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S39"
+      ],
+      "takeId": "EP006_V31_S39"
+    },
+    {
+      "id": "S40",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "แม่ฟังเสียงลูกอยู่ข้างโต๊ะ พอได้ยินช้อนครูดขอบชาม เธอหันมามองมือยายบัว",
+      "tc": "01:51+12–01:54+12",
+      "f0": 2676,
+      "f1": 2747,
+      "frames": 72,
+      "sourceLine": "TAX　ครับแม่… ยังหลบอยู่ร้านตัดผม",
+      "role": "TAX",
+      "roles": [
+        "TAX"
+      ],
+      "lead": 2,
+      "tail": 7,
+      "camera": "เก็บหน้าแม่ฟัง หันตามสายตาไปที่ช้อนครูดขอบชาม ยังไม่เผยร้าน",
+      "acting": "แม่ฟังเสียงลูกอยู่ข้างโต๊ะ พอได้ยินช้อนครูดขอบชาม เธอหันมามองมือยายบัว",
+      "sfx": "เสียงลูกผ่านสาย ช้อนครูดเบา ๆ ไม่เป็นจังหวะ ฝนจากอโศกค่อยเข้ามา",
+      "direction": "Fenrir ผ่านสาย ลดเสียงเหมือนคนหลบอยู่ ให้ช้อนครูดลอดปลาย",
+      "anchor": "",
+      "environment": "T43",
+      "assetNeeds": "โทรศัพท์แม่ ช้อนกับขอบชาม ฝนฝั่งอโศกเริ่มเข้า",
+      "cast": {
+        "CARE": "10/10B",
+        "TAX": "24/24A",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ครับแม่… ยังหลบอยู่ในร้านตัดผม",
+      "speaker": "คนขับรถ A",
+      "voice": "Fenrir",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        2678,
+        2740
+      ],
+      "voiceBudgetFrames": 63,
+      "pause": "ต้น 2f • พักตาม … • ท้าย 7f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "TAX",
+          "text": "ครับแม่… ยังหลบอยู่ในร้านตัดผม",
+          "firstFrame": 2678,
+          "lastFrame": 2740
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S40"
+      ],
+      "takeId": "EP006_V31_S40"
+    },
+    {
+      "id": "S41",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "แม่มองช้อนที่ยายเพิ่งใช้ตอบไรเดอร์ หยุดมือค้างบนขอบโต๊ะ",
+      "tc": "01:54+12–01:57+12",
+      "f0": 2748,
+      "f1": 2819,
+      "frames": 72,
+      "sourceLine": "TAX　คนที่พุ่งใส่ผม… ยังไม่ตอบเลยแม่",
+      "role": "TAX",
+      "roles": [
+        "TAX"
+      ],
+      "lead": 1,
+      "tail": 6,
+      "camera": "เข้าใกล้มือแม่ที่หยุดริมโต๊ะ วางช้อนในแนวเดียวกับนิ้วเพื่อเตรียมตัด",
+      "acting": "แม่มองช้อนที่ยายเพิ่งใช้ตอบไรเดอร์ หยุดมือค้างบนขอบโต๊ะ",
+      "sfx": "เสียงแม่สูดลมเหมือนเพิ่งคิดออก",
+      "direction": "เสียงลูกช้าลงตรงยังไม่ตอบ เว้นให้แม่สูดลม",
+      "anchor": "",
+      "environment": "T43",
+      "assetNeeds": "ขอบโต๊ะ มือแม่ ช้อน มือถือแนบหู",
+      "cast": {
+        "CARE": "10/10B",
+        "TAX": "24/24A",
+        "ยายบัว": "MISSING"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "คนที่พุ่งใส่ผม… ยังไม่ตอบเลยแม่",
+      "speaker": "คนขับรถ A",
+      "voice": "Fenrir",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        2749,
+        2813
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "ต้น 1f • พักตาม … • ท้าย 6f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "TAX",
+          "text": "คนที่พุ่งใส่ผม… ยังไม่ตอบเลยแม่",
+          "firstFrame": 2749,
+          "lastFrame": 2813
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S41"
+      ],
+      "takeId": "EP006_V31_S41"
+    },
+    {
+      "id": "S42",
+      "scene": "ถามอีกที • โต๊ะข้าวกับสายที่รออยู่ • 23:55",
+      "visual": "ทาบช้อนกับข้อนิ้วซ้ายริมกระจกรถ ขึ้น “อโศก 23:55” ในเงาสะท้อนเห็นทางม้าลายเดิม แถวรถร้าง และคนขับหลังรั้วร้านตัดผม",
+      "tc": "01:57+12–02:00+12",
+      "f0": 2820,
+      "f1": 2891,
+      "frames": 72,
+      "sourceLine": "CARE　ลูก… ลองให้เขาเคาะตอบสิ",
+      "role": "CARE",
+      "roles": [
+        "CARE"
+      ],
+      "lead": 2,
+      "tail": 10,
+      "camera": "ตัดทาบช้อนกับข้อนิ้วซ้ายที่บานหลังรถ ดึงชัดไปเงาคนขับหลังรั้ว ไม่ย้อนกลับโต๊ะ",
+      "acting": "ทาบช้อนกับข้อนิ้วซ้ายริมกระจกรถ ขึ้น “อโศก 23:55” ในเงาสะท้อนเห็นทางม้าลายเดิม แถวรถร้าง และคนขับหลังรั้วร้านตัดผม",
+      "sfx": "เสียงแม่ข้ามคัต จบที่ลมหายใจลูก ไม่กลับตึก B อีก",
+      "direction": "แม่คิดออกระหว่างพูด ลากเสียงแม่ข้ามคัตแล้วเหลือลูกหายใจ",
+      "anchor": "ข้ามไปอโศกครั้งเดียว • 23:55",
+      "environment": "T43 T31 T32 T34 N08",
+      "assetNeeds": "อโศก 23:55 แถวรถ ทางม้าลาย กระจกหลังซ้าย รั้วโปร่ง",
+      "cast": {
+        "CARE": "10/10B",
+        "TAX": "24/24A",
+        "G02": "W08/T08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T43/scene.json",
+        "creative/environments/handoff/T31/scene.json",
+        "creative/environments/handoff/T32/scene.json",
+        "creative/environments/handoff/T34/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "ลูก… ลองให้เขาเคาะตอบดูสิ",
+      "speaker": "แม่คนขับรถ A",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        2822,
+        2881
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "ต้น 2f • พักตาม … • ท้าย 10f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "CARE",
+          "text": "ลูก… ลองให้เขาเคาะตอบดูสิ",
+          "firstFrame": 2822,
+          "lastFrame": 2881
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S42"
+      ],
+      "takeId": "EP006_V31_S42"
+    },
+    {
+      "id": "S43",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "ผ่านสายตาคนขับไปที่พวงมาลัยดอกไม้ คืนภาพ EP002 S09 ขึ้น “18:01 • ก่อนขึ้นรถ” มือซ้ายเคาะจากด้านนอก มือขวาพันผ้าตำแหน่งเดิม",
+      "tc": "02:00+12–02:03+12",
+      "f0": 2892,
+      "f1": 2963,
+      "frames": 72,
+      "sourceLine": "G02　พี่… ไปโรงพยาบาลหน่อยครับ",
+      "role": "G02",
+      "roles": [
+        "G02"
+      ],
+      "lead": 12,
+      "tail": 4,
+      "camera": "ผ่านสายตาคนขับจากดอกไม้ไปมือซ้ายด้านนอก เก็บขวาพันผ้าต่ำกว่าในภาพ",
+      "acting": "ผ่านสายตาคนขับไปที่พวงมาลัยดอกไม้ คืนภาพ EP002 S09 ขึ้น “18:01 • ก่อนขึ้นรถ” มือซ้ายเคาะจากด้านนอก มือขวาพันผ้าตำแหน่งเดิม",
+      "sfx": "คืนเสียง EP002 S09 เคาะสองทีจากนอกบานก่อนคำขอ ใช้เสียงชายเสื้อเทาในอดีตเท่านั้น",
+      "direction": "คืนคำ G02 ตอนยังเป็นคน เคาะสองครั้งจากนอกบานก่อนพูดตาม EP002 S09",
+      "anchor": "18:01 EP002 S09 • มือซ้ายอยู่นอกบาน",
+      "environment": "T32",
+      "assetNeeds": "18:01 ก่อนขึ้นรถ พวงมาลัยดอกไม้ รถ A มือขวาพันผ้า",
+      "cast": {
+        "G02": "W08/T08",
+        "TAX": "24/24A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "พี่… ไปโรงพยาบาลหน่อยครับ",
+      "speaker": "ชายเสื้อเทา",
+      "voice": null,
+      "status": "HOLD • ตรวจ WAV เดิม EP002 และภาพ",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        2904,
+        2959
+      ],
+      "voiceBudgetFrames": 56,
+      "pause": "ต้น 12f • พักตาม … • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "G02",
+          "text": "พี่… ไปโรงพยาบาลหน่อยครับ",
+          "firstFrame": 2904,
+          "lastFrame": 2959
+        }
+      ],
+      "reuseFrom": "EP002_V41_S09",
+      "takeIds": [
+        "EP006_V31_S43"
+      ],
+      "takeId": "EP006_V31_S43"
+    },
+    {
+      "id": "S44",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "คนขับปลดล็อกตามภาพ EP002 S10 ตัดตามขอบกระจกกลับ “23:55” ฝั่งซ้ายรถคันเดิม มือคู่นั้นอยู่ด้านในแล้ว",
+      "tc": "02:03+12–02:06+12",
+      "f0": 2964,
+      "f1": 3035,
+      "frames": 72,
+      "sourceLine": "TAX　เอ้า ขึ้นมา ๆ เดี๋ยวพี่ไปส่ง",
+      "role": "TAX",
+      "roles": [
+        "TAX"
+      ],
+      "lead": 3,
+      "tail": 8,
+      "camera": "ต่ำข้างล้อตามภาพเก่า ตัดทาบขอบกระจกกลับ 23:55 มือซ้ายอยู่ในรถแล้ว",
+      "acting": "คนขับปลดล็อกตามภาพ EP002 S10 ตัดตามขอบกระจกกลับ “23:55” ฝั่งซ้ายรถคันเดิม มือคู่นั้นอยู่ด้านในแล้ว",
+      "sfx": "เสียงเดิม EP002 S10 พูดจบก่อนคืนภาพปัจจุบัน คลิกปลดล็อกเฉพาะอดีต ฝนรับคัต",
+      "direction": "เสียงเดิมคนขับ A จาก EP002 S10 พูดจบในอดีต คลิกปลดล็อกครั้งเดียวก่อนพูด",
+      "anchor": "EP002 S10 → 23:55 มือกลับเข้าในรถ",
+      "environment": "T34 T32 N08",
+      "assetNeeds": "ตัวล็อกในอดีต ดอกไม้ บานหลังซ้าย ป้ายกลับ 23:55 ฝน",
+      "cast": {
+        "TAX": "24/24A",
+        "G02": "W08/T08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json",
+        "creative/environments/handoff/T32/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "ขึ้นมาเลยพี่ เดี๋ยวผมไปส่ง",
+      "speaker": "คนขับรถ A",
+      "voice": "Fenrir",
+      "status": "HOLD • ตรวจ WAV เดิม EP002 และภาพ",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        2967,
+        3027
+      ],
+      "voiceBudgetFrames": 61,
+      "pause": "ต้น 3f • ท้าย 8f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "TAX",
+          "text": "ขึ้นมาเลยพี่ เดี๋ยวผมไปส่ง",
+          "firstFrame": 2967,
+          "lastFrame": 3027
+        }
+      ],
+      "reuseFrom": "EP002_V41_S10",
+      "takeIds": [
+        "EP006_V31_S44"
+      ],
+      "takeId": "EP006_V31_S44"
+    },
+    {
+      "id": "S45",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "เขาเรียกจากหลังประตูเหล็กโปร่งหน้าร้านที่ติดทางเท้า รถจอดชิดขอบทาง กระจกหลังซ้ายแง้มหนึ่งนิ้ว เขาไม่ก้าวออกมา",
+      "tc": "02:06+12–02:10+12",
+      "f0": 3036,
+      "f1": 3131,
+      "frames": 96,
+      "sourceLine": "TAX　พี่ครับ… ถ้าใช่ เคาะหนึ่งที ถ้าไม่ เคาะสองที",
+      "role": "TAX",
+      "roles": [
+        "TAX"
+      ],
+      "lead": 1,
+      "tail": 8,
+      "camera": "กว้างจากแนวรถ เห็นช่องแง้มหนึ่งนิ้วกับคนขับที่ยังอยู่หลังรั้วชิดทางเท้า",
+      "acting": "เขาเรียกจากหลังประตูเหล็กโปร่งหน้าร้านที่ติดทางเท้า รถจอดชิดขอบทาง กระจกหลังซ้ายแง้มหนึ่งนิ้ว เขาไม่ก้าวออกมา",
+      "sfx": "คนขับ A เรียกให้ถึงรถผ่านรั้ว เน้น “หนึ่ง” และ “สอง” ให้ต่างกัน เว้นก่อนเริ่มถาม",
+      "direction": "เรียกให้ถึงรถ เน้นจำนวนครั้งให้ต่างกัน พักก่อนคำถาม ไม่ใช่เสียงโทรศัพท์",
+      "anchor": "คนขับหลังรั้ว • ประตูหลังซ้ายปิด",
+      "environment": "T31 T32 T34 N08",
+      "assetNeeds": "กระจกหลังซ้ายแง้ม รั้วร้านตัดผม ซ่อนประตูหน้าขวา",
+      "cast": {
+        "TAX": "24/24A",
+        "G02": "W08/T08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json",
+        "creative/environments/handoff/T32/scene.json",
+        "creative/environments/handoff/T34/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่ครับ… ถ้าใช่ เคาะหนึ่งที ถ้าไม่ใช่ เคาะสองที",
+      "speaker": "คนขับรถ A",
+      "voice": "Fenrir",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        3037,
+        3123
+      ],
+      "voiceBudgetFrames": 87,
+      "pause": "ต้น 1f • พักตาม … • ท้าย 8f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "TAX",
+          "text": "พี่ครับ… ถ้าใช่ เคาะหนึ่งที ถ้าไม่ใช่ เคาะสองที",
+          "firstFrame": 3037,
+          "lastFrame": 3123
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S45"
+      ],
+      "takeId": "EP006_V31_S45"
+    },
+    {
+      "id": "S46",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "มือซ้ายที่ค้างตรงขอบยางยกขึ้นหากระจกหลังซ้าย มือขวาพันผ้ายังอยู่ต่ำกว่าในเฟรม",
+      "tc": "02:10+12–02:13+12",
+      "f0": 3132,
+      "f1": 3203,
+      "frames": 72,
+      "sourceLine": "TAX　พี่ยังอยากไปโรงพยาบาลอยู่ไหมครับ",
+      "role": "TAX",
+      "roles": [
+        "TAX"
+      ],
+      "lead": 1,
+      "tail": 5,
+      "camera": "เลื่อนตามมือซ้ายจากยางขึ้นหากระจก คงขวาพันผ้าไว้ต่ำกว่า ตัดเหนือข้อมือไม่ถึงตา",
+      "acting": "มือซ้ายที่ค้างตรงขอบยางยกขึ้นหากระจกหลังซ้าย มือขวาพันผ้ายังอยู่ต่ำกว่าในเฟรม",
+      "sfx": "ปิดเสียงฝนลง ไม่ใส่คำตอบบนซับ",
+      "direction": "ถามช้าเท่าที่กรอบให้ได้ ลดฝนจนฟังคำตอบได้",
+      "anchor": "",
+      "environment": "T32 N08",
+      "assetNeeds": "ขอบยาง ผ้าพันขวา ข้อนิ้วซ้ายพร้อมเคาะ",
+      "cast": {
+        "TAX": "24/24A",
+        "G02": "W08/T08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่ยังอยากไปโรงพยาบาลอยู่มั้ยครับ?",
+      "speaker": "คนขับรถ A",
+      "voice": "Fenrir",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        3133,
+        3198
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "ต้น 1f • ท้าย 5f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "TAX",
+          "text": "พี่ยังอยากไปโรงพยาบาลอยู่มั้ยครับ?",
+          "firstFrame": 3133,
+          "lastFrame": 3198
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S46"
+      ],
+      "takeId": "EP006_V31_S46"
+    },
+    {
+      "id": "S47",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "ข้อนิ้วซ้ายกระทบกระจกครั้งเดียวแล้วตกค้างที่ขอบยาง คนขับในเงาสะท้อนยืดตัวขึ้น",
+      "tc": "02:13+12–02:15+12",
+      "f0": 3204,
+      "f1": 3251,
+      "frames": 48,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้คงที่ตามตำแหน่งช้อน S37 เงาคนขับในกระจกยืดขึ้นแค่เล็กน้อย",
+      "acting": "ข้อนิ้วซ้ายกระทบกระจกครั้งเดียวแล้วตกค้างที่ขอบยาง คนขับในเงาสะท้อนยืดตัวขึ้น",
+      "sfx": "ข้อนิ้วกระทบกระจกที่ +8 ครั้งเดียว เว้นจังหวะ +20 เหมือนช้อน S37 ฟังเสียงสะท้อนจนจาง",
+      "direction": "ฟังทีเดียว รอผ่านช่องครั้งที่สอง เสียงสะท้อนจางเอง",
+      "anchor": "กระจก F3212 • เว้น F3224",
+      "environment": "T32 N08",
+      "assetNeeds": "กระจกแง้มเท่าเดิม เงารั้ว มือซ้ายตกที่ยาง",
+      "cast": {
+        "G02": "W08/T08",
+        "TAX": "24/24A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [
+        [
+          3212,
+          "glass"
+        ],
+        [
+          3224,
+          "skipSecondTap"
+        ]
+      ],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S47"
+      ],
+      "takeId": "EP006_V31_S47"
+    },
+    {
+      "id": "S48",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "คงมุมเดิม เงาคนขับยกมือขึ้นแตะรั้วจากข้างใน น้ำเสียงอ่อนลงตรงคำว่า “เปิด”",
+      "tc": "02:15+12–02:18+12",
+      "f0": 3252,
+      "f1": 3323,
+      "frames": 72,
+      "sourceLine": "TAX　ให้ผมเปิดประตูให้ไหมพี่",
+      "role": "TAX",
+      "roles": [
+        "TAX"
+      ],
+      "lead": 2,
+      "tail": 12,
+      "camera": "ค้างกรอบเดิม ย้ายชัดไปมือคนขับเกาะรั้วในเงาสะท้อน มือจริงยังอยู่ในร้าน",
+      "acting": "คงมุมเดิม เงาคนขับยกมือขึ้นแตะรั้วจากข้างใน น้ำเสียงอ่อนลงตรงคำว่า “เปิด”",
+      "sfx": "เว้นท้ายประโยค เงียบจนได้ยินฝ่ามือเกาะเหล็ก",
+      "direction": "เสียงอ่อนลงที่เปิด เว้นท้ายให้มือเกาะเหล็กดัง ห้ามเร่งคำตอบ",
+      "anchor": "",
+      "environment": "T32 T34 N08",
+      "assetNeeds": "มือคนขับในรั้ว เงาบนกระจกหลังซ้าย กลอนรถนิ่ง",
+      "cast": {
+        "TAX": "24/24A",
+        "G02": "W08/T08"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json",
+        "creative/environments/handoff/T34/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "งั้น… ผมเปิดประตูให้มั้ยพี่?",
+      "speaker": "คนขับรถ A",
+      "voice": "Fenrir",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        3254,
+        3311
+      ],
+      "voiceBudgetFrames": 58,
+      "pause": "ต้น 2f • พักตาม … • ท้าย 12f",
+      "syncEvents": [],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "TAX",
+          "text": "งั้น… ผมเปิดประตูให้มั้ยพี่?",
+          "firstFrame": 3254,
+          "lastFrame": 3311
+        }
+      ],
+      "takeIds": [
+        "EP006_V31_S48"
+      ],
+      "takeId": "EP006_V31_S48"
+    },
+    {
+      "id": "S49",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "ข้อนิ้วซ้ายกระทบกระจกสองครั้ง ครั้งหลังเบากว่า มือขวาพันผ้าเข้ารั้งข้อมือซ้ายค้างอยู่ตรงนั้น ประตูหลังยังปิด",
+      "tc": "02:18+12–02:22+12",
+      "f0": 3324,
+      "f1": 3419,
+      "frames": 96,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ชัดที่มือซ้ายรับสองเคาะ มือขวาพันผ้าเข้ารั้งข้อมือ ค้าง ไม่เปิดบานหรือเผยตา",
+      "acting": "ข้อนิ้วซ้ายกระทบกระจกสองครั้ง ครั้งหลังเบากว่า มือขวาพันผ้าเข้ารั้งข้อมือซ้ายค้างอยู่ตรงนั้น ประตูหลังยังปิด",
+      "sfx": "เคาะกระจกที่ +8 และ +20 ห่าง 12 เฟรมเท่า S34 ครั้งหลังเบากว่า เงียบจนจบช็อต",
+      "direction": "สองครั้งห่างครึ่งวินาที ครั้งหลังเบากว่า จากนั้นปล่อยเงียบจนจบช็อต",
+      "anchor": "กระจก F3332/3344 • ครั้งหลังเบา ขวารั้งซ้าย",
+      "environment": "T32 N08",
+      "assetNeeds": "ผ้าพันขวารั้งซ้าย กระจกหลังซ้าย เงารั้ว",
+      "cast": {
+        "G02": "W08/T08",
+        "TAX": "24/24A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 96f",
+      "syncEvents": [
+        [
+          3332,
+          "glass"
+        ],
+        [
+          3344,
+          "glassSoft"
+        ]
+      ],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S49"
+      ],
+      "takeId": "EP006_V31_S49"
+    },
+    {
+      "id": "S50",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "ดึงชัดจากข้อมือที่ถูกรั้งไปยังเงามือคนขับบนรั้ว นิ้วยังจับเหล็กอยู่ ตัดก่อนเขาตัดสินใจ ไม่เห็นตาผู้โดยสาร",
+      "tc": "02:22+12–02:27+00",
+      "f0": 3420,
+      "f1": 3527,
+      "frames": 108,
+      "sourceLine": "F　แล้วคุณล่ะครับ… ถ้าเป็นคนขับ คุณจะทำยังไง?",
+      "role": "F",
+      "roles": [
+        "F"
+      ],
+      "lead": 8,
+      "tail": 8,
+      "camera": "ดึงชัดจากข้อมือไปเงามือที่กำรั้ว หยุดกล้องและค้างหลังคำสุดท้ายก่อนตัดดำ",
+      "acting": "ดึงชัดจากข้อมือที่ถูกรั้งไปยังเงามือคนขับบนรั้ว นิ้วยังจับเหล็กอยู่ ตัดก่อนเขาตัดสินใจ ไม่เห็นตาผู้โดยสาร",
+      "sfx": "Charon ใกล้ไมค์ เว้น 8 เฟรม ถาม “แล้วคุณล่ะครับ” พัก 10 เฟรมก่อนสมมติให้เป็นคนขับ ลงท้ายเหมือนถามเพื่อน ค้างภาพหลังจบคำ",
+      "direction": "F ใกล้ไมค์เหมือนถามเพื่อน พัก 10f หลังครับ ไม่ชี้นำว่าจะเปิดหรือไม่",
+      "anchor": "นำ 8f • เสนอพัก F3456–3465 รวม 10f • ค้างท้าย 8f",
+      "environment": "T32 T34 N08",
+      "assetNeeds": "กระจก เงามือกำรั้ว ไม่มีซับเฉลย ไม่มีปุ่มให้เลือก",
+      "cast": {
+        "G02": "W08/T08",
+        "TAX": "24/24A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json",
+        "creative/environments/handoff/T34/scene.json",
+        "episodes/EP002/art/props/taxi_green_yellow_clean.png",
+        "episodes/EP002/art/effects/rain_overlay.svg"
+      ],
+      "requestedAssets": [
+        "หน้าร้านตัดผมอโศก • ADAPT ร้านติดทางเท้าที่รถ A จอด บานหลังซ้ายหันหารั้ว"
+      ],
+      "renderReady": false,
+      "spokenText": "แล้วคุณล่ะครับ… ถ้าเป็นคนขับ จะทำยังไงต่อ?",
+      "speaker": "ผู้เล่า F",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเวลาจริงและช่องพัก",
+      "voiceWindow": [
+        3428,
+        3519
+      ],
+      "voiceBudgetFrames": 92,
+      "pause": "ต้น 8f • พัก 10f หลังครับ • ท้าย 8f",
+      "syncEvents": [
+        [
+          3428,
+          "question"
+        ],
+        [
+          3456,
+          "pause"
+        ],
+        [
+          3466,
+          "resume"
+        ],
+        [
+          3520,
+          "hold"
+        ]
+      ],
+      "mixNotes": [
+        "noMusic"
+      ],
+      "segments": [
+        {
+          "role": "F",
+          "text": "แล้วคุณล่ะครับ… ถ้าเป็นคนขับ จะทำยังไงต่อ?",
+          "firstFrame": 3428,
+          "lastFrame": 3519
+        }
+      ],
+      "internalPauseFrames": 10,
+      "speechOnlyFrames": 82,
+      "takeIds": [
+        "EP006_V31_S50"
+      ],
+      "takeId": "EP006_V31_S50"
+    },
+    {
+      "id": "S51",
+      "scene": "ประตูหลังซ้าย • อโศก",
+      "visual": "ดำเต็มจอ จบมินิซีรีส์",
+      "tc": "02:27+00–02:29+00",
+      "f0": 3528,
+      "f1": 3575,
+      "frames": 48,
+      "sourceLine": "—",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ฮาร์ดคัตดำเต็มเฟรม ค้างจนจบ",
+      "acting": "ดำเต็มจอ จบมินิซีรีส์",
+      "sfx": "เงียบเต็ม 48 เฟรม",
+      "direction": "เงียบทุกแทร็กตลอดสองวินาที ไม่ลากหางฝนหรือรีเวิร์บ",
+      "anchor": "F3528–3575 ดำเงียบ 48f จบ",
+      "environment": "—",
+      "assetNeeds": "ดำเต็มจอ ไม่มีโลโก้หรือการ์ดตอนต่อไป",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [
+        [
+          3528,
+          "blackSilence"
+        ]
+      ],
+      "mixNotes": [
+        "noMusic",
+        "silence"
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP006_V31_S51"
+      ],
+      "takeId": "EP006_V31_S51"
+    }
+  ],
+  "takes": [
+    {
+      "id": "EP006_V31_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "CARE",
+      "speaker": "ผู้ดูแล B 501",
+      "spokenText": "ก้มลูก!",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 23,
+      "direction": "CARE เตือนสั้นหลุดลมหายใจในหูฟัง คนดึงคือป้าข้างตัว",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "แสงดับก่อนเล็บครูด เก็บเสียงหายใจที่กลั้นกลางคัน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… ซอมบี้ระบาดในไทย",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "B พูดกับคนดูใกล้ ๆ พักสั้นหลังว่า ไม่อธิบายกฎเรื่องแสง",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… ซอมบี้ระบาดในไทย",
+      "normalizedPreview": "ถ้าเกิดว่า… ซอมบี้ระบาดในไทย",
+      "cacheKey": "d067b09e68370f90c88b4cb0d4192587b3981ea83ce1c5fdb2152c1c20cfdfca",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แล้วมันยืนเฝ้าหน้าห้อง… คุณจะส่งข้าวยังไงล่ะครับ?",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 91,
+      "direction": "C ขึ้นคำถามให้ชัด พักฟังฝีเท้า เน้นเฝ้า ปล่อยถุงดังปิดท้าย",
+      "syncEvents": [
+        [
+          239,
+          "titleLastFrame"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แล้วมันยืนเฝ้าหน้าห้อง… คุณจะส่งข้าวยังไงล่ะครับ?",
+      "normalizedPreview": "แล้วมันยืนเฝ้าหน้าห้อง… คุณจะส่งข้าวยังไงล่ะครับ?",
+      "cacheKey": "0ab001b5a6a4d3e6046ccdbce8fbde8c43cc826125d6ee4267a27c2c5a39439d",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไรเดอร์หลบอยู่ในร้านซักผ้าตึกเอ",
+      "f0": 240,
+      "f1": 311,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 71,
+      "direction": "B เปิดบริบทให้คนดูใหม่ เน้นเอแล้วส่งต่อ S06 ในลมเดียว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไรเดอร์หลบอยู่ในร้านซักผ้าตึกเอ",
+      "normalizedPreview": "ไรเดอร์หลบอยู่ในร้านซักผ้าตึกเอ",
+      "cacheKey": "8ebb5977070abb3c984cb41c0bfd23df6722ffd2d8fc465983e0cc48c0dc054f",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แต่ข้าวทั้งหกถุง… ต้องไปส่งตึกบี",
+      "f0": 312,
+      "f1": 383,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 67,
+      "direction": "B เบรกสั้นหลังหกถุง เน้นบีคู่กับเอ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แต่ข้าวทั้งหกถุง… ต้องไปส่งตึกบี",
+      "normalizedPreview": "แต่ข้าวทั้งหกถุง… ต้องไปส่งตึกบี",
+      "cacheKey": "9d903697e0b120af04ef5287ebc4a8d958c7948a70f56fdffad017ef2154ba71",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แล้วตึกบี… ไฟดับทั้งตึกครับ",
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 59,
+      "direction": "C ลงเสียงตอนดับ เว้นให้ได้ยินลมหายใจปลายสาย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แล้วตึกบี… ไฟดับทั้งตึกครับ",
+      "normalizedPreview": "แล้วตึกบี… ไฟดับทั้งตึกครับ",
+      "cacheKey": "49c30698e58255bef65e3f9becc7d122b736a95f9148752ff26a82f6698d6e9e",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "CARE",
+      "speaker": "ผู้ดูแล B 501",
+      "spokenText": "ไม่ต้องข้ามมาลูก… ยกเลิกเลย",
+      "f0": 456,
+      "f1": 527,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 65,
+      "direction": "เสียงในหูฟัง รีบห้ามเพราะห่วง ลดเสียงท้ายเพื่อให้เขายอม",
+      "syncEvents": [],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "ครับ… เดี๋ยวผมยกเลิกให้",
+      "f0": 528,
+      "f1": 587,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 51,
+      "direction": "รับคำตามหน้าที่ หยุดเมื่อเสียงป้าข้างตัวเข้ามา",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "LAUN",
+      "speaker": "ป้าซักรีด",
+      "spokenText": "อ้าว… นี่ข้าวต้มยายบัวนี่นา",
+      "f0": 588,
+      "f1": 659,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 59,
+      "direction": "LAUN ทักอย่างคนจำของคุ้นตา เสียงข้างตัวชัดกว่าหูฟัง",
+      "syncEvents": [],
+      "castRole": "LAUN",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "LAUN",
+      "speaker": "ป้าซักรีด",
+      "spokenText": "ป้าซักผ้าให้แกอยู่ทุกวัน",
+      "f0": 660,
+      "f1": 731,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 56,
+      "direction": "บอกคนข้างตัวเบา ๆ จบคำก่อนเสียงครูด",
+      "syncEvents": [],
+      "castRole": "LAUN",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 732,
+      "f1": 791,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เสียงลากตัดการนับชั่วครู่ ก่อนคืนความเงียบให้จับคู่",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "หกห้องเลยเหรอครับ?",
+      "f0": 792,
+      "f1": 839,
+      "frames": 48,
+      "delay": 1,
+      "voiceBudgetFrames": 41,
+      "direction": "ประหลาดใจแต่กลัวดัง ยกหางคำให้รู้ว่าถามคนในสาย",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "CARE",
+      "speaker": "ผู้ดูแล B 501",
+      "spokenText": "จ้ะ… ห้าศูนย์หนึ่งเป็นห้องเวร",
+      "f0": 840,
+      "f1": 911,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 66,
+      "direction": "ตอบผ่านหูฟัง อ่านเลขแยกทีละตัว หันไปด้านข้างตอนจบ",
+      "syncEvents": [],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "CARE",
+      "speaker": "ผู้ดูแล B 501",
+      "spokenText": "คืนนี้ป้าอยู่คนเดียว… ทิ้งเขาไม่ได้ลูก",
+      "f0": 912,
+      "f1": 983,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 67,
+      "direction": "อ่อนแรงนิดเดียว ให้เสียงชามลอดสายโดยไม่เน้นความเศร้า",
+      "syncEvents": [],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "ถ้าผมยกเลิก… แล้วคืนนี้เขาจะกินอะไรกันครับ?",
+      "f0": 984,
+      "f1": 1079,
+      "frames": 96,
+      "delay": 3,
+      "voiceBudgetFrames": 80,
+      "direction": "ถามจริง เสียงตกตรงกินอะไร เว้นหลังคำถามให้เห็นว่าเปลี่ยนใจ",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1080,
+      "f1": 1151,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ครูดซ้ายครั้งเดียว ปล่อยที่ว่างให้คิดหาทางออก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "ป้าครับ ปกติส่งผ้าทางไหน?",
+      "f0": 1152,
+      "f1": 1211,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 54,
+      "direction": "หันมาถามป้าข้างตัวเร็วขึ้นเหมือนเพิ่งนึกได้",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "LAUN",
+      "speaker": "ป้าซักรีด",
+      "spokenText": "ทางนี้… ป้าไปตอนตีห้า",
+      "f0": 1212,
+      "f1": 1271,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 52,
+      "direction": "ตอบเหมือนบอกเวลางานปกติ ทิ้งตีห้าไว้รับมุก",
+      "syncEvents": [],
+      "castRole": "LAUN",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "งั้นวันนี้ขอส่งก่อนนะป้า",
+      "f0": 1272,
+      "f1": 1319,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 45,
+      "direction": "ยิ้มครั้งแรก กระชับให้ทันสองวินาที ไม่ใส่เสียงหัวเราะ",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "รอผมที่ประตูส่งผ้านะครับ",
+      "f0": 1320,
+      "f1": 1391,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 59,
+      "direction": "กลับไปพูดกับหูฟัง จบก่อนกดวางสาย",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1392,
+      "f1": 1451,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดเสียงฝนจากด้านหลัง แยกข่วนด้านหน้าที่ยังปิด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1452,
+      "f1": 1511,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ลดดนตรี ให้ยางล้อเริ่มเสียดพื้นก่อนเสียงฝืด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1512,
+      "f1": 1571,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ล้อเอี๊ยดครั้งเดียว ตัดเพลงตรงจุดนั้น ค้างความเงียบหลังล้อหยุด",
+      "syncEvents": [
+        [
+          1520,
+          "wheelSqueak"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1572,
+      "f1": 1619,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เสียงลากย้ายจากหลัง RID มาขวา ยืนยันตำแหน่งด้วยภาพ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "LAUN",
+      "speaker": "ป้าซักรีด",
+      "spokenText": "ยกแค่ตะกร้าลูก!",
+      "f0": 1620,
+      "f1": 1679,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 39,
+      "direction": "กระซิบห้ามเร็ว ให้คลิกปลดฐานดังหลังคำสุดท้าย",
+      "syncEvents": [],
+      "castRole": "LAUN",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1680,
+      "f1": 1775,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "หอบสองจังหวะ กระจกกั้นกระทบกรอบครั้งแรก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1776,
+      "f1": 1871,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กระจกสั่นครั้งที่สอง ชัดก่อนถุงไถขอบ งดเสียงขู่",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1872,
+      "f1": 1919,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ลมหายใจขาดตอน ไม่ต้องเสริมเสียงกระแทก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "CARE",
+      "speaker": "ผู้ดูแล B 501",
+      "spokenText": "ส่งมาเลยลูก… ป้ารับเอง",
+      "f0": 1920,
+      "f1": 2015,
+      "frames": 96,
+      "delay": 4,
+      "voiceBudgetFrames": 78,
+      "direction": "เสียง CARE ตรงหน้าเต็มระยะครั้งแรก พักให้ตรงจังหวะรับน้ำหนัก",
+      "syncEvents": [],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กลอนตัดเสียงฝั่ง A โต๊ะรับตะกร้าก่อนมือถือสั่นหนเดียว",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ครบแล้วครับ… ทั้งหกห้อง",
+      "f0": 2088,
+      "f1": 2195,
+      "frames": 108,
+      "delay": 32,
+      "voiceBudgetFrames": 67,
+      "direction": "B อุ่นลงแต่ไม่สรุปสอน วางหกห้องตอนถาดดอกไม้ถึงมือ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ครบแล้วครับ… ทั้งหกห้อง",
+      "normalizedPreview": "ครบแล้วครับ… ทั้งหกห้อง",
+      "cacheKey": "2e4912944415ec15004f15c4b180fd84a4bc7dc110c17462a5abbf9a1a52b678",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "ยายครับ… เอาต้นหอมเพิ่มมั้ยครับ?",
+      "f0": 2196,
+      "f1": 2267,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 59,
+      "direction": "ถามติดปากก่อนทันเห็นบิล จบแล้วรอคำตอบจริง",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2268,
+      "f1": 2315,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "สองทีห่างครึ่งวินาที ปล่อยเสียงไม้เปล่าไม่ให้ดนตรีช่วยนับ",
+      "syncEvents": [
+        [
+          2276,
+          "spoon"
+        ],
+        [
+          2288,
+          "spoon"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "LAUN",
+      "speaker": "ป้าซักรีด",
+      "spokenText": "สองทีแปลว่าไม่เอา… จำไว้นะ",
+      "f0": 2316,
+      "f1": 2387,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 62,
+      "direction": "ป้าแซวเบา ๆ แล้วถอยให้ได้ยินยายหัวเราะจริง",
+      "syncEvents": [],
+      "castRole": "LAUN",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "งั้นพรุ่งนี้… ผมมาส่งอีกได้มั้ยครับ?",
+      "f0": 2388,
+      "f1": 2459,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 64,
+      "direction": "ถามด้วยรอยยิ้ม เว้นหลังพรุ่งนี้ให้ยายตั้งช้อนรอ",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2460,
+      "f1": 2507,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เคาะทีเดียว รอผ่านตำแหน่งที่ควรมีทีสอง ให้พยักหน้าแทน",
+      "syncEvents": [
+        [
+          2468,
+          "spoon"
+        ],
+        [
+          2480,
+          "skipSecondTap"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "RID",
+      "speaker": "ไรเดอร์",
+      "spokenText": "ตึกบี… คราวนี้ไม่หลงแล้วครับ",
+      "f0": 2508,
+      "f1": 2579,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 60,
+      "direction": "ยิ้มกับยาย ลงท้ายแบบสัญญา จบเพลงพร้อมรอยยิ้ม",
+      "syncEvents": [],
+      "castRole": "RID",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "CARE",
+      "speaker": "แม่คนขับรถ A",
+      "spokenText": "ลูก… แม่เพิ่งว่างโทรกลับ ยังอยู่ที่เดิมมั้ย?",
+      "f0": 2580,
+      "f1": 2675,
+      "frames": 96,
+      "delay": 4,
+      "voiceBudgetFrames": 83,
+      "direction": "แม่เสียงอุ่นแต่เริ่มกังวล ถามเหมือนคุยกับลูกจริง รอฟังเขา",
+      "syncEvents": [
+        [
+          2580,
+          "musicOff"
+        ]
+      ],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "TAX",
+      "speaker": "คนขับรถ A",
+      "spokenText": "ครับแม่… ยังหลบอยู่ในร้านตัดผม",
+      "f0": 2676,
+      "f1": 2747,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 63,
+      "direction": "Fenrir ผ่านสาย ลดเสียงเหมือนคนหลบอยู่ ให้ช้อนครูดลอดปลาย",
+      "syncEvents": [],
+      "character": "TAXI",
+      "voice": "Fenrir",
+      "emotion": "suspense",
+      "speech": "ครับแม่… ยังหลบอยู่ในร้านตัดผม",
+      "normalizedPreview": "ครับแม่… ยังหลบอยู่ในร้านตัดผม",
+      "cacheKey": "4de0a620eb7b0c0fa88bc8272dcbeda8cb164866085c040203cb394d80fc332e",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "TAX",
+      "speaker": "คนขับรถ A",
+      "spokenText": "คนที่พุ่งใส่ผม… ยังไม่ตอบเลยแม่",
+      "f0": 2748,
+      "f1": 2819,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 65,
+      "direction": "เสียงลูกช้าลงตรงยังไม่ตอบ เว้นให้แม่สูดลม",
+      "syncEvents": [],
+      "character": "TAXI",
+      "voice": "Fenrir",
+      "emotion": "suspense",
+      "speech": "คนที่พุ่งใส่ผม… ยังไม่ตอบเลยแม่",
+      "normalizedPreview": "คนที่พุ่งใส่ผม… ยังไม่ตอบเลยแม่",
+      "cacheKey": "09e1116e9dfe896b7e55ab866b8307a66d98dbbf73e38079a7289c9216cbfa6d",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "CARE",
+      "speaker": "แม่คนขับรถ A",
+      "spokenText": "ลูก… ลองให้เขาเคาะตอบดูสิ",
+      "f0": 2820,
+      "f1": 2891,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 60,
+      "direction": "แม่คิดออกระหว่างพูด ลากเสียงแม่ข้ามคัตแล้วเหลือลูกหายใจ",
+      "syncEvents": [],
+      "castRole": "CARE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "G02",
+      "speaker": "ชายเสื้อเทา",
+      "spokenText": "พี่… ไปโรงพยาบาลหน่อยครับ",
+      "f0": 2892,
+      "f1": 2963,
+      "frames": 72,
+      "delay": 12,
+      "voiceBudgetFrames": 56,
+      "direction": "คืนคำ G02 ตอนยังเป็นคน เคาะสองครั้งจากนอกบานก่อนพูดตาม EP002 S09",
+      "syncEvents": [],
+      "castRole": "G02",
+      "reuseFrom": "EP002_V41_S09",
+      "reuseOnly": true,
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP006_V31_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "TAX",
+      "speaker": "คนขับรถ A",
+      "spokenText": "ขึ้นมาเลยพี่ เดี๋ยวผมไปส่ง",
+      "f0": 2964,
+      "f1": 3035,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 61,
+      "direction": "เสียงเดิมคนขับ A จาก EP002 S10 พูดจบในอดีต คลิกปลดล็อกครั้งเดียวก่อนพูด",
+      "syncEvents": [],
+      "character": "TAXI",
+      "voice": "Fenrir",
+      "emotion": "conversational",
+      "reuseFrom": "EP002_V41_S10",
+      "reuseOnly": true,
+      "cacheKey": "c35ba67e6397f8c9df1ddafa62ee05681fab3d18bdc3445e7e8b81eb7c80b068",
+      "normalizedPreview": "ขึ้นมาเลยพี่ เดี๋ยวผมไปส่ง",
+      "cache": "รอ WAV เดิม EP002 S10 จาก VM"
+    },
+    {
+      "id": "EP006_V31_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "TAX",
+      "speaker": "คนขับรถ A",
+      "spokenText": "พี่ครับ… ถ้าใช่ เคาะหนึ่งที ถ้าไม่ใช่ เคาะสองที",
+      "f0": 3036,
+      "f1": 3131,
+      "frames": 96,
+      "delay": 1,
+      "voiceBudgetFrames": 87,
+      "direction": "เรียกให้ถึงรถ เน้นจำนวนครั้งให้ต่างกัน พักก่อนคำถาม ไม่ใช่เสียงโทรศัพท์",
+      "syncEvents": [],
+      "character": "TAXI",
+      "voice": "Fenrir",
+      "emotion": "suspense",
+      "speech": "พี่ครับ… ถ้าใช่ เคาะหนึ่งที ถ้าไม่ใช่ เคาะสองที",
+      "normalizedPreview": "พี่ครับ… ถ้าใช่ เคาะหนึ่งที ถ้าไม่ใช่ เคาะสองที",
+      "cacheKey": "df80ebf04692a9cf69ae88d740bb3af06a17832d00c3613e9b2cc48c6e07e2d0",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S46",
+      "shotIds": [
+        "S46"
+      ],
+      "role": "TAX",
+      "speaker": "คนขับรถ A",
+      "spokenText": "พี่ยังอยากไปโรงพยาบาลอยู่มั้ยครับ?",
+      "f0": 3132,
+      "f1": 3203,
+      "frames": 72,
+      "delay": 1,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามช้าเท่าที่กรอบให้ได้ ลดฝนจนฟังคำตอบได้",
+      "syncEvents": [],
+      "character": "TAXI",
+      "voice": "Fenrir",
+      "emotion": "suspense",
+      "speech": "พี่ยังอยากไปโรงพยาบาลอยู่มั้ยครับ?",
+      "normalizedPreview": "พี่ยังอยากไปโรงพยาบาลอยู่มั้ยครับ?",
+      "cacheKey": "d7aaa96f58b952cb8fb93980992ce8f12e5eb4016c5adccedbe205dd0501baed",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S47",
+      "shotIds": [
+        "S47"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3204,
+      "f1": 3251,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ฟังทีเดียว รอผ่านช่องครั้งที่สอง เสียงสะท้อนจางเอง",
+      "syncEvents": [
+        [
+          3212,
+          "glass"
+        ],
+        [
+          3224,
+          "skipSecondTap"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S48",
+      "shotIds": [
+        "S48"
+      ],
+      "role": "TAX",
+      "speaker": "คนขับรถ A",
+      "spokenText": "งั้น… ผมเปิดประตูให้มั้ยพี่?",
+      "f0": 3252,
+      "f1": 3323,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 58,
+      "direction": "เสียงอ่อนลงที่เปิด เว้นท้ายให้มือเกาะเหล็กดัง ห้ามเร่งคำตอบ",
+      "syncEvents": [],
+      "character": "TAXI",
+      "voice": "Fenrir",
+      "emotion": "conversational",
+      "speech": "งั้น… ผมเปิดประตูให้มั้ยพี่?",
+      "normalizedPreview": "งั้น… ผมเปิดประตูให้มั้ยพี่?",
+      "cacheKey": "b7db574ffd7f208321dbf12f81e70b79d544ee90209c8f2d2d5e5f686b958791",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S49",
+      "shotIds": [
+        "S49"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3324,
+      "f1": 3419,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "สองครั้งห่างครึ่งวินาที ครั้งหลังเบากว่า จากนั้นปล่อยเงียบจนจบช็อต",
+      "syncEvents": [
+        [
+          3332,
+          "glass"
+        ],
+        [
+          3344,
+          "glassSoft"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP006_V31_S50",
+      "shotIds": [
+        "S50"
+      ],
+      "role": "F",
+      "speaker": "ผู้เล่า F",
+      "spokenText": "แล้วคุณล่ะครับ… ถ้าเป็นคนขับ จะทำยังไงต่อ?",
+      "f0": 3420,
+      "f1": 3527,
+      "frames": 108,
+      "delay": 8,
+      "voiceBudgetFrames": 92,
+      "direction": "F ใกล้ไมค์เหมือนถามเพื่อน พัก 10f หลังครับ ไม่ชี้นำว่าจะเปิดหรือไม่",
+      "syncEvents": [
+        [
+          3428,
+          "question"
+        ],
+        [
+          3456,
+          "pause"
+        ],
+        [
+          3466,
+          "resume"
+        ],
+        [
+          3520,
+          "hold"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "whisper",
+      "speech": "แล้วคุณล่ะครับ… ถ้าเป็นคนขับ จะทำยังไงต่อ?",
+      "internalPauseFrames": 10,
+      "normalizedPreview": "แล้วคุณล่ะครับ… ถ้าเป็นคนขับ จะทำยังไงต่อ?",
+      "cacheKey": "ddc2fa9999634bdd6c8da3020be8c0475044a9df48ada434cf768bbae485b2eb",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP006_V31_S51",
+      "shotIds": [
+        "S51"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3528,
+      "f1": 3575,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เงียบทุกแทร็กตลอดสองวินาที ไม่ลากหางฝนหรือรีเวิร์บ",
+      "syncEvents": [
+        [
+          3528,
+          "blackSilence"
+        ]
+      ],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 35
+    },
+    {
+      "id": "S02",
+      "f0": 36,
+      "f1": 71
+    },
+    {
+      "id": "S03",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S04",
+      "f0": 144,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 311
+    },
+    {
+      "id": "S06",
+      "f0": 312,
+      "f1": 383
+    },
+    {
+      "id": "S07",
+      "f0": 384,
+      "f1": 455
+    },
+    {
+      "id": "S08",
+      "f0": 456,
+      "f1": 527
+    },
+    {
+      "id": "S09",
+      "f0": 528,
+      "f1": 587
+    },
+    {
+      "id": "S10",
+      "f0": 588,
+      "f1": 659
+    },
+    {
+      "id": "S11",
+      "f0": 660,
+      "f1": 731
+    },
+    {
+      "id": "S12",
+      "f0": 732,
+      "f1": 791
+    },
+    {
+      "id": "S13",
+      "f0": 792,
+      "f1": 839
+    },
+    {
+      "id": "S14",
+      "f0": 840,
+      "f1": 911
+    },
+    {
+      "id": "S15",
+      "f0": 912,
+      "f1": 983
+    },
+    {
+      "id": "S16",
+      "f0": 984,
+      "f1": 1079
+    },
+    {
+      "id": "S17",
+      "f0": 1080,
+      "f1": 1151
+    },
+    {
+      "id": "S18",
+      "f0": 1152,
+      "f1": 1211
+    },
+    {
+      "id": "S19",
+      "f0": 1212,
+      "f1": 1271
+    },
+    {
+      "id": "S20",
+      "f0": 1272,
+      "f1": 1319
+    },
+    {
+      "id": "S21",
+      "f0": 1320,
+      "f1": 1391
+    },
+    {
+      "id": "S22",
+      "f0": 1392,
+      "f1": 1451
+    },
+    {
+      "id": "S23",
+      "f0": 1452,
+      "f1": 1511
+    },
+    {
+      "id": "S24",
+      "f0": 1512,
+      "f1": 1571
+    },
+    {
+      "id": "S25",
+      "f0": 1572,
+      "f1": 1619
+    },
+    {
+      "id": "S26",
+      "f0": 1620,
+      "f1": 1679
+    },
+    {
+      "id": "S27",
+      "f0": 1680,
+      "f1": 1775
+    },
+    {
+      "id": "S28",
+      "f0": 1776,
+      "f1": 1871
+    },
+    {
+      "id": "S29",
+      "f0": 1872,
+      "f1": 1919
+    },
+    {
+      "id": "S30",
+      "f0": 1920,
+      "f1": 2015
+    },
+    {
+      "id": "S31",
+      "f0": 2016,
+      "f1": 2087
+    },
+    {
+      "id": "S32",
+      "f0": 2088,
+      "f1": 2195
+    },
+    {
+      "id": "S33",
+      "f0": 2196,
+      "f1": 2267
+    },
+    {
+      "id": "S34",
+      "f0": 2268,
+      "f1": 2315
+    },
+    {
+      "id": "S35",
+      "f0": 2316,
+      "f1": 2387
+    },
+    {
+      "id": "S36",
+      "f0": 2388,
+      "f1": 2459
+    },
+    {
+      "id": "S37",
+      "f0": 2460,
+      "f1": 2507
+    },
+    {
+      "id": "S38",
+      "f0": 2508,
+      "f1": 2579
+    },
+    {
+      "id": "S39",
+      "f0": 2580,
+      "f1": 2675
+    },
+    {
+      "id": "S40",
+      "f0": 2676,
+      "f1": 2747
+    },
+    {
+      "id": "S41",
+      "f0": 2748,
+      "f1": 2819
+    },
+    {
+      "id": "S42",
+      "f0": 2820,
+      "f1": 2891
+    },
+    {
+      "id": "S43",
+      "f0": 2892,
+      "f1": 2963
+    },
+    {
+      "id": "S44",
+      "f0": 2964,
+      "f1": 3035
+    },
+    {
+      "id": "S45",
+      "f0": 3036,
+      "f1": 3131
+    },
+    {
+      "id": "S46",
+      "f0": 3132,
+      "f1": 3203
+    },
+    {
+      "id": "S47",
+      "f0": 3204,
+      "f1": 3251
+    },
+    {
+      "id": "S48",
+      "f0": 3252,
+      "f1": 3323
+    },
+    {
+      "id": "S49",
+      "f0": 3324,
+      "f1": 3419
+    },
+    {
+      "id": "S50",
+      "f0": 3420,
+      "f1": 3527
+    },
+    {
+      "id": "S51",
+      "f0": 3528,
+      "f1": 3575
+    }
+  ]
+}
