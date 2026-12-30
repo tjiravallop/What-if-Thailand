@@ -6,7 +6,7 @@
 
 ## สิบเรื่องจบในตอน • ไอเดียผ่านทั้งชุด
 
-[สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต อีกห้าเรื่องอยู่ขั้นแนวคิด
+[สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต อีกสี่เรื่องอยู่ขั้นแนวคิด
 
 [ผู้โดยสารคนสุดท้าย V1](episodes/standalone/ten/02-last-bus/README.md) บน `wit/standalone/ten-02-bus` รอ 00 ตรวจบทและช็อต 45 ช็อต 3,240 เฟรม 29 คิว Charon 16 ช็อตเว้นเสียง ยังขาดฉากในรถ ลานสะพาน และเสียงจริง
 
@@ -15,6 +15,8 @@
 [เงินเดือนออกแล้ว V1](episodes/standalone/ten/04-payday/README.md) บน `wit/standalone/ten-04-payday` รอ 00 ตรวจ 45 ช็อต 3,240 เฟรม 29 คิว Charon 16 ช็อตเว้นเสียง ตรวจยอดเงินและการใช้ตัวละครซ้ำโดยตั้งใจแล้ว ยังไม่ได้สร้างภาพหรือเสียง
 
 [อย่าหันไปมอง V1](episodes/standalone/ten/05-watch/README.md) บน `wit/standalone/ten-05-watch` รอ 00 ตรวจ 45 ช็อต 3,240 เฟรม 26 คิว Charon 19 ช็อตเว้นเสียง ตรวจเลขคนมองตามเฟรม ยังไม่ผลิตภาพและเสียง
+
+[พนักงานดีเด่น V1](episodes/standalone/ten/06-employee/README.md) บน `wit/standalone/ten-06-employee` รอ 00 ตรวจ 45 ช็อต 3,240 เฟรม 27 คิว Charon 18 ช็อตเว้นเสียง ยังไม่ผลิตภาพและเสียง
 
 ---
 
