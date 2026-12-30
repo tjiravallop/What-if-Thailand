@@ -1,0 +1,4367 @@
+{
+  "id": "ST10_07",
+  "title": "ห้านาทีก่อนตาย",
+  "version": "V1",
+  "gate": "HOLD",
+  "scriptStatus": "IDEA_APPROVED_SCRIPT_REVIEW",
+  "source": "episodes/standalone/ten/07-five-minutes/shots.psv",
+  "sourceSHA256": "0b4c98cab1d14f579aa01f1f8178716478f8d7dd52d71a0b93b8734d1b35640f",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 3240,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": [],
+    "note": "Offline review only. Keep silent takes. Do not prepend another signature."
+  },
+  "mixWindows": [
+    [
+      0,
+      67
+    ],
+    [
+      72,
+      139
+    ],
+    [
+      144,
+      211
+    ],
+    [
+      216,
+      283
+    ],
+    [
+      291,
+      355
+    ],
+    [
+      363,
+      422
+    ],
+    [
+      435,
+      499
+    ],
+    [
+      507,
+      566
+    ],
+    [
+      651,
+      715
+    ],
+    [
+      795,
+      854
+    ],
+    [
+      939,
+      1003
+    ],
+    [
+      1011,
+      1075
+    ],
+    [
+      1083,
+      1147
+    ],
+    [
+      1227,
+      1291
+    ],
+    [
+      1371,
+      1435
+    ],
+    [
+      1443,
+      1507
+    ],
+    [
+      1587,
+      1646
+    ],
+    [
+      1728,
+      1795
+    ],
+    [
+      1803,
+      1867
+    ],
+    [
+      1875,
+      1939
+    ],
+    [
+      1947,
+      2011
+    ],
+    [
+      2091,
+      2150
+    ],
+    [
+      2232,
+      2299
+    ],
+    [
+      2307,
+      2371
+    ],
+    [
+      2451,
+      2515
+    ],
+    [
+      2595,
+      2659
+    ],
+    [
+      2667,
+      2731
+    ],
+    [
+      2739,
+      2798
+    ],
+    [
+      2880,
+      2947
+    ],
+    [
+      3027,
+      3091
+    ],
+    [
+      3099,
+      3158
+    ]
+  ],
+  "proposedEventNames": [
+    "disclaimer",
+    "titleIn",
+    "titleOut",
+    "shopOut",
+    "gateIn",
+    "cutBlack"
+  ],
+  "syncNote": "คิวเสียงใช้เฟรมรวมทั้งเรื่อง ลดบรรยากาศใต้คำพากย์ ใช้เสียงเตือนเดียวกันที่ร้านและป้อม",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "1 • อย่าเพิ่งข้าม",
+      "visual": "ตีห้าครึ่ง มือถือบนโต๊ะขึ้น 05:00 ต้นคว้าแขนวินที่กำลังลงถนน รถแล่นเฉียดขอบภาพ",
+      "tc": "00:00+00–00:03+00",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "sourceLine": "C　พี่! อย่าเพิ่งข้าม!",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ต่ำจากจอเงยตามมือ",
+      "motion": "grab",
+      "acting": "ต้นผวา วินชะงัก",
+      "sfx": "เตือนสองสั้นหนึ่งยาว รถผ่าน",
+      "direction": "ตะโกนก่อนเห็นรถ",
+      "anchor": "F0 เตือนที่ร้าน",
+      "environment": "T34",
+      "assetNeeds": "มือถือดำ รถตู้",
+      "cast": {
+        "ต้น": "02/02A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือดำ รถตู้",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่! อย่าเพิ่งข้าม!",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        0,
+        67
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "พี่! อย่าเพิ่งข้าม!",
+          "firstFrame": 0,
+          "lastFrame": 67
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S01"
+      ],
+      "takeId": "ST10_07_V1_S01",
+      "alert": {
+        "seconds": 300,
+        "display": "05:00",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "1 • อย่าเพิ่งข้าม",
+      "visual": "วินก้มมองจอของตัวเอง อ่านคำว่า จะมีผู้เสียชีวิต",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… มือถือคุณเตือนล่วงหน้า",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ข้ามไหล่วิน",
+      "motion": "glance",
+      "acting": "กลืนน้ำลาย",
+      "sfx": "เบรกไกล",
+      "direction": "เปิดคำถาม",
+      "anchor": "F72 เบรกไกล",
+      "environment": "T34",
+      "assetNeeds": "มือถือส้ม",
+      "cast": {
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือส้ม",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… มือถือคุณเตือนล่วงหน้า",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        72,
+        139
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… มือถือคุณเตือนล่วงหน้า",
+          "firstFrame": 72,
+          "lastFrame": 139
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S02"
+      ],
+      "takeId": "ST10_07_V1_S02",
+      "alert": {
+        "seconds": 297,
+        "display": "04:57",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "1 • อย่าเพิ่งข้าม",
+      "visual": "โต๊ะโจ๊กริมถนน จอป้า วิน ต้นนับพร้อมกัน ทุกร่างอยู่บนทางเท้า",
+      "tc": "00:06+00–00:09+00",
+      "f0": 144,
+      "f1": 215,
+      "frames": 72,
+      "sourceLine": "B　ว่าในรัศมีร้อยเมตร",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ถอยกว้างผ่านไอหม้อ",
+      "motion": "freeze",
+      "acting": "มองหน้ากัน",
+      "sfx": "ฝาหม้อสั่น",
+      "direction": "เน้นระยะ",
+      "anchor": "F144 ฝาหม้อสั่น",
+      "environment": "T34",
+      "assetNeeds": "โต๊ะ หม้อ สามจอ",
+      "cast": {
+        "ต้น": "02/02A",
+        "ป้า": "10/10A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "โต๊ะ หม้อ สามจอ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ว่าในรัศมีร้อยเมตร",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        144,
+        211
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ว่าในรัศมีร้อยเมตร",
+          "firstFrame": 144,
+          "lastFrame": 211
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S03"
+      ],
+      "takeId": "ST10_07_V1_S03",
+      "alert": {
+        "seconds": 294,
+        "display": "04:54",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S04",
+      "scene": "1 • อย่าเพิ่งข้าม",
+      "visual": "จอต้นขึ้น เหตุ 17 • 1 คน • รัศมี 100 ม. เหลือ 04:51",
+      "tc": "00:09+00–00:12+00",
+      "f0": 216,
+      "f1": 287,
+      "frames": 72,
+      "sourceLine": "C　อีกห้านาที จะมีคนตายล่ะครับ?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ตรงจอค้าง",
+      "motion": null,
+      "acting": "เลขเปลี่ยนทุกวินาที",
+      "sfx": "ลมเช้า",
+      "direction": "กดปลายต่ำ",
+      "anchor": "F216 ลมเช้า",
+      "environment": "T34",
+      "assetNeeds": "หน้ารายละเอียด",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "หน้ารายละเอียด",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "อีกห้านาที จะมีคนตายล่ะครับ?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        216,
+        283
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "อีกห้านาที จะมีคนตายล่ะครับ?",
+          "firstFrame": 216,
+          "lastFrame": 283
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S04"
+      ],
+      "takeId": "ST10_07_V1_S04",
+      "alert": {
+        "seconds": 291,
+        "display": "04:51",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S05",
+      "scene": "1 • อย่าเพิ่งข้าม",
+      "visual": "ต้นเลื่อนดู มีเพียงระยะเตือน ไม่มีรูปหรือชื่อ",
+      "tc": "00:12+00–00:15+00",
+      "f0": 288,
+      "f1": 359,
+      "frames": 72,
+      "sourceLine": "B　มันบอกแค่ว่ามีคนนึง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ใกล้ตาสลับจอ",
+      "motion": "scroll",
+      "acting": "ขมวดคิ้ว",
+      "sfx": "นิ้วปัด",
+      "direction": "พูดติดกัน",
+      "anchor": "F288 นิ้วปัด",
+      "environment": "T34",
+      "assetNeeds": "มือถือดำ",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือดำ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "มันบอกแค่ว่ามีคนนึง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        291,
+        355
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [
+        [
+          288,
+          "titleOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "มันบอกแค่ว่ามีคนนึง",
+          "firstFrame": 291,
+          "lastFrame": 355
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S05"
+      ],
+      "takeId": "ST10_07_V1_S05",
+      "alert": {
+        "seconds": 288,
+        "display": "04:48",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S06",
+      "scene": "1 • อย่าเพิ่งข้าม",
+      "visual": "ป้าค่อย ๆ วางมีดลง หันคมเข้าหาเขียง",
+      "tc": "00:15+00–00:18+00",
+      "f0": 360,
+      "f1": 431,
+      "frames": 72,
+      "sourceLine": "D　แต่ไม่บอกว่าใคร",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "จับมือแล้วขึ้นหน้า",
+      "motion": "pick",
+      "acting": "ป้าเลิกคิ้ว",
+      "sfx": "มีดแตะไม้",
+      "direction": "ทิ้งคำท้าย",
+      "anchor": "F360 มีดแตะไม้",
+      "environment": "T34",
+      "assetNeeds": "เขียง มีด",
+      "cast": {
+        "ป้า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "เขียง มีด",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่ไม่บอกว่าใคร",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        363,
+        422
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "แต่ไม่บอกว่าใคร",
+          "firstFrame": 363,
+          "lastFrame": 422
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S06"
+      ],
+      "takeId": "ST10_07_V1_S06",
+      "alert": {
+        "seconds": 285,
+        "display": "04:45",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S07",
+      "scene": "2 • ช่วยกันไว้ก่อน",
+      "visual": "เหลือ 04:00 วินนั่งบนม้านั่ง ต้นยกหมวกกันน็อกให้",
+      "tc": "00:18+00–00:21+00",
+      "f0": 432,
+      "f1": 503,
+      "frames": 72,
+      "sourceLine": "B　ต้นเลยให้พี่วินนั่งรอก่อน",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "คู่ระดับตา",
+      "motion": "giveItem",
+      "acting": "วินรับงง ๆ",
+      "sfx": "หัวเข็มขัด",
+      "direction": "เล่าสบาย",
+      "anchor": "F432 หัวเข็มขัด",
+      "environment": "T34",
+      "assetNeeds": "ม้านั่ง หมวก",
+      "cast": {
+        "ต้น": "02/02A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ม้านั่ง หมวก",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ต้นเลยให้พี่วินนั่งรอก่อน",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        435,
+        499
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ต้นเลยให้พี่วินนั่งรอก่อน",
+          "firstFrame": 435,
+          "lastFrame": 499
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S07"
+      ],
+      "takeId": "ST10_07_V1_S07",
+      "alert": {
+        "seconds": 240,
+        "display": "04:00",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S08",
+      "scene": "2 • ช่วยกันไว้ก่อน",
+      "visual": "วินนั่งซดโจ๊กทั้งหมวกเปิดหน้า",
+      "tc": "00:21+00–00:24+00",
+      "f0": 504,
+      "f1": 575,
+      "frames": 72,
+      "sourceLine": "D　นั่งเฉย ๆ ก็ให้ใส่หมวก",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ดันเข้าช้า",
+      "motion": "eatDrink",
+      "acting": "ช้อนติดสายรัด",
+      "sfx": "ช้อนกระทบหมวก",
+      "direction": "แห้ง ๆ",
+      "anchor": "F504 ช้อนกระทบหมวก",
+      "environment": "T34",
+      "assetNeeds": "โจ๊ก หมวก",
+      "cast": {
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "โจ๊ก หมวก",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "นั่งเฉย ๆ ก็ให้ใส่หมวก",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        507,
+        566
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "นั่งเฉย ๆ ก็ให้ใส่หมวก",
+          "firstFrame": 507,
+          "lastFrame": 566
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S08"
+      ],
+      "takeId": "ST10_07_V1_S08",
+      "alert": {
+        "seconds": 237,
+        "display": "03:57",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S09",
+      "scene": "2 • ช่วยกันไว้ก่อน",
+      "visual": "ผ้าขาวบางปลิวเข้าใกล้เตา ต้นชี้ให้ป้าเห็น",
+      "tc": "00:24+00–00:27+00",
+      "f0": 576,
+      "f1": 647,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "แพนตามผ้า",
+      "motion": "point",
+      "acting": "ป้าหันไว",
+      "sfx": "ลมตีผ้า",
+      "direction": "ปล่อยภาพทำงาน",
+      "anchor": "F576 ลมตีผ้า",
+      "environment": "T34",
+      "assetNeeds": "ผ้า เตา",
+      "cast": {
+        "ป้า": "10/10A",
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ผ้า เตา",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S09"
+      ],
+      "takeId": "ST10_07_V1_S09",
+      "alert": {
+        "seconds": 234,
+        "display": "03:54",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S10",
+      "scene": "2 • ช่วยกันไว้ก่อน",
+      "visual": "ป้าปิดเตา ย้ายผ้าไปเก็บใต้โต๊ะ",
+      "tc": "00:27+00–00:30+00",
+      "f0": 648,
+      "f1": 719,
+      "frames": 72,
+      "sourceLine": "B　ป้าขายโจ๊กก็ปิดเตาแล้ว",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "มุมบน",
+      "motion": "pick",
+      "acting": "ถอนใจ",
+      "sfx": "ก๊อกแก๊ก ไฟดับ",
+      "direction": "เร็วขึ้น",
+      "anchor": "F648 ก๊อกแก๊ก ไฟดับ",
+      "environment": "T34",
+      "assetNeeds": "ปุ่มเตา",
+      "cast": {
+        "ป้า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ปุ่มเตา",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้าขายโจ๊กก็ปิดเตาแล้ว",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        651,
+        715
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้าขายโจ๊กก็ปิดเตาแล้ว",
+          "firstFrame": 651,
+          "lastFrame": 715
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S10"
+      ],
+      "takeId": "ST10_07_V1_S10",
+      "alert": {
+        "seconds": 231,
+        "display": "03:51",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S11",
+      "scene": "2 • ช่วยกันไว้ก่อน",
+      "visual": "ต้นเก็บสายไฟพัดลมที่พาดทางเดิน วินขยับเท้าหลบ",
+      "tc": "00:30+00–00:33+00",
+      "f0": 720,
+      "f1": 791,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เลื่อนชิดพื้น",
+      "motion": "kneel",
+      "acting": "ม้วนสายเข้าข้างเสา",
+      "sfx": "สายครูดพื้น",
+      "direction": "ตัดเมื่อมือหยุด",
+      "anchor": "F720 สายครูดพื้น",
+      "environment": "T34",
+      "assetNeeds": "พัดลม สาย",
+      "cast": {
+        "ต้น": "02/02A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "พัดลม สาย",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S11"
+      ],
+      "takeId": "ST10_07_V1_S11",
+      "alert": {
+        "seconds": 228,
+        "display": "03:48",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S12",
+      "scene": "2 • ช่วยกันไว้ก่อน",
+      "visual": "จอดำในมือต้นยังนับ 03:45 ไอหม้อเริ่มจาง",
+      "tc": "00:33+00–00:36+00",
+      "f0": 792,
+      "f1": 863,
+      "frames": 72,
+      "sourceLine": "C　แต่เวลามันยังเดินอยู่",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ค้างนิ้วบนจอ",
+      "motion": "freeze",
+      "acting": "ยิ้มค้าง",
+      "sfx": "เตือนซ้ำเบา",
+      "direction": "เว้นก่อนท้าย",
+      "anchor": "F792 เตือนซ้ำเบา",
+      "environment": "T34",
+      "assetNeeds": "มือถือดำ",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือดำ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่เวลามันยังเดินอยู่",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        795,
+        854
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แต่เวลามันยังเดินอยู่",
+          "firstFrame": 795,
+          "lastFrame": 854
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S12"
+      ],
+      "takeId": "ST10_07_V1_S12",
+      "alert": {
+        "seconds": 225,
+        "display": "03:45",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S13",
+      "scene": "3 • คนที่มองข้าม",
+      "visual": "03:00 ป้ายังมองเลขบนมือถือสีเขียว เสียงโลหะดังจากขวา",
+      "tc": "00:36+00–00:39+00",
+      "f0": 864,
+      "f1": 935,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้แล้วเปลี่ยนโฟกัส",
+      "motion": "glance",
+      "acting": "หันตามเสียง",
+      "sfx": "เหล็กกระทบสองครั้ง",
+      "direction": "ได้ยินก่อนเห็น",
+      "anchor": "F864 เหล็กกระทบสองครั้ง",
+      "environment": "T34",
+      "assetNeeds": "มือถือเขียว",
+      "cast": {
+        "ป้า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือเขียว",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S13"
+      ],
+      "takeId": "ST10_07_V1_S13",
+      "alert": {
+        "seconds": 180,
+        "display": "03:00",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S14",
+      "scene": "3 • คนที่มองข้าม",
+      "visual": "ต้นมองตามแนวทางเท้า ผ่านป้ายระยะทางไปสุดรั้ว",
+      "tc": "00:39+00–00:42+00",
+      "f0": 936,
+      "f1": 1007,
+      "frames": 72,
+      "sourceLine": "B　แล้วต้นก็เห็นอีกคน",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ผ่านไหล่ขวา",
+      "motion": "glance",
+      "acting": "หยีตา",
+      "sfx": "ลมลอดรั้ว",
+      "direction": "เหมือนเพิ่งนึกได้",
+      "anchor": "F936 ลมลอดรั้ว",
+      "environment": "T34",
+      "assetNeeds": "รั้วทางยาว",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รั้วทางยาว",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "แล้วต้นก็เห็นอีกคน",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        939,
+        1003
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แล้วต้นก็เห็นอีกคน",
+          "firstFrame": 939,
+          "lastFrame": 1003
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S14"
+      ],
+      "takeId": "ST10_07_V1_S14",
+      "alert": {
+        "seconds": 177,
+        "display": "02:57",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S15",
+      "scene": "3 • คนที่มองข้าม",
+      "visual": "ลุงยามประตูสองตั้งบันไดใต้ป้ายเอียง มือถือแดงบนเก้าอี้ขึ้นแต่นาฬิกา",
+      "tc": "00:42+00–00:45+00",
+      "f0": 1008,
+      "f1": 1079,
+      "frames": 72,
+      "sourceLine": "B　ลุงยามกำลังจะปีนขึ้นไปซ่อมป้าย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "เลนส์ยาวบีบระยะ",
+      "motion": "push",
+      "acting": "จับบันไดนิ่ง",
+      "sfx": "ขาเหล็กลงพื้น",
+      "direction": "เน้นกำลังจะ",
+      "anchor": "F1008 ขาเหล็กลงพื้น",
+      "environment": "T34",
+      "assetNeeds": "บันได ป้าย เก้าอี้",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "บันได ป้าย เก้าอี้",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงยามกำลังจะปีนขึ้นไปซ่อมป้าย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1011,
+        1075
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ลุงยามกำลังจะปีนขึ้นไปซ่อมป้าย",
+          "firstFrame": 1011,
+          "lastFrame": 1075
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S15"
+      ],
+      "takeId": "ST10_07_V1_S15",
+      "alert": {
+        "seconds": 174,
+        "display": "02:54",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S16",
+      "scene": "3 • คนที่มองข้าม",
+      "visual": "ต้นโบกจากร้านไปขวา รถผ่านบังแนวสายตา",
+      "tc": "00:45+00–00:48+00",
+      "f0": 1080,
+      "f1": 1151,
+      "frames": 72,
+      "sourceLine": "C　ลุง! อย่าเพิ่งขึ้น!",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ข้างระดับอก",
+      "motion": "wave",
+      "acting": "ยกสองแขน",
+      "sfx": "รถกลบเสียงท้าย",
+      "direction": "เรียกไกล",
+      "anchor": "F1080 รถกลบเสียงท้าย",
+      "environment": "T34",
+      "assetNeeds": "รถผ่าน",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รถผ่าน",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุง! อย่าเพิ่งขึ้น!",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1083,
+        1147
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ลุง! อย่าเพิ่งขึ้น!",
+          "firstFrame": 1083,
+          "lastFrame": 1147
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S16"
+      ],
+      "takeId": "ST10_07_V1_S16",
+      "alert": {
+        "seconds": 171,
+        "display": "02:51",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S17",
+      "scene": "3 • คนที่มองข้าม",
+      "visual": "ยามไม่ได้ยิน หยิบประแจขึ้นมา เครื่องแดงยังเงียบ",
+      "tc": "00:48+00–00:51+00",
+      "f0": 1152,
+      "f1": 1223,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้จากเก้าอี้",
+      "motion": "pick",
+      "acting": "หันหลังให้ร้าน",
+      "sfx": "เหล็กกระทบซ้ำ",
+      "direction": "ให้เห็นจอ",
+      "anchor": "F1152 เหล็กกระทบซ้ำ",
+      "environment": "T34",
+      "assetNeeds": "ประแจ มือถือแดง",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ประแจ มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S17"
+      ],
+      "takeId": "ST10_07_V1_S17",
+      "alert": {
+        "seconds": 168,
+        "display": "02:48",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S18",
+      "scene": "3 • คนที่มองข้าม",
+      "visual": "ต้นวางมือถือดำข้างเครื่องเขียวที่โต๊ะ ฝากป้าดูเวลา",
+      "tc": "00:51+00–00:54+00",
+      "f0": 1224,
+      "f1": 1295,
+      "frames": 72,
+      "sourceLine": "B　ป้า ถ้ามันหยุด ตะโกนบอกผมนะ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "มุมบนล็อกตำแหน่ง",
+      "motion": "giveItem",
+      "acting": "ชี้จอแล้วชี้ลุง",
+      "sfx": "เคสแตะโต๊ะ",
+      "direction": "สั่งก่อนออกตัว",
+      "anchor": "F1224 เคสแตะโต๊ะ",
+      "environment": "T34",
+      "assetNeeds": "สองจอ",
+      "cast": {
+        "ต้น": "02/02A",
+        "ป้า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "สองจอ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้า ถ้ามันหยุด ตะโกนบอกผมนะ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1227,
+        1291
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้า ถ้ามันหยุด ตะโกนบอกผมนะ",
+          "firstFrame": 1227,
+          "lastFrame": 1291
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S18"
+      ],
+      "takeId": "ST10_07_V1_S18",
+      "alert": {
+        "seconds": 165,
+        "display": "02:45",
+        "xM": 0,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S19",
+      "scene": "4 • เครื่องที่วางไว้",
+      "visual": "02:00 ต้นเดินเร็วผ่านหลัก 83 ม. ไปขวาบนทางเท้า",
+      "tc": "00:54+00–00:57+00",
+      "f0": 1296,
+      "f1": 1367,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามข้าง รั้วเลื่อนเร็วกว่าอาคาร",
+      "motion": "walk",
+      "acting": "เร่งก้าว",
+      "sfx": "ฝีเท้า",
+      "direction": "ตัดข้ามการเดิน",
+      "anchor": "F1296 ฝีเท้า",
+      "environment": "T34",
+      "assetNeeds": "หลักระยะ",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "หลักระยะ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S19"
+      ],
+      "takeId": "ST10_07_V1_S19",
+      "alert": {
+        "seconds": 120,
+        "display": "02:00",
+        "xM": 83,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S20",
+      "scene": "4 • เครื่องที่วางไว้",
+      "visual": "ป้าเฝ้าจอสองเครื่องขึ้น 01:57 พร้อมกัน วินอยู่ข้างโต๊ะ",
+      "tc": "00:57+00–01:00+00",
+      "f0": 1368,
+      "f1": 1439,
+      "frames": 72,
+      "sourceLine": "B　มือถือของต้นยังอยู่ที่ร้าน",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ทาบมุม S18",
+      "motion": "glance",
+      "acting": "สลับสายตา",
+      "sfx": "ช้อนหยุด",
+      "direction": "ย้ำตำแหน่ง",
+      "anchor": "F1368 ช้อนหยุด",
+      "environment": "T34",
+      "assetNeeds": "สองจอ",
+      "cast": {
+        "ป้า": "10/10A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "สองจอ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "มือถือของต้นยังอยู่ที่ร้าน",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1371,
+        1435
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "มือถือของต้นยังอยู่ที่ร้าน",
+          "firstFrame": 1371,
+          "lastFrame": 1435
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S20"
+      ],
+      "takeId": "ST10_07_V1_S20",
+      "alert": {
+        "seconds": 117,
+        "display": "01:57",
+        "xM": 87,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S21",
+      "scene": "4 • เครื่องที่วางไว้",
+      "visual": "ต้นผ่านรั้วติดเลข 92 ม. เห็นยามอยู่ไกลทางขวา",
+      "tc": "01:00+00–01:03+00",
+      "f0": 1440,
+      "f1": 1511,
+      "frames": 72,
+      "sourceLine": "B　ต้นยังหันกลับมาดูอยู่เลย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "กว้างข้าง",
+      "motion": "walk",
+      "acting": "เหลียวหลัง",
+      "sfx": "หอบนิดเดียว",
+      "direction": "เล่าธรรมดา",
+      "anchor": "F1440 หอบนิดเดียว",
+      "environment": "T34",
+      "assetNeeds": "รั้ว",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รั้ว",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ต้นยังหันกลับมาดูอยู่เลย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1443,
+        1507
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ต้นยังหันกลับมาดูอยู่เลย",
+          "firstFrame": 1443,
+          "lastFrame": 1507
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S21"
+      ],
+      "takeId": "ST10_07_V1_S21",
+      "alert": {
+        "seconds": 114,
+        "display": "01:54",
+        "xM": 92,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S22",
+      "scene": "4 • เครื่องที่วางไว้",
+      "visual": "ป้ากับวินมองสามจอ เหลือ 01:51",
+      "tc": "01:03+00–01:06+00",
+      "f0": 1512,
+      "f1": 1583,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เหนือหัวโต๊ะ",
+      "motion": "freeze",
+      "acting": "วินวางช้อน",
+      "sfx": "ลมเบาลง",
+      "direction": "กดเงียบ",
+      "anchor": "F1512 ลมเบาลง",
+      "environment": "T34",
+      "assetNeeds": "สามจอ",
+      "cast": {
+        "ป้า": "10/10A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "สามจอ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S22"
+      ],
+      "takeId": "ST10_07_V1_S22",
+      "alert": {
+        "seconds": 111,
+        "display": "01:51",
+        "xM": 96,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S23",
+      "scene": "4 • เครื่องที่วางไว้",
+      "visual": "ต้นถึงหลัก 100 ม. ที่ขอบรั้ว ก้าวพ้นตรงรอยตัด",
+      "tc": "01:06+00–01:09+00",
+      "f0": 1584,
+      "f1": 1655,
+      "frames": 72,
+      "sourceLine": "C　พอเดินพ้นเสา…",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ตามรองเท้าซ้ายไปขวา",
+      "motion": "walk",
+      "acting": "ก้าวยาว",
+      "sfx": "ย้ำฝีเท้าเดียว",
+      "direction": "ทอดทิ้งไว้",
+      "anchor": "F1584 ย้ำฝีเท้าเดียว",
+      "environment": "T34",
+      "assetNeeds": "หลักร้อยเมตร",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "หลักร้อยเมตร",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "พอเดินพ้นเสา…",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1587,
+        1646
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "พอเดินพ้นเสา…",
+          "firstFrame": 1587,
+          "lastFrame": 1646
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S23"
+      ],
+      "takeId": "ST10_07_V1_S23",
+      "alert": {
+        "seconds": 108,
+        "display": "01:48",
+        "xM": 100,
+        "shop": true,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S24",
+      "scene": "4 • เครื่องที่วางไว้",
+      "visual": "ทุกจอที่ร้านขึ้น พ้นระยะเตือน พร้อมกัน ยังเห็นสัญญาณมือถือ",
+      "tc": "01:09+00–01:12+00",
+      "f0": 1656,
+      "f1": 1727,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบ S22",
+      "motion": "flinch",
+      "acting": "ป้าผงะ",
+      "sfx": "ตัดเสียงเตือน เหลือลม",
+      "direction": "ค้างให้อ่าน",
+      "anchor": "F1656 พ้นเขตร้าน",
+      "environment": "T34",
+      "assetNeeds": "สามจอ",
+      "cast": {
+        "ป้า": "10/10A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "สามจอ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          1656,
+          "shopOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S24"
+      ],
+      "takeId": "ST10_07_V1_S24",
+      "alert": {
+        "seconds": 105,
+        "display": "01:45",
+        "xM": 101,
+        "shop": false,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S25",
+      "scene": "5 • โล่งอก",
+      "visual": "ป้าโบกผ้าจากหน้าร้านไปขวา วินยกนิ้วให้",
+      "tc": "01:12+00–01:15+00",
+      "f0": 1728,
+      "f1": 1799,
+      "frames": 72,
+      "sourceLine": "B　ต้น! หยุดแล้วลูก!",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ไกลจากฝั่งต้น",
+      "motion": "wave",
+      "acting": "ยิ้มโล่ง",
+      "sfx": "เสียงลอยตามลม",
+      "direction": "ตะโกนดีใจ",
+      "anchor": "F1728 เสียงลอยตามลม",
+      "environment": "T34",
+      "assetNeeds": "ผ้า",
+      "cast": {
+        "ป้า": "10/10A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ผ้า",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ต้น! หยุดแล้วลูก!",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1728,
+        1795
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ต้น! หยุดแล้วลูก!",
+          "firstFrame": 1728,
+          "lastFrame": 1795
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S25"
+      ],
+      "takeId": "ST10_07_V1_S25",
+      "alert": {
+        "seconds": 75,
+        "display": "01:15",
+        "xM": 108,
+        "shop": false,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S26",
+      "scene": "5 • โล่งอก",
+      "visual": "ต้นยิ้ม หยุดที่หลัก 110 ม. เหลียวดูลุงที่ยังจับบันได",
+      "tc": "01:15+00–01:18+00",
+      "f0": 1800,
+      "f1": 1871,
+      "frames": 72,
+      "sourceLine": "B　ต้นถึงกับหัวเราะออกมา",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ใกล้ตามไหล่",
+      "motion": "stop",
+      "acting": "ผ่อนอก",
+      "sfx": "ถอนหายใจ",
+      "direction": "ยิ้มตาม",
+      "anchor": "F1800 ถอนหายใจ",
+      "environment": "T34",
+      "assetNeeds": "รั้ว",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รั้ว",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ต้นถึงกับหัวเราะออกมา",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1803,
+        1867
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ต้นถึงกับหัวเราะออกมา",
+          "firstFrame": 1803,
+          "lastFrame": 1867
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S26"
+      ],
+      "takeId": "ST10_07_V1_S26",
+      "alert": {
+        "seconds": 72,
+        "display": "01:12",
+        "xM": 110,
+        "shop": false,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S27",
+      "scene": "5 • โล่งอก",
+      "visual": "ทำท่าจะกลับซ้ายแล้วหันขวาอีกที",
+      "tc": "01:18+00–01:21+00",
+      "f0": 1872,
+      "f1": 1943,
+      "frames": 72,
+      "sourceLine": "D　ไหน ๆ ก็มาแล้ว",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "กลางล็อกแกน",
+      "motion": "glance",
+      "acting": "ส่ายหน้า",
+      "sfx": "รองเท้าหมุน",
+      "direction": "ขำตัวเอง",
+      "anchor": "F1872 รองเท้าหมุน",
+      "environment": "T34",
+      "assetNeeds": "ทางเท้า",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ทางเท้า",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ไหน ๆ ก็มาแล้ว",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1875,
+        1939
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ไหน ๆ ก็มาแล้ว",
+          "firstFrame": 1875,
+          "lastFrame": 1939
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S27"
+      ],
+      "takeId": "ST10_07_V1_S27",
+      "alert": {
+        "seconds": 69,
+        "display": "01:09",
+        "xM": 110,
+        "shop": false,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S28",
+      "scene": "5 • โล่งอก",
+      "visual": "ต้นเดินต่อไปทางขวา ผ่านหลัก 120 ม. ช่วงท้ายช็อต",
+      "tc": "01:21+00–01:24+00",
+      "f0": 1944,
+      "f1": 2015,
+      "frames": 72,
+      "sourceLine": "B　ไปช่วยลุงจับบันไดหน่อยก็แล้วกัน",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ตามข้าง",
+      "motion": "walk",
+      "acting": "ยกมือเรียก",
+      "sfx": "ฝีเท้า",
+      "direction": "เหมือนจะจบ",
+      "anchor": "F1944 ฝีเท้า",
+      "environment": "T34",
+      "assetNeeds": "เสา 120",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "เสา 120",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ไปช่วยลุงจับบันไดหน่อยก็แล้วกัน",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1947,
+        2011
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไปช่วยลุงจับบันไดหน่อยก็แล้วกัน",
+          "firstFrame": 1947,
+          "lastFrame": 2011
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S28"
+      ],
+      "takeId": "ST10_07_V1_S28",
+      "alert": {
+        "seconds": 66,
+        "display": "01:06",
+        "xM": 115,
+        "shop": false,
+        "gate": false,
+        "memory": false
+      }
+    },
+    {
+      "id": "S29",
+      "scene": "5 • โล่งอก",
+      "visual": "มือถือแดงบนเก้าอี้ดังครั้งแรก เหตุ 17 เหลือ 01:03",
+      "tc": "01:24+00–01:27+00",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมเดียว S17 ดันเข้าจอ",
+      "motion": "flinch",
+      "acting": "มือยามชะงัก",
+      "sfx": "สองสั้นหนึ่งยาวแบบเปิดเรื่อง",
+      "direction": "อย่าใส่ดนตรีทับ",
+      "anchor": "F2016 เตือนที่ป้อม",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          2016,
+          "gateIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S29"
+      ],
+      "takeId": "ST10_07_V1_S29",
+      "alert": {
+        "seconds": 63,
+        "display": "01:03",
+        "xM": 120,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S30",
+      "scene": "5 • โล่งอก",
+      "visual": "ต้นหยุดมองไปทางเสียงจากขวา",
+      "tc": "01:27+00–01:30+00",
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "sourceLine": "C　เสียงเดิมเลยครับ",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "เข้าหน้าตรง",
+      "motion": "freeze",
+      "acting": "ยิ้มหาย",
+      "sfx": "หางเสียงเตือน",
+      "direction": "เบามาก",
+      "anchor": "F2088 หางเสียงเตือน",
+      "environment": "T34",
+      "assetNeeds": "รั้ว",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รั้ว",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "เสียงเดิมเลยครับ",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2091,
+        2150
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "เสียงเดิมเลยครับ",
+          "firstFrame": 2091,
+          "lastFrame": 2150
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S30"
+      ],
+      "takeId": "ST10_07_V1_S30",
+      "alert": {
+        "seconds": 60,
+        "display": "01:00",
+        "xM": 124,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S31",
+      "scene": "6 • นาทีที่หายไป",
+      "visual": "เหลือ 00:45 ต้นผ่านหลัก 201 ม. ยามพับบันไดอยู่ข้างหน้า",
+      "tc": "01:30+00–01:33+00",
+      "f0": 2160,
+      "f1": 2231,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กว้างเข้าหาประตูสอง",
+      "motion": "walk",
+      "acting": "รีบก้าว",
+      "sfx": "บันไดพับ",
+      "direction": "ข้ามเวลา 15 วิ",
+      "anchor": "F2160 บันไดพับ",
+      "environment": "T34",
+      "assetNeeds": "บันได",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "บันได",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S31"
+      ],
+      "takeId": "ST10_07_V1_S31",
+      "alert": {
+        "seconds": 45,
+        "display": "00:45",
+        "xM": 201,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S32",
+      "scene": "6 • นาทีที่หายไป",
+      "visual": "ยามถอยจากป้ายเข้าคูหาข้างเก้าอี้ โชว์จอไปทางซ้าย",
+      "tc": "01:33+00–01:36+00",
+      "f0": 2232,
+      "f1": 2303,
+      "frames": 72,
+      "sourceLine": "B　ไอ้หนุ่ม ของลุงเพิ่งดัง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "กลางจากฝั่งทางเท้า",
+      "motion": "retreat",
+      "acting": "มือสั่น",
+      "sfx": "ลมตีป้ายไกล",
+      "direction": "ถ่ายทอดเสียงลุง",
+      "anchor": "F2232 ลมตีป้ายไกล",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ไอ้หนุ่ม ของลุงเพิ่งดัง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2232,
+        2299
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไอ้หนุ่ม ของลุงเพิ่งดัง",
+          "firstFrame": 2232,
+          "lastFrame": 2299
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S32"
+      ],
+      "takeId": "ST10_07_V1_S32",
+      "alert": {
+        "seconds": 42,
+        "display": "00:42",
+        "xM": 206,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S33",
+      "scene": "6 • นาทีที่หายไป",
+      "visual": "ยามดูจออีกครั้ง ตัวเลข 00:39",
+      "tc": "01:36+00–01:39+00",
+      "f0": 2304,
+      "f1": 2375,
+      "frames": 72,
+      "sourceLine": "C　ไหนว่ามีเวลาห้านาทีไง?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "มองลงผ่านแว่น",
+      "motion": "glance",
+      "acting": "เคาะกระจก",
+      "sfx": "แตะจอ",
+      "direction": "งงปนกลัว",
+      "anchor": "F2304 แตะจอ",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ไหนว่ามีเวลาห้านาทีไง?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2307,
+        2371
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ไหนว่ามีเวลาห้านาทีไง?",
+          "firstFrame": 2307,
+          "lastFrame": 2371
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S33"
+      ],
+      "takeId": "ST10_07_V1_S33",
+      "alert": {
+        "seconds": 39,
+        "display": "00:39",
+        "xM": 211,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S34",
+      "scene": "6 • นาทีที่หายไป",
+      "visual": "ต้นถึงข้างคูหาที่ขอบซ้ายของประตู มองเลขเหตุบนจอ",
+      "tc": "01:39+00–01:42+00",
+      "f0": 2376,
+      "f1": 2447,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ผ่านไหล่ต้น",
+      "motion": "stop",
+      "acting": "ค้างตา",
+      "sfx": "เสียงหายใจ",
+      "direction": "จับเลข 17",
+      "anchor": "F2376 เสียงหายใจ",
+      "environment": "T34",
+      "assetNeeds": "เก้าอี้",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "เก้าอี้",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S34"
+      ],
+      "takeId": "ST10_07_V1_S34",
+      "alert": {
+        "seconds": 36,
+        "display": "00:36",
+        "xM": 216,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S35",
+      "scene": "6 • นาทีที่หายไป",
+      "visual": "ต้นชี้เลข 17 บนจอแดง ภาพจอดำเดิมแทรกมุมเล็กติดคำว่า ก่อนหน้า",
+      "tc": "01:42+00–01:45+00",
+      "f0": 2448,
+      "f1": 2519,
+      "frames": 72,
+      "sourceLine": "C　เหตุที่สิบเจ็ด… อันเดียวกับที่ร้าน",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ใกล้สองจอคนละเวลา",
+      "motion": "point",
+      "acting": "ขมวดคิ้ว",
+      "sfx": "เสียงร้านย้อนแผ่ว",
+      "direction": "เน้นเลขเดิม",
+      "anchor": "F2448 เสียงร้านย้อนแผ่ว",
+      "environment": "T34",
+      "assetNeeds": "ภาพจำจอดำ",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ภาพจำจอดำ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "เหตุที่สิบเจ็ด… อันเดียวกับที่ร้าน",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2451,
+        2515
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "เหตุที่สิบเจ็ด… อันเดียวกับที่ร้าน",
+          "firstFrame": 2451,
+          "lastFrame": 2515
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S35"
+      ],
+      "takeId": "ST10_07_V1_S35",
+      "alert": {
+        "seconds": 33,
+        "display": "00:33",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S36",
+      "scene": "6 • นาทีที่หายไป",
+      "visual": "ต้นหันมองร้านทางซ้าย เห็นผ้าขาวโบกอยู่ไกล ๆ",
+      "tc": "01:45+00–01:48+00",
+      "f0": 2520,
+      "f1": 2591,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ผ่านไหล่กลับตามแนวรั้ว",
+      "motion": "glance",
+      "acting": "เริ่มรู้ตัว",
+      "sfx": "ลมหายใจติด",
+      "direction": "เงียบหนึ่งจังหวะ",
+      "anchor": "F2520 ลมหายใจติด",
+      "environment": "T34",
+      "assetNeeds": "ผ้าขาว",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ผ้าขาว",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S36"
+      ],
+      "takeId": "ST10_07_V1_S36",
+      "alert": {
+        "seconds": 30,
+        "display": "00:30",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S37",
+      "scene": "7 • ใครเดิน",
+      "visual": "ภาพจำโต๊ะร้านเดิม ไม่มีเลขเวลาซ้อน ป้ากับวินอยู่ที่เดิม",
+      "tc": "01:48+00–01:51+00",
+      "f0": 2592,
+      "f1": 2663,
+      "frames": 72,
+      "sourceLine": "B　ป้ากับพี่วินก็อยู่ที่เดิม",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ทาบ S22 ตัดใกล้",
+      "motion": "sit",
+      "acting": "มองไปทางขวา",
+      "sfx": "ช้อนแตะชามครั้งเดียว",
+      "direction": "ช้าลง",
+      "anchor": "F2592 ช้อนแตะชามครั้งเดียว",
+      "environment": "T34",
+      "assetNeeds": "โต๊ะ หมวก",
+      "cast": {
+        "ป้า": "10/10A",
+        "พี่วิน": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "โต๊ะ หมวก",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้ากับพี่วินก็อยู่ที่เดิม",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2595,
+        2659
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้ากับพี่วินก็อยู่ที่เดิม",
+          "firstFrame": 2595,
+          "lastFrame": 2659
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S37"
+      ],
+      "takeId": "ST10_07_V1_S37",
+      "alert": {
+        "seconds": 27,
+        "display": "00:27",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": true
+      }
+    },
+    {
+      "id": "S38",
+      "scene": "7 • ใครเดิน",
+      "visual": "ภาพจำเครื่องแดงบนเก้าอี้ก่อนดัง ยามยังอยู่ประตูสอง",
+      "tc": "01:51+00–01:54+00",
+      "f0": 2664,
+      "f1": 2735,
+      "frames": 72,
+      "sourceLine": "B　ลุงก็อยู่ตรงนี้มาตลอด",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ทาบ S17",
+      "motion": "freeze",
+      "acting": "มือจับประแจ",
+      "sfx": "เสียงเหล็กเดิม",
+      "direction": "ทวนอีกครั้ง",
+      "anchor": "F2664 เสียงเหล็กเดิม",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงก็อยู่ตรงนี้มาตลอด",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2667,
+        2731
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ลุงก็อยู่ตรงนี้มาตลอด",
+          "firstFrame": 2667,
+          "lastFrame": 2731
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S38"
+      ],
+      "takeId": "ST10_07_V1_S38",
+      "alert": {
+        "seconds": 24,
+        "display": "00:24",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": true
+      }
+    },
+    {
+      "id": "S39",
+      "scene": "7 • ใครเดิน",
+      "visual": "กลับปัจจุบัน ต้นมองรองเท้าตัวเอง ย้อนเห็นหลักร้อยเมตรแวบเดียว",
+      "tc": "01:54+00–01:57+00",
+      "f0": 2736,
+      "f1": 2807,
+      "frames": 72,
+      "sourceLine": "C　มีอยู่คนเดียวที่เดินมา…",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ก้มตามสายตา",
+      "motion": "freeze",
+      "acting": "ริมฝีปากสั่น",
+      "sfx": "ฝีเท้าเดิมสะท้อน",
+      "direction": "จบกลางความคิด",
+      "anchor": "F2736 ฝีเท้าเดิมสะท้อน",
+      "environment": "T34",
+      "assetNeeds": "รองเท้า",
+      "cast": {
+        "ต้น": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รองเท้า",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "มีอยู่คนเดียวที่เดินมา…",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2739,
+        2798
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "มีอยู่คนเดียวที่เดินมา…",
+          "firstFrame": 2739,
+          "lastFrame": 2798
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S39"
+      ],
+      "takeId": "ST10_07_V1_S39",
+      "alert": {
+        "seconds": 21,
+        "display": "00:21",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S40",
+      "scene": "7 • ใครเดิน",
+      "visual": "ต้นทรุดนั่งพิงผนังในคูหา ยามประคองไหล่ ไม่มีภาพบาดเจ็บ",
+      "tc": "01:57+00–02:00+00",
+      "f0": 2808,
+      "f1": 2879,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ลดกล้องตามตัว",
+      "motion": "support",
+      "acting": "ยามก้มลงรับ",
+      "sfx": "เสื้อเสียดผนัง",
+      "direction": "ไม่ใช้เสียงกระแทก",
+      "anchor": "F2808 เสื้อเสียดผนัง",
+      "environment": "T34",
+      "assetNeeds": "ผนังป้อม",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ผนังป้อม",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S40"
+      ],
+      "takeId": "ST10_07_V1_S40",
+      "alert": {
+        "seconds": 18,
+        "display": "00:18",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S41",
+      "scene": "7 • ใครเดิน",
+      "visual": "ยามกดโทร 1669 เปิดลำโพง แถบเตือนเล็กยังนับ 00:15",
+      "tc": "02:00+00–02:03+00",
+      "f0": 2880,
+      "f1": 2951,
+      "frames": 72,
+      "sourceLine": "C　มีคนทรุดครับ ประตูสอง ตลาดเช้า!",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ใกล้จอแล้วขึ้นหน้า",
+      "motion": "call",
+      "acting": "คุมสติ",
+      "sfx": "เสียงต่อสาย",
+      "direction": "กระชับ ชัด",
+      "anchor": "F2880 เสียงต่อสาย",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "มีคนทรุดครับ ประตูสอง ตลาดเช้า!",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2880,
+        2947
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "มีคนทรุดครับ ประตูสอง ตลาดเช้า!",
+          "firstFrame": 2880,
+          "lastFrame": 2947
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S41"
+      ],
+      "takeId": "ST10_07_V1_S41",
+      "alert": {
+        "seconds": 15,
+        "display": "00:15",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S42",
+      "scene": "7 • ใครเดิน",
+      "visual": "ยามคุกเข่าข้างต้น โทรศัพท์เปิดสายวางชิดเข่า",
+      "tc": "02:03+00–02:06+00",
+      "f0": 2952,
+      "f1": 3023,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กว้างนิ่งในคูหา",
+      "motion": "kneel",
+      "acting": "มองหาการตอบสนอง",
+      "sfx": "ปลายสายแผ่วไร้คำ",
+      "direction": "ค้างระยะจริง",
+      "anchor": "F2952 ปลายสายแผ่วไร้คำ",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S42"
+      ],
+      "takeId": "ST10_07_V1_S42",
+      "alert": {
+        "seconds": 12,
+        "display": "00:12",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S43",
+      "scene": "8 • อย่าเพิ่งหลับ",
+      "visual": "ยามก้มลงหาระดับสายตาต้น มือยื่นมาจากขวา",
+      "tc": "02:06+00–02:09+00",
+      "f0": 3024,
+      "f1": 3095,
+      "frames": 72,
+      "sourceLine": "C　ไอ้หนุ่ม มองลุงไว้",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "แทนสายตาต้น",
+      "motion": "talk",
+      "acting": "พยายามยิ้ม",
+      "sfx": "หายใจชิด",
+      "direction": "นุ่มแต่รีบ",
+      "anchor": "F3024 หายใจชิด",
+      "environment": "T34",
+      "assetNeeds": "แว่นยาม",
+      "cast": {
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "แว่นยาม",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ไอ้หนุ่ม มองลุงไว้",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        3027,
+        3091
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ไอ้หนุ่ม มองลุงไว้",
+          "firstFrame": 3027,
+          "lastFrame": 3091
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S43"
+      ],
+      "takeId": "ST10_07_V1_S43",
+      "alert": {
+        "seconds": 9,
+        "display": "00:09",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S44",
+      "scene": "8 • อย่าเพิ่งหลับ",
+      "visual": "ต้นจับแขนเสื้อยาม ตำแหน่งเดียวกับมือที่ห้ามพี่วินตอนเปิด",
+      "tc": "02:09+00–02:12+00",
+      "f0": 3096,
+      "f1": 3167,
+      "frames": 72,
+      "sourceLine": "C　อย่าเพิ่งหลับนะ",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ใกล้มือทาบ S01",
+      "motion": "grab",
+      "acting": "ยามแตะหลังมือ",
+      "sfx": "ผ้าเบา",
+      "direction": "เกือบกระซิบ",
+      "anchor": "F3096 ผ้าเบา",
+      "environment": "T34",
+      "assetNeeds": "แขนเสื้อ",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "แขนเสื้อ",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "อย่าเพิ่งหลับนะ",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        3099,
+        3158
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "อย่าเพิ่งหลับนะ",
+          "firstFrame": 3099,
+          "lastFrame": 3158
+        }
+      ],
+      "takeIds": [
+        "ST10_07_V1_S44"
+      ],
+      "takeId": "ST10_07_V1_S44",
+      "alert": {
+        "seconds": 6,
+        "display": "00:06",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    },
+    {
+      "id": "S45",
+      "scene": "8 • อย่าเพิ่งหลับ",
+      "visual": "จอแดงนับ 00:03 ถึง 00:01 ข้างมือทั้งคู่ ตัดดำตรงครบเวลา สายช่วยเหลือยังเปิด",
+      "tc": "02:12+00–02:15+00",
+      "f0": 3168,
+      "f1": 3239,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล็อกจอ ไม่ขึ้นผล",
+      "motion": null,
+      "acting": "ค้างถึงเฟรมสุดท้าย",
+      "sfx": "เสียงเตือนหยุดที่คัต",
+      "direction": "จบก่อนรู้ผลช่วยเหลือ",
+      "anchor": "F3168 เหลือสามวินาที",
+      "environment": "T34",
+      "assetNeeds": "มือถือแดง",
+      "cast": {
+        "ต้น": "02/02A",
+        "ลุงยาม": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือแดง",
+        "ปรับหน้าอาคารกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          3240,
+          "cutBlack"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_07_V1_S45"
+      ],
+      "takeId": "ST10_07_V1_S45",
+      "alert": {
+        "seconds": 3,
+        "display": "00:03",
+        "xM": 220,
+        "shop": false,
+        "gate": true,
+        "memory": false
+      }
+    }
+  ],
+  "takes": [
+    {
+      "id": "ST10_07_V1_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "พี่! อย่าเพิ่งข้าม!",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "ตะโกนก่อนเห็นรถ",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "พี่! อย่าเพิ่งข้าม!",
+      "cacheKey": "5f15625003859fbf4b7ee035572a83a4d6680a02e20a99a47379abb3166fa889",
+      "normalizedPreview": "พี่! อย่าเพิ่งข้าม!"
+    },
+    {
+      "id": "ST10_07_V1_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… มือถือคุณเตือนล่วงหน้า",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "เปิดคำถาม",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… มือถือคุณเตือนล่วงหน้า",
+      "cacheKey": "a589c0329bca80df7d7ae117edef77f88f5bbf213ee6bde167244fa491d010de",
+      "normalizedPreview": "ถ้าเกิดว่า… มือถือคุณเตือนล่วงหน้า"
+    },
+    {
+      "id": "ST10_07_V1_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ว่าในรัศมีร้อยเมตร",
+      "f0": 144,
+      "f1": 215,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "เน้นระยะ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ว่าในรัศมีร้อยเมตร",
+      "cacheKey": "3ccc03f04fe8dfbe4cb3d0ab6496b6b99af0c8f1c6f17bd6fe5a0d3638e736c6",
+      "normalizedPreview": "ว่าในรัศมีร้อยเมตร"
+    },
+    {
+      "id": "ST10_07_V1_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "อีกห้านาที จะมีคนตายล่ะครับ?",
+      "f0": 216,
+      "f1": 287,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "กดปลายต่ำ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "อีกห้านาที จะมีคนตายล่ะครับ?",
+      "cacheKey": "c95046ca84208d91a7585c59636da7916c201a9a8b6b5b7b478dec575b2ee948",
+      "normalizedPreview": "อีกห้านาที จะมีคนตายล่ะครับ?"
+    },
+    {
+      "id": "ST10_07_V1_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "มันบอกแค่ว่ามีคนนึง",
+      "f0": 288,
+      "f1": 359,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "พูดติดกัน",
+      "syncEvents": [
+        [
+          288,
+          "titleOut"
+        ]
+      ],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "มันบอกแค่ว่ามีคนนึง",
+      "cacheKey": "abdf30b4bad20558eef7580134e31923aa1b5ebb895c0547da40a7c70362ad74",
+      "normalizedPreview": "มันบอกแค่ว่ามีคนนึง"
+    },
+    {
+      "id": "ST10_07_V1_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "แต่ไม่บอกว่าใคร",
+      "f0": 360,
+      "f1": 431,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "ทิ้งคำท้าย",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "แต่ไม่บอกว่าใคร",
+      "cacheKey": "e3c04ebe0e30e6d11d375bd5c8948c3a51bbe5d86010c7ff91baff6c25d71eb1",
+      "normalizedPreview": "แต่ไม่บอกว่าใคร"
+    },
+    {
+      "id": "ST10_07_V1_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ต้นเลยให้พี่วินนั่งรอก่อน",
+      "f0": 432,
+      "f1": 503,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เล่าสบาย",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ต้นเลยให้พี่วินนั่งรอก่อน",
+      "cacheKey": "1adee7ba918efe21d3baea96ef80486d9d4dfe0a90e7e0bff131c076427eef41",
+      "normalizedPreview": "ต้นเลยให้พี่วินนั่งรอก่อน"
+    },
+    {
+      "id": "ST10_07_V1_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "นั่งเฉย ๆ ก็ให้ใส่หมวก",
+      "f0": 504,
+      "f1": 575,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "แห้ง ๆ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "นั่งเฉย ๆ ก็ให้ใส่หมวก",
+      "cacheKey": "7b6a52198f04067b04f22e63621753407bb6609c25aa8c6d5c67565d55de0500",
+      "normalizedPreview": "นั่งเฉย ๆ ก็ให้ใส่หมวก"
+    },
+    {
+      "id": "ST10_07_V1_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 576,
+      "f1": 647,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยภาพทำงาน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้าขายโจ๊กก็ปิดเตาแล้ว",
+      "f0": 648,
+      "f1": 719,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เร็วขึ้น",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้าขายโจ๊กก็ปิดเตาแล้ว",
+      "cacheKey": "795f30efe496b043e43ee13eccb34b1aa3b39193ddbfa253a0568f923ffaba65",
+      "normalizedPreview": "ป้าขายโจ๊กก็ปิดเตาแล้ว"
+    },
+    {
+      "id": "ST10_07_V1_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 720,
+      "f1": 791,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดเมื่อมือหยุด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แต่เวลามันยังเดินอยู่",
+      "f0": 792,
+      "f1": 863,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "เว้นก่อนท้าย",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แต่เวลามันยังเดินอยู่",
+      "cacheKey": "448a635e4fac6c4123ef2ba16dad092b9c7c145476bba4961c841e29645a9c89",
+      "normalizedPreview": "แต่เวลามันยังเดินอยู่"
+    },
+    {
+      "id": "ST10_07_V1_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 864,
+      "f1": 935,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ได้ยินก่อนเห็น",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แล้วต้นก็เห็นอีกคน",
+      "f0": 936,
+      "f1": 1007,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เหมือนเพิ่งนึกได้",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แล้วต้นก็เห็นอีกคน",
+      "cacheKey": "4eb0e98ed20c895552b99fbe46b50f3ece1c8e6be5edbb01336077721c099853",
+      "normalizedPreview": "แล้วต้นก็เห็นอีกคน"
+    },
+    {
+      "id": "ST10_07_V1_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ลุงยามกำลังจะปีนขึ้นไปซ่อมป้าย",
+      "f0": 1008,
+      "f1": 1079,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เน้นกำลังจะ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ลุงยามกำลังจะปีนขึ้นไปซ่อมป้าย",
+      "cacheKey": "bfe88f7ec6e4dd08dcbd6af80ed3733f2a8c704bd06b74a2a541cf7a70b4958c",
+      "normalizedPreview": "ลุงยามกำลังจะปีนขึ้นไปซ่อมป้าย"
+    },
+    {
+      "id": "ST10_07_V1_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ลุง! อย่าเพิ่งขึ้น!",
+      "f0": 1080,
+      "f1": 1151,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เรียกไกล",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ลุง! อย่าเพิ่งขึ้น!",
+      "cacheKey": "f1c645f086913da8235a7923b635ff4716508ed9d8c875515dc86accd6954c15",
+      "normalizedPreview": "ลุง! อย่าเพิ่งขึ้น!"
+    },
+    {
+      "id": "ST10_07_V1_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1152,
+      "f1": 1223,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นจอ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้า ถ้ามันหยุด ตะโกนบอกผมนะ",
+      "f0": 1224,
+      "f1": 1295,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "สั่งก่อนออกตัว",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้า ถ้ามันหยุด ตะโกนบอกผมนะ",
+      "cacheKey": "808ab9867475ec03294be4bce859f9de66cbd973c750f6aa88dca443ad790f9a",
+      "normalizedPreview": "ป้า ถ้ามันหยุด ตะโกนบอกผมนะ"
+    },
+    {
+      "id": "ST10_07_V1_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1296,
+      "f1": 1367,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดข้ามการเดิน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "มือถือของต้นยังอยู่ที่ร้าน",
+      "f0": 1368,
+      "f1": 1439,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ย้ำตำแหน่ง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "มือถือของต้นยังอยู่ที่ร้าน",
+      "cacheKey": "2feda67e3999630a9c4352619ee905e7c9b4f0b9eff90f6ed6c206d901a0c9d9",
+      "normalizedPreview": "มือถือของต้นยังอยู่ที่ร้าน"
+    },
+    {
+      "id": "ST10_07_V1_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ต้นยังหันกลับมาดูอยู่เลย",
+      "f0": 1440,
+      "f1": 1511,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เล่าธรรมดา",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ต้นยังหันกลับมาดูอยู่เลย",
+      "cacheKey": "5fcae65bfaf2e47ce345ff2af8c96ba0dbd38ad5c78d2f00f4e876fd9a275aac",
+      "normalizedPreview": "ต้นยังหันกลับมาดูอยู่เลย"
+    },
+    {
+      "id": "ST10_07_V1_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1512,
+      "f1": 1583,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กดเงียบ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "พอเดินพ้นเสา…",
+      "f0": 1584,
+      "f1": 1655,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "ทอดทิ้งไว้",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "พอเดินพ้นเสา…",
+      "cacheKey": "b93271c25ff63de50620c1c921ac0ff8775547b514f1c38c3069aac5e52b7ba7",
+      "normalizedPreview": "พอเดินพ้นเสา…"
+    },
+    {
+      "id": "ST10_07_V1_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1656,
+      "f1": 1727,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างให้อ่าน",
+      "syncEvents": [
+        [
+          1656,
+          "shopOut"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ต้น! หยุดแล้วลูก!",
+      "f0": 1728,
+      "f1": 1799,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "ตะโกนดีใจ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ต้น! หยุดแล้วลูก!",
+      "cacheKey": "419634449bcd30ca8d342ab28f6ba4762176304136dbb8ccf0fd328aae615272",
+      "normalizedPreview": "ต้น! หยุดแล้วลูก!"
+    },
+    {
+      "id": "ST10_07_V1_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ต้นถึงกับหัวเราะออกมา",
+      "f0": 1800,
+      "f1": 1871,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ยิ้มตาม",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ต้นถึงกับหัวเราะออกมา",
+      "cacheKey": "d97834efa0557752aec752a813e5c11ff68d15d733916a1cebdec79a9611ab22",
+      "normalizedPreview": "ต้นถึงกับหัวเราะออกมา"
+    },
+    {
+      "id": "ST10_07_V1_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ไหน ๆ ก็มาแล้ว",
+      "f0": 1872,
+      "f1": 1943,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ขำตัวเอง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ไหน ๆ ก็มาแล้ว",
+      "cacheKey": "e1258c87a1d9cc8cd81058bd9836894050197e299ecc7b33bfdcf84d03fe574c",
+      "normalizedPreview": "ไหน ๆ ก็มาแล้ว"
+    },
+    {
+      "id": "ST10_07_V1_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไปช่วยลุงจับบันไดหน่อยก็แล้วกัน",
+      "f0": 1944,
+      "f1": 2015,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เหมือนจะจบ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไปช่วยลุงจับบันไดหน่อยก็แล้วกัน",
+      "cacheKey": "484e1ba7ce1cc61021b54616be90f83927f6bcc7ae925097d98f5c97ff0e35d0",
+      "normalizedPreview": "ไปช่วยลุงจับบันไดหน่อยก็แล้วกัน"
+    },
+    {
+      "id": "ST10_07_V1_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "อย่าใส่ดนตรีทับ",
+      "syncEvents": [
+        [
+          2016,
+          "gateIn"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "เสียงเดิมเลยครับ",
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "เบามาก",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "เสียงเดิมเลยครับ",
+      "cacheKey": "ad3e5a1977854b27df7bb60c7ea57222e479c7cfc42081366cfa995c18ad7b2f",
+      "normalizedPreview": "เสียงเดิมเลยครับ"
+    },
+    {
+      "id": "ST10_07_V1_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2160,
+      "f1": 2231,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ข้ามเวลา 15 วิ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไอ้หนุ่ม ของลุงเพิ่งดัง",
+      "f0": 2232,
+      "f1": 2303,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "ถ่ายทอดเสียงลุง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไอ้หนุ่ม ของลุงเพิ่งดัง",
+      "cacheKey": "508d26cf5d60bd9d198dbcf98453eda6a12971d126142b7218dda9b5c9087e2d",
+      "normalizedPreview": "ไอ้หนุ่ม ของลุงเพิ่งดัง"
+    },
+    {
+      "id": "ST10_07_V1_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ไหนว่ามีเวลาห้านาทีไง?",
+      "f0": 2304,
+      "f1": 2375,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "งงปนกลัว",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ไหนว่ามีเวลาห้านาทีไง?",
+      "cacheKey": "c5e05fe17db9bd3c884caf9c75084a082d344f40c476d50b078ab3743d294279",
+      "normalizedPreview": "ไหนว่ามีเวลาห้านาทีไง?"
+    },
+    {
+      "id": "ST10_07_V1_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2376,
+      "f1": 2447,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "จับเลข 17",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "เหตุที่สิบเจ็ด… อันเดียวกับที่ร้าน",
+      "f0": 2448,
+      "f1": 2519,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เน้นเลขเดิม",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "เหตุที่สิบเจ็ด… อันเดียวกับที่ร้าน",
+      "cacheKey": "b4440503e6e95f0870f5991f79c9f58a4e47d9bb6d2e1c8dedb6cf0830db4560",
+      "normalizedPreview": "เหตุที่สิบเจ็ด… อันเดียวกับที่ร้าน"
+    },
+    {
+      "id": "ST10_07_V1_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2520,
+      "f1": 2591,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เงียบหนึ่งจังหวะ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้ากับพี่วินก็อยู่ที่เดิม",
+      "f0": 2592,
+      "f1": 2663,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ช้าลง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้ากับพี่วินก็อยู่ที่เดิม",
+      "cacheKey": "1144b1796394f09873c98ce1a03d93a0542f3739c9439bd06edf4717c9a6ac78",
+      "normalizedPreview": "ป้ากับพี่วินก็อยู่ที่เดิม"
+    },
+    {
+      "id": "ST10_07_V1_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ลุงก็อยู่ตรงนี้มาตลอด",
+      "f0": 2664,
+      "f1": 2735,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ทวนอีกครั้ง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ลุงก็อยู่ตรงนี้มาตลอด",
+      "cacheKey": "93cab598c16d799c097640af83ad0b7b05213492622a5c220c68144a9ba6039b",
+      "normalizedPreview": "ลุงก็อยู่ตรงนี้มาตลอด"
+    },
+    {
+      "id": "ST10_07_V1_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "มีอยู่คนเดียวที่เดินมา…",
+      "f0": 2736,
+      "f1": 2807,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "จบกลางความคิด",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "มีอยู่คนเดียวที่เดินมา…",
+      "cacheKey": "109a80af04677531f0609dcfd29dd42d0e31aad829cc068ac3edc23178a97cd2",
+      "normalizedPreview": "มีอยู่คนเดียวที่เดินมา…"
+    },
+    {
+      "id": "ST10_07_V1_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2808,
+      "f1": 2879,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ใช้เสียงกระแทก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "มีคนทรุดครับ ประตูสอง ตลาดเช้า!",
+      "f0": 2880,
+      "f1": 2951,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "กระชับ ชัด",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "มีคนทรุดครับ ประตูสอง ตลาดเช้า!",
+      "cacheKey": "74bdb5bb9b1b34b47d2be1a7186ef862caf45e5ccf64c1ecb355eb0898e5aa2a",
+      "normalizedPreview": "มีคนทรุดครับ ประตูสอง ตลาดเช้า!"
+    },
+    {
+      "id": "ST10_07_V1_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2952,
+      "f1": 3023,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างระยะจริง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_07_V1_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ไอ้หนุ่ม มองลุงไว้",
+      "f0": 3024,
+      "f1": 3095,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "นุ่มแต่รีบ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ไอ้หนุ่ม มองลุงไว้",
+      "cacheKey": "b6bea60f9e8ed0049f87aa177feaa708c61a0336820e9ba7c5f942a32b4eb83c",
+      "normalizedPreview": "ไอ้หนุ่ม มองลุงไว้"
+    },
+    {
+      "id": "ST10_07_V1_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "อย่าเพิ่งหลับนะ",
+      "f0": 3096,
+      "f1": 3167,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "เกือบกระซิบ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "อย่าเพิ่งหลับนะ",
+      "cacheKey": "2fb93ec98306c1e7e2f6eb83f7c751fa870b61dbb2471a8bba3f03da515d175f",
+      "normalizedPreview": "อย่าเพิ่งหลับนะ"
+    },
+    {
+      "id": "ST10_07_V1_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3168,
+      "f1": 3239,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "จบก่อนรู้ผลช่วยเหลือ",
+      "syncEvents": [
+        [
+          3240,
+          "cutBlack"
+        ]
+      ],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S03",
+      "f0": 144,
+      "f1": 215
+    },
+    {
+      "id": "S04",
+      "f0": 216,
+      "f1": 287
+    },
+    {
+      "id": "S05",
+      "f0": 288,
+      "f1": 359
+    },
+    {
+      "id": "S06",
+      "f0": 360,
+      "f1": 431
+    },
+    {
+      "id": "S07",
+      "f0": 432,
+      "f1": 503
+    },
+    {
+      "id": "S08",
+      "f0": 504,
+      "f1": 575
+    },
+    {
+      "id": "S09",
+      "f0": 576,
+      "f1": 647
+    },
+    {
+      "id": "S10",
+      "f0": 648,
+      "f1": 719
+    },
+    {
+      "id": "S11",
+      "f0": 720,
+      "f1": 791
+    },
+    {
+      "id": "S12",
+      "f0": 792,
+      "f1": 863
+    },
+    {
+      "id": "S13",
+      "f0": 864,
+      "f1": 935
+    },
+    {
+      "id": "S14",
+      "f0": 936,
+      "f1": 1007
+    },
+    {
+      "id": "S15",
+      "f0": 1008,
+      "f1": 1079
+    },
+    {
+      "id": "S16",
+      "f0": 1080,
+      "f1": 1151
+    },
+    {
+      "id": "S17",
+      "f0": 1152,
+      "f1": 1223
+    },
+    {
+      "id": "S18",
+      "f0": 1224,
+      "f1": 1295
+    },
+    {
+      "id": "S19",
+      "f0": 1296,
+      "f1": 1367
+    },
+    {
+      "id": "S20",
+      "f0": 1368,
+      "f1": 1439
+    },
+    {
+      "id": "S21",
+      "f0": 1440,
+      "f1": 1511
+    },
+    {
+      "id": "S22",
+      "f0": 1512,
+      "f1": 1583
+    },
+    {
+      "id": "S23",
+      "f0": 1584,
+      "f1": 1655
+    },
+    {
+      "id": "S24",
+      "f0": 1656,
+      "f1": 1727
+    },
+    {
+      "id": "S25",
+      "f0": 1728,
+      "f1": 1799
+    },
+    {
+      "id": "S26",
+      "f0": 1800,
+      "f1": 1871
+    },
+    {
+      "id": "S27",
+      "f0": 1872,
+      "f1": 1943
+    },
+    {
+      "id": "S28",
+      "f0": 1944,
+      "f1": 2015
+    },
+    {
+      "id": "S29",
+      "f0": 2016,
+      "f1": 2087
+    },
+    {
+      "id": "S30",
+      "f0": 2088,
+      "f1": 2159
+    },
+    {
+      "id": "S31",
+      "f0": 2160,
+      "f1": 2231
+    },
+    {
+      "id": "S32",
+      "f0": 2232,
+      "f1": 2303
+    },
+    {
+      "id": "S33",
+      "f0": 2304,
+      "f1": 2375
+    },
+    {
+      "id": "S34",
+      "f0": 2376,
+      "f1": 2447
+    },
+    {
+      "id": "S35",
+      "f0": 2448,
+      "f1": 2519
+    },
+    {
+      "id": "S36",
+      "f0": 2520,
+      "f1": 2591
+    },
+    {
+      "id": "S37",
+      "f0": 2592,
+      "f1": 2663
+    },
+    {
+      "id": "S38",
+      "f0": 2664,
+      "f1": 2735
+    },
+    {
+      "id": "S39",
+      "f0": 2736,
+      "f1": 2807
+    },
+    {
+      "id": "S40",
+      "f0": 2808,
+      "f1": 2879
+    },
+    {
+      "id": "S41",
+      "f0": 2880,
+      "f1": 2951
+    },
+    {
+      "id": "S42",
+      "f0": 2952,
+      "f1": 3023
+    },
+    {
+      "id": "S43",
+      "f0": 3024,
+      "f1": 3095
+    },
+    {
+      "id": "S44",
+      "f0": 3096,
+      "f1": 3167
+    },
+    {
+      "id": "S45",
+      "f0": 3168,
+      "f1": 3239
+    }
+  ],
+  "alertRule": {
+    "event": 17,
+    "radiusM": 100,
+    "shopPhonesM": 0,
+    "guardPhoneM": 220,
+    "ownerIncluded": true,
+    "initialSeconds": 300,
+    "clock": "shot start, live even over flashbacks; cut at exclusive end"
+  }
+}
