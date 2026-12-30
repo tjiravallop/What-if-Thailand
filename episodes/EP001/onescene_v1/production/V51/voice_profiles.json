@@ -1,0 +1,38 @@
+{
+  "schema": "wit-voice-profiles/v1",
+  "notes": "EP001 V5.1 (หกโมงเย็นที่อโศก) approved character voice overrides on top of .agents/skills/wit-production/voice_profiles.json. Keeps NARRATOR (Charon) and core pronunciation defaults untouched.",
+  "emotions": {
+    "panicked": "Urgent, raw natural Thai emergency warning shout reacting to sudden danger, loud and startled, brief (under 1.5 seconds), grounded realism without cartoon screaming."
+  },
+  "characters": {
+    "BYSTANDER": {
+      "voice": "Orus",
+      "experimental": false,
+      "casting_ref": "Casting 01 (Orus - primary male, approved by 00 for EP001 V5.1 S02)",
+      "description": "คนในคลิป (V51_S02) ตะโกนเตือนลุงเสื้อส้มจากหลังมือถือ",
+      "style": "Native Thai male Bangkok commuter in his late 20s to 30s. Natural spoken Bangkok Thai shouting an urgent warning to an older man in real sudden danger. Grounded realism, no theatrical overacting."
+    },
+    "BTS_PA": {
+      "voice": "Sulafat",
+      "experimental": false,
+      "casting_ref": "Casting 02 (Sulafat - approved PA voice following EP002 R03 HOSPITAL_PA)",
+      "description": "เสียงประกาศสถานีรถไฟฟ้า BTS (V51_S34: สถานีต่อไป… บางจาก)",
+      "style": "Natural spoken Thai. Polite, calm, crisp Thai female Bangkok BTS Skytrain PA announcer calling the next station clearly over a train intercom. Steady neutral clarity, clear pause before the station name, no caricature."
+    }
+  },
+  "series": {
+    "what_if_thailand": {
+      "characters": {
+        "NARRATOR": {
+          "inherits": "NARRATOR"
+        },
+        "BYSTANDER": {
+          "inherits": "BYSTANDER"
+        },
+        "BTS_PA": {
+          "inherits": "BTS_PA"
+        }
+      }
+    }
+  }
+}
