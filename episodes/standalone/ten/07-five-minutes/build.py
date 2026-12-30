@@ -47,7 +47,6 @@ for line in src.read_text().splitlines():
  location='ร้านโจ๊ก' if i<=14 or i in (16,18,20,22,24,25,37) else 'ป้อมประตูสอง' if i in (15,17,29) or i>=31 else 'แนวรั้วทางเท้า'
  need=[prop,'ดัดแปลง T34 เป็นตลาดเช้า • '+location]
  assert all((R/f).is_file() for f in files)
- need=[prop,{'T26':'ปรับห้องเอกและมุมจอเกม','OFFICE':'สร้างสำนักงาน มุมพัก และเวทีตามฉาก','T34':'ปรับหน้าอาคารกลางคืน','UI':'วาดหน้าระบบร่างแยกสมมติ'}[env]]
  assert len(names)==len(set(names.values()))
  event={1:'disclaimer',2:'titleIn',5:'titleOut',24:'shopOut',29:'gateIn'}.get(i)
  sync=[[start,event]] if event else ([[end+1,"cutBlack"]] if i==45 else [])
