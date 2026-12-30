@@ -39,3 +39,52 @@
 ## ความสัมพันธ์กับเอกสารอื่นในโครงการ
 - **อ่านเสริม (ไม่แก้ทับ):** `.agents/skills/wit-reel-direction/SKILL.md` (กระบวนการกำกับและตรวจงานทั่วไป), `docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md`, `docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md`
 - **ขอบเขตคลังนี้:** เฉพาะความรู้และรูปแบบการกำกับใน `creative/library/direction/` ไม่แก้บท EP จริง ไม่แก้ Engine และไม่บังคับค่าเฉพาะตอนเก่าไปทับตอนใหม่
+
+## AI Director • Script to Shot Plan Phase 1
+
+**HOLD สำหรับตรวจภายใน** อ่านบทที่แบ่งฉากและบีตแล้ว สร้างคิวกำกับโดยไม่เรียกโมเดล บริการเสียง หรือ renderer ใช้กฎที่ทำซ้ำได้ ผู้กำกับยังต้องเลือกบท ตีความความหมาย และอนุมัติก่อนผลิต
+
+| ตัวอย่างสมมติ | เวลา | ช็อต | รายการอ่าน | ข้อมูลส่งต่อ |
+|---|---:|---:|---|---|
+| [ระทึกขวัญ · ช่องสัญญาณที่ปิดอยู่](examples/suspense.json) | 60 s | 15 | [Shot list](examples/suspense.md) | [Plan](examples/suspense.plan.json) · [OneScene](examples/suspense.onescene.json) |
+| [ไล่ล่า · กล่องสุดท้ายก่อนฝนลง](examples/chase.json) | 90 s | 19 | [Shot list](examples/chase.md) | [Plan](examples/chase.plan.json) · [OneScene](examples/chase.onescene.json) |
+| [ดราม่าหักมุม · ค่าเช่าเดือนสุดท้าย](examples/drama.json) | 135 s | 29 | [Shot list](examples/drama.md) | [Plan](examples/drama.plan.json) · [OneScene](examples/drama.onescene.json) |
+
+### วิธีใช้
+
+ใช้ Python 3.10+ กับ jsonschema 4 ที่รองรับ Draft 2020-12 และ Git ใน checkout ของโครงการ ถ้า clone มาเฉพาะสาขาเดียว ให้เตรียมประวัติของคลังทั้งห้าในเครื่องก่อน สคริปต์อ่าน Git objects จาก SHA ใน [catalogs.py](catalogs.py) โดยตรง ไม่มีการ checkout หรือ fetch อัตโนมัติ
+
+```bash
+# เฉพาะเครื่องที่ยังไม่มี Git objects ของทีมอื่น
+git fetch --no-tags origin 'refs/heads/wit/library/*:refs/remotes/origin/wit/library/*'
+cd creative/library/direction
+python -B director.py plan examples/suspense.json --seconds 90 --out draft
+python -B director.py check draft.plan.json
+python -B test_director.py
+# ทดสอบ gate คำสั่งนี้ต้องออกด้วยรหัสต่างจากศูนย์
+python -B director.py check draft.plan.json --release
+```
+
+เลือกชื่อฐานไฟล์ใหม่ทุกครั้ง ไฟล์ .md, .plan.json และ .onescene.json ที่มีชื่อฐานเดียวกันจะถูกเขียนทับ ถ้า Git ขาดคลังหลักให้เตรียม SHA ให้ครบก่อนใช้ หากขาดเฉพาะ Terrain จะบันทึก MISSING และ sources.terrain เป็น null ให้สร้างแผนใหม่หลังได้ snapshot จริง
+
+### อินพุตของผู้กำกับ
+
+เริ่มจากตัวอย่างในตาราง ใส่ title, seconds และ cast ซึ่งจับคู่ชื่อบทบาทในเรื่องกับ actor ID จริง ทุก scene ระบุ role หลัก, stakes สิ่งที่อาจเสีย, environment, terrain, props, axis (LR หรือ RL) และ anchor ตำแหน่งที่ผู้ชมต้องจำ ใช้ surface เป็น asphalt เมื่อวิ่งบนถนนลาดยางจริงเท่านั้น
+
+- ใส่ script เป็นสตริงหลายบรรทัด หนึ่งบรรทัดต่อบีต หรือใช้ beats เป็นรายการข้อความ/ออบเจ็กต์ที่มี text ตัวคั่น | แบ่งการกระทำในบีต เครื่องมือยังแบ่งตามจบประโยคภาษาอังกฤษที่ตามด้วยช่องว่าง
+- บีตแรกมีหนึ่งหรือสองการกระทำ ใช้สูตร RCP-CAM-01 ช่วง F0–71 ถ้ามีบรรทัดเดียวจะทำภาพใกล้ก่อนคืนภาพกว้าง ต้องมีบีตถัดไปด้วย
+- บีตระบุ role, motion, sound, emotion เพิ่มได้ หนึ่งตัวละครหลักต่อช็อต ใช้ problem ตรงตาม situations ใน [33 patterns](catalog.json) เพื่อเลือกเทคนิคตามอาการ เช่น long_term_payoff หรือ claim_vs_reality ค่าแรกที่ตรงใช้แทน pattern ปกติหลัง hook โดยไม่แทน intent จากคำในบท
+- กรณีไม่มี problem ใช้คำในบทจับหน้าที่ช็อต เช่น วิ่ง ชะงัก เงียบ เผย แล้วเลือกมุมกับจังหวะที่เหมาะ ใช้ lockReason เมื่อต้องรักษากรอบเดิมโดยเจตนาภายในฉาก ห้ามใช้ข้ามฉาก
+- คำสั่งระดับบีตมีผลทุกช็อตในบีตนั้น ให้แยกเมื่อเปลี่ยนคนหรือมีเสียงเฉพาะจุด คิวเงียบ ช็อตคำถาม และช่วงเปิดกว้างที่สองมีลำดับสูงกว่าเสียงที่ร้องขอ ใช้ roomTone เมื่อคงเสียงพื้น
+- ชื่อที่ไม่มีในคลังให้ระบุความต้องการเป็นภาษาคน ID จริงจะเป็น null และบันทึก MISSING รายการที่คลังเองจัดเป็น MISSING คง ID เดิมพร้อมสถานะนั้น
+
+### สัญญาข้อมูลและเกณฑ์ตรวจ
+
+[Shot Plan Schema](shot-plan.schema.json) เก็บ scenes → beats → shots → actions → events พร้อมแกน พร็อพ และที่มาของ ID ทุกช่วงเป็น [startFrame,endFrame) ที่ 24 fps คิว event ใช้เฟรมสัมบูรณ์ สร้าง schema ซ้ำได้ด้วย python -B schema_builder.py
+
+- จัดเฟรมให้สอดคล้องกับ frames24 ของ pattern ก่อน กระจายตามน้ำหนัก rush/normal/rest ภายในงบ หากเกินช่วงแนะนำให้ตรวจหมายเหตุรายช็อต สามารถเพิ่มบีตหรือเปลี่ยนเทคนิคแทนการยืดท่าจริง
+- check คืน 0 เมื่อโครงสร้างผ่าน แม้มี MISSING หรือ ADAPT ที่เปิดเผยครบ ตรวจ gap/overlap คิวหลุดช็อต ID ผิดคลัง metadata สิทธิ์ที่ถูกแก้ การสลับคู่ตัวละคร การชนหัว ชุด คู่จอง และเลขช็อตซ้ำ ตรวจแกนกับพร็อพภายในฉาก การเปลี่ยนแกนต้องเปิดฉากใหม่แบบ establish ตรวจสีชนเบาะแส การวางเท้าและเวลาเสียงจริงด้วยคน
+- คลังอ้างอิง Assets 6d97fc6 (assets.jsonl, search_index, cast_collision_rules), Motion f73f74d, Camera 5390d9b, Audio 13e8666, Terrain 27b1d12 และ Direction catalog ใน checkout นี้ Terrain ใช้เฉพาะชื่อเคส matrixResults จึงเป็น ADAPT เสมอ ยังไม่ได้ยืนยัน geometry หรือ contact ของฉากนั้น
+- BLOCKED ถูกปฏิเสธแม้โหมดร่าง READY ทางเทคนิคยังต้องตรวจสิทธิ์ ทั้งแผนอยู่ใน HOLD เสมอและ --release ปฏิเสธทุกแผนใน Phase 1
+- .onescene.json เป็นแผนคิวสำหรับประกอบ OneScene ให้จับคู่ id กับ plan เพื่ออ่านงานค้าง ใช้ f0=startFrame และ f1=endFrame−1 ตาม stage_runtime.js ที่ a4dd473 บรรทัด 341 เฉพาะ beats อย่านำไปใช้กับ speakCues ซึ่งใช้ปลายเปิด ยังต้องผูก pack, waypoint, พารามิเตอร์กล้องและเสียงจริงก่อนสร้าง scene.json ผลิต ไม่มีการสมมติพิกัดหรือส่งเข้า Engine
+- ชุดทดสอบไขว้สามเรื่องกับ 60/90/135 วินาทีและตรวจว่าเฟรมทุกตัวใน OneScene อยู่ในช็อตเดียว รวมถึงเทียบไฟล์ตัวอย่างที่เก็บใน Git กับผลสร้างใหม่

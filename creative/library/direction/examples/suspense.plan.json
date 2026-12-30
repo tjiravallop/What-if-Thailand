@@ -1,0 +1,1230 @@
+{
+  "title": "ช่องสัญญาณที่ปิดอยู่",
+  "version": "direction/1",
+  "fps": 24,
+  "totalFrames": 1440,
+  "gate": "HOLD",
+  "sources": {
+    "assets": "6d97fc602bf71b1cbd5a38e6f7258efb4c355646",
+    "camera": "5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892",
+    "motion": "f73f74d6a6c944b87d3f652fe861531ab861d5f1",
+    "audio": "13e86663e76974576f0bd546aa5738298aafcb01",
+    "terrain": "27b1d12b0b0705013c882a6b474384b3fa0f8418"
+  },
+  "scenes": [
+    {
+      "id": "SC01",
+      "stakes": "เวรดึกอาจเปิดประตูให้คนที่กำลังเลียนเสียงเขา",
+      "environment": {
+        "id": "layout:F3_YARD",
+        "need": "layout:F3_YARD",
+        "status": "ADAPT",
+        "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+      },
+      "terrain": {
+        "id": "S01_FLAT",
+        "need": "S01_FLAT",
+        "status": "ADAPT",
+        "rights": "INTERNAL_REVIEW"
+      },
+      "beats": [
+        {
+          "id": "SC01B01",
+          "source": "วิทยุที่ถอดถ่านแล้วมีเสียงเรียก | เปิดกว้างเห็นเวรดึกอยู่คนเดียวหลังรั้ว",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH001",
+              "startFrame": 0,
+              "endFrame": 36,
+              "intent": "hook",
+              "reason": "เห็นสิ่งผิดปกติก่อนเปิดพื้นที่",
+              "audit": "I01 ปิดเสียงแล้วเห็นสิ่งที่จะเสียก่อนรู้ผลไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-HK-01",
+                "need": "DIR-HK-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": {
+                "id": "RCP-CAM-01",
+                "need": "RCP-CAM-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ตกใจ",
+                  "acting": "วิทยุที่ถอดถ่านแล้วมีเสียงเรียก",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 0,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 8,
+                      "type": "sound",
+                      "sound": {
+                        "id": null,
+                        "need": "เสียงเรียกผ่านวิทยุถอดถ่าน",
+                        "status": "MISSING",
+                        "rights": "UNVERIFIED"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "establish",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": null
+              }
+            },
+            {
+              "id": "SH002",
+              "startFrame": 36,
+              "endFrame": 72,
+              "intent": "hook",
+              "reason": "เห็นสิ่งผิดปกติก่อนเปิดพื้นที่",
+              "audit": "I01 ปิดเสียงแล้วเห็นสิ่งที่จะเสียก่อนรู้ผลไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-HK-01",
+                "need": "DIR-HK-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-MV-02",
+                "need": "CAM-MV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": {
+                "id": "RCP-CAM-01",
+                "need": "RCP-CAM-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ตกใจ",
+                  "acting": "เปิดกว้างเห็นเวรดึกอยู่คนเดียวหลังรั้ว",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 36,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 36,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH001"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B02",
+          "source": "เขาจ้องวิทยุ มองช่องใส่ถ่านว่าง | สะดุ้งเมื่อเสียงเรียกบอกเลขประตูถูก",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH003",
+              "startFrame": 72,
+              "endFrame": 228,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เขาจ้องวิทยุ มองช่องใส่ถ่านว่าง",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 72,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 72,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH002"
+              }
+            },
+            {
+              "id": "SH004",
+              "startFrame": 228,
+              "endFrame": 336,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "สะดุ้งเมื่อเสียงเรียกบอกเลขประตูถูก",
+                  "motion": {
+                    "id": "flinch",
+                    "need": "flinch",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 228,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 236,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH003"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B03",
+          "source": "เขาเดินไปที่ประตู | เงาดำโผล่หลังรั้ว | เขาชะงัก ยกวิทยุแนบหู",
+          "pace": "rush",
+          "shots": [
+            {
+              "id": "SH005",
+              "startFrame": 336,
+              "endFrame": 438,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเดินไปที่ประตู",
+                  "motion": {
+                    "id": "f3.walk",
+                    "need": "f3.walk",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 336,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 344,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH004"
+              }
+            },
+            {
+              "id": "SH006",
+              "startFrame": 438,
+              "endFrame": 522,
+              "intent": "danger",
+              "reason": "เปิดขอบภาพให้ภัยเข้ามา",
+              "audit": "I02 เทียบภัยกับหลักเดิม ปิดเสียงแล้วรู้ไหมว่าใกล้ขึ้น",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-JS-02",
+                "need": "DIR-JS-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-01",
+                "need": "CAM-PV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "กลัว",
+                  "acting": "เงาดำโผล่หลังรั้ว",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 438,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 438,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH005"
+              }
+            },
+            {
+              "id": "SH007",
+              "startFrame": 522,
+              "endFrame": 624,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขาชะงัก ยกวิทยุแนบหู",
+                  "motion": {
+                    "id": "freeze",
+                    "need": "freeze",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 522,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 530,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH006"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B04",
+          "source": "เขากดปุ่มส่ง ไม่มีไฟตอบ",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH008",
+              "startFrame": 624,
+              "endFrame": 744,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขากดปุ่มส่ง ไม่มีไฟตอบ",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 624,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 632,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BUTTON_REAL_CLICK",
+                        "need": "FL_BUTTON_REAL_CLICK",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH007"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B05",
+          "source": "เขากลั้นหายใจ | เงาดำโผล่ซ้ำข้างเสาที่ใกล้กว่าเดิม | เผยว่าเสียงออกจากปลายโซ่หลังประตู",
+          "pace": "rush",
+          "shots": [
+            {
+              "id": "SH009",
+              "startFrame": 744,
+              "endFrame": 828,
+              "intent": "quiet",
+              "reason": "ล็อกภาพ ถอนเสียงให้เห็นสิ่งที่ยังขยับ",
+              "audit": "I03 ฟังอย่างเดียว เสียงที่เคยได้ยินหายไปตรงไหน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-ST-02",
+                "need": "DIR-ST-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระแวง",
+                  "acting": "เขากลั้นหายใจ",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 744,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 744,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH008"
+              }
+            },
+            {
+              "id": "SH010",
+              "startFrame": 828,
+              "endFrame": 912,
+              "intent": "danger",
+              "reason": "เปิดขอบภาพให้ภัยเข้ามา",
+              "audit": "I02 เทียบภัยกับหลักเดิม ปิดเสียงแล้วรู้ไหมว่าใกล้ขึ้น",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-JS-02",
+                "need": "DIR-JS-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-01",
+                "need": "CAM-PV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "กลัว",
+                  "acting": "เงาดำโผล่ซ้ำข้างเสาที่ใกล้กว่าเดิม",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 828,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 828,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH009"
+              }
+            },
+            {
+              "id": "SH011",
+              "startFrame": 912,
+              "endFrame": 996,
+              "intent": "reveal",
+              "reason": "คืนพร็อพเดิมในความหมายใหม่ งดซับนำ",
+              "audit": "I06 หยุดก่อนเปิดคำตอบ เห็นข้อจำกัดหรือยัง ซับเฉลยก่อนหรือเปล่า",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RV-01",
+                "need": "DIR-RV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เข้าใจ",
+                  "acting": "เผยว่าเสียงออกจากปลายโซ่หลังประตู",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 912,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 912,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "match",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH010"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B06",
+          "source": "คนข้างนอกกระซิบชื่อเขา",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH012",
+              "startFrame": 996,
+              "endFrame": 1116,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "คนข้างนอกกระซิบชื่อเขา",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 996,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1004,
+                      "type": "sound",
+                      "sound": {
+                        "id": null,
+                        "need": "เสียงกระซิบเรียกชื่อเวรดึก",
+                        "status": "MISSING",
+                        "rights": "UNVERIFIED"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH011"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B07",
+          "source": "เขาถอยหลังหนึ่งก้าว | เงียบ เงานอกประตูยกมือเหมือนเขา | ถ้าเป็นคุณจะปลดโซ่ไหม",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH013",
+              "startFrame": 1116,
+              "endFrame": 1236,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาถอยหลังหนึ่งก้าว",
+                  "motion": {
+                    "id": "retreat",
+                    "need": "retreat",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1116,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1124,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH012"
+              }
+            },
+            {
+              "id": "SH014",
+              "startFrame": 1236,
+              "endFrame": 1320,
+              "intent": "quiet",
+              "reason": "ล็อกภาพ ถอนเสียงให้เห็นสิ่งที่ยังขยับ",
+              "audit": "I03 ฟังอย่างเดียว เสียงที่เคยได้ยินหายไปตรงไหน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-ST-02",
+                "need": "DIR-ST-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระแวง",
+                  "acting": "เงียบ เงานอกประตูยกมือเหมือนเขา",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1236,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1236,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH013"
+              }
+            },
+            {
+              "id": "SH015",
+              "startFrame": 1320,
+              "endFrame": 1440,
+              "intent": "choice",
+              "reason": "ค้างก่อนมือขยับ ให้คนดูเลือกเอง",
+              "audit": "หยุดก่อนมือขยับ คนดูใหม่บอกทางเลือกและผลเสียได้ไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-EN-03",
+                "need": "DIR-EN-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เวรดึก",
+                  "character": {
+                    "id": "actor:16/16B",
+                    "need": "actor:16/16B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ชั่งใจ",
+                  "acting": "ถ้าเป็นคุณจะปลดโซ่ไหม",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1320,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1320,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:walkie_talkie",
+                  "need": "glb:walkie_talkie",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:padlock_chain",
+                  "need": "glb:padlock_chain",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                }
+              ],
+              "transition": "hold",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "ประตูเหล็กด้านขวา",
+                "fromShot": "SH014"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "ADAPT environment layout:F3_YARD",
+    "ADAPT sound FL_BREATH_GASP_SHORT",
+    "ADAPT terrain S01_FLAT",
+    "MISSING sound เสียงกระซิบเรียกชื่อเวรดึก",
+    "MISSING sound เสียงเรียกผ่านวิทยุถอดถ่าน"
+  ]
+}

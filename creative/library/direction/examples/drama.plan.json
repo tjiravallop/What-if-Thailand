@@ -1,0 +1,2869 @@
+{
+  "title": "ค่าเช่าเดือนสุดท้าย",
+  "version": "direction/1",
+  "fps": 24,
+  "totalFrames": 3240,
+  "gate": "HOLD",
+  "sources": {
+    "assets": "6d97fc602bf71b1cbd5a38e6f7258efb4c355646",
+    "camera": "5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892",
+    "motion": "f73f74d6a6c944b87d3f652fe861531ab861d5f1",
+    "audio": "13e86663e76974576f0bd546aa5738298aafcb01",
+    "terrain": "27b1d12b0b0705013c882a6b474384b3fa0f8418"
+  },
+  "scenes": [
+    {
+      "id": "SC01",
+      "stakes": "ผู้เช่าอาจเสียห้องที่ยังมีรอยมือแม่",
+      "environment": {
+        "id": "layout:F3_HOME",
+        "need": "layout:F3_HOME",
+        "status": "ADAPT",
+        "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+      },
+      "terrain": {
+        "id": "S01_FLAT",
+        "need": "S01_FLAT",
+        "status": "ADAPT",
+        "rights": "INTERNAL_REVIEW"
+      },
+      "beats": [
+        {
+          "id": "SC01B01",
+          "source": "กุญแจตกลงบนกล่อง | เปิดห้องว่าง เหลือผู้เช่ากับกล่องใบเดียว",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH001",
+              "startFrame": 0,
+              "endFrame": 36,
+              "intent": "hook",
+              "reason": "เห็นสิ่งผิดปกติก่อนเปิดพื้นที่",
+              "audit": "I01 ปิดเสียงแล้วเห็นสิ่งที่จะเสียก่อนรู้ผลไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-HK-01",
+                "need": "DIR-HK-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": {
+                "id": "RCP-CAM-01",
+                "need": "RCP-CAM-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ตกใจ",
+                  "acting": "กุญแจตกลงบนกล่อง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 0,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 8,
+                      "type": "sound",
+                      "sound": {
+                        "id": null,
+                        "need": "เสียงสัมผัสแรก กุญแจตกลงบนกล่อง",
+                        "status": "MISSING",
+                        "rights": "UNVERIFIED"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "establish",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": null
+              }
+            },
+            {
+              "id": "SH002",
+              "startFrame": 36,
+              "endFrame": 72,
+              "intent": "hook",
+              "reason": "เห็นสิ่งผิดปกติก่อนเปิดพื้นที่",
+              "audit": "I01 ปิดเสียงแล้วเห็นสิ่งที่จะเสียก่อนรู้ผลไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-HK-01",
+                "need": "DIR-HK-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-MV-02",
+                "need": "CAM-MV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": {
+                "id": "RCP-CAM-01",
+                "need": "RCP-CAM-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ตกใจ",
+                  "acting": "เปิดห้องว่าง เหลือผู้เช่ากับกล่องใบเดียว",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 36,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 36,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH001"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B02",
+          "source": "เขาเดินกลับไปที่หน้าต่าง | จ้องรอยขีดความสูงบนผนัง | ยิ้มแล้วเอามือทาบขีดบนสุด",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH003",
+              "startFrame": 72,
+              "endFrame": 192,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเดินกลับไปที่หน้าต่าง",
+                  "motion": {
+                    "id": "f3.walk",
+                    "need": "f3.walk",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 72,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 80,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH002"
+              }
+            },
+            {
+              "id": "SH004",
+              "startFrame": 192,
+              "endFrame": 347,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "จ้องรอยขีดความสูงบนผนัง",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 192,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 192,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH003"
+              }
+            },
+            {
+              "id": "SH005",
+              "startFrame": 347,
+              "endFrame": 455,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "ยิ้มแล้วเอามือทาบขีดบนสุด",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 347,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 355,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH004"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B03",
+          "source": "เขาวางโทรศัพท์ข้างกุญแจ | ข้อความเข้า เขาชะงัก",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH006",
+              "startFrame": 455,
+              "endFrame": 610,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เขาวางโทรศัพท์ข้างกุญแจ",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 455,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 455,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH005"
+              }
+            },
+            {
+              "id": "SH007",
+              "startFrame": 610,
+              "endFrame": 718,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "ข้อความเข้า เขาชะงัก",
+                  "motion": {
+                    "id": "freeze",
+                    "need": "freeze",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 610,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 618,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH006"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B04",
+          "source": "เขาอ่านคำขอคืนกุญแจก่อนหกโมง",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH008",
+              "startFrame": 718,
+              "endFrame": 838,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "คงกรอบให้เห็นนิ้วที่กำลังจะพิมพ์หยุดลง",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาอ่านคำขอคืนกุญแจก่อนหกโมง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 718,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 718,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH007"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B05",
+          "source": "เขามองนาฬิกา เหลือเวลาอีกหนึ่งนาที",
+          "pace": "rush",
+          "shots": [
+            {
+              "id": "SH009",
+              "startFrame": 838,
+              "endFrame": 934,
+              "intent": "deadline",
+              "reason": "ลดเวลาที่เหลือให้เห็น",
+              "audit": "I07 บังตัวเลขแล้ว ยังเห็นสิ่งที่กำลังจะเสียไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-SP-03",
+                "need": "DIR-SP-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "กดดัน",
+                  "acting": "เขามองนาฬิกา เหลือเวลาอีกหนึ่งนาที",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 838,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 838,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH008"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B06",
+          "source": "เขาจ้องยอดค้างชำระ | ลังเลจะขอผ่อนอีกเดือน",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH010",
+              "startFrame": 934,
+              "endFrame": 1089,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เขาจ้องยอดค้างชำระ",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 934,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 934,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH009"
+              }
+            },
+            {
+              "id": "SH011",
+              "startFrame": 1089,
+              "endFrame": 1197,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "ลังเลจะขอผ่อนอีกเดือน",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1089,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1097,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH010"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B07",
+          "source": "เขาเดินสำรวจผนัง | เงียบ เขาวางมือลงตรงรอยเล็กที่สุด | มองเลขปีใต้รอยขีด",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH012",
+              "startFrame": 1197,
+              "endFrame": 1317,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเดินสำรวจผนัง",
+                  "motion": {
+                    "id": "f3.walk",
+                    "need": "f3.walk",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1197,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1205,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH011"
+              }
+            },
+            {
+              "id": "SH013",
+              "startFrame": 1317,
+              "endFrame": 1401,
+              "intent": "quiet",
+              "reason": "ล็อกภาพ ถอนเสียงให้เห็นสิ่งที่ยังขยับ",
+              "audit": "I03 ฟังอย่างเดียว เสียงที่เคยได้ยินหายไปตรงไหน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-ST-02",
+                "need": "DIR-ST-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระแวง",
+                  "acting": "เงียบ เขาวางมือลงตรงรอยเล็กที่สุด",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1317,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1317,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH012"
+              }
+            },
+            {
+              "id": "SH014",
+              "startFrame": 1401,
+              "endFrame": 1521,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "มองเลขปีใต้รอยขีด",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1401,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1401,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH013"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B08",
+          "source": "ยกผ้าเช็ดรอยดินสอ",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH015",
+              "startFrame": 1521,
+              "endFrame": 1641,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "ยกผ้าเช็ดรอยดินสอ",
+                  "motion": {
+                    "id": null,
+                    "need": "เช็ดรอยดินสอที่ผนัง",
+                    "status": "MISSING",
+                    "rights": "UNVERIFIED"
+                  },
+                  "events": [
+                    {
+                      "frame": 1521,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1529,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH014"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B09",
+          "source": "เขาเหลือบมองตามเสียงเท้า | เขาผงะแล้วรีบซ่อนผ้า",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH016",
+              "startFrame": 1641,
+              "endFrame": 1761,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเหลือบมองตามเสียงเท้า",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1641,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1641,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH015"
+              }
+            },
+            {
+              "id": "SH017",
+              "startFrame": 1761,
+              "endFrame": 1869,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขาผงะแล้วรีบซ่อนผ้า",
+                  "motion": {
+                    "id": "flinch",
+                    "need": "flinch",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1761,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1769,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH016"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B10",
+          "source": "เธอวางซองบนกล่อง | เธอมองผนังแล้วส่ายหน้า",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH018",
+              "startFrame": 1869,
+              "endFrame": 1999,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เจ้าของห้อง",
+                  "character": {
+                    "id": "actor:W18/T18",
+                    "need": "actor:W18/T18",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เธอวางซองบนกล่อง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1869,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1877,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_PAPER_FLUTTER",
+                        "need": "FL_PAPER_FLUTTER",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH017"
+              }
+            },
+            {
+              "id": "SH019",
+              "startFrame": 1999,
+              "endFrame": 2119,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เจ้าของห้อง",
+                  "character": {
+                    "id": "actor:W18/T18",
+                    "need": "actor:W18/T18",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เธอมองผนังแล้วส่ายหน้า",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1999,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1999,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH018"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B11",
+          "source": "เขาชะงัก ก้มหน้ารอค่าปรับ | เขาเลื่อนกุญแจคืนให้เธอ",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH020",
+              "startFrame": 2119,
+              "endFrame": 2227,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขาชะงัก ก้มหน้ารอค่าปรับ",
+                  "motion": {
+                    "id": "freeze",
+                    "need": "freeze",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2119,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2127,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH019"
+              }
+            },
+            {
+              "id": "SH021",
+              "startFrame": 2227,
+              "endFrame": 2347,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเลื่อนกุญแจคืนให้เธอ",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2227,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2227,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH020"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B12",
+          "source": "เงียบ ฝ่ามือเธอเลื่อนมันกลับมา",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH022",
+              "startFrame": 2347,
+              "endFrame": 2431,
+              "intent": "quiet",
+              "reason": "ล็อกภาพ ถอนเสียงให้เห็นสิ่งที่ยังขยับ",
+              "audit": "I03 ฟังอย่างเดียว เสียงที่เคยได้ยินหายไปตรงไหน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-ST-02",
+                "need": "DIR-ST-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เจ้าของห้อง",
+                  "character": {
+                    "id": "actor:W18/T18",
+                    "need": "actor:W18/T18",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระแวง",
+                  "acting": "เงียบ ฝ่ามือเธอเลื่อนมันกลับมา",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2347,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2347,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH021"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B13",
+          "source": "เธอคลี่ซอง เผยใบเสร็จค่าเช่าที่ชำระล่วงหน้าแล้ว",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH023",
+              "startFrame": 2431,
+              "endFrame": 2515,
+              "intent": "reveal",
+              "reason": "คืนพร็อพเดิมในความหมายใหม่ งดซับนำ",
+              "audit": "I06 หยุดก่อนเปิดคำตอบ เห็นข้อจำกัดหรือยัง ซับเฉลยก่อนหรือเปล่า",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RV-01",
+                "need": "DIR-RV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "เจ้าของห้อง",
+                  "character": {
+                    "id": "actor:W18/T18",
+                    "need": "actor:W18/T18",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เข้าใจ",
+                  "acting": "เธอคลี่ซอง เผยใบเสร็จค่าเช่าที่ชำระล่วงหน้าแล้ว",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2431,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2439,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_PAPER_FLUTTER",
+                        "need": "FL_PAPER_FLUTTER",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "match",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH022"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B14",
+          "source": "เขาจ้องชื่อคนจ่าย | เผยชื่อแม่กับวันที่ก่อนแม่เสีย | เขาเดินกลับไปหารอยขีด",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH024",
+              "startFrame": 2515,
+              "endFrame": 2644,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เขาจ้องชื่อคนจ่าย",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2515,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2515,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH023"
+              }
+            },
+            {
+              "id": "SH025",
+              "startFrame": 2644,
+              "endFrame": 2728,
+              "intent": "reveal",
+              "reason": "คืนพร็อพเดิมในความหมายใหม่ งดซับนำ",
+              "audit": "I06 หยุดก่อนเปิดคำตอบ เห็นข้อจำกัดหรือยัง ซับเฉลยก่อนหรือเปล่า",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RV-01",
+                "need": "DIR-RV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เข้าใจ",
+                  "acting": "เผยชื่อแม่กับวันที่ก่อนแม่เสีย",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2644,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2644,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "match",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH024"
+              }
+            },
+            {
+              "id": "SH026",
+              "startFrame": 2728,
+              "endFrame": 2848,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเดินกลับไปหารอยขีด",
+                  "motion": {
+                    "id": "f3.walk",
+                    "need": "f3.walk",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2728,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2736,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH025"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B15",
+          "source": "เขาวางกุญแจตรงรอยที่แม่สลักชื่อเขาไว้",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH027",
+              "startFrame": 2848,
+              "endFrame": 2977,
+              "intent": "plant",
+              "reason": "long_term_payoff • หย่อนพร็อพปกติกลางเรื่อง → พลิกความหมายตอนจบ",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เขาวางกุญแจตรงรอยที่แม่สลักชื่อเขาไว้",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2848,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2848,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH026"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B16",
+          "source": "เขายิ้มทั้งน้ำตา | เขาวางผ้าไว้ในกล่องแล้วเปิดหน้าต่างอีกครั้ง",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH028",
+              "startFrame": 2977,
+              "endFrame": 3085,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขายิ้มทั้งน้ำตา",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2977,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2985,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH027"
+              }
+            },
+            {
+              "id": "SH029",
+              "startFrame": 3085,
+              "endFrame": 3240,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "ผู้เช่า",
+                  "character": {
+                    "id": "actor:W17/T17",
+                    "need": "actor:W17/T17",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "เขาวางผ้าไว้ในกล่องแล้วเปิดหน้าต่างอีกครั้ง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 3085,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 3085,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:small_gate_key",
+                  "need": "glb:small_gate_key",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "glb:phone_light",
+                  "need": "glb:phone_light",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": null,
+                  "need": "ซองใบเสร็จค่าเช่า",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                },
+                {
+                  "id": null,
+                  "need": "ผ้าเช็ดผนัง",
+                  "status": "MISSING",
+                  "rights": "UNVERIFIED"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "RL",
+                "anchor": "กล่องข้างหน้าต่างซ้าย",
+                "fromShot": "SH028"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "ADAPT environment layout:F3_HOME",
+    "ADAPT sound FL_BREATH_GASP_SHORT",
+    "ADAPT terrain S01_FLAT",
+    "MISSING motion เช็ดรอยดินสอที่ผนัง",
+    "MISSING prop ซองใบเสร็จค่าเช่า",
+    "MISSING prop ผ้าเช็ดผนัง",
+    "MISSING sound เสียงสัมผัสแรก กุญแจตกลงบนกล่อง"
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "direction/1"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "fps": {
+      "enum": [
+        24
+      ]
+    },
+    "totalFrames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gate": {
+      "enum": [
+        "HOLD"
+      ]
+    },
+    "sources": {
+      "type": "object"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "stakes": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "environment": {
+            "$ref": "#/$defs/resource"
+          },
+          "terrain": {
+            "$ref": "#/$defs/resource"
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "pace": {
+                  "enum": [
+                    "rush",
+                    "rest",
+                    "normal"
+                  ]
+                },
+                "shots": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "startFrame": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "endFrame": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "intent": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "audit": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "lockReason": {
+                        "type": "string"
+                      },
+                      "pattern": {
+                        "$ref": "#/$defs/resource"
+                      },
+                      "camera": {
+                        "$ref": "#/$defs/resource"
+                      },
+                      "recipe": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/resource"
+                          },
+                          {
+                            "enum": [
+                              null
+                            ]
+                          }
+                        ]
+                      },
+                      "actions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "character": {
+                              "$ref": "#/$defs/resource"
+                            },
+                            "emotion": {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "acting": {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "motion": {
+                              "$ref": "#/$defs/resource"
+                            },
+                            "events": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "frame": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "type": {
+                                    "enum": [
+                                      "sound",
+                                      "silence",
+                                      "visual",
+                                      "roomTone"
+                                    ]
+                                  },
+                                  "sound": {
+                                    "anyOf": [
+                                      {
+                                        "$ref": "#/$defs/resource"
+                                      },
+                                      {
+                                        "enum": [
+                                          null
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "frame",
+                                  "type",
+                                  "sound"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "minItems": 1
+                            }
+                          },
+                          "required": [
+                            "role",
+                            "character",
+                            "emotion",
+                            "acting",
+                            "motion",
+                            "events"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1
+                      },
+                      "props": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/resource"
+                        },
+                        "minItems": 0
+                      },
+                      "transition": {
+                        "enum": [
+                          "cut",
+                          "match",
+                          "establish",
+                          "hold"
+                        ]
+                      },
+                      "continuity": {
+                        "type": "object",
+                        "properties": {
+                          "axis": {
+                            "enum": [
+                              "LR",
+                              "RL"
+                            ]
+                          },
+                          "anchor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "fromShot": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "pattern": "\\S"
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "axis",
+                          "anchor",
+                          "fromShot"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "startFrame",
+                      "endFrame",
+                      "intent",
+                      "reason",
+                      "audit",
+                      "lockReason",
+                      "pattern",
+                      "camera",
+                      "recipe",
+                      "actions",
+                      "props",
+                      "transition",
+                      "continuity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "pace",
+                "shots"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "stakes",
+          "environment",
+          "terrain",
+          "beats"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "fps",
+    "totalFrames",
+    "gate",
+    "sources",
+    "scenes",
+    "gaps"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "need": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "READY",
+            "ADAPT",
+            "MISSING"
+          ]
+        },
+        "rights": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "need",
+        "status",
+        "rights"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

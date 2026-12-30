@@ -1,0 +1,1558 @@
+{
+  "title": "กล่องสุดท้ายก่อนฝนลง",
+  "version": "direction/1",
+  "fps": 24,
+  "totalFrames": 2160,
+  "gate": "HOLD",
+  "sources": {
+    "assets": "6d97fc602bf71b1cbd5a38e6f7258efb4c355646",
+    "camera": "5390d9bb6a1c7fa3a53899ac8bbe8c07801bd892",
+    "motion": "f73f74d6a6c944b87d3f652fe861531ab861d5f1",
+    "audio": "13e86663e76974576f0bd546aa5738298aafcb01",
+    "terrain": "27b1d12b0b0705013c882a6b474384b3fa0f8418"
+  },
+  "scenes": [
+    {
+      "id": "SC01",
+      "stakes": "คนส่งของจะเสียค่ามัดจำถ้ากล่องลงท่อ",
+      "environment": {
+        "id": "layout:F3_SOI",
+        "need": "layout:F3_SOI",
+        "status": "ADAPT",
+        "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+      },
+      "terrain": {
+        "id": "S01_FLAT",
+        "need": "S01_FLAT",
+        "status": "ADAPT",
+        "rights": "INTERNAL_REVIEW"
+      },
+      "beats": [
+        {
+          "id": "SC01B01",
+          "source": "ขอบกล่องไถลพ้นปลายนิ้ว | เปิดกว้างเห็นลมพัดกล่องไปหาท่อ",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH001",
+              "startFrame": 0,
+              "endFrame": 36,
+              "intent": "hook",
+              "reason": "เห็นสิ่งผิดปกติก่อนเปิดพื้นที่",
+              "audit": "I01 ปิดเสียงแล้วเห็นสิ่งที่จะเสียก่อนรู้ผลไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-HK-01",
+                "need": "DIR-HK-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": {
+                "id": "RCP-CAM-01",
+                "need": "RCP-CAM-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ตกใจ",
+                  "acting": "ขอบกล่องไถลพ้นปลายนิ้ว",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 0,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 8,
+                      "type": "sound",
+                      "sound": {
+                        "id": null,
+                        "need": "เสียงสัมผัสแรก ขอบกล่องไถลพ้นปลายนิ้ว",
+                        "status": "MISSING",
+                        "rights": "UNVERIFIED"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "establish",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": null
+              }
+            },
+            {
+              "id": "SH002",
+              "startFrame": 36,
+              "endFrame": 72,
+              "intent": "hook",
+              "reason": "เห็นสิ่งผิดปกติก่อนเปิดพื้นที่",
+              "audit": "I01 ปิดเสียงแล้วเห็นสิ่งที่จะเสียก่อนรู้ผลไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-HK-01",
+                "need": "DIR-HK-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-MV-02",
+                "need": "CAM-MV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": {
+                "id": "RCP-CAM-01",
+                "need": "RCP-CAM-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ตกใจ",
+                  "acting": "เปิดกว้างเห็นลมพัดกล่องไปหาท่อ",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 36,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 36,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH001"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B02",
+          "source": "คนส่งของจ้องสติกเกอร์รูปดาว | เหลือเวลาอีกสิบวินาทีก่อนน้ำจากกันสาดลง",
+          "pace": "rush",
+          "shots": [
+            {
+              "id": "SH003",
+              "startFrame": 72,
+              "endFrame": 228,
+              "intent": "plant",
+              "reason": "ให้เห็นตำแหน่งเบาะแสก่อนนำกลับมา",
+              "audit": "I08 พักชั้นหน้าให้มองเห็นเบาะแสโดยไม่ต้องซูม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-FP-01",
+                "need": "DIR-FP-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "สงสัย",
+                  "acting": "คนส่งของจ้องสติกเกอร์รูปดาว",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 72,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 72,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH002"
+              }
+            },
+            {
+              "id": "SH004",
+              "startFrame": 228,
+              "endFrame": 387,
+              "intent": "deadline",
+              "reason": "ลดเวลาที่เหลือให้เห็น",
+              "audit": "I07 บังตัวเลขแล้ว ยังเห็นสิ่งที่กำลังจะเสียไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-SP-03",
+                "need": "DIR-SP-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "กดดัน",
+                  "acting": "เหลือเวลาอีกสิบวินาทีก่อนน้ำจากกันสาดลง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 228,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 228,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH003"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B03",
+          "source": "เขาวิ่งตามไปทางรถเข็น | กล่องไถลผ่านล้อ | เขาเบรกก่อนชน",
+          "pace": "rush",
+          "shots": [
+            {
+              "id": "SH005",
+              "startFrame": 387,
+              "endFrame": 546,
+              "intent": "chase",
+              "reason": "รักษาหลักยึดในภาพและทิศวิ่ง",
+              "audit": "I10 หยุดก่อนหลบ ชี้สิ่งที่ขวางและทางออกได้ไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-CH-01",
+                "need": "DIR-CH-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-MV-03",
+                "need": "CAM-MV-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เร่งรีบ",
+                  "acting": "เขาวิ่งตามไปทางรถเข็น",
+                  "motion": {
+                    "id": "f3.run",
+                    "need": "f3.run",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 387,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 395,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FT_STREET_RUN_ASPHALT",
+                        "need": "FT_STREET_RUN_ASPHALT",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH004"
+              }
+            },
+            {
+              "id": "SH006",
+              "startFrame": 546,
+              "endFrame": 666,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "กล่องไถลผ่านล้อ",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 546,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 546,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH005"
+              }
+            },
+            {
+              "id": "SH007",
+              "startFrame": 666,
+              "endFrame": 786,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเบรกก่อนชน",
+                  "motion": {
+                    "id": "f3.brake",
+                    "need": "f3.brake",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 666,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 674,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FT_HEEL_PLANT_BRAKE",
+                        "need": "FT_HEEL_PLANT_BRAKE",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH006"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B04",
+          "source": "เขาชะงัก เห็นช่องใต้แผง | ก้มลงมอง กล่องหายไปแล้ว",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH008",
+              "startFrame": 786,
+              "endFrame": 894,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขาชะงัก เห็นช่องใต้แผง",
+                  "motion": {
+                    "id": "freeze",
+                    "need": "freeze",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 786,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 794,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH007"
+              }
+            },
+            {
+              "id": "SH009",
+              "startFrame": 894,
+              "endFrame": 1014,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "ก้มลงมอง กล่องหายไปแล้ว",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 894,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 894,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH008"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B05",
+          "source": "หยดน้ำฟาดหลังคารถเข็น",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH010",
+              "startFrame": 1014,
+              "endFrame": 1134,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "หยดน้ำฟาดหลังคารถเข็น",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1014,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1022,
+                      "type": "sound",
+                      "sound": {
+                        "id": "AMB_RAIN_BED",
+                        "need": "AMB_RAIN_BED",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH009"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B06",
+          "source": "มุมกล่องโผล่ข้างล้อหลัง | เขาวิ่งอ้อมรถ | เขาไล่ตามกล่องที่ลอยในน้ำ",
+          "pace": "rush",
+          "shots": [
+            {
+              "id": "SH011",
+              "startFrame": 1134,
+              "endFrame": 1218,
+              "intent": "danger",
+              "reason": "เปิดขอบภาพให้ภัยเข้ามา",
+              "audit": "I02 เทียบภัยกับหลักเดิม ปิดเสียงแล้วรู้ไหมว่าใกล้ขึ้น",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-JS-02",
+                "need": "DIR-JS-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-01",
+                "need": "CAM-PV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "กลัว",
+                  "acting": "มุมกล่องโผล่ข้างล้อหลัง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1134,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1134,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH010"
+              }
+            },
+            {
+              "id": "SH012",
+              "startFrame": 1218,
+              "endFrame": 1377,
+              "intent": "chase",
+              "reason": "รักษาหลักยึดในภาพและทิศวิ่ง",
+              "audit": "I10 หยุดก่อนหลบ ชี้สิ่งที่ขวางและทางออกได้ไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-CH-01",
+                "need": "DIR-CH-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-MV-03",
+                "need": "CAM-MV-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เร่งรีบ",
+                  "acting": "เขาวิ่งอ้อมรถ",
+                  "motion": {
+                    "id": "f3.run",
+                    "need": "f3.run",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1218,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1226,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FT_STREET_RUN_ASPHALT",
+                        "need": "FT_STREET_RUN_ASPHALT",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH011"
+              }
+            },
+            {
+              "id": "SH013",
+              "startFrame": 1377,
+              "endFrame": 1536,
+              "intent": "chase",
+              "reason": "รักษาหลักยึดในภาพและทิศวิ่ง",
+              "audit": "I10 หยุดก่อนหลบ ชี้สิ่งที่ขวางและทางออกได้ไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-CH-01",
+                "need": "DIR-CH-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เร่งรีบ",
+                  "acting": "เขาไล่ตามกล่องที่ลอยในน้ำ",
+                  "motion": {
+                    "id": "f3.run",
+                    "need": "f3.run",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1377,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1385,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FT_STREET_RUN_ASPHALT",
+                        "need": "FT_STREET_RUN_ASPHALT",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH012"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B07",
+          "source": "เขาผงะ น้ำพากล่องหมุน | เขาเดินดักหน้าที่ตะแกรง",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH014",
+              "startFrame": 1536,
+              "endFrame": 1644,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขาผงะ น้ำพากล่องหมุน",
+                  "motion": {
+                    "id": "flinch",
+                    "need": "flinch",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1536,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1544,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH013"
+              }
+            },
+            {
+              "id": "SH015",
+              "startFrame": 1644,
+              "endFrame": 1764,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-01",
+                "need": "CAM-FR-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเดินดักหน้าที่ตะแกรง",
+                  "motion": {
+                    "id": "f3.walk",
+                    "need": "f3.walk",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1644,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1652,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH014"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B08",
+          "source": "เขาเอื้อมกดฝากล่องก่อนมันไหลลงท่อ",
+          "pace": "normal",
+          "shots": [
+            {
+              "id": "SH016",
+              "startFrame": 1764,
+              "endFrame": 1884,
+              "intent": "setup",
+              "reason": "เห็นทางไปต่อ เหลือบางส่วนหลังฉากหน้า",
+              "audit": "I01 เห็นจุดสนใจเดียวก่อนตัวประกอบเริ่มขยับไหม",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-MD-01",
+                "need": "DIR-MD-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-PV-02",
+                "need": "CAM-PV-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระวัง",
+                  "acting": "เขาเอื้อมกดฝากล่องก่อนมันไหลลงท่อ",
+                  "motion": {
+                    "id": null,
+                    "need": "เอื้อมคว้ากล่องลอยน้ำ",
+                    "status": "MISSING",
+                    "rights": "UNVERIFIED"
+                  },
+                  "events": [
+                    {
+                      "frame": 1764,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1772,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "need": "FL_CLOTH_MOVEMENT_RUSTLE",
+                        "status": "READY",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH015"
+              }
+            }
+          ]
+        },
+        {
+          "id": "SC01B09",
+          "source": "เงียบ เขาฟังเสียงในกล่อง | เผยฉลากขนย้ายกล่องเปล่า | เขายิ้มแห้ง มองค่ามัดจำบนใบงาน",
+          "pace": "rest",
+          "shots": [
+            {
+              "id": "SH017",
+              "startFrame": 1884,
+              "endFrame": 1968,
+              "intent": "quiet",
+              "reason": "ล็อกภาพ ถอนเสียงให้เห็นสิ่งที่ยังขยับ",
+              "audit": "I03 ฟังอย่างเดียว เสียงที่เคยได้ยินหายไปตรงไหน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-ST-02",
+                "need": "DIR-ST-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ระแวง",
+                  "acting": "เงียบ เขาฟังเสียงในกล่อง",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1884,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1884,
+                      "type": "silence",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH016"
+              }
+            },
+            {
+              "id": "SH018",
+              "startFrame": 1968,
+              "endFrame": 2052,
+              "intent": "reveal",
+              "reason": "คืนพร็อพเดิมในความหมายใหม่ งดซับนำ",
+              "audit": "I06 หยุดก่อนเปิดคำตอบ เห็นข้อจำกัดหรือยัง ซับเฉลยก่อนหรือเปล่า",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RV-01",
+                "need": "DIR-RV-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-03",
+                "need": "CAM-FR-03",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "เข้าใจ",
+                  "acting": "เผยฉลากขนย้ายกล่องเปล่า",
+                  "motion": {
+                    "id": "f3.idleBreath",
+                    "need": "f3.idleBreath",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 1968,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 1968,
+                      "type": "roomTone",
+                      "sound": null
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "match",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH017"
+              }
+            },
+            {
+              "id": "SH019",
+              "startFrame": 2052,
+              "endFrame": 2160,
+              "intent": "reaction",
+              "reason": "ให้ตาเปลี่ยนก่อนมือ ตัดที่ผลการตัดสินใจ",
+              "audit": "I04 ตรึงกล้อง ตรวจว่าเห็นเหตุก่อนตาหรือมือเปลี่ยน",
+              "lockReason": "",
+              "pattern": {
+                "id": "DIR-RX-01",
+                "need": "DIR-RX-01",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "camera": {
+                "id": "CAM-FR-02",
+                "need": "CAM-FR-02",
+                "status": "READY",
+                "rights": "INTERNAL_REVIEW"
+              },
+              "recipe": null,
+              "actions": [
+                {
+                  "role": "คนส่งของ",
+                  "character": {
+                    "id": "actor:07/07B",
+                    "need": "actor:07/07B",
+                    "status": "READY",
+                    "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                  },
+                  "emotion": "ลังเล",
+                  "acting": "เขายิ้มแห้ง มองค่ามัดจำบนใบงาน",
+                  "motion": {
+                    "id": "glance",
+                    "need": "glance",
+                    "status": "READY",
+                    "rights": "INTERNAL_REVIEW"
+                  },
+                  "events": [
+                    {
+                      "frame": 2052,
+                      "type": "visual",
+                      "sound": null
+                    },
+                    {
+                      "frame": 2060,
+                      "type": "sound",
+                      "sound": {
+                        "id": "FL_BREATH_GASP_SHORT",
+                        "need": "FL_BREATH_GASP_SHORT",
+                        "status": "ADAPT",
+                        "rights": "Internal procedural DSP (commercial-safe)"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "props": [
+                {
+                  "id": "glb:factory_cardboard_box",
+                  "need": "glb:factory_cardboard_box",
+                  "status": "READY",
+                  "rights": "INTERNAL_ONLY_VERIFY_BEFORE_RELEASE"
+                },
+                {
+                  "id": "prop:T13.food_cart",
+                  "need": "prop:T13.food_cart",
+                  "status": "ADAPT",
+                  "rights": "INTERNAL_ONLY_RIGHTS_PENDING"
+                }
+              ],
+              "transition": "cut",
+              "continuity": {
+                "axis": "LR",
+                "anchor": "รถเข็นท้ายซอยขวา",
+                "fromShot": "SH018"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "ADAPT environment layout:F3_SOI",
+    "ADAPT prop prop:T13.food_cart",
+    "ADAPT sound FL_BREATH_GASP_SHORT",
+    "ADAPT sound FT_HEEL_PLANT_BRAKE",
+    "ADAPT terrain S01_FLAT",
+    "MISSING motion เอื้อมคว้ากล่องลอยน้ำ",
+    "MISSING sound เสียงสัมผัสแรก ขอบกล่องไถลพ้นปลายนิ้ว"
+  ]
+}
