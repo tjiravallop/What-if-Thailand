@@ -73,3 +73,5 @@
 gdrive readonly ls 1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD --max 50
 gdrive readonly download <FILE_ID> --out /tmp/<filename>
 ```
+
+- [OneScene REF_004](docs/onescene/ref004/README.md) • EP001–006 editorial overlays 24fps • HOLD • ใช้กับบทเสนอ V5/V4/V3/V3/V3/V3 เท่านั้น

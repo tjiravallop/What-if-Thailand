@@ -55,3 +55,5 @@
 - **Rig P9 & Casting:** `eatDrink` รอบใหม่ + Master Rig 96 ท่า × 8 มุม รอรีวิว · Gemini TTS Casting 01–02 (ผ่านชายสูงวัย 3, หญิงสูงวัย 3, เด็กชาย 2) เหลือเลือกคิว 09–12 และเด็กหญิงยังว่าง
 - **F3 Asset Factory & Render Node:** คัด FAR 15 ภาพรอ PNG ต้นฉบับ+SHA-256 · Render Node (`wit/p8/node-safety`, ดู [docs/RENDER_NODE.md](docs/RENDER_NODE.md)) เหลือ benchmark `P8_NODE_BENCH_10S_R01`
 - **ก่อนเผยแพร่ (G7):** ตรวจบนมือถือจริงทั้งเปิด/ปิดเสียงและหลักฐานสิทธิ์เชิงพาณิชย์ตาม [PRODUCTION_COMPLIANCE.md](PRODUCTION_COMPLIANCE.md) — เจ้าของอนุมัติการเผยแพร่เท่านั้น
+
+- OneScene EP001–006 • รอรีวิว [REF_004](docs/onescene/ref004/README.md) คิวกำกับเสริม 29 จุดบนบทเสนอ 4d85d78 ตรวจเวลาแล้ว ยังไม่ทดสอบภาพเสียงจริง
