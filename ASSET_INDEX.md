@@ -77,3 +77,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 - [OneScene REF_004](docs/onescene/ref004/README.md) • EP001–006 editorial overlays 24fps • HOLD • ใช้กับบทเสนอ V5/V4/V3/V3/V3/V3 เท่านั้น
 
 - EP001 V5 • [Shot list](episodes/EP001/onescene_v1/production/EP001_V5.xlsx) และ JSON คู่กัน • HOLD รอตรวจรายช็อต
+
+- EP001 V5.1 • [เทียบคำเล่า](episodes/EP001/onescene_v1/production/EP001_V5_1.xlsx) กับ JSON ชื่อเดียวกัน • รอรีวิว ใช้ takes เป็นหน่วยอ่าน แก้ TSV แล้วรัน revise_voice.py
