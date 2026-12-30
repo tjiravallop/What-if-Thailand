@@ -73,3 +73,5 @@
 gdrive readonly ls 1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD --max 50
 gdrive readonly download <FILE_ID> --out /tmp/<filename>
 ```
+
+- [EP002 OneScene ตาราง V4 / V4.1](episodes/EP002/onescene_v1/production/EP002_V4_1.xlsx) • [คำอ่านและ JSON](episodes/EP002/onescene_v1/production/README.md) • รอ 00 ตรวจ ไม่มีเสียงใหม่
