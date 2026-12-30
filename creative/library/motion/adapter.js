@@ -140,6 +140,7 @@
    ranges.push({id:clip.id,first:start+first,action:start+first+blend,end:start+frames.length})
   }
   const end=start+frames.length
+  const body=track.body?root.WitBody.bind(track.body.cues,track.body.catalog,frames.length):null
   // Bind scale once, never fit a crouched or airborne frame to the full height.
   const idle=F3Scenes.project(F3Scenes.sample('f3.idleBreath',0,pair),90).list[0].p
   const unit=height/(Math.abs(idle.face[1])+34*idle.limbWidth)
@@ -194,6 +195,7 @@
      leg.knee[1]+=delta[1]*.3
     }
    })
+   if(body&&path[i])body(cur.p,i)
    validate(cur.p,frames[i].id)
    return cur
   }
@@ -266,6 +268,11 @@
     at:[at[0]+distance*Math.sin(yaw*rad),at[1],at[2]+distance*Math.cos(yaw*rad)]}))
   function draw(g,f,view){
    const i=f-start,{p,face,phone}=pose(i,view)
+   if(track.body?.blind){
+    // Only base portrait atlas angles. The profile sheet has no neutral cell.
+    if(Math.abs(Math.cos(p.head))<.383)p.head=Math.sign(Math.sin(p.head))*Math.PI/4
+    return paint(g,p,undefined,path[i].hip*Math.sin(view*rad))
+   }
    if(acting&&phone==='ground'){
     const pick=frames.findIndex(frame=>frame.index===0&&frame.u>=.5)
     if(pick>=0){

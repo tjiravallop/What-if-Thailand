@@ -51,7 +51,7 @@ function measure(t){
  const mm=x=>Math.round(10000*x)/10
  return {frames:t.path.length,locked,slip:mm(slip),other:mm(other),peak:mm(peak),peakAt,seam:mm(seam),cross}
 }
-module.exports={compile,recipes,pairs}
+module.exports={compile,recipes,pairs,measure}
 if(require.main===module)F3Wardrobe.ready.then(()=>{
  const result=[],events=[]
  for(const [n,pair] of pairs.entries()){

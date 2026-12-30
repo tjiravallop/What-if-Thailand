@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "emotion",
+    "intensity",
+    "actingStyle",
+    "bodyAction",
+    "gazeTarget",
+    "onsetFrames",
+    "holdFrames",
+    "releaseFrames"
+  ],
+  "properties": {
+    "emotion": {
+      "enum": [
+        "Neutral",
+        "Happy",
+        "Angry",
+        "Sad",
+        "Fear",
+        "Surprise",
+        "Suspicious",
+        "Confused",
+        "Embarrassed",
+        "Shock",
+        "Exhausted",
+        "Determined"
+      ]
+    },
+    "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "actingStyle": {
+      "enum": [
+        "Subtle",
+        "Cinematic",
+        "Cartoon",
+        "Comedy"
+      ]
+    },
+    "bodyAction": {
+      "enum": [
+        "rest",
+        "bounce",
+        "clench",
+        "slump",
+        "guard",
+        "startle",
+        "scan",
+        "shrug",
+        "fidget",
+        "freeze",
+        "pant",
+        "brace"
+      ]
+    },
+    "gazeTarget": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -120,
+      "maximum": 120
+    },
+    "onsetFrames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "holdFrames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "releaseFrames": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "emotion": {
+          "const": "Neutral"
+        },
+        "bodyAction": {
+          "const": "rest"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Happy"
+        },
+        "bodyAction": {
+          "const": "bounce"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Angry"
+        },
+        "bodyAction": {
+          "const": "clench"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Sad"
+        },
+        "bodyAction": {
+          "const": "slump"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Fear"
+        },
+        "bodyAction": {
+          "const": "guard"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Surprise"
+        },
+        "bodyAction": {
+          "const": "startle"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Suspicious"
+        },
+        "bodyAction": {
+          "const": "scan"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Confused"
+        },
+        "bodyAction": {
+          "const": "shrug"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Embarrassed"
+        },
+        "bodyAction": {
+          "const": "fidget"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Shock"
+        },
+        "bodyAction": {
+          "const": "freeze"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Exhausted"
+        },
+        "bodyAction": {
+          "const": "pant"
+        }
+      }
+    },
+    {
+      "properties": {
+        "emotion": {
+          "const": "Determined"
+        },
+        "bodyAction": {
+          "const": "brace"
+        }
+      }
+    }
+  ]
+}
