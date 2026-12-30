@@ -1,0 +1,36 @@
+{
+  "assetId": "sign_exit_street_landing",
+  "priority": "P0",
+  "category": "Thai_Signs_BTS",
+  "v51Reason": "V5.1 S20 explicitly frames BOTH 'ไปทางเคหะ' and 'ทางลงถนน' simultaneously before G03 shoulder turn.",
+  "shotsUsed": [
+    "S20"
+  ],
+  "files": {
+    "hangingSprite": "episodes/EP001/art_production/signs/sign_exit_street_landing.png",
+    "faceDecal": "episodes/EP001/art_production/signs/sign_exit_street_landing_decal.png"
+  },
+  "dimensionsMeters": {
+    "width": 1.1,
+    "height": 0.32,
+    "depth": 0.08
+  },
+  "kitCompatible": "kit:wayfinding",
+  "asokContinuityGuard": {
+    "exitNumbersOmitted": true,
+    "reason": "No unverified Exit 1-6 numbers; uses amber direction arrow '← ทางลงถนน / STREET EXIT' matching s19_21_stage.js."
+  },
+  "mountHint": {
+    "landingExitSignWorldPosM": [
+      4.08,
+      0.55,
+      11.42
+    ],
+    "rotationYRad": 1.5708
+  },
+  "rights": {
+    "status": "ORIGINAL_PENDING_REVIEW",
+    "internalOnly": true,
+    "verifiedForExternalRelease": false
+  }
+}

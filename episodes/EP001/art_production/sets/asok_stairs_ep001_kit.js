@@ -292,7 +292,7 @@
     addCylBetween(signMountsGrp, [4.12, 1.05, 10.12], [4.12, 2.55, 10.12], 0.022, '#2d3d4a');
     addCylBetween(signMountsGrp, [5.04, 1.05, 10.12], [5.04, 2.55, 10.12], 0.022, '#2d3d4a');
 
-    // Overhead E4 Asok sign above stairhead (for S02 crane view)
+    // Overhead E4 Asok sign above stairhead
     const asokHousing = addBox(signMountsGrp, 1.72, 0.56, 0.09, 5.15, 2.75, 7.12, '#152739');
     const asokFace = new T.Mesh(new T.PlaneGeometry(1.66, 0.50), makeMat({ color: '#1b3852', fog: false }));
     asokFace.position.set(5.15, 2.75, 7.168);
@@ -300,7 +300,16 @@
     addCylBetween(signMountsGrp, [4.58, 3.03, 7.12], [4.58, 3.60, 7.12], 0.024, '#2d3d4a');
     addCylBetween(signMountsGrp, [5.72, 3.03, 7.12], [5.72, 3.60, 7.12], 0.024, '#2d3d4a');
 
-    function mountSigns({ khehaTex, asokTex } = {}) {
+    // V5.1 S20 Street Exit sign at landing lower-stair mouth [4.08, 0.55, 11.42] (NO unverified Exit #)
+    const streetExitHousing = addBox(signMountsGrp, 0.09, 0.36, 1.16, 4.08, 0.55, 11.42, '#152739');
+    const streetExitFace = new T.Mesh(new T.PlaneGeometry(1.10, 0.32), makeMat({ color: '#193245', fog: false }));
+    streetExitFace.position.set(4.128, 0.55, 11.42);
+    streetExitFace.rotation.y = Math.PI / 2;
+    signMountsGrp.add(streetExitFace);
+    addCylBetween(signMountsGrp, [4.08, 0.73, 11.02], [4.08, 2.65, 11.02], 0.020, '#2d3d4a');
+    addCylBetween(signMountsGrp, [4.08, 0.73, 11.82], [4.08, 2.65, 11.82], 0.020, '#2d3d4a');
+
+    function mountSigns({ khehaTex, asokTex, exitStreetTex } = {}) {
       if (khehaTex) {
         khehaFace.material = makeMat({ map: khehaTex, fog: false });
         khehaFace.material.needsUpdate = true;
@@ -308,6 +317,10 @@
       if (asokTex) {
         asokFace.material = makeMat({ map: asokTex, fog: false });
         asokFace.material.needsUpdate = true;
+      }
+      if (exitStreetTex) {
+        streetExitFace.material = makeMat({ map: exitStreetTex, fog: false });
+        streetExitFace.material.needsUpdate = true;
       }
     }
 
@@ -325,6 +338,7 @@
       stairTopEntry: [5.15, 0.0, 7.54],
       landingTurnPoint: [5.165, -1.60, 11.05],
       khehaSignMount: [4.58, 0.85, 10.12],
+      streetExitSignMount: [4.08, 0.55, 11.42],
       asokSignMount: [5.15, 2.75, 7.12],
       lowerStreetExit: [1.25, -3.20, 11.425],
     };
@@ -336,6 +350,7 @@
       staticSideCutaway,
       skywalkGrp,
       khehaHousing,
+      streetExitHousing,
       asokHousing,
       anchors,
       railY,

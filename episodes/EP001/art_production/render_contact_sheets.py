@@ -68,6 +68,7 @@ def render_webgl_panels():
         "cardGlb": b64_file(REPO_ROOT / "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb"),
         "asokSign": b64_file(REPO_ROOT / "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png"),
         "khehaDecal": b64_file(BASE_DIR / "signs/sign_return_to_kheha_landing_decal.png"),
+        "exitStreetDecal": b64_file(BASE_DIR / "signs/sign_exit_street_landing_decal.png"),
         "e5Decal": b64_file(BASE_DIR / "signs/sign_e5_phromphong_decal.png"),
         "routeOverhead": b64_file(BASE_DIR / "signs/sign_route_strip_e4_e5_overhead.png"),
         "materialLibrary": mat_lib,
@@ -116,10 +117,10 @@ def render_webgl_panels():
 
           const asokTex = await b64ToTex(cfg.asokSign);
           const khehaTex = await b64ToTex(cfg.khehaDecal);
+          const exitStreetTex = await b64ToTex(cfg.exitStreetDecal);
           const e5Tex = await b64ToTex(cfg.e5Decal);
           const routeTex = await b64ToTex(cfg.routeOverhead);
 
-          // Shared WebGL2 renderer
           const canvas = document.createElement('canvas');
           const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
           if (!gl) throw new Error('WebGL2 unavailable');
@@ -146,7 +147,6 @@ def render_webgl_panels():
           const radioCheck = parseGlbModel(cfg.radioGlb);
           const cardCheck = parseGlbModel(cfg.cardGlb);
 
-          // Helper: P9 standee sprite in 3D
           function makeStandee(pair, angleDeg, heightM, opts = {}) {
             const W = 512, X = 256, Y = 455, density = 1.325;
             const c = document.createElement('canvas');
@@ -169,11 +169,11 @@ def render_webgl_panels():
             tex.colorSpace = T.SRGBColorSpace;
             tex.minFilter = T.LinearFilter;
             tex.generateMipmaps = false;
-            const mesh = new T.Mesh(
-              new T.PlaneGeometry(scaleM, scaleM),
-              new T.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35 })
-            );
-            // Offset so foot anchor Y=455 sits at local y=0
+            const mat = new T.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35 });
+            if (opts.greySilhouette) {
+              mat.color.set('#566373');
+            }
+            const mesh = new T.Mesh(new T.PlaneGeometry(scaleM, scaleM), mat);
             const footFracFromBottom = (W - Y) / W;
             mesh.userData.footOffsetY = scaleM * (0.5 - footFracFromBottom);
             return mesh;
@@ -210,15 +210,10 @@ def render_webgl_panels():
             panels: {},
           };
 
-          // -------------------------------------------------------------------
-          // SHEET 1: Guard Pink-Tape Radio Turntable (Front, 3/4, Back)
-          // -------------------------------------------------------------------
           const radioScene = new T.Scene();
           radioScene.background = new T.Color('#161e2b');
           addStudioLights(radioScene);
-          const radioModel = parseGlbModel(cfg.radioGlb).scene;
-          radioScene.add(radioModel);
-          // Subtle studio pedestal grid
+          radioScene.add(parseGlbModel(cfg.radioGlb).scene);
           const ped = new T.Mesh(new T.CylinderGeometry(0.11, 0.12, 0.008, 32), new T.MeshBasicMaterial({ color: '#243144' }));
           ped.position.y = -0.004;
           radioScene.add(ped);
@@ -227,34 +222,29 @@ def render_webgl_panels():
           out.panels.radio_3q = snap(radioScene, 440, 440, [0.22, 0.17, 0.30], [0.0, 0.115, 0.0], 40);
           out.panels.radio_back = snap(radioScene, 440, 440, [0.0, 0.125, -0.37], [0.0, 0.115, 0.0], 40);
 
-          // -------------------------------------------------------------------
-          // SHEET 1 + SHEET 2: Asok Stairs 3D Kit Overview, S01 Hero Rail, S20 Landing
-          // -------------------------------------------------------------------
           const stairsScene = new T.Scene();
           stairsScene.background = new T.Color('#202b3d');
           stairsScene.fog = new T.Fog('#202b3d', 15, 42);
           const stairsKit = EP001AsokStairsKit.buildAsokStairs3D(T, { heroS01Rail: true, skywalkS02: true, gridlockStreet: true });
-          stairsKit.mountSigns({ khehaTex, asokTex });
+          stairsKit.mountSigns({ khehaTex, asokTex, exitStreetTex });
           stairsScene.add(stairsKit.group);
 
-          // Overview for Sheet 1 (S02 elevated angle showing stairs, skywalk, E4 Asok + To Kheha signs unclipped)
           out.panels.stairs_overview = snap(stairsScene, 760, 440, [8.9, 3.05, 14.3], [5.10, 0.52, 8.55], 48);
-
-          // Sheet 2 Panel 1: S01 CU Wet Hero Stainless Handrail (x=6.00)
           out.panels.s01_hero_rail = snap(stairsScene, 560, 520, [5.46, stairsKit.railY(8.38) + 0.04, 8.05], [6.00, stairsKit.railY(8.85) - 0.04, 8.88], 38);
 
-          // Sheet 2 Panel 3: S20 Landing Turn + G03 W05/T05 + To Kheha Sign (full sign unclipped)
+          // Panel 3: V5.1 S20 Dual-Sign Landing (BOTH To Kheha + Street Exit visible) + Full-color G03 W05/T05 + Grey-Silhouette BG Crowd proof
           stairsKit.s20CutawayRail.visible = false;
+          const s20Eye = [7.75, -0.10, 12.45];
           const g03S20 = makeStandee('W05/T05', 135, 1.68);
-          const s20Eye = [7.45, -0.15, 12.15];
-          placeStandee(stairsScene, g03S20, 5.20, -1.60, 10.95, s20Eye);
-          out.panels.s20_landing = snap(stairsScene, 560, 520, s20Eye, [4.80, -0.05, 10.25], 48);
-          stairsScene.remove(g03S20);
+          const bgSil1 = makeStandee('01/01A', 15, 1.74, { greySilhouette: true });
+          const bgSil2 = makeStandee('13/13A', -20, 1.65, { greySilhouette: true });
+          placeStandee(stairsScene, g03S20, 5.25, -1.60, 11.15, s20Eye);
+          placeStandee(stairsScene, bgSil1, 4.75, stairsKit.surfaceYAt(4.75, 8.40), 8.40, s20Eye);
+          placeStandee(stairsScene, bgSil2, 5.45, stairsKit.surfaceYAt(5.45, 7.90), 7.90, s20Eye);
+          out.panels.s20_landing = snap(stairsScene, 560, 520, s20Eye, [4.62, -0.05, 10.62], 50);
+          stairsScene.remove(g03S20); stairsScene.remove(bgSil1); stairsScene.remove(bgSil2);
           stairsKit.s20CutawayRail.visible = true;
 
-          // -------------------------------------------------------------------
-          // SHEET 2: BTS Stage Samples (S03/S11, S21, S29/S30, S38/S46 Continuity)
-          // -------------------------------------------------------------------
           function makeBtsScene(openDoors = 1.0) {
             const sc = new T.Scene();
             sc.background = new T.Color('#233044');
@@ -275,7 +265,6 @@ def render_webgl_panels():
             return sc;
           }
 
-          // Panel 2: S03 / S11 Pink-Tape Radio Dropped at Open Door Sill + 05/Z05
           const s11Scene = makeBtsScene(1.0);
           const rDrop = parseGlbModel(cfg.radioGlb).scene;
           rDrop.position.set(1.88, 0.042, 0.08);
@@ -287,10 +276,9 @@ def render_webgl_panels():
           placeStandee(s11Scene, guardZ, 1.38, 0.0, -0.22, s11Eye);
           out.panels.s11_radio_drop = snap(s11Scene, 560, 520, s11Eye, [1.74, 0.34, 0.0], 42);
 
-          // Panel 4: S21 Open Outbound Train Door + E4->E5 Route Strip + E4 Asok Sign + G03 W05/T05
           const s21Scene = makeBtsScene(1.0);
           const asokMesh = new T.Mesh(new T.PlaneGeometry(1.90, 0.62), new T.MeshBasicMaterial({ map: asokTex, transparent: true, fog: false }));
-          asokMesh.position.set(4.58, 2.38, 0.0);
+          asokMesh.position.set(4.56, 2.67, 0.0);
           asokMesh.rotation.y = -Math.PI / 2;
           s21Scene.add(asokMesh);
           const routeMesh = new T.Mesh(new T.PlaneGeometry(1.48, 0.185), new T.MeshBasicMaterial({ map: routeTex, fog: false }));
@@ -302,7 +290,6 @@ def render_webgl_panels():
           placeStandee(s21Scene, g03Back, 1.18, 0.0, 0.28, s21Eye);
           out.panels.s21_route_door = snap(s21Scene, 560, 520, s21Eye, [1.95, 1.48, 0.04], 52);
 
-          // Panel 5: S29 / S30 Guard 05/05A Holding Pink-Tape Radio inside Train
           const s30Scene = makeBtsScene(0.0);
           const s30Eye = [0.22, 1.42, 0.96];
           const guardOk = makeStandee('05/05A', -25, 1.80);
@@ -314,7 +301,6 @@ def render_webgl_panels():
           s30Scene.add(rHold);
           out.panels.s30_guard_ptt = snap(s30Scene, 560, 520, s30Eye, [-0.10, 1.34, 0.02], 38);
 
-          // Panel 6: S38/S46 Continuity Proof — E5 Phrom Phong Sign (clear top) + W05/T05 + Yellow Card vs Pink Radio
           const s46Scene = new T.Scene();
           s46Scene.background = new T.Color('#192332');
           addStudioLights(s46Scene);
@@ -328,22 +314,21 @@ def render_webgl_panels():
           ground.rotation.x = -Math.PI / 2;
           s46Scene.add(ground);
 
-          const s46Eye = [0.16, 1.48, 1.62];
+          const s46Eye = [0.16, 1.48, 1.66];
           const g03Hero = makeStandee('W05/T05', 15, 1.68);
-          placeStandee(s46Scene, g03Hero, -0.34, 0.0, 0.0, s46Eye);
+          placeStandee(s46Scene, g03Hero, -0.36, 0.0, 0.0, s46Eye);
           const cardOnBody = parseGlbModel(cfg.cardGlb).scene;
-          cardOnBody.position.set(-0.30, 1.18, 0.16);
+          cardOnBody.position.set(-0.32, 1.18, 0.16);
           cardOnBody.scale.setScalar(1.0);
           s46Scene.add(cardOnBody);
-          // Hero macro comparison pair cleanly BELOW E5 sign (yellow card left vs pink radio right)
           const cardMacro = parseGlbModel(cfg.cardGlb).scene;
-          cardMacro.position.set(0.16, 0.92, 0.44);
-          cardMacro.scale.setScalar(1.65);
+          cardMacro.position.set(0.14, 1.00, 0.44);
+          cardMacro.scale.setScalar(1.55);
           s46Scene.add(cardMacro);
           const radioMacro = parseGlbModel(cfg.radioGlb).scene;
-          radioMacro.position.set(0.50, 0.86, 0.40);
+          radioMacro.position.set(0.48, 1.12, 0.44);
           radioMacro.rotation.set(0.05, -0.22, 0.0);
-          radioMacro.scale.setScalar(1.35);
+          radioMacro.scale.setScalar(1.30);
           s46Scene.add(radioMacro);
 
           out.panels.s46_continuity = snap(s46Scene, 560, 520, s46Eye, [0.06, 1.48, 0.0], 48);
@@ -376,18 +361,14 @@ def draw_panel_frame(sheet, im, x, y, w, h, title, badge="", badge_col=(46, 204,
 def assemble_sheets(res):
     p = {k: decode_data_url(v) for k, v in res["panels"].items()}
 
-    # -------------------------------------------------------------------------
-    # CONTACT SHEET 1: All 6 Closed P0/P1 Production Art Assets
-    # -------------------------------------------------------------------------
     W1, H1 = 1920, 1460
     s1 = Image.new("RGBA", (W1, H1), (11, 16, 24, 255))
     d1 = ImageDraw.Draw(s1)
     d1.rectangle([0, 0, W1, 78], fill=(16, 26, 40, 255))
     d1.rectangle([0, 74, W1, 78], fill=(143, 198, 63, 255))
-    d1.text((28, 14), "EP001 PRODUCTION ART — NEW P0/P1 ASSETS CONTACT SHEET (wit/ep001/art-production)", font=fnt(28, True), fill=(248, 250, 252, 255))
-    d1.text((28, 48), "02 Art -> OneScene Rough Cut  |  All internalOnly=true  |  G03=W05/T05  |  Radio Pink #E0488A vs Card Yellow #F2C92E", font=fnt(17, False), fill=(180, 196, 214, 255))
+    d1.text((28, 14), "EP001 V5.1 PRODUCTION ART — CLOSED P0/P1 ASSETS CONTACT SHEET (wit/ep001/art-production)", font=fnt(27, True), fill=(248, 250, 252, 255))
+    d1.text((28, 48), "Shotlist V5.1 (47b18b5)  |  All internalOnly=true  |  G03=W05/T05  |  G01=26/26A  |  S40 Neutral Open-Door 6/6", font=fnt(17, False), fill=(180, 196, 214, 255))
 
-    # Row 1: P0-1 Guard Pink-Tape Radio (WebGL2 GLB + Flip Check)
     flip_fail = ImageOps.mirror(p["radio_front"].copy())
     fd = ImageDraw.Draw(flip_fail)
     fd.rectangle([8, 8, 432, 52], fill=(180, 36, 42, 225))
@@ -398,23 +379,27 @@ def assemble_sheets(res):
     draw_panel_frame(s1, p["radio_back"], 960, 96, 452, 420, "P0-1 Radio Back (-Z Belt Clip)", "2-SIDED")
     draw_panel_frame(s1, flip_fail, 1428, 96, 468, 420, "P0-1 Flip-Check (Mirrored = INVALID)", "NO FLIP", (236, 94, 88, 255))
 
-    # Row 2: P0-3 To Kheha, P1-1 E5 Phrom Phong, P0-2 Route Strips (3 variants stacked)
+    # Row 2: Dual S20 Landing Signs (To Kheha + Street Exit stacked), E5 Phrom Phong, V5.1 Route Strips
     im_kheha = Image.open(BASE_DIR / "signs/sign_return_to_kheha_landing.png").convert("RGBA")
+    im_exit = Image.open(BASE_DIR / "signs/sign_exit_street_landing.png").convert("RGBA")
+    dual_s20 = Image.new("RGBA", (448, 380), (16, 22, 32, 255))
+    dual_s20.alpha_composite(fit_contain(im_kheha, 440, 184), (4, 2))
+    dual_s20.alpha_composite(fit_contain(im_exit, 440, 184), (4, 192))
+
     im_e5 = Image.open(BASE_DIR / "signs/sign_e5_phromphong.png").convert("RGBA")
     r_ov = Image.open(BASE_DIR / "signs/sign_route_strip_e4_e5_overhead.png").convert("RGBA")
     r_gr = Image.open(BASE_DIR / "signs/sign_route_strip_e4_e5_6stations_green.png").convert("RGBA")
-    r_rd = Image.open(BASE_DIR / "signs/sign_route_strip_e4_e5_6stations_red.png").convert("RGBA")
+    r_dr = Image.open(BASE_DIR / "signs/sign_route_strip_e4_e5_6stations_doors.png").convert("RGBA")
 
     stack_routes = Image.new("RGBA", (920, 390), (14, 20, 30, 255))
-    for idx, rim in enumerate([r_ov, r_gr, r_rd]):
+    for idx, rim in enumerate([r_ov, r_gr, r_dr]):
         rz = rim.resize((900, 112), Image.Resampling.LANCZOS)
         stack_routes.alpha_composite(rz, (10, 14 + idx * 124))
 
-    draw_panel_frame(s1, im_kheha, 24, 534, 460, 430, "P0-3 To Kheha (S20, No Exit #)", "P0 PASS")
+    draw_panel_frame(s1, dual_s20, 24, 534, 460, 430, "P0-3/5 S20 Dual Signs (No Exit #)", "V5.1 P0")
     draw_panel_frame(s1, im_e5, 500, 534, 460, 430, "P1-1 E5 Phrom Phong (S25/S38/S41)", "P1 PASS")
-    draw_panel_frame(s1, stack_routes, 976, 534, 920, 430, "P0-2 E4->E5 Route Strip (Overhead / Green S24 / Red 6/6 S35-40)", "P0 PASS")
+    draw_panel_frame(s1, stack_routes, 976, 534, 920, 430, "P0-2 E4->E5 Strip (Overhead / Green S24 / V5.1 Neutral 6-Door S40)", "V5.1 P0")
 
-    # Row 3: P1-2 Phone Feed UI (3 screens) + P0-4 Asok Stairs 3D Kit Overview
     ph1 = Image.open(BASE_DIR / "ui/phone_feed_1750_asok.png").convert("RGBA")
     ph2 = Image.open(BASE_DIR / "ui/phone_feed_1809_warning.png").convert("RGBA")
     ph3 = Image.open(BASE_DIR / "ui/phone_feed_1733_clip_map.png").convert("RGBA")
@@ -423,30 +408,27 @@ def assemble_sheets(res):
         rz = pim.resize((224, 398), Image.Resampling.LANCZOS)
         ph_trio.alpha_composite(rz, (48 + i * 300, 6))
 
-    draw_panel_frame(s1, ph_trio, 24, 982, 936, 456, "P1-2 Phone Feed UI (17:50 Asok / 18:09 18.4K / 17:33 6-Stop Map)", "P1 PASS")
-    draw_panel_frame(s1, p["stairs_overview"], 976, 982, 920, 456, "P0-4 Asok Stairs 3D Kit (S01/S02/S19/S20, Mounted Signs, No Col z=7.20)", "P0 PASS")
+    draw_panel_frame(s1, ph_trio, 24, 982, 936, 456, "P1-2 V5.1 Phone UI (17:50 สมมติ / 18:09 อย่าไปอโศกนะ / 17:33 Open-Door Map)", "V5.1 P1")
+    draw_panel_frame(s1, p["stairs_overview"], 976, 982, 920, 456, "P0-4 Asok Stairs 3D Kit (S01/S19/S20 Dual Signs, No Col z=7.20)", "P0 PASS")
 
     out1 = OUT_DIR / "01_ep001_new_assets_contact_sheet.png"
     s1.save(out1)
 
-    # -------------------------------------------------------------------------
-    # CONTACT SHEET 2: 6 EP001 V4 WebGL2 + P9 Scene Placement Samples
-    # -------------------------------------------------------------------------
     W2, H2 = 1800, 1220
     s2 = Image.new("RGBA", (W2, H2), (11, 16, 24, 255))
     d2 = ImageDraw.Draw(s2)
     d2.rectangle([0, 0, W2, 78], fill=(16, 26, 40, 255))
     d2.rectangle([0, 74, W2, 78], fill=(224, 72, 138, 255))
-    d2.text((28, 14), "EP001 ROUGH CUT — WEBGL2 + P9 SCENE PLACEMENT & CONTINUITY SAMPLES (6 KEY SHOTS)", font=fnt(27, True), fill=(248, 250, 252, 255))
-    d2.text((28, 48), "Verified Engine: Three.js WebGL2 + OneSceneGLB + buildBtsStage + asok_stairs_ep001_kit + P9 (W05/T05, 05/05A, 05/Z05)", font=fnt(17, False), fill=(180, 196, 214, 255))
+    d2.text((28, 14), "EP001 V5.1 PRODUCTION — WEBGL2 + P9 SCENE PLACEMENT & GREY-SILHOUETTE CROWD PROOF", font=fnt(26, True), fill=(248, 250, 252, 255))
+    d2.text((28, 48), "Verified Engine: Three.js WebGL2 + OneSceneGLB + buildBtsStage + asok_stairs_ep001_kit + P9 (No Engine Edit)", font=fnt(17, False), fill=(180, 196, 214, 255))
 
     grid = [
-        ("s01_hero_rail", "1) S01 CU Wet Hero Rail x=6.00 (Stairs Kit)", "S01/S02"),
-        ("s11_radio_drop", "2) S03/S11 Pink Radio Drop + 05/Z05 Open Door", "S03/S11"),
-        ("s20_landing", "3) S20 Landing + G03 W05/T05 + To Kheha Sign", "S20"),
-        ("s21_route_door", "4) S05/S21 Open Door + E4->E5 + E4 + W05/T05", "S05/S21"),
+        ("s01_hero_rail", "1) S01 Wet Hero Rail x=6.00 (Stairs Kit)", "S01"),
+        ("s11_radio_drop", "2) S03/S11 Pink Radio Drop + 05/Z05 Door", "S03/S11"),
+        ("s20_landing", "3) S20 Dual Signs + W05 + Grey-BG Crowd", "V5.1 S20"),
+        ("s21_route_door", "4) S05/S21 Open Door + E4->E5 + E4 + W05", "S05/S21"),
         ("s30_guard_ptt", "5) S29/S30 Guard 05/05A + Pink Radio PTT", "S29/S30"),
-        ("s46_continuity", "6) S38/S46 E5 + W05 Yellow Card vs Pink Radio", "LOCK OK"),
+        ("s46_continuity", "6) S38/S46 E5 + W05 Yellow vs Pink Radio", "LOCK OK"),
     ]
     pw_box, ph_box = 568, 540
     for idx, (key, title, badge) in enumerate(grid):

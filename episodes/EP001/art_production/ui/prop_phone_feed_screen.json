@@ -2,6 +2,7 @@
   "assetId": "prop_phone_feed_screen",
   "priority": "P1",
   "category": "UI_Phone_Feed",
+  "scriptVersion": "EP001 V5.1 (47b18b5)",
   "targetPhoneGlb": ".agents/skills/wit-stage-onescene/assets/ep003/phone_light.glb",
   "targetPhoneBoundsMeters": {
     "min": [
@@ -28,26 +29,38 @@
       0.08,
       0.0102
     ],
-    "normalAxis": "+Z",
-    "note": "Place a MeshBasicMaterial plane at localCenter (+0.7mm proud of front glass z=0.0095) as child of phone_light.glb."
+    "normalAxis": "+Z"
   },
   "shotsUsed": [
+    "S01",
+    "S02",
     "S03",
     "S04",
+    "S09",
+    "S10",
+    "S12",
+    "S13",
+    "S14",
     "S22",
     "S23",
     "S27",
-    "S36"
+    "S36",
+    "S38",
+    "S47"
   ],
   "files": {
     "feed1750Opaque3DScreen": "episodes/EP001/art_production/ui/phone_feed_1750_asok.png",
     "feed1750TransparentOverlay": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
-    "feed1809Warning18_4K": "episodes/EP001/art_production/ui/phone_feed_1809_warning.png",
-    "feed1733Map6Stations": "episodes/EP001/art_production/ui/phone_feed_1733_clip_map.png"
+    "feed1809WarningV51": "episodes/EP001/art_production/ui/phone_feed_1809_warning.png",
+    "feed1733MapOpenDoorsV51": "episodes/EP001/art_production/ui/phone_feed_1733_clip_map.png"
   },
+  "v51Updates": [
+    "S01/S03 overlay includes 'ถ่าย 17:50 • อโศก', 'เหตุการณ์สมมติ', and '@bkk_commuter_live' positioned cleanly above door lintel.",
+    "S22/S23 warning card updated to exact V5.1 copy: 'อย่าไปอโศกนะ ลงพร้อมพงษ์เลย!' + 18.4K shares.",
+    "S36 phone map aligned with V5.1 neutral Sukhumvit open-door palette (no red infection alert coding)."
+  ],
   "brandSafety": {
-    "unbranded": true,
-    "note": "Zero third-party social platform logos or watermarks; mock share count 18.4K matches EP001_DIRECTION_V4.md S23."
+    "unbranded": true
   },
   "rights": {
     "status": "ORIGINAL_PENDING_REVIEW",

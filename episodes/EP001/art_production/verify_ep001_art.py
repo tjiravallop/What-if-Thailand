@@ -68,14 +68,21 @@ def main():
                 checked_paths.add(rel)
     print(f"[PASS] All {len(checked_paths)} unique referenced repo asset paths exist on disk")
 
-    # 3. Continuity locks
+    # 3. Continuity locks & V5.1 rules
     locks = manifest["continuityLocks"]
+    assert manifest["scriptSource"]["version"] == "V5.1"
     assert locks["G03"]["characterId"] == "W05" and locks["G03"]["outfitId"] == "T05"
     assert locks["G03"]["castCsvModified"] is False and locks["G03"]["yumMoved"] is False
+    assert locks["G01"]["characterId"] == "26" and locks["G01"]["outfitId"] == "26A"
     assert locks["prop_g03_card_yellow_tape"]["tapeHex"] == "#F2C92E"
     assert locks["prop_guard_radio_pink_tape"]["tapeHex"] == "#E0488A"
     assert locks["asokStairsCoordinateLock"]["unverifiedExitNumbersOmitted"] is True
-    print("[PASS] Continuity locks verified (G03=W05/T05, #F2C92E vs #E0488A, no unverified exit #)")
+    assert len(locks["asokStairsCoordinateLock"]["s20DualSigns"]) == 2
+    assert "6stations_doors.png" in locks["s40RouteColorRule"]["assetPath"]
+    assert not (BASE_DIR / "signs/sign_route_strip_e4_e5_6stations_red.png").exists(), "Superseded V4 red strip must be removed"
+    cs = manifest["crowdSilhouetteStrategy"]
+    assert cs["feasibleWithExistingSystem"] is True and cs["newCrowdLibraryRequired"] is False and cs["engineEditRequired"] is False
+    print("[PASS] V5.1 Continuity locks verified (G03=W05/T05, G01=26/26A, S20 dual signs, S40 neutral doors, grey-BG crowd ready)")
 
     # 4. GLB binary checks
     m_cnt, mat_cnt = check_glb(BASE_DIR / "props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb")
@@ -86,6 +93,7 @@ def main():
         BASE_DIR / "props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.json",
         BASE_DIR / "signs/sign_e5_phromphong.json",
         BASE_DIR / "signs/sign_return_to_kheha_landing.json",
+        BASE_DIR / "signs/sign_exit_street_landing.json",
         BASE_DIR / "signs/sign_route_strip_e4_e5.json",
         BASE_DIR / "ui/prop_phone_feed_screen.json",
         BASE_DIR / "sets/asok_stairs_ep001_spec.json",

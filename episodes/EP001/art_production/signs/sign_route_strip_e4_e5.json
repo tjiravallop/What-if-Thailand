@@ -2,6 +2,7 @@
   "assetId": "sign_route_strip_e4_e5",
   "priority": "P0",
   "category": "Thai_Signs_BTS",
+  "scriptVersion": "EP001 V5.1 (47b18b5)",
   "shotsUsed": [
     "S04",
     "S05",
@@ -13,8 +14,8 @@
   ],
   "files": {
     "overheadStandard": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_overhead.png",
-    "safeTrapGreen": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_green.png",
-    "sixStationsRed": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_red.png"
+    "safePlanGreen": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_green.png",
+    "sixStationsOpenDoorsV51": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_doors.png"
   },
   "stationOrderLeftToRight": [
     "E3 นานา",
@@ -26,9 +27,8 @@
     "E9 อ่อนนุช",
     "E10 บางจาก"
   ],
-  "directionalContinuity": {
-    "S05_S21_S24": "E5 พร้อมพงษ์ sits strictly 1 stop RIGHT of E4 อโศก.",
-    "S35_S40": "Inbound train moves RIGHT-TO-LEFT from E10 บางจาก (#1) -> E9 -> E8 -> E7 -> E6 -> E5 พร้อมพงษ์ (#6); E4 อโศก stays greyed outside the 6-station count."
+  "v51Compliance": {
+    "s40ColorRule": "Uses normal BTS Sukhumvit lime/navy palette with splitting open-door pictograms on all 6 stops (E10->E5) and E4 Asok greyed outside count; ZERO red 'confirmed infected' alert coloring per EP001_V5_1.json S40."
   },
   "dimensionsMeters": {
     "width": 1.42,
@@ -41,8 +41,7 @@
       1.31,
       2.38,
       0.0
-    ],
-    "note": "Exact aspect 2048x256 (8:1) matching kit:route header plane in s19_21_stage.js."
+    ]
   },
   "rights": {
     "status": "ORIGINAL_PENDING_REVIEW",

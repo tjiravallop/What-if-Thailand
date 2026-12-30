@@ -1,18 +1,28 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "episode": "EP001",
   "title": "หกโมงเย็นที่อโศก",
   "scriptSource": {
-    "file": "episodes/EP001/onescene_v1/EP001_DIRECTION_V4.md",
-    "branchRef": "origin/wit/onescene/ep001-003-revision @ 3f4aeec (V4 base 2c8d5cf)",
+    "version": "V5.1",
+    "file": "episodes/EP001/onescene_v1/production/EP001_V5_1.json",
+    "branchRef": "origin/wit/ep001/production-shotlist @ 47b18b5",
+    "sha256": "c2e839770d7cf588fca4651bbfb18ad6b544e7d3572a0d2e7fc2352db34bf5e5",
     "fps": 24,
     "totalShots": 49,
-    "totalBeats": 22,
     "totalFrames": 3240,
     "frameRangeInclusive": [
       0,
       3239
-    ]
+    ],
+    "anchors": {
+      "stopBeforeHorn": 204,
+      "paBangChak": 2064,
+      "pauseInclusive": [
+        3120,
+        3131
+      ],
+      "resumeKhun": 3132
+    }
   },
   "productionBranch": "wit/ep001/art-production",
   "baseSha": "bf933d1",
@@ -21,9 +31,21 @@
       "characterId": "W05",
       "outfitId": "T05",
       "rig": "R02",
-      "replaces": "W16/T16 (kept archived in library)",
+      "replaces": "W16/T16 (archived)",
       "castCsvModified": false,
       "yumMoved": false
+    },
+    "G01": {
+      "characterId": "26",
+      "outfitId": "26A",
+      "rig": "R01",
+      "v51Unification": "Unified orange-shirt uncle role across S01, S02, S12, S13, S14, S16 (grabbed left arm at S13 F684-695, clutches left arm exiting right in S16)."
+    },
+    "G02": {
+      "characterId": "W08",
+      "outfitId": "T08",
+      "rig": "R02",
+      "bandageRule": "Unbandaged in S14 -> right hand bandaged entering taxi in S16-17 -> EP002 S01."
     },
     "prop_g03_card_yellow_tape": {
       "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
@@ -31,7 +53,7 @@
       "foldAngleDeg": 28,
       "foldDirection": "down-left",
       "buttonAnchor": "real 3rd front button of W05/T05 shirt (F2940)",
-      "s47Rule": "Exact S14 render footage F736-742 (7f) + F742 freeze 41f = 48f total (V4); NO redraw, NO horizontal flip."
+      "s47Rule": "Exact S14 render F736-742 (7f) + F742 freeze 41f = 48f total; NO redraw, NO flip."
     },
     "prop_guard_radio_pink_tape": {
       "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
@@ -39,8 +61,12 @@
       "foldAngleDeg": 22,
       "foldPosition": "front lower-right corner (+X)",
       "pttSide": "-X",
-      "carrier": "05/05A (S29-32) and 05/Z05 (S03, S10-14)",
-      "separationRule": "Strictly separate from G03 yellow-tape card; never swap colors or owners."
+      "wristStrapClarification": "S11 strap is the radio wrist strap (wrist_strap_anchor), NOT G03 yellow-tape lanyard.",
+      "carrier": "05/05A (S29-32) and 05/Z05 (S01-03, S10-14)"
+    },
+    "s40RouteColorRule": {
+      "assetPath": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_doors.png",
+      "rule": "V5.1 S40: Normal BTS Sukhumvit palette + splitting open-door pictograms across 6 stops (E10->E5), E4 Asok greyed outside count; ZERO red infection-alert coloring."
     },
     "asokStairsCoordinateLock": {
       "source": "ASOK_BLOCKOUT_SPEC.json (6f07468) + s19_21_stage.js (bf54b40)",
@@ -49,8 +75,37 @@
         "y",
         7.2
       ],
+      "s20DualSigns": [
+        "episodes/EP001/art_production/signs/sign_return_to_kheha_landing_decal.png",
+        "episodes/EP001/art_production/signs/sign_exit_street_landing_decal.png"
+      ],
       "unverifiedExitNumbersOmitted": true
     }
+  },
+  "crowdSilhouetteStrategy": {
+    "feasibleWithExistingSystem": true,
+    "newCrowdLibraryRequired": false,
+    "engineEditRequired": false,
+    "existingMechanism": {
+      "file": ".agents/skills/wit-stage-onescene/engine/toon_3d_core.js",
+      "method": "bindActor() returns { mesh, mat } where mat is THREE.MeshBasicMaterial. Setting actor.mat.color.set('#566373') (or '#4A5666') with linear fog turns existing P9 standees (01/01A, 13/13A, 03/03A) into low-contrast cool-grey background silhouettes with zero Engine modification and zero new crowd library.",
+      "optionalStaticCutout": "bindActor() also natively supports { type: 'cutout', image, height } for distant static rows."
+    },
+    "heroForegroundRule": "Keep foreground interaction actors and all named cast (TON, G01, G02, G03, 05/05A, 05/Z05, VENDOR, WIN) in full color. Apply grey silhouette tint ONLY to mid/background dense crowd layers.",
+    "recommendedShots": [
+      "S01",
+      "S09",
+      "S15",
+      "S16",
+      "S18",
+      "S19",
+      "S26",
+      "S28",
+      "S32",
+      "S38",
+      "S41",
+      "S42"
+    ]
   },
   "closedGapsSummary": [
     {
@@ -59,6 +114,8 @@
       "priority": "P0",
       "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
       "shots": [
+        "S01",
+        "S02",
         "S03",
         "S10",
         "S11",
@@ -76,7 +133,7 @@
       "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_overhead.png",
       "variants": [
         "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_green.png",
-        "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_red.png"
+        "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_doors.png"
       ],
       "shots": [
         "S04",
@@ -105,10 +162,20 @@
       "path": "episodes/EP001/art_production/sets/asok_stairs_ep001_kit.js",
       "shots": [
         "S01",
-        "S02",
         "S19",
         "S20"
       ]
+    },
+    {
+      "id": "P0-5",
+      "assetId": "sign_exit_street_landing",
+      "priority": "P0",
+      "path": "episodes/EP001/art_production/signs/sign_exit_street_landing_decal.png",
+      "hangingSprite": "episodes/EP001/art_production/signs/sign_exit_street_landing.png",
+      "shots": [
+        "S20"
+      ],
+      "v51New": true
     },
     {
       "id": "P1-1",
@@ -118,7 +185,9 @@
       "decal": "episodes/EP001/art_production/signs/sign_e5_phromphong_decal.png",
       "shots": [
         "S25",
+        "S26",
         "S38",
+        "S39",
         "S41"
       ]
     },
@@ -133,10 +202,13 @@
         "episodes/EP001/art_production/ui/phone_feed_1733_clip_map.png"
       ],
       "shots": [
+        "S01",
+        "S02",
         "S03",
         "S04",
         "S09",
         "S10",
+        "S12",
         "S13",
         "S14",
         "S22",
@@ -159,8 +231,9 @@
       "READY_WITH_P2_PLACEHOLDER": 14,
       "MISSING_P0_P1": 0
     },
-    "uniqueVerifiedRepoPaths": 44,
-    "newAssetsCreatedThisBranch": 15,
+    "greySilhouetteCrowdShots": 12,
+    "uniqueVerifiedRepoPaths": 45,
+    "newAssetsCreatedThisBranch": 16,
     "reusedLibraryPaths": 29
   },
   "rightsPolicy": {
@@ -169,14 +242,12 @@
     "blockedCastIds": [
       "T09",
       "T10"
-    ],
-    "note": "Preserve internalOnly and existing rights flags until formal legal/commercial audit."
+    ]
   },
   "shots": [
     {
       "shotId": "S01",
-      "beatId": "b01_visual_shock_crane",
-      "title": "ราวสั่น",
+      "visual": "หนีสวนขึ้นมา",
       "fps": 24,
       "frameInclusive": [
         0,
@@ -188,19 +259,39 @@
       ],
       "durationFrames": 36,
       "priority": "P0",
-      "artStatus": "READY",
+      "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
+          "characterId": "26",
+          "outfitId": "26A",
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
+        },
+        {
+          "role": "รปภ. (ติดเชื้อ 17:50)",
+          "characterId": "05",
+          "outfitId": "Z05",
+          "rig": "R01"
+        },
+        {
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
+        },
+        {
+          "role": "ตัวประกอบชาย 2 (เงาเทาพื้นหลัง)",
+          "characterId": "03",
+          "outfitId": "03A",
+          "rig": "R01"
         }
       ],
       "environment": [
@@ -208,7 +299,7 @@
           "assetId": "asok_stairs_ep001_kit",
           "path": "episodes/EP001/art_production/sets/asok_stairs_ep001_kit.js",
           "source": "NEW_EP001",
-          "note": "Use heroRailGrp x=6.00 + setRailVibration()"
+          "note": "Platform-end stair top + hero wet rail x=6.00 + setRailVibration()"
         },
         {
           "assetId": "material_library_p3",
@@ -216,11 +307,33 @@
           "source": "EXISTING_LIBRARY"
         }
       ],
-      "props": [],
-      "signsAndUI": [],
-      "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: มือขวาเปียกกำราว x=6.00 ที่ [6.00,0.27,8.68] แล้วหลุดพร้อมแรงกระแทกจากคนสวนขึ้นหลังเฟรม",
-      "continuityLock": "ใช้ราวซ้าย x=6.00 เดียวกับ S02/S19",
+      "props": [
+        {
+          "assetId": "prop_guard_radio_pink_tape",
+          "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
+          "source": "NEW_EP001",
+          "attachmentSocket": "waist_belt_left",
+          "note": "On 05/Z05 entering frame F24-35"
+        }
+      ],
+      "signsAndUI": [
+        {
+          "assetId": "phone_feed_1750_asok_overlay",
+          "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
+          "source": "NEW_EP001",
+          "note": "V5.1 S01 POV mobile HUD: 'ถ่าย 17:50 • อโศก' + 'เหตุการณ์สมมติ'"
+        },
+        {
+          "assetId": "bts_sign_e4_asok",
+          "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png",
+          "source": "EXISTING_LIBRARY"
+        }
+      ],
+      "p2RoughCutPlaceholders": [
+        "P2: Rain streaks (OneScene physics_fx.js)"
+      ],
+      "handoffTo03Motion": "03: F0-23 มือเปียกหลุดจากราว x=6.00 กลางแรงชนคนวิ่งสวนขึ้น; F24-35 กล้องเหวี่ยงตามไหล่ส้ม G01 (26/26A) ก้มหน้าประตู เห็น 05/Z05 พุ่งเข้ากรอบ",
+      "continuityLock": "V5.1: เปิดด้วย POV มือถือ อโศก 17:50 • เหตุการณ์สมมติ; G01=26/26A; ตัวประกอบหลังใช้เงาเทา #566373 ได้",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -228,8 +341,7 @@
     },
     {
       "shotId": "S02",
-      "beatId": "b01_visual_shock_crane",
-      "title": "ฝูงชนสวนกัน",
+      "visual": "มือใครคว้าใคร",
       "fps": 24,
       "frameInclusive": [
         36,
@@ -241,48 +353,64 @@
       ],
       "durationFrames": 36,
       "priority": "P0",
-      "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
-          "characterId": "01",
-          "outfitId": "01A",
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
+          "characterId": "26",
+          "outfitId": "26A",
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
+        },
+        {
+          "role": "รปภ. (ติดเชื้อ 17:50)",
+          "characterId": "05",
+          "outfitId": "Z05",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
-          "characterId": "13",
-          "outfitId": "13A",
-          "rig": "R02"
+          "role": "Protagonist (ตัวเอก)",
+          "characterId": "02",
+          "outfitId": "02A",
+          "rig": "R01"
         }
       ],
       "environment": [
         {
-          "assetId": "asok_stairs_ep001_kit",
-          "path": "episodes/EP001/art_production/sets/asok_stairs_ep001_kit.js",
+          "assetId": "bts_stage_p3",
+          "path": ".agents/skills/wit-production/scripts/bts_stage.js",
+          "source": "EXISTING_LIBRARY",
+          "note": "Direct S13 F684-695 12f crop for F36-47, then phone slip F48-71"
+        }
+      ],
+      "props": [
+        {
+          "assetId": "prop_guard_radio_pink_tape",
+          "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
-          "note": "Enable skywalkS02 + gridlockStreet"
+          "attachmentSocket": "hand_left_offer_g01",
+          "note": "Partially visible in S13 crop"
         },
         {
-          "assetId": "material_library_p3",
-          "path": "creative/environments/stage_25d_art/p3/MATERIAL_LIBRARY.json",
-          "source": "EXISTING_LIBRARY"
+          "assetId": "phone_light",
+          "path": ".agents/skills/wit-stage-onescene/assets/ep003/phone_light.glb",
+          "source": "EXISTING_LIBRARY",
+          "attachmentSocket": "hand_right_grip",
+          "note": "Phone bezel revealed F48-71 as protagonist rewinds clip"
         }
       ],
-      "props": [],
       "signsAndUI": [
         {
-          "assetId": "bts_sign_e4_asok",
-          "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Mounted on asokSignMount [5.15,2.75,7.12]"
+          "assetId": "phone_feed_1750_asok_overlay",
+          "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
+          "source": "NEW_EP001",
+          "note": "17:50 mobile frame stays visible as TON thumb rewinds"
         }
       ],
-      "p2RoughCutPlaceholders": [
-        "P2: Rain streak particle layer (handled by OneScene physics_fx.js)"
-      ],
-      "handoffTo03Motion": "03: ฝูงชนสวนกันบนบันไดอโศก (คนลงเบรก คนขึ้นชนไหล่) หยุดก่อนหัวบังกล้องลดระดับ",
-      "continuityLock": "อโศก 18:00 เชื่อมแกนราวเดียวกับ S01",
+      "p2RoughCutPlaceholders": [],
+      "handoffTo03Motion": "03: V5.1 — ใช้เรนเดอร์ S13 F684-695 ครอปแขนเสื้อส้ม G01 โดนมือ 05/Z05 คว้า (F36-47, ห้ามเห็นหน้า G03); F48-71 มือถือไถลเผยขอบจอ + นิ้ว TON เลื่อนย้อน",
+      "continuityLock": "V5.1 เปลี่ยนจาก crane_drop เป็นช็อตมือถือครอป S13 (F684-695) ห้ามเห็นใบหน้า G03",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -290,8 +418,7 @@
     },
     {
       "shotId": "S03",
-      "beatId": "b02_flash_shock_1750",
-      "title": "ภาพที่ค้างในฟีด",
+      "visual": "ภาพที่ค้างในฟีด",
       "fps": 24,
       "frameInclusive": [
         72,
@@ -304,6 +431,7 @@
       "durationFrames": 48,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "รปภ. (ติดเชื้อ 17:50)",
@@ -331,7 +459,7 @@
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
           "attachmentSocket": "waist_belt_left -> free_fall",
-          "note": "22-deg pink tape corner visible on impact"
+          "note": "22-deg pink tape corner visible on sill impact"
         }
       ],
       "signsAndUI": [
@@ -339,12 +467,12 @@
           "assetId": "phone_feed_1750_asok_overlay",
           "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
           "source": "NEW_EP001",
-          "note": "Full-frame transparent mobile feed HUD 'ถ่าย 17:50 อโศก'"
+          "note": "V5.1: channel '@bkk_commuter_live' cleanly above top door lintel"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: วิทยุหลุดจากเอว 05/Z05 ร่วงชนขอบประตู ตัดก่อนเห็นมือคนเก็บ",
-      "continuityLock": "เทปชมพู #E0488A ของ รปภ. เท่านั้น ห้ามสลับกับเทปเหลือง G03",
+      "handoffTo03Motion": "03: วิทยุเทปชมพูหลุดจากเอว 05/Z05 ร่วงชนขอบประตู ตัดก่อนเห็นคนรับ",
+      "continuityLock": "เทปชมพู #E0488A ของ รปภ. เท่านั้น; ชื่อช่องอยู่เหนือขอบประตู",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -352,8 +480,7 @@
     },
     {
       "shotId": "S04",
-      "beatId": "b03_hook_subversion_99pct",
-      "title": "เลือกก่อนรู้ผล",
+      "visual": "เลือกก่อนรู้ผล",
       "fps": 24,
       "frameInclusive": [
         120,
@@ -366,6 +493,7 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -379,7 +507,7 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Inbound BTS train interior"
+          "note": "Inbound train interior with moving window reflections"
         },
         {
           "assetId": "t17_train_ref",
@@ -393,26 +521,24 @@
           "path": ".agents/skills/wit-stage-onescene/assets/ep003/phone_light.glb",
           "source": "EXISTING_LIBRARY",
           "attachmentSocket": "hand_right_grip",
-          "note": "Mount phone_feed_1750_asok on front glass"
+          "note": "Display phone_feed_1750_asok"
         }
       ],
       "signsAndUI": [
         {
           "assetId": "phone_feed_1750_asok",
           "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok.png",
-          "source": "NEW_EP001",
-          "note": "3D screen texture on phone_light.glb"
+          "source": "NEW_EP001"
         },
         {
           "assetId": "sign_route_strip_e4_e5_overhead",
           "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_overhead.png",
-          "source": "NEW_EP001",
-          "note": "Overhead door route strip"
+          "source": "NEW_EP001"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: นิ้วโป้งหยุดเลื่อนจอ สายตา TON เงยจากมือถือไปผังเหนือประตู",
-      "continuityLock": "18:00 มุ่งหน้าอโศก คง S04 แบบคำถาม",
+      "handoffTo03Motion": "03: นิ้วหยุดเลื่อน ตา TON เปลี่ยนจากจอมือถือไปผังเหนือประตู",
+      "continuityLock": "ตอนนี้ 18:00 มุ่งหน้าอโศก",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -420,8 +546,7 @@
     },
     {
       "shotId": "S05",
-      "beatId": "b03_hook_subversion_99pct",
-      "title": "รอฟังคำตอบ",
+      "visual": "รอฟังคำตอบ",
       "fps": 24,
       "frameInclusive": [
         180,
@@ -434,6 +559,7 @@
       "durationFrames": 36,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -460,8 +586,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: นิ้วชี้ค้างใต้ชื่อพร้อมพงษ์ (ข้อมือชดเชยแรงโยกรถ ไม่แตะจุดอโศก) เว้นท้าย 12f",
-      "continuityLock": "พร้อมพงษ์อยู่ขวาอโศก 1 จุดตรงกับ S21/S24/S35-40",
+      "handoffTo03Motion": "03: นิ้วชี้ค้างใต้ชื่อพร้อมพงษ์ ข้อมือชดเชยแรงโยกรถ ไม่แตะอโศก (หยุดเสียงก่อนแตร F204 เว้นท้าย 12f)",
+      "continuityLock": "พร้อมพงษ์อยู่ขวาอโศก 1 จุด ตรงกับ S21/S24/S35-40",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -469,8 +595,7 @@
     },
     {
       "shotId": "S06",
-      "beatId": "b04_meatball_bus_gag_6s",
-      "title": "ลงไปซื้อ",
+      "visual": "ลงไปซื้อ",
       "fps": 24,
       "frameInclusive": [
         216,
@@ -483,9 +608,10 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_only",
       "actors": [
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -501,8 +627,7 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Sukhumvit roadside bus stop"
+          "source": "EXISTING_LIBRARY"
         },
         {
           "assetId": "t19_street_ref",
@@ -514,29 +639,26 @@
         {
           "assetId": "thai_grill_skewer_cart",
           "path": "creative/environments/handoff/props_library/Thai_Props_StreetLife/thai_grill_skewer_cart.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Right foreground cart"
+          "source": "EXISTING_LIBRARY"
         },
         {
           "assetId": "t19_side_bus_bmta_cream_red",
           "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_bus_bmta_cream_red.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Left cream-red BMTA bus"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "signsAndUI": [
         {
           "assetId": "bkk_sign_sukhumvit_rd",
           "path": "creative/environments/handoff/props_library/Thai_Signs_BKK_Streets/bkk_sign_sukhumvit_rd.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Bus stop / Sukhumvit pole separating bus & cart"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: Meatball skewer prop in hand (simple cylinder + 3 spheres placeholder for Rough Cut)"
+        "P2: Meatball skewer prop in hand (cylinder + 3 spheres placeholder)"
       ],
-      "handoffTo03Motion": "03: ผู้โดยสารก้าวลงรถเมล์รับไม้ลูกชิ้นจากแม่ค้า รถจอดนิ่งตรงเสา",
-      "continuityLock": "ตำแหน่งรถเมล์เทียบเสาต้องล็อกเดิมไป S07",
+      "handoffTo03Motion": "03: ผู้โดยสารลงเต็มน้ำหนักรับไม้ลูกชิ้นจากแม่ค้า 08/08A รถเมล์จอดตรงเสา",
+      "continuityLock": "ล็อกตำแหน่งรถเมล์เทียบเสาไป S07",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -544,8 +666,7 @@
     },
     {
       "shotId": "S07",
-      "beatId": "b04_meatball_bus_gag_6s",
-      "title": "ตำแหน่งเดิม",
+      "visual": "ตำแหน่งเดิม",
       "fps": 24,
       "frameInclusive": [
         288,
@@ -558,9 +679,10 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_only",
       "actors": [
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -605,11 +727,11 @@
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: Single remaining meatball on wooden skewer placeholder",
-        "P2: Bus driver seated silhouette inside cab"
+        "P2: Single remaining meatball skewer placeholder",
+        "P2: Bus driver seated silhouette in cab"
       ],
-      "handoffTo03Motion": "03: คนเดิมถือไม้เหลือลูกเดียวก้าวกลับขึ้นรถเมล์คันเดิม",
-      "continuityLock": "รถเมล์ไม่ขยับจากเสาป้ายของ S06",
+      "handoffTo03Motion": "03: เสาเดิมตรงขอบหน้าต่าง ล้อนิ่ง ไม้เหลือลูกเดียว คนเดิมก้าวกลับขึ้นรถ ประตูพับหลังคำว่า 'ที่เดิมเลย'",
+      "continuityLock": "รถเมล์ไม่ขยับจาก S06",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -617,8 +739,7 @@
     },
     {
       "shotId": "S08",
-      "beatId": "b05_tilt_up_bts_asok",
-      "title": "เงาบนหลังคา",
+      "visual": "เงาบนหลังคา",
       "fps": 24,
       "frameInclusive": [
         360,
@@ -631,6 +752,7 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_only",
       "actors": [
         {
           "role": "แม่ค้าลูกชิ้น",
@@ -643,14 +765,13 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Tilt up BTS viaduct beam"
+          "source": "EXISTING_LIBRARY"
         },
         {
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Elevated viaduct silhouette"
+          "note": "Elevated BTS beam"
         }
       ],
       "props": [
@@ -668,10 +789,10 @@
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: Meatball skewer tongs placeholder"
+        "P2: Skewer tongs placeholder"
       ],
-      "handoffTo03Motion": "03: แม่ค้าหยุดพลิกไม้แล้วเงยหน้าตามแสงไฟขบวนรถ (เริ่มโหมดค่ำ F400)",
-      "continuityLock": "เปลี่ยนแสงเข้าสู่โหมดค่ำ F400",
+      "handoffTo03Motion": "03: แม่ค้า 08/08A หยุดพลิกไม้แล้วเงยหน้าตามไฟหน้าขบวน BTS (เริ่มโหมดค่ำ F400)",
+      "continuityLock": "เริ่มโหมดค่ำ F400",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -679,8 +800,7 @@
     },
     {
       "shotId": "S09",
-      "beatId": "b05_tilt_up_bts_asok",
-      "title": "คนรอถอย",
+      "visual": "คนรอถอย",
       "fps": 24,
       "frameInclusive": [
         420,
@@ -693,18 +813,25 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
+        },
+        {
+          "role": "ตัวประกอบชาย 2 (เงาเทาพื้นหลัง)",
+          "characterId": "03",
+          "outfitId": "03A",
+          "rig": "R01"
         }
       ],
       "environment": [
@@ -735,12 +862,11 @@
         {
           "assetId": "phone_feed_1750_asok_overlay",
           "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
-          "source": "NEW_EP001",
-          "note": "Re-enter 17:50 clip framing"
+          "source": "NEW_EP001"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: แถวหน้าถ่ายน้ำหนักถอยหลัง คนด้านหลังยังเดินเข้าจนช่องว่างหาย",
+      "handoffTo03Motion": "03: หัวแถวถ่ายน้ำหนักถอย คนหลังยังเดินเข้าจนช่องว่างหาย (แถวหลังใช้เงาเทา #566373 ลดความรก)",
       "continuityLock": "กรอบคลิป 17:50 อโศก",
       "rights": {
         "internalOnly": true,
@@ -749,8 +875,7 @@
     },
     {
       "shotId": "S10",
-      "beatId": "b06a_clip_1750_part1",
-      "title": "รปภ. เซ",
+      "visual": "รปภ. เซ",
       "fps": 24,
       "frameInclusive": [
         480,
@@ -763,6 +888,7 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "hero_only",
       "actors": [
         {
           "role": "รปภ. (ติดเชื้อ 17:50)",
@@ -771,7 +897,7 @@
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -795,8 +921,7 @@
           "assetId": "prop_guard_radio_pink_tape",
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
-          "attachmentSocket": "waist_belt_left",
-          "note": "Clipped on guard belt before brushing off"
+          "attachmentSocket": "waist_belt_left"
         }
       ],
       "signsAndUI": [
@@ -807,8 +932,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: 05/Z05 ก้าวลงพลาด ไหล่ตามช้ากว่าสะโพก มือปัดโดนวิทยุที่เข็มขัด",
-      "continuityLock": "ตัวละคร 05/Z05 + วิทยุเทปชมพูที่เอว",
+      "handoffTo03Motion": "03: บานแยก 05/Z05 ลงเท้าพลาด ไหล่ตามช้ากว่าสะโพก มือปัดเข็มขัด",
+      "continuityLock": "05/Z05 + วิทยุเทปชมพูที่เอว",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -816,8 +941,7 @@
     },
     {
       "shotId": "S11",
-      "beatId": "b06a_clip_1750_part1",
-      "title": "จำสีนี้",
+      "visual": "จำสีนี้",
       "fps": 24,
       "frameInclusive": [
         540,
@@ -830,6 +954,7 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "รปภ. (ติดเชื้อ 17:50)",
@@ -843,7 +968,7 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Platform floor yellow tactile edge"
+          "note": "Platform floor tactile strip"
         }
       ],
       "props": [
@@ -852,7 +977,7 @@
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
           "attachmentSocket": "world_floor_drop",
-          "note": "Macro 3/4 low angle: wrist strap tightens then slacks, radio rolls pink tape face-up showing 22-deg corner"
+          "note": "Macro 3/4: RADIO WRIST STRAP (NOT G03 lanyard!) tightens then slacks; radio rolls pink tape 22-deg corner face-up"
         }
       ],
       "signsAndUI": [
@@ -863,8 +988,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: แรงตกและหมุนวิทยุบนพื้นให้ด้านหน้าเทปชมพู + มุมพับ 22 องศาหงายชัดตรงกับ S30",
-      "continuityLock": "ลายเทปชมพูและมุมพับต้องตรงกับ S03 และ S30 100%",
+      "handoffTo03Motion": "03: สายคล้องวิทยุ (wrist_strap_anchor) ตึงแล้วคลาย มุมเครื่องกระแทกพื้นหมุนให้เทปชมพูมุมพับ 22° หงายชัดตรง S30",
+      "continuityLock": "หมายเหตุ V5.1: 'สาย' ใน S11 คือสายคล้องวิทยุ รปภ. ไม่ใช่สายบัตรเทปเหลือง G03",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -872,8 +997,7 @@
     },
     {
       "shotId": "S12",
-      "beatId": "b06b_protagonist_react_cu",
-      "title": "อย่าเก็บ",
+      "visual": "อย่าเก็บ",
       "fps": 24,
       "frameInclusive": [
         600,
@@ -886,12 +1010,20 @@
       "durationFrames": 48,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
           "characterId": "02",
           "outfitId": "02A",
           "rig": "R01"
+        },
+        {
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
+          "characterId": "26",
+          "outfitId": "26A",
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
         }
       ],
       "environment": [
@@ -899,7 +1031,7 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Inbound train interior CU"
+          "note": "Inbound train CU + phone foreground"
         }
       ],
       "props": [
@@ -908,13 +1040,19 @@
           "path": ".agents/skills/wit-stage-onescene/assets/ep003/phone_light.glb",
           "source": "EXISTING_LIBRARY",
           "attachmentSocket": "hand_right_grip",
-          "note": "Emits subtle under-eye phone glow"
+          "note": "F624-647 phone screen shows orange sleeve G01 reaching down from right"
         }
       ],
-      "signsAndUI": [],
+      "signsAndUI": [
+        {
+          "assetId": "phone_feed_1750_asok",
+          "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok.png",
+          "source": "NEW_EP001"
+        }
+      ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ตา TON ไล่ลงซ้ายก่อน คางตาม ปากอ้าจะห้ามแต่ไม่ทัน",
-      "continuityLock": "ต่อเนื่องจาก S04 ในตู้ขบวนเดียวกัน",
+      "handoffTo03Motion": "03: F600-623 ตา TON ไล่ลง คางตาม; F624-647 ขอบจอด้านหน้าชัดขึ้น เห็นแขนเสื้อส้ม G01 (26/26A) ก้มลงมาจากขวา",
+      "continuityLock": "V5.1: ลุงเสื้อส้มคือ G01 (26/26A)",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -922,8 +1060,7 @@
     },
     {
       "shotId": "S13",
-      "beatId": "b06c_clip_1750_part2",
-      "title": "มือที่คว้า",
+      "visual": "มือที่คว้า",
       "fps": 24,
       "frameInclusive": [
         648,
@@ -936,12 +1073,14 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
-          "role": "ลุงก้มเก็บวิทยุ",
-          "characterId": "03",
-          "outfitId": "03A",
-          "rig": "R01"
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
+          "characterId": "26",
+          "outfitId": "26A",
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
         },
         {
           "role": "รปภ. (ติดเชื้อ 17:50)",
@@ -968,8 +1107,8 @@
           "assetId": "prop_guard_radio_pink_tape",
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
-          "attachmentSocket": "hand_right_offer_uncle",
-          "note": "Uncle lifts radio halfway from left; guard grabs wrist from right"
+          "attachmentSocket": "hand_left_offer_g01",
+          "note": "G01 (26/26A) on RIGHT offers radio with LEFT hand; 05/Z05 on center-left grabs G01 left arm"
         }
       ],
       "signsAndUI": [
@@ -980,8 +1119,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ลุง 03/03A ยื่นวิทยุเทปชมพูขึ้นครึ่งทาง มือ รปภ. 05/Z05 ปิดรอบแขน ศอกลุงสะดุด",
-      "continuityLock": "วิทยุชิ้นเดียวกับ S11",
+      "handoffTo03Motion": "03: V5.1 — G01 (26/26A) อยู่ขวายื่นวิทยุด้วยมือซ้าย; 05/Z05 คว้าแขนซ้าย F684-695 (12f นี้ใช้ซ้ำใน S02!) จบด้วยนิ้วคลายจากวิทยุ รักษาแกนไป S14",
+      "continuityLock": "ล็อกแกนและ F684-695 ใช้ซ้ำใน S02; G01 โดนคว้าแขนซ้ายเชื่อมต่อไป S16",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -989,8 +1128,7 @@
     },
     {
       "shotId": "S14",
-      "beatId": "b06c_clip_1750_part2",
-      "title": "ก่อนนิ้วบัง",
+      "visual": "ก่อนนิ้วบัง",
       "fps": 24,
       "frameInclusive": [
         708,
@@ -1003,15 +1141,17 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_only",
       "actors": [
         {
-          "role": "G01 เสื้อส้มกุมแขนซ้าย",
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
           "characterId": "26",
           "outfitId": "26A",
-          "rig": "R01"
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
         },
         {
-          "role": "G02 เสื้อเทามือขวาพันผ้า",
+          "role": "G02 เสื้อเทา (มือขวาพันผ้าหลัง S14)",
           "characterId": "W08",
           "outfitId": "T08",
           "rig": "R02"
@@ -1027,12 +1167,6 @@
           "role": "รปภ. (ติดเชื้อ 17:50)",
           "characterId": "05",
           "outfitId": "Z05",
-          "rig": "R01"
-        },
-        {
-          "role": "ลุงก้มเก็บวิทยุ",
-          "characterId": "03",
-          "outfitId": "03A",
           "rig": "R01"
         }
       ],
@@ -1055,14 +1189,14 @@
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
           "attachmentSocket": "chest_button_3_W05",
-          "note": "CRITICAL F742 evidence frame: G03 W05/T05 on left with 28-deg down-left yellow tape readable BEFORE finger occlusion at F744"
+          "note": "CRITICAL F742 evidence: G03 W05/T05 on LEFT, 28-deg down-left yellow tape readable F724-743 BEFORE finger F744"
         },
         {
           "assetId": "prop_guard_radio_pink_tape",
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
           "attachmentSocket": "world_floor_drop",
-          "note": "Secondary prop near guard/uncle"
+          "note": "Dropped near 05/Z05"
         }
       ],
       "signsAndUI": [
@@ -1078,10 +1212,10 @@
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: Camera-holder foreground finger occlusion silhouette at F744 (2D/3D soft foreground shape)"
+        "P2: Foreground finger occlusion silhouette at F744"
       ],
-      "handoffTo03Motion": "03: G01 (ขวา) G02 (กลาง มือขวายังไม่พันผ้า) G03 W05/T05 (ซ้าย) แตกออกเห็นชัด F724-743; ล็อก F742 เป็นภาพหลักฐานจริงส่งต่อ S47 ห้ามกลับด้าน",
-      "continuityLock": "เก็บ F742 จริงห้ามวาดแทน; G03=W05/T05; G02 มือขวายังไม่พันผ้า",
+      "handoffTo03Motion": "03: G01 (26/26A ขวา) G02 (W08/T08 กลาง มือขวายังไม่พัน) G03 (W05/T05 ซ้าย) แตกออก; เก็บ F742 จริงส่งต่อ S47 ห้ามกลับด้าน",
+      "continuityLock": "เก็บ F742 จริงห้ามวาดแทน; G03=W05/T05; G02 มือยังไม่พัน",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1089,8 +1223,7 @@
     },
     {
       "shotId": "S15",
-      "beatId": "b07_scope_reveal_gridlock_hybrid",
-      "title": "ถนนใต้สถานี",
+      "visual": "ถนนใต้สถานี",
       "fps": 24,
       "frameInclusive": [
         768,
@@ -1103,26 +1236,32 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
+        },
+        {
+          "role": "ตัวประกอบชาย 2 (เงาเทาพื้นหลัง)",
+          "characterId": "03",
+          "outfitId": "03A",
+          "rig": "R01"
         }
       ],
       "environment": [
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Elevated crane drop between BTS piers & vehicles"
+          "source": "EXISTING_LIBRARY"
         },
         {
           "assetId": "t19_street_ref",
@@ -1156,8 +1295,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: คนแทรกช่องว่างระหว่างรถที่หยุดนิ่ง ล้อไม่หมุน",
-      "continuityLock": "อโศก 18:01 ฝนกลับ เชื่อมรถเมล์คันเดิมจาก S06-07",
+      "handoffTo03Motion": "03: คนแทรกช่องว่างระหว่างรถที่หยุดนิ่ง ล้อไม่หมุน (ใช้เงาเทา #566373 สำหรับฝูงชนระยะไกล)",
+      "continuityLock": "อโศก 18:01 ฝนกลับ รถเมล์คันเดิมจาก S06-07",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1165,8 +1304,7 @@
     },
     {
       "shotId": "S16",
-      "beatId": "b07_scope_reveal_gridlock_hybrid",
-      "title": "คนแยกกัน",
+      "visual": "คนแยกกัน",
       "fps": 24,
       "frameInclusive": [
         828,
@@ -1179,17 +1317,31 @@
       "durationFrames": 48,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
-          "role": "G01 เสื้อส้มกุมแขนซ้าย",
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
           "characterId": "26",
           "outfitId": "26A",
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
+        },
+        {
+          "role": "G02 เสื้อเทา (มือขวาพันผ้าหลัง S14)",
+          "characterId": "W08",
+          "outfitId": "T08",
+          "rig": "R02"
+        },
+        {
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
+          "characterId": "01",
+          "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "G02 เสื้อเทามือขวาพันผ้า",
-          "characterId": "W08",
-          "outfitId": "T08",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
+          "characterId": "13",
+          "outfitId": "13A",
           "rig": "R02"
         }
       ],
@@ -1197,24 +1349,22 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Roadside with taxi foreground & underpass right"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
         {
           "assetId": "t19_side_taxi_green_yellow",
           "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_taxi_green_yellow.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Foreground green-yellow taxi"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [
-        "P2: White bandage wrap on G02 W08/T08 right hand (cross-episode EP002 S01 continuity)"
+        "P2: White bandage wrap on G02 W08/T08 right hand (EP002 S01 continuity)"
       ],
-      "handoffTo03Motion": "03: G01 (26/26A เสื้อส้ม) กุมแขนซ้ายเดินออกขวา; G02 (W08/T08 เสื้อเทา) มือขวาพันผ้าเอื้อมจับด้ามประตูแท็กซี่",
-      "continuityLock": "เช็กข้ามตอน: G01 กุมแขนซ้าย -> คิว 085; G02 มือขวาพันแล้ว -> แท็กซี่ EP002 S01",
+      "handoffTo03Motion": "03: G01 (26/26A เสื้อส้ม) กุมแขนซ้ายเดินออกขวา; G02 (W08/T08 เสื้อเทา) มือขวาพันผ้าเอื้อมจับด้ามแท็กซี่",
+      "continuityLock": "G01 กุมแขนซ้ายเชื่อมจาก S13; G02 มือขวาพันแล้วเชื่อมไป EP002 S01",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1222,8 +1372,7 @@
     },
     {
       "shotId": "S17",
-      "beatId": "b07_scope_reveal_gridlock_hybrid",
-      "title": "ขึ้นได้ ไปไม่ได้",
+      "visual": "ขึ้นได้ ไปไม่ได้",
       "fps": 24,
       "frameInclusive": [
         876,
@@ -1236,9 +1385,10 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "none",
       "actors": [
         {
-          "role": "G02 เสื้อเทามือขวาพันผ้า",
+          "role": "G02 เสื้อเทา (มือขวาพันผ้าหลัง S14)",
           "characterId": "W08",
           "outfitId": "T08",
           "rig": "R02"
@@ -1248,8 +1398,7 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Low beside taxi wheel"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
@@ -1261,16 +1410,15 @@
         {
           "assetId": "t19_side_taxi_pink",
           "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_taxi_pink.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Adjacent car reflection"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [
-        "P2: Taxi rear door swing & suspension dip rig/2.5D card for Rough Cut"
+        "P2: Taxi rear door swing & suspension dip + adjacent car mirror reflection"
       ],
-      "handoffTo03Motion": "03: G02 มุดตัวเข้าแท็กซี่ ดึงประตูปิด ล้อรถยังคงนิ่งสนิท",
-      "continuityLock": "รถทุกคันบนถนนขยับไม่ได้",
+      "handoffTo03Motion": "03: G02 มุดตัวเข้าแท็กซี่ ปิดประตู ช่วงล่างยุบ ล้อนิ่ง",
+      "continuityLock": "รถทุกคันนิ่ง",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1278,8 +1426,7 @@
     },
     {
       "shotId": "S18",
-      "beatId": "b07b_status_card_1_fail",
-      "title": "ทางแรกตัน",
+      "visual": "ทางแรกตัน",
       "fps": 24,
       "frameInclusive": [
         936,
@@ -1292,13 +1439,26 @@
       "durationFrames": 96,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
-      "actors": [],
+      "crowdMode": "hero_plus_grey_silhouette_bg",
+      "actors": [
+        {
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
+          "characterId": "01",
+          "outfitId": "01A",
+          "rig": "R01"
+        },
+        {
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
+          "characterId": "13",
+          "outfitId": "13A",
+          "rig": "R02"
+        }
+      ],
       "environment": [
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Frozen street plate from S15-17"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
@@ -1315,10 +1475,10 @@
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [
-        "P2: 2D Motion Graphic red blocked route line from stair exit to vehicle rear (OneScene 2d_insert)"
+        "P2: 2D Motion Graphic red blocked street route line (stairs to vehicle rear, not covering wheels)"
       ],
-      "handoffTo03Motion": "03: ไม่มีคีย์ท่าหลัก (ฝูงชนพื้นหลังเคลื่อนช้าขณะเส้นทางถนนขึ้นสีแดง)",
-      "continuityLock": "ทางถนนตัน ไม่ปิดล้อรถ",
+      "handoffTo03Motion": "03: เส้นแดงชนท้ายรถแล้วหยุด เฉพาะคนเดินเท้าเงาเทาพื้นหลังยังเคลื่อน",
+      "continuityLock": "แดงเฉพาะทางถนน ไม่ปิดล้อ",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1326,8 +1486,7 @@
     },
     {
       "shotId": "S19",
-      "beatId": "b08_stairs_bottleneck_pov",
-      "title": "ซ้ายที่คนเบียด",
+      "visual": "ซ้ายที่คนเบียด",
       "fps": 24,
       "frameInclusive": [
         1032,
@@ -1340,6 +1499,7 @@
       "durationFrames": 72,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -1349,16 +1509,22 @@
           "lockNote": "Owner recast lock replacing W16/T16; cast.csv untouched"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
+        },
+        {
+          "role": "ตัวประกอบชาย 2 (เงาเทาพื้นหลัง)",
+          "characterId": "03",
+          "outfitId": "03A",
+          "rig": "R01"
         }
       ],
       "environment": [
@@ -1366,7 +1532,7 @@
           "assetId": "asok_stairs_ep001_kit",
           "path": "episodes/EP001/art_production/sets/asok_stairs_ep001_kit.js",
           "source": "NEW_EP001",
-          "note": "Exact 6f07468 / bf54b40 coords, NO column at z=7.20"
+          "note": "Locked 6f07468 / bf54b40 coords, NO column at z=7.20"
         },
         {
           "assetId": "asok_blockout_spec",
@@ -1379,14 +1545,13 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05_hidden",
-          "note": "Mounted on W05/T05 front chest — MUST NOT read clearly in S19 POV"
+          "attachmentSocket": "chest_button_3_W05_hidden"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ใช้เส้นทางและท่า 6dbbac8/d705c87 เดิม: G03 W05/T05 มือเปล่าลงซ้าย, คนล่างล้ม, คนหน้ากางแขนยัน",
-      "continuityLock": "คิวร่วม #1: ตาม G03 ลงซ้ายได้โดยไม่เห็นบัตรชัด",
+      "handoffTo03Motion": "03: คงเส้นทาง 6dbbac8/d705c87: G03 W05/T05 ลงซ้ายมือเปล่า, คนล่างล้ม, คนหน้ากางแขนยัน (แถวหลังใช้เงาเทา #566373 เพื่อดันเสื้อฟ้าให้ชัด)",
+      "continuityLock": "ห้ามเห็นบัตรเทปเหลืองชัดใน S19",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1394,8 +1559,7 @@
     },
     {
       "shotId": "S20",
-      "beatId": "b08_stairs_bottleneck_pov",
-      "title": "เธอเปลี่ยนทาง",
+      "visual": "เธอเปลี่ยนทาง",
       "fps": 24,
       "frameInclusive": [
         1104,
@@ -1408,6 +1572,7 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "hero_only",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -1417,7 +1582,7 @@
           "lockNote": "Owner recast lock replacing W16/T16; cast.csv untouched"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -1428,7 +1593,7 @@
           "assetId": "asok_stairs_ep001_kit",
           "path": "episodes/EP001/art_production/sets/asok_stairs_ep001_kit.js",
           "source": "NEW_EP001",
-          "note": "Set s20CutawayRail.visible=false for unobstructed MS side view"
+          "note": "Set s20CutawayRail.visible=false; mount BOTH khehaTex & exitStreetTex"
         }
       ],
       "props": [
@@ -1436,8 +1601,7 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05_hidden",
-          "note": "Hidden by arm/shoulder turn"
+          "attachmentSocket": "chest_button_3_W05_hidden"
         }
       ],
       "signsAndUI": [
@@ -1445,12 +1609,18 @@
           "assetId": "sign_return_to_kheha_landing_decal",
           "path": "episodes/EP001/art_production/signs/sign_return_to_kheha_landing_decal.png",
           "source": "NEW_EP001",
-          "note": "Mounted on khehaSignMount [4.58,0.85,10.12]; NO unverified Exit numbers"
+          "note": "[4.58,0.85,10.12] NO unverified exit #"
+        },
+        {
+          "assetId": "sign_exit_street_landing_decal",
+          "path": "episodes/EP001/art_production/signs/sign_exit_street_landing_decal.png",
+          "source": "NEW_EP001",
+          "note": "V5.1 S20 dual sign [4.08,0.55,11.42] framed together before shoulder turn"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: เสื้อฟ้า W05/T05 ปักเท้าบนชานพัก มือซ้ายแตะต้นแขนขวาแวบเดียวกลางภาพ (ซ่อนสายบัตร) หันไหล่ก่อนสะโพก เลี้ยวกลับขึ้นสถานี",
-      "continuityLock": "V4 ปรับใหม่: แตะต้นแขนขวาแวบเดียว + จบที่ป้ายไปทางเคหะ (ไม่มีเลขทางออกเดา)",
+      "handoffTo03Motion": "03: V5.1 — เปิดเฟรมเห็นทั้งป้ายไปทางเคหะและทางลงถนนก่อนหมุนไหล่; W05/T05 ปักเท้า แตะต้นแขนขวาแวบเดียวซ่อนสายบัตร หันไหล่ก่อนสะโพกกลับเข้าสถานี",
+      "continuityLock": "V5.1: เห็นป้ายเคหะ + ป้ายทางลงถนนพร้อมกัน (ไม่มีเลขทางออกเดา)",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1458,8 +1628,7 @@
     },
     {
       "shotId": "S21",
-      "beatId": "b08_stairs_bottleneck_pov",
-      "title": "สวนทางหนึ่งสถานี",
+      "visual": "สวนทางหนึ่งสถานี",
       "fps": 24,
       "frameInclusive": [
         1164,
@@ -1472,6 +1641,7 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -1486,7 +1656,7 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Outbound train interior looking out door"
+          "note": "Outbound train door diagonal wide"
         }
       ],
       "props": [
@@ -1494,8 +1664,7 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05_hidden",
-          "note": "Hidden behind shoulder as G03 faces away"
+          "attachmentSocket": "chest_button_3_W05_hidden"
         }
       ],
       "signsAndUI": [
@@ -1503,18 +1672,18 @@
           "assetId": "bts_sign_e4_asok",
           "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e4_asok.png",
           "source": "EXISTING_LIBRARY",
-          "note": "Platform wall [4.596,2.67,0.0]"
+          "note": "Mount at [4.596,2.67,0.0] covering procedural plaque"
         },
         {
           "assetId": "sign_route_strip_e4_e5_overhead",
           "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_overhead.png",
           "source": "NEW_EP001",
-          "note": "Train header E4 -> E5 [1.31,2.38,0.0]"
+          "note": "[1.31,2.38,0.0]"
         }
       ],
       "p2RoughCutPlaceholders": [],
       "handoffTo03Motion": "03: G03 W05/T05 ก้าวขึ้นรถขาออกหันหลังให้กล้อง ซ่อนสายบัตรหลังไหล่ ก่อนประตูปิด",
-      "continuityLock": "18:04 อโศก -> พร้อมพงษ์; เห็นทั้งป้ายอโศกและผัง E4->E5",
+      "continuityLock": "18:04 อโศก -> พร้อมพงษ์",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1522,8 +1691,7 @@
     },
     {
       "shotId": "S22",
-      "beatId": "b09_social_feed_1809",
-      "title": "กลับมาที่คุณ",
+      "visual": "กลับมาที่คุณ",
       "fps": 24,
       "frameInclusive": [
         1224,
@@ -1536,6 +1704,7 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -1570,13 +1739,12 @@
         {
           "assetId": "bts_sign_e6_thonglo",
           "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e6_thonglo.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Distant Thong Lo platform sign outside window"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: นิ้วโป้ง TON ปัดจอหนึ่งครั้งแล้วหยุดที่โพสต์เตือน 18:09",
-      "continuityLock": "18:09 ทองหล่อ -> พร้อมพงษ์; ภาพในโพสต์ตรงกับ S03",
+      "handoffTo03Motion": "03: นิ้วโป้ง TON ปัดหนึ่งครั้งหยุดโพสต์เตือน 18:09 ที่มีภาพเดียวกับ S03",
+      "continuityLock": "18:09 ทองหล่อ -> พร้อมพงษ์",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1584,8 +1752,7 @@
     },
     {
       "shotId": "S23",
-      "beatId": "b09_social_feed_1809",
-      "title": "คำแนะนำตรงใจ",
+      "visual": "คำแนะนำตรงใจ",
       "fps": 24,
       "frameInclusive": [
         1296,
@@ -1598,6 +1765,7 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -1613,12 +1781,12 @@
           "assetId": "phone_feed_1809_warning",
           "path": "episodes/EP001/art_production/ui/phone_feed_1809_warning.png",
           "source": "NEW_EP001",
-          "note": "2D zoom onto static warning card: 'ใครจะเข้าอโศก ลงพร้อมพงษ์ก่อนนะ!' + 18.4K แชร์"
+          "note": "V5.1 exact headline: 'อย่าไปอโศกนะ ลงพร้อมพงษ์เลย!' + '18.4K แชร์'"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: นิ้วโป้งเลื่อนพ้นบรรทัดเผยยอด 18.4K (ข้อความไม่ขยับ)",
-      "continuityLock": "ใช้ข้อความโพสต์ตรงตามบท V4",
+      "handoffTo03Motion": "03: นิ้วเลื่อนพ้นบรรทัดเผยยอดแชร์ 18.4K ข้อความไม่ขยับ",
+      "continuityLock": "V5.1 อัปเดตข้อความโพสต์ให้ตรงเสียงพากย์แล้ว",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1626,8 +1794,7 @@
     },
     {
       "shotId": "S24",
-      "beatId": "b09b_status_card_2_safe_trap",
-      "title": "คำตอบสีเขียว",
+      "visual": "คำตอบสีเขียว",
       "fps": 24,
       "frameInclusive": [
         1368,
@@ -1640,6 +1807,7 @@
       "durationFrames": 96,
       "priority": "P0",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "none",
       "actors": [],
       "environment": [],
       "props": [],
@@ -1648,14 +1816,14 @@
           "assetId": "sign_route_strip_e4_e5_6stations_green",
           "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_green.png",
           "source": "NEW_EP001",
-          "note": "Crop E4-E5 keeping Phrom Phong on RIGHT lit green, no red X yet"
+          "note": "Crop E4-E5 keeping Phrom Phong right lit green"
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: Small win-moto route icon extension from E5 node (OneScene 2d_insert)"
+        "P2: Small win-moto route extension icon from E5 (OneScene 2d_insert)"
       ],
       "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D graphic hold)",
-      "continuityLock": "ผังแกนเดียวกับ S05 และเตรียมพลิกเป็นแดงใน S40",
+      "continuityLock": "แกนเดียวกับ S05 เตรียมต่อเข้า S40",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1663,8 +1831,7 @@
     },
     {
       "shotId": "S25",
-      "beatId": "b09c_protagonist_relieved",
-      "title": "แตะผ่าน",
+      "visual": "แตะผ่าน",
       "fps": 24,
       "frameInclusive": [
         1464,
@@ -1677,6 +1844,7 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -1690,30 +1858,28 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Phrom Phong concourse fare gate area"
+          "note": "Phrom Phong fare gate"
         }
       ],
       "props": [
         {
           "assetId": "bts_fare_gate_unit",
           "path": "creative/environments/handoff/props_library/Thai_Props_BTS/bts_fare_gate_unit.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Hero foreground tap reader"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "signsAndUI": [
         {
           "assetId": "sign_e5_phromphong",
           "path": "episodes/EP001/art_production/signs/sign_e5_phromphong.png",
-          "source": "NEW_EP001",
-          "note": "Visible behind hand"
+          "source": "NEW_EP001"
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: BTS transit card (flat 85x54mm card placeholder in TON right hand)"
+        "P2: BTS transit card (85x54mm flat card placeholder in TON hand)"
       ],
-      "handoffTo03Motion": "03: ข้อมือ TON ลดแตะบัตรค้าง รอไฟเปลี่ยนแล้วจึงยกมือ ไม้กั้นเปิด",
-      "continuityLock": "18:11 ป้าย E5 พร้อมพงษ์ต้องอ่านชัด",
+      "handoffTo03Motion": "03: ข้อมือลดแตะบัตรค้าง ไฟเปลี่ยนก่อนยกมือ ไม้กั้นเปิด",
+      "continuityLock": "18:11 ป้าย E5 พร้อมพงษ์หลังมือ",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1721,8 +1887,7 @@
     },
     {
       "shotId": "S26",
-      "beatId": "b09c_protagonist_relieved",
-      "title": "โล่งครั้งแรก",
+      "visual": "โล่งครั้งแรก",
       "fps": 24,
       "frameInclusive": [
         1524,
@@ -1735,6 +1900,7 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -1743,7 +1909,7 @@
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -1754,15 +1920,14 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Phrom Phong exit canopy looking toward distant win queue"
+          "note": "Phrom Phong exit looking toward distant win queue"
         }
       ],
       "props": [
         {
           "assetId": "t19_side_scooter_red",
           "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_scooter_red.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Distant win-moto queue"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "signsAndUI": [
@@ -1773,8 +1938,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: TON ไหล่ตก ผ่อนกราม สูดลม ยิ้มมุมปาก แล้วล้วงมือถืออีกครั้ง",
-      "continuityLock": "ปูอารมณ์โล่งก่อนย้อนเข้า S27",
+      "handoffTo03Motion": "03: TON ไหล่ตก ผ่อนกราม สูดลม ยิ้มมุมเดียว ล้วงมือถืออีกครั้ง",
+      "continuityLock": "คิววินระยะไกลใช้เงาเทาได้",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1782,8 +1947,7 @@
     },
     {
       "shotId": "S27",
-      "beatId": "b10a_logic_twist_worry",
-      "title": "ค้างที่ภาพเดิม",
+      "visual": "ค้างที่ภาพเดิม",
       "fps": 24,
       "frameInclusive": [
         1584,
@@ -1796,6 +1960,7 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -1808,8 +1973,7 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Under Phrom Phong shelter OTS"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
@@ -1825,13 +1989,12 @@
         {
           "assetId": "phone_feed_1750_asok",
           "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok.png",
-          "source": "NEW_EP001",
-          "note": "Thumb pauses at timestamp 'ถ่าย 17:50 อโศก'"
+          "source": "NEW_EP001"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: หัวแม่มือจะกดปิดคลิปแต่ชะงักตรงป้ายเวลา 17:50 แล้วปัดย้อน 1 โพสต์",
-      "continuityLock": "เชื่อมต่อเวลา 17:50 ไปหาคลิป 17:33",
+      "handoffTo03Motion": "03: หัวแม่มือจะปิดคลิปแต่ชะงักตรงเวลา 17:50 แล้วเลื่อนย้อนหนึ่งโพสต์",
+      "continuityLock": "เชื่อมต่อเวลา 17:50 -> 17:33 (ก่อนหน้านั้น 17 นาที)",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1839,8 +2002,7 @@
     },
     {
       "shotId": "S28",
-      "beatId": "b10a_logic_twist_worry",
-      "title": "ย้อนจากปลายทาง",
+      "visual": "ย้อนจากปลายทาง",
       "fps": 24,
       "frameInclusive": [
         1656,
@@ -1853,11 +2015,18 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
           "characterId": "02",
           "outfitId": "02A",
+          "rig": "R01"
+        },
+        {
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
+          "characterId": "01",
+          "outfitId": "01A",
           "rig": "R01"
         }
       ],
@@ -1866,7 +2035,7 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "End of Phrom Phong win queue"
+          "note": "Back of Phrom Phong win queue"
         }
       ],
       "props": [
@@ -1888,8 +2057,7 @@
     },
     {
       "shotId": "S29",
-      "beatId": "b10b_clip_1745_part1",
-      "title": "อีกคลิป ก่อนอโศก",
+      "visual": "อีกคลิป ก่อนอโศก",
       "fps": 24,
       "frameInclusive": [
         1728,
@@ -1902,6 +2070,7 @@
       "durationFrames": 72,
       "priority": "P0",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_only",
       "actors": [
         {
           "role": "รปภ. (ก่อนกลายร่าง 17:33)",
@@ -1910,7 +2079,7 @@
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -1921,7 +2090,7 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "T17 train interior tilted from seat"
+          "note": "T17 tilted seat view"
         },
         {
           "assetId": "t17_train_ref",
@@ -1934,16 +2103,15 @@
           "assetId": "prop_guard_radio_pink_tape",
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
-          "attachmentSocket": "hand_right_ptt",
-          "note": "Guard 05/05A healthy, leaning on pole, raising pink-tape radio to mouth"
+          "attachmentSocket": "hand_right_ptt"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [
         "P2: Clip timestamp overlay 'ถ่าย 17:33' (text HUD in OneScene)"
       ],
-      "handoffTo03Motion": "03: รถโยก รปภ. 05/05A พิงเสา ยังยืนได้ ยกวิทยุเทปชมพูเข้าหาปาก",
-      "continuityLock": "รปภ. ยังเป็น 05/05A (ก่อนกลายร่าง) + วิทยุเทปชมพูเครื่องเดิม",
+      "handoffTo03Motion": "03: รถโยก รปภ. 05/05A พิงเสายังยืนได้ ยกวิทยุเทปชมพูเข้าหาปาก",
+      "continuityLock": "05/05A (ก่อนกลายร่าง) + วิทยุเทปชมพูเครื่องเดิม",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -1951,8 +2119,7 @@
     },
     {
       "shotId": "S30",
-      "beatId": "b10b_clip_1745_part1",
-      "title": "รอยพันเดียวกัน",
+      "visual": "รอยพันเดียวกัน",
       "fps": 24,
       "frameInclusive": [
         1800,
@@ -1965,6 +2132,7 @@
       "durationFrames": 72,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "รปภ. (ก่อนกลายร่าง 17:33)",
@@ -1987,12 +2155,12 @@
           "path": "episodes/EP001/art_production/props/prop_guard_radio_pink_tape/prop_guard_radio_pink_tape.glb",
           "source": "NEW_EP001",
           "attachmentSocket": "hand_right_ptt",
-          "note": "CRITICAL continuity: thumb on -X PTT button while 22-deg pink tape folded corner matches S11 screen position"
+          "note": "Thumb holds -X PTT while +X 22-deg pink tape folded corner aligns with S11 screen position"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: นิ้วโป้ง 05/05A กดปุ่ม PTT ด้าน -X ค้าง มือสั่นเล็กน้อยหลังออกแรง อย่าให้นิ้วบังมุมพับเทปชมพูด้าน +X",
+      "handoffTo03Motion": "03: นิ้วโป้ง 05/05A กดปุ่ม PTT -X ค้าง มือสั่นหลังออกแรง ห้ามบังมุมพับเทปชมพู +X",
       "continuityLock": "ยืนยันวิทยุเทปชมพูเครื่องเดียวกับ S03/S11",
       "rights": {
         "internalOnly": true,
@@ -2001,8 +2169,7 @@
     },
     {
       "shotId": "S31",
-      "beatId": "b10c_protagonist_shock_cu",
-      "title": "ยังขอความช่วยเหลือ",
+      "visual": "ยังขอความช่วยเหลือ",
       "fps": 24,
       "frameInclusive": [
         1872,
@@ -2015,6 +2182,7 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2040,8 +2208,8 @@
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: รูม่านตาหยุด กรามเกร็ง นิ้วเร่งปุ่มเสียงข้างเครื่อง",
-      "continuityLock": "คงระยะ CU ไม่ซูมขยายตา",
+      "handoffTo03Motion": "03: รูม่านตาหยุด กรามเกร็ง นิ้วเร่งปุ่มเสียงแทนการกรีดร้อง",
+      "continuityLock": "คงระยะ CU ไม่ขยายตา",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2049,8 +2217,7 @@
     },
     {
       "shotId": "S32",
-      "beatId": "b10d_clip_1745_part2_bangchak",
-      "title": "ชวนฟัง",
+      "visual": "ชวนฟัง",
       "fps": 24,
       "frameInclusive": [
         1944,
@@ -2063,6 +2230,7 @@
       "durationFrames": 48,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "รปภ. (ก่อนกลายร่าง 17:33)",
@@ -2071,7 +2239,7 @@
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
@@ -2082,7 +2250,7 @@
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "T17 wide; NO station name visible yet"
+          "note": "T17 wide; NO station sign visible"
         },
         {
           "assetId": "t17_train_ref",
@@ -2100,9 +2268,9 @@
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [
-        "P2: Train ceiling PA speaker grille mesh (simple recessed box/vent on ceiling of bts_stage.js)"
+        "P2: Train ceiling PA speaker grille mesh placeholder"
       ],
-      "handoffTo03Motion": "03: รปภ. ลดวิทยุลง คนข้างหลังเงยหน้ามองลำโพงเพดาน",
+      "handoffTo03Motion": "03: 05/05A ลดวิทยุลง คนข้างหลังเงยหน้ามองลำโพงเพดาน",
       "continuityLock": "ห้ามเห็นป้ายชื่อสถานีใน S32",
       "rights": {
         "internalOnly": true,
@@ -2111,8 +2279,7 @@
     },
     {
       "shotId": "S33",
-      "beatId": "b10d_clip_1745_part2_bangchak",
-      "title": "ช่องว่าง",
+      "visual": "ช่องว่าง",
       "fps": 24,
       "frameInclusive": [
         1992,
@@ -2125,6 +2292,7 @@
       "durationFrames": 24,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2137,8 +2305,7 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Rain outside canopy"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
@@ -2160,8 +2327,7 @@
     },
     {
       "shotId": "S34",
-      "beatId": "b10d_clip_1745_part2_bangchak",
-      "title": "ชื่อที่เปลี่ยนเรื่อง",
+      "visual": "ชื่อที่เปลี่ยนเรื่อง",
       "fps": 24,
       "frameInclusive": [
         2016,
@@ -2174,22 +2340,23 @@
       "durationFrames": 96,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "none",
       "actors": [],
       "environment": [
         {
           "assetId": "bts_stage_p3",
           "path": ".agents/skills/wit-production/scripts/bts_stage.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Tilt up grab-pole to ceiling PA speaker"
+          "note": "Tilt up grab-pole to PA speaker"
         }
       ],
       "props": [],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [
-        "P2: Overhead PA speaker grille + swinging BTS grab-strap ring (physics_fx.js pendulum)"
+        "P2: Ceiling PA speaker grille + swinging grab-strap ring (physics_fx.js)"
       ],
-      "handoffTo03Motion": "03: ห่วงจับแกว่งผ่านครั้งเดียวแล้วปล่อยลำโพงโล่งก่อนคำว่า 'บางจาก' F2064",
-      "continuityLock": "ซับ 'บางจาก' ห้ามขึ้นก่อน F2064",
+      "handoffTo03Motion": "03: ห่วงจับแกว่งผ่านครั้งเดียว ปล่อยลำโพงโล่งก่อนคำว่า 'บางจาก' F2064",
+      "continuityLock": "Anchor paBangChak = F2064 ห้ามขึ้นซับล่วงหน้า",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2197,8 +2364,7 @@
     },
     {
       "shotId": "S35",
-      "beatId": "b11a_bts_6stations_counting",
-      "title": "เริ่มนับที่ต้นทาง",
+      "visual": "เริ่มนับที่ต้นทาง",
       "fps": 24,
       "frameInclusive": [
         2112,
@@ -2211,26 +2377,26 @@
       "durationFrames": 72,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [],
       "environment": [],
       "props": [],
       "signsAndUI": [
         {
-          "assetId": "sign_route_strip_e4_e5_6stations_red",
-          "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_red.png",
+          "assetId": "sign_route_strip_e4_e5_6stations_doors",
+          "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_doors.png",
           "source": "NEW_EP001",
-          "note": "Zoom right segment (E10 บางจาก #1), inbound travel RIGHT->LEFT"
+          "note": "V5.1 neutral Sukhumvit open-door palette; zoom right E10 บางจาก (#1), travel RIGHT->LEFT"
         },
         {
           "assetId": "bts_sign_e10_bangchak",
           "path": "creative/environments/handoff/props_library/Thai_Signs_BTS/bts_sign_e10_bangchak.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Optional inset reference"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D animated station reveal #1 บางจาก)",
-      "continuityLock": "ทิศทางขวาไปซ้ายตรงกับ S05/S36-40",
+      "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D reveal stop #1 บางจาก + ประตูแยก)",
+      "continuityLock": "ปัจจุบัน 18:14 พร้อมพงษ์; ใช้ผังสีปกติ V5.1",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2238,8 +2404,7 @@
     },
     {
       "shotId": "S36",
-      "beatId": "b11a_bts_6stations_counting",
-      "title": "สองกับสาม",
+      "visual": "สองกับสาม",
       "fps": 24,
       "frameInclusive": [
         2184,
@@ -2252,6 +2417,7 @@
       "durationFrames": 84,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2265,7 +2431,7 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "OTS over right shoulder"
+          "note": "OTS phone map"
         }
       ],
       "props": [
@@ -2282,7 +2448,7 @@
           "assetId": "phone_feed_1733_clip_map",
           "path": "episodes/EP001/art_production/ui/phone_feed_1733_clip_map.png",
           "source": "NEW_EP001",
-          "note": "Shows #2 อ่อนนุช & #3 พระโขนง right-to-left"
+          "note": "V5.1 neutral open-door phone map #2 อ่อนนุช -> #3 พระโขนง"
         },
         {
           "assetId": "bts_sign_e9_onnut",
@@ -2297,7 +2463,7 @@
       ],
       "p2RoughCutPlaceholders": [],
       "handoffTo03Motion": "03: นิ้ว TON เลื่อนไปอ่อนนุช หยุด แล้วไปพระโขนง แยก 2 จังหวะ",
-      "continuityLock": "ทิศเดียวกับ S35",
+      "continuityLock": "ทิศขวาไปซ้ายตรง S35/S37/S40",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2305,8 +2471,7 @@
     },
     {
       "shotId": "S37",
-      "beatId": "b11a_bts_6stations_counting",
-      "title": "สี่กับห้า",
+      "visual": "สี่กับห้า",
       "fps": 24,
       "frameInclusive": [
         2268,
@@ -2319,15 +2484,16 @@
       "durationFrames": 84,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [],
       "environment": [],
       "props": [],
       "signsAndUI": [
         {
-          "assetId": "sign_route_strip_e4_e5_6stations_red",
-          "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_red.png",
+          "assetId": "sign_route_strip_e4_e5_6stations_doors",
+          "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_doors.png",
           "source": "NEW_EP001",
-          "note": "Pan strip left revealing #4 เอกมัย & #5 ทองหล่อ"
+          "note": "Pan strip left keeping #3 anchored while opening doors at #4 เอกมัย & #5 ทองหล่อ"
         },
         {
           "assetId": "bts_sign_e7_ekkamai",
@@ -2341,8 +2507,8 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D graphic pan #4-#5)",
-      "continuityLock": "คงจุด #3 เป็นหลักก่อนเผย #4-#5",
+      "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D pan #4-#5 ประตูแยก)",
+      "continuityLock": "ใช้ผังสีปกติ V5.1",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2350,8 +2516,7 @@
     },
     {
       "shotId": "S38",
-      "beatId": "b11a_bts_6stations_counting",
-      "title": "หกคือที่ยืนอยู่",
+      "visual": "หกคือที่ยืนอยู่",
       "fps": 24,
       "frameInclusive": [
         2352,
@@ -2364,6 +2529,7 @@
       "durationFrames": 96,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2372,13 +2538,13 @@
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
@@ -2388,8 +2554,7 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Match-cut E5 on phone to real Phrom Phong sign overhead"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
@@ -2404,8 +2569,7 @@
         {
           "assetId": "sign_e5_phromphong",
           "path": "episodes/EP001/art_production/signs/sign_e5_phromphong.png",
-          "source": "NEW_EP001",
-          "note": "Hero reveal aligning with point #6"
+          "source": "NEW_EP001"
         },
         {
           "assetId": "phone_feed_1733_clip_map",
@@ -2414,7 +2578,7 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: มือถือลดออกจากเฟรม เผยป้าย E5 พร้อมพงษ์จริงเหนือไหล่",
+      "handoffTo03Motion": "03: มือถือลดจากเฟรม เผยป้าย E5 พร้อมพงษ์จริงตรงตำแหน่งจุด 6 เหนือคิววิน",
       "continuityLock": "จับคู่ E5 บนผังกับป้าย E5 พร้อมพงษ์จริง",
       "rights": {
         "internalOnly": true,
@@ -2423,8 +2587,7 @@
     },
     {
       "shotId": "S39",
-      "beatId": "b11b_protagonist_fear_cu",
-      "title": "เพิ่งเข้าใจ",
+      "visual": "เพิ่งเข้าใจ",
       "fps": 24,
       "frameInclusive": [
         2448,
@@ -2437,6 +2600,7 @@
       "durationFrames": 96,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2457,12 +2621,11 @@
         {
           "assetId": "sign_e5_phromphong",
           "path": "episodes/EP001/art_production/signs/sign_e5_phromphong.png",
-          "source": "NEW_EP001",
-          "note": "Soft bg out of focus"
+          "source": "NEW_EP001"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: TON กลืนน้ำลาย ริมฝีปากแยก สายตาไล่จากป้ายลงมาหาคนในคิว เท้าหลังไม่ขยับ",
+      "handoffTo03Motion": "03: TON กลืนน้ำลาย ริมฝีปากแยก สายตาไล่จากป้ายสู่คนในคิว เท้าหลังไม่ขยับ",
       "continuityLock": "ตัดเสียงรถเหลือเสียงหายใจ",
       "rights": {
         "internalOnly": true,
@@ -2471,8 +2634,7 @@
     },
     {
       "shotId": "S40",
-      "beatId": "b11c_bts_6stations_fail_flip",
-      "title": "ย้อนคำตอบสีเขียว",
+      "visual": "ย้อนคำตอบสีเขียว",
       "fps": 24,
       "frameInclusive": [
         2544,
@@ -2485,6 +2647,7 @@
       "durationFrames": 72,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [],
       "environment": [],
       "props": [],
@@ -2493,18 +2656,18 @@
           "assetId": "sign_route_strip_e4_e5_6stations_green",
           "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_green.png",
           "source": "NEW_EP001",
-          "note": "Start state flipping to red"
+          "note": "Start state from S24"
         },
         {
-          "assetId": "sign_route_strip_e4_e5_6stations_red",
-          "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_red.png",
+          "assetId": "sign_route_strip_e4_e5_6stations_doors",
+          "path": "episodes/EP001/art_production/signs/sign_route_strip_e4_e5_6stations_doors.png",
           "source": "NEW_EP001",
-          "note": "Final 6/6 red state; E4 อโศก greyed outside count; NO infected icons"
+          "note": "V5.1 CRITICAL: swap green E5 into splitting open-door pictogram matching other 5 stops (6/6), NORMAL BTS colors, NO red infection alert"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D graphic flip green E5 -> 6/6 red)",
-      "continuityLock": "หยุดที่ 6/6 อโศกสีเทานอกวงนับ",
+      "handoffTo03Motion": "03: ไม่มีคีย์ตัวละคร (2D graphic transition green E5 -> 6/6 open-door neutral strip)",
+      "continuityLock": "V5.1: ใช้สีเดียวกับผังปกติ ไม่สื่อว่ายืนยันผู้ติดเชื้อ; อโศกสีเทานอกวงนับ",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2512,8 +2675,7 @@
     },
     {
       "shotId": "S41",
-      "beatId": "b11c_bts_6stations_fail_flip",
-      "title": "ประตูที่คนลงได้",
+      "visual": "ประตูที่คนลงได้",
       "fps": 24,
       "frameInclusive": [
         2616,
@@ -2526,6 +2688,7 @@
       "durationFrames": 96,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -2535,16 +2698,22 @@
           "lockNote": "Owner recast lock replacing W16/T16; cast.csv untouched"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
         },
         {
-          "role": "ผู้โดยสารประกอบ (หญิง)",
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "13",
           "outfitId": "13A",
           "rig": "R02"
+        },
+        {
+          "role": "ตัวประกอบชาย 2 (เงาเทาพื้นหลัง)",
+          "characterId": "03",
+          "outfitId": "03A",
+          "rig": "R01"
         }
       ],
       "environment": [
@@ -2552,7 +2721,7 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Phrom Phong exit gate flowing into win queue"
+          "note": "Phrom Phong dual exit streams merging into win queue"
         }
       ],
       "props": [
@@ -2565,8 +2734,7 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05_hidden",
-          "note": "Occluded by foreground commuter shoulders"
+          "attachmentSocket": "chest_button_3_W05_hidden"
         }
       ],
       "signsAndUI": [
@@ -2577,7 +2745,7 @@
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: คนไหลเข้าคิวหลายทาง; G03 W05/T05 ยืนอยู่ก่อนแล้วแต่ไหล่อื่นบังบัตร",
+      "handoffTo03Motion": "03: สองกลุ่มจากทางออกสองฝั่งรวมเข้าแถวเดียวกัน; G03 W05/T05 อยู่ก่อนแล้ว ไหล่อื่นบังบัตร (คนระยะไกลใช้เงาเทา #566373)",
       "continuityLock": "ห้ามเผยบัตรเทปเหลืองก่อน S45-46",
       "rights": {
         "internalOnly": true,
@@ -2586,8 +2754,7 @@
     },
     {
       "shotId": "S42",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "คิวในฝน",
+      "visual": "คิวในฝน",
       "fps": 24,
       "frameInclusive": [
         2712,
@@ -2600,6 +2767,7 @@
       "durationFrames": 48,
       "priority": "P1",
       "artStatus": "READY_WITH_P2_PLACEHOLDER",
+      "crowdMode": "hero_plus_grey_silhouette_bg",
       "actors": [
         {
           "role": "พี่วินมอเตอร์ไซค์",
@@ -2621,10 +2789,16 @@
           "lockNote": "Owner recast lock replacing W16/T16; cast.csv untouched"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
+        },
+        {
+          "role": "ตัวประกอบหญิง (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
+          "characterId": "13",
+          "outfitId": "13A",
+          "rig": "R02"
         }
       ],
       "environment": [
@@ -2632,21 +2806,19 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Rain shelter win-moto queue WS"
+          "note": "Rain shelter win queue WS"
         }
       ],
       "props": [
         {
           "assetId": "t19_side_scooter_red",
           "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_scooter_red.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Lead win-moto departing left"
+          "source": "EXISTING_LIBRARY"
         },
         {
           "assetId": "t19_side_scooter_delivery",
           "path": "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_scooter_delivery.png",
-          "source": "EXISTING_LIBRARY",
-          "note": "Second moto waiting"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "signsAndUI": [
@@ -2657,10 +2829,10 @@
         }
       ],
       "p2RoughCutPlaceholders": [
-        "P2: Overhead rain shelter awning & puddle plane (pack_bkk_street + physics_fx.js rain)"
+        "P2: Rain shelter awning & wet puddle reflection (pack_bkk_street + physics_fx.js)"
       ],
-      "handoffTo03Motion": "03: พี่วิน 07/07A ขี่รถออกซ้าย คนหน้าแถวขยับ 2 ก้าว คนท้ายรอ",
-      "continuityLock": "วางตำแหน่ง G03 W05/T05 อยู่ข้างหน้า TON 1 คิว",
+      "handoffTo03Motion": "03: พี่วิน 07/07A ออกซ้าย คนหน้าเดิน 2 ก้าว คนท้ายรอ",
+      "continuityLock": "วาง G03 W05/T05 อยู่หน้า TON 1 คิว",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2668,8 +2840,7 @@
     },
     {
       "shotId": "S43",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "ตามเข้าแถว",
+      "visual": "ตามเข้าแถว",
       "fps": 24,
       "frameInclusive": [
         2760,
@@ -2682,6 +2853,7 @@
       "durationFrames": 72,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "hero_only",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2697,7 +2869,7 @@
           "lockNote": "Owner recast lock replacing W16/T16; cast.csv untouched"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -2707,8 +2879,7 @@
         {
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
-          "source": "EXISTING_LIBRARY",
-          "note": "Wet concrete pavement seam"
+          "source": "EXISTING_LIBRARY"
         }
       ],
       "props": [
@@ -2716,14 +2887,13 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05_hidden",
-          "note": "Still facing away from TON"
+          "attachmentSocket": "chest_button_3_W05_hidden"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: TON ก้าวตาม พื้นรองเท้าปักตรงรอยต่อแผ่นปูน G03 W05/T05 ข้างหน้าหยุดเหลื่อมกัน",
-      "continuityLock": "เชื่อมระยะเข้าสู่ S44-45",
+      "handoffTo03Motion": "03: TON ก้าวตาม รองเท้าปักรอยต่อแผ่นปูน G03 W05/T05 ข้างหน้าหยุดเหลื่อมกัน",
+      "continuityLock": "เชื่อมระยะเข้า S44-45",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2731,8 +2901,7 @@
     },
     {
       "shotId": "S44",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "โล่งแค่ชั่วครู่",
+      "visual": "โล่งแค่ชั่วครู่",
       "fps": 24,
       "frameInclusive": [
         2832,
@@ -2745,6 +2914,7 @@
       "durationFrames": 60,
       "priority": "P1",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "Protagonist (ตัวเอก)",
@@ -2770,8 +2940,8 @@
       "props": [],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: TON ผ่อนลมเหมือน S26; ขอบไหล่เสื้อฟ้า W05/T05 ริมซ้ายกระตุกก่อน TON เหลือบลงและกลั้นหายใจ",
-      "continuityLock": "ห้ามกลับแกนกล้อง",
+      "handoffTo03Motion": "03: TON ผ่อนลมเหมือน S26; ไหล่เสื้อฟ้า W05/T05 ริมซ้ายกระตุกก่อน TON เหลือบลงกลั้นหายใจ",
+      "continuityLock": "ไม่กลับแกน",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2779,8 +2949,7 @@
     },
     {
       "shotId": "S45",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "อะไรที่แขน",
+      "visual": "อะไรที่แขน",
       "fps": 24,
       "frameInclusive": [
         2892,
@@ -2793,6 +2962,7 @@
       "durationFrames": 60,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "hero_only",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -2802,7 +2972,7 @@
           "lockNote": "Owner recast lock replacing W16/T16; cast.csv untouched"
         },
         {
-          "role": "ผู้โดยสารประกอบ (ชาย)",
+          "role": "ตัวประกอบชาย (สีจริงแถวหน้า / เงาเทาพื้นหลัง)",
           "characterId": "01",
           "outfitId": "01A",
           "rig": "R01"
@@ -2813,7 +2983,7 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Peek gap between bystander shoulders"
+          "note": "Peek gap between shoulders"
         }
       ],
       "props": [
@@ -2822,13 +2992,13 @@
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
           "attachmentSocket": "chest_button_3_W05",
-          "note": "CRITICAL F2940: plastic clip taps REAL 3rd front button of W05/T05 shirt as fabric pulls taut"
+          "note": "CRITICAL F2940: plastic clip taps REAL 3rd front button of W05/T05 shirt"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: คิวเป๊ะตาม V4 — มือซ้าย G03 เริ่มยก F2904, แตะต้นแขนขวา F2922, ผ้าตึงรั้งสายบัตร F2926, คลิปกระทบกระดุมเม็ดที่ 3 จริง F2940 (หยุดก่อนเห็นหน้า)",
-      "continuityLock": "จุดยึดกระดุมหน้าจริงเม็ดที่ 3 ของ W05/T05; ซับหลบมือ",
+      "handoffTo03Motion": "03: มือซ้าย G03 ยก F2904 แตะต้นแขนขวา F2922 ผ้าตึง F2926 คลิปกระทบกระดุมหน้าจริงเม็ดที่ 3 F2940 หยุดก่อนเห็นหน้า",
+      "continuityLock": "จุดยึดกระดุมหน้าจริงเม็ดที่ 3 ของ W05/T05",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2836,8 +3006,7 @@
     },
     {
       "shotId": "S46",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "เทปเหลือง",
+      "visual": "เทปเหลือง",
       "fps": 24,
       "frameInclusive": [
         2952,
@@ -2850,6 +3019,7 @@
       "durationFrames": 72,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -2864,7 +3034,7 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Macro rear-right shoulder framing"
+          "note": "Macro rear-right shoulder"
         }
       ],
       "props": [
@@ -2873,13 +3043,13 @@
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
           "attachmentSocket": "chest_button_3_W05",
-          "note": "CRITICAL: Yellow tape #F2C92E 28-deg down-left 18x12mm; lanyard swings past rest then settles >=18f near X45% Y48%; shoulder hides face"
+          "note": "Yellow tape #F2C92E 28-deg down-left 18x12mm; swings past rest then holds >=18f near X45% Y48%; shoulder hides face"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: สายบัตรแกว่งเลยจุดพักแล้วคืนครึ่งระยะ นิ่งอย่างน้อย 18f วางรอยพับใกล้ X45% Y48% เพื่อ match-cut เข้า S47",
-      "continuityLock": "งดพากย์และซับ; ห้ามกลับด้านซ้ายขวา",
+      "handoffTo03Motion": "03: สายบัตรแกว่งเลยจุดพักแล้วคืนครึ่งระยะ นิ่ง >=18f ใกล้ X45% Y48% เพื่อ match-cut เข้า S47",
+      "continuityLock": "ห้ามกลับด้านซ้ายขวา งดพากย์และซับ",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2887,8 +3057,7 @@
     },
     {
       "shotId": "S47",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "ภาพก่อนถูกบัง",
+      "visual": "ภาพก่อนถูกบัง",
       "fps": 24,
       "frameInclusive": [
         3024,
@@ -2901,15 +3070,17 @@
       "durationFrames": 48,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
-          "role": "G01 เสื้อส้มกุมแขนซ้าย",
+          "role": "G01 ลุงเสื้อส้ม (เก็บวิทยุ/กุมแขนซ้าย)",
           "characterId": "26",
           "outfitId": "26A",
-          "rig": "R01"
+          "rig": "R01",
+          "lockNote": "V5.1 unified role across S01, S02, S12, S13, S14, S16"
         },
         {
-          "role": "G02 เสื้อเทามือขวาพันผ้า",
+          "role": "G02 เสื้อเทา (มือขวาพันผ้าหลัง S14)",
           "characterId": "W08",
           "outfitId": "T08",
           "rig": "R02"
@@ -2936,20 +3107,19 @@
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
           "attachmentSocket": "chest_button_3_W05",
-          "note": "Exact S14 render footage: play F736-742 (7f) then freeze F742 for 41f = 48f total (V4); NO red circle overlay"
+          "note": "Play exact S14 render F736-742 (7f) then freeze F742 for 41f = 48f total; NO red circle"
         }
       ],
       "signsAndUI": [
         {
           "assetId": "phone_feed_1750_asok_overlay",
           "path": "episodes/EP001/art_production/ui/phone_feed_1750_asok_overlay.png",
-          "source": "NEW_EP001",
-          "note": "Same 17:50 Asok frame"
+          "source": "NEW_EP001"
         }
       ],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: ใช้เรนเดอร์จริงจาก S14 (V4: F736-742 ต่อเนื่อง 7f + ค้าง F742 อีก 41f รวม 48f; เทียบรอยพับ X45% Y48% ห้ามกลับด้าน)",
-      "continuityLock": "ห้ามวาดแทน ห้ามกลับซ้ายขวา ห้ามตีวงเฉลย (หมายเหตุ: V4 กำหนด F736-742 + ค้าง 41f รวม 48f; V3 เดิมคือ F736-745 + ค้าง 38f — ยึด V4 ตามมติเจมส์)",
+      "handoffTo03Motion": "03: ใช้เรนเดอร์จริง S14 (F736-742 ต่อเนื่อง 7f + ค้าง F742 อีก 41f รวม 48f) ห้ามกลับซ้ายขวา",
+      "continuityLock": "ห้ามวาดแทน ห้ามกลับด้าน ห้ามตีวงเฉลย",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
@@ -2957,8 +3127,7 @@
     },
     {
       "shotId": "S48",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "จำได้แล้ว",
+      "visual": "จำได้แล้ว",
       "fps": 24,
       "frameInclusive": [
         3072,
@@ -2971,6 +3140,7 @@
       "durationFrames": 120,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -2999,13 +3169,12 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05",
-          "note": "Focus pulls from yellow tape lanyard to cheek edge in first 18f"
+          "attachmentSocket": "chest_button_3_W05"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: G03 W05/T05 คลายมือ หยุด แล้วเริ่มหันแค่คางที่ F3132; TON ชะงักไม่ถอย (เช็กไหล่ไม่ลอยขณะ dolly zoom)",
+      "handoffTo03Motion": "03: G03 W05/T05 คลายมือ หยุด แล้วเริ่มหันแค่คาง F3132 (ตรง anchor resumeKhun=3132 หลัง pause 3120-3131); TON ชะงักไม่ถอย",
       "continuityLock": "ล็อกความต่อเนื่องหลังไหล่ W05/T05",
       "rights": {
         "internalOnly": true,
@@ -3014,8 +3183,7 @@
     },
     {
       "shotId": "S49",
-      "beatId": "b12_win_queue_dolly_zoom_coldcut",
-      "title": "ไม่ให้เห็นตา",
+      "visual": "ไม่ให้เห็นตา",
       "fps": 24,
       "frameInclusive": [
         3192,
@@ -3028,6 +3196,7 @@
       "durationFrames": 48,
       "priority": "P0",
       "artStatus": "READY",
+      "crowdMode": "none",
       "actors": [
         {
           "role": "G03 เสื้อฟ้า (บัตรเทปเหลือง)",
@@ -3042,7 +3211,7 @@
           "assetId": "pack_bkk_street",
           "path": ".agents/skills/wit-stage-onescene/packs/pack_bkk_street.js",
           "source": "EXISTING_LIBRARY",
-          "note": "Foreground shelter pillar slicing eye line"
+          "note": "Foreground pillar slicing eye line"
         }
       ],
       "props": [
@@ -3050,14 +3219,13 @@
           "assetId": "prop_g03_card_yellow_tape",
           "path": "creative/p3g/art/prop_g03_card_yellow_tape/prop_g03_card_yellow_tape.glb",
           "source": "EXISTING_P3G",
-          "attachmentSocket": "chest_button_3_W05",
-          "note": "Still lanyard + chin held in same frame F3227-3238"
+          "attachmentSocket": "chest_button_3_W05"
         }
       ],
       "signsAndUI": [],
       "p2RoughCutPlaceholders": [],
-      "handoffTo03Motion": "03: คาง W05/T05 หมุนต่อแล้วหยุดกึก F3227-3238 สายบัตรนิ่ง เสาเฉือนแนวดวงตา ตัดดำสนิท F3239 ก่อนเห็นตา",
-      "continuityLock": "ตัดดำ F3239 หยุดทุกเสียง ไม่ขึ้นเครดิตหรือเฉลย",
+      "handoffTo03Motion": "03: คางหมุนต่อแล้วหยุดกึก F3227-3238 ค้างเทปเหลืองกับคางในกรอบเดียว เสาเฉือนแนวดวงตา ตัดดำ F3239 ก่อนเห็นตา",
+      "continuityLock": "ตัดดำ F3239 หยุดทุกเสียง ไม่ขึ้นเครดิต",
       "rights": {
         "internalOnly": true,
         "verifiedForExternalRelease": false
