@@ -1,5 +1,9 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 28 ธ.ค. 2026)
 
+## EP001 V5.1 • Visual Pass 01
+
+ตรวจภายในที่ wit/ep001/visual-pass-01 อิง 47b18b5 ใช้ art 9f4f617 และ sampler 51a818e สร้างภาพใหม่ 40 ช็อต เก็บคัตเดิม 9 ช็อต ดู episodes/EP001/onescene_v1/visual_pass/README.md ก่อนทำงานต่อ ยังรอเสียงพากย์ V5.1 และตรวจรายละเอียด 30 ช็อต ยังไม่เผยแพร่
+
 > **ทิศทางล่าสุดจากเจ้าของ:** ระบบผลิตหลักคือ **Stage 2.5D (HD-2D, Three.js + SwiftShader) + P9 + Studio + Gemini TTS + QC/Delivery** · **EP001 จะรีบูตใหม่ทั้งหมดบนระบบ 2.5D** (งาน EP001 2D ยุคเก่า V1/V2/v1.4 และประวัติก่อน 2.5D ปิดเข้า Archive ที่ [`docs/archive/PROJECT_STATUS_PRE_25D.md`](docs/archive/PROJECT_STATUS_PRE_25D.md) — ไม่ต้องเปิดอ่านเป็นค่าเริ่มต้น) · **เสียงและ Asset ที่ใช้ซ้ำได้** (Signature B, Charon TTS, Casting, P9, `T14–T48`) รวมไว้ใน [ASSET_INDEX.md](ASSET_INDEX.md) · โฟลเดอร์ Drive หลัก: [`What if : Thailand`](https://drive.google.com/drive/folders/1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD) (`1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD`)
 
 ---
