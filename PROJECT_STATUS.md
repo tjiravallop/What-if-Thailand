@@ -6,9 +6,11 @@
 
 ## สิบเรื่องจบในตอน • ไอเดียผ่านทั้งชุด
 
-[สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต อีกแปดเรื่องอยู่ขั้นแนวคิด
+[สิบแนวคิด](episodes/standalone/ten/README.md) • เริ่ม [ห้องนี้มีผี V1](episodes/standalone/ten/01-ghost/README.md) บน `wit/standalone/ten-01-ghost` รอ 00 ตรวจบทกับ 43 ช็อต 3,240 เฟรม ออฟไลน์พบ 33 คิว Charon รอตรวจ VM และเตรียมภาพก่อนผลิต อีกเจ็ดเรื่องอยู่ขั้นแนวคิด
 
 [ผู้โดยสารคนสุดท้าย V1](episodes/standalone/ten/02-last-bus/README.md) บน `wit/standalone/ten-02-bus` รอ 00 ตรวจบทและช็อต 45 ช็อต 3,240 เฟรม 29 คิว Charon 16 ช็อตเว้นเสียง ยังขาดฉากในรถ ลานสะพาน และเสียงจริง
+
+[ข้าวกล่องวันพรุ่งนี้ V1](episodes/standalone/ten/03-lunchbox/README.md) บน `wit/standalone/ten-03-lunchbox` รอ 00 ตรวจบทและ 45 ช็อต 3,240 เฟรม 32 คิว Charon 13 ช็อตเว้นเสียง ยังไม่ได้ผลิตภาพหรือเสียง ตรวจ VM ก่อนเจน
 
 ---
 
