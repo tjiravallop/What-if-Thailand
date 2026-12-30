@@ -24,7 +24,7 @@ function collect(track,{actor,surface,pan=0}){
     emit('fall_impact','hands',(p.arms[0].hand[0]+p.arms[1].hand[0])/2)
     impact=true
    }
-   if(id==='stop'){
+   if(id==='stop'||id==='f3.brake'){
     if(!impact&&path[i].support>=0){
      const s=path[i].support,leg=p.legs[s>>1],part=s%2?'toe':'heel'
      emit('brake_stop',(s<2?'R':'L')+'.'+part,leg[part][0])
@@ -46,7 +46,33 @@ function collect(track,{actor,surface,pan=0}){
  }
  return {fps:24,events,hold_windows}
 }
-module.exports={collect}
+// Terrain owns the samples. Accept a constant patch or sample by the actual contact.
+function collectWithTerrain(track,opts){
+ const data=collect(track,opts)
+ let last=-Infinity
+ data.events=data.events.filter(e=>{
+  if(!track.acting)return true
+  e.foot=e.part[0]
+  if(e.type!=='foot_contact')return true
+  if(e.frame-last<4)return false
+  last=e.frame
+  return true
+ })
+ if(opts.terrain!=null)for(const e of data.events){
+  const patch=typeof opts.terrain==='function'?opts.terrain({...e,at_m:[...e.at_m]}):opts.terrain
+  if(patch==null)continue
+  if(typeof patch!=='object'||Array.isArray(patch))throw Error('Invalid terrain')
+  for(const [key,v] of Object.entries(patch)){
+   const valid=key==='step_index'?v===null||Number.isInteger(v):
+    key==='terrain_segment'?['flat','stair_down','stair_up','ramp_up','ramp_down','platform','train_floor','landing'].includes(v):
+    ['ground_height','slope_angle'].includes(key)&&Number.isFinite(v)
+   if(!valid)throw Error('Invalid terrain '+key)
+   e[key]=v
+  }
+ }
+ return data
+}
+module.exports={collect:collectWithTerrain}
 
 function masters({path,samples,ranges,start},actor,surface,pan){
  const events=[],hold_windows=[],air=[0,0]

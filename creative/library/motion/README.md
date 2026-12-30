@@ -64,3 +64,42 @@ python find.py --status MISSING
 - เรียก `collect(WitMotion.compile(cfg), {actor:'G03',surface:'landing_tile'})` จาก contacts.cjs ส่งแยกต่อ actor ตรวจการลงหลังยกเท้าอย่างน้อย 2 เฟรม เว้นก้าวอย่างน้อย 4 เฟรม เบรกตรวจสัมผัสตั้งแต่ครึ่ง Blend ล็อก marker ที่รับน้ำหนักต่อเนื่องบนแกนเดิน
 - [ตัวอย่างส่ง 04](events-f3.json) ใช้ frame รวม, foot R/L, part จุดสัมผัส, at_m โลก +Y ขึ้น, speed_mps ความเร็วสะโพกเฉลี่ยจาก ±2 เฟรม, pan และ surface จากผู้เรียก ส่ง turn_pivot ครั้งแรกต่อท่าเมื่อ face ต่ำกว่า 0.85 และปลายเท้าขวาปักตามคีย์ F3 นี้ ห้ามยึด F162 ตายตัว หาก 04 เลือกใช้ scuff กับ selector 81afe91 ใช้ forAudio04(data) เพียงชุดเดียว เก็บ source_type เดิมไว้
 - ตั้ง F3 ไปยัง pose_rig/output ตาม setup.cjs แล้วรัน `node hardening.cjs`, `node test.cjs`, `python test_search.py` ตรวจ 3 ชุดทั้งไปและย้อน ตรวจ marker โลกที่เลือกเป็นเท้าปัก 196 ช่วงต่อชุด ค่าคลาดต่ำกว่า 1e-9 เมตร ตรวจภาพ Canvas บางเฟรมกับ OneScene binding และเทียบ JSON 32 เหตุการณ์เดิม การทดสอบนี้ไม่วัดการไถลในภาพจากกล้องจริง
+
+## Universal Acting • Phase 1
+
+[สกิลในคลัง](SKILL.md) · [ตาราง Motion ID, Preview และผลตรวจ](ACTING.md) · [Recipes](acting-recipes.json) · [Schema](acting.schema.json)
+
+โหลด acting.js ต่อจาก adapter.js ก่อนใช้ WitMotion.init หรือ compile เตรียมตัวละครมนุษย์แบบเดี่ยวตาม PHASE2.md เลือกสูตรที่ตรวจจากทะเบียนแล้ว
+
+```js
+const recipe = recipes.find(r => r.id === 'A04')
+const cfg = {id:'ACT1', pair:'W05/T05', type:'p9', height:1.68,
+  motionTrack:{at:[0,0,0], start:305, acting:{recipe, controls:{
+    transition:'f3', direction:90, speed:1, intensity:1
+  }}}}
+const track = WitMotion.compile(cfg)
+const data = require('./contacts.cjs').collect(track, {
+  actor:cfg.id, surface:'landing_tile',
+  terrain:e=>({ground_height:e.at_m[1],step_index:null,slope_angle:0,terrain_segment:'landing'})
+})
+```
+
+- direction คือ yaw องศา speed 0.5–2 ใช้ย่อขยายเวลาท่า intensity 0–1.25 ปรับมุมมองและความเอียงศีรษะ โดยเว้นท่าพร็อพจากการปรับเอียง
+- anticipation ระบุเฟรมเตรียมเข้าท่าถัดไปทั้งสองรอยต่อ recovery ค้างหลังจังหวะสุดท้าย ทั้งคู่ 0–48 เฟรม ระบุ duration เป็นจำนวนเฟรมรวมเมื่อล็อกเวลา ระบบกันช่วงเปลี่ยนและค้างก่อนแบ่งส่วนที่เหลือตามสัดส่วน ห้ามใช้ duration ต่ำกว่าผลรวมดังกล่าวบวก 6 เฟรม
+- pose ผสมข้อต่อ P9 ส่วน f3 ใช้ F3Rig.sequence วิ่งเข้าเบรกของ A04 ก่อนต่อ pant ด้วย pose เสมอ ใช้ cycles เฉพาะ gait การปรับเวลาใหม่ต้องตรวจ Contact ทุกครั้ง
+- terrain รับ object หรือ callback ต่อ Event ตาม contract_proposal.json ที่ 27b1d12 ใช้เพื่อแนบข้อมูลเท่านั้น ตำแหน่งพื้นและทางเดินเป็นของ OneScene ละ terrain เพื่อคงสัญญาเดิม
+- ผล QA ใช้หน่วย มม. slip กับ other วัดต่อเฟรม peak กับ seam วัดผลต่างอันดับสอง peakAt คือ [เฟรมท้องถิ่น, index ใน WitMotion.joints] ส่วน cross เก็บ [เฟรมท้องถิ่น, ข้างแขน]
+- เรียกจากโฟลเดอร์นี้ โดยตั้ง F3 ตาม setup.cjs ใช้ Node พร้อม @napi-rs/canvas, FFmpeg และ Python พร้อม jsonschema
+
+```sh
+python acting.py เดิน --emotion ระแวง
+python -B test_acting.py
+node acting-test.cjs
+node acting-qa.cjs
+node hardening.cjs
+node test.cjs
+mkdir -p /tmp/acting-output
+node acting-preview.cjs /tmp/acting-output
+```
+
+ตัวเลือก `node acting-qa.cjs /tmp/acting-output` เขียนรายงานและ Events ใหม่ไว้เปรียบเทียบ ก่อนเรนเดอร์ให้ใช้โฟลเดอร์ที่ยังไม่มีคลิปชื่อเดียวกัน

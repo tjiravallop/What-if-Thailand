@@ -108,22 +108,25 @@
   return {master:true,waypoints,unit:2*scale,pose,draw,path,start,end:start+count,ranges,samples}
  }
  function compile(cfg){
-  const {pair,height=1.72,motionTrack:track}=cfg
+  const {pair,height=1.72}=cfg
+  let track=cfg.motionTrack
+  const acting=track?.acting?root.WitActing.plan(track,pair):null
+  if(acting)track={...track,clips:acting.clips,yaw:acting.yaw}
   if(!track||!track.clips?.length||!pair||cfg.zombie||pair.includes('/Z')||cfg.waypoints?.length)
    throw Error('motionTrack needs human pair and owns its waypoints')
   const {at,yaw=0,start=0}=track
   if(at?.length!==3||!at.every(Number.isFinite)||!Number.isFinite(yaw)||!Number.isInteger(start)||start<0||!(Number.isFinite(height)&&height>0))
    throw Error('Invalid anchor or height')
-  if(track.clips.some(c=>masterIds.includes(c.id)))return compileMaster(pair,height,track)
+  if(!acting&&track.clips.some(c=>masterIds.includes(c.id)))return compileMaster(pair,height,track)
   const frames=[],ranges=[]
   for(const [index,clip] of track.clips.entries()){
-   if(!ids.includes(clip.id))throw Error('Unsupported motion '+clip.id)
+   if(!acting&&!ids.includes(clip.id))throw Error('Unsupported motion '+clip.id)
    const n=clip.frames??F3Scenes.index[clip.id].frames, blend=clip.blend??0
    if(!Number.isInteger(n)||n<2||!Number.isInteger(blend)||blend<0||(!frames.length&&blend))
     throw Error('Invalid frames or blend')
    const first=frames.length
    const prev=frames.at(-1)
-   for(let i=1;i<=blend;i++)frames.push({id:clip.id,u:0,prev,w:ease(i/(blend+1))})
+   for(let i=1;i<=blend;i++)frames.push({index,tick:frames.length,id:clip.id,u:0,prev:acting?.native&&index===1?null:prev,w:ease(i/(blend+1))})
    // Ease the source clock into/out of an explicit transition. Keep
    // interior cadence linear and both endpoint samples exact.
    const ramp=Math.min(4,(n-1)/3)
@@ -132,7 +135,7 @@
    for(let i=0;i<n;i++){
     const left=n-1-i
     const u=i<lead?i*i/(2*lead*span):left<tail?1-left*left/(2*tail*span):(i-lead/2)/span
-    frames.push({id:clip.id,u})
+    frames.push({index,tick:frames.length,id:clip.id,u:acting?acting.clock(clip,i,lead,tail):u})
    }
    ranges.push({id:clip.id,first:start+first,action:start+first+blend,end:start+frames.length})
   }
@@ -141,7 +144,7 @@
   const idle=F3Scenes.project(F3Scenes.sample('f3.idleBreath',0,pair),90).list[0].p
   const unit=height/(Math.abs(idle.face[1])+34*idle.limbWidth)
   function sample(frame,view){
-   const sc=F3Scenes.sample(frame.id,frame.u,pair)
+   const sc=acting?acting.sample(frame):F3Scenes.sample(frame.id,frame.u,pair)
    const {p,a}=F3Scenes.project(sc,view).list[0]
    if(frame.prev){
     const old=sample(frame.prev,view),points=joints(old.p)
@@ -149,13 +152,25 @@
     const arc=Math.atan2(Math.sin(p.head-old.p.head),Math.cos(p.head-old.p.head))
     p.head=old.p.head+arc*frame.w
    }
-   return {p,face:a.face,pan:sc.pan/2}
+   return {p,face:a.face,phone:a.phone,pan:sc.pan/2}
   }
   // Smooth sudden second differences only. Mutate projected points in place so
   // F3Motion's existing paint callbacks keep the same joint references.
   function pose(i,view=90){
    const cur=sample(frames[i],view)
-   if(i>0&&i<frames.length-1){
+   // Filter the free limb before computing support. Keep ground heights exact.
+   if(acting&&i>0&&i<frames.length-1){
+    const points=[-2,-1,1,2].map(d=>joints(sample(frames[Math.min(frames.length-1,Math.max(0,i+d))],view).p))
+    joints(cur.p).forEach((v,k)=>{
+     const foot=k>=9&&(k-9)%5>=2
+     const gain=foot?Math.min(1,Math.max(0,(-v[1]-1.5)/12)):1
+     v.forEach((x,j)=>{
+      const target=(points[0][k][j]+4*points[1][k][j]+6*x+4*points[2][k][j]+points[3][k][j])/16
+      v[j]=mix(x,target,gain)
+     })
+    })
+   }
+   if(!acting&&i>0&&i<frames.length-1){
     const before=joints(sample(frames[i-1],view).p),after=joints(sample(frames[i+1],view).p)
     joints(cur.p).forEach((v,k)=>{
      const d=v.map((x,j)=>(before[k][j]+after[k][j])*.5-x)
@@ -214,7 +229,7 @@
    })
    path.push({offset,hip,distance,support,pan:cur.pan,raw,shuffle})
    // Keep the original planted trajectory independent of swing filtering.
-   arcs.push({run:cur.p.key==='runPanic'&&!f.prev,legs:cur.p.legs.map(l=>({
+   arcs.push({run:acting?['run','runPanic','brake'].includes(cur.p.key):cur.p.key==='runPanic'&&!f.prev,legs:cur.p.legs.map(l=>({
     toe:[l.toe[0]+offset,l.toe[1]],clearance:-Math.max(l.toe[1],l.heel[1])
    }))})
    last=feet
@@ -230,6 +245,14 @@
     const weight=.92*ease(Math.min(1,(clearance-3)/(window[0].run?24:10)))
     const delta=toe.map((v,j)=>weight*window.reduce((sum,a,n)=>
      sum+[1,4,6,4,1][n]*(a.legs[k].toe[j]-v),0)/16)
+    if(acting){
+     // Reduce snap at toe-off using the next free samples, leaving contacts intact.
+     for(let j=0;j<2;j++){
+      const prev=window[1].legs[k],next=window[3].legs[k]
+      const err=(prev.toe[j]+next.toe[j])/2-toe[j]
+      if(prev.clearance<=3||next.clearance<=3)delta[j]=err*.66
+     }
+    }
     delta[1]=Math.min(delta[1],clearance-3)
     return delta
    })
@@ -242,10 +265,17 @@
   const waypoints=path.map(({distance},i)=>({frame:start+i,yaw,autoYaw:false,
     at:[at[0]+distance*Math.sin(yaw*rad),at[1],at[2]+distance*Math.cos(yaw*rad)]}))
   function draw(g,f,view){
-   const i=f-start,{p,face}=pose(i,view)
+   const i=f-start,{p,face,phone}=pose(i,view)
+   if(acting&&phone==='ground'){
+    const pick=frames.findIndex(frame=>frame.index===0&&frame.u>=.5)
+    if(pick>=0){
+     const grip=pose(pick,view).p.arms[0].hand
+     p.groundPhone=grip[0]+(path[pick].offset-path[i].offset)*Math.sin(view*rad)
+    }
+   }
    return paint(g,p,face,path[i].hip*Math.sin(view*rad))
   }
-  return {waypoints,unit,pose,draw,path,start,end,ranges}
+  return {waypoints,unit,pose,draw,path,start,end,ranges,acting:!!acting}
  }
  function paint(g,p,face,center){
    g.save()
@@ -256,6 +286,7 @@
     p.drawSkirt=hem
     for(const leg of p.legs)leg.layer=(p.hip[2]+p.neck[2])/2-2+leg.s*.2*Math.sin(p.yaw)
    }
+   if(p.groundPhone!=null)F3Scenes.art.phone(g,p.groundPhone,-5,Math.PI/2,.76)
    P9.drawPart(g,{face},p,'motion')
    g.restore()
    return p
