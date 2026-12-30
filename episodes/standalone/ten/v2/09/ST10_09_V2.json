@@ -1,0 +1,4340 @@
+{
+  "id": "ST10_09",
+  "title": "คะแนนความดี",
+  "version": "V2",
+  "gate": "HOLD",
+  "scriptStatus": "IDEA_APPROVED_SCRIPT_REVIEW",
+  "source": "episodes/standalone/ten/v2/durations.txt",
+  "sourceSHA256": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 2328,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": [],
+    "note": "Offline review only. Keep silent takes. Do not prepend another signature."
+  },
+  "mixWindows": [
+    [
+      0,
+      69
+    ],
+    [
+      72,
+      141
+    ],
+    [
+      144,
+      201
+    ],
+    [
+      204,
+      237
+    ],
+    [
+      240,
+      285
+    ],
+    [
+      288,
+      321
+    ],
+    [
+      398,
+      439
+    ],
+    [
+      446,
+      487
+    ],
+    [
+      626,
+      679
+    ],
+    [
+      686,
+      763
+    ],
+    [
+      770,
+      823
+    ],
+    [
+      926,
+      979
+    ],
+    [
+      986,
+      1027
+    ],
+    [
+      1226,
+      1279
+    ],
+    [
+      1286,
+      1339
+    ],
+    [
+      1382,
+      1435
+    ],
+    [
+      1478,
+      1519
+    ],
+    [
+      1526,
+      1603
+    ],
+    [
+      1634,
+      1675
+    ],
+    [
+      1682,
+      1747
+    ],
+    [
+      1826,
+      1879
+    ],
+    [
+      1934,
+      1987
+    ],
+    [
+      1992,
+      2025
+    ],
+    [
+      2078,
+      2131
+    ],
+    [
+      2186,
+      2251
+    ],
+    [
+      2258,
+      2323
+    ]
+  ],
+  "proposedEventNames": [
+    "disclaimer",
+    "titleIn",
+    "titleOut",
+    "offline",
+    "online",
+    "publish",
+    "award",
+    "blockLens",
+    "cutBlack"
+  ],
+  "syncNote": "คิวเสียงใช้เฟรมรวมทั้งเรื่อง ลดบรรยากาศใต้คำพากย์ ทวนเสียงติ๊งตอนก้องได้แต้ม งดเสียงรางวัลช่วงไข่ดาว",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "1 • ใครเห็นก่อน",
+      "visual": "มือเสื้อเหลืองตะครุบขวดก่อนปลายไม้กวาดของพี่เดชจะถึง ทั้งคู่สบตา",
+      "tc": "00:00+00–00:03+00",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "sourceLine": "B　พี่ ๆ ขวดนี้ผมเห็นก่อน!",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ชิดพื้นเงยตามขวด",
+      "motion": "grab",
+      "acting": "ก้องกอดขวด เดชเลิกคิ้ว",
+      "sfx": "พลาสติกยุบ ไม้กวาดหยุด",
+      "direction": "รีบจองสิทธิ์",
+      "anchor": "F0 พลาสติกยุบ ไม้กวาดหยุด",
+      "environment": "T34",
+      "assetNeeds": "ขวดฝาฟ้า ไม้กวาด",
+      "cast": {
+        "เดช": "02/02A",
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ขวดฝาฟ้า ไม้กวาด",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่ ๆ ขวดนี้ผมเห็นก่อน!",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        0,
+        69
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พี่ ๆ ขวดนี้ผมเห็นก่อน!",
+          "firstFrame": 0,
+          "lastFrame": 69
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S01"
+      ],
+      "takeId": "ST10_09_V2_S01",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 0,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "1 • ใครเห็นก่อน",
+      "visual": "ก้องหย่อนขวดลงถังรีไซเคิลติดตรารูปหัวใจ สายรัดข้อมือเหลืองสว่าง",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… คนไทยเอาคะแนนความดี",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ตามขวดลงถัง",
+      "motion": "pick",
+      "acting": "ยิ้มมุมปาก",
+      "sfx": "ขวดกลิ้งในถัง",
+      "direction": "เปิดคำถาม",
+      "anchor": "F72 ขวดกลิ้งในถัง",
+      "environment": "T34",
+      "assetNeeds": "ถัง ข้อมือเหลือง",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ถัง ข้อมือเหลือง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… คนไทยเอาคะแนนความดี",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        72,
+        141
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… คนไทยเอาคะแนนความดี",
+          "firstFrame": 72,
+          "lastFrame": 141
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S02"
+      ],
+      "takeId": "ST10_09_V2_S02",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 0,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "1 • ใครเห็นก่อน",
+      "visual": "จอก้องขึ้น เก็บขยะ +1 แล้วกดแลก ขึ้นเงินเข้า 1 บาท คงเหลือ 0 แต้ม",
+      "tc": "00:06+00–00:08+12",
+      "f0": 144,
+      "f1": 203,
+      "frames": 60,
+      "sourceLine": "B　ไปแลกเป็นเงินสดได้ล่ะครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ผ่านไหล่ขวาเข้าโทรศัพท์",
+      "motion": "scroll",
+      "acting": "กดด้วยนิ้วโป้ง",
+      "sfx": "ติ๊งสั้น เหรียญลง",
+      "direction": "เน้นเงินสด",
+      "anchor": "F144 ติ๊งสั้น เหรียญลง",
+      "environment": "T34",
+      "assetNeeds": "มือถือเคสเหลือง UI แลกเงิน",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือเคสเหลือง UI แลกเงิน",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "ไปแลกเป็นเงินสดได้ล่ะครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        144,
+        201
+      ],
+      "voiceBudgetFrames": 58,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไปแลกเป็นเงินสดได้ล่ะครับ?",
+          "firstFrame": 144,
+          "lastFrame": 201
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S03"
+      ],
+      "takeId": "ST10_09_V2_S03",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 1,
+        "kongRedeemed": 1,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S04",
+      "scene": "1 • ใครเห็นก่อน",
+      "visual": "พี่เดชในชุดเก็บขยะมองสายรัดสีกรม ยอด 9 แต้ม ป้ายหลังถัง 1 แต้มเท่ากับ 1 บาท",
+      "tc": "00:08+12–00:10+00",
+      "f0": 204,
+      "f1": 239,
+      "frames": 36,
+      "sourceLine": "B　แต้มละบาท",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "จากป้ายมาข้อมือ",
+      "motion": "glance",
+      "acting": "ถอนใจ",
+      "sfx": "ตลาดเที่ยงเริ่มชัด",
+      "direction": "บอกกติกาสั้น ๆ",
+      "anchor": "F204 ตลาดเที่ยงเริ่มชัด",
+      "environment": "T34",
+      "assetNeeds": "ชุดสะท้อนแสง ป้ายอัตรา",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ชุดสะท้อนแสง ป้ายอัตรา",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "แต้มละบาท",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        204,
+        237
+      ],
+      "voiceBudgetFrames": 34,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แต้มละบาท",
+          "firstFrame": 204,
+          "lastFrame": 237
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S04"
+      ],
+      "takeId": "ST10_09_V2_S04",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S05",
+      "scene": "1 • ใครเห็นก่อน",
+      "visual": "ก้องยกกล้อง เดชกวาดพื้นว่าง ป้ายชื่อ พี่เดช บนชุดเก็บขยะ",
+      "tc": "00:10+00–00:12+00",
+      "f0": 240,
+      "f1": 287,
+      "frames": 48,
+      "sourceLine": "D　ตลาดสะอาดจน…",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "กว้างผ่านรถเข็น",
+      "motion": "shrug",
+      "acting": "เดชยักไหล่",
+      "sfx": "ไม้กวาดครูดพื้น",
+      "direction": "ทิ้งคำสุดท้ายให้ค้าง",
+      "anchor": "F240 ไม้กวาดครูดพื้น",
+      "environment": "T34",
+      "assetNeeds": "รถเข็น ถัง",
+      "cast": {
+        "เดช": "02/02A",
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รถเข็น ถัง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "ตลาดสะอาดจน…",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        240,
+        285
+      ],
+      "voiceBudgetFrames": 46,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ตลาดสะอาดจน…",
+          "firstFrame": 240,
+          "lastFrame": 285
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S05"
+      ],
+      "takeId": "ST10_09_V2_S05",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S06",
+      "scene": "1 • ใครเห็นก่อน",
+      "visual": "เดชพลิกที่โกยขึ้นดู มีแค่ใบไม้แห้งติดอยู่ใบเดียว",
+      "tc": "00:12+00–00:13+12",
+      "f0": 288,
+      "f1": 323,
+      "frames": 36,
+      "sourceLine": "D　พี่เดชแทบตกงาน",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ใกล้ที่โกยทาบขวดเดิม",
+      "motion": "pick",
+      "acting": "เอียงคอดู",
+      "sfx": "ใบไม้ปลิว",
+      "direction": "หน้าตาย",
+      "anchor": "F288 ใบไม้ปลิว",
+      "environment": "T34",
+      "assetNeeds": "ที่โกย ใบไม้",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ที่โกย ใบไม้",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่เดชแทบตกงาน",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        288,
+        321
+      ],
+      "voiceBudgetFrames": 34,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "พี่เดชแทบตกงาน",
+          "firstFrame": 288,
+          "lastFrame": 321
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S06"
+      ],
+      "takeId": "ST10_09_V2_S06",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S07",
+      "scene": "2 • อีกหนึ่งแต้ม",
+      "visual": "ที่ร้านข้าว ป้านิดวางข้าวกะเพราจานขอบเขียว เดชจ่ายเงินสดพอดี",
+      "tc": "00:13+12–00:15+00",
+      "f0": 324,
+      "f1": 359,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ระดับเคาน์เตอร์",
+      "motion": "giveItem",
+      "acting": "ป้ารับเงิน",
+      "sfx": "ช้อนลงจาน",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F324 ช้อนลงจาน",
+      "environment": "T34",
+      "assetNeeds": "จานขอบเขียว เงินสด",
+      "cast": {
+        "เดช": "02/02A",
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "จานขอบเขียว เงินสด",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S07"
+      ],
+      "takeId": "ST10_09_V2_S07",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S08",
+      "scene": "2 • อีกหนึ่งแต้ม",
+      "visual": "เขามองไข่ดาวขอบกรอบในกระทะ ป้ายเพิ่มไข่ดาว 10 บาท",
+      "tc": "00:15+00–00:16+12",
+      "f0": 360,
+      "f1": 395,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ผ่านไหล่ดันเข้ากระทะ",
+      "motion": "glance",
+      "acting": "กลืนน้ำลาย",
+      "sfx": "น้ำมันซู่",
+      "direction": "ให้คนดูคิดเลข",
+      "anchor": "F360 น้ำมันซู่",
+      "environment": "T34",
+      "assetNeeds": "ไข่ดาว ป้ายราคา",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ไข่ดาว ป้ายราคา",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S08"
+      ],
+      "takeId": "ST10_09_V2_S08",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S09",
+      "scene": "2 • อีกหนึ่งแต้ม",
+      "visual": "ข้อมือขึ้น 9 แต้ม อยู่ตรงใต้ป้าย 10 บาทพอดี",
+      "tc": "00:16+12–00:18+12",
+      "f0": 396,
+      "f1": 443,
+      "frames": 48,
+      "sourceLine": "B　พี่เดชขาดอีกแต้มเดียว",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ทาบตัวเลขสองระดับ",
+      "motion": "point",
+      "acting": "นับแล้วชูหนึ่งนิ้ว",
+      "sfx": "ตลาดหรี่ลง",
+      "direction": "ยิ้มในเสียง",
+      "anchor": "F396 ตลาดหรี่ลง",
+      "environment": "T34",
+      "assetNeeds": "ข้อมือ ป้าย",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ข้อมือ ป้าย",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่เดชขาดอีกแต้มเดียว",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        398,
+        439
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พี่เดชขาดอีกแต้มเดียว",
+          "firstFrame": 398,
+          "lastFrame": 439
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S09"
+      ],
+      "takeId": "ST10_09_V2_S09",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S10",
+      "scene": "2 • อีกหนึ่งแต้ม",
+      "visual": "เดชชี้จานขอบเขียว ป้านิดเอาฝาชีครอบให้",
+      "tc": "00:18+12–00:20+12",
+      "f0": 444,
+      "f1": 491,
+      "frames": 48,
+      "sourceLine": "B　ป้า เดี๋ยวไปหาขวดนึง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "คู่ข้างเตา",
+      "motion": "talk",
+      "acting": "หันไปส่องพื้น",
+      "sfx": "ฝาชีแตะโต๊ะ",
+      "direction": "บอกป้าแบบคนคุ้นกัน",
+      "anchor": "F444 ฝาชีแตะโต๊ะ",
+      "environment": "T34",
+      "assetNeeds": "ฝาชี จาน",
+      "cast": {
+        "เดช": "02/02A",
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ฝาชี จาน",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้า เดี๋ยวไปหาขวดนึง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        446,
+        487
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้า เดี๋ยวไปหาขวดนึง",
+          "firstFrame": 446,
+          "lastFrame": 487
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S10"
+      ],
+      "takeId": "ST10_09_V2_S10",
+      "score": {
+        "time": "ก่อนเที่ยง",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S11",
+      "scene": "2 • อีกหนึ่งแต้ม",
+      "visual": "11:59:58 ลุงเสื้อม่วงผ่านเสาประตูสาม ถุงส้มหลุดมือเมื่อครบสองวินาที",
+      "tc": "00:20+12–00:22+12",
+      "f0": 492,
+      "f1": 539,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามมือผ่านเสา",
+      "motion": "walk",
+      "acting": "ก้าวช้าลง",
+      "sfx": "หูถุงยืด",
+      "direction": "ดึงจอออกจากของกิน",
+      "anchor": "F492 หูถุงยืด",
+      "environment": "T34",
+      "assetNeeds": "นาฬิกา เสา ถุงส้ม",
+      "cast": {
+        "ลุงร้านส้ม": "03/03B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "นาฬิกา เสา ถุงส้ม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S11"
+      ],
+      "takeId": "ST10_09_V2_S11",
+      "score": {
+        "time": "11:59:58",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S12",
+      "scene": "2 • อีกหนึ่งแต้ม",
+      "visual": "12:00 น. ข้อมือเดชเปลี่ยนเป็นสีเทา ปิดปรับปรุง 12:00–12:15 เสียงผลไม้หล่นแทรก",
+      "tc": "00:22+12–00:24+12",
+      "f0": 540,
+      "f1": 587,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้ข้อมือ ตัดตามเสียง",
+      "motion": "flinch",
+      "acting": "หันขวาทันที",
+      "sfx": "เสียงระบบดับ ส้มกระทบพื้น",
+      "direction": "ให้อ่านเวลาครบ",
+      "anchor": "F540 เสียงระบบดับ ส้มกระทบพื้น",
+      "environment": "T34",
+      "assetNeeds": "จอปิดปรับปรุง",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "จอปิดปรับปรุง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          540,
+          "offline"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S12"
+      ],
+      "takeId": "ST10_09_V2_S12",
+      "score": {
+        "time": "12:00",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S13",
+      "scene": "3 • ไม่ต้องรอ",
+      "visual": "ส้มกลิ้งมาชนที่โกย กล้องตามกลับไปเห็นลุงทรุดข้างเสาสาม ไม่มีภาพกระแทก",
+      "tc": "00:24+12–00:26+00",
+      "f0": 588,
+      "f1": 623,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ต่ำเลื่อนตามทางเดิน",
+      "motion": "stop",
+      "acting": "เดชปล่อยที่โกย",
+      "sfx": "ส้มกลิ้ง โลหะตก",
+      "direction": "เว้นเสียงบรรยาย",
+      "anchor": "F588 ส้มกลิ้ง โลหะตก",
+      "environment": "T34",
+      "assetNeeds": "เสาสาม ส้ม",
+      "cast": {
+        "เดช": "02/02A",
+        "ลุงร้านส้ม": "03/03B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "เสาสาม ส้ม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S13"
+      ],
+      "takeId": "ST10_09_V2_S13",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S14",
+      "scene": "3 • ไม่ต้องรอ",
+      "visual": "เดชคุกเข่าข้างลุง เรียกแล้วไม่ได้คำตอบ",
+      "tc": "00:26+00–00:28+12",
+      "f0": 624,
+      "f1": 683,
+      "frames": 60,
+      "sourceLine": "C　ลุงครับ… ลุง ได้ยินผมไหม?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางลดระดับตามเข่า",
+      "motion": "kneel",
+      "acting": "ก้มฟังใกล้ ๆ",
+      "sfx": "เสียงตลาดถอยห่าง",
+      "direction": "เรียกจริง ครั้งหลังดังขึ้น",
+      "anchor": "F624 เสียงตลาดถอยห่าง",
+      "environment": "T34",
+      "assetNeeds": "ป้ายเสา",
+      "cast": {
+        "เดช": "02/02A",
+        "ลุงร้านส้ม": "03/03B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ป้ายเสา",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงครับ… ลุง ได้ยินผมไหม?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        626,
+        679
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ลุงครับ… ลุง ได้ยินผมไหม?",
+          "firstFrame": 626,
+          "lastFrame": 679
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S14"
+      ],
+      "takeId": "ST10_09_V2_S14",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S15",
+      "scene": "3 • ไม่ต้องรอ",
+      "visual": "เดชกด 1669 บนมือถือกรม เปิดลำโพง ข้อมืออีกข้างยังเป็นสีเทา",
+      "tc": "00:28+12–00:32+00",
+      "f0": 684,
+      "f1": 767,
+      "frames": 84,
+      "sourceLine": "C　คนหมดสติครับ ตลาดสด ประตูสาม",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ข้ามไหล่เห็นเลขก่อนโทร",
+      "motion": "call",
+      "acting": "มองทางเข้า",
+      "sfx": "ต่อสายสั้น",
+      "direction": "ชัดทีละช่วง",
+      "anchor": "F684 ต่อสายสั้น",
+      "environment": "T34",
+      "assetNeeds": "มือถือกรม",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือกรม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "คนหมดสติครับ ตลาดสด ประตูสาม",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        686,
+        763
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "คนหมดสติครับ ตลาดสด ประตูสาม",
+          "firstFrame": 686,
+          "lastFrame": 763
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S15"
+      ],
+      "takeId": "ST10_09_V2_S15",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S16",
+      "scene": "3 • ไม่ต้องรอ",
+      "visual": "เดชหันไปทางร้าน ป้านิดวางตะหลิวลง",
+      "tc": "00:32+00–00:34+12",
+      "f0": 768,
+      "f1": 827,
+      "frames": 60,
+      "sourceLine": "B　ป้า ไปรอรับรถให้หน่อย!",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "แพนตามสายตาไปซ้าย",
+      "motion": "point",
+      "acting": "ป้าพยักหน้ารับ",
+      "sfx": "ตะหลิววาง",
+      "direction": "เร่งแต่ฟังรู้เรื่อง",
+      "anchor": "F768 ตะหลิววาง",
+      "environment": "T34",
+      "assetNeeds": "ร้าน ประตูสาม",
+      "cast": {
+        "เดช": "02/02A",
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ร้าน ประตูสาม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้า ไปรอรับรถให้หน่อย!",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        770,
+        823
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้า ไปรอรับรถให้หน่อย!",
+          "firstFrame": 770,
+          "lastFrame": 823
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S16"
+      ],
+      "takeId": "ST10_09_V2_S16",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S17",
+      "scene": "3 • ไม่ต้องรอ",
+      "visual": "ป้านิดเข็นรถผักพ้นทางแล้วโบกมือที่ประตูสาม",
+      "tc": "00:34+12–00:36+12",
+      "f0": 828,
+      "f1": 875,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามข้างให้เสาบังตอนตัด",
+      "motion": "push",
+      "acting": "ออกแรงแล้วชูมือ",
+      "sfx": "ล้อรถฝืด",
+      "direction": "คงทางเดินโล่ง",
+      "anchor": "F828 ล้อรถฝืด",
+      "environment": "T34",
+      "assetNeeds": "รถผัก ประตู",
+      "cast": {
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "รถผัก ประตู",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S17"
+      ],
+      "takeId": "ST10_09_V2_S17",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S18",
+      "scene": "3 • ไม่ต้องรอ",
+      "visual": "เดชอยู่ช่วยลุงตามเสียงเจ้าหน้าที่ปลายสาย กล้องอยู่หลังไหล่เดช ไม่เห็นใบหน้าลุง",
+      "tc": "00:36+12–00:38+12",
+      "f0": 876,
+      "f1": 923,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "นิ่งผ่านเสา",
+      "motion": "help",
+      "acting": "ฟังแล้วพยักหน้า",
+      "sfx": "เสียงสายแผ่ว ไม่มีคำชัด",
+      "direction": "ไม่สาธิตวิธีรักษา",
+      "anchor": "F876 เสียงสายแผ่ว ไม่มีคำชัด",
+      "environment": "T34",
+      "assetNeeds": "มือถือกรม",
+      "cast": {
+        "เดช": "02/02A",
+        "ลุงร้านส้ม": "03/03B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือกรม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S18"
+      ],
+      "takeId": "ST10_09_V2_S18",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S19",
+      "scene": "4 • หลักฐาน",
+      "visual": "มือถือเคสเหลืองโผล่จากขวา ก้องอยู่หลังแผงผลไม้ กดบันทึกด้วยกล้องปกติ",
+      "tc": "00:38+12–00:41+00",
+      "f0": 924,
+      "f1": 983,
+      "frames": 60,
+      "sourceLine": "B　ส่วนก้อง คนที่แย่งขวด…",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "เปลี่ยนโฟกัสจากเสามาเคส",
+      "motion": "pick",
+      "acting": "สองมือแน่น",
+      "sfx": "ปุ่มอัดเบา",
+      "direction": "ทวนชื่อก้องเหมือนนึกได้",
+      "anchor": "F924 ปุ่มอัดเบา",
+      "environment": "T34",
+      "assetNeeds": "มือถือเหลือง แผงผลไม้",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือเหลือง แผงผลไม้",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "ส่วนก้อง คนที่แย่งขวด…",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        926,
+        979
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ส่วนก้อง คนที่แย่งขวด…",
+          "firstFrame": 926,
+          "lastFrame": 979
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S19"
+      ],
+      "takeId": "ST10_09_V2_S19",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S20",
+      "scene": "4 • หลักฐาน",
+      "visual": "ในจอเห็นเฉพาะหลังเสื้อสะท้อนแสงของเดช ป้ายชื่อเดชอยู่ในกรอบ จุดแดงเดิน",
+      "tc": "00:41+00–00:43+00",
+      "f0": 984,
+      "f1": 1031,
+      "frames": 48,
+      "sourceLine": "D　ได้คลิปด้วยครับ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ลอดจอแนวตั้ง",
+      "motion": "freeze",
+      "acting": "นิ่งจดจ่อ",
+      "sfx": "ตลาดผ่านไมค์มือถือ",
+      "direction": "ทิ้งท้ายสั้น",
+      "anchor": "F984 ตลาดผ่านไมค์มือถือ",
+      "environment": "T34",
+      "assetNeeds": "UI กล้อง ป้ายชื่อ",
+      "cast": {
+        "ก้อง": "14/C02",
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "UI กล้อง ป้ายชื่อ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "ได้คลิปด้วยครับ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        986,
+        1027
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ได้คลิปด้วยครับ",
+          "firstFrame": 986,
+          "lastFrame": 1027
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S20"
+      ],
+      "takeId": "ST10_09_V2_S20",
+      "score": {
+        "time": "ช่วงปิด",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S21",
+      "scene": "4 • หลักฐาน",
+      "visual": "12:07 ป้านิดโบกให้เจ้าหน้าที่กู้ชีพตรงประตู รถเข็นเปลเข้ามาตามทางโล่ง",
+      "tc": "00:43+00–00:45+00",
+      "f0": 1032,
+      "f1": 1079,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล้อเปลผ่านตำแหน่งส้ม",
+      "motion": "wave",
+      "acting": "ป้าหลีกทาง",
+      "sfx": "ไซเรนใกล้แล้วลด ล้อเปล",
+      "direction": "ตัดข้ามเวลาชัด",
+      "anchor": "F1032 ไซเรนใกล้แล้วลด ล้อเปล",
+      "environment": "T34",
+      "assetNeeds": "เปล รถฉุกเฉิน",
+      "cast": {
+        "ป้านิด": "10/10A",
+        "เจ้าหน้าที่": "19/19A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "เปล รถฉุกเฉิน",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S21"
+      ],
+      "takeId": "ST10_09_V2_S21",
+      "score": {
+        "time": "12:07",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S22",
+      "scene": "4 • หลักฐาน",
+      "visual": "เดชส่งต่อให้เจ้าหน้าที่ ลุงถูกบังด้วยแนวไหล่และขอบเปล",
+      "tc": "00:45+00–00:47+12",
+      "f0": 1080,
+      "f1": 1139,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กว้างจากฝั่งร้าน",
+      "motion": "retreat",
+      "acting": "เดชถอยให้พื้นที่",
+      "sfx": "เสียงล็อกเปล",
+      "direction": "ไม่เผยหน้าผู้ป่วย",
+      "anchor": "F1080 เสียงล็อกเปล",
+      "environment": "T34",
+      "assetNeeds": "เปล",
+      "cast": {
+        "เดช": "02/02A",
+        "เจ้าหน้าที่": "19/19A",
+        "ลุงร้านส้ม": "03/03B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "เปล",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S22"
+      ],
+      "takeId": "ST10_09_V2_S22",
+      "score": {
+        "time": "12:07",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S23",
+      "scene": "4 • หลักฐาน",
+      "visual": "12:11 รถออกไป เดชเก็บส้มและเอาถุงคืนร้าน ถามข่าวลุงด้วยสายตา",
+      "tc": "00:47+12–00:49+12",
+      "f0": 1140,
+      "f1": 1187,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามถุงขึ้นจากพื้น",
+      "motion": "pick",
+      "acting": "คืนถุงส้มทั้งถุง",
+      "sfx": "รถค่อย ๆ ห่าง",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F1140 รถค่อย ๆ ห่าง",
+      "environment": "T34",
+      "assetNeeds": "ถุงส้ม",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ถุงส้ม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • ทางเดินประตูสาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S23"
+      ],
+      "takeId": "ST10_09_V2_S23",
+      "score": {
+        "time": "12:11",
+        "online": false,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S25",
+      "scene": "5 • สิบห้านาที",
+      "visual": "12:15 เดชยังมองตามรถ ข้อมือกลับสีเขียวเอง ยอดเดิม 9 แต้ม",
+      "tc": "00:49+12–00:51+00",
+      "f0": 1188,
+      "f1": 1223,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบ S12",
+      "motion": "glance",
+      "acting": "ชะงักก่อนยกที่โกย",
+      "sfx": "ระบบพร้อม เสียงสั้นทุ้มคนละเสียงกับรางวัล",
+      "direction": "ทวนเสียงเดิม",
+      "anchor": "F1188 ระบบพร้อม เสียงสั้นทุ้มคนละเสียงกับรางวัล",
+      "environment": "T34",
+      "assetNeeds": "สายรัดกรม",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "สายรัดกรม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          1188,
+          "online"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S25"
+      ],
+      "takeId": "ST10_09_V2_S25",
+      "score": {
+        "time": "12:15",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S26",
+      "scene": "5 • สิบห้านาที",
+      "visual": "จอข้อมือเด้งประวัติอัตโนมัติ 12:00–12:15 ไม่บันทึกกิจกรรม",
+      "tc": "00:51+00–00:53+12",
+      "f0": 1224,
+      "f1": 1283,
+      "frames": 60,
+      "sourceLine": "B　สิบห้านาทีที่ระบบปิด",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "จอข้อมือใกล้",
+      "motion": null,
+      "acting": "ไม่แตะจอ",
+      "sfx": "เสียงตลาด",
+      "direction": "เน้นช่วงเวลา",
+      "anchor": "F1224 เสียงตลาด",
+      "environment": "T34",
+      "assetNeeds": "UI ประวัติ",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "UI ประวัติ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "สิบห้านาทีที่ระบบปิด",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1226,
+        1279
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "สิบห้านาทีที่ระบบปิด",
+          "firstFrame": 1226,
+          "lastFrame": 1279
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S26"
+      ],
+      "takeId": "ST10_09_V2_S26",
+      "score": {
+        "time": "12:15",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S27",
+      "scene": "5 • สิบห้านาที",
+      "visual": "สรุปอัตโนมัติ 0 รายการ เดชหันไปมองป้านิดที่กำลังถามข่าวลุง",
+      "tc": "00:53+12–00:56+00",
+      "f0": 1284,
+      "f1": 1343,
+      "frames": 60,
+      "sourceLine": "B　เหมือนพี่เดชไม่ได้ทำอะไรเลย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "จากเลขศูนย์ไปสายตา",
+      "motion": "freeze",
+      "acting": "ละสายตาจากจอไปทางป้า",
+      "sfx": "รูมโทนตลาด",
+      "direction": "เว้นหลังคำว่าเหมือน",
+      "anchor": "F1284 รูมโทนตลาด",
+      "environment": "T34",
+      "assetNeeds": "UI รายการว่าง",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "UI รายการว่าง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "เหมือนพี่เดชไม่ได้ทำอะไรเลย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1286,
+        1339
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เหมือนพี่เดชไม่ได้ทำอะไรเลย",
+          "firstFrame": 1286,
+          "lastFrame": 1339
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S27"
+      ],
+      "takeId": "ST10_09_V2_S27",
+      "score": {
+        "time": "12:15",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S28",
+      "scene": "5 • สิบห้านาที",
+      "visual": "12:16 ก้องเปิดคลิปจาก S20 ครอปเน้นชื่อเดชบนหลังเสื้อ ไม่เห็นลุงในภาพ",
+      "tc": "00:56+00–00:57+12",
+      "f0": 1344,
+      "f1": 1379,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามนิ้วจากคลังภาพ",
+      "motion": "scroll",
+      "acting": "ลากขอบภาพเข้า",
+      "sfx": "แตะจอสองครั้ง",
+      "direction": "ให้เห็นว่าเพิ่งโพสต์",
+      "anchor": "F1344 แตะจอสองครั้ง",
+      "environment": "T34",
+      "assetNeeds": "UI ตัดคลิป",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "UI ตัดคลิป",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S28"
+      ],
+      "takeId": "ST10_09_V2_S28",
+      "score": {
+        "time": "12:15",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S29",
+      "scene": "5 • สิบห้านาที",
+      "visual": "พิมพ์หัวคลิป ฮีโร่ตลาดสด แล้วกดเผยแพร่ใต้บัญชีก้องเสื้อเหลือง",
+      "tc": "00:57+12–01:00+00",
+      "f0": 1380,
+      "f1": 1439,
+      "frames": 60,
+      "sourceLine": "B　พอระบบเปิด ก้องก็ลงคลิป",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ค้างข้อความบนจอ",
+      "motion": "point",
+      "acting": "กดส่ง",
+      "sfx": "เสียงส่งโพสต์",
+      "direction": "เล่าตรง ๆ",
+      "anchor": "F1380 เสียงส่งโพสต์",
+      "environment": "T34",
+      "assetNeeds": "โพสต์สมมติ",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "โพสต์สมมติ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเที่ยง • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "พอระบบเปิด ก้องก็ลงคลิป",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1382,
+        1435
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [
+        [
+          1380,
+          "publish"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พอระบบเปิด ก้องก็ลงคลิป",
+          "firstFrame": 1382,
+          "lastFrame": 1435
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S29"
+      ],
+      "takeId": "ST10_09_V2_S29",
+      "score": {
+        "time": "12:16",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S30",
+      "scene": "5 • สิบห้านาที",
+      "visual": "เวลาผ่านไปถึงเย็นในภาพเงากันสาด ยอดแชร์พุ่งจากหลักสิบเป็นหลักหมื่น",
+      "tc": "01:00+00–01:01+12",
+      "f0": 1440,
+      "f1": 1475,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ดึงออกจากโพสต์สู่ตลาด",
+      "motion": null,
+      "acting": "เงาเลื่อนซ้าย",
+      "sfx": "แจ้งเตือนถี่แล้วตัด",
+      "direction": "ไม่ผูกยอดแชร์กับอัตราแต้ม",
+      "anchor": "F1440 แจ้งเตือนถี่แล้วตัด",
+      "environment": "T34",
+      "assetNeeds": "กันสาด ตัวนับแชร์",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "กันสาด ตัวนับแชร์",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • หน้าตลาด"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S30"
+      ],
+      "takeId": "ST10_09_V2_S30",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S31",
+      "scene": "6 • ข่าวดีสองเรื่อง",
+      "visual": "เย็นวันเดียวกัน ป้านิดรับสายจากลูกสาวลุง หน้าจอขึ้นชื่อผู้โทร ลูกสาวลุงร้านส้ม",
+      "tc": "01:01+12–01:03+12",
+      "f0": 1476,
+      "f1": 1523,
+      "frames": 48,
+      "sourceLine": "B　เย็นนั้น ลูกสาวลุงโทรมา",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางข้างเตา",
+      "motion": "call",
+      "acting": "ยิ้มโล่ง",
+      "sfx": "เสียงเตาเบา",
+      "direction": "อุ่นขึ้น",
+      "anchor": "F1476 เสียงเตาเบา",
+      "environment": "T34",
+      "assetNeeds": "โทรศัพท์ป้า",
+      "cast": {
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "โทรศัพท์ป้า",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "เย็นนั้น ลูกสาวลุงโทรมา",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1478,
+        1519
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เย็นนั้น ลูกสาวลุงโทรมา",
+          "firstFrame": 1478,
+          "lastFrame": 1519
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S31"
+      ],
+      "takeId": "ST10_09_V2_S31",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S32",
+      "scene": "6 • ข่าวดีสองเรื่อง",
+      "visual": "ป้านิดพยักหน้าให้เดช เดชวางไม้กวาดพิงโต๊ะ",
+      "tc": "01:03+12–01:07+00",
+      "f0": 1524,
+      "f1": 1607,
+      "frames": 84,
+      "sourceLine": "B　พ่อฟื้นแล้วนะคะ ฝากขอบคุณพี่เดชด้วย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ใกล้เดชผ่านไหล่ป้า",
+      "motion": "talk",
+      "acting": "เดชผ่อนลมหายใจ",
+      "sfx": "วางด้ามไม้",
+      "direction": "เหมือนส่งข่าวดี",
+      "anchor": "F1524 วางด้ามไม้",
+      "environment": "T34",
+      "assetNeeds": "โต๊ะ ไม้กวาด",
+      "cast": {
+        "ป้านิด": "10/10A",
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "โต๊ะ ไม้กวาด",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "พ่อฟื้นแล้วนะคะ ฝากขอบคุณพี่เดชด้วย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1526,
+        1603
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [
+        "ถ่ายทอดคำพูดลูกสาวผ่านโทรศัพท์"
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พ่อฟื้นแล้วนะคะ ฝากขอบคุณพี่เดชด้วย",
+          "firstFrame": 1526,
+          "lastFrame": 1603
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S32"
+      ],
+      "takeId": "ST10_09_V2_S32",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S33",
+      "scene": "6 • ข่าวดีสองเรื่อง",
+      "visual": "เดชยิ้มเต็มหน้าครั้งแรก เสียงติ๊งดังจากนอกเฟรมทางขวา เขาหันตาม",
+      "tc": "01:07+00–01:08+00",
+      "f0": 1608,
+      "f1": 1631,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างหน้าแล้วแพนขวา",
+      "motion": "glance",
+      "acting": "ยิ้มกว้าง",
+      "sfx": "ติ๊งรับรางวัลจากขวาแบบ S03",
+      "direction": "อย่าให้เห็นเครื่องก่อนเสียง",
+      "anchor": "F1608 ติ๊งรับรางวัลจากขวาแบบ S03",
+      "environment": "T34",
+      "assetNeeds": "ผ้าซับเหงื่อ",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ผ้าซับเหงื่อ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S33"
+      ],
+      "takeId": "ST10_09_V2_S33",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S34",
+      "scene": "6 • ข่าวดีสองเรื่อง",
+      "visual": "ก้องนั่งที่โต๊ะข้างร้าน เคสเหลืองสั่น หน้าจอขึ้น ยินดีด้วย",
+      "tc": "01:08+00–01:10+00",
+      "f0": 1632,
+      "f1": 1679,
+      "frames": 48,
+      "sourceLine": "B　ก้องก็ได้ข่าวดีครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามเสียงลงจอ",
+      "motion": "pick",
+      "acting": "เบิกตา",
+      "sfx": "สั่นบนโต๊ะ",
+      "direction": "เหมือนประกาศผล",
+      "anchor": "F1632 สั่นบนโต๊ะ",
+      "environment": "T34",
+      "assetNeeds": "มือถือเหลือง",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือเหลือง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ก้องก็ได้ข่าวดีครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1634,
+        1675
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ก้องก็ได้ข่าวดีครับ",
+          "firstFrame": 1634,
+          "lastFrame": 1675
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S34"
+      ],
+      "takeId": "ST10_09_V2_S34",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S35",
+      "scene": "6 • ข่าวดีสองเรื่อง",
+      "visual": "จอขึ้น รางวัลผู้เผยแพร่ • สร้างแรงบันดาลใจให้สังคม มีภาพหลังเดชบนการ์ด",
+      "tc": "01:10+00–01:13+00",
+      "f0": 1680,
+      "f1": 1751,
+      "frames": 72,
+      "sourceLine": "B　ฐานสร้างแรงบันดาลใจให้สังคม",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ดันเข้าหัวข้อรางวัล",
+      "motion": "freeze",
+      "acting": "อ่านช้า",
+      "sfx": "ลดเสียงตลาด",
+      "direction": "เสียงประกาศสุภาพ",
+      "anchor": "F1680 ลดเสียงตลาด",
+      "environment": "T34",
+      "assetNeeds": "การ์ดรางวัล",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "การ์ดรางวัล",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ฐานสร้างแรงบันดาลใจให้สังคม",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1682,
+        1747
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ฐานสร้างแรงบันดาลใจให้สังคม",
+          "firstFrame": 1682,
+          "lastFrame": 1747
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S35"
+      ],
+      "takeId": "ST10_09_V2_S35",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S36",
+      "scene": "6 • ข่าวดีสองเรื่อง",
+      "visual": "ตัวเลข +100,000 แต้มหยุดนิ่ง ใต้ภาพเดชมีชื่อ ผู้รับ ก้อง พร้อมเคสเหลืองเต็มขอบ",
+      "tc": "01:13+00–01:16+00",
+      "f0": 1752,
+      "f1": 1823,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างจอสามวินาที",
+      "motion": "freeze",
+      "acting": "มือแน่น",
+      "sfx": "ติ๊งเดียวแล้วเงียบ",
+      "direction": "ให้คนดูอ่านก่อน",
+      "anchor": "F1752 ติ๊งเดียวแล้วเงียบ",
+      "environment": "T34",
+      "assetNeeds": "การ์ดชื่อก้อง",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "การ์ดชื่อก้อง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          1752,
+          "award"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S36"
+      ],
+      "takeId": "ST10_09_V2_S36",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 100000,
+        "kongEarned": 100000,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 1,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S37",
+      "scene": "7 • ใครได้",
+      "visual": "ก้องกดแลกทั้งหมด เงินเข้า 100,000 บาท ยอดแต้มกลับศูนย์",
+      "tc": "01:16+00–01:18+12",
+      "f0": 1824,
+      "f1": 1883,
+      "frames": 60,
+      "sourceLine": "B　คนถ่ายได้แสนแต้มครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ทาบ S03 ตำแหน่งเดิม",
+      "motion": "scroll",
+      "acting": "หัวเราะไม่ออก",
+      "sfx": "เหรียญลงแบบ S03",
+      "direction": "เน้นคนถ่ายแล้วหยุดสั้น ๆ ก่อนยอด",
+      "anchor": "F1824 เหรียญลงแบบ S03",
+      "environment": "T34",
+      "assetNeeds": "UI สลิปสมมติ",
+      "cast": {
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "UI สลิปสมมติ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "คนถ่ายได้แสนแต้มครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1826,
+        1879
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "คนถ่ายได้แสนแต้มครับ",
+          "firstFrame": 1826,
+          "lastFrame": 1879
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S37"
+      ],
+      "takeId": "ST10_09_V2_S37",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 100000,
+        "totalRedeemedTHB": 100001,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S38",
+      "scene": "7 • ใครได้",
+      "visual": "ตัดมาข้อมือเดช เหลือ 9 แต้มเท่าเดิม ป้ายไข่ดาว 10 บาทอยู่ข้างหลัง",
+      "tc": "01:18+12–01:20+12",
+      "f0": 1884,
+      "f1": 1931,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบ S09",
+      "motion": "glance",
+      "acting": "เก็บแขนลง",
+      "sfx": "มีแต่เสียงน้ำมัน",
+      "direction": "ไม่ใส่เลขลอยซ้ำ",
+      "anchor": "F1884 มีแต่เสียงน้ำมัน",
+      "environment": "T34",
+      "assetNeeds": "ข้อมือ ป้ายเดิม",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ข้อมือ ป้ายเดิม",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S38"
+      ],
+      "takeId": "ST10_09_V2_S38",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S39",
+      "scene": "7 • ใครได้",
+      "visual": "เดชจ่ายค่าข้าวมื้อเย็นด้วยเงินสด ป้าหยิบจานขอบเขียวใบใหม่",
+      "tc": "01:20+12–01:23+00",
+      "f0": 1932,
+      "f1": 1991,
+      "frames": 60,
+      "sourceLine": "B　ป้า เอาเหมือนกลางวันนะ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตรงเคาน์เตอร์ เห็นเงาเย็น",
+      "motion": "giveItem",
+      "acting": "ยิ้มให้ป้า",
+      "sfx": "เงินวางลง",
+      "direction": "พูดเหมือนสั่งทุกวัน",
+      "anchor": "F1932 เงินวางลง",
+      "environment": "T34",
+      "assetNeeds": "จานมื้อเย็น ธนบัตร",
+      "cast": {
+        "เดช": "02/02A",
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "จานมื้อเย็น ธนบัตร",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้า เอาเหมือนกลางวันนะ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1934,
+        1987
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้า เอาเหมือนกลางวันนะ",
+          "firstFrame": 1934,
+          "lastFrame": 1987
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S39"
+      ],
+      "takeId": "ST10_09_V2_S39",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S40",
+      "scene": "7 • ใครได้",
+      "visual": "เดชมองกระทะแล้วรีบโบกมือ",
+      "tc": "01:23+00–01:24+12",
+      "f0": 1992,
+      "f1": 2027,
+      "frames": 36,
+      "sourceLine": "B　ไม่เอาไข่ดาวนะ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ใกล้เดชระดับป้า",
+      "motion": "wave",
+      "acting": "ยิ้มเกรงใจ",
+      "sfx": "น้ำมันซู่",
+      "direction": "รีบห้าม",
+      "anchor": "F1992 น้ำมันซู่",
+      "environment": "T34",
+      "assetNeeds": "กระทะ",
+      "cast": {
+        "เดช": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "กระทะ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ไม่เอาไข่ดาวนะ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1992,
+        2025
+      ],
+      "voiceBudgetFrames": 34,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไม่เอาไข่ดาวนะ",
+          "firstFrame": 1992,
+          "lastFrame": 2025
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S40"
+      ],
+      "takeId": "ST10_09_V2_S40",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": false
+      }
+    },
+    {
+      "id": "S41",
+      "scene": "7 • ใครได้",
+      "visual": "ป้านิดตักไข่ดาวขอบกรอบวางบนข้าวกะเพราจานใหม่อยู่ดี",
+      "tc": "01:24+12–01:26+12",
+      "f0": 2028,
+      "f1": 2075,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "บนจานเต็มเฟรม",
+      "motion": "giveItem",
+      "acting": "ตักรวดเดียว",
+      "sfx": "ตะหลิวเคาะจาน",
+      "direction": "ค้างไข่แดง",
+      "anchor": "F2028 ตะหลิวเคาะจาน",
+      "environment": "T34",
+      "assetNeeds": "ไข่ดาว จาน",
+      "cast": {
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ไข่ดาว จาน",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S41"
+      ],
+      "takeId": "ST10_09_V2_S41",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": true
+      }
+    },
+    {
+      "id": "S42",
+      "scene": "7 • ใครได้",
+      "visual": "เดชยกข้อมือให้ป้าดูเก้าแต้ม ป้าดันจานให้เขา",
+      "tc": "01:26+12–01:29+00",
+      "f0": 2076,
+      "f1": 2135,
+      "frames": 60,
+      "sourceLine": "B　ยังขาดอีกบาทนึง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "คู่ผ่านไอกระทะ",
+      "motion": "push",
+      "acting": "เดชลังเล ป้ายิ้ม",
+      "sfx": "จานเลื่อน",
+      "direction": "ท้วงเบา ๆ",
+      "anchor": "F2076 จานเลื่อน",
+      "environment": "T34",
+      "assetNeeds": "จาน ข้อมือ",
+      "cast": {
+        "เดช": "02/02A",
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "จาน ข้อมือ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ยังขาดอีกบาทนึง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2078,
+        2131
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ยังขาดอีกบาทนึง",
+          "firstFrame": 2078,
+          "lastFrame": 2131
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S42"
+      ],
+      "takeId": "ST10_09_V2_S42",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": true
+      }
+    },
+    {
+      "id": "S43",
+      "scene": "8 • ไข่ดาวของใคร",
+      "visual": "มือถือเคสเหลืองยกขึ้นจากขวา กรอบอัดคลิปครอบไข่ดาวกับมือป้า",
+      "tc": "01:29+00–01:31+00",
+      "f0": 2136,
+      "f1": 2183,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบ S19 เคลื่อนเข้าเลนส์",
+      "motion": "pick",
+      "acting": "นิ้วแตะอัด",
+      "sfx": "ปุ่มอัดแบบเดิม",
+      "direction": "ให้จำเคสได้ทันที",
+      "anchor": "F2136 ปุ่มอัดแบบเดิม",
+      "environment": "T34",
+      "assetNeeds": "มือถือเหลือง",
+      "cast": {
+        "ก้อง": "14/C02",
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "มือถือเหลือง",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_09_V2_S43"
+      ],
+      "takeId": "ST10_09_V2_S43",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": true
+      }
+    },
+    {
+      "id": "S44",
+      "scene": "8 • ไข่ดาวของใคร",
+      "visual": "ป้านิดมองตรงเข้าเลนส์ ยกตะหลิวสะอาดบังกล้องจนเต็มจอ",
+      "tc": "01:31+00–01:34+00",
+      "f0": 2184,
+      "f1": 2255,
+      "frames": 72,
+      "sourceLine": "D　อันนี้ป้าให้เขา",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "แทนสายตากล้องก้อง",
+      "motion": "stop",
+      "acting": "หน้านิ่งสนิท",
+      "sfx": "ตลาดเงียบลง",
+      "direction": "เสียงเรียบ เน้นคำว่าเขา",
+      "anchor": "F2184 ตลาดเงียบลง",
+      "environment": "T34",
+      "assetNeeds": "ตะหลิว",
+      "cast": {
+        "ป้านิด": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "ตะหลิว",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "อันนี้ป้าให้เขา",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2186,
+        2251
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [
+        [
+          2184,
+          "blockLens"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "อันนี้ป้าให้เขา",
+          "firstFrame": 2186,
+          "lastFrame": 2251
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S44"
+      ],
+      "takeId": "ST10_09_V2_S44",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": true
+      }
+    },
+    {
+      "id": "S45",
+      "scene": "8 • ไข่ดาวของใคร",
+      "visual": "ตัดกลับด้านข้าง ป้าหันตะหลิวบังก้องไว้ เดชหลุดขำแล้วตักไข่",
+      "tc": "01:34+00–01:37+00",
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "sourceLine": "D　ไม่ได้ให้เอ็ง",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "คู่ระดับโต๊ะ เคสเหลืองชิดขอบ",
+      "motion": "eatDrink",
+      "acting": "ป้าไม่ยิ้ม เดชตาหยี",
+      "sfx": "ช้อนแตะจาน ตัดดำ",
+      "direction": "ลงเสียงสั้น หน้าตาย",
+      "anchor": "F2256 ช้อนแตะจาน ตัดดำ",
+      "environment": "T34",
+      "assetNeeds": "จาน ตะหลิว ขอบมือถือ",
+      "cast": {
+        "ป้านิด": "10/10A",
+        "เดช": "02/02A",
+        "ก้อง": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/far.png",
+        "creative/environments/handoff/T34/near.png"
+      ],
+      "requestedAssets": [
+        "จาน ตะหลิว ขอบมือถือ",
+        "ดัดแปลง T34 เป็นตลาดช่วงเย็น • แผงข้าว"
+      ],
+      "renderReady": false,
+      "spokenText": "ไม่ได้ให้เอ็ง",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2258,
+        2323
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [
+        [
+          2328,
+          "cutBlack"
+        ]
+      ],
+      "mixNotes": [
+        "จบด้วยช้อน ไม่มีติ๊ง"
+      ],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ไม่ได้ให้เอ็ง",
+          "firstFrame": 2258,
+          "lastFrame": 2323
+        }
+      ],
+      "takeIds": [
+        "ST10_09_V2_S45"
+      ],
+      "takeId": "ST10_09_V2_S45",
+      "score": {
+        "time": "เย็น",
+        "online": true,
+        "dech": 9,
+        "kong": 0,
+        "kongEarned": 0,
+        "kongRedeemed": 0,
+        "totalRedeemedTHB": 100001,
+        "eggGift": true
+      }
+    }
+  ],
+  "takes": [
+    {
+      "id": "ST10_09_V2_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พี่ ๆ ขวดนี้ผมเห็นก่อน!",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "รีบจองสิทธิ์",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พี่ ๆ ขวดนี้ผมเห็นก่อน!",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด รีบจองสิทธิ์",
+      "cacheKey": "14e17a69cd1c40075d9fb1e1a3ede8f6b88b7789715303bef7bf70cf4ef435d4",
+      "normalizedPreview": "พี่ ๆ ขวดนี้ผมเห็นก่อน!"
+    },
+    {
+      "id": "ST10_09_V2_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… คนไทยเอาคะแนนความดี",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "เปิดคำถาม",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… คนไทยเอาคะแนนความดี",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เปิดคำถาม",
+      "cacheKey": "59c5024ab4f1646ec41a3911ed09deae260ed70bc8eab19108bc4c5e729076e9",
+      "normalizedPreview": "ถ้าเกิดว่า… คนไทยเอาคะแนนความดี"
+    },
+    {
+      "id": "ST10_09_V2_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไปแลกเป็นเงินสดได้ล่ะครับ?",
+      "f0": 144,
+      "f1": 203,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 58,
+      "direction": "เน้นเงินสด",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไปแลกเป็นเงินสดได้ล่ะครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้นเงินสด",
+      "cacheKey": "0a6dbb5dc92c5b735f118b26f255270b764b7b16fa2bd4a72d4fef666fb309af",
+      "normalizedPreview": "ไปแลกเป็นเงินสดได้ล่ะครับ?"
+    },
+    {
+      "id": "ST10_09_V2_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แต้มละบาท",
+      "f0": 204,
+      "f1": 239,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 34,
+      "direction": "บอกกติกาสั้น ๆ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แต้มละบาท",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด บอกกติกาสั้น ๆ",
+      "cacheKey": "3b58a02f841bec2181a682adf843cdf82ed0f9b786162a594f307ddd249a1daf",
+      "normalizedPreview": "แต้มละบาท"
+    },
+    {
+      "id": "ST10_09_V2_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ตลาดสะอาดจน…",
+      "f0": 240,
+      "f1": 287,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 46,
+      "direction": "ทิ้งคำสุดท้ายให้ค้าง",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ตลาดสะอาดจน…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ทิ้งคำสุดท้ายให้ค้าง",
+      "cacheKey": "99f3d15b920365842c63b4770c33c207d5c67d0fc63c2ab2a973a1345643c2bb",
+      "normalizedPreview": "ตลาดสะอาดจน…"
+    },
+    {
+      "id": "ST10_09_V2_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "พี่เดชแทบตกงาน",
+      "f0": 288,
+      "f1": 323,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 34,
+      "direction": "หน้าตาย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "พี่เดชแทบตกงาน",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด หน้าตาย",
+      "cacheKey": "cd541424ccaeb083439ea5fd555b36e591e33ce6640329c4b42c0dda45c7c7ff",
+      "normalizedPreview": "พี่เดชแทบตกงาน"
+    },
+    {
+      "id": "ST10_09_V2_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 324,
+      "f1": 359,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 360,
+      "f1": 395,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูคิดเลข",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พี่เดชขาดอีกแต้มเดียว",
+      "f0": 396,
+      "f1": 443,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ยิ้มในเสียง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พี่เดชขาดอีกแต้มเดียว",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ยิ้มในเสียง",
+      "cacheKey": "15541279b86a0018758637cd8d392dadc2ef0ce7c983fb32628e2ebec1d3297f",
+      "normalizedPreview": "พี่เดชขาดอีกแต้มเดียว"
+    },
+    {
+      "id": "ST10_09_V2_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้า เดี๋ยวไปหาขวดนึง",
+      "f0": 444,
+      "f1": 491,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "บอกป้าแบบคนคุ้นกัน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้า เดี๋ยวไปหาขวดนึง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด บอกป้าแบบคนคุ้นกัน",
+      "cacheKey": "b76f6168db6cb964c6de90548703e340d62b3955dfdc41f18381ac8a3ebc56da",
+      "normalizedPreview": "ป้า เดี๋ยวไปหาขวดนึง"
+    },
+    {
+      "id": "ST10_09_V2_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 492,
+      "f1": 539,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ดึงจอออกจากของกิน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 540,
+      "f1": 587,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้อ่านเวลาครบ",
+      "syncEvents": [
+        [
+          540,
+          "offline"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 588,
+      "f1": 623,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงบรรยาย",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ลุงครับ… ลุง ได้ยินผมไหม?",
+      "f0": 624,
+      "f1": 683,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เรียกจริง ครั้งหลังดังขึ้น",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ลุงครับ… ลุง ได้ยินผมไหม?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เรียกจริง ครั้งหลังดังขึ้น",
+      "cacheKey": "c4bdec6e2121b631b5203ef1201fcd8d78fa73c6ff38d4d05c0411bf02ae9a11",
+      "normalizedPreview": "ลุงครับ… ลุง ได้ยินผมไหม?"
+    },
+    {
+      "id": "ST10_09_V2_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "คนหมดสติครับ ตลาดสด ประตูสาม",
+      "f0": 684,
+      "f1": 767,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ชัดทีละช่วง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "คนหมดสติครับ ตลาดสด ประตูสาม",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ชัดทีละช่วง",
+      "cacheKey": "5b14f62d57ab498a780d80f69acd5c3d6bc9e24ce0783e7d04dc62c68c1bdb72",
+      "normalizedPreview": "คนหมดสติครับ ตลาดสด ประตูสาม"
+    },
+    {
+      "id": "ST10_09_V2_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้า ไปรอรับรถให้หน่อย!",
+      "f0": 768,
+      "f1": 827,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เร่งแต่ฟังรู้เรื่อง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้า ไปรอรับรถให้หน่อย!",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เร่งแต่ฟังรู้เรื่อง",
+      "cacheKey": "a6f3f7447bd956f4f47cc1deba7ba118f70c63ade707c894414ee68c3ff62b63",
+      "normalizedPreview": "ป้า ไปรอรับรถให้หน่อย!"
+    },
+    {
+      "id": "ST10_09_V2_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 828,
+      "f1": 875,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "คงทางเดินโล่ง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 876,
+      "f1": 923,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่สาธิตวิธีรักษา",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ส่วนก้อง คนที่แย่งขวด…",
+      "f0": 924,
+      "f1": 983,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ทวนชื่อก้องเหมือนนึกได้",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ส่วนก้อง คนที่แย่งขวด…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ทวนชื่อก้องเหมือนนึกได้",
+      "cacheKey": "29f3e045708251349a98a676062fdb86b66b34e8bc518fc5a59db06b3dd07cfb",
+      "normalizedPreview": "ส่วนก้อง คนที่แย่งขวด…"
+    },
+    {
+      "id": "ST10_09_V2_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ได้คลิปด้วยครับ",
+      "f0": 984,
+      "f1": 1031,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ทิ้งท้ายสั้น",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ได้คลิปด้วยครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ทิ้งท้ายสั้น",
+      "cacheKey": "0939953a52b089c69dda09c438d0509cd6a5f0ddddb555cb5b8e3698a01e8616",
+      "normalizedPreview": "ได้คลิปด้วยครับ"
+    },
+    {
+      "id": "ST10_09_V2_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1032,
+      "f1": 1079,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดข้ามเวลาชัด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1080,
+      "f1": 1139,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่เผยหน้าผู้ป่วย",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1140,
+      "f1": 1187,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1188,
+      "f1": 1223,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทวนเสียงเดิม",
+      "syncEvents": [
+        [
+          1188,
+          "online"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "สิบห้านาทีที่ระบบปิด",
+      "f0": 1224,
+      "f1": 1283,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เน้นช่วงเวลา",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "สิบห้านาทีที่ระบบปิด",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้นช่วงเวลา",
+      "cacheKey": "af571c63cb916070a50ae0c0ea850f7ccefba8015db4df5bbf91b04f4a01b807",
+      "normalizedPreview": "สิบห้านาทีที่ระบบปิด"
+    },
+    {
+      "id": "ST10_09_V2_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เหมือนพี่เดชไม่ได้ทำอะไรเลย",
+      "f0": 1284,
+      "f1": 1343,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เว้นหลังคำว่าเหมือน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เหมือนพี่เดชไม่ได้ทำอะไรเลย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เว้นหลังคำว่าเหมือน",
+      "cacheKey": "c723a1a1bd358e381ec14ce1d2b5365e78c866f8bb41f9d37c196d6a021b1a77",
+      "normalizedPreview": "เหมือนพี่เดชไม่ได้ทำอะไรเลย"
+    },
+    {
+      "id": "ST10_09_V2_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1344,
+      "f1": 1379,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นว่าเพิ่งโพสต์",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พอระบบเปิด ก้องก็ลงคลิป",
+      "f0": 1380,
+      "f1": 1439,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เล่าตรง ๆ",
+      "syncEvents": [
+        [
+          1380,
+          "publish"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พอระบบเปิด ก้องก็ลงคลิป",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เล่าตรง ๆ",
+      "cacheKey": "af84143da4797f2535037b54ec8a91b6c9211e303340fe0b5fdfc8bc3a0bffa6",
+      "normalizedPreview": "พอระบบเปิด ก้องก็ลงคลิป"
+    },
+    {
+      "id": "ST10_09_V2_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1440,
+      "f1": 1475,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ผูกยอดแชร์กับอัตราแต้ม",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เย็นนั้น ลูกสาวลุงโทรมา",
+      "f0": 1476,
+      "f1": 1523,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "อุ่นขึ้น",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เย็นนั้น ลูกสาวลุงโทรมา",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด อุ่นขึ้น",
+      "cacheKey": "aca4f110455c012605bf5b13ad4c855473ce76b022c3fedf7c5d47ac6c15f9eb",
+      "normalizedPreview": "เย็นนั้น ลูกสาวลุงโทรมา"
+    },
+    {
+      "id": "ST10_09_V2_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พ่อฟื้นแล้วนะคะ ฝากขอบคุณพี่เดชด้วย",
+      "f0": 1524,
+      "f1": 1607,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เหมือนส่งข่าวดี",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พ่อฟื้นแล้วนะคะ ฝากขอบคุณพี่เดชด้วย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เหมือนส่งข่าวดี",
+      "cacheKey": "fd3b39cb8733e332689860b4b84f46d274380428c11009db8e6fcf4ea53dbec3",
+      "normalizedPreview": "พ่อฟื้นแล้วนะคะ ฝากขอบคุณพี่เดชด้วย"
+    },
+    {
+      "id": "ST10_09_V2_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1608,
+      "f1": 1631,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "อย่าให้เห็นเครื่องก่อนเสียง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ก้องก็ได้ข่าวดีครับ",
+      "f0": 1632,
+      "f1": 1679,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เหมือนประกาศผล",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ก้องก็ได้ข่าวดีครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เหมือนประกาศผล",
+      "cacheKey": "9519cde9e00664377f432fafed7c0c58aee9951fac83b7503ccba51b22d78a30",
+      "normalizedPreview": "ก้องก็ได้ข่าวดีครับ"
+    },
+    {
+      "id": "ST10_09_V2_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ฐานสร้างแรงบันดาลใจให้สังคม",
+      "f0": 1680,
+      "f1": 1751,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงประกาศสุภาพ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ฐานสร้างแรงบันดาลใจให้สังคม",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เสียงประกาศสุภาพ",
+      "cacheKey": "c9963a5d0f2c06cffb56c22124c92326eacf6aa2bb912b49d439e954d0535c58",
+      "normalizedPreview": "ฐานสร้างแรงบันดาลใจให้สังคม"
+    },
+    {
+      "id": "ST10_09_V2_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1752,
+      "f1": 1823,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูอ่านก่อน",
+      "syncEvents": [
+        [
+          1752,
+          "award"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "คนถ่ายได้แสนแต้มครับ",
+      "f0": 1824,
+      "f1": 1883,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เน้นคนถ่ายแล้วหยุดสั้น ๆ ก่อนยอด",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "คนถ่ายได้แสนแต้มครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้นคนถ่ายแล้วหยุดสั้น ๆ ก่อนยอด",
+      "cacheKey": "3a000e854aeb6521ef12d48f327d276e020f5282ea8b03c7dd1067194776b36b",
+      "normalizedPreview": "คนถ่ายได้แสนแต้มครับ"
+    },
+    {
+      "id": "ST10_09_V2_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1884,
+      "f1": 1931,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ใส่เลขลอยซ้ำ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้า เอาเหมือนกลางวันนะ",
+      "f0": 1932,
+      "f1": 1991,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "พูดเหมือนสั่งทุกวัน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้า เอาเหมือนกลางวันนะ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด พูดเหมือนสั่งทุกวัน",
+      "cacheKey": "c5fade3641fa29f33bf8a7f2007aade02e737e2b4bf1a75dd2f06d664c0bf7de",
+      "normalizedPreview": "ป้า เอาเหมือนกลางวันนะ"
+    },
+    {
+      "id": "ST10_09_V2_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไม่เอาไข่ดาวนะ",
+      "f0": 1992,
+      "f1": 2027,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 34,
+      "direction": "รีบห้าม",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไม่เอาไข่ดาวนะ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด รีบห้าม",
+      "cacheKey": "1a05311e57cf4c4a051ec863a90d69dc44c88eaa0893b9be391964dfcd62a188",
+      "normalizedPreview": "ไม่เอาไข่ดาวนะ"
+    },
+    {
+      "id": "ST10_09_V2_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2028,
+      "f1": 2075,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างไข่แดง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ยังขาดอีกบาทนึง",
+      "f0": 2076,
+      "f1": 2135,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ท้วงเบา ๆ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ยังขาดอีกบาทนึง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ท้วงเบา ๆ",
+      "cacheKey": "4b6f17876891901a32ca33bce2a657ea330825a446f7b00f906d68e709f92fb2",
+      "normalizedPreview": "ยังขาดอีกบาทนึง"
+    },
+    {
+      "id": "ST10_09_V2_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2136,
+      "f1": 2183,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้จำเคสได้ทันที",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_09_V2_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "อันนี้ป้าให้เขา",
+      "f0": 2184,
+      "f1": 2255,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงเรียบ เน้นคำว่าเขา",
+      "syncEvents": [
+        [
+          2184,
+          "blockLens"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "อันนี้ป้าให้เขา",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เสียงเรียบ เน้นคำว่าเขา",
+      "cacheKey": "0df6981a79507719554854bf85133a9cebdc00095072f8211af6af08dae14aad",
+      "normalizedPreview": "อันนี้ป้าให้เขา"
+    },
+    {
+      "id": "ST10_09_V2_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ไม่ได้ให้เอ็ง",
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลงเสียงสั้น หน้าตาย",
+      "syncEvents": [
+        [
+          2328,
+          "cutBlack"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ไม่ได้ให้เอ็ง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ลงเสียงสั้น หน้าตาย",
+      "cacheKey": "a8357d6d311110d6d9fff0c747d58017f4069161cc8f4ef7660856de52d112f7",
+      "normalizedPreview": "ไม่ได้ให้เอ็ง"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S03",
+      "f0": 144,
+      "f1": 203
+    },
+    {
+      "id": "S04",
+      "f0": 204,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 287
+    },
+    {
+      "id": "S06",
+      "f0": 288,
+      "f1": 323
+    },
+    {
+      "id": "S07",
+      "f0": 324,
+      "f1": 359
+    },
+    {
+      "id": "S08",
+      "f0": 360,
+      "f1": 395
+    },
+    {
+      "id": "S09",
+      "f0": 396,
+      "f1": 443
+    },
+    {
+      "id": "S10",
+      "f0": 444,
+      "f1": 491
+    },
+    {
+      "id": "S11",
+      "f0": 492,
+      "f1": 539
+    },
+    {
+      "id": "S12",
+      "f0": 540,
+      "f1": 587
+    },
+    {
+      "id": "S13",
+      "f0": 588,
+      "f1": 623
+    },
+    {
+      "id": "S14",
+      "f0": 624,
+      "f1": 683
+    },
+    {
+      "id": "S15",
+      "f0": 684,
+      "f1": 767
+    },
+    {
+      "id": "S16",
+      "f0": 768,
+      "f1": 827
+    },
+    {
+      "id": "S17",
+      "f0": 828,
+      "f1": 875
+    },
+    {
+      "id": "S18",
+      "f0": 876,
+      "f1": 923
+    },
+    {
+      "id": "S19",
+      "f0": 924,
+      "f1": 983
+    },
+    {
+      "id": "S20",
+      "f0": 984,
+      "f1": 1031
+    },
+    {
+      "id": "S21",
+      "f0": 1032,
+      "f1": 1079
+    },
+    {
+      "id": "S22",
+      "f0": 1080,
+      "f1": 1139
+    },
+    {
+      "id": "S23",
+      "f0": 1140,
+      "f1": 1187
+    },
+    {
+      "id": "S25",
+      "f0": 1188,
+      "f1": 1223
+    },
+    {
+      "id": "S26",
+      "f0": 1224,
+      "f1": 1283
+    },
+    {
+      "id": "S27",
+      "f0": 1284,
+      "f1": 1343
+    },
+    {
+      "id": "S28",
+      "f0": 1344,
+      "f1": 1379
+    },
+    {
+      "id": "S29",
+      "f0": 1380,
+      "f1": 1439
+    },
+    {
+      "id": "S30",
+      "f0": 1440,
+      "f1": 1475
+    },
+    {
+      "id": "S31",
+      "f0": 1476,
+      "f1": 1523
+    },
+    {
+      "id": "S32",
+      "f0": 1524,
+      "f1": 1607
+    },
+    {
+      "id": "S33",
+      "f0": 1608,
+      "f1": 1631
+    },
+    {
+      "id": "S34",
+      "f0": 1632,
+      "f1": 1679
+    },
+    {
+      "id": "S35",
+      "f0": 1680,
+      "f1": 1751
+    },
+    {
+      "id": "S36",
+      "f0": 1752,
+      "f1": 1823
+    },
+    {
+      "id": "S37",
+      "f0": 1824,
+      "f1": 1883
+    },
+    {
+      "id": "S38",
+      "f0": 1884,
+      "f1": 1931
+    },
+    {
+      "id": "S39",
+      "f0": 1932,
+      "f1": 1991
+    },
+    {
+      "id": "S40",
+      "f0": 1992,
+      "f1": 2027
+    },
+    {
+      "id": "S41",
+      "f0": 2028,
+      "f1": 2075
+    },
+    {
+      "id": "S42",
+      "f0": 2076,
+      "f1": 2135
+    },
+    {
+      "id": "S43",
+      "f0": 2136,
+      "f1": 2183
+    },
+    {
+      "id": "S44",
+      "f0": 2184,
+      "f1": 2255
+    },
+    {
+      "id": "S45",
+      "f0": 2256,
+      "f1": 2327
+    }
+  ],
+  "pointsRule": {
+    "bahtPerPoint": 1,
+    "eggTHB": 10,
+    "offline": "[12:00,12:15)",
+    "posted": "12:16",
+    "credit": "ผู้เผยแพร่หลังเปิดระบบ",
+    "initial": {
+      "dech": 9,
+      "kong": 0
+    }
+  },
+  "removedShots": [
+    "S24"
+  ],
+  "artDirection": "เดชหมวกกรมชุดสะท้อนแสง ก้องเสื้อเหลือง ตลาดเที่ยงเคาน์เตอร์ขวางเฟรม",
+  "inputs": {
+    "episodes/standalone/ten/09-good-points/ST10_09_V1.json": "54c2a813e9b0fba229da8c8d34f8bb8e5a1dc74295c977f4c73936ce00fc68fa",
+    "episodes/standalone/ten/v2/durations.txt": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+    "episodes/standalone/ten/v2/cuts.py": "d06387ef57cb0eefee464ee5dd1af5c0470583ab9aa426b888f3d16c6ff9e51f",
+    "episodes/standalone/ten/v2/build.py": "c95984fc81110a603b9e749915ad3a58787ec272213f3851b2d963534e6fa3d1"
+  }
+}

@@ -1,0 +1,4378 @@
+{
+  "id": "ST10_10",
+  "title": "วันนี้ลูกจะกลับบ้านไหม",
+  "version": "V2",
+  "gate": "HOLD",
+  "scriptStatus": "IDEA_APPROVED_SCRIPT_REVIEW",
+  "source": "episodes/standalone/ten/v2/durations.txt",
+  "sourceSHA256": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 2760,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": [],
+    "note": "Offline review only. Keep silent takes. Do not prepend another signature."
+  },
+  "mixWindows": [
+    [
+      0,
+      69
+    ],
+    [
+      72,
+      95
+    ],
+    [
+      96,
+      165
+    ],
+    [
+      168,
+      237
+    ],
+    [
+      240,
+      297
+    ],
+    [
+      338,
+      379
+    ],
+    [
+      396,
+      419
+    ],
+    [
+      432,
+      455
+    ],
+    [
+      482,
+      535
+    ],
+    [
+      542,
+      619
+    ],
+    [
+      626,
+      691
+    ],
+    [
+      746,
+      811
+    ],
+    [
+      816,
+      839
+    ],
+    [
+      962,
+      1027
+    ],
+    [
+      1094,
+      1147
+    ],
+    [
+      1154,
+      1219
+    ],
+    [
+      1274,
+      1339
+    ],
+    [
+      1418,
+      1483
+    ],
+    [
+      1514,
+      1555
+    ],
+    [
+      1586,
+      1627
+    ],
+    [
+      1706,
+      1771
+    ],
+    [
+      1778,
+      1855
+    ],
+    [
+      1922,
+      1975
+    ],
+    [
+      2114,
+      2179
+    ],
+    [
+      2186,
+      2251
+    ],
+    [
+      2330,
+      2395
+    ],
+    [
+      2474,
+      2539
+    ],
+    [
+      2618,
+      2683
+    ]
+  ],
+  "proposedEventNames": [
+    "disclaimer",
+    "titleIn",
+    "titleOut",
+    "potCall",
+    "demolitionReveal",
+    "lastCall",
+    "potReturn",
+    "motherVoice",
+    "potHit",
+    "hangUp",
+    "cutBlack"
+  ],
+  "syncNote": "คิวเสียงใช้เฟรมรวมทั้งเรื่อง ลดบรรยากาศใต้คำพากย์ ใช้เสียงเคาะชุดเดียวกัน S17 S19 S39 ตัดดำโดยสายยังเปิด",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "1 • สี่วินาที",
+      "visual": "หกโมงเย็น โทรศัพท์บนโต๊ะห้องเช่าขึ้น บ้านเลขที่ 18 ตั้มกดรับเปิดลำโพงทันที",
+      "tc": "00:00+00–00:03+00",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "sourceLine": "B　วันนี้ลูกจะกลับบ้านไหม?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "มาโครจากเลข 18 ไปนิ้ว",
+      "motion": "call",
+      "acting": "ยังจ้องจอคอม",
+      "sfx": "สั่นสั้น คลิกรับ",
+      "direction": "เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "anchor": "F0 สั่นสั้น คลิกรับ",
+      "environment": "T26",
+      "assetNeeds": "มือถือเคสน้ำเงิน พีซี",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือเคสน้ำเงิน พีซี",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "วันนี้ลูกจะกลับบ้านไหม?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        0,
+        69
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [
+        "เสียงกลางเทคเดียว กรองแบนด์โทรศัพท์"
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "วันนี้ลูกจะกลับบ้านไหม?",
+          "firstFrame": 0,
+          "lastFrame": 69
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S01"
+      ],
+      "takeId": "ST10_10_V2_S01",
+      "phone": {
+        "day": "ก่อนสัปดาห์นี้",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "1 • สี่วินาที",
+      "visual": "ตั้มตอบแล้วกดวางที่ 00:04 ยกมือกลับไปพิมพ์โดยไม่มอง",
+      "tc": "00:03+00–00:04+00",
+      "f0": 72,
+      "f1": 95,
+      "frames": 24,
+      "sourceLine": "B　พรุ่งนี้ครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ข้ามไหล่ล็อกตัวจับเวลา",
+      "motion": "typeDesk",
+      "acting": "ตอบจนชิน",
+      "sfx": "ตัดสาย คีย์บอร์ด",
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "anchor": "F72 ตัดสาย คีย์บอร์ด",
+      "environment": "T26",
+      "assetNeeds": "จอวางสาย 00:04",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "จอวางสาย 00:04",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "พรุ่งนี้ครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        72,
+        95
+      ],
+      "voiceBudgetFrames": 24,
+      "pause": "นำ 0f • ท้าย 0f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พรุ่งนี้ครับ",
+          "firstFrame": 72,
+          "lastFrame": 95
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S02"
+      ],
+      "takeId": "ST10_10_V2_S02",
+      "phone": {
+        "day": "ก่อนสัปดาห์นี้",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "วางที่ 4 วิ",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "1 • สี่วินาที",
+      "visual": "ถอยผ่านกระจกหน้าต่าง เห็นตึกเปิดไฟทีละห้องและสัญลักษณ์บ้านโทรออก",
+      "tc": "00:04+00–00:07+00",
+      "f0": 96,
+      "f1": 167,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… บ้านที่เราเคยอยู่",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ถอยผ่านชั้นกระจกและแสงเมือง",
+      "motion": "sit",
+      "acting": "ตั้มเล็กลงในกรอบ",
+      "sfx": "เสียงเมือง",
+      "direction": "เล่าอย่างสงสัย",
+      "anchor": "F96 เสียงเมือง",
+      "environment": "T26",
+      "assetNeeds": "หน้าต่าง ไอคอนบ้าน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "หน้าต่าง ไอคอนบ้าน",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… บ้านที่เราเคยอยู่",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        96,
+        165
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          96,
+          "hangUp"
+        ],
+        [
+          96,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… บ้านที่เราเคยอยู่",
+          "firstFrame": 96,
+          "lastFrame": 165
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S03"
+      ],
+      "takeId": "ST10_10_V2_S03",
+      "phone": {
+        "day": "ก่อนสัปดาห์นี้",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S04",
+      "scene": "1 • สี่วินาที",
+      "visual": "แผนที่สมมติ เส้นสายโทรจากบ้านหลายหลังไปหาเจ้าของเก่า ไอคอนเสียงมาตรฐานเหมือนกัน",
+      "tc": "00:07+00–00:10+00",
+      "f0": 168,
+      "f1": 239,
+      "frames": 72,
+      "sourceLine": "B　โทรหาเราเองได้ล่ะครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ไล่เส้นลงแนวตั้ง",
+      "motion": null,
+      "acting": "ปลายเส้นหยุดพร้อมกัน",
+      "sfx": "คลิกเบา",
+      "direction": "ชวนคิด",
+      "anchor": "F168 คลิกเบา",
+      "environment": "T26",
+      "assetNeeds": "แผนที่สมมติ",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "แผนที่สมมติ",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "โทรหาเราเองได้ล่ะครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        168,
+        237
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "โทรหาเราเองได้ล่ะครับ?",
+          "firstFrame": 168,
+          "lastFrame": 237
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S04"
+      ],
+      "takeId": "ST10_10_V2_S04",
+      "phone": {
+        "day": "ก่อนสัปดาห์นี้",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S05",
+      "scene": "1 • สี่วินาที",
+      "visual": "หน้าตั้งค่าอัตโนมัติขึ้น เสียงกลาง • ทุกวัน 18:00 ภาพบ้านเป็นไอคอนทั่วไป",
+      "tc": "00:10+00–00:12+12",
+      "f0": 240,
+      "f1": 299,
+      "frames": 60,
+      "sourceLine": "B　ทุกบ้านใช้เสียงเดียวกันครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ตรงจอ",
+      "motion": null,
+      "acting": "ไฮไลต์เสียงกลาง",
+      "sfx": "พัดลมในห้อง",
+      "direction": "อธิบายประโยคเดียว",
+      "anchor": "F240 พัดลมในห้อง",
+      "environment": "T26",
+      "assetNeeds": "การ์ดระบบ",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "การ์ดระบบ",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "ทุกบ้านใช้เสียงเดียวกันครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        240,
+        297
+      ],
+      "voiceBudgetFrames": 58,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ทุกบ้านใช้เสียงเดียวกันครับ",
+          "firstFrame": 240,
+          "lastFrame": 297
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S05"
+      ],
+      "takeId": "ST10_10_V2_S05",
+      "phone": {
+        "day": "ก่อนสัปดาห์นี้",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S06",
+      "scene": "1 • สี่วินาที",
+      "visual": "ประวัติบ้านเลขที่ 18 หกโมงตรงเจ็ดแถว สายละ 00:04 นิ้วเลื่อนผ่าน",
+      "tc": "00:12+12–00:14+00",
+      "f0": 300,
+      "f1": 335,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมบนชัดทุกแถว",
+      "motion": "scroll",
+      "acting": "เลื่อนอย่างเคยชิน",
+      "sfx": "ปัดจอ",
+      "direction": "ให้ทันอ่านก่อนตัด",
+      "anchor": "F300 ปัดจอ",
+      "environment": "T26",
+      "assetNeeds": "ประวัติสาย",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ประวัติสาย",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S06"
+      ],
+      "takeId": "ST10_10_V2_S06",
+      "phone": {
+        "day": "ก่อนสัปดาห์นี้",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S07",
+      "scene": "2 • พรุ่งนี้",
+      "visual": "เย็นวันจันทร์ ตั้มยกตะเกียบค้างเหนือบะหมี่ โทรศัพท์อยู่จุดเดิม",
+      "tc": "00:14+00–00:16+00",
+      "f0": 336,
+      "f1": 383,
+      "frames": 48,
+      "sourceLine": "B　ทุกเย็น หกโมงตรง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ทาบจอ S01",
+      "motion": "eatDrink",
+      "acting": "มองนาฬิกา",
+      "sfx": "น้ำเดือด ปลายสาย",
+      "direction": "เล่าสบาย",
+      "anchor": "F336 น้ำเดือด ปลายสาย",
+      "environment": "T26",
+      "assetNeeds": "บะหมี่ ป้ายจันทร์",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บะหมี่ ป้ายจันทร์",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "ทุกเย็น หกโมงตรง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        338,
+        379
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ทุกเย็น หกโมงตรง",
+          "firstFrame": 338,
+          "lastFrame": 379
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S07"
+      ],
+      "takeId": "ST10_10_V2_S07",
+      "phone": {
+        "day": "จันทร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S08",
+      "scene": "2 • พรุ่งนี้",
+      "visual": "อังคาร โต๊ะรกด้วยงาน ตัดเข้าท้ายคำถาม ตั้มตอบแล้ววางที่ 00:04",
+      "tc": "00:16+00–00:17+12",
+      "f0": 384,
+      "f1": 419,
+      "frames": 36,
+      "sourceLine": "B　พรุ่งนี้ครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 12,
+      "tail": 0,
+      "camera": "ล็อกมือข้างขวา",
+      "motion": "call",
+      "acting": "ชูนิ้วบอกเดี๋ยว",
+      "sfx": "คลิกตัดสาย",
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "anchor": "F384 คลิกตัดสาย",
+      "environment": "T26",
+      "assetNeeds": "จออังคาร",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "จออังคาร",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "พรุ่งนี้ครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        396,
+        419
+      ],
+      "voiceBudgetFrames": 24,
+      "pause": "นำ 12f • ท้าย 0f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พรุ่งนี้ครับ",
+          "firstFrame": 396,
+          "lastFrame": 419
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S08"
+      ],
+      "takeId": "ST10_10_V2_S08",
+      "phone": {
+        "day": "อังคาร",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "วางที่ 4 วิ",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S09",
+      "scene": "2 • พรุ่งนี้",
+      "visual": "พุธ หิ้วตะกร้าผ้าผ่านโต๊ะ ตัดเข้าท้ายคำถาม ใช้นิ้วก้อยวางที่ 00:04",
+      "tc": "00:17+12–00:19+00",
+      "f0": 420,
+      "f1": 455,
+      "frames": 36,
+      "sourceLine": "B　พรุ่งนี้ครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 12,
+      "tail": 0,
+      "camera": "ทาบนิ้วช็อตก่อน",
+      "motion": "pick",
+      "acting": "หิ้วเต็มสองมือ",
+      "sfx": "ตะกร้าครูด",
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "anchor": "F420 ตะกร้าครูด",
+      "environment": "T26",
+      "assetNeeds": "ตะกร้า ป้ายพุธ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ตะกร้า ป้ายพุธ",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "พรุ่งนี้ครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        432,
+        455
+      ],
+      "voiceBudgetFrames": 24,
+      "pause": "นำ 12f • ท้าย 0f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พรุ่งนี้ครับ",
+          "firstFrame": 432,
+          "lastFrame": 455
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S09"
+      ],
+      "takeId": "ST10_10_V2_S09",
+      "phone": {
+        "day": "พุธ",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "วางที่ 4 วิ",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S10",
+      "scene": "2 • พรุ่งนี้",
+      "visual": "พฤหัส ตั้มนอนดูเพดาน มือถือบนอก จอวางสาย 00:04 รอบห้องไม่มีงานค้าง",
+      "tc": "00:19+00–00:20+00",
+      "f0": 456,
+      "f1": 479,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค่อย ๆ ถอยเป็นมุมบน",
+      "motion": "sleepWake",
+      "acting": "กะพริบตา",
+      "sfx": "พัดลมแกว่ง",
+      "direction": "ปล่อยให้คนดูขำก่อน",
+      "anchor": "F456 พัดลมแกว่ง",
+      "environment": "T26",
+      "assetNeeds": "ฟูก จอพฤหัส",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ฟูก จอพฤหัส",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S10"
+      ],
+      "takeId": "ST10_10_V2_S10",
+      "phone": {
+        "day": "พฤหัส",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "วางที่ 4 วิ",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S11",
+      "scene": "2 • พรุ่งนี้",
+      "visual": "ตั้มพลิกหมอนเอาด้านเย็นแนบหน้า",
+      "tc": "00:20+00–00:22+12",
+      "f0": 480,
+      "f1": 539,
+      "frames": 60,
+      "sourceLine": "D　วันพฤหัส… พักจากซักผ้าครับ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ใกล้จากปลายฟูก",
+      "motion": "pull",
+      "acting": "ถอนใจสบาย",
+      "sfx": "หมอนฟุบ",
+      "direction": "หน้าตาย",
+      "anchor": "F480 หมอนฟุบ",
+      "environment": "T26",
+      "assetNeeds": "หมอน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "หมอน",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "วันพฤหัส… พักจากซักผ้าครับ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        482,
+        535
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "วันพฤหัส… พักจากซักผ้าครับ",
+          "firstFrame": 482,
+          "lastFrame": 535
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S11"
+      ],
+      "takeId": "ST10_10_V2_S11",
+      "phone": {
+        "day": "พฤหัส",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S12",
+      "scene": "2 • พรุ่งนี้",
+      "visual": "ข้างฟูกมีภาพตั้มวัยทำงานกับแม่หน้าบ้านไม้เลข 18 ริบบิ้นดำที่รูปแม่อีกใบ",
+      "tc": "00:22+12–00:26+00",
+      "f0": 540,
+      "f1": 623,
+      "frames": 84,
+      "sourceLine": "B　ตั้งแต่แม่เสีย ตั้มก็ไม่ได้กลับบ้านอีกเลย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "เลื่อนจากฟูกไปกรอบ",
+      "motion": "glance",
+      "acting": "มองรูปแล้วนิ่ง",
+      "sfx": "พัดลมห่างลง",
+      "direction": "เปลี่ยนโทนโดยไม่ลากเสียง",
+      "anchor": "F540 พัดลมห่างลง",
+      "environment": "T26",
+      "assetNeeds": "รูปคู่หน้าบ้าน รูปแม่",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "รูปคู่หน้าบ้าน รูปแม่",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "ตั้งแต่แม่เสีย ตั้มก็ไม่ได้กลับบ้านอีกเลย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        542,
+        619
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ตั้งแต่แม่เสีย ตั้มก็ไม่ได้กลับบ้านอีกเลย",
+          "firstFrame": 542,
+          "lastFrame": 619
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S12"
+      ],
+      "takeId": "ST10_10_V2_S12",
+      "phone": {
+        "day": "พฤหัส",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S13",
+      "scene": "3 • วินาทีที่ห้า",
+      "visual": "เย็นวันศุกร์ ห้องครัวเล็ก ตั้มวางมือถือบนชั้นเหนือชามแป้ง กล้วยผ่าครึ่งข้างถาด",
+      "tc": "00:26+00–00:29+00",
+      "f0": 624,
+      "f1": 695,
+      "frames": 72,
+      "sourceLine": "B　วันศุกร์ ตั้มลองทำกล้วยทอด",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามมือผ่านกล้วย",
+      "motion": "pick",
+      "acting": "พับแขนเสื้อ",
+      "sfx": "ถาดลงโต๊ะ",
+      "direction": "กลับมาเล่าธรรมดา",
+      "anchor": "F624 ถาดลงโต๊ะ",
+      "environment": "T26",
+      "assetNeeds": "ชามแป้ง กล้วย ถาด",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ชามแป้ง กล้วย ถาด",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "วันศุกร์ ตั้มลองทำกล้วยทอด",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        626,
+        691
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "วันศุกร์ ตั้มลองทำกล้วยทอด",
+          "firstFrame": 626,
+          "lastFrame": 691
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S13"
+      ],
+      "takeId": "ST10_10_V2_S13",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S14",
+      "scene": "3 • วินาทีที่ห้า",
+      "visual": "18:00 สายบ้านเข้า เขากดรับแบบลำโพงด้วยมือขวาที่ยังสะอาด มือซ้ายอยู่ในชาม",
+      "tc": "00:29+00–00:31+00",
+      "f0": 696,
+      "f1": 743,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้สองมือในเฟรมเดียว",
+      "motion": "call",
+      "acting": "ก้มดูชาม",
+      "sfx": "สั่น คลิกรับ",
+      "direction": "เริ่มจับเวลาตอนท้ายช็อต",
+      "anchor": "F696 สั่น คลิกรับ",
+      "environment": "T26",
+      "assetNeeds": "มือถือ ชั้นวาง",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ ชั้นวาง",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S14"
+      ],
+      "takeId": "ST10_10_V2_S14",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "สายเข้า",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S15",
+      "scene": "3 • วินาทีที่ห้า",
+      "visual": "เสียงบ้านดัง ตั้มใช้มือขวารับชามที่เอียง นิ้วจุ่มแป้งทั้งสองข้าง",
+      "tc": "00:31+00–00:34+00",
+      "f0": 744,
+      "f1": 815,
+      "frames": 72,
+      "sourceLine": "B　วันนี้ลูกจะกลับบ้านไหม?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ผ่านชั้นลงมือ",
+      "motion": "grab",
+      "acting": "ตกใจกลัวหก",
+      "sfx": "ขอบชามกึก",
+      "direction": "เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "anchor": "F744 ขอบชามกึก",
+      "environment": "T26",
+      "assetNeeds": "ชาม มือเปื้อน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ชาม มือเปื้อน",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "วันนี้ลูกจะกลับบ้านไหม?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        746,
+        811
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [
+        "เสียงกลางเทคเดียว กรองแบนด์โทรศัพท์"
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "วันนี้ลูกจะกลับบ้านไหม?",
+          "firstFrame": 746,
+          "lastFrame": 811
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S15"
+      ],
+      "takeId": "ST10_10_V2_S15",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 0.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S16",
+      "scene": "3 • วินาทีที่ห้า",
+      "visual": "ตั้มเหลือบมองจอ เอานิ้วจะกดแต่แป้งยืดเป็นสาย จุด 00:04 ผ่านไป",
+      "tc": "00:34+00–00:37+00",
+      "f0": 816,
+      "f1": 887,
+      "frames": 72,
+      "sourceLine": "B　พรุ่งนี้ครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 48,
+      "camera": "ทาบ S02 แต่ไม่แตะจอ",
+      "motion": "stop",
+      "acting": "ชะงักที่ปลายนิ้ว",
+      "sfx": "หยดแป้ง ไม่มีเสียงตัดสาย",
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "anchor": "F816 หยดแป้ง ไม่มีเสียงตัดสาย",
+      "environment": "T26",
+      "assetNeeds": "มือถือ 00:03 ถึง 00:06",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ 00:03 ถึง 00:06",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "พรุ่งนี้ครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        816,
+        839
+      ],
+      "voiceBudgetFrames": 24,
+      "pause": "นำ 0f • ท้าย 48f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พรุ่งนี้ครับ",
+          "firstFrame": 816,
+          "lastFrame": 839
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S16"
+      ],
+      "takeId": "ST10_10_V2_S16",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 3.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S17",
+      "scene": "3 • วินาทีที่ห้า",
+      "visual": "จอ 00:06 ถึง 00:09 เสียงโลหะจากลำโพงดังสองที เว้น แล้วอีกที ตั้มหยุดเช็ดมือ",
+      "tc": "00:37+00–00:40+00",
+      "f0": 888,
+      "f1": 959,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ดันช้าเข้าลำโพง",
+      "motion": "freeze",
+      "acting": "ฟังนิ่ง",
+      "sfx": "แก๊ง แก๊ง เว้น แก๊ง ผ่านมือถือ",
+      "direction": "ห้ามพากย์ทับเสียงที่สาม",
+      "anchor": "F888 แก๊ง แก๊ง เว้น แก๊ง ผ่านมือถือ",
+      "environment": "T26",
+      "assetNeeds": "ผ้าเช็ดมือ มือถือ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ผ้าเช็ดมือ มือถือ",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          888,
+          "potCall"
+        ],
+        [
+          891,
+          "potHit"
+        ],
+        [
+          902,
+          "potHit"
+        ],
+        [
+          931,
+          "potHit"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S17"
+      ],
+      "takeId": "ST10_10_V2_S17",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 6.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S18",
+      "scene": "3 • วินาทีที่ห้า",
+      "visual": "ตั้มมองครัวในห้องตัวเอง ไม่มีใครอยู่ตรงเตา เตายังไม่ได้เปิด",
+      "tc": "00:40+00–00:43+00",
+      "f0": 960,
+      "f1": 1031,
+      "frames": 72,
+      "sourceLine": "B　ปกติตั้มวางตั้งแต่วินาทีที่สี่",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "แพนจากเตาเย็นกลับหน้า",
+      "motion": "glance",
+      "acting": "ขมวดคิ้ว",
+      "sfx": "เสียงห้องเปล่า",
+      "direction": "เน้นคำท้าย",
+      "anchor": "F960 เสียงห้องเปล่า",
+      "environment": "T26",
+      "assetNeeds": "กระทะว่าง",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "กระทะว่าง",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "ปกติตั้มวางตั้งแต่วินาทีที่สี่",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        962,
+        1027
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ปกติตั้มวางตั้งแต่วินาทีที่สี่",
+          "firstFrame": 962,
+          "lastFrame": 1027
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S18"
+      ],
+      "takeId": "ST10_10_V2_S18",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 9.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S19",
+      "scene": "4 • เสียงเรียกกินข้าว",
+      "visual": "ภาพจำก่อนแม่เสีย มือแม่เคาะทัพพีกับขอบหม้อเคลือบสีขาว ตัวหม้อบิ่นเป็นเสี้ยว",
+      "tc": "00:43+00–00:45+12",
+      "f0": 1032,
+      "f1": 1091,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบวงกลมชามกับหม้อ",
+      "motion": null,
+      "acting": "สองครั้ง พัก หนึ่งครั้ง",
+      "sfx": "แก๊ง แก๊ง เว้น แก๊ง แบบเต็ม",
+      "direction": "เสียงภาพจำ ไม่เพิ่มครั้งในสาย",
+      "anchor": "F1032 แก๊ง แก๊ง เว้น แก๊ง แบบเต็ม",
+      "environment": "T28",
+      "assetNeeds": "หม้อขอบน้ำเงิน ทัพพี",
+      "cast": {
+        "แม่": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T28/far.png"
+      ],
+      "requestedAssets": [
+        "หม้อขอบน้ำเงิน ทัพพี",
+        "ดัดแปลง T28 • ครัวในความทรงจำ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          1035,
+          "potHit"
+        ],
+        [
+          1046,
+          "potHit"
+        ],
+        [
+          1075,
+          "potHit"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S19"
+      ],
+      "takeId": "ST10_10_V2_S19",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ครัวในความทรงจำ",
+        "flashback": true,
+        "state": "เปิดสาย",
+        "elapsedSec": 12.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S20",
+      "scene": "4 • เสียงเรียกกินข้าว",
+      "visual": "แม่ยืนข้างโต๊ะไม้ หันไปทางประตู ยกทัพพีแทนการตะโกน",
+      "tc": "00:45+12–00:48+00",
+      "f0": 1092,
+      "f1": 1151,
+      "frames": 60,
+      "sourceLine": "B　เมื่อก่อน พอกับข้าวเสร็จ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางผ่านไอข้าว",
+      "motion": "wave",
+      "acting": "อมยิ้ม",
+      "sfx": "จิ้งหรีดยามเย็น",
+      "direction": "ให้ฟังเหมือนเล่าเรื่องในบ้าน",
+      "anchor": "F1092 จิ้งหรีดยามเย็น",
+      "environment": "T28",
+      "assetNeeds": "หม้อ โต๊ะ",
+      "cast": {
+        "แม่": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T28/far.png"
+      ],
+      "requestedAssets": [
+        "หม้อ โต๊ะ",
+        "ดัดแปลง T28 • ครัวในความทรงจำ"
+      ],
+      "renderReady": false,
+      "spokenText": "เมื่อก่อน พอกับข้าวเสร็จ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1094,
+        1147
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เมื่อก่อน พอกับข้าวเสร็จ",
+          "firstFrame": 1094,
+          "lastFrame": 1147
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S20"
+      ],
+      "takeId": "ST10_10_V2_S20",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ครัวในความทรงจำ",
+        "flashback": true,
+        "state": "เปิดสาย",
+        "elapsedSec": 14.5,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S21",
+      "scene": "4 • เสียงเรียกกินข้าว",
+      "visual": "ตั้มวัยทำงานเดินเข้าจากซ้าย เอื้อมหยิบกล้วยทอด แม่ใช้ทัพพีชี้มือเขา",
+      "tc": "00:48+00–00:51+00",
+      "f0": 1152,
+      "f1": 1223,
+      "frames": 72,
+      "sourceLine": "B　แม่จะเคาะหม้อเรียกแบบนี้ สามที",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามมือเข้าโต๊ะ",
+      "motion": "point",
+      "acting": "แม่เลิกคิ้ว ตั้มยิ้มเจื่อน",
+      "sfx": "เก้าอี้ครูด",
+      "direction": "เน้นจำนวน",
+      "anchor": "F1152 เก้าอี้ครูด",
+      "environment": "T28",
+      "assetNeeds": "กล้วยทอด จานลายไก่",
+      "cast": {
+        "ตั้ม": "02/02A",
+        "แม่": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T28/far.png"
+      ],
+      "requestedAssets": [
+        "กล้วยทอด จานลายไก่",
+        "ดัดแปลง T28 • ครัวในความทรงจำ"
+      ],
+      "renderReady": false,
+      "spokenText": "แม่จะเคาะหม้อเรียกแบบนี้ สามที",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1154,
+        1219
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แม่จะเคาะหม้อเรียกแบบนี้ สามที",
+          "firstFrame": 1154,
+          "lastFrame": 1219
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S21"
+      ],
+      "takeId": "ST10_10_V2_S21",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ครัวในความทรงจำ",
+        "flashback": true,
+        "state": "เปิดสาย",
+        "elapsedSec": 17.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S22",
+      "scene": "4 • เสียงเรียกกินข้าว",
+      "visual": "ในภาพจำตั้มแบมือเลอะฝุ่นทั้งสองข้าง แม่ชี้ไปทางอ่าง เขาหดมือกลับ",
+      "tc": "00:51+00–00:53+00",
+      "f0": 1224,
+      "f1": 1271,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้ฝ่ามือ อ่างอยู่ด้านขวา",
+      "motion": "retreat",
+      "acting": "หัวเราะเขิน",
+      "sfx": "น้ำจากก๊อกไกล",
+      "direction": "ยังไม่ให้ได้ยินแม่พูด",
+      "anchor": "F1224 น้ำจากก๊อกไกล",
+      "environment": "T28",
+      "assetNeeds": "อ่างล้างมือ",
+      "cast": {
+        "ตั้ม": "02/02A",
+        "แม่": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T28/far.png"
+      ],
+      "requestedAssets": [
+        "อ่างล้างมือ",
+        "ดัดแปลง T28 • ครัวในความทรงจำ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S22"
+      ],
+      "takeId": "ST10_10_V2_S22",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ครัวในความทรงจำ",
+        "flashback": true,
+        "state": "เปิดสาย",
+        "elapsedSec": 20.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S23",
+      "scene": "4 • เสียงเรียกกินข้าว",
+      "visual": "ตัดกลับฝ่ามือเปื้อนแป้ง ตั้มเอนตัวใกล้มือถือ สายยังเปิด",
+      "tc": "00:53+00–00:56+00",
+      "f0": 1272,
+      "f1": 1343,
+      "frames": 72,
+      "sourceLine": "C　ใครอยู่ในครัวน่ะ?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ทาบมือแล้วเงยหาตา",
+      "motion": "call",
+      "acting": "ไม่กล้ากะพริบตา",
+      "sfx": "ลมหายใจผ่านลำโพง",
+      "direction": "ถามแผ่ว ทิ้งช่องฟัง",
+      "anchor": "F1272 ลมหายใจผ่านลำโพง",
+      "environment": "T26",
+      "assetNeeds": "มือถือ ชาม",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ ชาม",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "ใครอยู่ในครัวน่ะ?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1274,
+        1339
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ใครอยู่ในครัวน่ะ?",
+          "firstFrame": 1274,
+          "lastFrame": 1339
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S23"
+      ],
+      "takeId": "ST10_10_V2_S23",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 22.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S24",
+      "scene": "4 • เสียงเรียกกินข้าว",
+      "visual": "สายสิ้นสุดเอง ตัดไปตั้มถ่ายรูปคู่หน้าบ้านเก็บในมือถือ",
+      "tc": "00:56+00–00:59+00",
+      "f0": 1344,
+      "f1": 1415,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล็อกเลข 18 บนรูป",
+      "motion": "pick",
+      "acting": "จ้องเลขที่บ้าน",
+      "sfx": "คลิกตัดสาย ชัตเตอร์",
+      "direction": "ค้างเลขบ้านให้จำ",
+      "anchor": "F1344 คลิกตัดสาย ชัตเตอร์",
+      "environment": "T26",
+      "assetNeeds": "รูปคู่ ผ้า",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "รูปคู่ ผ้า",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S24"
+      ],
+      "takeId": "ST10_10_V2_S24",
+      "phone": {
+        "day": "ศุกร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "ตัดสาย",
+        "elapsedSec": 25.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S25",
+      "scene": "5 • กลับจริง",
+      "visual": "วันเสาร์ ตั้มสะพายกระเป๋า ปิดประตูห้องเช่า กุญแจรถอยู่ในมือ",
+      "tc": "00:59+00–01:02+00",
+      "f0": 1416,
+      "f1": 1487,
+      "frames": 72,
+      "sourceLine": "B　คราวนี้… พรุ่งนี้มาถึงจริง ๆ ครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ผ่านวงกบจากด้านใน",
+      "motion": "exit",
+      "acting": "ก้าวออกทันที",
+      "sfx": "ประตูลงกลอน",
+      "direction": "ยิ้มบาง ๆ",
+      "anchor": "F1416 ประตูลงกลอน",
+      "environment": "T26",
+      "assetNeeds": "กระเป๋า กุญแจรถ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "กระเป๋า กุญแจรถ",
+        "ดัดแปลง T26 • ห้องเช่า"
+      ],
+      "renderReady": false,
+      "spokenText": "คราวนี้… พรุ่งนี้มาถึงจริง ๆ ครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1418,
+        1483
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "คราวนี้… พรุ่งนี้มาถึงจริง ๆ ครับ",
+          "firstFrame": 1418,
+          "lastFrame": 1483
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S25"
+      ],
+      "takeId": "ST10_10_V2_S25",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ห้องเช่า",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S26",
+      "scene": "5 • กลับจริง",
+      "visual": "รถสีครีมออกจากเมืองไปทางขวา แสงบ่าย เงาสะพานพาดผ่านหลังคา",
+      "tc": "01:02+00–01:03+00",
+      "f0": 1488,
+      "f1": 1511,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "สูงตามรถผ่านเสา",
+      "motion": null,
+      "acting": "เลื่อนรถซ้ายไปขวา",
+      "sfx": "เสียงยางรอยต่อถนน",
+      "direction": "ตัดข้ามระยะทาง",
+      "anchor": "F1488 เสียงยางรอยต่อถนน",
+      "environment": "T19",
+      "assetNeeds": "รถสีครีม",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T19/far.png"
+      ],
+      "requestedAssets": [
+        "รถสีครีม",
+        "ดัดแปลง T19 • ถนนออกเมือง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S26"
+      ],
+      "takeId": "ST10_10_V2_S26",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ถนนออกเมือง",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S27",
+      "scene": "5 • กลับจริง",
+      "visual": "รถจอดข้างทาง กล้องมองไปทางเบาะหลัง เห็นตั้มหันมาวางถุงกล้วยทอดสองถุงบนเบาะหลัง",
+      "tc": "01:03+00–01:05+00",
+      "f0": 1512,
+      "f1": 1559,
+      "frames": 48,
+      "sourceLine": "B　กล้วยทอดน่ะ ซื้อเอาครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "มองจากด้านหน้าไปเบาะหลังตาม T31",
+      "motion": "pick",
+      "acting": "ลูบปากถุง",
+      "sfx": "กระดาษกรอบ",
+      "direction": "หยอกนิดเดียว",
+      "anchor": "F1512 กระดาษกรอบ",
+      "environment": "T31",
+      "assetNeeds": "ถุงกระดาษสองถุง",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T31/far.png"
+      ],
+      "requestedAssets": [
+        "ถุงกระดาษสองถุง",
+        "ดัดแปลง T31 • รถจอดข้างทาง"
+      ],
+      "renderReady": false,
+      "spokenText": "กล้วยทอดน่ะ ซื้อเอาครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1514,
+        1555
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "กล้วยทอดน่ะ ซื้อเอาครับ",
+          "firstFrame": 1514,
+          "lastFrame": 1555
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S27"
+      ],
+      "takeId": "ST10_10_V2_S27",
+      "phone": {
+        "day": "เสาร์",
+        "location": "รถจอดข้างทาง",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S28",
+      "scene": "5 • กลับจริง",
+      "visual": "ผ่านกระจกหน้ารถเห็นโค้งซอยกับต้นมะขามง่ามคู่ รถชะลอ มืออยู่ที่พวงมาลัย",
+      "tc": "01:05+00–01:06+00",
+      "f0": 1560,
+      "f1": 1583,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "จากหลังไหล่ แยกชั้นรั้วและฟ้า",
+      "motion": "drive",
+      "acting": "ชะโงกมอง",
+      "sfx": "ไฟเลี้ยวสองครั้ง",
+      "direction": "ไม่เห็นที่ดินเต็มแปลง",
+      "anchor": "F1560 ไฟเลี้ยวสองครั้ง",
+      "environment": "T32",
+      "assetNeeds": "รั้ว ต้นมะขาม",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T32/far.png"
+      ],
+      "requestedAssets": [
+        "รั้ว ต้นมะขาม",
+        "ดัดแปลง T32 • รถเข้าซอย"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S28"
+      ],
+      "takeId": "ST10_10_V2_S28",
+      "phone": {
+        "day": "เสาร์",
+        "location": "รถเข้าซอย",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S29",
+      "scene": "5 • กลับจริง",
+      "visual": "17:57 รถดับเครื่อง ตั้มหยิบถุงสองใบจากเบาะหลัง เทียบรูปกับง่ามต้นมะขาม",
+      "tc": "01:06+00–01:08+00",
+      "f0": 1584,
+      "f1": 1631,
+      "frames": 48,
+      "sourceLine": "B　มะขามต้นเดิม",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามจากเบาะหลังไปง่ามมะขาม",
+      "motion": "glance",
+      "acting": "ยิ้มค่อย ๆ หาย",
+      "sfx": "ประตูรถปิด",
+      "direction": "ช้าลง",
+      "anchor": "F1584 ประตูรถปิด",
+      "environment": "MISSING",
+      "assetNeeds": "สองถุง รูปในมือถือ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "สองถุง รูปในมือถือ",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "มะขามต้นเดิม",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1586,
+        1627
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "มะขามต้นเดิม",
+          "firstFrame": 1586,
+          "lastFrame": 1627
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S29"
+      ],
+      "takeId": "ST10_10_V2_S29",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S30",
+      "scene": "5 • กลับจริง",
+      "visual": "ถอยพ้นแนวรั้ว เผยที่ว่างหญ้าสูงกับขั้นปูนหนึ่งขั้น ไม่มีตัวบ้าน",
+      "tc": "01:08+00–01:11+00",
+      "f0": 1632,
+      "f1": 1703,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กว้างนิ่งหลังถอย",
+      "motion": "freeze",
+      "acting": "ตั้มเล็กชิดซ้าย",
+      "sfx": "ลมในหญ้า",
+      "direction": "ค้างให้เห็นที่ว่าง",
+      "anchor": "F1632 ลมในหญ้า",
+      "environment": "MISSING",
+      "assetNeeds": "ที่ดินว่าง ขั้นปูน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ที่ดินว่าง ขั้นปูน",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S30"
+      ],
+      "takeId": "ST10_10_V2_S30",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S31",
+      "scene": "6 • บ้านเลขที่สิบแปด",
+      "visual": "ป้าข้างบ้านเปิดประตูรั้วฝั่งขวา ตั้มชูรูปให้ดูยังถือถุงมือซ้าย",
+      "tc": "01:11+00–01:14+00",
+      "f0": 1704,
+      "f1": 1775,
+      "frames": 72,
+      "sourceLine": "B　ป้าครับ บ้านเลขที่สิบแปดล่ะครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "คู่ตามแกนรั้ว",
+      "motion": "talk",
+      "acting": "ลังเล",
+      "sfx": "กลอนรั้ว",
+      "direction": "ถามเหมือนหวังว่ามาผิด",
+      "anchor": "F1704 กลอนรั้ว",
+      "environment": "MISSING",
+      "assetNeeds": "รั้วบ้านข้าง ๆ",
+      "cast": {
+        "ตั้ม": "02/02A",
+        "ป้าข้างบ้าน": "10/10A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วบ้านข้าง ๆ",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้าครับ บ้านเลขที่สิบแปดล่ะครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1706,
+        1771
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้าครับ บ้านเลขที่สิบแปดล่ะครับ?",
+          "firstFrame": 1706,
+          "lastFrame": 1771
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S31"
+      ],
+      "takeId": "ST10_10_V2_S31",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S32",
+      "scene": "6 • บ้านเลขที่สิบแปด",
+      "visual": "ป้าจำตั้มได้ มองเลยไปที่ขั้นปูน",
+      "tc": "01:14+00–01:17+12",
+      "f0": 1776,
+      "f1": 1859,
+      "frames": 84,
+      "sourceLine": "B　อ้าว ตั้ม… เขารื้อไปสามปีแล้วลูก",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางระดับตา",
+      "motion": "glance",
+      "acting": "ชะงักก่อนตอบ",
+      "sfx": "ลมพัดใบไม้",
+      "direction": "พูดธรรมดา ไม่ขู่",
+      "anchor": "F1776 ลมพัดใบไม้",
+      "environment": "MISSING",
+      "assetNeeds": "ประตูรั้ว",
+      "cast": {
+        "ป้าข้างบ้าน": "10/10A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ประตูรั้ว",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "อ้าว ตั้ม… เขารื้อไปสามปีแล้วลูก",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1778,
+        1855
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [
+        [
+          1776,
+          "demolitionReveal"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "อ้าว ตั้ม… เขารื้อไปสามปีแล้วลูก",
+          "firstFrame": 1778,
+          "lastFrame": 1855
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S32"
+      ],
+      "takeId": "ST10_10_V2_S32",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S33",
+      "scene": "6 • บ้านเลขที่สิบแปด",
+      "visual": "ภาพในมือถือทาบขั้นปูนหน้าประตูเก่า ตั้มลดจอลง เหลือขั้นเดิมกลางหญ้า",
+      "tc": "01:17+12–01:20+00",
+      "f0": 1860,
+      "f1": 1919,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตรงตามสายตา ห้ามเปลี่ยนแกน",
+      "motion": "freeze",
+      "acting": "มือนิ่งหลังลด",
+      "sfx": "เสียงลมหายไปครึ่งหนึ่ง",
+      "direction": "ให้ประโยคก่อนหน้าตกถึงคนดู",
+      "anchor": "F1860 เสียงลมหายไปครึ่งหนึ่ง",
+      "environment": "MISSING",
+      "assetNeeds": "รูปบ้าน ขั้นปูน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รูปบ้าน ขั้นปูน",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S33"
+      ],
+      "takeId": "ST10_10_V2_S33",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S34",
+      "scene": "6 • บ้านเลขที่สิบแปด",
+      "visual": "ป้าชี้แนวเสาเก่า ถอยกลับไปรดน้ำข้างรั้ว",
+      "tc": "01:20+00–01:22+12",
+      "f0": 1920,
+      "f1": 1979,
+      "frames": 60,
+      "sourceLine": "B　น้าเอ็งขายที่นานแล้ว",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามนิ้วไปแปลงเดิม",
+      "motion": "point",
+      "acting": "น้ำเสียงเห็นใจ",
+      "sfx": "สายยางไหล",
+      "direction": "เติมที่มาเพียงประโยคเดียว",
+      "anchor": "F1920 สายยางไหล",
+      "environment": "MISSING",
+      "assetNeeds": "สายยาง",
+      "cast": {
+        "ป้าข้างบ้าน": "10/10A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "สายยาง",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "น้าเอ็งขายที่นานแล้ว",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1922,
+        1975
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "น้าเอ็งขายที่นานแล้ว",
+          "firstFrame": 1922,
+          "lastFrame": 1975
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S34"
+      ],
+      "takeId": "ST10_10_V2_S34",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S35",
+      "scene": "6 • บ้านเลขที่สิบแปด",
+      "visual": "17:59 ตั้มนั่งลงบนขั้นปูน วางถุงสองใบข้างซ้าย เปิดประวัติสายเมื่อคืน",
+      "tc": "01:22+12–01:25+00",
+      "f0": 1980,
+      "f1": 2039,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ด้านข้างต่ำชิดขั้น",
+      "motion": "sit",
+      "acting": "ปล่อยไหล่ลง",
+      "sfx": "ถุงกระดาษแตะปูน",
+      "direction": "เว้นหายใจก่อนสายเข้า",
+      "anchor": "F1980 ถุงกระดาษแตะปูน",
+      "environment": "MISSING",
+      "assetNeeds": "สองถุง ประวัติบ้าน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "สองถุง ประวัติบ้าน",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S35"
+      ],
+      "takeId": "ST10_10_V2_S35",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "—",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S36",
+      "scene": "6 • บ้านเลขที่สิบแปด",
+      "visual": "18:00 เต็มจอ บ้านเลขที่ 18 กำลังโทรเข้า ด้านหลังคือหญ้าว่าง",
+      "tc": "01:25+00–01:28+00",
+      "f0": 2040,
+      "f1": 2111,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบ S01 ให้เห็นที่ว่างเหนือจอ",
+      "motion": "flinch",
+      "acting": "ไม่รีบกดเหมือนเคย",
+      "sfx": "สั่นสองระลอก",
+      "direction": "ไม่ใส่เสียงผี",
+      "anchor": "F2040 สั่นสองระลอก",
+      "environment": "MISSING",
+      "assetNeeds": "หน้าจอรับสาย",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "หน้าจอรับสาย",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S36"
+      ],
+      "takeId": "ST10_10_V2_S36",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "สายเข้า",
+        "elapsedSec": null,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S37",
+      "scene": "7 • หลังวินาทีที่สี่",
+      "visual": "ตั้มรับสายเปิดลำโพง จอเริ่ม 00:00 กล้องค้างข้างแก้ม",
+      "tc": "01:28+00–01:31+00",
+      "f0": 2112,
+      "f1": 2183,
+      "frames": 72,
+      "sourceLine": "B　วันนี้ลูกจะกลับบ้านไหม?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ระดับไหล่ผ่านมือถือ",
+      "motion": "call",
+      "acting": "รอฟังจนจบ",
+      "sfx": "คลิกเดียว",
+      "direction": "เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "anchor": "F2112 คลิกเดียว",
+      "environment": "MISSING",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "มือถือ",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "วันนี้ลูกจะกลับบ้านไหม?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2114,
+        2179
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [
+        [
+          2112,
+          "lastCall"
+        ]
+      ],
+      "mixNotes": [
+        "เสียงกลางเทคเดียว กรองแบนด์โทรศัพท์"
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "วันนี้ลูกจะกลับบ้านไหม?",
+          "firstFrame": 2114,
+          "lastFrame": 2179
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S37"
+      ],
+      "takeId": "ST10_10_V2_S37",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 0.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S38",
+      "scene": "7 • หลังวินาทีที่สี่",
+      "visual": "ถึง 00:04 นิ้วตั้มเลื่อนหนีปุ่มวาง เขามองขั้นปูนใต้เท้า",
+      "tc": "01:31+00–01:34+00",
+      "f0": 2184,
+      "f1": 2255,
+      "frames": 72,
+      "sourceLine": "B　ถึงแล้วครับ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "มาโครนิ้วทาบ S16",
+      "motion": "stop",
+      "acting": "กลืนน้ำลาย",
+      "sfx": "ลมเบามาก",
+      "direction": "ตอบเบา ๆ อย่างโล่งใจ",
+      "anchor": "F2184 ลมเบามาก",
+      "environment": "MISSING",
+      "assetNeeds": "จอ 00:03 ถึง 00:06",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "จอ 00:03 ถึง 00:06",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "ถึงแล้วครับ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2186,
+        2251
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถึงแล้วครับ",
+          "firstFrame": 2186,
+          "lastFrame": 2251
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S38"
+      ],
+      "takeId": "ST10_10_V2_S38",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 3.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S39",
+      "scene": "7 • หลังวินาทีที่สี่",
+      "visual": "00:06 เสียงเคาะสองครั้ง เว้น อีกครั้ง ตั้มมองไปทางที่ครัวเคยอยู่",
+      "tc": "01:34+00–01:37+00",
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "โฟกัสจากหูไปหญ้า",
+      "motion": "glance",
+      "acting": "เงยหน้าช้า",
+      "sfx": "เทคเคาะผ่านสายเดียวกับ S17",
+      "direction": "ปล่อยเสียงเคาะครบ",
+      "anchor": "F2256 เทคเคาะผ่านสายเดียวกับ S17",
+      "environment": "MISSING",
+      "assetNeeds": "แนวหญ้า",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "แนวหญ้า",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          2256,
+          "potReturn"
+        ],
+        [
+          2259,
+          "potHit"
+        ],
+        [
+          2270,
+          "potHit"
+        ],
+        [
+          2299,
+          "potHit"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S39"
+      ],
+      "takeId": "ST10_10_V2_S39",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 6.0,
+        "motherHeard": false
+      }
+    },
+    {
+      "id": "S40",
+      "scene": "7 • หลังวินาทีที่สี่",
+      "visual": "ตั้มเอื้อมหยิบกล้วยทอดจากถุง เสียงปลายสายเปลี่ยนจากเสียงกลางเป็นเสียงคน ตั้มค้างมือ",
+      "tc": "01:37+00–01:40+00",
+      "f0": 2328,
+      "f1": 2399,
+      "frames": 72,
+      "sourceLine": "B　ไปล้างมือก่อนสิ เจ้าดื้อ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ชิดนิ้วที่ปากถุง",
+      "motion": "freeze",
+      "acting": "ตาเริ่มแดง",
+      "sfx": "เสียงหายใจนำคำ",
+      "direction": "ถ่ายทอดเสียงแม่บ่นลูกอย่างเอ็นดู อบอุ่น เป็นธรรมชาติ เน้นเจ้าดื้อเบา ๆ",
+      "anchor": "F2328 เสียงหายใจนำคำ",
+      "environment": "MISSING",
+      "assetNeeds": "ถุงเปิดหนึ่งใบ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ถุงเปิดหนึ่งใบ",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "ไปล้างมือก่อนสิ เจ้าดื้อ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2330,
+        2395
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [
+        [
+          2328,
+          "motherVoice"
+        ]
+      ],
+      "mixNotes": [
+        "ขยายย่านเสียงคนให้กว้างขึ้น แยกจากเสียงระบบ"
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไปล้างมือก่อนสิ เจ้าดื้อ",
+          "firstFrame": 2330,
+          "lastFrame": 2395
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S40"
+      ],
+      "takeId": "ST10_10_V2_S40",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 9.0,
+        "motherHeard": true
+      }
+    },
+    {
+      "id": "S41",
+      "scene": "7 • หลังวินาทีที่สี่",
+      "visual": "ภาพจำต่อจาก S22 แม่ชี้อ่างแล้วใช้ด้ามทัพพีแตะหลังมือเขาเบา ๆ ไม่มีคำซ้ำ",
+      "tc": "01:40+00–01:43+00",
+      "f0": 2400,
+      "f1": 2471,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบหลังมือกับช็อตก่อน",
+      "motion": "point",
+      "acting": "แม่กลั้นยิ้ม",
+      "sfx": "ไม้แตะเบา",
+      "direction": "ภาพจำสั้น สายจริงยังเปิด",
+      "anchor": "F2400 ไม้แตะเบา",
+      "environment": "T28",
+      "assetNeeds": "ทัพพี อ่าง",
+      "cast": {
+        "ตั้ม": "02/02A",
+        "แม่": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T28/far.png"
+      ],
+      "requestedAssets": [
+        "ทัพพี อ่าง",
+        "ดัดแปลง T28 • ครัวในความทรงจำ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S41"
+      ],
+      "takeId": "ST10_10_V2_S41",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ครัวในความทรงจำ",
+        "flashback": true,
+        "state": "เปิดสาย",
+        "elapsedSec": 12.0,
+        "motherHeard": true
+      }
+    },
+    {
+      "id": "S42",
+      "scene": "7 • หลังวินาทีที่สี่",
+      "visual": "กลับที่ว่าง ตั้มแบมือมีฝุ่นปูน มองลำโพง",
+      "tc": "01:43+00–01:46+00",
+      "f0": 2472,
+      "f1": 2543,
+      "frames": 72,
+      "sourceLine": "C　แม่…",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ใกล้หน้า นิ่ง",
+      "motion": "call",
+      "acting": "พยายามยิ้ม",
+      "sfx": "สูดลมหายใจ",
+      "direction": "เรียกสั้น ๆ เว้นที่เหลือให้ความเงียบ",
+      "anchor": "F2472 สูดลมหายใจ",
+      "environment": "MISSING",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "มือถือ",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "แม่…",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2474,
+        2539
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แม่…",
+          "firstFrame": 2474,
+          "lastFrame": 2539
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S42"
+      ],
+      "takeId": "ST10_10_V2_S42",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 15.0,
+        "motherHeard": true
+      }
+    },
+    {
+      "id": "S43",
+      "scene": "8 • คนวางสาย",
+      "visual": "เขาวางถุงที่ยังปิดไว้บนขั้นข้างตัว เว้นที่กว้างหนึ่งคนนั่ง วางโทรศัพท์เปิดลำโพงตรงกลาง",
+      "tc": "01:46+00–01:49+00",
+      "f0": 2544,
+      "f1": 2615,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยจากสองถุงเป็นคู่ที่ว่าง",
+      "motion": "sit",
+      "acting": "ปัดฝุ่นข้างตัว",
+      "sfx": "กระดาษขยับ",
+      "direction": "รักษาสายต่อเนื่อง",
+      "anchor": "F2544 กระดาษขยับ",
+      "environment": "MISSING",
+      "assetNeeds": "สองถุง โทรศัพท์",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "สองถุง โทรศัพท์",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S43"
+      ],
+      "takeId": "ST10_10_V2_S43",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 18.0,
+        "motherHeard": true
+      }
+    },
+    {
+      "id": "S44",
+      "scene": "8 • คนวางสาย",
+      "visual": "ตั้มมองที่ว่างข้าง ๆ แล้วยิ้ม มือวางห่างโทรศัพท์",
+      "tc": "01:49+00–01:52+00",
+      "f0": 2616,
+      "f1": 2687,
+      "frames": 72,
+      "sourceLine": "B　วันนี้ผมไม่รีบแล้วนะ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางด้านข้าง ไม่เห็นเงาคนเพิ่ม",
+      "motion": "talk",
+      "acting": "ยิ้มทั้งตาแดง",
+      "sfx": "ลมหายใจไกลในสาย",
+      "direction": "เบาเหมือนชวนคุยที่บ้าน",
+      "anchor": "F2616 ลมหายใจไกลในสาย",
+      "environment": "MISSING",
+      "assetNeeds": "ขั้นปูน",
+      "cast": {
+        "ตั้ม": "02/02A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ขั้นปูน",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "วันนี้ผมไม่รีบแล้วนะ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2618,
+        2683
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "วันนี้ผมไม่รีบแล้วนะ",
+          "firstFrame": 2618,
+          "lastFrame": 2683
+        }
+      ],
+      "takeIds": [
+        "ST10_10_V2_S44"
+      ],
+      "takeId": "ST10_10_V2_S44",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 21.0,
+        "motherHeard": true
+      }
+    },
+    {
+      "id": "S45",
+      "scene": "8 • คนวางสาย",
+      "visual": "หน้าจอบนขั้นปูนเดินจาก 00:24 ถึงก่อน 00:27 ข้างถุงกล้วยทอดสองใบ ตัดดำขณะสายยังเปิด",
+      "tc": "01:52+00–01:55+00",
+      "f0": 2688,
+      "f1": 2759,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบประวัติสี่วินาที S06",
+      "motion": null,
+      "acting": "ตัวเลขเดินต่อ",
+      "sfx": "ลมแทนเสียงตัดสาย",
+      "direction": "ห้ามใส่เสียงวางสาย",
+      "anchor": "F2688 ลมแทนเสียงตัดสาย",
+      "environment": "MISSING",
+      "assetNeeds": "จอสนทนา ถุงสองใบ",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [
+        "จอสนทนา ถุงสองใบ",
+        "MISSING วาดฉากใหม่ • ที่ดินบ้านเลขที่ 18"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          2760,
+          "cutBlack"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_10_V2_S45"
+      ],
+      "takeId": "ST10_10_V2_S45",
+      "phone": {
+        "day": "เสาร์",
+        "location": "ที่ดินบ้านเลขที่ 18",
+        "flashback": false,
+        "state": "เปิดสาย",
+        "elapsedSec": 24.0,
+        "motherHeard": true
+      }
+    }
+  ],
+  "takes": [
+    {
+      "id": "ST10_10_V2_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "วันนี้ลูกจะกลับบ้านไหม?",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "วันนี้ลูกจะกลับบ้านไหม?",
+      "style": "Use the same native Thai narrator, with natural Bangkok pronunciation. No sarcasm.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "cacheKey": "1a14cf5634e4c5a73f3598429ccecde4337bc89d86efef5b8837246be036efc0",
+      "normalizedPreview": "วันนี้ลูกจะกลับบ้านไหม?"
+    },
+    {
+      "id": "ST10_10_V2_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พรุ่งนี้ครับ",
+      "f0": 72,
+      "f1": 95,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 24,
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พรุ่งนี้ครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ตอบติดปากสั้น ๆ รวดเดียว",
+      "cacheKey": "a0ec33b6b62c3b5c119824bbe4156bf89f8870835d8d00f30def0945e4940df7",
+      "normalizedPreview": "พรุ่งนี้ครับ"
+    },
+    {
+      "id": "ST10_10_V2_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… บ้านที่เราเคยอยู่",
+      "f0": 96,
+      "f1": 167,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "เล่าอย่างสงสัย",
+      "syncEvents": [
+        [
+          96,
+          "hangUp"
+        ],
+        [
+          96,
+          "titleIn"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… บ้านที่เราเคยอยู่",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เล่าอย่างสงสัย",
+      "cacheKey": "4b3da00c394d74f8e767f935e585392c8a0e5770dd83e9b8163b8e7cad756927",
+      "normalizedPreview": "ถ้าเกิดว่า… บ้านที่เราเคยอยู่"
+    },
+    {
+      "id": "ST10_10_V2_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "โทรหาเราเองได้ล่ะครับ?",
+      "f0": 168,
+      "f1": 239,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "ชวนคิด",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "โทรหาเราเองได้ล่ะครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ชวนคิด",
+      "cacheKey": "1bb7e5908783f0129861bea974bc6ef342a64a510191be126e17e95da85b3e6f",
+      "normalizedPreview": "โทรหาเราเองได้ล่ะครับ?"
+    },
+    {
+      "id": "ST10_10_V2_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ทุกบ้านใช้เสียงเดียวกันครับ",
+      "f0": 240,
+      "f1": 299,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 58,
+      "direction": "อธิบายประโยคเดียว",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ทุกบ้านใช้เสียงเดียวกันครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด อธิบายประโยคเดียว",
+      "cacheKey": "c80b5ba91440d22baf7b256a504fdf1f6af12c20362b36c6a82997296627b022",
+      "normalizedPreview": "ทุกบ้านใช้เสียงเดียวกันครับ"
+    },
+    {
+      "id": "ST10_10_V2_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 300,
+      "f1": 335,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ทันอ่านก่อนตัด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ทุกเย็น หกโมงตรง",
+      "f0": 336,
+      "f1": 383,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เล่าสบาย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ทุกเย็น หกโมงตรง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เล่าสบาย",
+      "cacheKey": "a6405f9c9697467c564cf8e4198ad9224720d622acba08528112e2beaa5cb792",
+      "normalizedPreview": "ทุกเย็น หกโมงตรง"
+    },
+    {
+      "id": "ST10_10_V2_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พรุ่งนี้ครับ",
+      "f0": 384,
+      "f1": 419,
+      "frames": 36,
+      "delay": 12,
+      "voiceBudgetFrames": 24,
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พรุ่งนี้ครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ตอบติดปากสั้น ๆ รวดเดียว",
+      "cacheKey": "a0ec33b6b62c3b5c119824bbe4156bf89f8870835d8d00f30def0945e4940df7",
+      "normalizedPreview": "พรุ่งนี้ครับ"
+    },
+    {
+      "id": "ST10_10_V2_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พรุ่งนี้ครับ",
+      "f0": 420,
+      "f1": 455,
+      "frames": 36,
+      "delay": 12,
+      "voiceBudgetFrames": 24,
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พรุ่งนี้ครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ตอบติดปากสั้น ๆ รวดเดียว",
+      "cacheKey": "a0ec33b6b62c3b5c119824bbe4156bf89f8870835d8d00f30def0945e4940df7",
+      "normalizedPreview": "พรุ่งนี้ครับ"
+    },
+    {
+      "id": "ST10_10_V2_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 456,
+      "f1": 479,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยให้คนดูขำก่อน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "วันพฤหัส… พักจากซักผ้าครับ",
+      "f0": 480,
+      "f1": 539,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "หน้าตาย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "วันพฤหัส… พักจากซักผ้าครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด หน้าตาย",
+      "cacheKey": "2dd3164b6e16780cef2e6c87edd44004342681472060c3fad4459e1eac896bcd",
+      "normalizedPreview": "วันพฤหัส… พักจากซักผ้าครับ"
+    },
+    {
+      "id": "ST10_10_V2_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ตั้งแต่แม่เสีย ตั้มก็ไม่ได้กลับบ้านอีกเลย",
+      "f0": 540,
+      "f1": 623,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เปลี่ยนโทนโดยไม่ลากเสียง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ตั้งแต่แม่เสีย ตั้มก็ไม่ได้กลับบ้านอีกเลย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เปลี่ยนโทนโดยไม่ลากเสียง",
+      "cacheKey": "f2b4e71fac1c118d3918d8c623588b90f5a08d5a399fd78c9d67e350f5d14a0e",
+      "normalizedPreview": "ตั้งแต่แม่เสีย ตั้มก็ไม่ได้กลับบ้านอีกเลย"
+    },
+    {
+      "id": "ST10_10_V2_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "วันศุกร์ ตั้มลองทำกล้วยทอด",
+      "f0": 624,
+      "f1": 695,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลับมาเล่าธรรมดา",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "วันศุกร์ ตั้มลองทำกล้วยทอด",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด กลับมาเล่าธรรมดา",
+      "cacheKey": "d251f0d347ff48f25391bd31a5a5dbea543bb8becdab9a2f4ca4e18429c63119",
+      "normalizedPreview": "วันศุกร์ ตั้มลองทำกล้วยทอด"
+    },
+    {
+      "id": "ST10_10_V2_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 696,
+      "f1": 743,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เริ่มจับเวลาตอนท้ายช็อต",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "วันนี้ลูกจะกลับบ้านไหม?",
+      "f0": 744,
+      "f1": 815,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "วันนี้ลูกจะกลับบ้านไหม?",
+      "style": "Use the same native Thai narrator, with natural Bangkok pronunciation. No sarcasm.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "cacheKey": "1a14cf5634e4c5a73f3598429ccecde4337bc89d86efef5b8837246be036efc0",
+      "normalizedPreview": "วันนี้ลูกจะกลับบ้านไหม?"
+    },
+    {
+      "id": "ST10_10_V2_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พรุ่งนี้ครับ",
+      "f0": 816,
+      "f1": 887,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 24,
+      "direction": "ตอบติดปากสั้น ๆ รวดเดียว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พรุ่งนี้ครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ตอบติดปากสั้น ๆ รวดเดียว",
+      "cacheKey": "a0ec33b6b62c3b5c119824bbe4156bf89f8870835d8d00f30def0945e4940df7",
+      "normalizedPreview": "พรุ่งนี้ครับ"
+    },
+    {
+      "id": "ST10_10_V2_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 888,
+      "f1": 959,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามพากย์ทับเสียงที่สาม",
+      "syncEvents": [
+        [
+          888,
+          "potCall"
+        ],
+        [
+          891,
+          "potHit"
+        ],
+        [
+          902,
+          "potHit"
+        ],
+        [
+          931,
+          "potHit"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ปกติตั้มวางตั้งแต่วินาทีที่สี่",
+      "f0": 960,
+      "f1": 1031,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เน้นคำท้าย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ปกติตั้มวางตั้งแต่วินาทีที่สี่",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้นคำท้าย",
+      "cacheKey": "1bba12457b5b894dd7eeb213a9ce3ff6a23b5f1084dfb4c9b99a3fa6ce36d34e",
+      "normalizedPreview": "ปกติตั้มวางตั้งแต่วินาทีที่สี่"
+    },
+    {
+      "id": "ST10_10_V2_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1032,
+      "f1": 1091,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เสียงภาพจำ ไม่เพิ่มครั้งในสาย",
+      "syncEvents": [
+        [
+          1035,
+          "potHit"
+        ],
+        [
+          1046,
+          "potHit"
+        ],
+        [
+          1075,
+          "potHit"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เมื่อก่อน พอกับข้าวเสร็จ",
+      "f0": 1092,
+      "f1": 1151,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ให้ฟังเหมือนเล่าเรื่องในบ้าน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เมื่อก่อน พอกับข้าวเสร็จ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ให้ฟังเหมือนเล่าเรื่องในบ้าน",
+      "cacheKey": "b125747548cbaab84dac41144cb2f84cc60f5a97c0efd228992d63f525dc39d1",
+      "normalizedPreview": "เมื่อก่อน พอกับข้าวเสร็จ"
+    },
+    {
+      "id": "ST10_10_V2_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แม่จะเคาะหม้อเรียกแบบนี้ สามที",
+      "f0": 1152,
+      "f1": 1223,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เน้นจำนวน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แม่จะเคาะหม้อเรียกแบบนี้ สามที",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้นจำนวน",
+      "cacheKey": "e63c3c5a05ae78f9f1829a3c5ecf359e6d9adaa21ef8a7e6c357dbbdb04052c7",
+      "normalizedPreview": "แม่จะเคาะหม้อเรียกแบบนี้ สามที"
+    },
+    {
+      "id": "ST10_10_V2_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1224,
+      "f1": 1271,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ยังไม่ให้ได้ยินแม่พูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ใครอยู่ในครัวน่ะ?",
+      "f0": 1272,
+      "f1": 1343,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามแผ่ว ทิ้งช่องฟัง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ใครอยู่ในครัวน่ะ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถามแผ่ว ทิ้งช่องฟัง",
+      "cacheKey": "685e772d3e43bc3d80db5e72411bec6ae9ce5fb26b40933aad1013e4e32ac8c4",
+      "normalizedPreview": "ใครอยู่ในครัวน่ะ?"
+    },
+    {
+      "id": "ST10_10_V2_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1344,
+      "f1": 1415,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างเลขบ้านให้จำ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "คราวนี้… พรุ่งนี้มาถึงจริง ๆ ครับ",
+      "f0": 1416,
+      "f1": 1487,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ยิ้มบาง ๆ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "คราวนี้… พรุ่งนี้มาถึงจริง ๆ ครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ยิ้มบาง ๆ",
+      "cacheKey": "0c03e586005774145152501b2d1aa5dc4cd982db837bb29112619e2c1601fc0c",
+      "normalizedPreview": "คราวนี้… พรุ่งนี้มาถึงจริง ๆ ครับ"
+    },
+    {
+      "id": "ST10_10_V2_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1488,
+      "f1": 1511,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดข้ามระยะทาง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "กล้วยทอดน่ะ ซื้อเอาครับ",
+      "f0": 1512,
+      "f1": 1559,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "หยอกนิดเดียว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "กล้วยทอดน่ะ ซื้อเอาครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด หยอกนิดเดียว",
+      "cacheKey": "5de8db9738630bf8744c39b3f9559da1704b2da890fa745987c21858185bdd9d",
+      "normalizedPreview": "กล้วยทอดน่ะ ซื้อเอาครับ"
+    },
+    {
+      "id": "ST10_10_V2_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1560,
+      "f1": 1583,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่เห็นที่ดินเต็มแปลง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "มะขามต้นเดิม",
+      "f0": 1584,
+      "f1": 1631,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ช้าลง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "มะขามต้นเดิม",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ช้าลง",
+      "cacheKey": "78e3942350655ae1d6cd7e2e8f09363b5cd41633a17e1b1e2825563835d519c5",
+      "normalizedPreview": "มะขามต้นเดิม"
+    },
+    {
+      "id": "ST10_10_V2_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1632,
+      "f1": 1703,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างให้เห็นที่ว่าง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้าครับ บ้านเลขที่สิบแปดล่ะครับ?",
+      "f0": 1704,
+      "f1": 1775,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามเหมือนหวังว่ามาผิด",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้าครับ บ้านเลขที่สิบแปดล่ะครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถามเหมือนหวังว่ามาผิด",
+      "cacheKey": "ee9ccebf64b7d2eb0efed59de8a7d1aaafb8d268197f759bae7358934c382912",
+      "normalizedPreview": "ป้าครับ บ้านเลขที่สิบแปดล่ะครับ?"
+    },
+    {
+      "id": "ST10_10_V2_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "อ้าว ตั้ม… เขารื้อไปสามปีแล้วลูก",
+      "f0": 1776,
+      "f1": 1859,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "พูดธรรมดา ไม่ขู่",
+      "syncEvents": [
+        [
+          1776,
+          "demolitionReveal"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "อ้าว ตั้ม… เขารื้อไปสามปีแล้วลูก",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด พูดธรรมดา ไม่ขู่",
+      "cacheKey": "5410b4e2b81daca521dbb6019918d0a42acb1330f5ee896cddf3420b5efe697f",
+      "normalizedPreview": "อ้าว ตั้ม… เขารื้อไปสามปีแล้วลูก"
+    },
+    {
+      "id": "ST10_10_V2_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1860,
+      "f1": 1919,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ประโยคก่อนหน้าตกถึงคนดู",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "น้าเอ็งขายที่นานแล้ว",
+      "f0": 1920,
+      "f1": 1979,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เติมที่มาเพียงประโยคเดียว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "น้าเอ็งขายที่นานแล้ว",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เติมที่มาเพียงประโยคเดียว",
+      "cacheKey": "1a061d6091f9b19a665e514b595e88e7d01f600921d707af53688a917c67455b",
+      "normalizedPreview": "น้าเอ็งขายที่นานแล้ว"
+    },
+    {
+      "id": "ST10_10_V2_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1980,
+      "f1": 2039,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นหายใจก่อนสายเข้า",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2040,
+      "f1": 2111,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ใส่เสียงผี",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "วันนี้ลูกจะกลับบ้านไหม?",
+      "f0": 2112,
+      "f1": 2183,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "syncEvents": [
+        [
+          2112,
+          "lastCall"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "วันนี้ลูกจะกลับบ้านไหม?",
+      "style": "Use the same native Thai narrator, with natural Bangkok pronunciation. No sarcasm.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เสียงระบบประกาศไทยเป็นกลาง เรียบ สม่ำเสมอ ยกปลายคำถามเล็กน้อย",
+      "cacheKey": "1a14cf5634e4c5a73f3598429ccecde4337bc89d86efef5b8837246be036efc0",
+      "normalizedPreview": "วันนี้ลูกจะกลับบ้านไหม?"
+    },
+    {
+      "id": "ST10_10_V2_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถึงแล้วครับ",
+      "f0": 2184,
+      "f1": 2255,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ตอบเบา ๆ อย่างโล่งใจ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถึงแล้วครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ตอบเบา ๆ อย่างโล่งใจ",
+      "cacheKey": "4be6895ced6b8b1c903db1a901e1e1acda76e226f8a49ce9fb30e7887e9a5e10",
+      "normalizedPreview": "ถึงแล้วครับ"
+    },
+    {
+      "id": "ST10_10_V2_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยเสียงเคาะครบ",
+      "syncEvents": [
+        [
+          2256,
+          "potReturn"
+        ],
+        [
+          2259,
+          "potHit"
+        ],
+        [
+          2270,
+          "potHit"
+        ],
+        [
+          2299,
+          "potHit"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไปล้างมือก่อนสิ เจ้าดื้อ",
+      "f0": 2328,
+      "f1": 2399,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถ่ายทอดเสียงแม่บ่นลูกอย่างเอ็นดู อบอุ่น เป็นธรรมชาติ เน้นเจ้าดื้อเบา ๆ",
+      "syncEvents": [
+        [
+          2328,
+          "motherVoice"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไปล้างมือก่อนสิ เจ้าดื้อ",
+      "style": "Use the same native Thai narrator, with natural Bangkok pronunciation. No sarcasm.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถ่ายทอดเสียงแม่บ่นลูกอย่างเอ็นดู อบอุ่น เป็นธรรมชาติ เน้นเจ้าดื้อเบา ๆ",
+      "cacheKey": "d64a6e09072c9a39936dadd05c1c22fef22973e4d9a870c67e8a84bcade10da3",
+      "normalizedPreview": "ไปล้างมือก่อนสิ เจ้าดื้อ"
+    },
+    {
+      "id": "ST10_10_V2_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2400,
+      "f1": 2471,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ภาพจำสั้น สายจริงยังเปิด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แม่…",
+      "f0": 2472,
+      "f1": 2543,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เรียกสั้น ๆ เว้นที่เหลือให้ความเงียบ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แม่…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เรียกสั้น ๆ เว้นที่เหลือให้ความเงียบ",
+      "cacheKey": "938d0bf6ffe94c42c7dc1b7667f5b6efb164559e12c364e3c65bbbee67eec5eb",
+      "normalizedPreview": "แม่…"
+    },
+    {
+      "id": "ST10_10_V2_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2544,
+      "f1": 2615,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "รักษาสายต่อเนื่อง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_10_V2_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "วันนี้ผมไม่รีบแล้วนะ",
+      "f0": 2616,
+      "f1": 2687,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เบาเหมือนชวนคุยที่บ้าน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "วันนี้ผมไม่รีบแล้วนะ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เบาเหมือนชวนคุยที่บ้าน",
+      "cacheKey": "0b564a9c6fc2a4e7d4036d16dd3f6c09fbfe5e2815fc254da9682c26e3a31856",
+      "normalizedPreview": "วันนี้ผมไม่รีบแล้วนะ"
+    },
+    {
+      "id": "ST10_10_V2_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2688,
+      "f1": 2759,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามใส่เสียงวางสาย",
+      "syncEvents": [
+        [
+          2760,
+          "cutBlack"
+        ]
+      ],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 95
+    },
+    {
+      "id": "S03",
+      "f0": 96,
+      "f1": 167
+    },
+    {
+      "id": "S04",
+      "f0": 168,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 299
+    },
+    {
+      "id": "S06",
+      "f0": 300,
+      "f1": 335
+    },
+    {
+      "id": "S07",
+      "f0": 336,
+      "f1": 383
+    },
+    {
+      "id": "S08",
+      "f0": 384,
+      "f1": 419
+    },
+    {
+      "id": "S09",
+      "f0": 420,
+      "f1": 455
+    },
+    {
+      "id": "S10",
+      "f0": 456,
+      "f1": 479
+    },
+    {
+      "id": "S11",
+      "f0": 480,
+      "f1": 539
+    },
+    {
+      "id": "S12",
+      "f0": 540,
+      "f1": 623
+    },
+    {
+      "id": "S13",
+      "f0": 624,
+      "f1": 695
+    },
+    {
+      "id": "S14",
+      "f0": 696,
+      "f1": 743
+    },
+    {
+      "id": "S15",
+      "f0": 744,
+      "f1": 815
+    },
+    {
+      "id": "S16",
+      "f0": 816,
+      "f1": 887
+    },
+    {
+      "id": "S17",
+      "f0": 888,
+      "f1": 959
+    },
+    {
+      "id": "S18",
+      "f0": 960,
+      "f1": 1031
+    },
+    {
+      "id": "S19",
+      "f0": 1032,
+      "f1": 1091
+    },
+    {
+      "id": "S20",
+      "f0": 1092,
+      "f1": 1151
+    },
+    {
+      "id": "S21",
+      "f0": 1152,
+      "f1": 1223
+    },
+    {
+      "id": "S22",
+      "f0": 1224,
+      "f1": 1271
+    },
+    {
+      "id": "S23",
+      "f0": 1272,
+      "f1": 1343
+    },
+    {
+      "id": "S24",
+      "f0": 1344,
+      "f1": 1415
+    },
+    {
+      "id": "S25",
+      "f0": 1416,
+      "f1": 1487
+    },
+    {
+      "id": "S26",
+      "f0": 1488,
+      "f1": 1511
+    },
+    {
+      "id": "S27",
+      "f0": 1512,
+      "f1": 1559
+    },
+    {
+      "id": "S28",
+      "f0": 1560,
+      "f1": 1583
+    },
+    {
+      "id": "S29",
+      "f0": 1584,
+      "f1": 1631
+    },
+    {
+      "id": "S30",
+      "f0": 1632,
+      "f1": 1703
+    },
+    {
+      "id": "S31",
+      "f0": 1704,
+      "f1": 1775
+    },
+    {
+      "id": "S32",
+      "f0": 1776,
+      "f1": 1859
+    },
+    {
+      "id": "S33",
+      "f0": 1860,
+      "f1": 1919
+    },
+    {
+      "id": "S34",
+      "f0": 1920,
+      "f1": 1979
+    },
+    {
+      "id": "S35",
+      "f0": 1980,
+      "f1": 2039
+    },
+    {
+      "id": "S36",
+      "f0": 2040,
+      "f1": 2111
+    },
+    {
+      "id": "S37",
+      "f0": 2112,
+      "f1": 2183
+    },
+    {
+      "id": "S38",
+      "f0": 2184,
+      "f1": 2255
+    },
+    {
+      "id": "S39",
+      "f0": 2256,
+      "f1": 2327
+    },
+    {
+      "id": "S40",
+      "f0": 2328,
+      "f1": 2399
+    },
+    {
+      "id": "S41",
+      "f0": 2400,
+      "f1": 2471
+    },
+    {
+      "id": "S42",
+      "f0": 2472,
+      "f1": 2543
+    },
+    {
+      "id": "S43",
+      "f0": 2544,
+      "f1": 2615
+    },
+    {
+      "id": "S44",
+      "f0": 2616,
+      "f1": 2687
+    },
+    {
+      "id": "S45",
+      "f0": 2688,
+      "f1": 2759
+    }
+  ],
+  "phoneRule": {
+    "hour": "18:00",
+    "sameTakes": [
+      [
+        "S01",
+        "S15",
+        "S37"
+      ],
+      [
+        "S02",
+        "S08",
+        "S09",
+        "S16"
+      ]
+    ],
+    "pot": [
+      "S17",
+      "S19",
+      "S39"
+    ],
+    "motherVoice": "S40",
+    "finalCall": "open through cut"
+  },
+  "removedShots": [],
+  "artDirection": "ตั้มแว่นกลมเสื้อครามผมปรกหน้า ห้องเช่าฟูกติดพื้น ซอยบ้านเก่ามีมะขามง่ามคู่",
+  "inputs": {
+    "episodes/standalone/ten/10-home/ST10_10_V1.json": "0d4165aebf075210b372250e48b51299d3469696f7812e176a8dba0c0aeff042",
+    "episodes/standalone/ten/v2/durations.txt": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+    "episodes/standalone/ten/v2/cuts.py": "d06387ef57cb0eefee464ee5dd1af5c0470583ab9aa426b888f3d16c6ff9e51f",
+    "episodes/standalone/ten/v2/build.py": "c95984fc81110a603b9e749915ad3a58787ec272213f3851b2d963534e6fa3d1"
+  }
+}

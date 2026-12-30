@@ -1,0 +1,3829 @@
+{
+  "id": "ST10_04",
+  "title": "เงินเดือนออกแล้ว",
+  "version": "V2",
+  "gate": "HOLD",
+  "scriptStatus": "IDEA_APPROVED_SCRIPT_REVIEW",
+  "source": "episodes/standalone/ten/v2/durations.txt",
+  "sourceSHA256": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 2088,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": [],
+    "note": "Offline review only. Keep silent takes. Do not prepend another signature."
+  },
+  "mixWindows": [
+    [
+      72,
+      141
+    ],
+    [
+      144,
+      237
+    ],
+    [
+      240,
+      297
+    ],
+    [
+      302,
+      355
+    ],
+    [
+      362,
+      403
+    ],
+    [
+      552,
+      585
+    ],
+    [
+      590,
+      643
+    ],
+    [
+      650,
+      715
+    ],
+    [
+      746,
+      787
+    ],
+    [
+      794,
+      859
+    ],
+    [
+      866,
+      919
+    ],
+    [
+      962,
+      1027
+    ],
+    [
+      1068,
+      1101
+    ],
+    [
+      1106,
+      1159
+    ],
+    [
+      1322,
+      1399
+    ],
+    [
+      1406,
+      1483
+    ],
+    [
+      1538,
+      1579
+    ],
+    [
+      1646,
+      1687
+    ],
+    [
+      1692,
+      1725
+    ],
+    [
+      1778,
+      1843
+    ],
+    [
+      1946,
+      2011
+    ]
+  ],
+  "proposedEventNames": [
+    "disclaimer",
+    "titleIn",
+    "titleOut",
+    "twinReveal",
+    "promo"
+  ],
+  "syncNote": "คิวเสียงใช้เฟรมรวมทั้งเรื่อง ลดบรรยากาศใต้คำพากย์ เสียงเงินเข้ากับโปรใช้ติ๊งเดียวกัน เสียงเงินออกใช้ตุ๊บแห้ง",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "1 • ใครมาก่อน",
+      "visual": "หกโมงเช้าวันสิ้นเดือน เงินเดือนเข้า 25,000 บาท ยอดใช้ได้ 25,000 บาท",
+      "tc": "00:00+00–00:01+12",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มือถือเต็มจอ",
+      "motion": null,
+      "acting": "แสงจอสว่างในห้องมืด",
+      "sfx": "ติ๊งเงินเข้า",
+      "direction": "ค้างเลขใหญ่",
+      "anchor": "F0 ติ๊งเงินเข้า",
+      "environment": "UI",
+      "assetNeeds": "มือถือ UI สมมติ",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [
+        "มือถือ UI สมมติ",
+        "วาด UI การเงินและร้านสมมติ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S01"
+      ],
+      "takeId": "ST10_04_V2_S01",
+      "balanceTHB": 25000,
+      "transaction": {
+        "shot": "S01",
+        "item": "เงินเดือน",
+        "delta": 25000,
+        "balance": 25000
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "1 • ใครมาก่อน",
+      "visual": "ประตูเปิดแง้ม มือป้ายค่าเช่าชูบัตรคิว 001 ชิดจมูกปอนด์ แถวแน่นหลังประตู",
+      "tc": "00:01+12–00:03+00",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "จากหลังไหล่ดันเข้าคิว",
+      "motion": "openDoor",
+      "acting": "ตาปรือเปลี่ยนเป็นตาโต",
+      "sfx": "เคาะสามที บานเปิด",
+      "direction": "ตัดตรงมือยื่น",
+      "anchor": "F36 เคาะสามที บานเปิด",
+      "environment": "T26",
+      "assetNeeds": "บัตร 001 ประตูสีฟ้า",
+      "cast": {
+        "ปอนด์": "01/01A",
+        "ป้าค่าเช่า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บัตร 001 ประตูสีฟ้า",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S02"
+      ],
+      "takeId": "ST10_04_V2_S02",
+      "balanceTHB": 25000,
+      "transaction": null
+    },
+    {
+      "id": "S03",
+      "scene": "1 • ใครมาก่อน",
+      "visual": "ปอนด์โผล่หน้าพ้นประตู เจ้าของห้องยิ้มรอ",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… ทุกครั้งที่เงินเดือนออก",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "กลางคู่ ประตูอยู่ขวา",
+      "motion": "peekCorner",
+      "acting": "ชะโงกมองเลยคนแรก",
+      "sfx": "เสียงคนยืนรอ",
+      "direction": "เน้นคำว่า ออก",
+      "anchor": "F72 เสียงคนยืนรอ",
+      "environment": "T26",
+      "assetNeeds": "ป้ายค่าเช่า",
+      "cast": {
+        "ปอนด์": "01/01A",
+        "ป้าค่าเช่า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ป้ายค่าเช่า",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… ทุกครั้งที่เงินเดือนออก",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        72,
+        141
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… ทุกครั้งที่เงินเดือนออก",
+          "firstFrame": 72,
+          "lastFrame": 141
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S03"
+      ],
+      "takeId": "ST10_04_V2_S03",
+      "balanceTHB": 25000,
+      "transaction": null
+    },
+    {
+      "id": "S04",
+      "scene": "1 • ใครมาก่อน",
+      "visual": "กล้องไหลจากแถวหน้าห้องตามเงาคนข้ามทางเดินลงบันได ไปถึงปากซอย",
+      "tc": "00:06+00–00:10+00",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "sourceLine": "B　เจ้าหนี้มาต่อแถวรับถึงหน้าบ้านคุณล่ะครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "แพนซ้ายต่อคัตสูง แยกชั้นฝูงชน",
+      "motion": null,
+      "acting": "บัตรคิวโผล่ทีละใบ ปิดหน้าคนท้ายสุด",
+      "sfx": "เสียงจอแจไกลขึ้น",
+      "direction": "ถามคนดู",
+      "anchor": "F144 เสียงจอแจไกลขึ้น",
+      "environment": "T34",
+      "assetNeeds": "คิวเงาคน บันได ปากซอย",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json",
+        "creative/environments/handoff/T34/far.png"
+      ],
+      "requestedAssets": [
+        "คิวเงาคน บันได ปากซอย",
+        "ดัดแปลงหน้าปากซอย แสงเช้าแห้งและเงาแถวคิว"
+      ],
+      "renderReady": false,
+      "spokenText": "เจ้าหนี้มาต่อแถวรับถึงหน้าบ้านคุณล่ะครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        144,
+        237
+      ],
+      "voiceBudgetFrames": 94,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เจ้าหนี้มาต่อแถวรับถึงหน้าบ้านคุณล่ะครับ?",
+          "firstFrame": 144,
+          "lastFrame": 237
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S04"
+      ],
+      "takeId": "ST10_04_V2_S04",
+      "balanceTHB": 25000,
+      "transaction": null
+    },
+    {
+      "id": "S05",
+      "scene": "2 • คิวแรก",
+      "visual": "ปอนด์จับติ่งหูซ้ายตอนคิด มองนาฬิกา 06:00",
+      "tc": "00:10+00–00:12+12",
+      "f0": 240,
+      "f1": 299,
+      "frames": 60,
+      "sourceLine": "B　เงินเดือนเข้าหกโมงเช้า",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ใกล้ด้านหน้า เก็บมือซ้าย",
+      "motion": "glance",
+      "acting": "ผมชี้เป็นกระจุก คิ้วขวาแหว่ง",
+      "sfx": "นาฬิกาปลุกดังช้าไป",
+      "direction": "ยิ้มในเสียง",
+      "anchor": "F240 นาฬิกาปลุกดังช้าไป",
+      "environment": "T26",
+      "assetNeeds": "นาฬิกา เสื้อยืดกรม",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "นาฬิกา เสื้อยืดกรม",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "เงินเดือนเข้าหกโมงเช้า",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        240,
+        297
+      ],
+      "voiceBudgetFrames": 58,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เงินเดือนเข้าหกโมงเช้า",
+          "firstFrame": 240,
+          "lastFrame": 297
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S05"
+      ],
+      "takeId": "ST10_04_V2_S05",
+      "balanceTHB": 25000,
+      "transaction": null
+    },
+    {
+      "id": "S06",
+      "scene": "2 • คิวแรก",
+      "visual": "เจ้าของห้องพลิกบัตร เวลาเริ่มคิว 04:30 ถือปาท่องโก๋เหลือครึ่งตัว",
+      "tc": "00:12+12–00:15+00",
+      "f0": 300,
+      "f1": 359,
+      "frames": 60,
+      "sourceLine": "D　ค่าเช่ามาตั้งแต่ตีสี่ครึ่ง",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตัดเข้าหลังบัตร",
+      "motion": "giveItem",
+      "acting": "หาวแล้วชูบัตร",
+      "sfx": "ถุงกระดาษกรอบ",
+      "direction": "พักก่อนเวลา",
+      "anchor": "F300 ถุงกระดาษกรอบ",
+      "environment": "T26",
+      "assetNeeds": "001 ปาท่องโก๋",
+      "cast": {
+        "ป้าค่าเช่า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "001 ปาท่องโก๋",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ค่าเช่ามาตั้งแต่ตีสี่ครึ่ง",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        302,
+        355
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ค่าเช่ามาตั้งแต่ตีสี่ครึ่ง",
+          "firstFrame": 302,
+          "lastFrame": 355
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S06"
+      ],
+      "takeId": "ST10_04_V2_S06",
+      "balanceTHB": 25000,
+      "transaction": null
+    },
+    {
+      "id": "S07",
+      "scene": "2 • คิวแรก",
+      "visual": "ป้าใช้มือกันแถวหลังที่เบียดขึ้นมา",
+      "tc": "00:15+00–00:17+00",
+      "f0": 360,
+      "f1": 407,
+      "frames": 48,
+      "sourceLine": "D　เดือนก่อนแกแพ้ค่าน้ำ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ข้างทางเดิน เห็นบัตร 002 เบลอ",
+      "motion": "point",
+      "acting": "เชิดคางนิดเดียว",
+      "sfx": "ขยับรองเท้า",
+      "direction": "เหมือนฝากบอก",
+      "anchor": "F360 ขยับรองเท้า",
+      "environment": "T26",
+      "assetNeeds": "บัตรคิว",
+      "cast": {
+        "ป้าค่าเช่า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บัตรคิว",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "เดือนก่อนแกแพ้ค่าน้ำ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        362,
+        403
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "เดือนก่อนแกแพ้ค่าน้ำ",
+          "firstFrame": 362,
+          "lastFrame": 403
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S07"
+      ],
+      "takeId": "ST10_04_V2_S07",
+      "balanceTHB": 25000,
+      "transaction": null
+    },
+    {
+      "id": "S08",
+      "scene": "2 • คิวแรก",
+      "visual": "ปอนด์แตะจ่าย ค่าเช่า 7,500 เหลือ 17,500 ป้าหลบออกทางซ้าย",
+      "tc": "00:17+00–00:18+12",
+      "f0": 408,
+      "f1": 443,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ผ่านไหล่ จอตรง",
+      "motion": "scroll",
+      "acting": "นิ้วกดตามเสียง",
+      "sfx": "ตุ๊บเงินออก",
+      "direction": "อ่านยอดสองบรรทัด",
+      "anchor": "F408 ตุ๊บเงินออก",
+      "environment": "T26",
+      "assetNeeds": "มือถือ ใบเสร็จค่าเช่า",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ ใบเสร็จค่าเช่า",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S08"
+      ],
+      "takeId": "ST10_04_V2_S08",
+      "balanceTHB": 17500,
+      "transaction": {
+        "shot": "S08",
+        "item": "ค่าเช่า",
+        "delta": -7500,
+        "balance": 17500
+      }
+    },
+    {
+      "id": "S09",
+      "scene": "2 • คิวแรก",
+      "visual": "คนค่าน้ำยื่นบิล 200 บาท ได้ยินเสียงจ่ายจากนอกกรอบ เหลือ 17,300",
+      "tc": "00:18+12–00:19+06",
+      "f0": 444,
+      "f1": 461,
+      "frames": 18,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบบิลกับจอชิดขอบล่าง",
+      "motion": "giveItem",
+      "acting": "ยิ้มให้ป้าที่เดินผ่านไป",
+      "sfx": "ตุ๊บเบา",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F444 ตุ๊บเบา",
+      "environment": "T26",
+      "assetNeeds": "บิลน้ำ 002",
+      "cast": {
+        "ค่าน้ำ": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บิลน้ำ 002",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S09"
+      ],
+      "takeId": "ST10_04_V2_S09",
+      "balanceTHB": 17300,
+      "transaction": {
+        "shot": "S09",
+        "item": "น้ำ",
+        "delta": -200,
+        "balance": 17300
+      }
+    },
+    {
+      "id": "S10",
+      "scene": "2 • คิวแรก",
+      "visual": "ค่าไฟยื่นบิล 1,000 บาท จ่ายแล้วเหลือ 16,300 เห็นบิลเก่าพับอยู่ด้านหลัง",
+      "tc": "00:19+06–00:20+00",
+      "f0": 462,
+      "f1": 479,
+      "frames": 18,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "คัตทาบมือเดิม",
+      "motion": "giveItem",
+      "acting": "ค่อย ๆ คลี่บิล",
+      "sfx": "ตุ๊บหนักกว่าเดิม",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F462 ตุ๊บหนักกว่าเดิม",
+      "environment": "T26",
+      "assetNeeds": "บิลไฟ 003",
+      "cast": {
+        "ค่าไฟ": "05/05A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บิลไฟ 003",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S10"
+      ],
+      "takeId": "ST10_04_V2_S10",
+      "balanceTHB": 16300,
+      "transaction": {
+        "shot": "S10",
+        "item": "ไฟ",
+        "delta": -1000,
+        "balance": 16300
+      }
+    },
+    {
+      "id": "S11",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "คนถือลูกกุญแจรถยื่นใบค่างวด 5,800 เหลือ 10,500 หลังจ่าย",
+      "tc": "00:20+00–00:21+00",
+      "f0": 480,
+      "f1": 503,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้ลูกกุญแจ ดึงชัดยอด",
+      "motion": "giveItem",
+      "acting": "โยกกุญแจยิ้มกว้าง",
+      "sfx": "กริ๊ง ตุ๊บ",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F480 กริ๊ง ตุ๊บ",
+      "environment": "T26",
+      "assetNeeds": "กุญแจ 004 บิล",
+      "cast": {
+        "ค่างวดรถ": "07/07A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "กุญแจ 004 บิล",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S11"
+      ],
+      "takeId": "ST10_04_V2_S11",
+      "balanceTHB": 10500,
+      "transaction": {
+        "shot": "S11",
+        "item": "รถ",
+        "delta": -5800,
+        "balance": 10500
+      }
+    },
+    {
+      "id": "S12",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "ชายสูทถือบัตรยักษ์สอดผ่านช่องประตู 6,000 จ่ายแล้วเหลือ 4,500",
+      "tc": "00:21+00–00:22+00",
+      "f0": 504,
+      "f1": 527,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยตามขอบบัตร",
+      "motion": "push",
+      "acting": "ออกแรงดันผ่านประตู",
+      "sfx": "กระดาษขูดวงกบ ตุ๊บ",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F504 กระดาษขูดวงกบ ตุ๊บ",
+      "environment": "T26",
+      "assetNeeds": "บัตรจำลอง 005",
+      "cast": {
+        "บัตรเครดิต": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บัตรจำลอง 005",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S12"
+      ],
+      "takeId": "ST10_04_V2_S12",
+      "balanceTHB": 4500,
+      "transaction": {
+        "shot": "S12",
+        "item": "บัตรเครดิต",
+        "delta": -6000,
+        "balance": 4500
+      }
+    },
+    {
+      "id": "S13",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "ปอนด์เอียงตัวให้บัตรผ่าน ยกมือถือดูเลข 4,500",
+      "tc": "00:22+00–00:23+00",
+      "f0": 528,
+      "f1": 551,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กลางด้านใน ตรงตำแหน่ง S02",
+      "motion": "retreat",
+      "acting": "ยิ้มฝืด",
+      "sfx": "ห้องเงียบหนึ่งจังหวะ",
+      "direction": "ให้เห็นยอดเต็ม",
+      "anchor": "F528 ห้องเงียบหนึ่งจังหวะ",
+      "environment": "T26",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S13"
+      ],
+      "takeId": "ST10_04_V2_S13",
+      "balanceTHB": 4500,
+      "transaction": null
+    },
+    {
+      "id": "S14",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "หน้าประตูเต็มไปด้วยกล่องพัสดุเรียงเป็นแถว ถอยไปสุดทางเดิน",
+      "tc": "00:23+00–00:24+12",
+      "f0": 552,
+      "f1": 587,
+      "frames": 36,
+      "sourceLine": "B　แล้วแถวนั้นล่ะ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "กว้างจากระดับอกปอนด์",
+      "motion": "freeze",
+      "acting": "ตามองกล่องไปทีละใบ",
+      "sfx": "เทปกาวลอก",
+      "direction": "งงตามตัวละคร",
+      "anchor": "F552 เทปกาวลอก",
+      "environment": "T26",
+      "assetNeeds": "พัสดุ กลุ่มเงาถือกล่อง",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "พัสดุ กลุ่มเงาถือกล่อง",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "แล้วแถวนั้นล่ะ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        552,
+        585
+      ],
+      "voiceBudgetFrames": 34,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แล้วแถวนั้นล่ะ?",
+          "firstFrame": 552,
+          "lastFrame": 585
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S14"
+      ],
+      "takeId": "ST10_04_V2_S14",
+      "balanceTHB": 4500,
+      "transaction": null
+    },
+    {
+      "id": "S15",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "คนแรกชูกล่องผ่อนเริ่มต้น 99 บาท ใบถัดมา 159 และ 249 บาทเหลื่อมกัน",
+      "tc": "00:24+12–00:27+00",
+      "f0": 588,
+      "f1": 647,
+      "frames": 60,
+      "sourceLine": "D　ผ่อนเริ่มต้น เดือนละเก้าสิบเก้า",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ใกล้กล่องกลางเฟรม",
+      "motion": "giveItem",
+      "acting": "ยิ้มกว้าง พยักหน้า",
+      "sfx": "กล่องกระทบมือ",
+      "direction": "อ่านแบบโฆษณา เน้นเริ่มต้น",
+      "anchor": "F588 กล่องกระทบมือ",
+      "environment": "T26",
+      "assetNeeds": "กล่อง 006 ป้ายราคา 99 / 159 / 249",
+      "cast": {
+        "ผ่อนสินค้า": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "กล่อง 006 ป้ายราคา 99 / 159 / 249",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ผ่อนเริ่มต้น เดือนละเก้าสิบเก้า",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        590,
+        643
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ผ่อนเริ่มต้น เดือนละเก้าสิบเก้า",
+          "firstFrame": 590,
+          "lastFrame": 643
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S15"
+      ],
+      "takeId": "ST10_04_V2_S15",
+      "balanceTHB": 4500,
+      "transaction": null
+    },
+    {
+      "id": "S16",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "บัตร 006 ถึง 025 ดีดเรียงเป็นใบเสร็จเดียว ผ่อนสินค้า 20 รายการ รวม 3,990 บาท",
+      "tc": "00:27+00–00:30+00",
+      "f0": 648,
+      "f1": 719,
+      "frames": 72,
+      "sourceLine": "D　รวมกัน… สามพันเก้าร้อยเก้าสิบ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "บนลง ใบเสร็จยาวพับทบ",
+      "motion": null,
+      "acting": "แสดงราคาหลายระดับ 99 ถึง 399",
+      "sfx": "เสียงปรินต์รัว",
+      "direction": "ทิ้งคำท้าย",
+      "anchor": "F648 เสียงปรินต์รัว",
+      "environment": "T26",
+      "assetNeeds": "ใบรวมงวดสินค้า",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ใบรวมงวดสินค้า",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "รวมกัน… สามพันเก้าร้อยเก้าสิบ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        650,
+        715
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "รวมกัน… สามพันเก้าร้อยเก้าสิบ",
+          "firstFrame": 650,
+          "lastFrame": 715
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S16"
+      ],
+      "takeId": "ST10_04_V2_S16",
+      "balanceTHB": 4500,
+      "transaction": null
+    },
+    {
+      "id": "S17",
+      "scene": "3 • ผ่อนเบา ๆ",
+      "visual": "กดชำระรวมครั้งเดียว ยอดเหลือ 510 บาท",
+      "tc": "00:30+00–00:31+00",
+      "f0": 720,
+      "f1": 743,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "จอเต็มเฟรม",
+      "motion": "scroll",
+      "acting": "นิ้วค้าง",
+      "sfx": "ตุ๊บ หางเงียบ",
+      "direction": "อ่านยอดคงเหลือ",
+      "anchor": "F720 ตุ๊บ หางเงียบ",
+      "environment": "T26",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S17"
+      ],
+      "takeId": "ST10_04_V2_S17",
+      "balanceTHB": 510,
+      "transaction": {
+        "shot": "S17",
+        "item": "ผ่อนสินค้า",
+        "delta": -3990,
+        "balance": 510
+      }
+    },
+    {
+      "id": "S19",
+      "scene": "4 • สมาชิกเก่า",
+      "visual": "ปอนด์มองมือยื่นบัตร 026 เหนือถังป๊อปคอร์นจากขอบจอ",
+      "tc": "00:31+00–00:33+00",
+      "f0": 744,
+      "f1": 791,
+      "frames": 48,
+      "sourceLine": "B　พี่มาจากไหนครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามบัตรเข้าจากขวา",
+      "motion": "glance",
+      "acting": "แขนคนสตรีมมิงยื่นคิวเข้ามา ปอนด์มองตาม",
+      "sfx": "พัดลมเบา",
+      "direction": "งงจริง",
+      "anchor": "F744 พัดลมเบา",
+      "environment": "T26",
+      "assetNeeds": "บัตร 026 ถังป๊อปคอร์น",
+      "cast": {
+        "ปอนด์": "01/01A",
+        "สตรีมมิง": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บัตร 026 ถังป๊อปคอร์น",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่มาจากไหนครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        746,
+        787
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พี่มาจากไหนครับ?",
+          "firstFrame": 746,
+          "lastFrame": 787
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S19"
+      ],
+      "takeId": "ST10_04_V2_S19",
+      "balanceTHB": 510,
+      "transaction": null
+    },
+    {
+      "id": "S20",
+      "scene": "4 • สมาชิกเก่า",
+      "visual": "คนสตรีมมิงเปิดจอสมาชิก ทดลองฟรี 7 วัน",
+      "tc": "00:33+00–00:36+00",
+      "f0": 792,
+      "f1": 863,
+      "frames": 72,
+      "sourceLine": "D　แอปดูหนังที่คุณทดลองใช้ฟรีครับ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "แทรกป้าย ล็อกตรง",
+      "motion": "point",
+      "acting": "เคาะคำว่าฟรี",
+      "sfx": "รีโมตคลิก",
+      "direction": "อ่านสุภาพ",
+      "anchor": "F792 รีโมตคลิก",
+      "environment": "T26",
+      "assetNeeds": "ป้ายทดลองฟรีสมมติ",
+      "cast": {
+        "สตรีมมิง": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ป้ายทดลองฟรีสมมติ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "แอปดูหนังที่คุณทดลองใช้ฟรีครับ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        794,
+        859
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "แอปดูหนังที่คุณทดลองใช้ฟรีครับ",
+          "firstFrame": 794,
+          "lastFrame": 859
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S20"
+      ],
+      "takeId": "ST10_04_V2_S20",
+      "balanceTHB": 510,
+      "transaction": null
+    },
+    {
+      "id": "S21",
+      "scene": "4 • สมาชิกเก่า",
+      "visual": "พลิกป้าย สมาชิกต่อเนื่อง 2 ปี แถมตราขอบคุณ",
+      "tc": "00:36+00–00:38+12",
+      "f0": 864,
+      "f1": 923,
+      "frames": 60,
+      "sourceLine": "D　วันนี้ครบสองปีพอดี",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ค้างหน้าแล้วย้ายชัดที่ตรา",
+      "motion": "giveItem",
+      "acting": "โค้งขอบคุณ",
+      "sfx": "ตราประทับ",
+      "direction": "ช้าและจริงใจ",
+      "anchor": "F864 ตราประทับ",
+      "environment": "T26",
+      "assetNeeds": "ป้ายสมาชิกสองปี",
+      "cast": {
+        "สตรีมมิง": "02/02A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ป้ายสมาชิกสองปี",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "วันนี้ครบสองปีพอดี",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        866,
+        919
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "วันนี้ครบสองปีพอดี",
+          "firstFrame": 866,
+          "lastFrame": 919
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S21"
+      ],
+      "takeId": "ST10_04_V2_S21",
+      "balanceTHB": 510,
+      "transaction": null
+    },
+    {
+      "id": "S22",
+      "scene": "4 • สมาชิกเก่า",
+      "visual": "จ่ายต่ออายุ 390 ยอด 510 ลดเหลือ 120 บาท",
+      "tc": "00:38+12–00:40+00",
+      "f0": 924,
+      "f1": 959,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ดันเข้าตัวเลขตรงกลาง",
+      "motion": "scroll",
+      "acting": "มือชะงักหลังแตะ",
+      "sfx": "ตุ๊บครั้งสุดท้ายของแถว",
+      "direction": "ตัดจอแจออก",
+      "anchor": "F924 ตุ๊บครั้งสุดท้ายของแถว",
+      "environment": "T26",
+      "assetNeeds": "มือถือ 120 บาท",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ 120 บาท",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S22"
+      ],
+      "takeId": "ST10_04_V2_S22",
+      "balanceTHB": 120,
+      "transaction": {
+        "shot": "S22",
+        "item": "สตรีมมิง",
+        "delta": -390,
+        "balance": 120
+      }
+    },
+    {
+      "id": "S23",
+      "scene": "4 • สมาชิกเก่า",
+      "visual": "ปอนด์ทรุดพิงประตู นาฬิกา 06:04",
+      "tc": "00:40+00–00:43+00",
+      "f0": 960,
+      "f1": 1031,
+      "frames": 72,
+      "sourceLine": "B　สี่นาที เหลือร้อยยี่สิบ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ถอยเห็นนาฬิกาเหนือบ่า",
+      "motion": "shrug",
+      "acting": "เป่าลมออกยาว",
+      "sfx": "พัดลมดังขึ้น",
+      "direction": "แห้ง ๆ",
+      "anchor": "F960 พัดลมดังขึ้น",
+      "environment": "T26",
+      "assetNeeds": "นาฬิกา",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "นาฬิกา",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "สี่นาที เหลือร้อยยี่สิบ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        962,
+        1027
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "สี่นาที เหลือร้อยยี่สิบ",
+          "firstFrame": 962,
+          "lastFrame": 1027
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S23"
+      ],
+      "takeId": "ST10_04_V2_S23",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S24",
+      "scene": "5 • คิวที่ยี่สิบเจ็ด",
+      "visual": "ปอนด์ผลักบานประตูเกือบปิด เสียงเคาะดังขึ้นจากข้างล่าง",
+      "tc": "00:43+00–00:44+12",
+      "f0": 1032,
+      "f1": 1067,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ลดกล้องตามประตู",
+      "motion": "push",
+      "acting": "ค้างมือทันที",
+      "sfx": "เคาะเบาสามที",
+      "direction": "ทวนจังหวะเปิด",
+      "anchor": "F1032 เคาะเบาสามที",
+      "environment": "T26",
+      "assetNeeds": "บานประตูสีฟ้า",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บานประตูสีฟ้า",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S24"
+      ],
+      "takeId": "ST10_04_V2_S24",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S25",
+      "scene": "5 • คิวที่ยี่สิบเจ็ด",
+      "visual": "คนเสื้อซีดคิว 027 ยืนมือเปล่า ไม่มีบิล",
+      "tc": "00:44+12–00:46+00",
+      "f0": 1068,
+      "f1": 1103,
+      "frames": 36,
+      "sourceLine": "B　ยังอีกเหรอ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ใกล้ขอบล่าง ไม่เห็นหน้า",
+      "motion": "giveItem",
+      "acting": "นิ้วถูบัตรไปมา",
+      "sfx": "กระดาษยับ",
+      "direction": "ค่อย ๆ ลดเสียง",
+      "anchor": "F1068 กระดาษยับ",
+      "environment": "T26",
+      "assetNeeds": "บัตร 027",
+      "cast": {
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บัตร 027",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ยังอีกเหรอ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1068,
+        1101
+      ],
+      "voiceBudgetFrames": 34,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ยังอีกเหรอ?",
+          "firstFrame": 1068,
+          "lastFrame": 1101
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S25"
+      ],
+      "takeId": "ST10_04_V2_S25",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S27",
+      "scene": "5 • คิวที่ยี่สิบเจ็ด",
+      "visual": "ปอนด์ชะโงกมอง พยายามดูหน้าคนตรงประตู",
+      "tc": "00:46+00–00:48+12",
+      "f0": 1104,
+      "f1": 1163,
+      "frames": 60,
+      "sourceLine": "B　ผมติดเงินพี่ด้วยเหรอ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ข้ามไหล่ชายเสื้อซีด",
+      "motion": "peekCorner",
+      "acting": "จับติ่งหูซ้าย",
+      "sfx": "เสียงนาฬิกา",
+      "direction": "ถามอย่างเกรงใจ",
+      "anchor": "F1104 เสียงนาฬิกา",
+      "environment": "T26",
+      "assetNeeds": "ประตู",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ประตู",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ผมติดเงินพี่ด้วยเหรอ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1106,
+        1159
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ผมติดเงินพี่ด้วยเหรอ?",
+          "firstFrame": 1106,
+          "lastFrame": 1159
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S27"
+      ],
+      "takeId": "ST10_04_V2_S27",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S28",
+      "scene": "5 • คิวที่ยี่สิบเจ็ด",
+      "visual": "มือซ้ายของชายเสื้อซีดยกจับติ่งหูข้างเดียวกับปอนด์",
+      "tc": "00:48+12–00:50+00",
+      "f0": 1164,
+      "f1": 1199,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตัดคู่สองมือ หลีกใบหน้าอีกฝ่าย",
+      "motion": "glance",
+      "acting": "ทั้งคู่เกาหูซ้ายพร้อมกัน",
+      "sfx": "ผ้าขยับ",
+      "direction": "ให้สังเกตเอง",
+      "anchor": "F1164 ผ้าขยับ",
+      "environment": "T26",
+      "assetNeeds": "แขนเสื้อกรมสองเฉด",
+      "cast": {
+        "ปอนด์": "01/01A",
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "แขนเสื้อกรมสองเฉด",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S28"
+      ],
+      "takeId": "ST10_04_V2_S28",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S29",
+      "scene": "5 • คิวที่ยี่สิบเจ็ด",
+      "visual": "ชายเสื้อซีดค่อย ๆ เงยหน้า ผมชี้ คิ้วขวาแหว่งเหมือนกัน",
+      "tc": "00:50+00–00:51+12",
+      "f0": 1200,
+      "f1": 1235,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ยกจากปกเสื้อถึงตา",
+      "motion": "glance",
+      "acting": "ยิ้มขอโทษนิด ๆ",
+      "sfx": "เสียงซอยเบาลง",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F1200 เสียงซอยเบาลง",
+      "environment": "T26",
+      "assetNeeds": "คิ้วขวาแหว่ง",
+      "cast": {
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "คิ้วขวาแหว่ง",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S29"
+      ],
+      "takeId": "ST10_04_V2_S29",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S30",
+      "scene": "5 • คิวที่ยี่สิบเจ็ด",
+      "visual": "สองคนยืนคนละฝั่งธรณีประตู หน้าตาเดียวกัน คนหนึ่งสวมเสื้อใหม่ อีกคนเสื้อซีด",
+      "tc": "00:51+12–00:54+00",
+      "f0": 1236,
+      "f1": 1295,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กึ่งข้าง เห็นสองหน้าชัดพร้อมกัน",
+      "motion": "freeze",
+      "acting": "ปอนด์ถอยคาง อีกคนยืนนิ่ง",
+      "sfx": "ไม่มีเอฟเฟกต์เฉลย",
+      "direction": "ให้เห็นรอยคิ้วและสองร่างพร้อมกัน",
+      "anchor": "F1236 ไม่มีเอฟเฟกต์เฉลย",
+      "environment": "T26",
+      "assetNeeds": "บัตร 027 เสื้อคู่",
+      "cast": {
+        "ปอนด์": "01/01A",
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "บัตร 027 เสื้อคู่",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          1236,
+          "twinReveal"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S30"
+      ],
+      "takeId": "ST10_04_V2_S30",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S31",
+      "scene": "6 • เจ้าหนี้ที่ไม่ทวง",
+      "visual": "ปอนด์ชี้ตัวเอง คิ้วขวาแหว่งชัด ไม่เห็นอีกคนในภาพ",
+      "tc": "00:54+00–00:55+00",
+      "f0": 1296,
+      "f1": 1319,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้หน้าปอนด์",
+      "motion": "point",
+      "acting": "ทวนคำอย่างไม่เชื่อ",
+      "sfx": "หายใจสั้น",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F1296 หายใจสั้น",
+      "environment": "T26",
+      "assetNeeds": "ประตู",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ประตู",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S31"
+      ],
+      "takeId": "ST10_04_V2_S31",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S32",
+      "scene": "6 • เจ้าหนี้ที่ไม่ทวง",
+      "visual": "ชายเสื้อซีดพยักหน้า หยิบสมุดชื่อ เงินเก็บ จากกระเป๋า",
+      "tc": "00:55+00–00:58+12",
+      "f0": 1320,
+      "f1": 1403,
+      "frames": 84,
+      "sourceLine": "B　เงินเก็บที่เอ็งสัญญาไว้ทุกเดือนไง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามมือเลื่อนลง",
+      "motion": "pick",
+      "acting": "พยักหน้าแล้วลูบรอยพับ",
+      "sfx": "เปิดสมุด",
+      "direction": "เหนื่อยนิด ๆ",
+      "anchor": "F1320 เปิดสมุด",
+      "environment": "T26",
+      "assetNeeds": "สมุดเงินเก็บ",
+      "cast": {
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "สมุดเงินเก็บ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "เงินเก็บที่เอ็งสัญญาไว้ทุกเดือนไง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1322,
+        1399
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เงินเก็บที่เอ็งสัญญาไว้ทุกเดือนไง",
+          "firstFrame": 1322,
+          "lastFrame": 1399
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S32"
+      ],
+      "takeId": "ST10_04_V2_S32",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S33",
+      "scene": "6 • เจ้าหนี้ที่ไม่ทวง",
+      "visual": "สมุดลายมือปอนด์ ช่อง ม.ค. ถึง พ.ย. เขียนว่า เดือนหน้า ทุกช่อง ช่อง ธ.ค. ยังว่าง",
+      "tc": "00:58+12–01:02+00",
+      "f0": 1404,
+      "f1": 1487,
+      "frames": 84,
+      "sourceLine": "B　เดือนนี้… พอจะมีให้ข้าบ้างมั้ย?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "บนลง พลิกมาหยุดธันวาคม",
+      "motion": null,
+      "acting": "วงปีเดียวกัน",
+      "sfx": "กระดาษเสียดกัน",
+      "direction": "เว้นหลัง เดือนนี้",
+      "anchor": "F1404 กระดาษเสียดกัน",
+      "environment": "T26",
+      "assetNeeds": "สมุด 12 ช่อง",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "สมุด 12 ช่อง",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "เดือนนี้… พอจะมีให้ข้าบ้างมั้ย?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1406,
+        1483
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เดือนนี้… พอจะมีให้ข้าบ้างมั้ย?",
+          "firstFrame": 1406,
+          "lastFrame": 1483
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S33"
+      ],
+      "takeId": "ST10_04_V2_S33",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S34",
+      "scene": "6 • เจ้าหนี้ที่ไม่ทวง",
+      "visual": "ปอนด์มองโทรศัพท์ 120 บาท สลับมองหน้าคนรอ",
+      "tc": "01:02+00–01:04+00",
+      "f0": 1488,
+      "f1": 1535,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ข้ามสมุดเข้ามือถือ",
+      "motion": "glance",
+      "acting": "หลบตา",
+      "sfx": "เสียงนาฬิกา",
+      "direction": "เงียบ",
+      "anchor": "F1488 เสียงนาฬิกา",
+      "environment": "T26",
+      "assetNeeds": "มือถือ 120",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ 120",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S34"
+      ],
+      "takeId": "ST10_04_V2_S34",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S35",
+      "scene": "6 • เจ้าหนี้ที่ไม่ทวง",
+      "visual": "เปิดช่องโอนเข้าบัญชีเงินเก็บ พิมพ์ 120 ยังไม่กดยืนยัน",
+      "tc": "01:04+00–01:06+00",
+      "f0": 1536,
+      "f1": 1583,
+      "frames": 48,
+      "sourceLine": "B　ให้หมดเลยแล้วกัน",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "เหนือไหล่ ขยายปุ่ม",
+      "motion": "scroll",
+      "acting": "เม้มปากแล้วพยักหน้า",
+      "sfx": "แตะแป้นเลข",
+      "direction": "เหมือนตัดสินใจแล้ว",
+      "anchor": "F1536 แตะแป้นเลข",
+      "environment": "T26",
+      "assetNeeds": "หน้าจอยืนยันสมมติ",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "หน้าจอยืนยันสมมติ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ให้หมดเลยแล้วกัน",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1538,
+        1579
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ให้หมดเลยแล้วกัน",
+          "firstFrame": 1538,
+          "lastFrame": 1579
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S35"
+      ],
+      "takeId": "ST10_04_V2_S35",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S36",
+      "scene": "6 • เจ้าหนี้ที่ไม่ทวง",
+      "visual": "ชายเสื้อซีดเตรียมปากกาเหนือช่องธันวาคม ยิ้มเป็นครั้งแรกแบบมีหวัง",
+      "tc": "01:06+00–01:07+00",
+      "f0": 1584,
+      "f1": 1607,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กลางผ่านสันสมุด",
+      "motion": "pick",
+      "acting": "หลังเริ่มตรง",
+      "sfx": "ปลอกปากกาดังกรึบ",
+      "direction": "รอเสียงเงินเข้า",
+      "anchor": "F1584 ปลอกปากกาดังกรึบ",
+      "environment": "T26",
+      "assetNeeds": "ปากกา สมุด",
+      "cast": {
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ปากกา สมุด",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S36"
+      ],
+      "takeId": "ST10_04_V2_S36",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S37",
+      "scene": "7 • ส่งฟรี",
+      "visual": "ก่อนนิ้วแตะยืนยัน แถบแจ้งเตือนสีส้มเลื่อนลงมาบัง",
+      "tc": "01:07+00–01:08+12",
+      "f0": 1608,
+      "f1": 1643,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้สุดนิ้วกับหน้าจอ",
+      "motion": "freeze",
+      "acting": "หยุดห่างปุ่ม",
+      "sfx": "ติ๊งเดียวกับเงินเข้า",
+      "direction": "หลอกว่าโอนแล้ว",
+      "anchor": "F1608 ติ๊งเดียวกับเงินเข้า",
+      "environment": "T26",
+      "assetNeeds": "แจ้งเตือนสมมติ",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "แจ้งเตือนสมมติ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          1608,
+          "promo"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S37"
+      ],
+      "takeId": "ST10_04_V2_S37",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S38",
+      "scene": "7 • ส่งฟรี",
+      "visual": "โปรส่งฟรี เหลือ 05:00 เปลี่ยนเป็น 04:59",
+      "tc": "01:08+12–01:10+12",
+      "f0": 1644,
+      "f1": 1691,
+      "frames": 48,
+      "sourceLine": "D　ส่งฟรีอีกห้านาที",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตรงจอค้างตัวใหญ่",
+      "motion": null,
+      "acting": "เลขวิ่งหนึ่งวินาที",
+      "sfx": "เสียงนับหนึ่งครั้ง",
+      "direction": "อ่านเหมือนคนอ่านจอ",
+      "anchor": "F1644 เสียงนับหนึ่งครั้ง",
+      "environment": "UI",
+      "assetNeeds": "แถบส่งฟรี",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [
+        "แถบส่งฟรี",
+        "วาด UI การเงินและร้านสมมติ"
+      ],
+      "renderReady": false,
+      "spokenText": "ส่งฟรีอีกห้านาที",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1646,
+        1687
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ส่งฟรีอีกห้านาที",
+          "firstFrame": 1646,
+          "lastFrame": 1687
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S38"
+      ],
+      "takeId": "ST10_04_V2_S38",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S39",
+      "scene": "7 • ส่งฟรี",
+      "visual": "ปอนด์เหลือบมองอีกคนก่อนแอบแตะแถบแจ้งเตือน",
+      "tc": "01:10+12–01:12+00",
+      "f0": 1692,
+      "f1": 1727,
+      "frames": 36,
+      "sourceLine": "B　แป๊บนึงนะ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "หน้าเสี้ยวข้าง จอสะท้อนตา",
+      "motion": "scroll",
+      "acting": "แอบยิ้มทีละนิด",
+      "sfx": "แตะจอ",
+      "direction": "เหมือนแก้ตัว",
+      "anchor": "F1692 แตะจอ",
+      "environment": "T26",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "แป๊บนึงนะ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1692,
+        1725
+      ],
+      "voiceBudgetFrames": 34,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แป๊บนึงนะ",
+          "firstFrame": 1692,
+          "lastFrame": 1725
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S39"
+      ],
+      "takeId": "ST10_04_V2_S39",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S40",
+      "scene": "7 • ส่งฟรี",
+      "visual": "เปิดหน้าสินค้า กระปุกหมูนับเหรียญอัตโนมัติ 120 บาท ค่าส่ง 0 บาท",
+      "tc": "01:12+00–01:14+00",
+      "f0": 1728,
+      "f1": 1775,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เปิดภาพหมูสีชมพูเต็มจอ",
+      "motion": null,
+      "acting": "ค้างรูปกับยอดชำระ",
+      "sfx": "หมูร้องอู๊ดสั้น",
+      "direction": "ให้เห็นสินค้าก่อนพูด",
+      "anchor": "F1728 หมูร้องอู๊ดสั้น",
+      "environment": "UI",
+      "assetNeeds": "รูปสินค้า ราคา 120",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รูปสินค้า ราคา 120",
+        "วาด UI การเงินและร้านสมมติ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S40"
+      ],
+      "takeId": "ST10_04_V2_S40",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S41",
+      "scene": "7 • ส่งฟรี",
+      "visual": "ปอนด์หันมือถืออวดคนเสื้อซีดด้วยความภูมิใจ",
+      "tc": "01:14+00–01:17+00",
+      "f0": 1776,
+      "f1": 1847,
+      "frames": 72,
+      "sourceLine": "D　ซื้อไว้ จะได้เริ่มเก็บเงินไง",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กว้างครึ่งตัว",
+      "motion": "giveItem",
+      "acting": "ชูจอเหมือนเจอทางออก",
+      "sfx": "เสียงพัดลม",
+      "direction": "จริงใจสุด ๆ",
+      "anchor": "F1776 เสียงพัดลม",
+      "environment": "T26",
+      "assetNeeds": "โทรศัพท์รูปหมู",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "โทรศัพท์รูปหมู",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "ซื้อไว้ จะได้เริ่มเก็บเงินไง",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1778,
+        1843
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ซื้อไว้ จะได้เริ่มเก็บเงินไง",
+          "firstFrame": 1778,
+          "lastFrame": 1843
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S41"
+      ],
+      "takeId": "ST10_04_V2_S41",
+      "balanceTHB": 120,
+      "transaction": null
+    },
+    {
+      "id": "S42",
+      "scene": "7 • ส่งฟรี",
+      "visual": "ปุ่มซื้อถูกกด จ่าย 120 คงเหลือ 0 บาท กลับมาเห็นยอดออม 0 บาท",
+      "tc": "01:17+00–01:19+00",
+      "f0": 1848,
+      "f1": 1895,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบปุ่มซื้อกับปุ่มโอนใน S35",
+      "motion": null,
+      "acting": "ศูนย์สองตำแหน่ง",
+      "sfx": "ตุ๊บเงินออก",
+      "direction": "งดพากย์",
+      "anchor": "F1848 ตุ๊บเงินออก",
+      "environment": "UI",
+      "assetNeeds": "รายการซื้อสำเร็จ",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รายการซื้อสำเร็จ",
+        "วาด UI การเงินและร้านสมมติ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S42"
+      ],
+      "takeId": "ST10_04_V2_S42",
+      "balanceTHB": 0,
+      "transaction": {
+        "shot": "S42",
+        "item": "กระปุกออมเงิน",
+        "delta": -120,
+        "balance": 0
+      }
+    },
+    {
+      "id": "S43",
+      "scene": "8 • จองคิว",
+      "visual": "อีกฝ่ายค่อย ๆ เขียน เดือนหน้า ลงช่อง ธ.ค. แล้วพลิกไป ม.ค. ปีถัดไป",
+      "tc": "01:19+00–01:21+00",
+      "f0": 1896,
+      "f1": 1943,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมเดิมกับ S33",
+      "motion": "pick",
+      "acting": "ไหล่ตก",
+      "sfx": "ปลายปากกาขูด",
+      "direction": "ค้างคำเดือนหน้า",
+      "anchor": "F1896 ปลายปากกาขูด",
+      "environment": "T26",
+      "assetNeeds": "สมุด ปากกา",
+      "cast": {
+        "เงินเก็บ": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "สมุด ปากกา",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S43"
+      ],
+      "takeId": "ST10_04_V2_S43",
+      "balanceTHB": 0,
+      "transaction": null
+    },
+    {
+      "id": "S44",
+      "scene": "8 • จองคิว",
+      "visual": "คนเสื้อซีดเดินไปต่อท้ายแถวใต้ป้าย คิวเดือนหน้า ตรงปากซอย ป้าค่าเช่ายืนรอแล้ว",
+      "tc": "01:21+00–01:24+00",
+      "f0": 1944,
+      "f1": 2015,
+      "frames": 72,
+      "sourceLine": "D　เดือนหน้า ค่าเช่าก็ยังคิวแรก",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ยาวไปตามทางเท้า",
+      "motion": "walk",
+      "acting": "พับบัตรเก็บลงถุง",
+      "sfx": "เครื่องพิมพ์บัตรคิว",
+      "direction": "ทิ้งเสียงท้าย",
+      "anchor": "F1944 เครื่องพิมพ์บัตรคิว",
+      "environment": "T34",
+      "assetNeeds": "ป้ายคิวเดือนหน้า ป้าหันหลังชูบัตร 001 ใบใหม่",
+      "cast": {
+        "เงินเก็บ": "01/01A",
+        "ป้าค่าเช่า": "10/10A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json",
+        "creative/environments/handoff/T34/far.png"
+      ],
+      "requestedAssets": [
+        "ป้ายคิวเดือนหน้า ป้าหันหลังชูบัตร 001 ใบใหม่",
+        "ดัดแปลงหน้าปากซอย แสงเช้าแห้งและเงาแถวคิว",
+        "ชุดเงินเก็บ เสื้อซีด ถุงผ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "เดือนหน้า ค่าเช่าก็ยังคิวแรก",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1946,
+        2011
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "เดือนหน้า ค่าเช่าก็ยังคิวแรก",
+          "firstFrame": 1946,
+          "lastFrame": 2011
+        }
+      ],
+      "takeIds": [
+        "ST10_04_V2_S44"
+      ],
+      "takeId": "ST10_04_V2_S44",
+      "balanceTHB": 0,
+      "transaction": null
+    },
+    {
+      "id": "S45",
+      "scene": "8 • จองคิว",
+      "visual": "ตัดมุมในห้อง ปอนด์เลื่อนกล่องเปล่าออก เผยกระปุกหมูชมพูรุ่นเดียวกันเรียงเต็มชั้น ทุกตัวขึ้น 0 บาท",
+      "tc": "01:24+00–01:27+00",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยจากหมูหนึ่งตัวเป็นทั้งชั้น",
+      "motion": "push",
+      "acting": "จอทุกใบเป็นเลขศูนย์ ตัดดำ",
+      "sfx": "อู๊ดเดียวแล้วเงียบ",
+      "direction": "จบโดยไม่สรุป",
+      "anchor": "F2016 อู๊ดเดียวแล้วเงียบ",
+      "environment": "T26",
+      "assetNeeds": "ชั้นกระปุกเก่า 11 ใบ",
+      "cast": {
+        "ปอนด์": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "creative/environments/handoff/T26/far.png"
+      ],
+      "requestedAssets": [
+        "ชั้นกระปุกเก่า 11 ใบ",
+        "ดัดแปลงห้องกับทางเดินหน้าประตูสีฟ้า"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_04_V2_S45"
+      ],
+      "takeId": "ST10_04_V2_S45",
+      "balanceTHB": 0,
+      "transaction": null
+    }
+  ],
+  "takes": [
+    {
+      "id": "ST10_04_V2_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างเลขใหญ่",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดตรงมือยื่น",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… ทุกครั้งที่เงินเดือนออก",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "เน้นคำว่า ออก",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… ทุกครั้งที่เงินเดือนออก",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้นคำว่า ออก",
+      "cacheKey": "71cb058b58f0b60f20c3428745461bfb68794c0be615d171d4ee23e0738e7ead",
+      "normalizedPreview": "ถ้าเกิดว่า… ทุกครั้งที่เงินเดือนออก"
+    },
+    {
+      "id": "ST10_04_V2_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เจ้าหนี้มาต่อแถวรับถึงหน้าบ้านคุณล่ะครับ?",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 94,
+      "direction": "ถามคนดู",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เจ้าหนี้มาต่อแถวรับถึงหน้าบ้านคุณล่ะครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถามคนดู",
+      "cacheKey": "8062ecbd98855c3d7b1fcf3c54e69bc09ff7fca6a1954d0d27e5972cb131ccf3",
+      "normalizedPreview": "เจ้าหนี้มาต่อแถวรับถึงหน้าบ้านคุณล่ะครับ?"
+    },
+    {
+      "id": "ST10_04_V2_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เงินเดือนเข้าหกโมงเช้า",
+      "f0": 240,
+      "f1": 299,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 58,
+      "direction": "ยิ้มในเสียง",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เงินเดือนเข้าหกโมงเช้า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ยิ้มในเสียง",
+      "cacheKey": "6a21503d07682cb0b282dc8f402eb43556981281d5ac4c210aaaed106ccc4195",
+      "normalizedPreview": "เงินเดือนเข้าหกโมงเช้า"
+    },
+    {
+      "id": "ST10_04_V2_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ค่าเช่ามาตั้งแต่ตีสี่ครึ่ง",
+      "f0": 300,
+      "f1": 359,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "พักก่อนเวลา",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ค่าเช่ามาตั้งแต่ตีสี่ครึ่ง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด พักก่อนเวลา",
+      "cacheKey": "dd5b36e7e84b0fa24266fe19d78d846aa5cdb04a859212bc23e11828d001e576",
+      "normalizedPreview": "ค่าเช่ามาตั้งแต่ตีสี่ครึ่ง"
+    },
+    {
+      "id": "ST10_04_V2_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "เดือนก่อนแกแพ้ค่าน้ำ",
+      "f0": 360,
+      "f1": 407,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เหมือนฝากบอก",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "เดือนก่อนแกแพ้ค่าน้ำ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เหมือนฝากบอก",
+      "cacheKey": "993422695964f882e7a2391a90a29d4113dd56c2c88cb17530053286f8803750",
+      "normalizedPreview": "เดือนก่อนแกแพ้ค่าน้ำ"
+    },
+    {
+      "id": "ST10_04_V2_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 408,
+      "f1": 443,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "อ่านยอดสองบรรทัด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 444,
+      "f1": 461,
+      "frames": 18,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 462,
+      "f1": 479,
+      "frames": 18,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 480,
+      "f1": 503,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 504,
+      "f1": 527,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 528,
+      "f1": 551,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นยอดเต็ม",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แล้วแถวนั้นล่ะ?",
+      "f0": 552,
+      "f1": 587,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 34,
+      "direction": "งงตามตัวละคร",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แล้วแถวนั้นล่ะ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด งงตามตัวละคร",
+      "cacheKey": "ecb2d88b1916474e21958a591cab3cf7bcb24675fce1b01b3bf8593909307635",
+      "normalizedPreview": "แล้วแถวนั้นล่ะ?"
+    },
+    {
+      "id": "ST10_04_V2_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ผ่อนเริ่มต้น เดือนละเก้าสิบเก้า",
+      "f0": 588,
+      "f1": 647,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "อ่านแบบโฆษณา เน้นเริ่มต้น",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ผ่อนเริ่มต้น เดือนละเก้าสิบเก้า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด อ่านแบบโฆษณา เน้นเริ่มต้น",
+      "cacheKey": "1399cc9a0791a6425f88f023efd06403f838f0c8ee7791961cf4c5d9e7b92d06",
+      "normalizedPreview": "ผ่อนเริ่มต้น เดือนละเก้าสิบเก้า"
+    },
+    {
+      "id": "ST10_04_V2_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "รวมกัน… สามพันเก้าร้อยเก้าสิบ",
+      "f0": 648,
+      "f1": 719,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ทิ้งคำท้าย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "รวมกัน… สามพันเก้าร้อยเก้าสิบ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ทิ้งคำท้าย",
+      "cacheKey": "eef6e0f0224e62861b1c62b9ab17c7bf70e692d7913657394359b90b46151e4d",
+      "normalizedPreview": "รวมกัน… สามพันเก้าร้อยเก้าสิบ"
+    },
+    {
+      "id": "ST10_04_V2_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 720,
+      "f1": 743,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "อ่านยอดคงเหลือ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พี่มาจากไหนครับ?",
+      "f0": 744,
+      "f1": 791,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "งงจริง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พี่มาจากไหนครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด งงจริง",
+      "cacheKey": "7d8d362532d099b2965e925dd9e85639484f9fb9119c0d384fb5d3379cf6df53",
+      "normalizedPreview": "พี่มาจากไหนครับ?"
+    },
+    {
+      "id": "ST10_04_V2_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "แอปดูหนังที่คุณทดลองใช้ฟรีครับ",
+      "f0": 792,
+      "f1": 863,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "อ่านสุภาพ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "แอปดูหนังที่คุณทดลองใช้ฟรีครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด อ่านสุภาพ",
+      "cacheKey": "dd7e746d268c04e0aed896715de96f69d4ae47308986a2424b588b23f9302433",
+      "normalizedPreview": "แอปดูหนังที่คุณทดลองใช้ฟรีครับ"
+    },
+    {
+      "id": "ST10_04_V2_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "วันนี้ครบสองปีพอดี",
+      "f0": 864,
+      "f1": 923,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ช้าและจริงใจ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "วันนี้ครบสองปีพอดี",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ช้าและจริงใจ",
+      "cacheKey": "c4f3a0abda9dedd22100a1300971be3b899ec0652df193f73c31228e55c75747",
+      "normalizedPreview": "วันนี้ครบสองปีพอดี"
+    },
+    {
+      "id": "ST10_04_V2_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 924,
+      "f1": 959,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดจอแจออก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "สี่นาที เหลือร้อยยี่สิบ",
+      "f0": 960,
+      "f1": 1031,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "แห้ง ๆ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "สี่นาที เหลือร้อยยี่สิบ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด แห้ง ๆ",
+      "cacheKey": "723fcc778a86f56c78815076db704b4028fbab8ab267f7cbc9ad0f8146cbe5f8",
+      "normalizedPreview": "สี่นาที เหลือร้อยยี่สิบ"
+    },
+    {
+      "id": "ST10_04_V2_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1032,
+      "f1": 1067,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทวนจังหวะเปิด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ยังอีกเหรอ?",
+      "f0": 1068,
+      "f1": 1103,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 34,
+      "direction": "ค่อย ๆ ลดเสียง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ยังอีกเหรอ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ค่อย ๆ ลดเสียง",
+      "cacheKey": "11e119f6a5e8b97c3709373c03effd6e9c3d275c72ded6aa16912acaf1499124",
+      "normalizedPreview": "ยังอีกเหรอ?"
+    },
+    {
+      "id": "ST10_04_V2_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ผมติดเงินพี่ด้วยเหรอ?",
+      "f0": 1104,
+      "f1": 1163,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ถามอย่างเกรงใจ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ผมติดเงินพี่ด้วยเหรอ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถามอย่างเกรงใจ",
+      "cacheKey": "2bd3f58de81bd1bd61d3e6e457d0f5f06d166026398baef6bdfc25053e6f9316",
+      "normalizedPreview": "ผมติดเงินพี่ด้วยเหรอ?"
+    },
+    {
+      "id": "ST10_04_V2_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1164,
+      "f1": 1199,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้สังเกตเอง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1200,
+      "f1": 1235,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1236,
+      "f1": 1295,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นรอยคิ้วและสองร่างพร้อมกัน",
+      "syncEvents": [
+        [
+          1236,
+          "twinReveal"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1296,
+      "f1": 1319,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เงินเก็บที่เอ็งสัญญาไว้ทุกเดือนไง",
+      "f0": 1320,
+      "f1": 1403,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เหนื่อยนิด ๆ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เงินเก็บที่เอ็งสัญญาไว้ทุกเดือนไง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เหนื่อยนิด ๆ",
+      "cacheKey": "afe6ed6be5b434ed84a13c0e8ba107da25771458757191ebe3aa9d12ef6d5e8f",
+      "normalizedPreview": "เงินเก็บที่เอ็งสัญญาไว้ทุกเดือนไง"
+    },
+    {
+      "id": "ST10_04_V2_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เดือนนี้… พอจะมีให้ข้าบ้างมั้ย?",
+      "f0": 1404,
+      "f1": 1487,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นหลัง เดือนนี้",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เดือนนี้… พอจะมีให้ข้าบ้างมั้ย?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เว้นหลัง เดือนนี้",
+      "cacheKey": "73ab785efcc5907145aec7c155f77400289ba2d94261cfa994e86d895eae3531",
+      "normalizedPreview": "เดือนนี้… พอจะมีให้ข้าบ้างมั้ย?"
+    },
+    {
+      "id": "ST10_04_V2_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1488,
+      "f1": 1535,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เงียบ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ให้หมดเลยแล้วกัน",
+      "f0": 1536,
+      "f1": 1583,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เหมือนตัดสินใจแล้ว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ให้หมดเลยแล้วกัน",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เหมือนตัดสินใจแล้ว",
+      "cacheKey": "f42d5a25f169d51922e9bc4e8276074a9f11c47273bf99009f0e4e75a6b2adec",
+      "normalizedPreview": "ให้หมดเลยแล้วกัน"
+    },
+    {
+      "id": "ST10_04_V2_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1584,
+      "f1": 1607,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "รอเสียงเงินเข้า",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1608,
+      "f1": 1643,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "หลอกว่าโอนแล้ว",
+      "syncEvents": [
+        [
+          1608,
+          "promo"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ส่งฟรีอีกห้านาที",
+      "f0": 1644,
+      "f1": 1691,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "อ่านเหมือนคนอ่านจอ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ส่งฟรีอีกห้านาที",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด อ่านเหมือนคนอ่านจอ",
+      "cacheKey": "cb300c6ad6c5cff51a0f7a030465b58624a336b6ac64be6a9a26231c21137d4c",
+      "normalizedPreview": "ส่งฟรีอีกห้านาที"
+    },
+    {
+      "id": "ST10_04_V2_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แป๊บนึงนะ",
+      "f0": 1692,
+      "f1": 1727,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 34,
+      "direction": "เหมือนแก้ตัว",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แป๊บนึงนะ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เหมือนแก้ตัว",
+      "cacheKey": "654d5e59fa63d1376fb7b9369246a6464d8c6b41db44797c2157aef72186264e",
+      "normalizedPreview": "แป๊บนึงนะ"
+    },
+    {
+      "id": "ST10_04_V2_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1728,
+      "f1": 1775,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นสินค้าก่อนพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ซื้อไว้ จะได้เริ่มเก็บเงินไง",
+      "f0": 1776,
+      "f1": 1847,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "จริงใจสุด ๆ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ซื้อไว้ จะได้เริ่มเก็บเงินไง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด จริงใจสุด ๆ",
+      "cacheKey": "05615896ba3675389188078f8af869e9a586de3476194f9109a90a02cf4f2bbd",
+      "normalizedPreview": "ซื้อไว้ จะได้เริ่มเก็บเงินไง"
+    },
+    {
+      "id": "ST10_04_V2_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1848,
+      "f1": 1895,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "งดพากย์",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1896,
+      "f1": 1943,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างคำเดือนหน้า",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_04_V2_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "เดือนหน้า ค่าเช่าก็ยังคิวแรก",
+      "f0": 1944,
+      "f1": 2015,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ทิ้งเสียงท้าย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "เดือนหน้า ค่าเช่าก็ยังคิวแรก",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ทิ้งเสียงท้าย",
+      "cacheKey": "8371d9b49d8bba799388e14b6ef183c1e0b8612794a43c7ed2ee50b0e03adb83",
+      "normalizedPreview": "เดือนหน้า ค่าเช่าก็ยังคิวแรก"
+    },
+    {
+      "id": "ST10_04_V2_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "จบโดยไม่สรุป",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 35
+    },
+    {
+      "id": "S02",
+      "f0": 36,
+      "f1": 71
+    },
+    {
+      "id": "S03",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S04",
+      "f0": 144,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 299
+    },
+    {
+      "id": "S06",
+      "f0": 300,
+      "f1": 359
+    },
+    {
+      "id": "S07",
+      "f0": 360,
+      "f1": 407
+    },
+    {
+      "id": "S08",
+      "f0": 408,
+      "f1": 443
+    },
+    {
+      "id": "S09",
+      "f0": 444,
+      "f1": 461
+    },
+    {
+      "id": "S10",
+      "f0": 462,
+      "f1": 479
+    },
+    {
+      "id": "S11",
+      "f0": 480,
+      "f1": 503
+    },
+    {
+      "id": "S12",
+      "f0": 504,
+      "f1": 527
+    },
+    {
+      "id": "S13",
+      "f0": 528,
+      "f1": 551
+    },
+    {
+      "id": "S14",
+      "f0": 552,
+      "f1": 587
+    },
+    {
+      "id": "S15",
+      "f0": 588,
+      "f1": 647
+    },
+    {
+      "id": "S16",
+      "f0": 648,
+      "f1": 719
+    },
+    {
+      "id": "S17",
+      "f0": 720,
+      "f1": 743
+    },
+    {
+      "id": "S19",
+      "f0": 744,
+      "f1": 791
+    },
+    {
+      "id": "S20",
+      "f0": 792,
+      "f1": 863
+    },
+    {
+      "id": "S21",
+      "f0": 864,
+      "f1": 923
+    },
+    {
+      "id": "S22",
+      "f0": 924,
+      "f1": 959
+    },
+    {
+      "id": "S23",
+      "f0": 960,
+      "f1": 1031
+    },
+    {
+      "id": "S24",
+      "f0": 1032,
+      "f1": 1067
+    },
+    {
+      "id": "S25",
+      "f0": 1068,
+      "f1": 1103
+    },
+    {
+      "id": "S27",
+      "f0": 1104,
+      "f1": 1163
+    },
+    {
+      "id": "S28",
+      "f0": 1164,
+      "f1": 1199
+    },
+    {
+      "id": "S29",
+      "f0": 1200,
+      "f1": 1235
+    },
+    {
+      "id": "S30",
+      "f0": 1236,
+      "f1": 1295
+    },
+    {
+      "id": "S31",
+      "f0": 1296,
+      "f1": 1319
+    },
+    {
+      "id": "S32",
+      "f0": 1320,
+      "f1": 1403
+    },
+    {
+      "id": "S33",
+      "f0": 1404,
+      "f1": 1487
+    },
+    {
+      "id": "S34",
+      "f0": 1488,
+      "f1": 1535
+    },
+    {
+      "id": "S35",
+      "f0": 1536,
+      "f1": 1583
+    },
+    {
+      "id": "S36",
+      "f0": 1584,
+      "f1": 1607
+    },
+    {
+      "id": "S37",
+      "f0": 1608,
+      "f1": 1643
+    },
+    {
+      "id": "S38",
+      "f0": 1644,
+      "f1": 1691
+    },
+    {
+      "id": "S39",
+      "f0": 1692,
+      "f1": 1727
+    },
+    {
+      "id": "S40",
+      "f0": 1728,
+      "f1": 1775
+    },
+    {
+      "id": "S41",
+      "f0": 1776,
+      "f1": 1847
+    },
+    {
+      "id": "S42",
+      "f0": 1848,
+      "f1": 1895
+    },
+    {
+      "id": "S43",
+      "f0": 1896,
+      "f1": 1943
+    },
+    {
+      "id": "S44",
+      "f0": 1944,
+      "f1": 2015
+    },
+    {
+      "id": "S45",
+      "f0": 2016,
+      "f1": 2087
+    }
+  ],
+  "castExceptions": [
+    {
+      "pair": "01/01A",
+      "roles": [
+        "ปอนด์",
+        "เงินเก็บ"
+      ],
+      "shots": [
+        "S28",
+        "S30"
+      ],
+      "reason": "ตัวตนเดียวกัน สร้างคนละ instance เสื้อกรมใหม่กับเสื้อซีดแยกกัน"
+    }
+  ],
+  "ledger": [
+    {
+      "shot": "S01",
+      "item": "เงินเดือน",
+      "delta": 25000,
+      "balance": 25000
+    },
+    {
+      "shot": "S08",
+      "item": "ค่าเช่า",
+      "delta": -7500,
+      "balance": 17500
+    },
+    {
+      "shot": "S09",
+      "item": "น้ำ",
+      "delta": -200,
+      "balance": 17300
+    },
+    {
+      "shot": "S10",
+      "item": "ไฟ",
+      "delta": -1000,
+      "balance": 16300
+    },
+    {
+      "shot": "S11",
+      "item": "รถ",
+      "delta": -5800,
+      "balance": 10500
+    },
+    {
+      "shot": "S12",
+      "item": "บัตรเครดิต",
+      "delta": -6000,
+      "balance": 4500
+    },
+    {
+      "shot": "S17",
+      "item": "ผ่อนสินค้า",
+      "delta": -3990,
+      "balance": 510
+    },
+    {
+      "shot": "S22",
+      "item": "สตรีมมิง",
+      "delta": -390,
+      "balance": 120
+    },
+    {
+      "shot": "S42",
+      "item": "กระปุกออมเงิน",
+      "delta": -120,
+      "balance": 0
+    }
+  ],
+  "removedShots": [
+    "S18",
+    "S26"
+  ],
+  "artDirection": "ปอนด์เสื้อกรม มือซ้ายจับติ่งหู คิ้วขวาแหว่ง ประตูฟ้า ห้ามพลิกซ้ายขวาทั้งตัว",
+  "inputs": {
+    "episodes/standalone/ten/04-payday/ST10_04_V1.json": "9d5ae4bd15bd9ba050d8cc63c8cb99f15fdc0a34ae5e932d0365a3aa7479057f",
+    "episodes/standalone/ten/v2/durations.txt": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+    "episodes/standalone/ten/v2/cuts.py": "d06387ef57cb0eefee464ee5dd1af5c0470583ab9aa426b888f3d16c6ff9e51f",
+    "episodes/standalone/ten/v2/build.py": "c95984fc81110a603b9e749915ad3a58787ec272213f3851b2d963534e6fa3d1"
+  }
+}

@@ -1,0 +1,3760 @@
+{
+  "id": "ST10_02",
+  "title": "ผู้โดยสารคนสุดท้าย",
+  "version": "V2",
+  "gate": "HOLD",
+  "scriptStatus": "IDEA_APPROVED_SCRIPT_REVIEW",
+  "source": "episodes/standalone/ten/v2/durations.txt",
+  "sourceSHA256": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 2616,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": [],
+    "note": "Offline review only. Keep silent takes. Do not prepend another signature."
+  },
+  "mixWindows": [
+    [
+      72,
+      141
+    ],
+    [
+      144,
+      237
+    ],
+    [
+      240,
+      297
+    ],
+    [
+      302,
+      343
+    ],
+    [
+      350,
+      403
+    ],
+    [
+      410,
+      463
+    ],
+    [
+      506,
+      571
+    ],
+    [
+      578,
+      619
+    ],
+    [
+      674,
+      739
+    ],
+    [
+      842,
+      907
+    ],
+    [
+      914,
+      979
+    ],
+    [
+      986,
+      1051
+    ],
+    [
+      1058,
+      1111
+    ],
+    [
+      1238,
+      1291
+    ],
+    [
+      1298,
+      1363
+    ],
+    [
+      1370,
+      1423
+    ],
+    [
+      1430,
+      1471
+    ],
+    [
+      1526,
+      1591
+    ],
+    [
+      1658,
+      1699
+    ],
+    [
+      1802,
+      1867
+    ],
+    [
+      1946,
+      1999
+    ],
+    [
+      2078,
+      2155
+    ],
+    [
+      2162,
+      2251
+    ],
+    [
+      2378,
+      2443
+    ]
+  ],
+  "proposedEventNames": [
+    "disclaimer",
+    "titleIn",
+    "titleOut",
+    "mirrorLabel",
+    "emptyBusBell"
+  ],
+  "syncNote": "คิวเสียงใช้เฟรมรวมทั้งเรื่อง ลดบรรยากาศใต้คำพากย์ ให้เสียงกริ่งกับเสียงแตรนำภาพตามคิว",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "1 • กริ่งเที่ยวสุดท้าย",
+      "visual": "ปุ่มกริ่งแดงยุบลงเองบนเสาท้ายรถ ไฟขอลงติด",
+      "tc": "00:00+00–00:01+12",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้สุด ล็อกปุ่ม",
+      "motion": null,
+      "acting": "ปุ่มยุบที่เฟรม 8 ไม่มีมือ",
+      "sfx": "กริ่งหนึ่งครั้ง หางก้อง",
+      "direction": "ปล่อยเสียงขึ้นก่อน",
+      "anchor": "F0 กริ่งหนึ่งครั้ง หางก้อง",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ปุ่มแดง ไฟขอลง",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ปุ่มแดง ไฟขอลง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S01"
+      ],
+      "takeId": "ST10_02_V2_S01"
+    },
+    {
+      "id": "S02",
+      "scene": "1 • กริ่งเที่ยวสุดท้าย",
+      "visual": "เบาะท้ายว่างตลอดทางเดิน ปล่อยส่วนหน้ารถพ้นขอบภาพ",
+      "tc": "00:01+12–00:03+00",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มองจากกลางรถไปเบาะท้าย ซ่อนพวงมาลัย",
+      "motion": null,
+      "acting": "ไฟถนนไหลผ่านเบาะว่าง",
+      "sfx": "เสียงล้อบนพื้นเปียก",
+      "direction": "ตัดก่อนเห็นถนน",
+      "anchor": "F36 เสียงล้อบนพื้นเปียก",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "เบาะ น้ำบนพื้น",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "เบาะ น้ำบนพื้น",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S02"
+      ],
+      "takeId": "ST10_02_V2_S02"
+    },
+    {
+      "id": "S03",
+      "scene": "1 • กริ่งเที่ยวสุดท้าย",
+      "visual": "ย้อนก่อนหน้านี้ ลุงชาญขับรถเที่ยวสุดท้าย นาฬิกา 23:40",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… คนขับรถเมล์",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "กลางตรงหน้ารถ ลดระดับหาตาลุง",
+      "motion": "drive",
+      "acting": "เหลือบขึ้นกระจก",
+      "sfx": "ปัดน้ำฝนสองจังหวะ",
+      "direction": "พักหลัง ว่า",
+      "anchor": "F72 ปัดน้ำฝนสองจังหวะ",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "นาฬิกา กระจกยาว",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "นาฬิกา กระจกยาว",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… คนขับรถเมล์",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        72,
+        141
+      ],
+      "voiceBudgetFrames": 70,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… คนขับรถเมล์",
+          "firstFrame": 72,
+          "lastFrame": 141
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S03"
+      ],
+      "takeId": "ST10_02_V2_S03"
+    },
+    {
+      "id": "S04",
+      "scene": "1 • กริ่งเที่ยวสุดท้าย",
+      "visual": "จากกระจกในสายตาลุง เหนือชายเสื้อครีมขึ้น ตลาดใหม่ เหนือป้าร่มเหลืองขึ้น วัดเหนือ",
+      "tc": "00:06+00–00:10+00",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "sourceLine": "B　มองเห็นป้ายที่เราจะลง ลอยอยู่เหนือหัวเราล่ะครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ผ่านไหล่เข้ากระจก รักษาซ้ายขวา",
+      "motion": "sit",
+      "acting": "ชายเสื้อครีมสัปหงก ป้ากอดร่ม",
+      "sfx": "เครื่องเดินเรียบ",
+      "direction": "ชวนสงสัย",
+      "anchor": "F144 เครื่องเดินเรียบ",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ป้ายลอยสองชื่อ ร่มเหลือง",
+      "cast": {
+        "พี่เสื้อครีม": "01/C01",
+        "ป้าร่มเหลือง": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ป้ายลอยสองชื่อ ร่มเหลือง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "มองเห็นป้ายที่เราจะลง ลอยอยู่เหนือหัวเราล่ะครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        144,
+        237
+      ],
+      "voiceBudgetFrames": 94,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "มองเห็นป้ายที่เราจะลง ลอยอยู่เหนือหัวเราล่ะครับ?",
+          "firstFrame": 144,
+          "lastFrame": 237
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S04"
+      ],
+      "takeId": "ST10_02_V2_S04"
+    },
+    {
+      "id": "S05",
+      "scene": "2 • รู้ก่อนกด",
+      "visual": "ลุงชาญเห็นป้ายตลาดใหม่ด้านหน้า ชะลอรถเข้าซ้าย",
+      "tc": "00:10+00–00:12+12",
+      "f0": 240,
+      "f1": 299,
+      "frames": 60,
+      "sourceLine": "B　ลุงชาญชอบขับเที่ยวดึก",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "ข้ามไหล่ขวาไปกระจกหน้า",
+      "motion": "drive",
+      "acting": "ยิ้มมุมปาก",
+      "sfx": "ไฟเลี้ยวซ้าย",
+      "direction": "เบาสบาย",
+      "anchor": "F240 ไฟเลี้ยวซ้าย",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ป้ายตลาดใหม่",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ป้ายตลาดใหม่",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงชาญชอบขับเที่ยวดึก",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        240,
+        297
+      ],
+      "voiceBudgetFrames": 58,
+      "pause": "นำ 0f • ท้าย 2f",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ลุงชาญชอบขับเที่ยวดึก",
+          "firstFrame": 240,
+          "lastFrame": 297
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S05"
+      ],
+      "takeId": "ST10_02_V2_S05"
+    },
+    {
+      "id": "S06",
+      "scene": "2 • รู้ก่อนกด",
+      "visual": "รถหยุดตรงตลาด ชายเสื้อครีมนั่งหลับคางเกือบแตะอก",
+      "tc": "00:12+12–00:14+12",
+      "f0": 300,
+      "f1": 347,
+      "frames": 48,
+      "sourceLine": "D　ใครเผลอหลับ…",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางเบาะใกล้ทางออก",
+      "motion": "sleepWake",
+      "acting": "ผงกหัวตามแรงหยุด",
+      "sfx": "เบรกถอนลม",
+      "direction": "ติดขำ",
+      "anchor": "F300 เบรกถอนลม",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ถุงตลาด",
+      "cast": {
+        "พี่เสื้อครีม": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ถุงตลาด",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ใครเผลอหลับ…",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        302,
+        343
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "ใครเผลอหลับ…",
+          "firstFrame": 302,
+          "lastFrame": 343
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S06"
+      ],
+      "takeId": "ST10_02_V2_S06"
+    },
+    {
+      "id": "S07",
+      "scene": "2 • รู้ก่อนกด",
+      "visual": "ลุงหันเรียกตอนรถจอดสนิท",
+      "tc": "00:14+12–00:17+00",
+      "f0": 348,
+      "f1": 407,
+      "frames": 60,
+      "sourceLine": "D　พี่ครับ… ถึงแล้วครับพี่",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ใกล้จากฝั่งทางเดิน",
+      "motion": "talk",
+      "acting": "เลิกคิ้วเรียกสองที",
+      "sfx": "เปิดประตูหน้า",
+      "direction": "เรียกกันเอง",
+      "anchor": "F348 เปิดประตูหน้า",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ประตูหน้า",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ประตูหน้า",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่ครับ… ถึงแล้วครับพี่",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        350,
+        403
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "พี่ครับ… ถึงแล้วครับพี่",
+          "firstFrame": 350,
+          "lastFrame": 403
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S07"
+      ],
+      "takeId": "ST10_02_V2_S07"
+    },
+    {
+      "id": "S08",
+      "scene": "2 • รู้ก่อนกด",
+      "visual": "พี่เสื้อครีมสะดุ้งคว้าถุง ยกมือขอบคุณ",
+      "tc": "00:17+00–00:19+12",
+      "f0": 408,
+      "f1": 467,
+      "frames": 60,
+      "sourceLine": "D　น่าเก็บค่าปลุกเพิ่มนะ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "แพนไปขั้นบันได",
+      "motion": "exit",
+      "acting": "ตาโตรีบลุก",
+      "sfx": "ถุงพลาสติก",
+      "direction": "มุกหน้าตาย",
+      "anchor": "F408 ถุงพลาสติก",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ถุงตลาด ขั้นบันได",
+      "cast": {
+        "พี่เสื้อครีม": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ถุงตลาด ขั้นบันได",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "น่าเก็บค่าปลุกเพิ่มนะ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        410,
+        463
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "น่าเก็บค่าปลุกเพิ่มนะ",
+          "firstFrame": 410,
+          "lastFrame": 463
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S08"
+      ],
+      "takeId": "ST10_02_V2_S08"
+    },
+    {
+      "id": "S09",
+      "scene": "2 • รู้ก่อนกด",
+      "visual": "มุมลุง มองเขาก้าวพ้นขั้นสุดท้าย คำว่าตลาดใหม่ดับทันที",
+      "tc": "00:19+12–00:21+00",
+      "f0": 468,
+      "f1": 503,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ต่ำตามเท้าแล้วรับเหนือหัว",
+      "motion": "exit",
+      "acting": "เท้าลงพื้น ป้ายดับ",
+      "sfx": "รองเท้าแตะพื้น เสียงติ๊ก",
+      "direction": "จำจังหวะดับ",
+      "anchor": "F468 รองเท้าแตะพื้น เสียงติ๊ก",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ขอบทาง ป้ายตลาดใหม่",
+      "cast": {
+        "พี่เสื้อครีม": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ขอบทาง ป้ายตลาดใหม่",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S09"
+      ],
+      "takeId": "ST10_02_V2_S09"
+    },
+    {
+      "id": "S10",
+      "scene": "2 • รู้ก่อนกด",
+      "visual": "ในกระจกมีลุงชาญที่ขอบ ป้าร่มเหลืองกับสาวชุดทำงานอยู่กลางภาพ ชื่อวัดเหนือและอู่เก่า ไม่มีชื่อเหนือลุง",
+      "tc": "00:21+00–00:24+00",
+      "f0": 504,
+      "f1": 575,
+      "frames": 72,
+      "sourceLine": "B　ป้าลงวัดเหนือ น้องลงอู่เก่า",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ล็อกกระจกมุมกว้าง",
+      "motion": "glance",
+      "acting": "ลุงนับสองคน",
+      "sfx": "ปัดน้ำฝน",
+      "direction": "ออกชื่อชัด",
+      "anchor": "F504 ปัดน้ำฝน",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "กระจก ป้ายคู่ กระเป๋าแดง",
+      "cast": {
+        "ลุงชาญ": "02/02B",
+        "ป้าร่มเหลือง": "27/27A",
+        "สาวกระเป๋าแดง": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "กระจก ป้ายคู่ กระเป๋าแดง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้าลงวัดเหนือ น้องลงอู่เก่า",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        506,
+        571
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้าลงวัดเหนือ น้องลงอู่เก่า",
+          "firstFrame": 506,
+          "lastFrame": 571
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S10"
+      ],
+      "takeId": "ST10_02_V2_S10"
+    },
+    {
+      "id": "S11",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "อีกป้าย ชายเสื้อฝนดำยืนยกมือใต้เสาไฟ ริมถนนฝนตก",
+      "tc": "00:24+00–00:26+00",
+      "f0": 576,
+      "f1": 623,
+      "frames": 48,
+      "sourceLine": "C　ป้ายต่อมา…",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ยาวผ่านกระจกเปียก",
+      "motion": "wave",
+      "acting": "ยกแขนนิ่ง",
+      "sfx": "ฝนกระทบหลังคา",
+      "direction": "ลดระดับ",
+      "anchor": "F576 ฝนกระทบหลังคา",
+      "environment": "T34",
+      "assetNeeds": "ฮู้ดดำ เสาไฟ",
+      "cast": {
+        "ชายเสื้อฝน": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T34/far.png"
+      ],
+      "requestedAssets": [
+        "ฮู้ดดำ เสาไฟ",
+        "ดัดแปลงป้ายรับคนกลางฝน",
+        "ชุดคลุมฝนดำมีฮู้ด"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้ายต่อมา…",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        578,
+        619
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ป้ายต่อมา…",
+          "firstFrame": 578,
+          "lastFrame": 619
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S11"
+      ],
+      "takeId": "ST10_02_V2_S11"
+    },
+    {
+      "id": "S12",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "ประตูหน้าเปิด รองเท้าดำย่ำน้ำขึ้นรถ น้ำหยดจากชายเสื้อ",
+      "tc": "00:26+00–00:28+00",
+      "f0": 624,
+      "f1": 671,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ต่ำตรงบันไดมุมเดิม S09",
+      "motion": "board",
+      "acting": "ก้าวช้า",
+      "sfx": "พื้นรองเท้าเปียกเสียดสี",
+      "direction": "ได้ยินเท้าชัด",
+      "anchor": "F624 พื้นรองเท้าเปียกเสียดสี",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "รอยน้ำ ขั้นบันได",
+      "cast": {
+        "ชายเสื้อฝน": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "รอยน้ำ ขั้นบันได",
+        "สร้างภายในรถครีมแดงและกระจกยาว",
+        "ชุดคลุมฝนดำมีฮู้ด"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S12"
+      ],
+      "takeId": "ST10_02_V2_S12"
+    },
+    {
+      "id": "S13",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "มุมลุง เห็นเหนือฮู้ดโล่ง ชายขยับพ้นเสาราว",
+      "tc": "00:28+00–00:31+00",
+      "f0": 672,
+      "f1": 743,
+      "frames": 72,
+      "sourceLine": "C　แต่เหนือหัวผู้ชายคนนี้… ว่างเปล่า",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามฮู้ดแล้วเผื่อที่ว่างด้านบน",
+      "motion": "rail",
+      "acting": "มือจับราว รอรถออก",
+      "sfx": "มือกำราว",
+      "direction": "หยุดก่อนคำสุดท้าย",
+      "anchor": "F672 มือกำราว",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "เสาตั้ง ฮู้ดดำ",
+      "cast": {
+        "ชายเสื้อฝน": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "เสาตั้ง ฮู้ดดำ",
+        "สร้างภายในรถครีมแดงและกระจกยาว",
+        "ชุดคลุมฝนดำมีฮู้ด"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่เหนือหัวผู้ชายคนนี้… ว่างเปล่า",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        674,
+        739
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แต่เหนือหัวผู้ชายคนนี้… ว่างเปล่า",
+          "firstFrame": 674,
+          "lastFrame": 739
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S13"
+      ],
+      "takeId": "ST10_02_V2_S13"
+    },
+    {
+      "id": "S14",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "รถยังจอด ลุงขยับศีรษะหลบของห้อยหน้ารถ",
+      "tc": "00:31+00–00:32+12",
+      "f0": 744,
+      "f1": 779,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้ตาลุง แพนตาม",
+      "motion": "glance",
+      "acting": "ชะโงกดูอีกที",
+      "sfx": "พวงมาลัยดอกไม้แกว่ง",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F744 พวงมาลัยดอกไม้แกว่ง",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "พวงมาลัยดอกไม้",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "พวงมาลัยดอกไม้",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S14"
+      ],
+      "takeId": "ST10_02_V2_S14"
+    },
+    {
+      "id": "S15",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "กระจกจากมุมใหม่ ป้ายวัดเหนือกับอู่เก่าอยู่ครบ ผู้ชายเดินผ่านช่องกลางไปเบาะท้าย ไม่มีข้อความ",
+      "tc": "00:32+12–00:35+00",
+      "f0": 780,
+      "f1": 839,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ดึงชัดจากดอกไม้เข้ากระจก",
+      "motion": "walk",
+      "acting": "ป้าเบี่ยงตัวให้ผ่าน",
+      "sfx": "ก้าวเปียกสามที",
+      "direction": "ค้างหัวว่าง",
+      "anchor": "F780 ก้าวเปียกสามที",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "กระจก ป้ายคู่ ฮู้ดดำ",
+      "cast": {
+        "ป้าร่มเหลือง": "27/27A",
+        "สาวกระเป๋าแดง": "09/09A",
+        "ชายเสื้อฝน": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "กระจก ป้ายคู่ ฮู้ดดำ",
+        "สร้างภายในรถครีมแดงและกระจกยาว",
+        "ชุดคลุมฝนดำมีฮู้ด"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S15"
+      ],
+      "takeId": "ST10_02_V2_S15"
+    },
+    {
+      "id": "S16",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "รถจอด ลุงมองท้ายรถทางกระจก",
+      "tc": "00:35+00–00:38+00",
+      "f0": 840,
+      "f1": 911,
+      "frames": 72,
+      "sourceLine": "C　พี่เสื้อฝน ลงไหนครับ?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กึ่งข้างระดับตา",
+      "motion": "talk",
+      "acting": "ขมวดคิ้ว",
+      "sfx": "เครื่องเดินเบา",
+      "direction": "ถามตามหน้าที่",
+      "anchor": "F840 เครื่องเดินเบา",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "กระจก",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "กระจก",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่เสื้อฝน ลงไหนครับ?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        842,
+        907
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "พี่เสื้อฝน ลงไหนครับ?",
+          "firstFrame": 842,
+          "lastFrame": 907
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S16"
+      ],
+      "takeId": "ST10_02_V2_S16"
+    },
+    {
+      "id": "S17",
+      "scene": "3 • คนไม่มีป้าย",
+      "visual": "ชายนั่งแถวสุดท้าย เงยคางนิดเดียว ชี้ตรงไปข้างหน้า",
+      "tc": "00:38+00–00:41+00",
+      "f0": 912,
+      "f1": 983,
+      "frames": 72,
+      "sourceLine": "C　สะพานข้างหน้าครับ",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ดันตามปลายนิ้วมาหาเลนส์",
+      "motion": "point",
+      "acting": "มือขวาชี้ผ่านไหล่ลุง",
+      "sfx": "หยดน้ำจากแขนเสื้อ",
+      "direction": "เสียงเรียบห่างเหิน",
+      "anchor": "F912 หยดน้ำจากแขนเสื้อ",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "เบาะท้าย ชุดฝน",
+      "cast": {
+        "ชายเสื้อฝน": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "เบาะท้าย ชุดฝน",
+        "สร้างภายในรถครีมแดงและกระจกยาว",
+        "ชุดคลุมฝนดำมีฮู้ด"
+      ],
+      "renderReady": false,
+      "spokenText": "สะพานข้างหน้าครับ",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        914,
+        979
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "สะพานข้างหน้าครับ",
+          "firstFrame": 914,
+          "lastFrame": 979
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S17"
+      ],
+      "takeId": "ST10_02_V2_S17"
+    },
+    {
+      "id": "S18",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "ลุงออกรถ แผนผังเส้นทาง วัดเหนือ ถัดไป อู่เก่า อยู่ข้างกระจก",
+      "tc": "00:41+00–00:44+00",
+      "f0": 984,
+      "f1": 1055,
+      "frames": 72,
+      "sourceLine": "B　แต่สายนี้ไม่มีป้ายสะพาน",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "แทรกผังแล้วตามองถนน",
+      "motion": "drive",
+      "acting": "ยิ้มหาย",
+      "sfx": "เร่งเครื่องเบา",
+      "direction": "เน้น ไม่มี",
+      "anchor": "F984 เร่งเครื่องเบา",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ผังสายสมมติ",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ผังสายสมมติ",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่สายนี้ไม่มีป้ายสะพาน",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        986,
+        1051
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แต่สายนี้ไม่มีป้ายสะพาน",
+          "firstFrame": 986,
+          "lastFrame": 1051
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S18"
+      ],
+      "takeId": "ST10_02_V2_S18"
+    },
+    {
+      "id": "S19",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "ในกระจก ป้ากอดร่ม วัดเหนือหายทีละอักษร",
+      "tc": "00:44+00–00:46+12",
+      "f0": 1056,
+      "f1": 1115,
+      "frames": 60,
+      "sourceLine": "C　ป้ายของป้าหายไป",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ใกล้ป้าในกระจก",
+      "motion": "sit",
+      "acting": "ป้าปกติ",
+      "sfx": "เสียงติ๊กเหมือน S09",
+      "direction": "เว้นท้าย",
+      "anchor": "F1056 เสียงติ๊กเหมือน S09",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "วัดเหนือ ร่มเหลือง",
+      "cast": {
+        "ป้าร่มเหลือง": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "วัดเหนือ ร่มเหลือง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้ายของป้าหายไป",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1058,
+        1111
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ป้ายของป้าหายไป",
+          "firstFrame": 1058,
+          "lastFrame": 1111
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S19"
+      ],
+      "takeId": "ST10_02_V2_S19"
+    },
+    {
+      "id": "S20",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "คำว่า สะพานข้างหน้า ปรากฏเหนือป้า เท้าเธอยังอยู่บนรถ",
+      "tc": "00:46+12–00:48+12",
+      "f0": 1116,
+      "f1": 1163,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างตำแหน่งเดิม",
+      "motion": "sit",
+      "acting": "มองฝนเฉย ๆ",
+      "sfx": "ลมในรถเบาลง",
+      "direction": "อ่านเต็มคำสองวิ",
+      "anchor": "F1116 ลมในรถเบาลง",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ข้อความใหม่",
+      "cast": {
+        "ป้าร่มเหลือง": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ข้อความใหม่",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S20"
+      ],
+      "takeId": "ST10_02_V2_S20"
+    },
+    {
+      "id": "S21",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "เหนือสาวกระเป๋าแดง อู่เก่าเปลี่ยนเป็นสะพานข้างหน้า",
+      "tc": "00:48+12–00:50+12",
+      "f0": 1164,
+      "f1": 1211,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตัดทาบระดับตัวอักษร",
+      "motion": "scroll",
+      "acting": "หญิงสาวยังเลื่อนมือถือ",
+      "sfx": "ติ๊กซ้ำ",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F1164 ติ๊กซ้ำ",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "มือถือ กระเป๋าแดง",
+      "cast": {
+        "สาวกระเป๋าแดง": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "มือถือ กระเป๋าแดง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S21"
+      ],
+      "takeId": "ST10_02_V2_S21"
+    },
+    {
+      "id": "S22",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "ชัดสองป้ายเหมือนกัน คนท้ายรถยังว่างเหมือนเดิม",
+      "tc": "00:50+12–00:51+12",
+      "f0": 1212,
+      "f1": 1235,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยให้เห็นกระจกเต็มใบ",
+      "motion": "sit",
+      "acting": "ชายลดมือ",
+      "sfx": "เสียงฝนหายชั่วครู่",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F1212 เสียงฝนหายชั่วครู่",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "สองป้าย ฮู้ดดำ",
+      "cast": {
+        "ป้าร่มเหลือง": "27/27A",
+        "สาวกระเป๋าแดง": "09/09A",
+        "ชายเสื้อฝน": "21/21A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "สองป้าย ฮู้ดดำ",
+        "สร้างภายในรถครีมแดงและกระจกยาว",
+        "ชุดคลุมฝนดำมีฮู้ด"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S22"
+      ],
+      "takeId": "ST10_02_V2_S22"
+    },
+    {
+      "id": "S23",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "ลุงเห็นเงาราวสะพานไกลออกไป ถามโดยมองถนน",
+      "tc": "00:51+12–00:54+00",
+      "f0": 1236,
+      "f1": 1295,
+      "frames": 60,
+      "sourceLine": "B　ป้า ไม่ลงวัดแล้วเหรอ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ข้ามไหล่จากหลังคนขับ",
+      "motion": "drive",
+      "acting": "กำพวงมาลัยแน่น",
+      "sfx": "ปัดน้ำฝน",
+      "direction": "ถามย้ำ",
+      "anchor": "F1236 ปัดน้ำฝน",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ราวสะพานด้านหน้า",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ราวสะพานด้านหน้า",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ป้า ไม่ลงวัดแล้วเหรอ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1238,
+        1291
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ป้า ไม่ลงวัดแล้วเหรอ?",
+          "firstFrame": 1238,
+          "lastFrame": 1291
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S23"
+      ],
+      "takeId": "ST10_02_V2_S23"
+    },
+    {
+      "id": "S24",
+      "scene": "4 • ที่ที่ไม่มีป้าย",
+      "visual": "ป้าชูร่มตอบงง ๆ แล้วพิงร่มไว้ข้างเบาะ ไม่มีป้ายลอยในมุมปกติ",
+      "tc": "00:54+00–00:57+00",
+      "f0": 1296,
+      "f1": 1367,
+      "frames": 72,
+      "sourceLine": "B　ลงสิลุง ยังไม่ถึงเลย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางจากทางเดิน",
+      "motion": "talk",
+      "acting": "ชี้ออกหน้าต่าง",
+      "sfx": "ปลายร่มแตะพื้น",
+      "direction": "น้ำเสียงคนงง",
+      "anchor": "F1296 ปลายร่มแตะพื้น",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ร่มเหลือง",
+      "cast": {
+        "ป้าร่มเหลือง": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ร่มเหลือง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ลงสิลุง ยังไม่ถึงเลย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1298,
+        1363
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ลงสิลุง ยังไม่ถึงเลย",
+          "firstFrame": 1298,
+          "lastFrame": 1363
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S24"
+      ],
+      "takeId": "ST10_02_V2_S24"
+    },
+    {
+      "id": "S25",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "เห็นทางลาดลงจากเนินสั้นไปยังเชิงสะพาน มีลานพักด้านซ้ายและศาลาหลังราวกันรถ",
+      "tc": "00:57+00–00:59+12",
+      "f0": 1368,
+      "f1": 1427,
+      "frames": 60,
+      "sourceLine": "C　อีกไม่ถึงร้อยเมตร",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "สูงเฉียงข้าง รถวิ่งซ้ายไปขวา",
+      "motion": null,
+      "acting": "เส้นทางอ่านได้",
+      "sfx": "ฝนกลับมา",
+      "direction": "กดเสียงต่ำ",
+      "anchor": "F1368 ฝนกลับมา",
+      "environment": "T19",
+      "assetNeeds": "รถครีมแดง ราว ศาลา กระจกโค้ง",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_bus_bmta_cream_red.png"
+      ],
+      "requestedAssets": [
+        "รถครีมแดง ราว ศาลา กระจกโค้ง",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "อีกไม่ถึงร้อยเมตร",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1370,
+        1423
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "อีกไม่ถึงร้อยเมตร",
+          "firstFrame": 1370,
+          "lastFrame": 1423
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S25"
+      ],
+      "takeId": "ST10_02_V2_S25"
+    },
+    {
+      "id": "S26",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "ลุงชะลอเข้าแนวจอดต้นลาน ด้านหน้ารถหันลงเนินไปทางสะพาน",
+      "tc": "00:59+12–01:01+12",
+      "f0": 1428,
+      "f1": 1475,
+      "frames": 48,
+      "sourceLine": "C　ลุงรีบจอด",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามมือเข้าที่จอด",
+      "motion": "drive",
+      "acting": "ไหล่เกร็ง",
+      "sfx": "ไฟเลี้ยว เบรกลม",
+      "direction": "กระชับ",
+      "anchor": "F1428 ไฟเลี้ยว เบรกลม",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ปากลานลาดลง",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ปากลานลาดลง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงรีบจอด",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1430,
+        1471
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ลุงรีบจอด",
+          "firstFrame": 1430,
+          "lastFrame": 1471
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S26"
+      ],
+      "takeId": "ST10_02_V2_S26"
+    },
+    {
+      "id": "S27",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "รถนิ่ง ลุงดึงเบรกจอด ดับเครื่อง ถอดกุญแจ",
+      "tc": "01:01+12–01:03+12",
+      "f0": 1476,
+      "f1": 1523,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้มือขวา",
+      "motion": "pick",
+      "acting": "กำกุญแจ",
+      "sfx": "กึก เครื่องเงียบ",
+      "direction": "ยืนยันกุญแจ",
+      "anchor": "F1476 กึก เครื่องเงียบ",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "กุญแจ พู่แดง ไฟเบรกจอด",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "กุญแจ พู่แดง ไฟเบรกจอด",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S27"
+      ],
+      "takeId": "ST10_02_V2_S27"
+    },
+    {
+      "id": "S28",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "เปิดประตู ชี้ศาลาทางซ้าย",
+      "tc": "01:03+12–01:06+12",
+      "f0": 1524,
+      "f1": 1595,
+      "frames": 72,
+      "sourceLine": "C　ลงก่อนครับทุกคน เดี๋ยวผมเรียกรถให้",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "กลางรับจากทางเดิน",
+      "motion": "point",
+      "acting": "สีหน้าจริงจัง",
+      "sfx": "ประตูพับเปิด",
+      "direction": "เร่งแต่ไม่ตะโกน",
+      "anchor": "F1524 ประตูพับเปิด",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ศาลาหลังราว",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ศาลาหลังราว",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ลงก่อนครับทุกคน เดี๋ยวผมเรียกรถให้",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1526,
+        1591
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ลงก่อนครับทุกคน เดี๋ยวผมเรียกรถให้",
+          "firstFrame": 1526,
+          "lastFrame": 1591
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S28"
+      ],
+      "takeId": "ST10_02_V2_S28"
+    },
+    {
+      "id": "S29",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "สาวกระเป๋าแดงลงก่อน ป้ายดับเมื่อพ้นรถเหมือน S09",
+      "tc": "01:06+12–01:08+00",
+      "f0": 1596,
+      "f1": 1631,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมลุงตามบันได",
+      "motion": "exit",
+      "acting": "หันไปดูป้า",
+      "sfx": "ติ๊ก รองเท้าลงพื้น",
+      "direction": "นับหนึ่ง",
+      "anchor": "F1596 ติ๊ก รองเท้าลงพื้น",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "กระเป๋าแดง บันได",
+      "cast": {
+        "สาวกระเป๋าแดง": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "กระเป๋าแดง บันได",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S29"
+      ],
+      "takeId": "ST10_02_V2_S29"
+    },
+    {
+      "id": "S30",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "ป้าก้าวลงตาม ป้ายดับ ร่มเหลืองที่พิงเบาะยังอยู่",
+      "tc": "01:08+00–01:09+00",
+      "f0": 1632,
+      "f1": 1655,
+      "frames": 24,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมลุง เผยร่มด้านหน้าเฟรม",
+      "motion": "exit",
+      "acting": "รีบก้าว มือเปล่า",
+      "sfx": "ติ๊กซ้ำ",
+      "direction": "เว้นเสียงพูด",
+      "anchor": "F1632 ติ๊กซ้ำ",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ร่มค้างที่เบาะ",
+      "cast": {
+        "ป้าร่มเหลือง": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ร่มค้างที่เบาะ",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S30"
+      ],
+      "takeId": "ST10_02_V2_S30"
+    },
+    {
+      "id": "S31",
+      "scene": "5 • ก่อนขึ้นสะพาน",
+      "visual": "ลุงรอ หันไปท้ายรถ ประตูหลังปิดอยู่",
+      "tc": "01:09+00–01:11+00",
+      "f0": 1656,
+      "f1": 1703,
+      "frames": 48,
+      "sourceLine": "C　แล้วอีกคนล่ะ?",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "หมุนตามสายตา",
+      "motion": "whip",
+      "acting": "ชะงัก",
+      "sfx": "น้ำหยดหนึ่งที",
+      "direction": "เว้นคำ",
+      "anchor": "F1656 น้ำหยดหนึ่งที",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ประตูหลัง",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ประตูหลัง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "แล้วอีกคนล่ะ?",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1658,
+        1699
+      ],
+      "voiceBudgetFrames": 42,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แล้วอีกคนล่ะ?",
+          "firstFrame": 1658,
+          "lastFrame": 1699
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S31"
+      ],
+      "takeId": "ST10_02_V2_S31"
+    },
+    {
+      "id": "S32",
+      "scene": "6 • ที่นั่งเปียก",
+      "visual": "มองตลอดทางเดิน เบาะหลังว่าง รอยเท้าเปียกมีแต่ขาเข้า",
+      "tc": "01:11+00–01:15+00",
+      "f0": 1704,
+      "f1": 1799,
+      "frames": 96,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เคลื่อนต่ำตามรอยเท้า",
+      "motion": null,
+      "acting": "จบที่เบาะเปียก",
+      "sfx": "เสียงหยดใกล้",
+      "direction": "เว้นให้เห็น",
+      "anchor": "F1704 เสียงหยดใกล้",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "รอยเท้าเปียก เบาะท้าย",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "รอยเท้าเปียก เบาะท้าย",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S32"
+      ],
+      "takeId": "ST10_02_V2_S32"
+    },
+    {
+      "id": "S34",
+      "scene": "6 • ที่นั่งเปียก",
+      "visual": "ลุงเก็บร่มเหลืองมือซ้าย มือขวายังกำกุญแจพู่แดง",
+      "tc": "01:15+00–01:18+00",
+      "f0": 1800,
+      "f1": 1871,
+      "frames": 72,
+      "sourceLine": "B　ลุงเก็บร่มที่ป้าลืมไว้",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตามมือซ้าย",
+      "motion": "pick",
+      "acting": "ถอนหายใจ",
+      "sfx": "ร่มขูดราว",
+      "direction": "กลับเสียงธรรมดา",
+      "anchor": "F1800 ร่มขูดราว",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ร่มเหลือง พู่แดง",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ร่มเหลือง พู่แดง",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงเก็บร่มที่ป้าลืมไว้",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1802,
+        1867
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ลุงเก็บร่มที่ป้าลืมไว้",
+          "firstFrame": 1802,
+          "lastFrame": 1867
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S34"
+      ],
+      "takeId": "ST10_02_V2_S34"
+    },
+    {
+      "id": "S35",
+      "scene": "6 • ที่นั่งเปียก",
+      "visual": "ก้าวลงประตูหน้า เห็นป้ากับสาวอยู่ไกลด้านหน้าในศาลาหลังราว รถยังนิ่ง",
+      "tc": "01:18+00–01:21+00",
+      "f0": 1872,
+      "f1": 1943,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กว้างข้างลาน รถหันขวา",
+      "motion": "exit",
+      "acting": "ก้าวลงถือร่มซ้าย",
+      "sfx": "ประตูหน้ายังเปิด กุญแจ",
+      "direction": "ยืนยันรถว่าง",
+      "anchor": "F1872 ประตูหน้ายังเปิด กุญแจ",
+      "environment": "T19",
+      "assetNeeds": "ร่ม พู่แดง ราว ศาลา",
+      "cast": {
+        "ลุงชาญ": "02/02B",
+        "ป้าร่มเหลือง": "27/27A",
+        "สาวกระเป๋าแดง": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_bus_bmta_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ร่ม พู่แดง ราว ศาลา",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S35"
+      ],
+      "takeId": "ST10_02_V2_S35"
+    },
+    {
+      "id": "S36",
+      "scene": "7 • เงาในกระจก",
+      "visual": "ลุงเดินตามแนวเส้นขาวในลานจากประตูไปศาลา เลยหน้ารถ ราวคั่นป้ากับสาวจากแนวรถ",
+      "tc": "01:21+00–01:23+12",
+      "f0": 1944,
+      "f1": 2003,
+      "frames": 60,
+      "sourceLine": "B　สองคนนั้นปลอดภัยแล้ว",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ด้านข้างตามไปขวา",
+      "motion": "walk",
+      "acting": "ลุงยกร่มทัก ป้าโบกตอบ",
+      "sfx": "พื้นเปียก แผ่วฝน",
+      "direction": "ผ่อนเหมือนรอด",
+      "anchor": "F1944 พื้นเปียก แผ่วฝน",
+      "environment": "T19",
+      "assetNeeds": "ร่มเหลือง ราวเหล็ก",
+      "cast": {
+        "ลุงชาญ": "02/02B",
+        "ป้าร่มเหลือง": "27/27A",
+        "สาวกระเป๋าแดง": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_bus_bmta_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ร่มเหลือง ราวเหล็ก",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "สองคนนั้นปลอดภัยแล้ว",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1946,
+        1999
+      ],
+      "voiceBudgetFrames": 54,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "สองคนนั้นปลอดภัยแล้ว",
+          "firstFrame": 1946,
+          "lastFrame": 1999
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S36"
+      ],
+      "takeId": "ST10_02_V2_S36"
+    },
+    {
+      "id": "S37",
+      "scene": "7 • เงาในกระจก",
+      "visual": "เหนือทางข้ามในลานมีกระจกโค้ง แสงไฟจากรถด้านหลังติดขึ้นเอง เขาหยุดหน้าทางเปิดของราว",
+      "tc": "01:23+12–01:26+12",
+      "f0": 2004,
+      "f1": 2075,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามแสงขึ้นกระจก",
+      "motion": "stop",
+      "acting": "หยุดเกือบถึงราว",
+      "sfx": "รีเลย์ไฟหน้า",
+      "direction": "ยังไม่เห็นคำ",
+      "anchor": "F2004 รีเลย์ไฟหน้า",
+      "environment": "T19",
+      "assetNeeds": "กระจกโค้ง ร่ม พู่แดง",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png"
+      ],
+      "requestedAssets": [
+        "กระจกโค้ง ร่ม พู่แดง",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S37"
+      ],
+      "takeId": "ST10_02_V2_S37"
+    },
+    {
+      "id": "S38",
+      "scene": "7 • เงาในกระจก",
+      "visual": "มุมลุงในกระจกโค้ง เห็นหน้าตัวเองกับร่ม เปรียบตำแหน่งศีรษะกับ S10 ขอบป้ายเริ่มก่อตัว",
+      "tc": "01:26+12–01:30+00",
+      "f0": 2076,
+      "f1": 2159,
+      "frames": 84,
+      "sourceLine": "C　จนลุงมองกระจกตรงทางออก",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ดันช้าเข้าขอบกระจก",
+      "motion": "glance",
+      "acting": "ลุงเงยคาง",
+      "sfx": "เสียงติ๊กกลับด้าน",
+      "direction": "พูดช้า",
+      "anchor": "F2076 เสียงติ๊กกลับด้าน",
+      "environment": "T19",
+      "assetNeeds": "กระจกโค้ง เงารถ",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png"
+      ],
+      "requestedAssets": [
+        "กระจกโค้ง เงารถ",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "จนลุงมองกระจกตรงทางออก",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2078,
+        2155
+      ],
+      "voiceBudgetFrames": 78,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "จนลุงมองกระจกตรงทางออก",
+          "firstFrame": 2078,
+          "lastFrame": 2155
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S38"
+      ],
+      "takeId": "ST10_02_V2_S38"
+    },
+    {
+      "id": "S39",
+      "scene": "7 • เงาในกระจก",
+      "visual": "ลุงขยับซ้าย กรอบขยับติดเหนือหัว ในกระจกยังเห็นหน้ารถอยู่ไกล",
+      "tc": "01:30+00–01:34+00",
+      "f0": 2160,
+      "f1": 2255,
+      "frames": 96,
+      "sourceLine": "C　ลุงเพิ่งเห็นป้ายตัวเอง",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ตรึงกรอบกระจก",
+      "motion": "freeze",
+      "acting": "ตาไล่ตามกรอบ",
+      "sfx": "ฝนเงียบ",
+      "direction": "ลดเสียงท้าย",
+      "anchor": "F2160 ฝนเงียบ",
+      "environment": "T19",
+      "assetNeeds": "กรอบป้าย ร่ม",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png"
+      ],
+      "requestedAssets": [
+        "กรอบป้าย ร่ม",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงเพิ่งเห็นป้ายตัวเอง",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2162,
+        2251
+      ],
+      "voiceBudgetFrames": 90,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ลุงเพิ่งเห็นป้ายตัวเอง",
+          "firstFrame": 2162,
+          "lastFrame": 2251
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S39"
+      ],
+      "takeId": "ST10_02_V2_S39"
+    },
+    {
+      "id": "S40",
+      "scene": "7 • เงาในกระจก",
+      "visual": "ป้ายสะพานข้างหน้าเกาะเหนือลุงในกระจก อ่านตรงแม้ลุงขยับ มีพู่แดงในมือขวา",
+      "tc": "01:34+00–01:36+00",
+      "f0": 2256,
+      "f1": 2303,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างไม่ตัด ตำแหน่งเดิม",
+      "motion": "freeze",
+      "acting": "พู่แดงในมือสั่น",
+      "sfx": "หยดน้ำจากปลายร่ม",
+      "direction": "ค้างชื่อสองวินาทีเต็มแล้วต่อกริ่ง",
+      "anchor": "F2256 หยดน้ำจากปลายร่ม",
+      "environment": "T19",
+      "assetNeeds": "ข้อความเดียวกับ S20",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png"
+      ],
+      "requestedAssets": [
+        "ข้อความเดียวกับ S20",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          2256,
+          "mirrorLabel"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S40"
+      ],
+      "takeId": "ST10_02_V2_S40"
+    },
+    {
+      "id": "S41",
+      "scene": "8 • กริ่งดังอีกครั้ง",
+      "visual": "กริ่งยุบเหมือนช็อตแรก เผยส่วนหน้ารถเป็นครั้งแรกในเหตุการณ์นี้ พวงมาลัยหมุนเอง เบาะว่าง",
+      "tc": "01:36+00–01:39+00",
+      "f0": 2304,
+      "f1": 2375,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กริ่งมุมเปิดเรื่องแล้วตัดกลับแกนสู่หน้ารถ",
+      "motion": null,
+      "acting": "ปุ่มยุบเฟรมย่อย 8",
+      "sfx": "กริ่งเดิม หางก้อง ล้อเปียก",
+      "direction": "ซ้ำเหตุการณ์เดียวกับช็อตเปิด",
+      "anchor": "F2304 กริ่งเดิม หางก้อง ล้อเปียก",
+      "environment": "BUS_INTERIOR",
+      "assetNeeds": "ปุ่มแดง ไฟขอลง เบาะ",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ปุ่มแดง ไฟขอลง เบาะ",
+        "สร้างภายในรถครีมแดงและกระจกยาว"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          2312,
+          "emptyBusBell"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S41"
+      ],
+      "takeId": "ST10_02_V2_S41"
+    },
+    {
+      "id": "S42",
+      "scene": "8 • กริ่งดังอีกครั้ง",
+      "visual": "กลับกระจกโค้ง ชื่อเดิมยังอยู่ รถเริ่มใหญ่ขึ้นในเงาสะท้อน ลุงกำกุญแจ",
+      "tc": "01:39+00–01:42+00",
+      "f0": 2376,
+      "f1": 2447,
+      "frames": 72,
+      "sourceLine": "C　ลุงครับ… ถึงแล้วครับลุง",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 2,
+      "tail": 4,
+      "camera": "ดึงชัดผ่านไหล่ไปกระจกหน้า",
+      "motion": "freeze",
+      "acting": "นิ้วบีบพู่แดง",
+      "sfx": "ยางบดน้ำใกล้เข้า",
+      "direction": "เรียกคำแรกสั้น เว้นก่อนถึงแล้ว แล้วลดเสียงจนเกือบกระซิบ",
+      "anchor": "F2376 ยางบดน้ำใกล้เข้า",
+      "environment": "T19",
+      "assetNeeds": "กระจก กุญแจ ไฟหน้า",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_bus_bmta_cream_red.png"
+      ],
+      "requestedAssets": [
+        "กระจก กุญแจ ไฟหน้า",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ลุงครับ… ถึงแล้วครับลุง",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • รอภาพและเสียง",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2378,
+        2443
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "นำ 2f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ลุงครับ… ถึงแล้วครับลุง",
+          "firstFrame": 2378,
+          "lastFrame": 2443
+        }
+      ],
+      "takeIds": [
+        "ST10_02_V2_S42"
+      ],
+      "takeId": "ST10_02_V2_S42"
+    },
+    {
+      "id": "S43",
+      "scene": "8 • กริ่งดังอีกครั้ง",
+      "visual": "ผ่านกระจกหน้ารถ เบาะคนขับว่าง แสงป้ายขอลงสะท้อน รถไหลลงตามทางลาด",
+      "tc": "01:42+00–01:44+12",
+      "f0": 2448,
+      "f1": 2507,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตรงหน้า ถอยตามรถ",
+      "motion": null,
+      "acting": "ล้อหมุนเร็วขึ้น",
+      "sfx": "ไม่มีเสียงเครื่อง มีแต่ล้อ",
+      "direction": "งดพูดจนจบ",
+      "anchor": "F2448 ไม่มีเสียงเครื่อง มีแต่ล้อ",
+      "environment": "T19",
+      "assetNeeds": "รถครีมแดง เบาะว่าง",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Front/t19_front_bus_bmta_cream_red.png"
+      ],
+      "requestedAssets": [
+        "รถครีมแดง เบาะว่าง",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S43"
+      ],
+      "takeId": "ST10_02_V2_S43"
+    },
+    {
+      "id": "S44",
+      "scene": "8 • กริ่งดังอีกครั้ง",
+      "visual": "ลุงหันตามเสียง เห็นไฟหน้าคู่พุ่งมาจากซ้าย เขายังอยู่ฝั่งลานก่อนถึงราว ร่มหลุดมือ",
+      "tc": "01:44+12–01:47+00",
+      "f0": 2508,
+      "f1": 2567,
+      "frames": 60,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ข้างลานกลับแกนเดิม ซ้ายไปขวา",
+      "motion": "whip",
+      "acting": "ตกใจ หันมองไฟ",
+      "sfx": "แตรยาว",
+      "direction": "ตัดก่อนปะทะ",
+      "anchor": "F2508 แตรยาว",
+      "environment": "T19",
+      "assetNeeds": "ไฟหน้าคู่ ร่มเหลือง",
+      "cast": {
+        "ลุงชาญ": "02/02B"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/b01/vehicles_v02/B06_public_transport/props/bus_cream_red.png",
+        "creative/environments/handoff/T19/far.png",
+        "creative/environments/handoff/b01/revision3/r2/T12/props/bridge_rail.png",
+        "creative/environments/handoff/props_library/T19_HighAngle_Side/t19_side_bus_bmta_cream_red.png"
+      ],
+      "requestedAssets": [
+        "ไฟหน้าคู่ ร่มเหลือง",
+        "วาดลานลาด เชิงสะพาน กระจกโค้ง ศาลาและราวกลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S44"
+      ],
+      "takeId": "ST10_02_V2_S44"
+    },
+    {
+      "id": "S45",
+      "scene": "8 • กริ่งดังอีกครั้ง",
+      "visual": "ดำสนิทตั้งแต่เฟรมแรกของช็อต แตรขาดกลางเสียง",
+      "tc": "01:47+00–01:49+00",
+      "f0": 2568,
+      "f1": 2615,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตัดดำค้าง",
+      "motion": null,
+      "acting": "ไม่มีภาพต่อท้าย",
+      "sfx": "แตรค้าง 12 เฟรม แล้วเงียบ",
+      "direction": "แตร 12 เฟรม เงียบ 36 เฟรม",
+      "anchor": "F2568 แตรค้าง 12 เฟรม แล้วเงียบ",
+      "environment": "BLACK",
+      "assetNeeds": "จอดำ",
+      "cast": {},
+      "candidateFiles": [],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • รอภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_02_V2_S45"
+      ],
+      "takeId": "ST10_02_V2_S45"
+    }
+  ],
+  "takes": [
+    {
+      "id": "ST10_02_V2_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยเสียงขึ้นก่อน",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดก่อนเห็นถนน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… คนขับรถเมล์",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 70,
+      "direction": "พักหลัง ว่า",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… คนขับรถเมล์",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด พักหลัง ว่า",
+      "cacheKey": "98bc3d321a1f957c68cdd343b83d148b6339921c40f94941244f43ceda183967",
+      "normalizedPreview": "ถ้าเกิดว่า… คนขับรถเมล์"
+    },
+    {
+      "id": "ST10_02_V2_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "มองเห็นป้ายที่เราจะลง ลอยอยู่เหนือหัวเราล่ะครับ?",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 94,
+      "direction": "ชวนสงสัย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "มองเห็นป้ายที่เราจะลง ลอยอยู่เหนือหัวเราล่ะครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ชวนสงสัย",
+      "cacheKey": "2fc39b8213d62b2ac32fae7e7b2f1df33e1f33643eccc627ca3e9d6ee6cf9338",
+      "normalizedPreview": "มองเห็นป้ายที่เราจะลง ลอยอยู่เหนือหัวเราล่ะครับ?"
+    },
+    {
+      "id": "ST10_02_V2_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ลุงชาญชอบขับเที่ยวดึก",
+      "f0": 240,
+      "f1": 299,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 58,
+      "direction": "เบาสบาย",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ลุงชาญชอบขับเที่ยวดึก",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เบาสบาย",
+      "cacheKey": "7c296b154e1ac9776994ea9ca474202c11d36d76574891317c1034a537594d01",
+      "normalizedPreview": "ลุงชาญชอบขับเที่ยวดึก"
+    },
+    {
+      "id": "ST10_02_V2_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "ใครเผลอหลับ…",
+      "f0": 300,
+      "f1": 347,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ติดขำ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "ใครเผลอหลับ…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ติดขำ",
+      "cacheKey": "a50f994b5a7fe2a183d00eab077a0537bc21462b1248e99c048e7b6454a62968",
+      "normalizedPreview": "ใครเผลอหลับ…"
+    },
+    {
+      "id": "ST10_02_V2_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "พี่ครับ… ถึงแล้วครับพี่",
+      "f0": 348,
+      "f1": 407,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เรียกกันเอง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "พี่ครับ… ถึงแล้วครับพี่",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เรียกกันเอง",
+      "cacheKey": "ef2be034abdf6e06e9b40a00cd50fc44c470590272906241fcd910cfa6c93ffa",
+      "normalizedPreview": "พี่ครับ… ถึงแล้วครับพี่"
+    },
+    {
+      "id": "ST10_02_V2_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "น่าเก็บค่าปลุกเพิ่มนะ",
+      "f0": 408,
+      "f1": 467,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "มุกหน้าตาย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "น่าเก็บค่าปลุกเพิ่มนะ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด มุกหน้าตาย",
+      "cacheKey": "40bba45f1552c10b8e99d9c44c2e114334ad6a6ee2612700a29498f71861cf87",
+      "normalizedPreview": "น่าเก็บค่าปลุกเพิ่มนะ"
+    },
+    {
+      "id": "ST10_02_V2_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 468,
+      "f1": 503,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "จำจังหวะดับ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้าลงวัดเหนือ น้องลงอู่เก่า",
+      "f0": 504,
+      "f1": 575,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ออกชื่อชัด",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้าลงวัดเหนือ น้องลงอู่เก่า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ออกชื่อชัด",
+      "cacheKey": "99cd8a1b888897e2093bc416b5e2f03c153601fd3bbda28fe7f6c2b0b189d2bb",
+      "normalizedPreview": "ป้าลงวัดเหนือ น้องลงอู่เก่า"
+    },
+    {
+      "id": "ST10_02_V2_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ป้ายต่อมา…",
+      "f0": 576,
+      "f1": 623,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ลดระดับ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ป้ายต่อมา…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ลดระดับ",
+      "cacheKey": "95cbea1eae3b0ee025740b291ea5904d7a084e56e0bfc41da3102addf5d8300b",
+      "normalizedPreview": "ป้ายต่อมา…"
+    },
+    {
+      "id": "ST10_02_V2_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 624,
+      "f1": 671,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ได้ยินเท้าชัด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แต่เหนือหัวผู้ชายคนนี้… ว่างเปล่า",
+      "f0": 672,
+      "f1": 743,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หยุดก่อนคำสุดท้าย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แต่เหนือหัวผู้ชายคนนี้… ว่างเปล่า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด หยุดก่อนคำสุดท้าย",
+      "cacheKey": "2512d7290349f4900c2531ba45ff39eafd0c212add43f8d61eee806f8d5eeb80",
+      "normalizedPreview": "แต่เหนือหัวผู้ชายคนนี้… ว่างเปล่า"
+    },
+    {
+      "id": "ST10_02_V2_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 744,
+      "f1": 779,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 780,
+      "f1": 839,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างหัวว่าง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "พี่เสื้อฝน ลงไหนครับ?",
+      "f0": 840,
+      "f1": 911,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามตามหน้าที่",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "พี่เสื้อฝน ลงไหนครับ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถามตามหน้าที่",
+      "cacheKey": "c8d75d834752bdfb40615399588cf1232af4dcdea42cd43d492d6a4ae690870e",
+      "normalizedPreview": "พี่เสื้อฝน ลงไหนครับ?"
+    },
+    {
+      "id": "ST10_02_V2_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "สะพานข้างหน้าครับ",
+      "f0": 912,
+      "f1": 983,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงเรียบห่างเหิน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "สะพานข้างหน้าครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เสียงเรียบห่างเหิน",
+      "cacheKey": "996c42b980aac4377f94ac259f7675325f18b4bf7ccc4d1a4fe13150dc0ad08a",
+      "normalizedPreview": "สะพานข้างหน้าครับ"
+    },
+    {
+      "id": "ST10_02_V2_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "แต่สายนี้ไม่มีป้ายสะพาน",
+      "f0": 984,
+      "f1": 1055,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เน้น ไม่มี",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "แต่สายนี้ไม่มีป้ายสะพาน",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เน้น ไม่มี",
+      "cacheKey": "740b3e7210e2fc9edd8b32f5e561c2e24a778d68858c28e3e22d5473f1c83425",
+      "normalizedPreview": "แต่สายนี้ไม่มีป้ายสะพาน"
+    },
+    {
+      "id": "ST10_02_V2_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ป้ายของป้าหายไป",
+      "f0": 1056,
+      "f1": 1115,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เว้นท้าย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ป้ายของป้าหายไป",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เว้นท้าย",
+      "cacheKey": "89a1548ad93f7cf00e7a5411ea755b34a7a52687a40e4830cc933065316d41ad",
+      "normalizedPreview": "ป้ายของป้าหายไป"
+    },
+    {
+      "id": "ST10_02_V2_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1116,
+      "f1": 1163,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "อ่านเต็มคำสองวิ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1164,
+      "f1": 1211,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1212,
+      "f1": 1235,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ป้า ไม่ลงวัดแล้วเหรอ?",
+      "f0": 1236,
+      "f1": 1295,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ถามย้ำ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ป้า ไม่ลงวัดแล้วเหรอ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ถามย้ำ",
+      "cacheKey": "fcda1546588dde06cc253a6420f5f1721abb8955837e6fb372fc52338b76255c",
+      "normalizedPreview": "ป้า ไม่ลงวัดแล้วเหรอ?"
+    },
+    {
+      "id": "ST10_02_V2_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ลงสิลุง ยังไม่ถึงเลย",
+      "f0": 1296,
+      "f1": 1367,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "น้ำเสียงคนงง",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ลงสิลุง ยังไม่ถึงเลย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด น้ำเสียงคนงง",
+      "cacheKey": "047eecb2a4407e763d00aa6a4db86b9d7da8d108f7ca3769d31293be82402974",
+      "normalizedPreview": "ลงสิลุง ยังไม่ถึงเลย"
+    },
+    {
+      "id": "ST10_02_V2_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "อีกไม่ถึงร้อยเมตร",
+      "f0": 1368,
+      "f1": 1427,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "กดเสียงต่ำ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "อีกไม่ถึงร้อยเมตร",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด กดเสียงต่ำ",
+      "cacheKey": "f62b8a585a507d4cb553bae5be1e41f31154e2ad0040eb3948d2750876e76951",
+      "normalizedPreview": "อีกไม่ถึงร้อยเมตร"
+    },
+    {
+      "id": "ST10_02_V2_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ลุงรีบจอด",
+      "f0": 1428,
+      "f1": 1475,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "กระชับ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ลุงรีบจอด",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด กระชับ",
+      "cacheKey": "7de73bc00cf2eb6bb6accd7fc59fe8474f2f0bfb6f3a58eea4bcf5da820bc7b2",
+      "normalizedPreview": "ลุงรีบจอด"
+    },
+    {
+      "id": "ST10_02_V2_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1476,
+      "f1": 1523,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ยืนยันกุญแจ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ลงก่อนครับทุกคน เดี๋ยวผมเรียกรถให้",
+      "f0": 1524,
+      "f1": 1595,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เร่งแต่ไม่ตะโกน",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ลงก่อนครับทุกคน เดี๋ยวผมเรียกรถให้",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เร่งแต่ไม่ตะโกน",
+      "cacheKey": "8e3aa425018a3736411181558569601898e43dec3948bdc4becb628dbeefc251",
+      "normalizedPreview": "ลงก่อนครับทุกคน เดี๋ยวผมเรียกรถให้"
+    },
+    {
+      "id": "ST10_02_V2_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1596,
+      "f1": 1631,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "นับหนึ่ง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1632,
+      "f1": 1655,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงพูด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แล้วอีกคนล่ะ?",
+      "f0": 1656,
+      "f1": 1703,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เว้นคำ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แล้วอีกคนล่ะ?",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เว้นคำ",
+      "cacheKey": "c37202aef7f9b2799fccbefe6bbec8726ecfb1200aeb6c915ab5b80b1549ca53",
+      "normalizedPreview": "แล้วอีกคนล่ะ?"
+    },
+    {
+      "id": "ST10_02_V2_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1704,
+      "f1": 1799,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นให้เห็น",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ลุงเก็บร่มที่ป้าลืมไว้",
+      "f0": 1800,
+      "f1": 1871,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลับเสียงธรรมดา",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ลุงเก็บร่มที่ป้าลืมไว้",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด กลับเสียงธรรมดา",
+      "cacheKey": "763a6aeac4eb64defa387de6c77c0f865b4adec068f84b38a787144bc1b1d69f",
+      "normalizedPreview": "ลุงเก็บร่มที่ป้าลืมไว้"
+    },
+    {
+      "id": "ST10_02_V2_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1872,
+      "f1": 1943,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ยืนยันรถว่าง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "สองคนนั้นปลอดภัยแล้ว",
+      "f0": 1944,
+      "f1": 2003,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ผ่อนเหมือนรอด",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "สองคนนั้นปลอดภัยแล้ว",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ผ่อนเหมือนรอด",
+      "cacheKey": "539eec5282d4b0e8519ec16415dede5938f8a1b6e571e2a59c5eee60c9ef127f",
+      "normalizedPreview": "สองคนนั้นปลอดภัยแล้ว"
+    },
+    {
+      "id": "ST10_02_V2_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2004,
+      "f1": 2075,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ยังไม่เห็นคำ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "จนลุงมองกระจกตรงทางออก",
+      "f0": 2076,
+      "f1": 2159,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "พูดช้า",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "จนลุงมองกระจกตรงทางออก",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด พูดช้า",
+      "cacheKey": "975b5f5e20b486c1d2bfdbbb20b112d5e5799af6a7cebe45a3cd8e401b816625",
+      "normalizedPreview": "จนลุงมองกระจกตรงทางออก"
+    },
+    {
+      "id": "ST10_02_V2_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ลุงเพิ่งเห็นป้ายตัวเอง",
+      "f0": 2160,
+      "f1": 2255,
+      "frames": 96,
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ลดเสียงท้าย",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ลุงเพิ่งเห็นป้ายตัวเอง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด ลดเสียงท้าย",
+      "cacheKey": "e9745a71209f9b1181212dbb21f4dabb953c01f71b92eac908ceaf8f2bf52a72",
+      "normalizedPreview": "ลุงเพิ่งเห็นป้ายตัวเอง"
+    },
+    {
+      "id": "ST10_02_V2_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2256,
+      "f1": 2303,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างชื่อสองวินาทีเต็มแล้วต่อกริ่ง",
+      "syncEvents": [
+        [
+          2256,
+          "mirrorLabel"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2304,
+      "f1": 2375,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ซ้ำเหตุการณ์เดียวกับช็อตเปิด",
+      "syncEvents": [
+        [
+          2312,
+          "emptyBusBell"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ลุงครับ… ถึงแล้วครับลุง",
+      "f0": 2376,
+      "f1": 2447,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เรียกคำแรกสั้น เว้นก่อนถึงแล้ว แล้วลดเสียงจนเกือบกระซิบ",
+      "syncEvents": [],
+      "cache": "ตรวจ VM ก่อนเจน",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ลุงครับ… ถึงแล้วครับลุง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nพูดภาษาไทยอย่างเป็นธรรมชาติ ออกเสียงเฉพาะบทพูด เรียกคำแรกสั้น เว้นก่อนถึงแล้ว แล้วลดเสียงจนเกือบกระซิบ",
+      "cacheKey": "1384d963459db49534f9f16fdd422a5e03f73c6af10c33b0795565f1e32bcfdd",
+      "normalizedPreview": "ลุงครับ… ถึงแล้วครับลุง"
+    },
+    {
+      "id": "ST10_02_V2_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2448,
+      "f1": 2507,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "งดพูดจนจบ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2508,
+      "f1": 2567,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดก่อนปะทะ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_02_V2_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2568,
+      "f1": 2615,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "แตร 12 เฟรม เงียบ 36 เฟรม",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 35
+    },
+    {
+      "id": "S02",
+      "f0": 36,
+      "f1": 71
+    },
+    {
+      "id": "S03",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S04",
+      "f0": 144,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 299
+    },
+    {
+      "id": "S06",
+      "f0": 300,
+      "f1": 347
+    },
+    {
+      "id": "S07",
+      "f0": 348,
+      "f1": 407
+    },
+    {
+      "id": "S08",
+      "f0": 408,
+      "f1": 467
+    },
+    {
+      "id": "S09",
+      "f0": 468,
+      "f1": 503
+    },
+    {
+      "id": "S10",
+      "f0": 504,
+      "f1": 575
+    },
+    {
+      "id": "S11",
+      "f0": 576,
+      "f1": 623
+    },
+    {
+      "id": "S12",
+      "f0": 624,
+      "f1": 671
+    },
+    {
+      "id": "S13",
+      "f0": 672,
+      "f1": 743
+    },
+    {
+      "id": "S14",
+      "f0": 744,
+      "f1": 779
+    },
+    {
+      "id": "S15",
+      "f0": 780,
+      "f1": 839
+    },
+    {
+      "id": "S16",
+      "f0": 840,
+      "f1": 911
+    },
+    {
+      "id": "S17",
+      "f0": 912,
+      "f1": 983
+    },
+    {
+      "id": "S18",
+      "f0": 984,
+      "f1": 1055
+    },
+    {
+      "id": "S19",
+      "f0": 1056,
+      "f1": 1115
+    },
+    {
+      "id": "S20",
+      "f0": 1116,
+      "f1": 1163
+    },
+    {
+      "id": "S21",
+      "f0": 1164,
+      "f1": 1211
+    },
+    {
+      "id": "S22",
+      "f0": 1212,
+      "f1": 1235
+    },
+    {
+      "id": "S23",
+      "f0": 1236,
+      "f1": 1295
+    },
+    {
+      "id": "S24",
+      "f0": 1296,
+      "f1": 1367
+    },
+    {
+      "id": "S25",
+      "f0": 1368,
+      "f1": 1427
+    },
+    {
+      "id": "S26",
+      "f0": 1428,
+      "f1": 1475
+    },
+    {
+      "id": "S27",
+      "f0": 1476,
+      "f1": 1523
+    },
+    {
+      "id": "S28",
+      "f0": 1524,
+      "f1": 1595
+    },
+    {
+      "id": "S29",
+      "f0": 1596,
+      "f1": 1631
+    },
+    {
+      "id": "S30",
+      "f0": 1632,
+      "f1": 1655
+    },
+    {
+      "id": "S31",
+      "f0": 1656,
+      "f1": 1703
+    },
+    {
+      "id": "S32",
+      "f0": 1704,
+      "f1": 1799
+    },
+    {
+      "id": "S34",
+      "f0": 1800,
+      "f1": 1871
+    },
+    {
+      "id": "S35",
+      "f0": 1872,
+      "f1": 1943
+    },
+    {
+      "id": "S36",
+      "f0": 1944,
+      "f1": 2003
+    },
+    {
+      "id": "S37",
+      "f0": 2004,
+      "f1": 2075
+    },
+    {
+      "id": "S38",
+      "f0": 2076,
+      "f1": 2159
+    },
+    {
+      "id": "S39",
+      "f0": 2160,
+      "f1": 2255
+    },
+    {
+      "id": "S40",
+      "f0": 2256,
+      "f1": 2303
+    },
+    {
+      "id": "S41",
+      "f0": 2304,
+      "f1": 2375
+    },
+    {
+      "id": "S42",
+      "f0": 2376,
+      "f1": 2447
+    },
+    {
+      "id": "S43",
+      "f0": 2448,
+      "f1": 2507
+    },
+    {
+      "id": "S44",
+      "f0": 2508,
+      "f1": 2567
+    },
+    {
+      "id": "S45",
+      "f0": 2568,
+      "f1": 2615
+    }
+  ],
+  "removedShots": [
+    "S33"
+  ],
+  "artDirection": "รถครีมแดงกลางฝน แยกเสาราวและเบาะจากกระจก กลับเฉพาะเงาคน ป้ายไทยอ่านตรงเสมอ",
+  "inputs": {
+    "episodes/standalone/ten/02-last-bus/ST10_02_V1.json": "7e9d5253749963146dfb154f3245de4dab1ebebc7617f657dbd99426c7b3f490",
+    "episodes/standalone/ten/v2/durations.txt": "263b875e99bc1942d2039752ce64e837b210c35be1b0b9b33f8e2b522b39fade",
+    "episodes/standalone/ten/v2/cuts.py": "d06387ef57cb0eefee464ee5dd1af5c0470583ab9aa426b888f3d16c6ff9e51f",
+    "episodes/standalone/ten/v2/build.py": "c95984fc81110a603b9e749915ad3a58787ec272213f3851b2d963534e6fa3d1"
+  }
+}
