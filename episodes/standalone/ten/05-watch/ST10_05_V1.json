@@ -1,0 +1,4303 @@
+{
+  "id": "ST10_05",
+  "title": "อย่าหันไปมอง",
+  "version": "V1",
+  "gate": "HOLD",
+  "scriptStatus": "IDEA_APPROVED_SCRIPT_REVIEW",
+  "source": "episodes/standalone/ten/05-watch/shots.psv",
+  "sourceSHA256": "4d9dcf4a608b7beecc9e5fce57244ea654456946c879872e1d44a65d1f453325",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 3240,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": [],
+    "note": "Offline review only. Keep silent takes. Do not prepend another signature."
+  },
+  "mixWindows": [
+    [
+      72,
+      139
+    ],
+    [
+      144,
+      235
+    ],
+    [
+      243,
+      307
+    ],
+    [
+      387,
+      451
+    ],
+    [
+      459,
+      523
+    ],
+    [
+      531,
+      590
+    ],
+    [
+      675,
+      734
+    ],
+    [
+      747,
+      811
+    ],
+    [
+      891,
+      955
+    ],
+    [
+      1032,
+      1123
+    ],
+    [
+      1131,
+      1195
+    ],
+    [
+      1275,
+      1334
+    ],
+    [
+      1347,
+      1411
+    ],
+    [
+      1491,
+      1550
+    ],
+    [
+      1563,
+      1627
+    ],
+    [
+      1683,
+      1742
+    ],
+    [
+      1899,
+      1958
+    ],
+    [
+      1971,
+      2035
+    ],
+    [
+      2091,
+      2150
+    ],
+    [
+      2160,
+      2251
+    ],
+    [
+      2259,
+      2323
+    ],
+    [
+      2403,
+      2462
+    ],
+    [
+      2472,
+      2563
+    ],
+    [
+      2640,
+      2707
+    ],
+    [
+      2715,
+      2779
+    ],
+    [
+      2787,
+      2846
+    ]
+  ],
+  "proposedEventNames": [
+    "disclaimer",
+    "titleIn",
+    "titleOut",
+    "lensReveal",
+    "liveReveal"
+  ],
+  "syncNote": "คิวเสียงใช้เฟรมรวมทั้งเรื่อง ลดบรรยากาศใต้คำพากย์ ติ๊กเมื่อยอดเปลี่ยนตามคิว ปล่อยภาพเล่าหลัง S40",
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "1 • หลังบานตู้",
+      "visual": "เมย์ยืนตัวแข็งกลางห้อง ในสายตาเธอขึ้นรูปตากับเลข 37 ทั้งที่ไม่เห็นใคร",
+      "tc": "00:00+00–00:01+12",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ใกล้หน้า ดึงกว้างเห็นห้อง",
+      "motion": "freeze",
+      "acting": "กำขอบบานตู้แน่น",
+      "sfx": "ลมหายใจสั้น",
+      "direction": "ตัดตรงเสียงบานพับ",
+      "anchor": "F0 เห็น 37",
+      "environment": "T27",
+      "assetNeeds": "ตู้บานทึบ มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ตู้บานทึบ มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S01"
+      ],
+      "takeId": "ST10_05_V1_S01",
+      "gaze": {
+        "layer": "perception",
+        "first": 37,
+        "last": 37,
+        "changes": [
+          {
+            "frame": 0,
+            "value": 37
+          }
+        ],
+        "displayUntil": 35
+      }
+    },
+    {
+      "id": "S02",
+      "scene": "1 • หลังบานตู้",
+      "visual": "เธอดึงบานตู้บังตัวจนมิด เลขกลายเป็น 0",
+      "tc": "00:01+12–00:03+00",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตัดไปหลังบานอยู่กับเมย์",
+      "motion": "pull",
+      "acting": "กลั้นหายใจ",
+      "sfx": "เอี๊ยดแล้วเงียบ",
+      "direction": "ให้เห็นศูนย์",
+      "anchor": "F36 หลบมิด",
+      "environment": "T27",
+      "assetNeeds": "บานตู้",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "บานตู้",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S02"
+      ],
+      "takeId": "ST10_05_V1_S02",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [
+          {
+            "frame": 36,
+            "value": 0
+          }
+        ],
+        "displayUntil": 71
+      }
+    },
+    {
+      "id": "S03",
+      "scene": "1 • หลังบานตู้",
+      "visual": "ย้อนเวลาก่อนกลับถึงห้อง รถไฟฟ้า เมย์ในชุดทำงานถือโทรศัพท์ ทุกคนก้มหน้า",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B　ถ้าเกิดว่า… ทุกครั้งที่มีคนมองคุณ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "เลื่อนผ่านราวเข้าหาเมย์",
+      "motion": "scroll",
+      "acting": "ผ่อนคลาย",
+      "sfx": "เสียงรถวิ่งบนราง",
+      "direction": "พักหลัง ว่า",
+      "anchor": "F72 เสียงรถวิ่งบนราง",
+      "environment": "T17",
+      "assetNeeds": "มือถือ กระเป๋าส้ม",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ กระเป๋าส้ม",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… ทุกครั้งที่มีคนมองคุณ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        72,
+        139
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… ทุกครั้งที่มีคนมองคุณ",
+          "firstFrame": 72,
+          "lastFrame": 139
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S03"
+      ],
+      "takeId": "ST10_05_V1_S03",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [
+          {
+            "frame": 72,
+            "value": 0
+          }
+        ],
+        "displayUntil": 143
+      }
+    },
+    {
+      "id": "S04",
+      "scene": "1 • หลังบานตู้",
+      "visual": "ดวงตาเล็กกับเลขศูนย์ปรากฏในมุมรับรู้ของเมย์ ลอยคงที่แม้เธอเก็บมือถือ",
+      "tc": "00:06+00–00:10+00",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "sourceLine": "B　คุณรู้ได้ทันทีว่า มีคนมองอยู่กี่คนล่ะครับ?",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ผ่านไหล่ไปที่เบาะฝั่งตรงข้าม",
+      "motion": "glance",
+      "acting": "เหลือบมองเลข",
+      "sfx": "เสียงรางลดลง",
+      "direction": "ถามตรง ๆ",
+      "anchor": "F144 เสียงรางลดลง",
+      "environment": "T17",
+      "assetNeeds": "กราฟิกตา",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "กราฟิกตา",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "คุณรู้ได้ทันทีว่า มีคนมองอยู่กี่คนล่ะครับ?",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        144,
+        235
+      ],
+      "voiceBudgetFrames": 92,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "คุณรู้ได้ทันทีว่า มีคนมองอยู่กี่คนล่ะครับ?",
+          "firstFrame": 144,
+          "lastFrame": 235
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S04"
+      ],
+      "takeId": "ST10_05_V1_S04",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 239
+      }
+    },
+    {
+      "id": "S05",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "กระเป๋าส้มหล่นจากตัก กระป๋องขนมกลิ้งออกมา คนตรงข้ามเริ่มเงยหน้า",
+      "tc": "00:10+00–00:13+00",
+      "f0": 240,
+      "f1": 311,
+      "frames": 72,
+      "sourceLine": "B　ขากลับจากทำงาน เมย์ทำกระเป๋าหล่น",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ตามกระป๋องไปหารองเท้า",
+      "motion": "flinch",
+      "acting": "ก้มคว้าไม่ทัน",
+      "sfx": "กระป๋องกระทบพื้น",
+      "direction": "เหมือนเล่าเรื่องเพื่อน",
+      "anchor": "F240 กระป๋องกระทบพื้น",
+      "environment": "T17",
+      "assetNeeds": "กระเป๋า กระป๋อง",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "กระเป๋า กระป๋อง",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "ขากลับจากทำงาน เมย์ทำกระเป๋าหล่น",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        243,
+        307
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ขากลับจากทำงาน เมย์ทำกระเป๋าหล่น",
+          "firstFrame": 243,
+          "lastFrame": 307
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S05"
+      ],
+      "takeId": "ST10_05_V1_S05",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 311
+      }
+    },
+    {
+      "id": "S06",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "ผู้โดยสารผู้ใหญ่สามคนมองไปทางเมย์พร้อมกัน เลขขึ้น 3",
+      "tc": "00:13+00–00:16+00",
+      "f0": 312,
+      "f1": 383,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมเมย์กวาดสามหน้า",
+      "motion": "glance",
+      "acting": "ทั้งสามหันตามเสียง",
+      "sfx": "ติ๊กเบา",
+      "direction": "ค้างเห็นสามหน้า",
+      "anchor": "F312 ติ๊กเบา",
+      "environment": "T17",
+      "assetNeeds": "เบาะรถไฟ กราฟิก",
+      "cast": {
+        "ชายเสื้อเทา": "01/01A",
+        "ผู้โดยสารเสื้อฟ้า": "W16/T16",
+        "ผู้โดยสารเสื้อครีม": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "เบาะรถไฟ กราฟิก",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S06"
+      ],
+      "takeId": "ST10_05_V1_S06",
+      "gaze": {
+        "layer": "perception",
+        "first": 3,
+        "last": 3,
+        "changes": [
+          {
+            "frame": 312,
+            "value": 3
+          }
+        ],
+        "displayUntil": 383
+      }
+    },
+    {
+      "id": "S07",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "เมย์เก็บของ ยกมือขอโทษทั้งสามคน",
+      "tc": "00:16+00–00:19+00",
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "sourceLine": "D　มีคนหันมาสามคนครับ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ตรงกลางเบาะเมย์",
+      "motion": "pick",
+      "acting": "ยิ้มแหย",
+      "sfx": "ซิปปิด",
+      "direction": "หยอกเบา ๆ",
+      "anchor": "F384 ซิปปิด",
+      "environment": "T17",
+      "assetNeeds": "กระเป๋าส้ม",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "กระเป๋าส้ม",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "มีคนหันมาสามคนครับ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        387,
+        451
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "มีคนหันมาสามคนครับ",
+          "firstFrame": 387,
+          "lastFrame": 451
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S07"
+      ],
+      "takeId": "ST10_05_V1_S07",
+      "gaze": {
+        "layer": "perception",
+        "first": 3,
+        "last": 3,
+        "changes": [],
+        "displayUntil": 455
+      }
+    },
+    {
+      "id": "S08",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "สองคนกลับไปดูมือถือ เหลือชายเสื้อเทาที่ยังมองเมย์ เลขลดจาก 3 เป็น 1",
+      "tc": "00:19+00–00:22+00",
+      "f0": 456,
+      "f1": 527,
+      "frames": 72,
+      "sourceLine": "B　สองคนก้มไปเล่นมือถือต่อ",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ทาบมุม S06",
+      "motion": "scroll",
+      "acting": "สองคนก้มพร้อมกัน",
+      "sfx": "เสียงรางต่อ",
+      "direction": "เว้นหลัง สองคน",
+      "anchor": "F456 เสียงรางต่อ",
+      "environment": "T17",
+      "assetNeeds": "มือถือสองเครื่อง",
+      "cast": {
+        "ชายเสื้อเทา": "01/01A",
+        "ผู้โดยสารเสื้อฟ้า": "W16/T16",
+        "ผู้โดยสารเสื้อครีม": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือสองเครื่อง",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "สองคนก้มไปเล่นมือถือต่อ",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        459,
+        523
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "สองคนก้มไปเล่นมือถือต่อ",
+          "firstFrame": 459,
+          "lastFrame": 523
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S08"
+      ],
+      "takeId": "ST10_05_V1_S08",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [
+          {
+            "frame": 456,
+            "value": 1
+          }
+        ],
+        "displayUntil": 527
+      }
+    },
+    {
+      "id": "S09",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "ชายเสื้อเทาชี้ที่หูตัวเองแล้วชี้ใต้เบาะเมย์",
+      "tc": "00:22+00–00:25+00",
+      "f0": 528,
+      "f1": 599,
+      "frames": 72,
+      "sourceLine": "D　แต่อีกคนนี่ มองนานเชียว",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "มุมเมย์เข้าหานิ้วชี้",
+      "motion": "point",
+      "acting": "ชายยิ้มเก้อ",
+      "sfx": "เสียงประกาศสถานีไกล",
+      "direction": "ทิ้งคำถาม",
+      "anchor": "F528 เสียงประกาศสถานีไกล",
+      "environment": "T17",
+      "assetNeeds": "หูฟังหนึ่งข้าง",
+      "cast": {
+        "ชายเสื้อเทา": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "หูฟังหนึ่งข้าง",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่อีกคนนี่ มองนานเชียว",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        531,
+        590
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "แต่อีกคนนี่ มองนานเชียว",
+          "firstFrame": 531,
+          "lastFrame": 590
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S09"
+      ],
+      "takeId": "ST10_05_V1_S09",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [],
+        "displayUntil": 599
+      }
+    },
+    {
+      "id": "S10",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "เมย์เจอหูฟังอีกข้างที่พื้น หยิบขึ้นชูให้เขาดู",
+      "tc": "00:25+00–00:28+00",
+      "f0": 600,
+      "f1": 671,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ก้มลงใต้เบาะ กลับขึ้นมือ",
+      "motion": "pick",
+      "acting": "หน้าเปลี่ยนจากระแวงเป็นอาย",
+      "sfx": "เสียงหยิบพลาสติก",
+      "direction": "ให้ภาพตอบ",
+      "anchor": "F600 เสียงหยิบพลาสติก",
+      "environment": "T17",
+      "assetNeeds": "หูฟังขาว",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "หูฟังขาว",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S10"
+      ],
+      "takeId": "ST10_05_V1_S10",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [],
+        "displayUntil": 671
+      }
+    },
+    {
+      "id": "S11",
+      "scene": "2 • สาม สอง หนึ่ง",
+      "visual": "ชายพยักหน้า หันไปมองประตู เลขเหลือศูนย์",
+      "tc": "00:28+00–00:31+00",
+      "f0": 672,
+      "f1": 743,
+      "frames": 72,
+      "sourceLine": "D　อ๋อ… หูฟังอีกข้างยังอยู่ใต้เบาะ",
+      "role": "D",
+      "roles": [
+        "D"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "มุมเมย์ล็อกตามสายตา",
+      "motion": "glance",
+      "acting": "พยักหน้าสั้น",
+      "sfx": "ลมเบรกรถ",
+      "direction": "ขำตัวเอง",
+      "anchor": "F672 ลมเบรกรถ",
+      "environment": "T17",
+      "assetNeeds": "ประตูขบวน",
+      "cast": {
+        "ชายเสื้อเทา": "01/01A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json",
+        "creative/environments/handoff/T17/far.png"
+      ],
+      "requestedAssets": [
+        "ประตูขบวน",
+        "ปรับรถไฟฟ้ากลางคืน"
+      ],
+      "renderReady": false,
+      "spokenText": "อ๋อ… หูฟังอีกข้างยังอยู่ใต้เบาะ",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        675,
+        734
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "อ๋อ… หูฟังอีกข้างยังอยู่ใต้เบาะ",
+          "firstFrame": 675,
+          "lastFrame": 734
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S11"
+      ],
+      "takeId": "ST10_05_V1_S11",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [
+          {
+            "frame": 672,
+            "value": 0
+          }
+        ],
+        "displayUntil": 743
+      }
+    },
+    {
+      "id": "S12",
+      "scene": "3 • กลับถึงห้อง",
+      "visual": "ลิฟต์คอนโด หญิงถือถุงผ้ามองป้ายชื่อพนักงานบนอกเมย์ เลขขึ้นหนึ่ง",
+      "tc": "00:31+00–00:34+00",
+      "f0": 744,
+      "f1": 815,
+      "frames": 72,
+      "sourceLine": "B　ในลิฟต์ มีคนมองเมย์อยู่คนนึง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ด้านข้าง ไม่ใช้เงาซ้ำ",
+      "motion": "glance",
+      "acting": "เมย์พยักหน้าทัก",
+      "sfx": "มอเตอร์ลิฟต์",
+      "direction": "จังหวะปกติ",
+      "anchor": "F744 มอเตอร์ลิฟต์",
+      "environment": "LIFT",
+      "assetNeeds": "ถุงผ้า บัตรพนักงาน",
+      "cast": {
+        "เมย์": "09/09A",
+        "เพื่อนบ้าน": "27/27A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ถุงผ้า บัตรพนักงาน",
+        "สร้างลิฟต์และทางเดินใหม่"
+      ],
+      "renderReady": false,
+      "spokenText": "ในลิฟต์ มีคนมองเมย์อยู่คนนึง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        747,
+        811
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ในลิฟต์ มีคนมองเมย์อยู่คนนึง",
+          "firstFrame": 747,
+          "lastFrame": 811
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S12"
+      ],
+      "takeId": "ST10_05_V1_S12",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [
+          {
+            "frame": 744,
+            "value": 1
+          }
+        ],
+        "displayUntil": 815
+      }
+    },
+    {
+      "id": "S13",
+      "scene": "3 • กลับถึงห้อง",
+      "visual": "เพื่อนบ้านออกจากลิฟต์ หันหลัง เลขกลับศูนย์",
+      "tc": "00:34+00–00:37+00",
+      "f0": 816,
+      "f1": 887,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมเมย์เห็นประตูปิด",
+      "motion": "walk",
+      "acting": "หันเข้าทางเดิน",
+      "sfx": "ติ๊งลิฟต์",
+      "direction": "ปิดเสียงคน",
+      "anchor": "F816 ติ๊งลิฟต์",
+      "environment": "LIFT",
+      "assetNeeds": "ประตูลิฟต์",
+      "cast": {
+        "เพื่อนบ้าน": "27/27A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ประตูลิฟต์",
+        "สร้างลิฟต์และทางเดินใหม่"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S13"
+      ],
+      "takeId": "ST10_05_V1_S13",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [
+          {
+            "frame": 816,
+            "value": 0
+          }
+        ],
+        "displayUntil": 887
+      }
+    },
+    {
+      "id": "S14",
+      "scene": "3 • กลับถึงห้อง",
+      "visual": "เมย์เข้าห้อง ปิดประตู คล้องกลอน วางกระเป๋าส้มด้านซ้าย",
+      "tc": "00:37+00–00:40+00",
+      "f0": 888,
+      "f1": 959,
+      "frames": 72,
+      "sourceLine": "B　พอถึงห้อง ก็เหลือศูนย์",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ตามหลังถึงประตู",
+      "motion": "openDoor",
+      "acting": "ตรวจกลอนซ้ำ",
+      "sfx": "แกร๊กสองที",
+      "direction": "เบาสบาย",
+      "anchor": "F888 แกร๊กสองที",
+      "environment": "T27",
+      "assetNeeds": "กลอน กระเป๋า",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "กลอน กระเป๋า",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "พอถึงห้อง ก็เหลือศูนย์",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        891,
+        955
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พอถึงห้อง ก็เหลือศูนย์",
+          "firstFrame": 891,
+          "lastFrame": 955
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S14"
+      ],
+      "takeId": "ST10_05_V1_S14",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 959
+      }
+    },
+    {
+      "id": "S15",
+      "scene": "3 • กลับถึงห้อง",
+      "visual": "เก็บภาพห้องจากชั้นหนังสือ ใบพลูด่างบิ่นอยู่ขอบซ้าย ตู้ทึบอยู่ขวา หน้าต่างท้ายห้อง เมย์เดินผ่าน",
+      "tc": "00:40+00–00:43+00",
+      "f0": 960,
+      "f1": 1031,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมชั้นนิ่ง ห้ามเลื่อน",
+      "motion": "walk",
+      "acting": "ถอดบัตรพนักงาน",
+      "sfx": "พัดลมแกว่ง",
+      "direction": "ไม่มีเลขในมุมนี้",
+      "anchor": "F960 มุมชั้นครั้งแรก",
+      "environment": "T27",
+      "assetNeeds": "ใบพลูด่าง กระเป๋า",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ใบพลูด่าง กระเป๋า",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S15"
+      ],
+      "takeId": "ST10_05_V1_S15",
+      "gaze": {
+        "layer": "shelf",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 1031
+      }
+    },
+    {
+      "id": "S16",
+      "scene": "3 • กลับถึงห้อง",
+      "visual": "ระยะกว้างกลับด้าน เมย์วางกุญแจข้างนาฬิกาดิจิทัลบนชั้น มีรอยเทปจางตรงฐาน",
+      "tc": "00:43+00–00:47+00",
+      "f0": 1032,
+      "f1": 1127,
+      "frames": 96,
+      "sourceLine": "B　เมย์เพิ่งย้ายมาได้สามวัน เจ้าของเก่าทิ้งของไว้ให้หลายอย่าง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ผ่านไหล่ให้เห็นทั้งชั้น",
+      "motion": "giveItem",
+      "acting": "เหลือบดูเวลา",
+      "sfx": "กุญแจกระทบไม้",
+      "direction": "เล่าผ่าน ๆ",
+      "anchor": "F1032 กุญแจกระทบไม้",
+      "environment": "T27",
+      "assetNeeds": "นาฬิกา 22:41 กระถางพลูด่าง",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "นาฬิกา 22:41 กระถางพลูด่าง",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "เมย์เพิ่งย้ายมาได้สามวัน เจ้าของเก่าทิ้งของไว้ให้หลายอย่าง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1032,
+        1123
+      ],
+      "voiceBudgetFrames": 92,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เมย์เพิ่งย้ายมาได้สามวัน เจ้าของเก่าทิ้งของไว้ให้หลายอย่าง",
+          "firstFrame": 1032,
+          "lastFrame": 1123
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S16"
+      ],
+      "takeId": "ST10_05_V1_S16",
+      "gaze": {
+        "layer": "insert",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 1127
+      }
+    },
+    {
+      "id": "S17",
+      "scene": "3 • กลับถึงห้อง",
+      "visual": "ตัดเวลาผ่าน เมย์ในเสื้อยืดตัวหลวมกับกางเกงขายาว วางผ้าเช็ดผมบนเก้าอี้ นาฬิกา 23:00",
+      "tc": "00:47+00–00:50+00",
+      "f0": 1128,
+      "f1": 1199,
+      "frames": 72,
+      "sourceLine": "B　คืนนั้นเมย์กะว่าจะนอนเร็วหน่อย",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "กลางจากปลายเตียง",
+      "motion": "sit",
+      "acting": "หาว มองหมอน",
+      "sfx": "ปิดสวิตช์ไฟเพดาน",
+      "direction": "จบเสียงผ่อน",
+      "anchor": "F1128 ปิดสวิตช์ไฟเพดาน",
+      "environment": "T27",
+      "assetNeeds": "ชุดอยู่บ้าน โคมข้างเตียง",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ชุดอยู่บ้าน โคมข้างเตียง",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "คืนนั้นเมย์กะว่าจะนอนเร็วหน่อย",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1131,
+        1195
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "คืนนั้นเมย์กะว่าจะนอนเร็วหน่อย",
+          "firstFrame": 1131,
+          "lastFrame": 1195
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S17"
+      ],
+      "takeId": "ST10_05_V1_S17",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 1199
+      }
+    },
+    {
+      "id": "S18",
+      "scene": "4 • หนึ่งคน",
+      "visual": "เหลือโคมส้ม เมย์ยกผ้าห่มขึ้น เลข 0 เปลี่ยนเป็น 1",
+      "tc": "00:50+00–00:53+00",
+      "f0": 1200,
+      "f1": 1271,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างใกล้หน้า",
+      "motion": "freeze",
+      "acting": "ตาเปิดกว้าง",
+      "sfx": "ติ๊กเดียวกับ S06",
+      "direction": "เว้นอ่าน",
+      "anchor": "F1200 ติ๊กเดียวกับ S06",
+      "environment": "T27",
+      "assetNeeds": "โคม ผ้าห่ม",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "โคม ผ้าห่ม",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S18"
+      ],
+      "takeId": "ST10_05_V1_S18",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [
+          {
+            "frame": 1200,
+            "value": 1
+          }
+        ],
+        "displayUntil": 1271
+      }
+    },
+    {
+      "id": "S19",
+      "scene": "4 • หนึ่งคน",
+      "visual": "หันมองประตู กลอนยังคล้องอยู่ พวงกุญแจบนชั้นนิ่ง",
+      "tc": "00:53+00–00:56+00",
+      "f0": 1272,
+      "f1": 1343,
+      "frames": 72,
+      "sourceLine": "C　แต่พอปิดไฟ… ก็มีคนมองอยู่คนนึง",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "หมุนตามสายตาช้า ๆ",
+      "motion": "glance",
+      "acting": "เม้มปาก",
+      "sfx": "เสียงแอร์แผ่ว",
+      "direction": "ลดเสียง",
+      "anchor": "F1272 เสียงแอร์แผ่ว",
+      "environment": "T27",
+      "assetNeeds": "ประตู กลอน",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ประตู กลอน",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่พอปิดไฟ… ก็มีคนมองอยู่คนนึง",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1275,
+        1334
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แต่พอปิดไฟ… ก็มีคนมองอยู่คนนึง",
+          "firstFrame": 1275,
+          "lastFrame": 1334
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S19"
+      ],
+      "takeId": "ST10_05_V1_S19",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [],
+        "displayUntil": 1343
+      }
+    },
+    {
+      "id": "S20",
+      "scene": "4 • หนึ่งคน",
+      "visual": "เมย์นึกขึ้นได้ ลากม่านหน้าต่างปิดสนิท",
+      "tc": "00:56+00–00:59+00",
+      "f0": 1344,
+      "f1": 1415,
+      "frames": 72,
+      "sourceLine": "B　เมย์นึกว่าคนตึกตรงข้าม",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ตามผ้าม่านจนขอบชิด",
+      "motion": "pull",
+      "acting": "หายใจออก",
+      "sfx": "ห่วงม่านครูด",
+      "direction": "เหมือนนึกออก",
+      "anchor": "F1344 ห่วงม่านครูด",
+      "environment": "T27",
+      "assetNeeds": "ม่านทึบ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ม่านทึบ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "เมย์นึกว่าคนตึกตรงข้าม",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1347,
+        1411
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เมย์นึกว่าคนตึกตรงข้าม",
+          "firstFrame": 1347,
+          "lastFrame": 1411
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S20"
+      ],
+      "takeId": "ST10_05_V1_S20",
+      "gaze": {
+        "layer": "perception",
+        "first": 1,
+        "last": 1,
+        "changes": [],
+        "displayUntil": 1415
+      }
+    },
+    {
+      "id": "S21",
+      "scene": "4 • หนึ่งคน",
+      "visual": "มุมจากชั้นเดิม ใบบิ่นที่ซ้าย เมย์หันหลังให้ม่าน ตัวเลขไม่ปรากฏในภาพนี้",
+      "tc": "00:59+00–01:02+00",
+      "f0": 1416,
+      "f1": 1487,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล็อกซ้ำ S15",
+      "motion": "glance",
+      "acting": "หันมองรอบตัว",
+      "sfx": "ใบไม้กระทบชั้นสองที",
+      "direction": "ค้างให้จำขอบภาพ",
+      "anchor": "F1416 ใบไม้กระทบชั้นสองที",
+      "environment": "T27",
+      "assetNeeds": "พลูด่าง ม่านปิด",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "พลูด่าง ม่านปิด",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S21"
+      ],
+      "takeId": "ST10_05_V1_S21",
+      "gaze": {
+        "layer": "shelf",
+        "first": 1,
+        "last": 1,
+        "changes": [],
+        "displayUntil": 1487
+      }
+    },
+    {
+      "id": "S22",
+      "scene": "4 • หนึ่งคน",
+      "visual": "กลับมุมเมย์ เลข 1 กลายเป็น 5 หน้าต่างถูกปิดทึบ",
+      "tc": "01:02+00–01:05+00",
+      "f0": 1488,
+      "f1": 1559,
+      "frames": 72,
+      "sourceLine": "C　พอปิดม่านสนิท… กลายเป็นห้าคน",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ดันช้าไปที่ตา",
+      "motion": "retreat",
+      "acting": "ถอยชนเตียง",
+      "sfx": "ติ๊กสั้น",
+      "direction": "เน้นเลขท้าย",
+      "anchor": "F1488 ติ๊กสั้น",
+      "environment": "T27",
+      "assetNeeds": "เตียง ม่าน",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "เตียง ม่าน",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "พอปิดม่านสนิท… กลายเป็นห้าคน",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1491,
+        1550
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "พอปิดม่านสนิท… กลายเป็นห้าคน",
+          "firstFrame": 1491,
+          "lastFrame": 1550
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S22"
+      ],
+      "takeId": "ST10_05_V1_S22",
+      "gaze": {
+        "layer": "perception",
+        "first": 5,
+        "last": 5,
+        "changes": [
+          {
+            "frame": 1488,
+            "value": 5
+          }
+        ],
+        "displayUntil": 1559
+      }
+    },
+    {
+      "id": "S23",
+      "scene": "4 • หนึ่งคน",
+      "visual": "เธอคุกเข่า เปิดไฟฉายมือถือ ส่องใต้เตียง",
+      "tc": "01:05+00–01:08+00",
+      "f0": 1560,
+      "f1": 1631,
+      "frames": 72,
+      "sourceLine": "C　ใต้เตียงก็ไม่มีใคร",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ต่ำระดับพื้น มองเข้าความมืด",
+      "motion": "kneel",
+      "acting": "มือสั่นเล็กน้อย",
+      "sfx": "เข่าแตะพรม",
+      "direction": "เว้นระหว่างคำ",
+      "anchor": "F1560 เข่าแตะพรม",
+      "environment": "T27",
+      "assetNeeds": "มือถือ พรม",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ พรม",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "ใต้เตียงก็ไม่มีใคร",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1563,
+        1627
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ใต้เตียงก็ไม่มีใคร",
+          "firstFrame": 1563,
+          "lastFrame": 1627
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S23"
+      ],
+      "takeId": "ST10_05_V1_S23",
+      "gaze": {
+        "layer": "perception",
+        "first": 5,
+        "last": 5,
+        "changes": [],
+        "displayUntil": 1631
+      }
+    },
+    {
+      "id": "S24",
+      "scene": "4 • หนึ่งคน",
+      "visual": "แสงไล่ใต้เตียงจนถึงผนัง เห็นเพียงกล่องรองเท้าและฝุ่น",
+      "tc": "01:08+00–01:10+00",
+      "f0": 1632,
+      "f1": 1679,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมเมย์ตามลำแสง",
+      "motion": null,
+      "acting": "ปลายแสงหยุด",
+      "sfx": "เสียงพัดลม",
+      "direction": "ไม่ใส่เสียงหลอก",
+      "anchor": "F1632 เสียงพัดลม",
+      "environment": "T27",
+      "assetNeeds": "กล่องรองเท้า",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "กล่องรองเท้า",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S24"
+      ],
+      "takeId": "ST10_05_V1_S24",
+      "gaze": {
+        "layer": "perception",
+        "first": 5,
+        "last": 5,
+        "changes": [],
+        "displayUntil": 1679
+      }
+    },
+    {
+      "id": "S25",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "เมย์ลุกจากข้างเตียงไปหาตู้เสื้อผ้า ดึงบานขวาออกเล็กน้อย",
+      "tc": "01:10+00–01:13+00",
+      "f0": 1680,
+      "f1": 1751,
+      "frames": 72,
+      "sourceLine": "C　เหลือที่เดียว… ตู้เสื้อผ้า",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ครึ่งตัวพ้นขอบเตียง",
+      "motion": "pull",
+      "acting": "เหลือบดูช่องตู้",
+      "sfx": "บานพับเริ่มดัง",
+      "direction": "ทอดท้าย",
+      "anchor": "F1680 บานพับเริ่มดัง",
+      "environment": "T27",
+      "assetNeeds": "ตู้บานทึบ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ตู้บานทึบ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "เหลือที่เดียว… ตู้เสื้อผ้า",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1683,
+        1742
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "เหลือที่เดียว… ตู้เสื้อผ้า",
+          "firstFrame": 1683,
+          "lastFrame": 1742
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S25"
+      ],
+      "takeId": "ST10_05_V1_S25",
+      "gaze": {
+        "layer": "perception",
+        "first": 5,
+        "last": 5,
+        "changes": [],
+        "displayUntil": 1751
+      }
+    },
+    {
+      "id": "S26",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "เธอแหวกเสื้อไม่พบใคร เลขขึ้น 37 มือกำขอบบานพร้อมเข้า S01",
+      "tc": "01:13+00–01:16+00",
+      "f0": 1752,
+      "f1": 1823,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "จากในตู้มองออก",
+      "motion": "push",
+      "acting": "กลืนน้ำลาย",
+      "sfx": "ไม้แขวนกระทบกัน",
+      "direction": "เห็น 37 ชัด",
+      "anchor": "F1752 ไม้แขวนกระทบกัน",
+      "environment": "T27",
+      "assetNeeds": "เสื้อแขวน มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "เสื้อแขวน มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S26"
+      ],
+      "takeId": "ST10_05_V1_S26",
+      "gaze": {
+        "layer": "perception",
+        "first": 37,
+        "last": 37,
+        "changes": [
+          {
+            "frame": 1752,
+            "value": 37
+          }
+        ],
+        "displayUntil": 1823
+      }
+    },
+    {
+      "id": "S27",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "ซ้ำ S01 และ S02 ครบ ดึงบานตู้ทึบจนตัวเธอพ้นสายตาจากชั้น เลข 37 เปลี่ยนเป็น 0",
+      "tc": "01:16+00–01:19+00",
+      "f0": 1824,
+      "f1": 1895,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "สองคัตเหมือนเปิดเรื่อง",
+      "motion": "pull",
+      "acting": "ซ่อนมิดทั้งตัว",
+      "sfx": "เอี๊ยดแล้วเงียบ",
+      "direction": "คงจังหวะเปิดเรื่อง",
+      "anchor": "F1824 ซ้ำภาพเปิด",
+      "environment": "T27",
+      "assetNeeds": "บานตู้",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "บานตู้",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S27"
+      ],
+      "takeId": "ST10_05_V1_S27",
+      "gaze": {
+        "layer": "perception",
+        "first": 37,
+        "last": 0,
+        "changes": [
+          {
+            "frame": 1860,
+            "value": 0
+          }
+        ],
+        "displayUntil": 1895
+      }
+    },
+    {
+      "id": "S28",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "เธออยู่หลังบาน มือถือแนบอก มองเลขศูนย์อย่างไม่เชื่อ",
+      "tc": "01:19+00–01:22+00",
+      "f0": 1896,
+      "f1": 1967,
+      "frames": 72,
+      "sourceLine": "C　สามสิบเจ็ดคน… หายไปพร้อมกัน",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ใกล้หลังบาน",
+      "motion": "freeze",
+      "acting": "ผ่อนลมช้า",
+      "sfx": "เสียงหายใจ",
+      "direction": "เบามาก",
+      "anchor": "F1896 เสียงหายใจ",
+      "environment": "T27",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "สามสิบเจ็ดคน… หายไปพร้อมกัน",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1899,
+        1958
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "สามสิบเจ็ดคน… หายไปพร้อมกัน",
+          "firstFrame": 1899,
+          "lastFrame": 1958
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S28"
+      ],
+      "takeId": "ST10_05_V1_S28",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 1967
+      }
+    },
+    {
+      "id": "S29",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "เมย์ค่อย ๆ ชะโงกหน้าออกทางซ้ายของบาน",
+      "tc": "01:22+00–01:25+00",
+      "f0": 1968,
+      "f1": 2039,
+      "frames": 72,
+      "sourceLine": "B　เมย์ลองโผล่หน้าออกไปนิดเดียว",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "ข้ามไหล่ตามการเคลื่อน",
+      "motion": "peekCorner",
+      "acting": "หยุดตรงขอบก่อนตาโผล่",
+      "sfx": "เสียงผ้า",
+      "direction": "ช้า",
+      "anchor": "F1968 เสียงผ้า",
+      "environment": "T27",
+      "assetNeeds": "ขอบตู้",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ขอบตู้",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "เมย์ลองโผล่หน้าออกไปนิดเดียว",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        1971,
+        2035
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เมย์ลองโผล่หน้าออกไปนิดเดียว",
+          "firstFrame": 1971,
+          "lastFrame": 2035
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S29"
+      ],
+      "takeId": "ST10_05_V1_S29",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2039
+      }
+    },
+    {
+      "id": "S30",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "เลขกลับ 37 ทันทีที่ตาโผล่พ้นบาน",
+      "tc": "01:25+00–01:27+00",
+      "f0": 2040,
+      "f1": 2087,
+      "frames": 48,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างตำแหน่งเดิม",
+      "motion": "freeze",
+      "acting": "ตาเหลือบเลข",
+      "sfx": "ติ๊ก",
+      "direction": "ตัดทันที",
+      "anchor": "F2040 ติ๊ก",
+      "environment": "T27",
+      "assetNeeds": "กราฟิก 37",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "กราฟิก 37",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S30"
+      ],
+      "takeId": "ST10_05_V1_S30",
+      "gaze": {
+        "layer": "perception",
+        "first": 37,
+        "last": 37,
+        "changes": [
+          {
+            "frame": 2040,
+            "value": 37
+          }
+        ],
+        "displayUntil": 2087
+      }
+    },
+    {
+      "id": "S31",
+      "scene": "5 • คนหายพร้อมกัน",
+      "visual": "ชักหน้าหลบ เลขกลับศูนย์ เมย์เริ่มล้วงมือถือออกจากอก",
+      "tc": "01:27+00–01:30+00",
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "sourceLine": "C　พอหลบ… ศูนย์",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "มุมหลังตู้ซ้ำ",
+      "motion": "retreat",
+      "acting": "กัดริมฝีปาก",
+      "sfx": "หายใจถี่",
+      "direction": "พูดสั้น",
+      "anchor": "F2088 หายใจถี่",
+      "environment": "T27",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "พอหลบ… ศูนย์",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2091,
+        2150
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "พอหลบ… ศูนย์",
+          "firstFrame": 2091,
+          "lastFrame": 2150
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S31"
+      ],
+      "takeId": "ST10_05_V1_S31",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [
+          {
+            "frame": 2088,
+            "value": 0
+          }
+        ],
+        "displayUntil": 2159
+      }
+    },
+    {
+      "id": "S32",
+      "scene": "6 • สายตาทั้งหมด",
+      "visual": "หลังบาน เมย์โทรแจ้งตำรวจ บอกที่อยู่เบา ๆ ก่อนพูดต่อ",
+      "tc": "01:30+00–01:34+00",
+      "f0": 2160,
+      "f1": 2255,
+      "frames": 96,
+      "sourceLine": "C　เมย์โทรแจ้งตำรวจ แต่พอปลายสายถามว่าเกิดอะไรขึ้น",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ใกล้มือถือไม่โชว์เลขจริง",
+      "motion": "call",
+      "acting": "ยกโทรศัพท์แนบหู",
+      "sfx": "สายต่อสั้น",
+      "direction": "เล่าก่อนเข้าคำพูด",
+      "anchor": "F2160 สายต่อสั้น",
+      "environment": "T27",
+      "assetNeeds": "มือถือ หน้าสายสมมติ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ หน้าสายสมมติ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "เมย์โทรแจ้งตำรวจ แต่พอปลายสายถามว่าเกิดอะไรขึ้น",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2160,
+        2251
+      ],
+      "voiceBudgetFrames": 92,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "เมย์โทรแจ้งตำรวจ แต่พอปลายสายถามว่าเกิดอะไรขึ้น",
+          "firstFrame": 2160,
+          "lastFrame": 2251
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S32"
+      ],
+      "takeId": "ST10_05_V1_S32",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2255
+      }
+    },
+    {
+      "id": "S33",
+      "scene": "6 • สายตาทั้งหมด",
+      "visual": "ค้างใบหน้าเธอ พยายามหาคำตอบ",
+      "tc": "01:34+00–01:37+00",
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "sourceLine": "C　ในห้องหนู… มีคนอยู่ค่ะ",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "กลางนิ่ง",
+      "motion": "talk",
+      "acting": "เสียงติดคอ",
+      "sfx": "ปลายสายเบามาก",
+      "direction": "ลังเล",
+      "anchor": "F2256 ปลายสายเบามาก",
+      "environment": "T27",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "ในห้องหนู… มีคนอยู่ค่ะ",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2259,
+        2323
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ในห้องหนู… มีคนอยู่ค่ะ",
+          "firstFrame": 2259,
+          "lastFrame": 2323
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S33"
+      ],
+      "takeId": "ST10_05_V1_S33",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2327
+      }
+    },
+    {
+      "id": "S34",
+      "scene": "6 • สายตาทั้งหมด",
+      "visual": "เมย์มองส่วนห้องที่อยู่ด้านเดียวกับเธอ ไม่มีคนอื่นในสายตา",
+      "tc": "01:37+00–01:40+00",
+      "f0": 2328,
+      "f1": 2399,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "มุมเมย์จากจุดกำบัง",
+      "motion": "freeze",
+      "acting": "เงียบฟัง",
+      "sfx": "เสียงสายโทรศัพท์",
+      "direction": "ค้างหนึ่งลมหายใจ",
+      "anchor": "F2328 เสียงสายโทรศัพท์",
+      "environment": "T27",
+      "assetNeeds": "ขอบตู้",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ขอบตู้",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S34"
+      ],
+      "takeId": "ST10_05_V1_S34",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2399
+      }
+    },
+    {
+      "id": "S35",
+      "scene": "6 • สายตาทั้งหมด",
+      "visual": "เธอแก้คำพูด ยังอยู่หลังบาน",
+      "tc": "01:40+00–01:43+00",
+      "f0": 2400,
+      "f1": 2471,
+      "frames": 72,
+      "sourceLine": "B　ไม่สิ… หนูอยู่คนเดียว",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "ใกล้ใบหน้า",
+      "motion": "shake",
+      "acting": "ส่ายหน้าช้า",
+      "sfx": "ลมหายใจ",
+      "direction": "เหมือนเพิ่งเข้าใจ",
+      "anchor": "F2400 ลมหายใจ",
+      "environment": "T27",
+      "assetNeeds": "มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "ไม่สิ… หนูอยู่คนเดียว",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2403,
+        2462
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ไม่สิ… หนูอยู่คนเดียว",
+          "firstFrame": 2403,
+          "lastFrame": 2462
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S35"
+      ],
+      "takeId": "ST10_05_V1_S35",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2471
+      }
+    },
+    {
+      "id": "S36",
+      "scene": "6 • สายตาทั้งหมด",
+      "visual": "เธอหมุนตัวมองแนวขอบตู้ตรงไปทางชั้น มือถือยังแนบหู",
+      "tc": "01:43+00–01:47+00",
+      "f0": 2472,
+      "f1": 2567,
+      "frames": 96,
+      "sourceLine": "C　แต่ทุกคนกำลังมองหนู… จากที่เดียวกัน",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "เลื่อนตามตาไปที่ชั้น",
+      "motion": "glance",
+      "acting": "รวบรวมสติ",
+      "sfx": "พัดลมหมุนกลับ",
+      "direction": "ลดปลายประโยค",
+      "anchor": "F2472 พัดลมหมุนกลับ",
+      "environment": "T27",
+      "assetNeeds": "ชั้นหนังสือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ชั้นหนังสือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่ทุกคนกำลังมองหนู… จากที่เดียวกัน",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2472,
+        2563
+      ],
+      "voiceBudgetFrames": 92,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แต่ทุกคนกำลังมองหนู… จากที่เดียวกัน",
+          "firstFrame": 2472,
+          "lastFrame": 2563
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S36"
+      ],
+      "takeId": "ST10_05_V1_S36",
+      "gaze": {
+        "layer": "perception",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2567
+      }
+    },
+    {
+      "id": "S37",
+      "scene": "7 • ตรงชั้นหนังสือ",
+      "visual": "มุมชั้นนิ่ง ใบพลูด่างบิ่นสั่นซ้ายเฟรม บานทึบบังเมย์มิด ขอบบานเริ่มขยับ ยังไม่เห็นตัว",
+      "tc": "01:47+00–01:50+00",
+      "f0": 2568,
+      "f1": 2639,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ซ้ำตำแหน่ง S15 ทุกพิกเซล",
+      "motion": "walk",
+      "acting": "มือกุมโทรศัพท์",
+      "sfx": "ใบไม้เคาะสองที",
+      "direction": "ไม่วางตัวเลขทับ",
+      "anchor": "F2568 มุมชั้นครั้งที่สาม",
+      "environment": "T27",
+      "assetNeeds": "พลูด่าง ตู้",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "พลูด่าง ตู้",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S37"
+      ],
+      "takeId": "ST10_05_V1_S37",
+      "gaze": {
+        "layer": "shelf",
+        "first": 0,
+        "last": 0,
+        "changes": [],
+        "displayUntil": 2639
+      }
+    },
+    {
+      "id": "S38",
+      "scene": "7 • ตรงชั้นหนังสือ",
+      "visual": "เมย์ก้าวออกพ้นบาน ตัวเลขขึ้น 1,284 มือถือแนบหู น้ำตาคลอ",
+      "tc": "01:50+00–01:53+00",
+      "f0": 2640,
+      "f1": 2711,
+      "frames": 72,
+      "sourceLine": "C　คราวนี้… หนึ่งพันสองร้อยแปดสิบสี่คน",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "หน้าตรงชิดระดับชั้น",
+      "motion": "freeze",
+      "acting": "อ่านเลขช้า ๆ",
+      "sfx": "ติ๊กเดียวแล้วหยุด",
+      "direction": "ชัดทุกหลัก",
+      "anchor": "F2640 ติ๊กเดียวแล้วหยุด",
+      "environment": "T27",
+      "assetNeeds": "กราฟิก 1,284",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "กราฟิก 1,284",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "คราวนี้… หนึ่งพันสองร้อยแปดสิบสี่คน",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2640,
+        2707
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "นำ 0f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "คราวนี้… หนึ่งพันสองร้อยแปดสิบสี่คน",
+          "firstFrame": 2640,
+          "lastFrame": 2707
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S38"
+      ],
+      "takeId": "ST10_05_V1_S38",
+      "gaze": {
+        "layer": "perception",
+        "first": 1284,
+        "last": 1284,
+        "changes": [
+          {
+            "frame": 2640,
+            "value": 1284
+          }
+        ],
+        "displayUntil": 2711
+      }
+    },
+    {
+      "id": "S39",
+      "scene": "7 • ตรงชั้นหนังสือ",
+      "visual": "มุมเมย์เลื่อนผ่านรูปถ่าย พวงกุญแจ กระถาง ไปจบที่นาฬิกา 23:04",
+      "tc": "01:53+00–01:56+00",
+      "f0": 2712,
+      "f1": 2783,
+      "frames": 72,
+      "sourceLine": "B　บนชั้นนั้น มีของอยู่ชิ้นนึง",
+      "role": "B",
+      "roles": [
+        "B"
+      ],
+      "lead": 3,
+      "tail": 4,
+      "camera": "แพนสั้นระดับสายตา",
+      "motion": null,
+      "acting": "นาฬิกาอยู่ขวาของใบบิ่น",
+      "sfx": "เสียงพัดลม",
+      "direction": "ช้า",
+      "anchor": "F2712 เสียงพัดลม",
+      "environment": "T27",
+      "assetNeeds": "รูปถ่าย กุญแจ นาฬิกา",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "รูปถ่าย กุญแจ นาฬิกา",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "บนชั้นนั้น มีของอยู่ชิ้นนึง",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2715,
+        2779
+      ],
+      "voiceBudgetFrames": 65,
+      "pause": "นำ 3f • ท้าย 4f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "บนชั้นนั้น มีของอยู่ชิ้นนึง",
+          "firstFrame": 2715,
+          "lastFrame": 2779
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S39"
+      ],
+      "takeId": "ST10_05_V1_S39",
+      "gaze": {
+        "layer": "insert",
+        "first": 1284,
+        "last": 1284,
+        "changes": [],
+        "displayUntil": 2783
+      }
+    },
+    {
+      "id": "S40",
+      "scene": "7 • ตรงชั้นหนังสือ",
+      "visual": "ดันเข้าใกล้หน้าปัด ผิวดำสะท้อนโคมส้ม จุดหนึ่งสะท้อนเป็นวงซ้อน",
+      "tc": "01:56+00–01:59+00",
+      "f0": 2784,
+      "f1": 2855,
+      "frames": 72,
+      "sourceLine": "C　ที่ติดมากับห้องตั้งแต่วันแรก",
+      "role": "C",
+      "roles": [
+        "C"
+      ],
+      "lead": 3,
+      "tail": 9,
+      "camera": "มาโครเข้าจุดสะท้อน",
+      "motion": null,
+      "acting": "ดึงชัดออกจากเวลา",
+      "sfx": "เสียงห้องค่อย ๆ บาง",
+      "direction": "จบเสียงพากย์",
+      "anchor": "F2784 เสียงห้องค่อย ๆ บาง",
+      "environment": "T27",
+      "assetNeeds": "นาฬิกาดิจิทัล",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "นาฬิกาดิจิทัล",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "ที่ติดมากับห้องตั้งแต่วันแรก",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ตรวจเสียงและภาพ",
+      "timingNote": "รอวัดเทคจริง",
+      "voiceWindow": [
+        2787,
+        2846
+      ],
+      "voiceBudgetFrames": 60,
+      "pause": "นำ 3f • ท้าย 9f",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ที่ติดมากับห้องตั้งแต่วันแรก",
+          "firstFrame": 2787,
+          "lastFrame": 2846
+        }
+      ],
+      "takeIds": [
+        "ST10_05_V1_S40"
+      ],
+      "takeId": "ST10_05_V1_S40",
+      "gaze": {
+        "layer": "insert",
+        "first": 1284,
+        "last": 1284,
+        "changes": [],
+        "displayUntil": 2855
+      }
+    },
+    {
+      "id": "S41",
+      "scene": "7 • ตรงชั้นหนังสือ",
+      "visual": "เห็นเลนส์เล็กสะท้อนใบหน้าเมย์ ตัวเลขเวลาหลุดโฟกัส",
+      "tc": "01:59+00–02:02+00",
+      "f0": 2856,
+      "f1": 2927,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "นิ่งค้างเลนส์",
+      "motion": null,
+      "acting": "ประกายไฟเคลื่อนเมื่อเมย์เอียงหน้า",
+      "sfx": "ตัดเสียงห้อง",
+      "direction": "ไม่พูดคำว่ากล้อง",
+      "anchor": "F2856 เห็นเลนส์",
+      "environment": "T27",
+      "assetNeeds": "ผิวเลนส์",
+      "cast": {},
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ผิวเลนส์",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          2856,
+          "lensReveal"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S41"
+      ],
+      "takeId": "ST10_05_V1_S41",
+      "gaze": {
+        "layer": "insert",
+        "first": 1284,
+        "last": 1284,
+        "changes": [],
+        "displayUntil": 2927
+      }
+    },
+    {
+      "id": "S42",
+      "scene": "8 • อีกด้านของจอ",
+      "visual": "กลับมุมชั้น เมย์จ้องตรงมาที่คนดู ใบบิ่นซ้ายเฟรม ม่านปิด บานตู้เปิด",
+      "tc": "02:02+00–02:05+00",
+      "f0": 2928,
+      "f1": 2999,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล็อกแกนเดิม",
+      "motion": "freeze",
+      "acting": "ค่อย ๆ เอียงหน้า",
+      "sfx": "พัดลมผ่านลำโพงจิ๋ว",
+      "direction": "ยังไม่เห็นขอบจอ",
+      "anchor": "F2928 พัดลมผ่านลำโพงจิ๋ว",
+      "environment": "T27",
+      "assetNeeds": "ใบพลูด่าง มือถือ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T27/scene.json",
+        "creative/environments/handoff/T27/far.png"
+      ],
+      "requestedAssets": [
+        "ใบพลูด่าง มือถือ",
+        "ดัดแปลงคอนโดเมย์ ตู้ขวา ชั้นตรงข้าม ม่านท้ายห้อง"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S42"
+      ],
+      "takeId": "ST10_05_V1_S42",
+      "gaze": {
+        "layer": "shelf",
+        "first": 1284,
+        "last": 1284,
+        "changes": [],
+        "displayUntil": 2999
+      }
+    },
+    {
+      "id": "S43",
+      "scene": "8 • อีกด้านของจอ",
+      "visual": "กล้องถอยต่อเนื่องพ้นกรอบจอคอมในที่อื่น ภาพเดิมยังขยับ เห็น LIVE และรูปตา 1,284",
+      "tc": "02:05+00–02:08+00",
+      "f0": 3000,
+      "f1": 3071,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยเผยโต๊ะห้องมืด",
+      "motion": "freeze",
+      "acting": "เมย์ในจอยังถือสาย",
+      "sfx": "เสียงคีย์บอร์ดใกล้",
+      "direction": "ค้างให้เทียบเลข",
+      "anchor": "F3000 เผยขอบจอ",
+      "environment": "MONITOR",
+      "assetNeeds": "จอคอม UI สมมติ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "จอคอม UI สมมติ",
+        "จอคอมกับหน้าถ่ายทอดสมมติ ใช้ภาพมุมชั้นเดิม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [
+        [
+          3000,
+          "liveReveal"
+        ]
+      ],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S43"
+      ],
+      "takeId": "ST10_05_V1_S43",
+      "gaze": {
+        "layer": "liveUI",
+        "first": 1284,
+        "last": 1284,
+        "changes": [],
+        "displayUntil": 3071
+      }
+    },
+    {
+      "id": "S44",
+      "scene": "8 • อีกด้านของจอ",
+      "visual": "ข้อความเดียวเลื่อนขึ้น เธอรู้ตัวแล้วเหรอ? เมย์ยังจ้องเลนส์อยู่",
+      "tc": "02:08+00–02:12+00",
+      "f0": 3072,
+      "f1": 3167,
+      "frames": 96,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "แทรกแชตข้างภาพเดิม",
+      "motion": "freeze",
+      "acting": "นิ่งอ่านสี่วิ",
+      "sfx": "ข้อความเด้งเบา",
+      "direction": "ห้ามพากย์ข้อความ",
+      "anchor": "F3072 ข้อความ",
+      "environment": "MONITOR",
+      "assetNeeds": "กล่องแชตสมมติ",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "กล่องแชตสมมติ",
+        "จอคอมกับหน้าถ่ายทอดสมมติ ใช้ภาพมุมชั้นเดิม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S44"
+      ],
+      "takeId": "ST10_05_V1_S44",
+      "gaze": {
+        "layer": "liveUI",
+        "first": 1284,
+        "last": 1284,
+        "changes": [],
+        "displayUntil": 3167
+      }
+    },
+    {
+      "id": "S45",
+      "scene": "8 • อีกด้านของจอ",
+      "visual": "ตัวเลขบนจอจาก 1,284 เป็น 1,285 เมย์ยื่นมือเข้าหาเลนส์ ภาพดำก่อนแตะ",
+      "tc": "02:12+00–02:15+00",
+      "f0": 3168,
+      "f1": 3239,
+      "frames": 72,
+      "sourceLine": "",
+      "role": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตัดเข้าตัวเลขแล้วกลับภาพชั้น",
+      "motion": "cover",
+      "acting": "ฝ่ามือเข้ากรอบ",
+      "sfx": "ติ๊กเดิม ตัดเงียบ",
+      "direction": "ทิ้งดำหนึ่งวิ",
+      "anchor": "F3168 จอดำท้าย 24f",
+      "environment": "MONITOR",
+      "assetNeeds": "กราฟิก 1,285",
+      "cast": {
+        "เมย์": "09/09A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "กราฟิก 1,285",
+        "จอคอมกับหน้าถ่ายทอดสมมติ ใช้ภาพมุมชั้นเดิม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ตรวจภาพและ SFX",
+      "timingNote": "SFX only",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพากย์ทั้งช็อต",
+      "syncEvents": [],
+      "mixNotes": [],
+      "segments": [],
+      "takeIds": [
+        "ST10_05_V1_S45"
+      ],
+      "takeId": "ST10_05_V1_S45",
+      "gaze": {
+        "layer": "liveUI",
+        "first": 1284,
+        "last": 1285,
+        "changes": [
+          {
+            "frame": 3180,
+            "value": 1285
+          }
+        ],
+        "displayUntil": 3215
+      }
+    }
+  ],
+  "takes": [
+    {
+      "id": "ST10_05_V1_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 0,
+      "f1": 35,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดตรงเสียงบานพับ",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 36,
+      "f1": 71,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นศูนย์",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… ทุกครั้งที่มีคนมองคุณ",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "พักหลัง ว่า",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… ทุกครั้งที่มีคนมองคุณ",
+      "cacheKey": "59fb69d4d7622d908011522f6bc48733e13d973ba7c41184ba22ba416c7be465",
+      "normalizedPreview": "ถ้าเกิดว่า… ทุกครั้งที่มีคนมองคุณ"
+    },
+    {
+      "id": "ST10_05_V1_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "คุณรู้ได้ทันทีว่า มีคนมองอยู่กี่คนล่ะครับ?",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 92,
+      "direction": "ถามตรง ๆ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "คุณรู้ได้ทันทีว่า มีคนมองอยู่กี่คนล่ะครับ?",
+      "cacheKey": "dfeaf63f2e3271cd7b519028f176c97fb8336f5d098ca99946d3292b962770e1",
+      "normalizedPreview": "คุณรู้ได้ทันทีว่า มีคนมองอยู่กี่คนล่ะครับ?"
+    },
+    {
+      "id": "ST10_05_V1_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ขากลับจากทำงาน เมย์ทำกระเป๋าหล่น",
+      "f0": 240,
+      "f1": 311,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เหมือนเล่าเรื่องเพื่อน",
+      "syncEvents": [
+        [
+          240,
+          "titleOut"
+        ]
+      ],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ขากลับจากทำงาน เมย์ทำกระเป๋าหล่น",
+      "cacheKey": "e37ac8308f858775173fe208856bf20894a95c65216316968d0ad0b5ea3a0ce2",
+      "normalizedPreview": "ขากลับจากทำงาน เมย์ทำกระเป๋าหล่น"
+    },
+    {
+      "id": "ST10_05_V1_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 312,
+      "f1": 383,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างเห็นสามหน้า",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "มีคนหันมาสามคนครับ",
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "หยอกเบา ๆ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "มีคนหันมาสามคนครับ",
+      "cacheKey": "5238b354d5e3b38551d7bd84ac30f209f54490277ab5bd955ca0d8e052d61122",
+      "normalizedPreview": "มีคนหันมาสามคนครับ"
+    },
+    {
+      "id": "ST10_05_V1_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "สองคนก้มไปเล่นมือถือต่อ",
+      "f0": 456,
+      "f1": 527,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เว้นหลัง สองคน",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "สองคนก้มไปเล่นมือถือต่อ",
+      "cacheKey": "1bd269e5cd44f6024f3d247e50098e0923b3e576e762008606a39696302aada5",
+      "normalizedPreview": "สองคนก้มไปเล่นมือถือต่อ"
+    },
+    {
+      "id": "ST10_05_V1_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "แต่อีกคนนี่ มองนานเชียว",
+      "f0": 528,
+      "f1": 599,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "ทิ้งคำถาม",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "แต่อีกคนนี่ มองนานเชียว",
+      "cacheKey": "78c2acbbf66377fd3d416355d148dd664dcba6d4c5d00efef021e5a792f93cc4",
+      "normalizedPreview": "แต่อีกคนนี่ มองนานเชียว"
+    },
+    {
+      "id": "ST10_05_V1_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 600,
+      "f1": 671,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ภาพตอบ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "อ๋อ… หูฟังอีกข้างยังอยู่ใต้เบาะ",
+      "f0": 672,
+      "f1": 743,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "ขำตัวเอง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "อ๋อ… หูฟังอีกข้างยังอยู่ใต้เบาะ",
+      "cacheKey": "1053915deb40d1e8c093eb15d0e30531d05e99967b692245b350c31ee2628809",
+      "normalizedPreview": "อ๋อ… หูฟังอีกข้างยังอยู่ใต้เบาะ"
+    },
+    {
+      "id": "ST10_05_V1_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ในลิฟต์ มีคนมองเมย์อยู่คนนึง",
+      "f0": 744,
+      "f1": 815,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "จังหวะปกติ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ในลิฟต์ มีคนมองเมย์อยู่คนนึง",
+      "cacheKey": "d18c045b2c567b55f40b531ae0036824ac8e4697ed42e7417cdfa20ada5ea038",
+      "normalizedPreview": "ในลิฟต์ มีคนมองเมย์อยู่คนนึง"
+    },
+    {
+      "id": "ST10_05_V1_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 816,
+      "f1": 887,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปิดเสียงคน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พอถึงห้อง ก็เหลือศูนย์",
+      "f0": 888,
+      "f1": 959,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เบาสบาย",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พอถึงห้อง ก็เหลือศูนย์",
+      "cacheKey": "a6e1a596ff0c5e5ddcf5643a0d9bd702ea0b593678db6335451b8b152f7e0e06",
+      "normalizedPreview": "พอถึงห้อง ก็เหลือศูนย์"
+    },
+    {
+      "id": "ST10_05_V1_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 960,
+      "f1": 1031,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่มีเลขในมุมนี้",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เมย์เพิ่งย้ายมาได้สามวัน เจ้าของเก่าทิ้งของไว้ให้หลายอย่าง",
+      "f0": 1032,
+      "f1": 1127,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 92,
+      "direction": "เล่าผ่าน ๆ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เมย์เพิ่งย้ายมาได้สามวัน เจ้าของเก่าทิ้งของไว้ให้หลายอย่าง",
+      "cacheKey": "06818eed3d87dec2802cf316f165236921042fbc9a1a53f22e2d3636dc032497",
+      "normalizedPreview": "เมย์เพิ่งย้ายมาได้สามวัน เจ้าของเก่าทิ้งของไว้ให้หลายอย่าง"
+    },
+    {
+      "id": "ST10_05_V1_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "คืนนั้นเมย์กะว่าจะนอนเร็วหน่อย",
+      "f0": 1128,
+      "f1": 1199,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "จบเสียงผ่อน",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "คืนนั้นเมย์กะว่าจะนอนเร็วหน่อย",
+      "cacheKey": "0f632d64d18f0d77b0d4d9db89556bde8a0582de5993813190e0a687fda9087b",
+      "normalizedPreview": "คืนนั้นเมย์กะว่าจะนอนเร็วหน่อย"
+    },
+    {
+      "id": "ST10_05_V1_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1200,
+      "f1": 1271,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นอ่าน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แต่พอปิดไฟ… ก็มีคนมองอยู่คนนึง",
+      "f0": 1272,
+      "f1": 1343,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "ลดเสียง",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แต่พอปิดไฟ… ก็มีคนมองอยู่คนนึง",
+      "cacheKey": "e229c1b8b3ba1de299b131c79c9a1b8d1120ef6eb010a51bed09e768e97f850f",
+      "normalizedPreview": "แต่พอปิดไฟ… ก็มีคนมองอยู่คนนึง"
+    },
+    {
+      "id": "ST10_05_V1_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เมย์นึกว่าคนตึกตรงข้าม",
+      "f0": 1344,
+      "f1": 1415,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เหมือนนึกออก",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เมย์นึกว่าคนตึกตรงข้าม",
+      "cacheKey": "75e10b7d5cd50eee900f0523239417bd9bd796956b7bd95f71941f27e5b8f698",
+      "normalizedPreview": "เมย์นึกว่าคนตึกตรงข้าม"
+    },
+    {
+      "id": "ST10_05_V1_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1416,
+      "f1": 1487,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างให้จำขอบภาพ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "พอปิดม่านสนิท… กลายเป็นห้าคน",
+      "f0": 1488,
+      "f1": 1559,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "เน้นเลขท้าย",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "พอปิดม่านสนิท… กลายเป็นห้าคน",
+      "cacheKey": "1bb502b7ecc1ea73043a838f78a331e78c896f710ab468ebf2858f8d0ccecb7a",
+      "normalizedPreview": "พอปิดม่านสนิท… กลายเป็นห้าคน"
+    },
+    {
+      "id": "ST10_05_V1_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ใต้เตียงก็ไม่มีใคร",
+      "f0": 1560,
+      "f1": 1631,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "เว้นระหว่างคำ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ใต้เตียงก็ไม่มีใคร",
+      "cacheKey": "7a77634862c973ea31a0f2ef1f78c42d148cf69fd43b082aeacf3c814176863b",
+      "normalizedPreview": "ใต้เตียงก็ไม่มีใคร"
+    },
+    {
+      "id": "ST10_05_V1_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1632,
+      "f1": 1679,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ใส่เสียงหลอก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "เหลือที่เดียว… ตู้เสื้อผ้า",
+      "f0": 1680,
+      "f1": 1751,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "ทอดท้าย",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "เหลือที่เดียว… ตู้เสื้อผ้า",
+      "cacheKey": "27e19df51f4cfc19a602faddd88b0ed3a321ba259f1b6f687c12b89c04197b11",
+      "normalizedPreview": "เหลือที่เดียว… ตู้เสื้อผ้า"
+    },
+    {
+      "id": "ST10_05_V1_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1752,
+      "f1": 1823,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เห็น 37 ชัด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1824,
+      "f1": 1895,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "คงจังหวะเปิดเรื่อง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "สามสิบเจ็ดคน… หายไปพร้อมกัน",
+      "f0": 1896,
+      "f1": 1967,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "เบามาก",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "สามสิบเจ็ดคน… หายไปพร้อมกัน",
+      "cacheKey": "0de1331c6642e1450c826b6b89773b987aaf840f99e10c0e6d562c9ef448d0c1",
+      "normalizedPreview": "สามสิบเจ็ดคน… หายไปพร้อมกัน"
+    },
+    {
+      "id": "ST10_05_V1_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เมย์ลองโผล่หน้าออกไปนิดเดียว",
+      "f0": 1968,
+      "f1": 2039,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ช้า",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เมย์ลองโผล่หน้าออกไปนิดเดียว",
+      "cacheKey": "fe4393f146c6b1cec107a065f2170dc8d7cc405d6c9ddf2558209f2831f39f14",
+      "normalizedPreview": "เมย์ลองโผล่หน้าออกไปนิดเดียว"
+    },
+    {
+      "id": "ST10_05_V1_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2040,
+      "f1": 2087,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดทันที",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "พอหลบ… ศูนย์",
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "พูดสั้น",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "พอหลบ… ศูนย์",
+      "cacheKey": "47e0b875e261572dcd16903f00c211d7aa72364d974d01a65c13eeae521d95ab",
+      "normalizedPreview": "พอหลบ… ศูนย์"
+    },
+    {
+      "id": "ST10_05_V1_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "เมย์โทรแจ้งตำรวจ แต่พอปลายสายถามว่าเกิดอะไรขึ้น",
+      "f0": 2160,
+      "f1": 2255,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 92,
+      "direction": "เล่าก่อนเข้าคำพูด",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "เมย์โทรแจ้งตำรวจ แต่พอปลายสายถามว่าเกิดอะไรขึ้น",
+      "cacheKey": "664d359ce832ba4bd84f6af2662e0d3ff1c9ac051665cf0a8bc6b2afc4da7d83",
+      "normalizedPreview": "เมย์โทรแจ้งตำรวจ แต่พอปลายสายถามว่าเกิดอะไรขึ้น"
+    },
+    {
+      "id": "ST10_05_V1_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ในห้องหนู… มีคนอยู่ค่ะ",
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ลังเล",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ในห้องหนู… มีคนอยู่ค่ะ",
+      "cacheKey": "404da0c323d63d7b2311931b747c017a9b87fdad166aca0016751adabee95b59",
+      "normalizedPreview": "ในห้องหนู… มีคนอยู่ค่ะ"
+    },
+    {
+      "id": "ST10_05_V1_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2328,
+      "f1": 2399,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างหนึ่งลมหายใจ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ไม่สิ… หนูอยู่คนเดียว",
+      "f0": 2400,
+      "f1": 2471,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "เหมือนเพิ่งเข้าใจ",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ไม่สิ… หนูอยู่คนเดียว",
+      "cacheKey": "8209a5707d73cdaf6cf57c0b224e6c5fbf86533019c1e5ef0215e23e82f2e302",
+      "normalizedPreview": "ไม่สิ… หนูอยู่คนเดียว"
+    },
+    {
+      "id": "ST10_05_V1_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แต่ทุกคนกำลังมองหนู… จากที่เดียวกัน",
+      "f0": 2472,
+      "f1": 2567,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 92,
+      "direction": "ลดปลายประโยค",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แต่ทุกคนกำลังมองหนู… จากที่เดียวกัน",
+      "cacheKey": "618d0707fb483de559dfdde87ab0b13aea411763cfb9f728a877569f6b31cfc4",
+      "normalizedPreview": "แต่ทุกคนกำลังมองหนู… จากที่เดียวกัน"
+    },
+    {
+      "id": "ST10_05_V1_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2568,
+      "f1": 2639,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่วางตัวเลขทับ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "คราวนี้… หนึ่งพันสองร้อยแปดสิบสี่คน",
+      "f0": 2640,
+      "f1": 2711,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "ชัดทุกหลัก",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "คราวนี้… หนึ่งพันสองร้อยแปดสิบสี่คน",
+      "cacheKey": "214ef19073a0139b9d7f151fe94b85a618a154325a3caeeaefb8b9a2696bf40b",
+      "normalizedPreview": "คราวนี้… หนึ่งพันสองร้อยแปดสิบสี่คน"
+    },
+    {
+      "id": "ST10_05_V1_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "บนชั้นนั้น มีของอยู่ชิ้นนึง",
+      "f0": 2712,
+      "f1": 2783,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 65,
+      "direction": "ช้า",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "บนชั้นนั้น มีของอยู่ชิ้นนึง",
+      "cacheKey": "5b8a885c2bdc1dd91aec2ed61698f0246df0ea0fd89d7f54c798832d8da31c22",
+      "normalizedPreview": "บนชั้นนั้น มีของอยู่ชิ้นนึง"
+    },
+    {
+      "id": "ST10_05_V1_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ที่ติดมากับห้องตั้งแต่วันแรก",
+      "f0": 2784,
+      "f1": 2855,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 60,
+      "direction": "จบเสียงพากย์",
+      "syncEvents": [],
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM",
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ที่ติดมากับห้องตั้งแต่วันแรก",
+      "cacheKey": "747319458132365cf895dede6b6468aec3a9f7b3e58cf353bc61ee02d90eb5c6",
+      "normalizedPreview": "ที่ติดมากับห้องตั้งแต่วันแรก"
+    },
+    {
+      "id": "ST10_05_V1_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2856,
+      "f1": 2927,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่พูดคำว่ากล้อง",
+      "syncEvents": [
+        [
+          2856,
+          "lensReveal"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2928,
+      "f1": 2999,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ยังไม่เห็นขอบจอ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3000,
+      "f1": 3071,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างให้เทียบเลข",
+      "syncEvents": [
+        [
+          3000,
+          "liveReveal"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3072,
+      "f1": 3167,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามพากย์ข้อความ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "ST10_05_V1_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3168,
+      "f1": 3239,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทิ้งดำหนึ่งวิ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 35
+    },
+    {
+      "id": "S02",
+      "f0": 36,
+      "f1": 71
+    },
+    {
+      "id": "S03",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S04",
+      "f0": 144,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 311
+    },
+    {
+      "id": "S06",
+      "f0": 312,
+      "f1": 383
+    },
+    {
+      "id": "S07",
+      "f0": 384,
+      "f1": 455
+    },
+    {
+      "id": "S08",
+      "f0": 456,
+      "f1": 527
+    },
+    {
+      "id": "S09",
+      "f0": 528,
+      "f1": 599
+    },
+    {
+      "id": "S10",
+      "f0": 600,
+      "f1": 671
+    },
+    {
+      "id": "S11",
+      "f0": 672,
+      "f1": 743
+    },
+    {
+      "id": "S12",
+      "f0": 744,
+      "f1": 815
+    },
+    {
+      "id": "S13",
+      "f0": 816,
+      "f1": 887
+    },
+    {
+      "id": "S14",
+      "f0": 888,
+      "f1": 959
+    },
+    {
+      "id": "S15",
+      "f0": 960,
+      "f1": 1031
+    },
+    {
+      "id": "S16",
+      "f0": 1032,
+      "f1": 1127
+    },
+    {
+      "id": "S17",
+      "f0": 1128,
+      "f1": 1199
+    },
+    {
+      "id": "S18",
+      "f0": 1200,
+      "f1": 1271
+    },
+    {
+      "id": "S19",
+      "f0": 1272,
+      "f1": 1343
+    },
+    {
+      "id": "S20",
+      "f0": 1344,
+      "f1": 1415
+    },
+    {
+      "id": "S21",
+      "f0": 1416,
+      "f1": 1487
+    },
+    {
+      "id": "S22",
+      "f0": 1488,
+      "f1": 1559
+    },
+    {
+      "id": "S23",
+      "f0": 1560,
+      "f1": 1631
+    },
+    {
+      "id": "S24",
+      "f0": 1632,
+      "f1": 1679
+    },
+    {
+      "id": "S25",
+      "f0": 1680,
+      "f1": 1751
+    },
+    {
+      "id": "S26",
+      "f0": 1752,
+      "f1": 1823
+    },
+    {
+      "id": "S27",
+      "f0": 1824,
+      "f1": 1895
+    },
+    {
+      "id": "S28",
+      "f0": 1896,
+      "f1": 1967
+    },
+    {
+      "id": "S29",
+      "f0": 1968,
+      "f1": 2039
+    },
+    {
+      "id": "S30",
+      "f0": 2040,
+      "f1": 2087
+    },
+    {
+      "id": "S31",
+      "f0": 2088,
+      "f1": 2159
+    },
+    {
+      "id": "S32",
+      "f0": 2160,
+      "f1": 2255
+    },
+    {
+      "id": "S33",
+      "f0": 2256,
+      "f1": 2327
+    },
+    {
+      "id": "S34",
+      "f0": 2328,
+      "f1": 2399
+    },
+    {
+      "id": "S35",
+      "f0": 2400,
+      "f1": 2471
+    },
+    {
+      "id": "S36",
+      "f0": 2472,
+      "f1": 2567
+    },
+    {
+      "id": "S37",
+      "f0": 2568,
+      "f1": 2639
+    },
+    {
+      "id": "S38",
+      "f0": 2640,
+      "f1": 2711
+    },
+    {
+      "id": "S39",
+      "f0": 2712,
+      "f1": 2783
+    },
+    {
+      "id": "S40",
+      "f0": 2784,
+      "f1": 2855
+    },
+    {
+      "id": "S41",
+      "f0": 2856,
+      "f1": 2927
+    },
+    {
+      "id": "S42",
+      "f0": 2928,
+      "f1": 2999
+    },
+    {
+      "id": "S43",
+      "f0": 3000,
+      "f1": 3071
+    },
+    {
+      "id": "S44",
+      "f0": 3072,
+      "f1": 3167
+    },
+    {
+      "id": "S45",
+      "f0": 3168,
+      "f1": 3239
+    }
+  ],
+  "gazeEvents": [
+    {
+      "frame": 0,
+      "value": 37
+    },
+    {
+      "frame": 36,
+      "value": 0
+    },
+    {
+      "frame": 72,
+      "value": 0
+    },
+    {
+      "frame": 312,
+      "value": 3
+    },
+    {
+      "frame": 456,
+      "value": 1
+    },
+    {
+      "frame": 672,
+      "value": 0
+    },
+    {
+      "frame": 744,
+      "value": 1
+    },
+    {
+      "frame": 816,
+      "value": 0
+    },
+    {
+      "frame": 1200,
+      "value": 1
+    },
+    {
+      "frame": 1488,
+      "value": 5
+    },
+    {
+      "frame": 1752,
+      "value": 37
+    },
+    {
+      "frame": 1860,
+      "value": 0
+    },
+    {
+      "frame": 2040,
+      "value": 37
+    },
+    {
+      "frame": 2088,
+      "value": 0
+    },
+    {
+      "frame": 2640,
+      "value": 1284
+    },
+    {
+      "frame": 3180,
+      "value": 1285
+    }
+  ]
+}
