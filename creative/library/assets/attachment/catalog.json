@@ -1,0 +1,14 @@
+{
+  "internalOnly": true,
+  "rights": "VERIFY_BEFORE_RELEASE",
+  "assetsBase": "6d97fc6",
+  "motionReference": "cddfdb5",
+  "props": [
+    {"id":"phone","source":"creative/pose_rig/p9/scenes/drawing.js#phone","anchors":["rightHand","leftHand","pocket","world"],"status":"ADAPT","motion":["pick","scroll","call","f3.walk"]},
+    {"id":"bottle","source":"creative/pose_rig/p9/scenes/drawing.js#bottle","anchors":["rightHand"],"status":"READY","motion":["eatDrink"]},
+    {"id":"badge","source":"glb:staff_lanyard_badge","anchors":["neck","chest"],"status":"ADAPT","motion":["f3.walk"]},
+    {"id":"radio","source":"glb:walkie_talkie","anchors":["pocket","waist"],"status":"ADAPT","motion":["f3.walk"]},
+    {"id":"bag","source":"file:episodes/EP001/v1.4/g4/p0/SC06_SH02/DAN_bag.png","anchors":["back","leftShoulder","rightShoulder"],"status":"ADAPT","motion":["f3.walk"]}
+  ],
+  "missingMotion":["finger release during hand transfer","insert into pocket and release"]
+}
