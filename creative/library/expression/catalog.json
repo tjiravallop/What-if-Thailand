@@ -1,0 +1,323 @@
+{
+  "internalOnly": true,
+  "fps": 24,
+  "pairs": [
+    "W05/T05",
+    "07/07A",
+    "04/04A"
+  ],
+  "styles": {
+    "Subtle": 0.62,
+    "Cinematic": 1,
+    "Cartoon": 1.18,
+    "Comedy": 1.32
+  },
+  "fx": [
+    "angerMark",
+    "sweatDrop",
+    "surpriseLines",
+    "questionMark",
+    "exclamationMark",
+    "stressShadow",
+    "blush",
+    "tears",
+    "sparkle",
+    "shockLines",
+    "dizzyStars",
+    "ideaBulb"
+  ],
+  "expressions": [
+    {
+      "id": 1,
+      "motion": "walk",
+      "emotion": "Neutral",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        0
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [],
+      "fxIntensity": 100
+    },
+    {
+      "id": 2,
+      "motion": "walk",
+      "emotion": "Happy",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        0
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "sparkle",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 3,
+      "motion": "stop",
+      "emotion": "Angry",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        0
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "angerMark",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 4,
+      "motion": "walk",
+      "emotion": "Sad",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        -0.25,
+        0.85
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "tears",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 5,
+      "motion": "sprint",
+      "emotion": "Fear",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0.3,
+        0
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "sweatDrop",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 6,
+      "motion": "stop",
+      "emotion": "Surprise",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        -0.4
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "surpriseLines",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 7,
+      "motion": "stop",
+      "emotion": "Suspicious",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0.93,
+        0
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "questionMark",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 8,
+      "motion": "walk",
+      "emotion": "Confused",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        -0.6,
+        -0.35
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "questionMark",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 9,
+      "motion": "stop",
+      "emotion": "Embarrassed",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        -0.86,
+        0.7
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "blush",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 10,
+      "motion": "stop",
+      "emotion": "Shock",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        0
+      ],
+      "blink": [],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "shockLines",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 11,
+      "motion": "walk",
+      "emotion": "Exhausted",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        0.55
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "stressShadow",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    },
+    {
+      "id": 12,
+      "motion": "run",
+      "emotion": "Determined",
+      "intensity": 100,
+      "actingStyle": "Cinematic",
+      "gazeTarget": [
+        0,
+        0
+      ],
+      "blink": [
+        5
+      ],
+      "onsetFrames": 9,
+      "holdFrames": 21,
+      "releaseFrames": 6,
+      "emotionFX": [
+        {
+          "enabled": true,
+          "name": "exclamationMark",
+          "side": "right"
+        }
+      ],
+      "fxIntensity": 100
+    }
+  ]
+}
