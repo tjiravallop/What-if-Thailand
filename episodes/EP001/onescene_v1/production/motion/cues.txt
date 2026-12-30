@@ -1,0 +1,50 @@
+# shot | actor motion emotion intensity gaze (separate tracks by ;) | prop | crowd | transition | frame:event (* flexible)
+01|CAM g.railSlip Surprise 85 RAIL;G01 f3.pickupLow Determined 55 RADIO;GUARD f3.zWalkLurch Angry 72 G01;UP f3.stairUp Fear 90 EXIT|PHONE_CAM/RAIL|UP สวนขึ้น F0–23|F24 ตามไหล่ส้ม|0:rail_ring 18*:body_bump
+02|GUARD f3.zWalkReach Angry 85 G01.L.arm;G01 flinch Surprise 90 GUARD;CAM flinch Fear 75 PHONE_CAM;HERO scroll Suspicious 45 PHONE|PHONE_CAM/PHONE|บัง G03|F36–47 ครอป S13 แล้วไถลและย้อน|48:case_hit 66*:scrub_stop
+03|RADIO g.radioDrop Shock 75 RADIO|RADIO|นอกจอ|ย้อนก่อนคว้า ตัดก่อนมือรับ|115:radio_hit
+04|HERO g.phoneLook Suspicious 48 PHONE>MAP|PHONE/MAP|นิ่ง|นิ้วหยุดก่อนตาเงย|120:wheel_pre
+05|HERO g.mapPoint Confused 38 E5|MAP|นอกจอ|ค้างข้อมือใต้ E5|204:voice_out
+06|RIDER exit Happy 40 SKEWER;VENDOR giveItem Neutral 25 RIDER;DRIVER f3.idleBreath Neutral 10 ROAD|BUS/SKEWER|รอรถนิ่ง|ลงเต็มเท้าแล้วรับ|216:horn_boundary 216:grill 240*:shoe_land
+07|RIDER board Happy 34 BUS;DRIVER view.h.look Neutral 18 RIDER|BUS/SKEWER|คงตำแหน่ง|ข้ามเวลาเหลือลูกเดียว|353*:bus_fold
+08|VENDOR view.h.look Surprise 40 TRAIN|SKEWER/TRAIN|รอ|หยุดมือก่อนเงย|360:rail_pre
+09|FRONT stop Fear 66 TRAIN;BACK f3.walk Suspicious 32 FRONT|TRAIN|หลังไหลเข้าหาหัวแถว|กลับคลิป 17:50|420:brake_air
+10|GUARD f3.zWalkLurch Angry 65 RADIO|TRAIN/RADIO|เปิดทาง|สะโพกนำไหล่ มือปัดเอว|480:door_slide 526*:belt_brush
+11|RADIO g.radioDrop Shock 64 RADIO|RADIO|นอกจอ|สายคลายแล้วเทปชมพูหงาย|566*:radio_hit 572*:radio_scrape
+12|HERO view.h.look Suspicious 57 PHONE;G01 f3.pickupLow Determined 60 RADIO|PHONE/RADIO|นอกจอ|F624 เปลี่ยนชั้นภาพ|624:cloth_pre
+13|G01 giveItem Surprise 88 GUARD;GUARD f3.zWalkReach Angry 90 G01.L.arm|RADIO|เปิดช่อง|มือซ้ายยื่นแล้วคลายเมื่อถูกคว้า|684:arm_grab 695:radio_cut
+14|G01 g.split Fear 86 RIGHT;G02 g.split Fear 79 CENTER;G03 g.split Fear 72 LEFT;CAM f3.idleBreath Shock 74 G01|BADGE/PHONE_CAM|เปิดแกนสามคน|เก็บ F742 ก่อนบัง F744|738*:inhale 744:clip_mask
+15|STREET flee Fear 88 GAP|BUS|แทรกช่องรถติด|ออกจากจอ|768:rain_return
+16|G01 f3.walk Fear 84 RIGHT;G02 openDoor Determined 73 HANDLE|TAXI/HANDLE|แยกขวา|ซ้ายกุมแขน ขวาพันผ้าเอื้อม|864*:unlock
+17|G02 board Fear 70 TAXI|TAXI|นอกจอ|มุดแล้วปิด|913*:taxi_thud
+18|STREET f3.walk Fear 72 GAP|ROUTE|แทรกต่อ รถหยุด|เส้นหยุดท้ายรถ|958*:brake
+19|G03 g.descent Fear 74 FALL;FALL p4.trip Shock 90 FLOOR;FRONT g.brace Fear 78 FALL|RAIL/BADGE|ล้มล่าง ยันด้านหน้า|ตามลงซ้าย เห็นเหตุเปลี่ยนทาง|1082:shoe_scuff 1090:fall_impact
+20|G03 g.brake+g.touch Determined 76 FALL>KEHA|BADGE|สวนขึ้น|ไหล่นำสะโพก|1125:brake_stop 1129:counter_steps
+21|G03 g.board Fear 57 TRAIN|TRAIN/BADGE|เว้นประตู|คัตข้ามเวลา หันหลัง|1164:foot_contact 1176:foot_contact 1190:foot_contact 1200:foot_contact 1208:foot_contact 1216:foot_contact 1222:foot_contact 1223:door_close
+22|HERO scroll Suspicious 45 PHONE|PHONE|รอบตัวนิ่ง|ปัดครั้งเดียวแล้วหยุด|1244*:notification
+23|HERO scroll Confused 48 PHONE|PHONE|นอกจอ|เผยยอดแชร์หลังคำเตือน|-
+24|-|MAP|ไม่มี|หยุด E5 ก่อนเส้นไปวิน|1404*:plan_chime
+25|HERO point Determined 51 READER|FARE_CARD/READER|คิวผ่านประตู|ค้างจนเขียวแล้วถอน|1492*:gate_beep
+26|HERO f3.walk Happy 38 QUEUE>PHONE|PHONE|วินไกล|ไหล่ตก ยิ้มมุมเดียว|1524:street_bed 1546*:inhale
+27|HERO scroll Suspicious 61 TIME|PHONE|รอท้ายแถว|ชะงักแล้วย้อนครั้งเดียว|1584:notification_off
+28|HERO stop Confused 66 PHONE|PHONE|ท้ายแถวหยุด|คิ้วตามกันก่อนเท้าหยุด|1723:radio_static
+29|GUARD rail Fear 71 RADIO|POLE/RADIO|ยืนโยกตามรถ|ย้อน 17:33 ใช้คนเดิมก่อนติดเชื้อ|1728:carriage
+30|GUARD rail Fear 78 RADIO|RADIO|นอกจอ|โป้งกด มือสั่นตาม|1820*:ptt_click
+31|HERO scroll Shock 76 PHONE|PHONE|นิ่ง|นิ้วเร่งเสียง กรามแข็ง|1928*:speaker_break
+32|GUARD f3.idleBreath Exhausted 75 RADIO;PASSENGERS view.h.look Suspicious 45 PA|RADIO/PA|เงยหาลำโพง|ลดวิทยุลง|1972*:hum
+33|HERO view.h.look Suspicious 86 PHONE|PHONE|นอกจอ|หูนำ ปากนิ่ง|1992:duck 2011:hum_restore
+34|-|STRAP/PA|นอกจอ|ห่วงผ่านครั้งเดียว|2064:pa_bangchak
+35|-|MAP|ไม่มี|จุดหนึ่งบางจาก|2140*:knock_1
+36|HERO g.mapPoint Suspicious 78 MAP|PHONE/MAP|นอกจอ|สองจุดแยกจังหวะ|2206*:knock_2 2250*:knock_3
+37|-|MAP|ไม่มี|ยึดจุดสาม เผยสี่ห้า|2286*:knock_4 2330*:knock_5
+38|HERO scroll Shock 76 PHONE>E5|PHONE/MAP|คิวด้านล่าง|ลดจอจับคู่ป้ายจริง|2412*:gate_beep
+39|HERO f3.idleBreath Shock 85 E5>QUEUE|-|ตรึงเท้าหลัง|กลืนแล้วแยกปาก|2448:traffic_out 2488*:breath
+40|-|MAP|ไม่มี|ประตูหก ไม่ยืนยันผู้ติดเชื้อ|2576*:latch
+41|G03 f3.idleBreath Fear 48 QUEUE;QUEUE f3.walk Neutral 25 FRONT|BADGE|สองสายรวม บังบัตร|ต่อจากผัง|2696*:driver_pre
+42|FRONT f3.walk Neutral 32 BIKE;HERO f3.idleBreath Suspicious 40 FRONT;G03 f3.idleBreath Fear 45 FRONT|BIKE/BADGE|หน้าสองก้าว ท้ายรอ|รถออกซ้าย|2712:engine_left
+43|G03 stop Fear 50 FRONT;HERO stop Suspicious 51 SEAM|BADGE|หยุดเหลื่อม|ปักเท้าตรงรอยต่อ|2796*:G03_stop 2805*:HERO_stop
+44|G03 flinch Fear 33 ARM_R;HERO view.h.look Suspicious 67 ARM_R|BADGE|ไหล่บัง|ผ่อนเหมือน S26 แล้วกลั้น|2855*:cloth_twitch
+45|G03 g.pull Fear 63 ARM_R;HERO f3.idleBreath Suspicious 82 ARM_R|BADGE/BUTTON|ช่องไหล่|หยุดก่อนหน้า|2926:fabric_tight 2940:clip_button
+46|G03 g.swing Fear 51 BADGE;HERO f3.idleBreath Shock 88 BADGE|BADGE|บังหน้า|ค้างรอยพับ|2952:rain_duck 2972:strap_hit
+47|G01 g.split Fear 86 RIGHT;G02 g.split Fear 79 CENTER;G03 g.split Fear 72 LEFT|BADGE|ภาพเดิม|รีเพลย์ S14 ห้ามกลับด้าน|3024:radio_hit
+48|G03 g.release Suspicious 53 BEHIND;HERO f3.idleBreath Shock 93 G03|BADGE|ช่องไหล่เดิม|หยุดก่อนคาง ตัวเอกไม่ถอย|3120:voice_pause 3132:resume_khun
+49|G03 g.chin Suspicious 52 BEHIND|BADGE/POLE|บังตา|หยุดคาง ตัดดำ|3239:all_off
