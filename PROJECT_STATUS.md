@@ -49,3 +49,5 @@
 - **ก่อนเผยแพร่ (G7):** ตรวจบนมือถือจริงทั้งเปิด/ปิดเสียงและหลักฐานสิทธิ์เชิงพาณิชย์ตาม [PRODUCTION_COMPLIANCE.md](PRODUCTION_COMPLIANCE.md) — เจ้าของอนุมัติการเผยแพร่เท่านั้น
 
 - EP002 • [ชุดตรวจ 00](episodes/EP002/onescene_v1/production/README.md) ฐาน V4 @fda8474 ตาม 00 ระบุ • V4.1 ข้อเสนอเกลาคำ 31 ช็อต รอตรวจ Excel และเสียง 8 เทค ตรวจ cache VM ก่อนผลิต • 53 ช็อต 3,360f HOLD
+
+- EP003 • [ชุดตรวจ 00](episodes/EP003/onescene_v1/production/README.md) V3 @fda8474 เทียบคำเกลา V3.1 • 47 ช็อต 3576f • HOLD รอตรวจบท เลือกเสียง 8 เทค และตรวจ cache VM

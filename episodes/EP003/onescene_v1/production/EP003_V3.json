@@ -1,0 +1,3881 @@
+{
+  "id": "EP003",
+  "version": "V3",
+  "gate": "HOLD",
+  "scriptStatus": "REFERENCE_V3",
+  "source": "episodes/EP003/onescene_v1/EP003_STORY_V3_PROPOSAL.md",
+  "commit": "fda8474",
+  "sourceSHA256": "458c74535efab4b7985f9814218b23d52f9b71c4658ec30ed9f11bbc895caf5b",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "totalFrames": 3576,
+  "frameConvention": "f0,f1 inclusive; tc end exclusive",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "unresolved": [
+      "S07",
+      "S13",
+      "S20",
+      "S30",
+      "S31",
+      "S32",
+      "S35",
+      "S46"
+    ],
+    "note": "Only take.speech is eligible. Preserve silent entries for timing. No automatic signature splice."
+  },
+  "countdownFrames": [
+    2376,
+    2400,
+    2424,
+    2448,
+    2472,
+    2496,
+    2520,
+    2544,
+    2568,
+    2592
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "กุญแจที่ยังไม่ได้ใช้",
+      "visual": "ประตูใหญ่สำหรับรถ 22:45",
+      "tc": "00:00+00–00:03+00",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "sourceLine": "C พี่ยามขังตัวเองไว้กับซอมบี้ครับ",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 3,
+      "camera": "ECU นอกรั้ว ถอยเห็นคนกับเงา",
+      "acting": "ECU โซ่จากถนน ไฟหน้ารถรับส่งกวาดข้อโซ่ตั้งแต่ F0 เห็นเงารถเคลื่อนเข้าหาประตูที่กำลังปิด ถอยเมื่อแม่กุญแจปิด เห็นยามกับเงาเสื้อฟ้าอยู่ฝั่งในด้วยกัน กุญแจเล็กเกี่ยวก้อย",
+      "sfx": "กริ๊ก F18 ตาเหลือบก่อนคาง",
+      "direction": "กดคำว่าตัวเอง ให้กริ๊ก F18 แทรกแล้วเห็นว่าอยู่ฝั่งเดียวกัน",
+      "anchor": "F18 กริ๊กและกุญแจเล็ก",
+      "environment": "N01 N03",
+      "assetNeeds": "โซ่ แม่กุญแจ กุญแจเล็ก ไฟหน้ารถ ป้ายสมมติ 22:45",
+      "cast": {
+        "GUARD": "21/21B",
+        "G03": "W16/T16"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม",
+        "รถรับส่งกะดึก"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่ยามขังตัวเองไว้กับซอมบี้ครับ",
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        0,
+        68
+      ],
+      "voiceBudgetFrames": 69,
+      "pause": "ท้าย 3f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "พี่ยามขังตัวเองไว้กับซอมบี้ครับ",
+          "firstFrame": 0,
+          "lastFrame": 68
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S01"
+      ],
+      "takeId": "EP003_V3_S01"
+    },
+    {
+      "id": "S02",
+      "scene": "กุญแจที่ยังไม่ได้ใช้",
+      "visual": "แนวรั้ว",
+      "tc": "00:03+00–00:06+00",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "sourceLine": "B ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบข้อโซ่กับลูกกลิ้งระดับเท้า",
+      "acting": "ทาบข้อโซ่กับลูกกลิ้ง คนงานถอยสองคู่ คู่ท้ายไม่ขยับ",
+      "sfx": "เสียงเหล็กเปลี่ยนเป็นเสียงเครื่อง",
+      "direction": "กลับเสียงคุย รับ Signature ที่ F72 ห้ามอ่านชื่อช่องซ้ำ",
+      "anchor": "F72–239 ชื่อช่อง",
+      "environment": "T47 P02",
+      "assetNeeds": "ลูกกลิ้ง แนวเท้าคนงาน ชื่อช่อง F72–239",
+      "cast": {
+        "WORK": "01/C01",
+        "LINE": "13/13A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        72,
+        143
+      ],
+      "voiceBudgetFrames": 72,
+      "pause": "พักตาม …",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย",
+          "firstFrame": 72,
+          "lastFrame": 143
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S02"
+      ],
+      "takeId": "EP003_V3_S02"
+    },
+    {
+      "id": "S03",
+      "scene": "กุญแจที่ยังไม่ได้ใช้",
+      "visual": "หน้าไลน์",
+      "tc": "00:06+00–00:10+00",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "sourceLine": "B แล้วทั้งกะต้องลุ้น… อย่าให้แม่โทรมาล่ะครับ?",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "มองลอดกล่อง เผยหน้าและนิ้วชิดปาก",
+      "acting": "แวบภาพล่วงหน้าผ่านกล่อง สาวเสื้อครีมยกนิ้วแตะปาก อีกมือค้างเหนือมือถือสีอ่อน",
+      "sfx": "ตัดก่อนมือแตะจอ",
+      "direction": "ย้ำอย่าให้แม่โทรมา",
+      "anchor": "",
+      "environment": "T47 P02",
+      "assetNeeds": "เครื่องอ่อนห่วงกลม กล่อง ชื่อช่อง",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "แล้วทั้งกะต้องลุ้น… อย่าให้แม่โทรมาล่ะครับ?",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        144,
+        234
+      ],
+      "voiceBudgetFrames": 91,
+      "pause": "พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "แล้วทั้งกะต้องลุ้น… อย่าให้แม่โทรมาล่ะครับ?",
+          "firstFrame": 144,
+          "lastFrame": 234
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S02"
+      ],
+      "takeId": "EP003_V3_S02"
+    },
+    {
+      "id": "S04",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "ย้อนไป 22:30",
+      "tc": "00:10+00–00:13+00",
+      "f0": 240,
+      "f1": 311,
+      "frames": 72,
+      "sourceLine": "B พี่เสื้อฟ้าทิ้งคิวโรงพยาบาลมา…",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบมาโคร 084 กับสายบัตร",
+      "acting": "ทาบ 084 ในถังกับสายบัตรเทปเหลืองของ G03 แขนขวายกไม่ถึงเครื่อง",
+      "sfx": "พลาสติกครูด ไม่ขึ้นภาพกัด",
+      "direction": "ทิ้งท้ายให้รับคำเข้างาน",
+      "anchor": "22:30 ย้อน 15 นาที",
+      "environment": "T37 T47",
+      "assetNeeds": "ใบคิวในถัง บัตรพนักงานเทปเหลือง เครื่องสแกน ป้ายย้อน 22:30",
+      "cast": {
+        "G03": "W16/T16"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T37/scene.json",
+        "creative/environments/handoff/T47/scene.json",
+        "episodes/EP002/art/props/factory_badge_scanner.svg"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "พี่เสื้อฟ้าทิ้งคิวโรงพยาบาลมา…",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        240,
+        311
+      ],
+      "voiceBudgetFrames": 72,
+      "pause": "พักตาม …",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "พี่เสื้อฟ้าทิ้งคิวโรงพยาบาลมา…",
+          "firstFrame": 240,
+          "lastFrame": 311
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S04"
+      ],
+      "takeId": "EP003_V3_S04"
+    },
+    {
+      "id": "S05",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "เครื่องสแกน",
+      "tc": "00:13+00–00:16+00",
+      "f0": 312,
+      "f1": 383,
+      "frames": 72,
+      "sourceLine": "D เข้างานทันพอดีครับ",
+      "roles": [
+        "D"
+      ],
+      "lead": 6,
+      "tail": 8,
+      "camera": "จากมือประคองถอยกว้าง",
+      "acting": "เพื่อนประคองจากซ้าย ไฟเขียว เปิดกว้างคนเดินตาม",
+      "sfx": "บี๊บครั้งเดียว",
+      "direction": "เล่าหน้านิ่งหลังบี๊บ",
+      "anchor": "",
+      "environment": "T47",
+      "assetNeeds": "เครื่องสแกน ไฟเขียว บัตรเทปเหลือง",
+      "cast": {
+        "G03": "W16/T16",
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json",
+        "episodes/EP002/art/props/factory_badge_scanner.svg"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "เข้างานทันพอดีครับ",
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        318,
+        375
+      ],
+      "voiceBudgetFrames": 58,
+      "pause": "ต้น 6f • ท้าย 8f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "เข้างานทันพอดีครับ",
+          "firstFrame": 318,
+          "lastFrame": 375
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S05"
+      ],
+      "takeId": "EP003_V3_S05"
+    },
+    {
+      "id": "S06",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "โต๊ะเหล็ก 22:45",
+      "tc": "00:16+00–00:19+00",
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล็อกต่ำระดับโต๊ะตาม EP002 S53",
+      "acting": "โต๊ะระดับต่ำเหมือน EP002 S53 มือถือสีอ่อนข้างถุงข้าวกับแก้ว กลุ่มกะดึก “ใครล็อกประตูโรงงาน?” มือเสื้อครีมคว่ำจอท้ายช็อต เห็นห่วงกลมที่มุม",
+      "sfx": "ไม่เล่นวิทยุท้าย EP002 ซ้ำ",
+      "direction": "ปล่อยให้อ่านแชตเอง ไม่มีเสียงยามซ้ำจาก EP002",
+      "anchor": "22:45 กลับโต๊ะเดิม EP002 S53",
+      "environment": "T47 P02",
+      "assetNeeds": "เครื่องอ่อนห่วงกลม ถุงข้าว แก้ว แชตกะดึก 22:45",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S06"
+      ],
+      "takeId": "EP003_V3_S06"
+    },
+    {
+      "id": "S07",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "ในรถรับส่ง",
+      "tc": "00:19+00–00:22+00",
+      "f0": 456,
+      "f1": 527,
+      "frames": 72,
+      "sourceLine": "ยาม ถอยเลยพี่! อย่าให้คนลง!",
+      "roles": [
+        "ยาม"
+      ],
+      "lead": 3,
+      "tail": 6,
+      "camera": "ข้ามไหล่คนขับ รับเงายามในกระจก",
+      "acting": "ข้ามไหล่คนขับผ่านกระจกเห็นยามโบก ลำไฟหน้าทาบโซ่เหมือน S01 นิ้วคนขับถอนจากปุ่มประตู",
+      "sfx": "เสียงผ่านวิทยุรถ",
+      "direction": "วิทยุยามคนเดียวกับ EP002 S53 สั่งคนขับทันที ยังไม่ให้ลง",
+      "anchor": "",
+      "environment": "N03 N01",
+      "assetNeeds": "วิทยุ ปุ่มเปิดประตู ไฟหน้ารถ โซ่",
+      "cast": {
+        "BUS": "02/02B",
+        "GUARD": "21/21B"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รถรับส่งกะดึก",
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "ถอยเลยพี่! อย่าให้คนลง!",
+      "role": "ยาม",
+      "speaker": "ยาม",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        459,
+        521
+      ],
+      "voiceBudgetFrames": 63,
+      "pause": "ต้น 3f • ท้าย 6f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "ยาม",
+          "text": "ถอยเลยพี่! อย่าให้คนลง!",
+          "firstFrame": 459,
+          "lastFrame": 521
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S07"
+      ],
+      "takeId": "EP003_V3_S07"
+    },
+    {
+      "id": "S08",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "ป้อม",
+      "tc": "00:22+00–00:25+00",
+      "f0": 528,
+      "f1": 599,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "กว้างจากรถ แยกประตูรถกับบานคนเดิน",
+      "acting": "กว้างจากรถ ประตูใหญ่คล้องโซ่ บานคนเดินด้านขวา ยามกำกุญแจเล็กถอยเข้าป้อม",
+      "sfx": "ลมเบรก",
+      "direction": "ลมเบรกนำสายตาไปที่กุญแจเล็ก",
+      "anchor": "",
+      "environment": "N01 N03",
+      "assetNeeds": "ป้อม โซ่ กุญแจเล็ก ประตูเล็กขวา",
+      "cast": {
+        "GUARD": "21/21B"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม",
+        "รถรับส่งกะดึก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S08"
+      ],
+      "takeId": "EP003_V3_S08"
+    },
+    {
+      "id": "S09",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "ข้างรั้ว",
+      "tc": "00:25+00–00:29+00",
+      "f0": 600,
+      "f1": 695,
+      "frames": 96,
+      "sourceLine": "B ถ้าเมื่อกี้พี่คนขับกดเปิดประตู…",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 0,
+      "camera": "คงแกนเดียวกับรถ เริ่มถอย",
+      "acting": "คงแกนรถ เห็น G03 เซถึงจุดที่ยามเพิ่งยืน ไหล่ชนรั้วขณะรถเริ่มถอย",
+      "sfx": "รั้วสั่นสองระลอก",
+      "direction": "เริ่มประโยคแล้วรอเธอชนรั้วสองครั้ง",
+      "anchor": "",
+      "environment": "N01 N03",
+      "assetNeeds": "รั้วรถ จุดยืนเดิมของยาม สายบัตรเหลือง",
+      "cast": {
+        "G03": "W16/T16",
+        "BUS": "02/02B"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม",
+        "รถรับส่งกะดึก"
+      ],
+      "renderReady": false,
+      "spokenText": "ถ้าเมื่อกี้พี่คนขับกดเปิดประตู…",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        602,
+        695
+      ],
+      "voiceBudgetFrames": 94,
+      "pause": "ต้น 2f • พักตาม …",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ถ้าเมื่อกี้พี่คนขับกดเปิดประตู…",
+          "firstFrame": 602,
+          "lastFrame": 695
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S09"
+      ],
+      "takeId": "EP003_V3_S09"
+    },
+    {
+      "id": "S10",
+      "scene": "ย้อนจากบัตรคิวถึงประตูรถ",
+      "visual": "ชายล้อ",
+      "tc": "00:29+00–00:32+00",
+      "f0": 696,
+      "f1": 767,
+      "frames": 72,
+      "sourceLine": "B คงได้ผู้โดยสารเพิ่มอีกคนครับ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "ต่ำข้างซุ้มล้อ ตามรถถอยขวา",
+      "acting": "กล้องต่ำล้อถอยออกไปทางขวา รักษารอยถลอกซุ้มล้อ",
+      "sfx": "ดีเซลห่างออก",
+      "direction": "อ่านต่อข้ามคัต น้ำเสียงปกติให้คนดูคิดเอง",
+      "anchor": "",
+      "environment": "P01 N03",
+      "assetNeeds": "ซุ้มล้อถลอก ล้อรถ เครื่องดีเซล",
+      "cast": {
+        "BUS": "02/02B"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ตัวรถรับส่งและช่องเก็บของ",
+        "รถรับส่งกะดึก"
+      ],
+      "renderReady": false,
+      "spokenText": "คงได้ผู้โดยสารเพิ่มอีกคนครับ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        696,
+        762
+      ],
+      "voiceBudgetFrames": 67,
+      "pause": "ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "คงได้ผู้โดยสารเพิ่มอีกคนครับ",
+          "firstFrame": 696,
+          "lastFrame": 762
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S09"
+      ],
+      "takeId": "EP003_V3_S09"
+    },
+    {
+      "id": "S11",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "ลานหน้าไลน์",
+      "tc": "00:32+00–00:35+00",
+      "f0": 768,
+      "f1": 839,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ด้านข้างลานผ่านแนวป้อม",
+      "acting": "ถ่ายข้างลาน มองทะลุแนวป้อมถึงโถง G03 สะดุ้งตามเสียงกระแทก หมุนไหล่ก่อนลากเท้ากลับเข้าไลน์",
+      "sfx": "กึงก่อนหัวหัน",
+      "direction": "กึงก่อนหันหัว ไม่ตัดไปที่โถงก่อนเห็นทิศ",
+      "anchor": "",
+      "environment": "T47 N01",
+      "assetNeeds": "ทางกลับเข้าไลน์ ประตูโถง",
+      "cast": {
+        "G03": "W16/T16"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S11"
+      ],
+      "takeId": "EP003_V3_S11"
+    },
+    {
+      "id": "S12",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "รางส่งกล่อง",
+      "tc": "00:35+00–00:39+00",
+      "f0": 840,
+      "f1": 935,
+      "frames": 96,
+      "sourceLine": "B ปกติยืนห่างกันแค่นี้…",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 6,
+      "camera": "ระดับราง เห็นมุมขวาของกล่อง",
+      "acting": "ข้างรางลาดอิสระ เห็นรอยต่อสายพานขับ กล่องไหลซ้ายติดกรอบเทปขาว คนท้ายรางแตะมุมขวา กล่องกลับตรงพ้นช่อง",
+      "sfx": "มอเตอร์กลบเสียงคน",
+      "direction": "ปล่อยท้ายก่อนคนตะโกน",
+      "anchor": "",
+      "environment": "T47 P02 N02",
+      "assetNeeds": "รางลาดอิสระ ลูกกลิ้งขับ เทปขาว กล่อง",
+      "cast": {
+        "LINE": "13/13A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก",
+        "ห้องโหลดของ"
+      ],
+      "renderReady": false,
+      "spokenText": "ปกติยืนห่างกันแค่นี้…",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        840,
+        929
+      ],
+      "voiceBudgetFrames": 90,
+      "pause": "พักตาม … • ท้าย 6f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ปกติยืนห่างกันแค่นี้…",
+          "firstFrame": 840,
+          "lastFrame": 929
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S12"
+      ],
+      "takeId": "EP003_V3_S12"
+    },
+    {
+      "id": "S13",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "หน้าเครื่อง",
+      "tc": "00:39+00–00:42+00",
+      "f0": 936,
+      "f1": 1007,
+      "frames": 72,
+      "sourceLine": "คนท้ายราง เฮ้ย! หยุดเครื่อง!",
+      "roles": [
+        "คนท้ายราง"
+      ],
+      "lead": 4,
+      "tail": 5,
+      "camera": "MS รับแนวเดิม",
+      "acting": "MS รับแนวเดิม คนท้ายรางชี้ผ่านเพื่อนไปทาง G03 ที่เซเข้าใกล้เครื่อง",
+      "sfx": "ตะโกนแข่งมอเตอร์ ทำมือให้หยุด",
+      "direction": "แข่งกับเครื่อง เน้นหยุด แยกเสียงจากยาม",
+      "anchor": "",
+      "environment": "T47 P02",
+      "assetNeeds": "เครื่องจักร ปุ่มหยุด",
+      "cast": {
+        "LINE": "13/13A",
+        "MATE": "14/C02",
+        "G03": "W16/T16"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "เฮ้ย! หยุดเครื่อง!",
+      "role": "คนท้ายราง",
+      "speaker": "คนท้ายราง",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        940,
+        1002
+      ],
+      "voiceBudgetFrames": 63,
+      "pause": "ต้น 4f • ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "คนท้ายราง",
+          "text": "เฮ้ย! หยุดเครื่อง!",
+          "firstFrame": 940,
+          "lastFrame": 1002
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S13"
+      ],
+      "takeId": "EP003_V3_S13"
+    },
+    {
+      "id": "S14",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "ปุ่มหยุด",
+      "tc": "00:42+00–00:45+00",
+      "f0": 1008,
+      "f1": 1079,
+      "frames": 72,
+      "sourceLine": "B ยังต้องตะโกนใส่หูกันเลยครับ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 6,
+      "camera": "ดันเข้าฝ่ามือบนปุ่ม",
+      "acting": "ดันเข้าฝ่ามือเพื่อนกด ลูกกลิ้งขับหยุด รางปล่อยกล่องลาดอิสระอยู่ถัดไป",
+      "sfx": "มอเตอร์ผ่อนรอบ",
+      "direction": "รับจาก S12",
+      "anchor": "",
+      "environment": "T47 P02",
+      "assetNeeds": "ปุ่มหยุด ลูกกลิ้งขับ รางลาดยังใช้ได้",
+      "cast": {
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "ยังต้องตะโกนใส่หูกันเลยครับ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1008,
+        1073
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "ท้าย 6f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ยังต้องตะโกนใส่หูกันเลยครับ",
+          "firstFrame": 1008,
+          "lastFrame": 1073
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S14"
+      ],
+      "takeId": "EP003_V3_S14"
+    },
+    {
+      "id": "S15",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "โต๊ะ",
+      "tc": "00:45+00–00:48+00",
+      "f0": 1080,
+      "f1": 1151,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ล็อกโต๊ะเต็ม 72f",
+      "acting": "กล้องระดับโต๊ะล็อก 72f จอสีอ่อนคว่ำในตำแหน่งเดิม ช้อนสั่นข้างแก้ว เงาคนหยุด",
+      "sfx": "24f เครื่องดับ 18f เงียบ 30f ครืด",
+      "direction": "ไม่มีพากย์ F1080–1103 มอเตอร์ F1104–1121 ห้อง F1122–1151 สั่น",
+      "anchor": "F1080–1103 เครื่องหมุนต่อ • F1104–1121 เสียงห้อง • F1122–1151 สั่น",
+      "environment": "T47 P02",
+      "assetNeeds": "เครื่องอ่อนคว่ำ ห่วงกลม ช้อน แก้ว โต๊ะสเตนเลส",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [
+        [
+          1080,
+          "motorTail"
+        ],
+        [
+          1104,
+          "roomTone"
+        ],
+        [
+          1122,
+          "vibrate"
+        ]
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S15"
+      ],
+      "takeId": "EP003_V3_S15"
+    },
+    {
+      "id": "S16",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "ช่องราง",
+      "tc": "00:48+00–00:51+00",
+      "f0": 1152,
+      "f1": 1223,
+      "frames": 72,
+      "sourceLine": "B เสียงแค่นี้ หันมาสองคนครับ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เก็บสองหน้าในแกนโต๊ะเดียวกัน",
+      "acting": "G03 หันก่อน สาวเสื้อครีมหันตามช้า 10f ไปทางโต๊ะเดียวกัน",
+      "sfx": "เสียงสั่นแจ้งเตือนจบ",
+      "direction": "ออกเสียงเบาลงหลังแรงสั่น ห้ามทับ S15",
+      "anchor": "F1152 G03 • F1162 WORK",
+      "environment": "T47 P02",
+      "assetNeeds": "G03 หัน F1152 เสื้อครีมหัน F1162",
+      "cast": {
+        "G03": "W16/T16",
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "เสียงแค่นี้ หันมาสองคนครับ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1152,
+        1223
+      ],
+      "voiceBudgetFrames": 72,
+      "pause": "ต่อเนื่อง",
+      "syncEvents": [
+        [
+          1152,
+          "G03"
+        ],
+        [
+          1162,
+          "WORK"
+        ]
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เสียงแค่นี้ หันมาสองคนครับ",
+          "firstFrame": 1152,
+          "lastFrame": 1223
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S16"
+      ],
+      "takeId": "EP003_V3_S16"
+    },
+    {
+      "id": "S17",
+      "scene": "เครื่องหยุด แต่โต๊ะยังดัง",
+      "visual": "คนเป็น",
+      "tc": "00:51+00–00:54+00",
+      "f0": 1224,
+      "f1": 1295,
+      "frames": 72,
+      "sourceLine": "D เจ้าของเครื่อง… หันช้ากว่ามันอีกครับ",
+      "roles": [
+        "D"
+      ],
+      "lead": 0,
+      "tail": 6,
+      "camera": "ดันผ่านไหล่เสื้อครีม",
+      "acting": "ดันผ่านไหล่เสื้อครีม เธอยกเครื่องสีอ่อนขึ้น เห็นแจ้งเตือนกลุ่มกะดึก ก้มหลบหลังโต๊ะ",
+      "sfx": "กลั้นลมหายใจ",
+      "direction": "ลงคำว่าก่อนแบบหน้าตาย แล้วเงียบให้หายใจ",
+      "anchor": "",
+      "environment": "T47 P02",
+      "assetNeeds": "เครื่องอ่อน แจ้งเตือนกลุ่มกะดึก ป้ายสมมติ",
+      "cast": {
+        "WORK": "01/C01",
+        "G03": "W16/T16"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "เจ้าของเครื่อง… หันช้ากว่ามันอีกครับ",
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1224,
+        1289
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "พักตาม … • ท้าย 6f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "เจ้าของเครื่อง… หันช้ากว่ามันอีกครับ",
+          "firstFrame": 1224,
+          "lastFrame": 1289
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S17"
+      ],
+      "takeId": "EP003_V3_S17"
+    },
+    {
+      "id": "S18",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "แชตแม่",
+      "tc": "00:54+00–00:57+00",
+      "f0": 1296,
+      "f1": 1367,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "เต็มจอ ตรึงบรรทัดแรก",
+      "acting": "เต็มจอแชตแม่ F1296–1313 อ่าน “แม่ หนูยังอยู่ข้างใน” ที่ส่งแล้ว F1314–1367 ฟอง “แม่ อย่าโทรเข้าเครื่องหนู” ขึ้นพร้อมวงรอ ค้างทั้งคู่ 54f ฟองแรกอยู่ที่เดิมตลอด ตัดไปช่องว่างใต้ฟองแรกบนจอแม่",
+      "sfx": "เสียงแตะส่งต้นช็อตและตรง F1314 ไม่ใช้เสียงรับข้อความกับฟองที่ยังค้าง",
+      "direction": "แชตเท่านั้น กดส่ง F1296 กับ F1314 ข้อความสองขึ้นวงรอ",
+      "anchor": "F1296 ฟองแรก • F1314 วงรอ • ค้าง 54f",
+      "environment": "UI",
+      "assetNeeds": "แม่ หนูยังอยู่ข้างใน • แม่ อย่าโทรเข้าเครื่องหนู • วงรอ",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [
+        [
+          1296,
+          "sent"
+        ],
+        [
+          1314,
+          "pending"
+        ]
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S18"
+      ],
+      "takeId": "EP003_V3_S18"
+    },
+    {
+      "id": "S19",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "ที่บ้าน",
+      "tc": "00:57+00–01:00+00",
+      "f0": 1368,
+      "f1": 1439,
+      "frames": 72,
+      "sourceLine": "C แม่ได้แค่บรรทัดแรกครับ",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ทาบฟองแรก เน้นที่ว่างฟองสอง",
+      "acting": "จับคู่ฟองแรกบนจอแม่ เว้นที่ว่างตรงฟองสอง แม่รีบแตะกลุ่มบ้าน",
+      "sfx": "เสียงห้องเงียบ",
+      "direction": "เน้นบรรทัดแรก",
+      "anchor": "",
+      "environment": "T26 UI",
+      "assetNeeds": "มือถือแม่ แชตขึ้นเพียงข้อความแรก โคมไฟ",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "แม่ได้แค่บรรทัดแรกครับ",
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1368,
+        1435
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "ท้าย 4f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แม่ได้แค่บรรทัดแรกครับ",
+          "firstFrame": 1368,
+          "lastFrame": 1435
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S19"
+      ],
+      "takeId": "EP003_V3_S19"
+    },
+    {
+      "id": "S20",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "กลุ่มบ้าน",
+      "tc": "01:00+00–01:04+00",
+      "f0": 1440,
+      "f1": 1535,
+      "frames": 96,
+      "sourceLine": "แม่ ใครโทรติด บอกแม่ด้วยนะลูก",
+      "roles": [
+        "แม่"
+      ],
+      "lead": 3,
+      "tail": 8,
+      "camera": "ใกล้แม่กับปุ่มอัด",
+      "acting": "CU แม่อัดเสียงในกลุ่มบ้าน หันมองนาฬิกา ปล่อยปุ่มช้ากว่าจบคำ",
+      "sfx": "เร่งปลายคำ",
+      "direction": "ห่วงลูกแต่ไม่ร้องไห้ เร่งท้ายเหมือนอัดข้อความจริง",
+      "anchor": "",
+      "environment": "T26 UI",
+      "assetNeeds": "กลุ่มบ้าน ปุ่มอัด นาฬิกา",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ใครโทรติด บอกแม่ด้วยนะลูก",
+      "role": "แม่",
+      "speaker": "แม่",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "",
+      "voiceWindow": [
+        1443,
+        1527
+      ],
+      "voiceBudgetFrames": 85,
+      "pause": "ต้น 3f • ท้าย 8f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "แม่",
+          "text": "ใครโทรติด บอกแม่ด้วยนะลูก",
+          "firstFrame": 1443,
+          "lastFrame": 1527
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S20"
+      ],
+      "takeId": "EP003_V3_S20"
+    },
+    {
+      "id": "S21",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "คำตอบ",
+      "tc": "01:04+00–01:07+00",
+      "f0": 1536,
+      "f1": 1607,
+      "frames": 72,
+      "sourceLine": "D (แห้ง สั้น) บ้านนี้แบ่งงานกันดีครับ",
+      "roles": [
+        "D"
+      ],
+      "lead": 4,
+      "tail": 5,
+      "camera": "แทรกจอเดิม ให้ข้อความไล่กัน",
+      "acting": "น้าอ้อย “เดี๋ยวน้าโทร” พ่อ “เดี๋ยวพ่อโทร” โผล่ไล่กัน",
+      "sfx": "ติ๊งสองครั้งเฉพาะฝั่งบ้าน",
+      "direction": "พูดเรียบหลังเห็นคนอาสาสองคน ไม่อ่านแชตซ้ำ",
+      "anchor": "",
+      "environment": "T26 UI",
+      "assetNeeds": "ข้อความน้าอ้อยและพ่อ ป้ายสมมติ",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "บ้านนี้แบ่งงานกันดีครับ",
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1540,
+        1602
+      ],
+      "voiceBudgetFrames": 63,
+      "pause": "ต้น 4f • ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "D",
+          "text": "บ้านนี้แบ่งงานกันดีครับ",
+          "firstFrame": 1540,
+          "lastFrame": 1602
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S21"
+      ],
+      "takeId": "EP003_V3_S21"
+    },
+    {
+      "id": "S22",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "หลังโต๊ะ",
+      "tc": "01:07+00–01:10+00",
+      "f0": 1608,
+      "f1": 1679,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ข้ามไหล่เสื้อครีม",
+      "acting": "ผ่านไหล่เสื้อครีม สายน้าอ้อยเข้า เธอกดตัด สับสวิตช์ปิดเสียง เพื่อนถอยชนศอก เครื่องหลุดลงโต๊ะ",
+      "sfx": "แรงสั่นสั้นในฝ่ามือหยุด เสียงเคสกระทบ",
+      "direction": "ตัดสายน้าอ้อยให้จบก่อนพ่อโทร ไม่ให้ติ๊งบ้านลอดโรงงาน",
+      "anchor": "จบสายน้าอ้อยก่อนพ่อเข้า",
+      "environment": "T47 P02 UI",
+      "assetNeeds": "เครื่องอ่อน สวิตช์ปิดเสียง ขอบโต๊ะ",
+      "cast": {
+        "WORK": "01/C01",
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S22"
+      ],
+      "takeId": "EP003_V3_S22"
+    },
+    {
+      "id": "S23",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "สายพ่อ",
+      "tc": "01:10+00–01:13+00",
+      "f0": 1680,
+      "f1": 1751,
+      "frames": 72,
+      "sourceLine": "B ปิดเสียงทันครับ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 6,
+      "camera": "ต่ำริมนอกโต๊ะ",
+      "acting": "ต่ำริมนอกโต๊ะ หลังสายน้าอ้อยจบ สายพ่อเข้า เห็นรูปกระดิ่งขีดขณะเธอเอื้อมคว้า",
+      "sfx": "เว้นก่อนเสียงครืด",
+      "direction": "ผ่อนว่าเสียงปิดทัน",
+      "anchor": "",
+      "environment": "T47 P02 UI",
+      "assetNeeds": "หน้าจอสายพ่อ กระดิ่งขีด เครื่องอ่อน",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "ปิดเสียงทันครับ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1680,
+        1745
+      ],
+      "voiceBudgetFrames": 66,
+      "pause": "ท้าย 6f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ปิดเสียงทันครับ",
+          "firstFrame": 1680,
+          "lastFrame": 1745
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S23"
+      ],
+      "takeId": "EP003_V3_S23"
+    },
+    {
+      "id": "S24",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "ผิวโต๊ะ",
+      "tc": "01:13+00–01:16+00",
+      "f0": 1752,
+      "f1": 1823,
+      "frames": 72,
+      "sourceLine": "D แต่โต๊ะ… สเตนเลสครับ",
+      "roles": [
+        "D"
+      ],
+      "lead": 0,
+      "tail": 3,
+      "camera": "ล็อกต่ำชิดขอบโต๊ะ",
+      "acting": "ล็อกต่ำ เครื่องสั่นกระทบช้อน มุมเคสยื่นพ้นขอบ ค้าง 8f ให้ลุ้น ปลายนิ้วปัดพลาดจนเสียสมดุล",
+      "sfx": "เว้น 14f กลางวลีให้ช้อนดัง",
+      "direction": "เว้น 14f ก่อนคำว่าสเตนเลส",
+      "anchor": "F1776–1789 งดพูด 14f • ช้อนกระทบ",
+      "environment": "T47 P02",
+      "assetNeeds": "ช้อน เครื่องอ่อน โต๊ะสเตนเลส ปลายนิ้ว",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่โต๊ะ… สเตนเลสครับ",
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        1752,
+        1820
+      ],
+      "voiceBudgetFrames": 55,
+      "pause": "พักตาม … • ท้าย 3f • กลาง 14f ตามคิวช้อน",
+      "syncEvents": [
+        [
+          1776,
+          "pause"
+        ],
+        [
+          1790,
+          "resume"
+        ]
+      ],
+      "segments": [
+        {
+          "role": "D",
+          "text": "แต่โต๊ะ… สเตนเลสครับ",
+          "firstFrame": 1752,
+          "lastFrame": 1820
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S24"
+      ],
+      "takeId": "EP003_V3_S24"
+    },
+    {
+      "id": "S25",
+      "scene": "บ้านนี้แบ่งงานกันดี",
+      "visual": "พื้น",
+      "tc": "01:16+00–01:19+00",
+      "f0": 1824,
+      "f1": 1895,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ก้มตามเครื่องตกฝั่งขวา",
+      "acting": "ก้มตามเครื่องตกพื้นขวาใกล้ทางออก G03 ก้าวเข้าหาเสียง ก้มเหนือเครื่อง ขวางทางคน",
+      "sfx": "ตึง สั่นบนพื้นแล้วเงียบ",
+      "direction": "ฟังเครื่องตก สั่น แล้วตัดเสียง",
+      "anchor": "",
+      "environment": "T47 P02",
+      "assetNeeds": "พื้นขวา ทางออก เครื่องอ่อนห่วงกลม",
+      "cast": {
+        "G03": "W16/T16",
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S25"
+      ],
+      "takeId": "EP003_V3_S25"
+    },
+    {
+      "id": "S26",
+      "scene": "ทำให้ดังอีกที",
+      "visual": "มุมสูงโถง",
+      "tc": "01:19+00–01:23+00",
+      "f0": 1896,
+      "f1": 1991,
+      "frames": 96,
+      "sourceLine": "B มือถือเครื่องเดียว ขวางไว้ทั้งแถว",
+      "roles": [
+        "B"
+      ],
+      "lead": 2,
+      "tail": 6,
+      "camera": "กว้างมุมสูงเฉียง ยึดเป็นแกน S37",
+      "acting": "มุมสูงเฉียง กลุ่มคนหมอบหลังลังกลางภาพ เว้นทางหน้าลังจากขวาไปบานเลื่อนห้องโหลดซ้าย ช่องส่งกล่องแยกจากบานนั้น",
+      "sfx": "เสียงสายตัด",
+      "direction": "เน้นตรงทางออก พักให้คนดูจำทางเดิน",
+      "anchor": "",
+      "environment": "T47 N02 P02",
+      "assetNeeds": "ลังกลาง บานเลื่อนซ้าย ช่องกล่อง ทางออกขวา เครื่องอ่อน",
+      "cast": {
+        "G03": "W16/T16",
+        "LINE": "13/13A",
+        "WORK": "01/C01",
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "ห้องโหลดของ",
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "มือถือเครื่องเดียว ขวางไว้ทั้งแถว",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        1898,
+        1985
+      ],
+      "voiceBudgetFrames": 88,
+      "pause": "ต้น 2f • ท้าย 6f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "มือถือเครื่องเดียว ขวางไว้ทั้งแถว",
+          "firstFrame": 1898,
+          "lastFrame": 1985
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S26"
+      ],
+      "takeId": "EP003_V3_S26"
+    },
+    {
+      "id": "S27",
+      "scene": "ทำให้ดังอีกที",
+      "visual": "แผน",
+      "tc": "01:23+00–01:26+00",
+      "f0": 1992,
+      "f1": 2063,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ตามนิ้วจากเทปขาวสู่มือขอยืม",
+      "acting": "คนท้ายรางชี้จากเทปขาวไปห้องโหลด เสื้อครีมแบมือขอยืมมือถือเคสแดงของเพื่อน",
+      "sfx": "นิ้วเพื่อนปลดล็อก",
+      "direction": "ให้เสียงปลดล็อกนำความคิดใหม่ ตามมือให้รู้ว่ายืมใคร",
+      "anchor": "",
+      "environment": "T47 N02 P02",
+      "assetNeeds": "มือถือแดงแถบขาว เทปขาว กล่อง",
+      "cast": {
+        "LINE": "13/13A",
+        "WORK": "01/C01",
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "ห้องโหลดของ",
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S27"
+      ],
+      "takeId": "EP003_V3_S27"
+    },
+    {
+      "id": "S28",
+      "scene": "ทำให้ดังอีกที",
+      "visual": "เครื่องแดง",
+      "tc": "01:26+00–01:30+00",
+      "f0": 2064,
+      "f1": 2159,
+      "frames": 96,
+      "sourceLine": "B เมื่อกี้กลัวดัง ตอนนี้กลัวดังไม่พอ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 2,
+      "camera": "CU มือส่งต่อเครื่องแดง",
+      "acting": "CU เพื่อนเปิดเสียงเรียกเข้าแบบไม่เล่นตัวอย่าง ส่งให้เสื้อครีมกดเบอร์แม่จากความจำ",
+      "sfx": "ไม่ให้มีเสียงเรียกในโถงตอนปรับ",
+      "direction": "ตัดน้ำเสียงระหว่างกลัวดังกับกลัวดังไม่พอ",
+      "anchor": "",
+      "environment": "T47 UI",
+      "assetNeeds": "เครื่องแดงแถบขาว เบอร์ท้าย 42 แป้นโทร",
+      "cast": {
+        "MATE": "14/C02",
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "เมื่อกี้กลัวดัง ตอนนี้กลัวดังไม่พอ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        2064,
+        2157
+      ],
+      "voiceBudgetFrames": 94,
+      "pause": "ท้าย 2f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "เมื่อกี้กลัวดัง ตอนนี้กลัวดังไม่พอ",
+          "firstFrame": 2064,
+          "lastFrame": 2157
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S28"
+      ],
+      "takeId": "EP003_V3_S28"
+    },
+    {
+      "id": "S29",
+      "scene": "ทำให้ดังอีกที",
+      "visual": "ห้องโหลด",
+      "tc": "01:30+00–01:32+00",
+      "f0": 2160,
+      "f1": 2207,
+      "frames": 48,
+      "sourceLine": "C ล่อไปฝั่งโน้น…",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "แพนซ้าย จบห้องโหลดว่าง",
+      "acting": "แพนไปซ้ายเห็นห้องโหลดว่าง บานเลื่อนเปิด ช่องกล่องมียางกันชน คนท้ายรางเตรียมกล่อง",
+      "sfx": "ข้ามเวลารอสาย",
+      "direction": "กดเสียงที่ล่อ ข้ามเวลารอสาย",
+      "anchor": "",
+      "environment": "N02 P02",
+      "assetNeeds": "บานเลื่อนเปิด ช่องส่งกล่อง ยางกันชน",
+      "cast": {
+        "LINE": "13/13A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ห้องโหลดของ",
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "ล่อไปฝั่งโน้น…",
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        2160,
+        2202
+      ],
+      "voiceBudgetFrames": 43,
+      "pause": "พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "ล่อไปฝั่งโน้น…",
+          "firstFrame": 2160,
+          "lastFrame": 2202
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S29"
+      ],
+      "takeId": "EP003_V3_S29"
+    },
+    {
+      "id": "S30",
+      "scene": "ทำให้ดังอีกที",
+      "visual": "สายเข้าใหม่",
+      "tc": "01:32+00–01:33+00",
+      "f0": 2208,
+      "f1": 2231,
+      "frames": 24,
+      "sourceLine": "แม่ ฮัลโหล",
+      "roles": [
+        "แม่"
+      ],
+      "lead": 4,
+      "tail": 0,
+      "camera": "CU แม่ เห็นท้ายเบอร์ก่อนยกหู",
+      "acting": "CU แม่รับเบอร์ไม่บันทึกลงท้าย 42 เห็นตัวเลขก่อนยกหู",
+      "sfx": "เสียงแม่พาดคัตไปที่ลูก",
+      "direction": "รับเบอร์ไม่รู้จัก ปลายเสียงต่อคัตได้ อย่าทับลูก",
+      "anchor": "",
+      "environment": "T26 UI",
+      "assetNeeds": "จอแม่ สายเข้าไม่บันทึก ลงท้าย 42",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "ฮัลโหล",
+      "role": "แม่",
+      "speaker": "แม่",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        2212,
+        2231
+      ],
+      "voiceBudgetFrames": 20,
+      "pause": "ต้น 4f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "แม่",
+          "text": "ฮัลโหล",
+          "firstFrame": 2212,
+          "lastFrame": 2231
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S30"
+      ],
+      "takeId": "EP003_V3_S30"
+    },
+    {
+      "id": "S31",
+      "scene": "ทำให้ดังอีกที",
+      "visual": "ยืมเครื่องโทร",
+      "tc": "01:33+00–01:38+00",
+      "f0": 2232,
+      "f1": 2351,
+      "frames": 120,
+      "sourceLine": "เสื้อครีม แม่ หนูเอง… นับสิบแล้วโทรกลับเบอร์นี้นะ",
+      "roles": [
+        "เสื้อครีม"
+      ],
+      "lead": 4,
+      "tail": 5,
+      "camera": "ชิดแก้ม เห็นเคสพ้นปาก",
+      "acting": "ชิดแก้ม ลดเสียงกระซิบ ยกเคสแดงให้พ้นปาก กดวางตรง 98 วิ",
+      "sfx": "ไม่ขึ้นซับล่วงหน้าว่าจะให้โทร",
+      "direction": "กระซิบชัด เน้นเบอร์นี้ ไม่ขึ้นซับล่วงหน้า วาง F2352",
+      "anchor": "F2352 วางสาย",
+      "environment": "T47",
+      "assetNeeds": "เครื่องแดงของเพื่อน ไม่ใช้เครื่องอ่อน",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "แม่ หนูเอง… นับสิบแล้วโทรกลับเบอร์นี้นะ",
+      "role": "เสื้อครีม",
+      "speaker": "เสื้อครีม",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        2236,
+        2346
+      ],
+      "voiceBudgetFrames": 111,
+      "pause": "ต้น 4f • พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "เสื้อครีม",
+          "text": "แม่ หนูเอง… นับสิบแล้วโทรกลับเบอร์นี้นะ",
+          "firstFrame": 2236,
+          "lastFrame": 2346
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S31"
+      ],
+      "takeId": "EP003_V3_S31"
+    },
+    {
+      "id": "S32",
+      "scene": "นับสิบ",
+      "visual": "บ้านแม่",
+      "tc": "01:38+00–01:41+00",
+      "f0": 2352,
+      "f1": 2423,
+      "frames": 72,
+      "sourceLine": "แม่ หนึ่ง… สอง…",
+      "roles": [
+        "แม่"
+      ],
+      "lead": 24,
+      "tail": 0,
+      "camera": "ล็อกประวัติสาย ไม่เลื่อนแถวแรก",
+      "acting": "จอแม่กลับสู่ประวัติสายเข้า เน้นเบอร์ล่าสุดลงท้าย 42 นิ้วรอเหนือแถวบน",
+      "sfx": "นับที่เหลือในใจ ไม่ใส่เสียงนาฬิกา",
+      "direction": "วาง F2352 หนึ่ง F2376 สอง F2400 นับต่อในใจ",
+      "anchor": "F2376 หนึ่ง • F2400 สอง",
+      "environment": "T26 UI",
+      "assetNeeds": "เบอร์ล่าสุด 42 กราฟิก 1–2",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "หนึ่ง… สอง…",
+      "role": "แม่",
+      "speaker": "แม่",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        2376,
+        2423
+      ],
+      "voiceBudgetFrames": 48,
+      "pause": "ต้น 24f • พักตาม …",
+      "syncEvents": [
+        [
+          2376,
+          "หนึ่ง"
+        ],
+        [
+          2400,
+          "สอง"
+        ]
+      ],
+      "segments": [
+        {
+          "role": "แม่",
+          "text": "หนึ่ง… สอง…",
+          "firstFrame": 2376,
+          "lastFrame": 2423
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S32"
+      ],
+      "takeId": "EP003_V3_S32"
+    },
+    {
+      "id": "S33",
+      "scene": "นับสิบ",
+      "visual": "รางลาด",
+      "tc": "01:41+00–01:44+00",
+      "f0": 2424,
+      "f1": 2495,
+      "frames": 72,
+      "sourceLine": "C แต่ถ้าแม่โทรก่อนกล่องพ้นช่อง…",
+      "roles": [
+        "C"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "คืนมุม S12 ตามกล่องซ้าย",
+      "acting": "คืนมุม S12 วางแดงหงายในกล่องเตี้ย เจ้าของมือปล่อยก่อนคนท้ายรางผลักไปซ้ายตามรางลาด",
+      "sfx": "ลูกกลิ้งเบาจนได้ยินเสียงหายใจ",
+      "direction": "ลดเสียงถาม ไม่เฉลยว่าจะผ่านหรือเปล่า",
+      "anchor": "F2424/2448/2472 นับในใจ 3–5",
+      "environment": "T47 P02 N02",
+      "assetNeeds": "เคสแดงในกล่อง รางลาดอิสระ เลข 3–5",
+      "cast": {
+        "WORK": "01/C01",
+        "LINE": "13/13A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "กล่องกับรางและโต๊ะเหล็ก",
+        "ห้องโหลดของ"
+      ],
+      "renderReady": false,
+      "spokenText": "แต่ถ้าแม่โทรก่อนกล่องพ้นช่อง…",
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        2424,
+        2491
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "พักตาม … • ท้าย 4f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "C",
+          "text": "แต่ถ้าแม่โทรก่อนกล่องพ้นช่อง…",
+          "firstFrame": 2424,
+          "lastFrame": 2491
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S33"
+      ],
+      "takeId": "EP003_V3_S33"
+    },
+    {
+      "id": "S34",
+      "scene": "นับสิบ",
+      "visual": "ติด",
+      "tc": "01:44+00–01:47+00",
+      "f0": 2496,
+      "f1": 2567,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ต่ำริมเทปขาว เห็นระยะเอื้อม",
+      "acting": "ต่ำริมเทปขาว มุมกล่องเกี่ยว คนท้ายรางเอื้อมไม่ถึง ต้องขยับเข่าหลบลัง G03 เอียงหูแต่ยังไม่ย้ายเท้า",
+      "sfx": "กึก G03 เริ่มเอียงหู",
+      "direction": "กึกแล้วรอลมหายใจ ไม่ใส่ติ๊ก",
+      "anchor": "F2496/2520/2544 เลข 6–8",
+      "environment": "N02 P02",
+      "assetNeeds": "มุมกล่อง เทปขาว ลัง เลข 6–8",
+      "cast": {
+        "LINE": "13/13A",
+        "G03": "W16/T16"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ห้องโหลดของ",
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S34"
+      ],
+      "takeId": "EP003_V3_S34"
+    },
+    {
+      "id": "S35",
+      "scene": "นับสิบ",
+      "visual": "นิ้วแม่",
+      "tc": "01:47+00–01:50+00",
+      "f0": 2568,
+      "f1": 2639,
+      "frames": 72,
+      "sourceLine": "แม่ (ข่มเสียงให้นิ่ง) เก้า… สิบ… (ชะงัก) เบอร์นี้นะลูก",
+      "roles": [
+        "แม่"
+      ],
+      "lead": 0,
+      "tail": 0,
+      "camera": "คืนจอแม่ ตรึงแถวเบอร์ 42",
+      "acting": "คืนจอแม่ เลข 9 อยู่เหนือมือ F2592 แม่พูดสิบ แบนเนอร์ “แม่ อย่าโทรเข้าเครื่องหนู” มาแทนเลข ค้างถึง F2639 โดยไม่เลื่อนประวัติสาย แม่ชะงักแล้วทวนคำ เน้นเฉพาะแถวลงท้าย 42 ใต้แบนเนอร์ นิ้วลงแตะตรงรอยตัด",
+      "sfx": "ติ๊งฝั่งแม่เท่านั้น ไม่มีเวลาให้เทียบ",
+      "direction": "เก้า F2568 สิบ F2592 แชตเพิ่งถึง ทวนเบอร์นี้นะลูก แตะโทร F2640",
+      "anchor": "F2568 เก้า • F2592 สิบและแชต • แตะ F2640",
+      "environment": "T26 UI",
+      "assetNeeds": "เลข 9 แบนเนอร์ห้ามโทรทับเลขสิบ ประวัติสาย",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "เก้า… สิบ… เบอร์นี้นะลูก",
+      "role": "แม่",
+      "speaker": "แม่",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        2568,
+        2639
+      ],
+      "voiceBudgetFrames": 72,
+      "pause": "พักตาม …",
+      "syncEvents": [
+        [
+          2568,
+          "เก้า"
+        ],
+        [
+          2592,
+          "สิบ"
+        ],
+        [
+          2592,
+          "message"
+        ]
+      ],
+      "segments": [
+        {
+          "role": "แม่",
+          "text": "เก้า… สิบ… เบอร์นี้นะลูก",
+          "firstFrame": 2568,
+          "lastFrame": 2639
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S35"
+      ],
+      "takeId": "EP003_V3_S35"
+    },
+    {
+      "id": "S36",
+      "scene": "นับสิบ",
+      "visual": "นิ้วคนท้ายราง",
+      "tc": "01:50+00–01:53+00",
+      "f0": 2640,
+      "f1": 2711,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ทาบนิ้วโทรกับนิ้วแก้มุมกล่อง",
+      "acting": "ทาบนิ้วกดโทรที่ 110 กับมือคนท้ายรางคืนมุมเดิม แถบเฉียงขาวของเคสแดงเห็นในกล่อง แตะมุมขวา กล่องหมุนตรง ท้ายกล่องพ้นกรอบ F2696 แล้วไปหยุดบนยาง",
+      "sfx": "เงียบ 16f หลังพ้นก่อนเสียงแรก F2712",
+      "direction": "กล่องพ้น F2696 เงียบอีก 16f ก่อนเรียก",
+      "anchor": "F2696 กล่องพ้น • เว้น 16f",
+      "environment": "N02 P02",
+      "assetNeeds": "เคสแดง กล่อง เทปขาว ราง ยางกันชน",
+      "cast": {
+        "LINE": "13/13A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "ห้องโหลดของ",
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [
+        [
+          2640,
+          "call"
+        ],
+        [
+          2696,
+          "boxClear"
+        ]
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S36"
+      ],
+      "takeId": "EP003_V3_S36"
+    },
+    {
+      "id": "S37",
+      "scene": "ทางออกด้านขวา",
+      "visual": "ห้องโหลดและทางออก",
+      "tc": "01:53+00–02:03+00",
+      "f0": 2712,
+      "f1": 2951,
+      "frames": 240,
+      "sourceLine": "B คราวนี้แม่โทรติดแล้วครับ… / C แต่ไม่มีใครกดรับ",
+      "roles": [
+        "B",
+        "C"
+      ],
+      "lead": 72,
+      "tail": 4,
+      "camera": "คืนมุม S26 ล็อกภาพเดียว 240f",
+      "acting": "คืนมุมสูงเฉียง S26 ล็อก 10 วิ ไม่ตัด 113–116 แดงสว่างในห้องโหลด G03 หันจากขวาไปซ้าย 116–120 เดินหน้าลังเข้าบานเลื่อน คนท้ายรางกำมือจับด้านนอก ขยับบานแล้วชะงักก่อนชนส้น ข้อนิ้วเกร็ง 120–123 ส้นพ้น F2880 ดึงบานเดิมปิดรวดเดียว กวักมือ เพื่อนที่ให้ยืมเครื่องแดงออกทางขวานำกลุ่ม มือทั้งสองว่าง",
+      "sfx": "113–116 ให้เสียงเรียกจากซ้ายเล่าก่อน B เริ่ม 116 C เริ่ม 120 ลดเสียงเรียกเมื่อบานปิด",
+      "direction": "เสียงเรียกนำ 72f B โล่ง C ลงสั้นตรงรับ",
+      "anchor": "F2712 เรียกซ้าย • F2784 B • F2880 C เมื่อส้นพ้น ดึงบานปิด",
+      "environment": "N02 T47 P02",
+      "assetNeeds": "เครื่องแดงซ้าย เครื่องอ่อนขวา บานเลื่อน ลัง ช่องออกขวา",
+      "cast": {
+        "G03": "W16/T16",
+        "LINE": "13/13A",
+        "MATE": "14/C02",
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T47/scene.json"
+      ],
+      "requestedAssets": [
+        "ห้องโหลดของ",
+        "กล่องกับรางและโต๊ะเหล็ก"
+      ],
+      "renderReady": false,
+      "spokenText": "คราวนี้แม่โทรติดแล้วครับ… แต่ไม่มีใครกดรับ",
+      "role": "B → C",
+      "speaker": "ผู้เล่า B → ผู้เล่า C",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        2784,
+        2947
+      ],
+      "voiceBudgetFrames": 164,
+      "pause": "ต้น 72f • พักตาม … • ท้าย 4f • B 96f / C 68f",
+      "syncEvents": [
+        [
+          2712,
+          "ringLeft"
+        ],
+        [
+          2784,
+          "B"
+        ],
+        [
+          2880,
+          "C"
+        ]
+      ],
+      "segments": [
+        {
+          "role": "B",
+          "text": "คราวนี้แม่โทรติดแล้วครับ…",
+          "firstFrame": 2784,
+          "lastFrame": 2879
+        },
+        {
+          "role": "C",
+          "text": "แต่ไม่มีใครกดรับ",
+          "firstFrame": 2880,
+          "lastFrame": 2947
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S37_B",
+        "EP003_V3_S37_C"
+      ],
+      "takeId": "EP003_V3_S37_B / EP003_V3_S37_C"
+    },
+    {
+      "id": "S38",
+      "scene": "ทางออกด้านขวา",
+      "visual": "รั้ว",
+      "tc": "02:03+00–02:06+00",
+      "f0": 2952,
+      "f1": 3023,
+      "frames": 72,
+      "sourceLine": "B รั้วใหญ่ยังล็อกอยู่ครับ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "กว้างเฉียงรับกลุ่มไปขวา",
+      "acting": "กว้างเฉียงแกนเดียวกับ S39 รับคนวิ่งจากซ้ายไปขวาต่อ S37 ให้โซ่บานรถอยู่ซ้าย บานคนเดินขวา ยามออกจากป้อม กุญแจเล็กในมือ",
+      "sfx": "ฝีเท้าหยุด",
+      "direction": "กดคำว่ายังล็อก",
+      "anchor": "",
+      "environment": "N01",
+      "assetNeeds": "โซ่ประตูรถซ้าย ประตูเล็กขวา ป้อม",
+      "cast": {
+        "GUARD": "21/21B",
+        "WORK": "01/C01",
+        "LINE": "13/13A",
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "รั้วใหญ่ยังล็อกอยู่ครับ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        2952,
+        3018
+      ],
+      "voiceBudgetFrames": 67,
+      "pause": "ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "รั้วใหญ่ยังล็อกอยู่ครับ",
+          "firstFrame": 2952,
+          "lastFrame": 3018
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S38"
+      ],
+      "takeId": "EP003_V3_S38"
+    },
+    {
+      "id": "S39",
+      "scene": "ทางออกด้านขวา",
+      "visual": "บานคนเดิน",
+      "tc": "02:06+00–02:09+00",
+      "f0": 3024,
+      "f1": 3095,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ข้างมือไขบานคนเดิน ยังคงรั้วซ้ายในภาพ",
+      "acting": "เฉียงข้าง มือล้วงดอกเล็กไขประตูคนเดินด้านขวา ให้เห็นโซ่บานรถซ้ายยังตึง",
+      "sfx": "กลอนขยับ หลีกจังหวะกริ๊กเปิดเรื่อง",
+      "direction": "กลอนคนละเสียงกับ S01",
+      "anchor": "",
+      "environment": "N01",
+      "assetNeeds": "กุญแจเล็ก โซ่ยังตึง",
+      "cast": {
+        "GUARD": "21/21B"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S39"
+      ],
+      "takeId": "EP003_V3_S39"
+    },
+    {
+      "id": "S40",
+      "scene": "ทางออกด้านขวา",
+      "visual": "นอกโรงงาน",
+      "tc": "02:09+00–02:12+00",
+      "f0": 3096,
+      "f1": 3167,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ถอยรับกลุ่มออกขวา",
+      "acting": "ถอยรับกลุ่มคนออกขวา เสื้อครีมรั้งบานให้คนท้ายรางผ่านแล้วปิด มองมือเปล่าทั้งสองข้าง",
+      "sfx": "ลมหายใจคลาย",
+      "direction": "ให้ลมหายใจแทนคำว่ารอด",
+      "anchor": "",
+      "environment": "N01",
+      "assetNeeds": "บานเล็ก มือเปล่า",
+      "cast": {
+        "WORK": "01/C01",
+        "LINE": "13/13A",
+        "MATE": "14/C02"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S40"
+      ],
+      "takeId": "EP003_V3_S40"
+    },
+    {
+      "id": "S41",
+      "scene": "ข่าวถึงแม่",
+      "visual": "ยืมโทรศัพท์",
+      "tc": "02:12+00–02:14+00",
+      "f0": 3168,
+      "f1": 3215,
+      "frames": 48,
+      "sourceLine": "B มือถือสองเครื่อง…",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ระดับมือ ยามยื่นจากด้านข้าง",
+      "acting": "ยามเห็นเธอมองกลับไป ยื่นเครื่องสีเข้มในซองพับให้ เธอรับด้วยสองมือ",
+      "sfx": "เสียงเรียกไกลจางตามระยะ",
+      "direction": "เล่าต่อถึง S42 ในลมเดียว",
+      "anchor": "",
+      "environment": "N01",
+      "assetNeeds": "เครื่องเข้มซองพับของยาม",
+      "cast": {
+        "GUARD": "21/21B",
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "มือถือสองเครื่อง…",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        3168,
+        3215
+      ],
+      "voiceBudgetFrames": 48,
+      "pause": "พักตาม …",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "มือถือสองเครื่อง…",
+          "firstFrame": 3168,
+          "lastFrame": 3215
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S41"
+      ],
+      "takeId": "EP003_V3_S41"
+    },
+    {
+      "id": "S42",
+      "scene": "ข่าวถึงแม่",
+      "visual": "มือถือยาม",
+      "tc": "02:14+00–02:16+00",
+      "f0": 3216,
+      "f1": 3263,
+      "frames": 48,
+      "sourceLine": "B ยังอยู่ข้างในครับ",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ตัดข้ามเวลาพิมพ์ เข้าใกล้ปุ่มส่ง",
+      "acting": "ข้ามเวลาพิมพ์ เข้าใกล้ปุ่มส่ง SMS ใต้นิ้วเสื้อครีม กดส่งแล้วทาบจอแม่",
+      "sfx": "ตัดตรงนิ้วปล่อย",
+      "direction": "ลดท้ายให้ข้อความถึงแม่ทำหน้าที่ต่อ",
+      "anchor": "",
+      "environment": "N01 UI",
+      "assetNeeds": "เครื่องเข้ม ซองพับ SMS ถึงแม่",
+      "cast": {
+        "WORK": "01/C01"
+      },
+      "candidateFiles": [
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [
+        "รั้วโรงงานกับป้อมยาม"
+      ],
+      "renderReady": false,
+      "spokenText": "ยังอยู่ข้างในครับ",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        3216,
+        3259
+      ],
+      "voiceBudgetFrames": 44,
+      "pause": "ท้าย 4f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ยังอยู่ข้างในครับ",
+          "firstFrame": 3216,
+          "lastFrame": 3259
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S41"
+      ],
+      "takeId": "EP003_V3_S41"
+    },
+    {
+      "id": "S43",
+      "scene": "ข่าวถึงแม่",
+      "visual": "บ้านแม่",
+      "tc": "02:16+00–02:19+00",
+      "f0": 3264,
+      "f1": 3335,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ค้างจอแม่ 72f เก็บเงาไหล่",
+      "acting": "จอแม่ “แม่ หนูออกมาแล้ว ยืมมือถือพี่ยาม” จากเบอร์ใหม่ ค้างอ่าน 72f เห็นเงาแม่ผ่อนหัวไหล่",
+      "sfx": "เสียงข้อความเดียวแล้วลมหายใจออก",
+      "direction": "ข้อความเข้าแล้วถอนหายใจ ไม่อ่าน SMS ทับ",
+      "anchor": "ค้าง SMS 72f",
+      "environment": "T26 UI",
+      "assetNeeds": "แม่ หนูออกมาแล้ว ยืมมือถือพี่ยาม • เบอร์ใหม่",
+      "cast": {
+        "HOME": "27/27A"
+      },
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json",
+        "episodes/EP002/art/overlays/village_chat_rumor.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S43"
+      ],
+      "takeId": "EP003_V3_S43"
+    },
+    {
+      "id": "S44",
+      "scene": "ผู้โดยสารข้างล่าง",
+      "visual": "รถรับส่ง 23:05",
+      "tc": "02:19+00–02:22+00",
+      "f0": 3336,
+      "f1": 3407,
+      "frames": 72,
+      "sourceLine": "B ส่วนรถที่ถอยไปเมื่อกี้…",
+      "roles": [
+        "B"
+      ],
+      "lead": 0,
+      "tail": 4,
+      "camera": "ย้อนไปซุ้มล้อเดิม เงยหากระจก",
+      "acting": "สมุทรปราการ ข้างอู่ มองผ่านประตูหน้า รอยถลอกซุ้มล้อเดิม S10 อยู่ขอบล่าง รับเสียงดับเครื่อง เงยถึงคนขับนับแถวสุดท้ายในกระจกแล้วพยักหน้า ผู้โดยสารจากหอพักยังอยู่ครบ รับพื้นรถใต้เท้าพวกเขาในช็อตถัดไป",
+      "sfx": "เสียงดีเซลดับ",
+      "direction": "ทิ้งวลีให้ดีเซลดับ",
+      "anchor": "",
+      "environment": "N03 P01",
+      "assetNeeds": "อู่ 23:05 รอยถลอก กระจกหลัง ผู้โดยสารครบ",
+      "cast": {
+        "BUS": "02/02B",
+        "RUN": "21/21A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รถรับส่งกะดึก",
+        "ตัวรถรับส่งและช่องเก็บของ"
+      ],
+      "renderReady": false,
+      "spokenText": "ส่วนรถที่ถอยไปเมื่อกี้…",
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "voice": "Charon",
+      "status": "HOLD • ฉากและ WAV",
+      "timingNote": "",
+      "voiceWindow": [
+        3336,
+        3403
+      ],
+      "voiceBudgetFrames": 68,
+      "pause": "พักตาม … • ท้าย 4f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "B",
+          "text": "ส่วนรถที่ถอยไปเมื่อกี้…",
+          "firstFrame": 3336,
+          "lastFrame": 3403
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S44"
+      ],
+      "takeId": "EP003_V3_S44"
+    },
+    {
+      "id": "S45",
+      "scene": "ผู้โดยสารข้างล่าง",
+      "visual": "พื้นรถ",
+      "tc": "02:22+00–02:25+00",
+      "f0": 3408,
+      "f1": 3479,
+      "frames": 72,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "ต่ำข้างรองเท้า เก็บมือลอย",
+      "acting": "ต่ำข้างรองเท้าผู้โดยสาร ฝาพื้นสะเทือน ฝ่ามือลอยค้างยังไม่เคาะตอบ",
+      "sfx": "ก๊อก ก๊อก จากล่างเท่านั้น",
+      "direction": "ก๊อกสองครั้งจากล่างเท่านั้น ไม่มีเคาะตอบ",
+      "anchor": "เคาะสองครั้งจากล่าง",
+      "environment": "N03 P01",
+      "assetNeeds": "ฝาพื้นปิด บานพับ รองเท้าผู้โดยสาร",
+      "cast": {
+        "RUN": "21/21A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รถรับส่งกะดึก",
+        "ตัวรถรับส่งและช่องเก็บของ"
+      ],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 72f",
+      "syncEvents": [],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S45"
+      ],
+      "takeId": "EP003_V3_S45"
+    },
+    {
+      "id": "S46",
+      "scene": "ผู้โดยสารข้างล่าง",
+      "visual": "ใต้เบาะ",
+      "tc": "02:25+00–02:27+00",
+      "f0": 3480,
+      "f1": 3527,
+      "frames": 48,
+      "sourceLine": "ผู้โดยสาร (กระซิบ) พี่… เรานับครบแล้วนี่",
+      "roles": [
+        "ผู้โดยสาร"
+      ],
+      "lead": 0,
+      "tail": 5,
+      "camera": "เลื่อนเข้ารอยต่อ ไม่เปิดฝา",
+      "acting": "เลื่อนเข้ารอยต่อฝาพื้น นิ้วลอยค้าง ตัดก่อนใครเคาะตอบ ห้ามเห็นข้างใต้",
+      "sfx": "จบลมก่อนดำ",
+      "direction": "กระซิบเหมือนกลัวคนใต้รถได้ยิน จบก่อนดำ",
+      "anchor": "ยังไม่เคาะตอบ",
+      "environment": "N03 P01",
+      "assetNeeds": "รอยต่อใต้เบาะ มือยังค้าง",
+      "cast": {
+        "RUN": "21/21A"
+      },
+      "candidateFiles": [],
+      "requestedAssets": [
+        "รถรับส่งกะดึก",
+        "ตัวรถรับส่งและช่องเก็บของ"
+      ],
+      "renderReady": false,
+      "spokenText": "พี่… เรานับครบแล้วนี่",
+      "role": "ผู้โดยสาร",
+      "speaker": "ผู้โดยสาร",
+      "voice": null,
+      "status": "HOLD • รอเสียงและฉาก",
+      "timingNote": "ตรวจเทคจริง",
+      "voiceWindow": [
+        3480,
+        3522
+      ],
+      "voiceBudgetFrames": 43,
+      "pause": "พักตาม … • ท้าย 5f",
+      "syncEvents": [],
+      "segments": [
+        {
+          "role": "ผู้โดยสาร",
+          "text": "พี่… เรานับครบแล้วนี่",
+          "firstFrame": 3480,
+          "lastFrame": 3522
+        }
+      ],
+      "takeIds": [
+        "EP003_V3_S46"
+      ],
+      "takeId": "EP003_V3_S46"
+    },
+    {
+      "id": "S47",
+      "scene": "ผู้โดยสารข้างล่าง",
+      "visual": "การ์ดท้าย",
+      "tc": "02:27+00–02:29+00",
+      "f0": 3528,
+      "f1": 3575,
+      "frames": 48,
+      "sourceLine": "—",
+      "roles": [],
+      "lead": 0,
+      "tail": 0,
+      "camera": "การ์ดนิ่งเต็มจอ",
+      "acting": "EP004 • รถรับส่ง",
+      "sfx": "เงียบ 48f",
+      "direction": "เงียบทั้งเสียงพูด เพลง และเอฟเฟกต์ 48f",
+      "anchor": "F3528–3575 เงียบ 48f",
+      "environment": "CARD",
+      "assetNeeds": "EP004 • รถรับส่ง",
+      "cast": {},
+      "candidateFiles": [
+        "episodes/EP002/art/overlays/ep003_endcard.html"
+      ],
+      "requestedAssets": [],
+      "renderReady": false,
+      "spokenText": "",
+      "role": "—",
+      "speaker": "—",
+      "voice": null,
+      "status": "HOLD • ฉากและมิกซ์",
+      "timingNote": "",
+      "voiceWindow": null,
+      "voiceBudgetFrames": 0,
+      "pause": "งดพูด 48f",
+      "syncEvents": [
+        [
+          3528,
+          "silence"
+        ]
+      ],
+      "segments": [],
+      "takeIds": [
+        "EP003_V3_S47"
+      ],
+      "takeId": "EP003_V3_S47"
+    }
+  ],
+  "takes": [
+    {
+      "id": "EP003_V3_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "พี่ยามขังตัวเองไว้กับซอมบี้ครับ",
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 69,
+      "direction": "กดคำว่าตัวเอง ให้กริ๊ก F18 แทรกแล้วเห็นว่าอยู่ฝั่งเดียวกัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "พี่ยามขังตัวเองไว้กับซอมบี้ครับ",
+      "normalizedPreview": "พี่ยามขังตัวเองไว้กับซอมบี้ครับ",
+      "cacheKey": "4043d68cc733bdb0c743361d2d5dca44638e45bc27419b8fb3f05a8a17fd87ba",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S02",
+      "shotIds": [
+        "S02",
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย แล้วทั้งกะต้องลุ้น… อย่าให้แม่โทรมาล่ะครับ?",
+      "f0": 72,
+      "f1": 239,
+      "frames": 168,
+      "delay": 0,
+      "voiceBudgetFrames": 163,
+      "direction": "กลับเสียงคุย รับ Signature ที่ F72 ห้ามอ่านชื่อช่องซ้ำ / ย้ำอย่าให้แม่โทรมา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย แล้วทั้งกะต้องลุ้น… อย่าให้แม่โทรมาล่ะครับ?",
+      "normalizedPreview": "ถ้าเกิดว่า… ซอมบี้ระบาดในประเทศไทย แล้วทั้งกะต้องลุ้น… อย่าให้แม่โทรมาล่ะครับ?",
+      "cacheKey": "c8eaf8c841a6fe8c8bf80a463e73d81fa4fa99ff15d80ad6a90c5fa547c2b064",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "พี่เสื้อฟ้าทิ้งคิวโรงพยาบาลมา…",
+      "f0": 240,
+      "f1": 311,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 72,
+      "direction": "ทิ้งท้ายให้รับคำเข้างาน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "พี่เสื้อฟ้าทิ้งคิวโรงพยาบาลมา…",
+      "normalizedPreview": "พี่เสื้อฟ้าทิ้งคิวโรงพยาบาลมา…",
+      "cacheKey": "3d31174f771735baf1455b11b996dfeb84c623586031cc42fdc4a986c405b196",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "เข้างานทันพอดีครับ",
+      "f0": 312,
+      "f1": 383,
+      "frames": 72,
+      "delay": 6,
+      "voiceBudgetFrames": 58,
+      "direction": "เล่าหน้านิ่งหลังบี๊บ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "เข้างานทันพอดีครับ",
+      "normalizedPreview": "เข้างานทันพอดีครับ",
+      "cacheKey": "8991eb49158bb56717ecb523ec2f274883a970358814b11f11b83cd7cb03cd39",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยให้อ่านแชตเอง ไม่มีเสียงยามซ้ำจาก EP002",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "role": "ยาม",
+      "speaker": "ยาม",
+      "spokenText": "ถอยเลยพี่! อย่าให้คนลง!",
+      "f0": 456,
+      "f1": 527,
+      "frames": 72,
+      "delay": 3,
+      "voiceBudgetFrames": 63,
+      "direction": "วิทยุยามคนเดียวกับ EP002 S53 สั่งคนขับทันที ยังไม่ให้ลง",
+      "syncEvents": [],
+      "castRole": "GUARD",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 528,
+      "f1": 599,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ลมเบรกนำสายตาไปที่กุญแจเล็ก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S09",
+      "shotIds": [
+        "S09",
+        "S10"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ถ้าเมื่อกี้พี่คนขับกดเปิดประตู… คงได้ผู้โดยสารเพิ่มอีกคนครับ",
+      "f0": 600,
+      "f1": 767,
+      "frames": 168,
+      "delay": 2,
+      "voiceBudgetFrames": 161,
+      "direction": "เริ่มประโยคแล้วรอเธอชนรั้วสองครั้ง / อ่านต่อข้ามคัต น้ำเสียงปกติให้คนดูคิดเอง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ถ้าเมื่อกี้พี่คนขับกดเปิดประตู… คงได้ผู้โดยสารเพิ่มอีกคนครับ",
+      "normalizedPreview": "ถ้าเมื่อกี้พี่คนขับกดเปิดประตู… คงได้ผู้โดยสารเพิ่มอีกคนครับ",
+      "cacheKey": "f52ce47d457ac0f8b1f528fb3695532a0cb7db1e7315589eee0c5d6ca3141a31",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 768,
+      "f1": 839,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กึงก่อนหันหัว ไม่ตัดไปที่โถงก่อนเห็นทิศ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ปกติยืนห่างกันแค่นี้…",
+      "f0": 840,
+      "f1": 935,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 90,
+      "direction": "ปล่อยท้ายก่อนคนตะโกน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ปกติยืนห่างกันแค่นี้…",
+      "normalizedPreview": "ปกติยืนห่างกันแค่นี้…",
+      "cacheKey": "edad899ef8b78e399d6ec42e478dfe248c05ca0bcbb1821ebc2ca68eb32d2f64",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "role": "คนท้ายราง",
+      "speaker": "คนท้ายราง",
+      "spokenText": "เฮ้ย! หยุดเครื่อง!",
+      "f0": 936,
+      "f1": 1007,
+      "frames": 72,
+      "delay": 4,
+      "voiceBudgetFrames": 63,
+      "direction": "แข่งกับเครื่อง เน้นหยุด แยกเสียงจากยาม",
+      "syncEvents": [],
+      "castRole": "LINE",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ยังต้องตะโกนใส่หูกันเลยครับ",
+      "f0": 1008,
+      "f1": 1079,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 66,
+      "direction": "รับจาก S12",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ยังต้องตะโกนใส่หูกันเลยครับ",
+      "normalizedPreview": "ยังต้องตะโกนใส่หูกันเลยครับ",
+      "cacheKey": "f13f163059482e679a2226aa395afa9ad9bf1b4458377e619abea7a16df96006",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1080,
+      "f1": 1151,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่มีพากย์ F1080–1103 มอเตอร์ F1104–1121 ห้อง F1122–1151 สั่น",
+      "syncEvents": [
+        [
+          1080,
+          "motorTail"
+        ],
+        [
+          1104,
+          "roomTone"
+        ],
+        [
+          1122,
+          "vibrate"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เสียงแค่นี้ หันมาสองคนครับ",
+      "f0": 1152,
+      "f1": 1223,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 72,
+      "direction": "ออกเสียงเบาลงหลังแรงสั่น ห้ามทับ S15",
+      "syncEvents": [
+        [
+          1152,
+          "G03"
+        ],
+        [
+          1162,
+          "WORK"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เสียงแค่นี้ หันมาสองคนครับ",
+      "normalizedPreview": "เสียงแค่นี้ หันมาสองคนครับ",
+      "cacheKey": "93977a00e64d70b63c074a85f3eacff3dd56724b846bc42421f53b7979c25654",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "เจ้าของเครื่อง… หันช้ากว่ามันอีกครับ",
+      "f0": 1224,
+      "f1": 1295,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 66,
+      "direction": "ลงคำว่าก่อนแบบหน้าตาย แล้วเงียบให้หายใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "เจ้าของเครื่อง… หันช้ากว่ามันอีกครับ",
+      "normalizedPreview": "เจ้าของเครื่อง… หันช้ากว่ามันอีกครับ",
+      "cacheKey": "ca58faf6c4c426275f1d3084513294cbc2fd4f5a4e65d559ffde6e20f0c5ff87",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1296,
+      "f1": 1367,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "แชตเท่านั้น กดส่ง F1296 กับ F1314 ข้อความสองขึ้นวงรอ",
+      "syncEvents": [
+        [
+          1296,
+          "sent"
+        ],
+        [
+          1314,
+          "pending"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แม่ได้แค่บรรทัดแรกครับ",
+      "f0": 1368,
+      "f1": 1439,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "เน้นบรรทัดแรก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แม่ได้แค่บรรทัดแรกครับ",
+      "normalizedPreview": "แม่ได้แค่บรรทัดแรกครับ",
+      "cacheKey": "8ea155b8d2cf6e186e06e150d6392761b4599b4724266186b0c24eaf27ec0248",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "role": "แม่",
+      "speaker": "แม่",
+      "spokenText": "ใครโทรติด บอกแม่ด้วยนะลูก",
+      "f0": 1440,
+      "f1": 1535,
+      "frames": 96,
+      "delay": 3,
+      "voiceBudgetFrames": 85,
+      "direction": "ห่วงลูกแต่ไม่ร้องไห้ เร่งท้ายเหมือนอัดข้อความจริง",
+      "syncEvents": [],
+      "castRole": "HOME",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "บ้านนี้แบ่งงานกันดีครับ",
+      "f0": 1536,
+      "f1": 1607,
+      "frames": 72,
+      "delay": 4,
+      "voiceBudgetFrames": 63,
+      "direction": "พูดเรียบหลังเห็นคนอาสาสองคน ไม่อ่านแชตซ้ำ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "บ้านนี้แบ่งงานกันดีครับ",
+      "normalizedPreview": "บ้านนี้แบ่งงานกันดีครับ",
+      "cacheKey": "444d2400dd2a8aa3f02492b931a2858d071eae63c6b6643fb7a5dea2ffcdb3e5",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1608,
+      "f1": 1679,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดสายน้าอ้อยให้จบก่อนพ่อโทร ไม่ให้ติ๊งบ้านลอดโรงงาน",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ปิดเสียงทันครับ",
+      "f0": 1680,
+      "f1": 1751,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 66,
+      "direction": "ผ่อนว่าเสียงปิดทัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ปิดเสียงทันครับ",
+      "normalizedPreview": "ปิดเสียงทันครับ",
+      "cacheKey": "c7e39c80a263052af350f5431e6dc997513ed6f9bdafbe39f69b9df84e479dd4",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า D",
+      "spokenText": "แต่โต๊ะ… สเตนเลสครับ",
+      "f0": 1752,
+      "f1": 1823,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 55,
+      "direction": "เว้น 14f ก่อนคำว่าสเตนเลส",
+      "syncEvents": [
+        [
+          1776,
+          "pause"
+        ],
+        [
+          1790,
+          "resume"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "deadpan",
+      "speech": "แต่โต๊ะ… สเตนเลสครับ",
+      "normalizedPreview": "แต่โต๊ะ… สเตนเลสครับ",
+      "cacheKey": "dd479e2d2c521bc06ff4ad3d4c6ef05102fbfdcaec7581864dce148c56adcba5",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1824,
+      "f1": 1895,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ฟังเครื่องตก สั่น แล้วตัดเสียง",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "มือถือเครื่องเดียว ขวางไว้ทั้งแถว",
+      "f0": 1896,
+      "f1": 1991,
+      "frames": 96,
+      "delay": 2,
+      "voiceBudgetFrames": 88,
+      "direction": "เน้นตรงทางออก พักให้คนดูจำทางเดิน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "มือถือเครื่องเดียว ขวางไว้ทั้งแถว",
+      "normalizedPreview": "มือถือเครื่องเดียว ขวางไว้ทั้งแถว",
+      "cacheKey": "f293b03d7da0217af76426b0b56047c4f313b410c183811a0c5ec4960000f3f8",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1992,
+      "f1": 2063,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เสียงปลดล็อกนำความคิดใหม่ ตามมือให้รู้ว่ายืมใคร",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "เมื่อกี้กลัวดัง ตอนนี้กลัวดังไม่พอ",
+      "f0": 2064,
+      "f1": 2159,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 94,
+      "direction": "ตัดน้ำเสียงระหว่างกลัวดังกับกลัวดังไม่พอ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "เมื่อกี้กลัวดัง ตอนนี้กลัวดังไม่พอ",
+      "normalizedPreview": "เมื่อกี้กลัวดัง ตอนนี้กลัวดังไม่พอ",
+      "cacheKey": "de654394219f81e684ae4522ac7214cff6c87024d175406a8eeb87e700d40b29",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "ล่อไปฝั่งโน้น…",
+      "f0": 2160,
+      "f1": 2207,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 43,
+      "direction": "กดเสียงที่ล่อ ข้ามเวลารอสาย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "ล่อไปฝั่งโน้น…",
+      "normalizedPreview": "ล่อไปฝั่งโน้น…",
+      "cacheKey": "b1a10943f7795c74020292b8e353d7a6aca86ac0eff454afeef2017472a126cd",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "role": "แม่",
+      "speaker": "แม่",
+      "spokenText": "ฮัลโหล",
+      "f0": 2208,
+      "f1": 2231,
+      "frames": 24,
+      "delay": 4,
+      "voiceBudgetFrames": 20,
+      "direction": "รับเบอร์ไม่รู้จัก ปลายเสียงต่อคัตได้ อย่าทับลูก",
+      "syncEvents": [],
+      "castRole": "HOME",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "role": "เสื้อครีม",
+      "speaker": "เสื้อครีม",
+      "spokenText": "แม่ หนูเอง… นับสิบแล้วโทรกลับเบอร์นี้นะ",
+      "f0": 2232,
+      "f1": 2351,
+      "frames": 120,
+      "delay": 4,
+      "voiceBudgetFrames": 111,
+      "direction": "กระซิบชัด เน้นเบอร์นี้ ไม่ขึ้นซับล่วงหน้า วาง F2352",
+      "syncEvents": [],
+      "castRole": "WORK",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "role": "แม่",
+      "speaker": "แม่",
+      "spokenText": "หนึ่ง… สอง…",
+      "f0": 2352,
+      "f1": 2423,
+      "frames": 72,
+      "delay": 24,
+      "voiceBudgetFrames": 48,
+      "direction": "วาง F2352 หนึ่ง F2376 สอง F2400 นับต่อในใจ",
+      "syncEvents": [
+        [
+          2376,
+          "หนึ่ง"
+        ],
+        [
+          2400,
+          "สอง"
+        ]
+      ],
+      "castRole": "HOME",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แต่ถ้าแม่โทรก่อนกล่องพ้นช่อง…",
+      "f0": 2424,
+      "f1": 2495,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "ลดเสียงถาม ไม่เฉลยว่าจะผ่านหรือเปล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แต่ถ้าแม่โทรก่อนกล่องพ้นช่อง…",
+      "normalizedPreview": "แต่ถ้าแม่โทรก่อนกล่องพ้นช่อง…",
+      "cacheKey": "06c75111cc18839316409d6ff63d1c56567439d4fb866f669989cffc11ef0572",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2496,
+      "f1": 2567,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กึกแล้วรอลมหายใจ ไม่ใส่ติ๊ก",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "role": "แม่",
+      "speaker": "แม่",
+      "spokenText": "เก้า… สิบ… เบอร์นี้นะลูก",
+      "f0": 2568,
+      "f1": 2639,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 72,
+      "direction": "เก้า F2568 สิบ F2592 แชตเพิ่งถึง ทวนเบอร์นี้นะลูก แตะโทร F2640",
+      "syncEvents": [
+        [
+          2568,
+          "เก้า"
+        ],
+        [
+          2592,
+          "สิบ"
+        ],
+        [
+          2592,
+          "message"
+        ]
+      ],
+      "castRole": "HOME",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2640,
+      "f1": 2711,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กล่องพ้น F2696 เงียบอีก 16f ก่อนเรียก",
+      "syncEvents": [
+        [
+          2640,
+          "call"
+        ],
+        [
+          2696,
+          "boxClear"
+        ]
+      ],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S37_B",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "คราวนี้แม่โทรติดแล้วครับ…",
+      "f0": 2712,
+      "f1": 2879,
+      "frames": 168,
+      "delay": 72,
+      "voiceBudgetFrames": 96,
+      "direction": "เสียงเรียกนำ 72f B โล่ง C ลงสั้นตรงรับ",
+      "syncEvents": [
+        [
+          2712,
+          "ringLeft"
+        ],
+        [
+          2784,
+          "B"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "คราวนี้แม่โทรติดแล้วครับ…",
+      "normalizedPreview": "คราวนี้แม่โทรติดแล้วครับ…",
+      "cacheKey": "10f0b011464c0a5ef924dff45c0883025324315d996d820c59acb3548387a224",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S37_C",
+      "shotIds": [
+        "S37"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า C",
+      "spokenText": "แต่ไม่มีใครกดรับ",
+      "f0": 2880,
+      "f1": 2951,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "เสียงเรียกนำ 72f B โล่ง C ลงสั้นตรงรับ",
+      "syncEvents": [
+        [
+          2880,
+          "C"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "suspense",
+      "speech": "แต่ไม่มีใครกดรับ",
+      "normalizedPreview": "แต่ไม่มีใครกดรับ",
+      "cacheKey": "d3d5fffcbecb36ae8b6e9d24e11b7c4b8839b611cb995242a3448e44f94fc8f4",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "รั้วใหญ่ยังล็อกอยู่ครับ",
+      "f0": 2952,
+      "f1": 3023,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 67,
+      "direction": "กดคำว่ายังล็อก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "รั้วใหญ่ยังล็อกอยู่ครับ",
+      "normalizedPreview": "รั้วใหญ่ยังล็อกอยู่ครับ",
+      "cacheKey": "3ac8c5b72a428c3c0aca3a28f017940aff079f351c04777801f9beace747e236",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3024,
+      "f1": 3095,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "กลอนคนละเสียงกับ S01",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3096,
+      "f1": 3167,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ลมหายใจแทนคำว่ารอด",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S41",
+      "shotIds": [
+        "S41",
+        "S42"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "มือถือสองเครื่อง… ยังอยู่ข้างในครับ",
+      "f0": 3168,
+      "f1": 3263,
+      "frames": 96,
+      "delay": 0,
+      "voiceBudgetFrames": 92,
+      "direction": "เล่าต่อถึง S42 ในลมเดียว / ลดท้ายให้ข้อความถึงแม่ทำหน้าที่ต่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "มือถือสองเครื่อง… ยังอยู่ข้างในครับ",
+      "normalizedPreview": "มือถือสองเครื่อง… ยังอยู่ข้างในครับ",
+      "cacheKey": "fe2272586aeaa7f604da4bfd0957087bbc7d71d1e03fc13c4cdd8a93a8263de9",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3264,
+      "f1": 3335,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ข้อความเข้าแล้วถอนหายใจ ไม่อ่าน SMS ทับ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า B",
+      "spokenText": "ส่วนรถที่ถอยไปเมื่อกี้…",
+      "f0": 3336,
+      "f1": 3407,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 68,
+      "direction": "ทิ้งวลีให้ดีเซลดับ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "emotion": "conversational",
+      "speech": "ส่วนรถที่ถอยไปเมื่อกี้…",
+      "normalizedPreview": "ส่วนรถที่ถอยไปเมื่อกี้…",
+      "cacheKey": "6c505cc4fcfb596323980536ca1d11fcc408f05b3933cf9546edf92cba42aa67",
+      "cache": "ไม่พบในเครื่อง • ตรวจ VM"
+    },
+    {
+      "id": "EP003_V3_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3408,
+      "f1": 3479,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ก๊อกสองครั้งจากล่างเท่านั้น ไม่มีเคาะตอบ",
+      "syncEvents": [],
+      "cache": "งดพากย์"
+    },
+    {
+      "id": "EP003_V3_S46",
+      "shotIds": [
+        "S46"
+      ],
+      "role": "ผู้โดยสาร",
+      "speaker": "ผู้โดยสาร",
+      "spokenText": "พี่… เรานับครบแล้วนี่",
+      "f0": 3480,
+      "f1": 3527,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 43,
+      "direction": "กระซิบเหมือนกลัวคนใต้รถได้ยิน จบก่อนดำ",
+      "syncEvents": [],
+      "castRole": "RUN",
+      "cache": "รอยืนยันเสียง"
+    },
+    {
+      "id": "EP003_V3_S47",
+      "shotIds": [
+        "S47"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 3528,
+      "f1": 3575,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เงียบทั้งเสียงพูด เพลง และเอฟเฟกต์ 48f",
+      "syncEvents": [
+        [
+          3528,
+          "silence"
+        ]
+      ],
+      "cache": "งดพากย์"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S03",
+      "f0": 144,
+      "f1": 239
+    },
+    {
+      "id": "S04",
+      "f0": 240,
+      "f1": 311
+    },
+    {
+      "id": "S05",
+      "f0": 312,
+      "f1": 383
+    },
+    {
+      "id": "S06",
+      "f0": 384,
+      "f1": 455
+    },
+    {
+      "id": "S07",
+      "f0": 456,
+      "f1": 527
+    },
+    {
+      "id": "S08",
+      "f0": 528,
+      "f1": 599
+    },
+    {
+      "id": "S09",
+      "f0": 600,
+      "f1": 695
+    },
+    {
+      "id": "S10",
+      "f0": 696,
+      "f1": 767
+    },
+    {
+      "id": "S11",
+      "f0": 768,
+      "f1": 839
+    },
+    {
+      "id": "S12",
+      "f0": 840,
+      "f1": 935
+    },
+    {
+      "id": "S13",
+      "f0": 936,
+      "f1": 1007
+    },
+    {
+      "id": "S14",
+      "f0": 1008,
+      "f1": 1079
+    },
+    {
+      "id": "S15",
+      "f0": 1080,
+      "f1": 1151
+    },
+    {
+      "id": "S16",
+      "f0": 1152,
+      "f1": 1223
+    },
+    {
+      "id": "S17",
+      "f0": 1224,
+      "f1": 1295
+    },
+    {
+      "id": "S18",
+      "f0": 1296,
+      "f1": 1367
+    },
+    {
+      "id": "S19",
+      "f0": 1368,
+      "f1": 1439
+    },
+    {
+      "id": "S20",
+      "f0": 1440,
+      "f1": 1535
+    },
+    {
+      "id": "S21",
+      "f0": 1536,
+      "f1": 1607
+    },
+    {
+      "id": "S22",
+      "f0": 1608,
+      "f1": 1679
+    },
+    {
+      "id": "S23",
+      "f0": 1680,
+      "f1": 1751
+    },
+    {
+      "id": "S24",
+      "f0": 1752,
+      "f1": 1823
+    },
+    {
+      "id": "S25",
+      "f0": 1824,
+      "f1": 1895
+    },
+    {
+      "id": "S26",
+      "f0": 1896,
+      "f1": 1991
+    },
+    {
+      "id": "S27",
+      "f0": 1992,
+      "f1": 2063
+    },
+    {
+      "id": "S28",
+      "f0": 2064,
+      "f1": 2159
+    },
+    {
+      "id": "S29",
+      "f0": 2160,
+      "f1": 2207
+    },
+    {
+      "id": "S30",
+      "f0": 2208,
+      "f1": 2231
+    },
+    {
+      "id": "S31",
+      "f0": 2232,
+      "f1": 2351
+    },
+    {
+      "id": "S32",
+      "f0": 2352,
+      "f1": 2423
+    },
+    {
+      "id": "S33",
+      "f0": 2424,
+      "f1": 2495
+    },
+    {
+      "id": "S34",
+      "f0": 2496,
+      "f1": 2567
+    },
+    {
+      "id": "S35",
+      "f0": 2568,
+      "f1": 2639
+    },
+    {
+      "id": "S36",
+      "f0": 2640,
+      "f1": 2711
+    },
+    {
+      "id": "S37",
+      "f0": 2712,
+      "f1": 2951
+    },
+    {
+      "id": "S38",
+      "f0": 2952,
+      "f1": 3023
+    },
+    {
+      "id": "S39",
+      "f0": 3024,
+      "f1": 3095
+    },
+    {
+      "id": "S40",
+      "f0": 3096,
+      "f1": 3167
+    },
+    {
+      "id": "S41",
+      "f0": 3168,
+      "f1": 3215
+    },
+    {
+      "id": "S42",
+      "f0": 3216,
+      "f1": 3263
+    },
+    {
+      "id": "S43",
+      "f0": 3264,
+      "f1": 3335
+    },
+    {
+      "id": "S44",
+      "f0": 3336,
+      "f1": 3407
+    },
+    {
+      "id": "S45",
+      "f0": 3408,
+      "f1": 3479
+    },
+    {
+      "id": "S46",
+      "f0": 3480,
+      "f1": 3527
+    },
+    {
+      "id": "S47",
+      "f0": 3528,
+      "f1": 3575
+    }
+  ]
+}

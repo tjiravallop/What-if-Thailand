@@ -75,3 +75,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 ```
 
 - [EP002 OneScene ตาราง V4 / V4.1](episodes/EP002/onescene_v1/production/EP002_V4_1.xlsx) • [คำอ่านและ JSON](episodes/EP002/onescene_v1/production/README.md) • รอ 00 ตรวจ ไม่มีเสียงใหม่
+
+- [EP003 ตารางเทียบ V3 และ V3.1](episodes/EP003/onescene_v1/production/EP003_V3_1.xlsx) • [ชุดคำอ่านและ JSON](episodes/EP003/onescene_v1/production/README.md) • รอตรวจ ไม่มีการสร้างเสียงใหม่
