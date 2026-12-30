@@ -12,6 +12,8 @@ Signal Studio ผลิตแอนิเมชันแนวตั้งภา
 
 **[คลังเรฟการกำกับ](docs/references/README.md)** · [REF_002 เปรียบเทียบคลิป](docs/references/REF_002_THAI_2D_MILLION_BENCHMARK.md) · [REF_003 ถอดเทคนิคจากคลิปไปทดลองกับงานใหม่](docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md)
 
+[REF_004 กำกับความลุ้น น้ำเสียง SFX และจังหวะคัต](docs/references/REF_004_SUSPENSE_SOUND_AND_CUTS.md) · [วิธีใช้ใน wit-reel-direction](.agents/skills/wit-reel-direction/SKILL.md)
+
 ## รับงานต่อในแชตใหม่
 
 คัดลอกข้อความนี้ได้ทั้งใน Codex, Claude Code, Gemini หรือ Cursor

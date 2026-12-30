@@ -32,6 +32,7 @@
 | **EP002 · OneScene** | [EP002 V3 · วันนี้ห้ามขาดงาน](episodes/EP002/onescene_v1/EP002_STORY_V3.md) | 53 ช็อต 140 วิ · [อ่านสรุปการตรวจสามทีม](episodes/S01-story/ONESCENE_AUDIT_EP001-003.md) |
 | **EP003 · OneScene** | [EP003 V2 · แม่ อย่าเพิ่งโทร](episodes/EP003/onescene_v1/EP003_STORY_V2.md) | 47 ช็อต 149 วิ · [อ่านสรุปการตรวจสามทีม](episodes/S01-story/ONESCENE_AUDIT_EP001-003.md) |
 | **เทคนิคกำกับจากคลิปต้นทาง** | [REF_003](docs/references/REF_003_REUSABLE_DIRECTION_TECHNIQUES.md) · [คลังเรฟ](docs/references/README.md) | ฮุก ระยะภาพ การแสดง พร็อพเฉลย จังหวะคัต ซับ และวิธีทดสอบ พร้อมเวลาอ้างอิงและข้อจำกัดด้านเสียง |
+| **กำกับความลุ้นและเสียง** | [REF_004](docs/references/REF_004_SUSPENSE_SOUND_AND_CUTS.md) · [wit-reel-direction](.agents/skills/wit-reel-direction/SKILL.md) | 6 หมวด 10 คลิป ดูสถานะหลักฐานเสียงรายคลิปใน §8 ก่อนอ้าง |
 
 ---
 

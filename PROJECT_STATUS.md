@@ -1,5 +1,7 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 28 ธ.ค. 2026)
 
+**งานกำกับข้ามตอน** · [wit-reel-direction](.agents/skills/wit-reel-direction/SKILL.md) ใช้ [REF_004](docs/references/REF_004_SUSPENSE_SOUND_AND_CUTS.md) ร่วมกับ REF_003 สำหรับความลุ้นและซิงก์เสียง ฟังรอบใหม่ 5/10 คลิป เหลือ I01, I05, I07, I08, I09 ตรวจเสียงเต็ม ไม่มีการเปลี่ยน Production
+
 > **ทิศทางล่าสุดจากเจ้าของ:** ระบบผลิตหลักคือ **Stage 2.5D (HD-2D, Three.js + SwiftShader) + P9 + Studio + Gemini TTS + QC/Delivery** · **EP001 จะรีบูตใหม่ทั้งหมดบนระบบ 2.5D** (งาน EP001 2D ยุคเก่า V1/V2/v1.4 และประวัติก่อน 2.5D ปิดเข้า Archive ที่ [`docs/archive/PROJECT_STATUS_PRE_25D.md`](docs/archive/PROJECT_STATUS_PRE_25D.md) — ไม่ต้องเปิดอ่านเป็นค่าเริ่มต้น) · **เสียงและ Asset ที่ใช้ซ้ำได้** (Signature B, Charon TTS, Casting, P9, `T14–T48`) รวมไว้ใน [ASSET_INDEX.md](ASSET_INDEX.md) · โฟลเดอร์ Drive หลัก: [`What if : Thailand`](https://drive.google.com/drive/folders/1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD) (`1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD`)
 
 ---
