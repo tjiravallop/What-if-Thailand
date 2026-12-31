@@ -136,7 +136,8 @@ function paintActor(member){
  if(id==='05'){
   rect(g,-53,-410,6.4,510,ink);rect(g,-52,-410,4.6,510,'#bac9cb');rect(g,-50,-410,1.5,510,'#fdf8de')
  }
- if(terrainPose)P9.drawPart(g,{angle:0,pair:id+'/'+id+'A',face,motion:'idleBreath'},terrainPose.p,'motion')
+ if(terrainPose&&lab?.dry)inspectPose(terrainPose.p,id)
+ else if(terrainPose)P9.drawPart(g,{angle:0,pair:id+'/'+id+'A',face,motion:'idleBreath'},terrainPose.p,'motion')
  else stageActor(id,x,y,z,angle,action,u,face,mod,grey)
  if(n===26&&id==='02'){
   const q={emotion:'Happy',actingStyle:'Cinematic',onsetFrames:16,startFrame:1540,holdFrames:60,releaseFrames:0,intensity:100}
@@ -190,6 +191,11 @@ function movieFrame(i,f,r){
  if(i===2){const slip=ease((t-.33)*2);g.scale(1+.28*slip,1+.28*slip);g.rotate(.12*slip);g.translate(0,-60*slip)}
  g.translate(-270,-480)
  if(i===34){g.translate(270,480);g.scale(1.16,1.16);g.translate(-270,-480-58*(1-cue.channels.strapPass))}
+ if(lab?.dry){
+  if(i===8)stopCamera(f)
+  for(const member of cast)paintActor(member)
+  inspectFrame();g.restore();return
+ }
  if(i===8)moveTrain(f)
  g.drawImage(plate.canvas,0,0)
  if(atStop(i))foldingPanels(f)
@@ -225,6 +231,8 @@ function movieFrame(i,f,r){
  g.restore()
  const v=g.createRadialGradient(270,450,180,270,450,620)
  v.addColorStop(0,'#15223b00');v.addColorStop(1,'#0e1a313f');g.fillStyle=v;g.fillRect(0,0,540,960)
+ if(lab?.minute!=null)grade(f)
+ if(lab?.probe)return g.canvas
  return g.canvas.toDataURL('image/jpeg',.955).split(',')[1]
 }
 

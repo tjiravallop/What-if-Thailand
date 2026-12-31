@@ -52,7 +52,8 @@ if __name__=='__main__':
  server=ThreadingHTTPServer(('127.0.0.1',0),Files)
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as pw:
-  b=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--disable-accelerated-2d-canvas','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+  hardware=os.getenv('WIT_LAB') and os.getenv('WIT_GPU')=='1'
+  b=pw.chromium.launch(executable_path=os.getenv('CHROME') or shutil.which('chromium'),args=['--enable-gpu'] if hardware else ['--disable-accelerated-2d-canvas','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
   p=b.new_page()
   p.on('pageerror',lambda e:print(e,flush=True))
   p.goto(url(here/'index.html'))

@@ -2,19 +2,41 @@
 import subprocess,base64,os,json,hashlib
 
 def render(p,here,root,rows,locked,frames,args):
- dest=root/'motion_pass04'
+ lab=os.environ.get('WIT_LAB')
+ dest=root/('production_lab/clips' if lab else 'motion_pass04')
+ dest.mkdir(parents=True,exist_ok=True)
+ options=json.loads(lab or '{}')
+ p.evaluate('o=>window.labOptions=o',options)
  dest.mkdir(exist_ok=True)
  lib=root/'input/creative/library'
  terrain=subprocess.check_output(['git','show','ba19f6cd8a1ffb466824b275fde8d96dbcafd986:creative/library/terrain/terrain_adapter.js'],cwd=here,text=True)
  for source in [(lib/'motion/adapter.js').read_text(),terrain,(lib/'expression/expression.js').read_text()]:
   p.add_script_tag(content=source)
  p.evaluate('s=>{const module={exports:{}};Function("module","require",s)(module,{});window.flow=module.exports}',(lib/'motion/interaction2/flow.cjs').read_text())
- script='\n'.join((here/file).read_text() for file in ('stage.js','grip.js','motion.js','opening.js'))
- p.evaluate('(s)=>{window.movie=Function(s+";return movieFrame")()}',script)
+ script='\n'.join((here/file).read_text() for file in ('stage.js','grip.js','motion.js','opening.js','lab.js'))
+ p.evaluate('(s)=>{window.movie=Function(s+";window.stats=()=>({issues:Array.from(issues.values()),joints});return movieFrame")()}',script)
  order=list(map(int,args)) if args else list(range(1,50))
  # Feed inserts use frames from this same pass.
  for n in [29,3,14,13]:
   if n in order:order.remove(n);order.insert(0,n)
+ if options.get('probe'):
+  from lab import benchmark
+  benchmark(p,frames)
+  return
+ if options.get('dry'):
+  coverage={}
+  for n in order:
+   if n in locked or n in (2,47):continue
+   row=rows[n-1]
+   last=24 if n==1 else row['f1']+1
+   p.evaluate('window.castSeen={}')
+   p.evaluate('([i,f,e,r])=>{for(;f<e;f++)movie(i,f,r)}',[n,row['f0'],last,frames[n-1]])
+   coverage[row['id']]=last-row['f0']
+  report=p.evaluate('stats()')
+  report['coverage']=coverage
+  (dest.parent/'preflight.json').write_text(json.dumps(report,indent=2))
+  print('preflight',sum(coverage.values()),report['joints'],len(report['issues']))
+  return
  for n in order:
   shot=rows[n-1]
   start,end=shot['f0'],shot['f1']+1

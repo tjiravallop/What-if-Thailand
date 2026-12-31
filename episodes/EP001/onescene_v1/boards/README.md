@@ -48,3 +48,47 @@ The assembler checks each MP4 against its JSON sidecar, inherited shots and sour
 - S03, S09–11 and S13 use 05/Z05. S29, S30 and S32 use 05/05A. S22–23 and S27 use frames from the corresponding clips. S15 and S18 use simulated crowd lanes. S25 moves the pass with the hand.
 - This internal cut uses a synthesized ambience and effects guide from the motion events. It contains no final narration, dialogue or PA. No paid call is involved. Check the Google TTS cache, voice timing and rights before mastering.
 - Review the S06 handoff, S17 door occlusion, S20 turn and S41–43 queue at speed. The inherited S45–46 badge close-ups still differ in sharpness. S48–49 retain the original restrained turn. Requires visual and listening sign-off before release.
+
+## Production lab (optional, internal, EP001 V5.1 only)
+
+Use the same WORK, prepared inputs and Python/Chromium/FFmpeg environment as Pass04.
+Output goes to $WORK/production_lab. Use a separate WORK per machine. Run from boards.
+
+    python test_lab.py
+    python lab.py plan
+    python lab.py audit
+    python lab.py probe --lod --minute 1140
+    python lab.py trial --shots 41 42 --lod --minute 1140 --workers 2
+    python lab.py preview
+    python lab.py review
+
+plan joins script, art and motion by shot and verifies half-open frame ranges.
+film.json references the approved opening shots, not approval of new renders.
+Provide --voice DIR with TAKE_ID.wav and optional --groups JSON mapping take IDs to
+arrays of phrases preserving the script. timing.json estimates boundaries from
+text length and 10 ms energy windows. Check the longest pause before บางจาก at
+2064 and คุณ at 3132 by ear. S48 also tests silence at 3120–3131. Missing,
+silent and overflowing takes need attention. No transcription, paid calls or
+narration mix. The draft audio contains effects only.
+
+audit samples projected limbs, face overlap and the skewer handoff. Review flagged
+ranges in motion. It cannot prove 3D contact or catch all occlusions. Check coverage
+for excluded inserts and locked footage. review runs continuity checks on the
+actual Pass04 export (override --video). preview extracts hook/contact/reveal
+from that export. For fresh cuts use trial with consecutive --shots e.g. 1 2 3 4 5,
+10 through 14, or 45 through 49. Inspect transitions before full render.
+
+render defaults to all shots. Repeat identical flags for plan, render and assemble.
+Local workers draw batches from a queue, sources before inserts. To split across
+two hosts append --nodes 2 --node 0 or --nodes 2 --node 1 to render on identical
+inputs. Copy each node's new MP4/JSON pairs into a clean coordinator production_lab/clips
+then run plan and assemble there. No remote launch or credential transfer.
+Use identical browser builds and WIT_GPU settings per cache. Changes to shared
+art/code invalidate broadly. Voice changes only update timing. assemble refuses
+stale clips and checks lab-review.mp4. One invocation per WORK at a time.
+
+WIT_GPU=1 requests acceleration. Confirm probe.json device first. VP8 timing
+measures encoding pre-rendered S41 frames, not complete H.264 export.
+--minute is minutes since midnight, an experimental evening tint on newly
+drawn frames only. --lod changes distant grey extras at 4/6 world units.
+Inspect cuts against locked footage before adopting either option.

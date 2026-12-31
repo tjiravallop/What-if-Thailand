@@ -60,11 +60,23 @@ function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,
  }
  setupHands(p,id)
  if(projection)projection(c,p);else c.setTransform(k,0,0,k,540,1184)
+ if(projection&&window.labOptions?.dry){inspectPose(p,id);return}
  P9.drawPart(c,{angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action},p,'motion')
  if(projection)return
  const o=plane(c.canvas,x,y+134*r,z,270*r,324*r)
  o.rotation.y=Math.atan2(cam.position.x-x,cam.position.z-z);o.renderOrder=3
- if(grey)o.material.color.set('#63758e')
+ if(grey){
+  o.material.color.set('#63758e')
+  if(window.labOptions?.lod){
+   const distance=cam.position.distanceTo(V(x,y,z))
+   if(distance>4)o.material.color.set(distance>6?'#405166':'#8496a8')
+   if(distance>6){
+    const matte=canvas(135,162)
+    matte.drawImage(c.canvas,0,0,135,162);matte.globalCompositeOperation='source-in'
+    matte.fillStyle='#c9d5df';matte.fillRect(0,0,135,162);o.material.map=tex(matte.canvas)
+   }
+  }
+ }
  shadow(x,y,z,.32,.16)
  const point=(a,b,d=.025)=>o.localToWorld(V(a*r,(-b-134)*r,d))
  return {p,point,hand:i=>point(...p.arms[i].hand.slice(0,2))}

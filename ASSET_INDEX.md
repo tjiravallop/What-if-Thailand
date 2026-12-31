@@ -83,3 +83,6 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 - EP001 V5 • [Shot list](episodes/EP001/onescene_v1/production/EP001_V5.xlsx) และ JSON คู่กัน • HOLD รอตรวจรายช็อต
 
 - EP001 V5.1 • [เทียบคำเล่า](episodes/EP001/onescene_v1/production/EP001_V5_1.xlsx) กับ JSON ชื่อเดียวกัน • รอรีวิว ใช้ takes เป็นหน่วยอ่าน แก้ TSV แล้วรัน revise_voice.py
+
+## EP001 internal production lab
+episodes/EP001/onescene_v1/boards/{lab.py,lab.js,test_lab.py,README.md} — optional preflight, timing, queue, trial and review. Generated reports and clips under WORK/production_lab outside Git.

@@ -65,3 +65,6 @@
 - EP001 V5 ล็อกบทโดย 00 @fda8474 • ตาราง 49 ช็อตใน episodes/EP001/onescene_v1/production • HOLD ตรวจ VM, S02/34 และฉากก่อน Render ไม่มี Paid API
 
 - EP001 V5.1 • [คำเล่าต่อเนื่อง](episodes/EP001/onescene_v1/production/EP001_V5_1.txt) รอ 00 ตรวจ • 22 เทคพูดตรงกับ 49 ช็อต V5 เดิม ยังคงล็อก V5 จนอนุมัติ ตรวจ preset S02/34 และ cache VM ก่อนผลิต ไม่ได้เจนเสียง
+
+## EP001 V5.1 production lab
+Opt-in boards/lab.py on wit/ep001/production-lab. Pass04 unchanged. Local S41–42 trial 144 frames, two workers. Audit covered 2712 projected frames, 14 review ranges. Real voice alignment and physical VM performance unverified.
