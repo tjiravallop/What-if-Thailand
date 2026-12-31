@@ -86,3 +86,7 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 
 ## EP001 internal production lab
 episodes/EP001/onescene_v1/boards/{lab.py,lab.js,test_lab.py,README.md} — optional preflight, timing, queue, trial and review. Generated reports and clips under WORK/production_lab outside Git.
+
+## P9 Rig F
+- .agents/skills/wit-production/scripts/angle.js — P9.fit, outfit build and per-head skin palette for 90 human and 30 infected heads.
+- creative/pose_rig/p9/motion/{motion.js,test_fit.js} — projection, layer order and browser regression. Evaluate the async function in test_fit.js after loading the board scripts. Use angle.js and motion.js from the same revision.

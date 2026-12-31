@@ -119,9 +119,9 @@ def closure(ids):
 def catalog(options,voice):
     arts=json.loads((art/'ep001_shot_asset_manifest.json').read_text())['shots']
     files=[here/name for name in ('stage.js','grip.js','motion.js','lab.js','motion.py','stills.py')]
-    files+=[mot/'onescene.mjs',rig/'output/f3-rig.js',rig/'output/f3-wardrobe.js',lib/'angle.js',
+    files+=[mot/'onescene.mjs',rig/'output/f3-rig.js',rig/'output/f3-wardrobe.js',here.parents[3]/'.agents/skills/wit-production/scripts/angle.js',
             lib/'bts_layout.js',lib/'bts_stage.js',engine/'glb_loader.js',lib/'vendor/three.min.js',
-            rig/'p9/hands/hands.js',rig/'p9/motion/motion.js',rig.parent/'environments/stage_25d_art/p3/MATERIAL_LIBRARY.json']
+            rig/'p9/hands/hands.js',here.parents[3]/'creative/pose_rig/p9/motion/motion.js',rig.parent/'environments/stage_25d_art/p3/MATERIAL_LIBRARY.json']
     files+=[root/'input/creative/library'/f for f in ('motion/adapter.js','expression/expression.js','motion/interaction2/flow.cjs')]
     files.extend(sorted(p for p in art.rglob('*') if p.suffix in ('.png','.glb','.js')))
     common=hashof([hashof(p) for p in files]+[os.getenv('WIT_GPU','0')])

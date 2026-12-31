@@ -68,3 +68,6 @@
 
 ## EP001 V5.1 production lab
 Opt-in boards/lab.py on wit/ep001/production-lab. Pass04 unchanged. Local S41–42 trial 144 frames, two workers. Audit covered 2712 projected frames, 14 review ranges. Real voice alignment and physical VM performance unverified.
+
+## Rig F • wit/rig/approved-f
+Owner approved F proportions and portrait-based skin for the full P9 cast. Updated angle.js and motion.js as a pair. EP001 board loader and lab cache read both from this checkout. Existing Pass04 exports are unchanged. Full episode playback and contact review remain separate from pose checks.

@@ -57,7 +57,7 @@ if __name__=='__main__':
   p=b.new_page()
   p.on('pageerror',lambda e:print(e,flush=True))
   p.goto(url(here/'index.html'))
-  for js in [lib/'vendor/three.min.js',rig/'output/f3-rig.js',rig/'output/f3-wardrobe.js',lib/'angle.js',rig/'p9/hands/hands.js',rig/'p9/motion/motion.js',lib/'bts_layout.js',lib/'bts_stage.js',engine/'glb_loader.js',art/'sets/asok_stairs_ep001_kit.js']:
+  for js in [lib/'vendor/three.min.js',rig/'output/f3-rig.js',rig/'output/f3-wardrobe.js',here.parents[3]/'.agents/skills/wit-production/scripts/angle.js',rig/'p9/hands/hands.js',here.parents[3]/'creative/pose_rig/p9/motion/motion.js',lib/'bts_layout.js',lib/'bts_stage.js',engine/'glb_loader.js',art/'sets/asok_stairs_ep001_kit.js']:
    p.add_script_tag(url=url(js))
   images={v.stem:url(v) for v in art.rglob('*.png') if 'contact_sheet' not in str(v)}
   for k,i in [("drop",3),("guard",29)]:

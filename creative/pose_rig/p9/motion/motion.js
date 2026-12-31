@@ -218,7 +218,9 @@ globalThis.F3Motion=(()=>{
    const waist=woman?17:elder?25:kid?21:20
    const bust=woman?24:elder?24.5:22.7
    const end=(woman?25:23)+Math.max(0,hem-79)*.13
-   return 'M-7 0 Q-23 6 -23 14 Q-'+bust+' 31 -'+waist+' 55 Q-'+waist+' 61 -'+end+' '+hem+' Q0 '+(hem+4)+' '+end+' '+hem+' Q'+waist+' 61 '+waist+' 55 Q'+bust+' 31 23 14 Q23 6 7 0Z'
+   const left=oblique<.3?'C-14 5 -22 5 -23 14':'Q-23 6 -23 14'
+   const right=oblique<.3?'C22 5 14 5 7 0':'Q23 6 7 0'
+   return 'M-7 0 '+left+' Q-'+bust+' 31 -'+waist+' 55 Q-'+waist+' 61 -'+end+' '+hem+' Q0 '+(hem+4)+' '+end+' '+hem+' Q'+waist+' 61 '+waist+' 55 Q'+bust+' 31 23 14 '+right+'Z'
   }}
   p.shoe=s=>m.leg[s>0?1:0].angle*oblique
   // Toe-first fall and heel-first slide expose opposite soles. Use the
@@ -276,7 +278,7 @@ globalThis.F3Motion=(()=>{
     const legZ=axialLoc&&oblique<=.3
      ?Math.min(trunkZ-1,(l.knee[2]*.48+l.foot[2]*.42+l.h[2]*.10))
      :(l.knee[2]+l.foot[2]+l.h[2])/3-6
-    put(l.layer??legZ,()=>{
+    put(l.layer??(p.skirtBehind?trunkZ-500+l.h[2]:legZ),()=>{
      leg(l)
      sole(g,l)
     })
@@ -317,14 +319,10 @@ globalThis.F3Motion=(()=>{
    })
    for(const layer of layers.sort((a,b)=>a.z-b.z)){g.save();layer.paint();g.restore()}
   }
-  return p
+  return P9.fit(p,hasTargets)
  }
  function draw(g,a,u,p=pose(a,u)){
-  if(a.angle===90||a.angle===270){
-   g.save();g.translate(p.travel*sin(p.yaw),0)
-   p.rig.draw(g,p.m,a.face||'worry',{x:0,y:0,scale:.5,flip:a.angle===270,shadow:false})
-   g.restore()
-  }else P9.drawPart(g,a,p,'motion')
+  P9.drawPart(g,a,p,'motion')
   return p
  }
  return {names,views,seconds,pose,draw,project}
