@@ -91,6 +91,20 @@
 | `EP001-G6-R2-Review.mp4` | `1Vmdv2GTl31stYJB2cpsOa3tX5GwuG7Uh` | 22.7 MB | EP001 2D เก่า (Archive reference · กำลังรีบูตเป็น 2.5D) |
 | `EP001-G6-R2-VM.zip` | `1zh_LOHXh6zZy0b1zUZ-nJ3TWTEduuvV_` | 24.2 MB | ชุดมิกซ์เสียง/ซับ EP001 G6 R2 เดิม (`EP001-G6-R2-Mix.wav` ใช้เทียบเสียงได้) |
 
+### คลังบทตั้งต้น 54 ตอน (Script Bank Intake · G0–G1 · รอตัดกระชับ/แตก Shot List)
+- **โฟลเดอร์ Drive:** [`01_Script_Bank_Intake_54EP`](https://drive.google.com/drive/folders/1yui3SGdoDqSEsA99bELE-iQF-LWUF3Fo) · Folder ID: `1yui3SGdoDqSEsA99bELE-iQF-LWUF3Fo` *(แยกจากคลัง 30 เรื่องที่ล็อกแล้วใน `episodes/README.md` — ยังไม่โยนเข้า TTS/Render ทันที ต้องตัดกระชับลง 120–150 วิ หรือทำ Long-form + ล้าง Compliance ตาม `PRODUCTION_COMPLIANCE.md`)*
+
+| ไฟล์บน Drive | File ID | ขนาด | หมายเหตุ |
+| :--- | :--- | :---: | :--- |
+| `00_INDEX_AND_SYSTEM_AUDIT_54EP.md` | `19DISsCYwemdTTt_ni2fZ7w6upG7fT2xx` | 6.1 KB | สารบัญ 6 ชุด + ผลตรวจความเข้ากันได้กับระบบ 2.5D และ Compliance |
+| `00_CATALOG_54EP.csv` | `1Ma5aYWz4aTujY66BAM_0CCPL-W_YWEDD` | 19.6 KB | รายชื่อครบ 54 ตอน พร้อมจำนวนตัวอักษร เวลาอ่าน Charon จริง และ Flag |
+| `WIT_ScriptBank_Pack01_9EP_SatireAndTemple_v2.xlsx` | `1kxR4lXXhngOxWve-XhEPIP6e24hvG4pY` | 58.3 KB | 9 ตอน (1,811–3,256 ตัวอักษร · ~2.2–4.9 นาที) · เสียดสี/วัด/ศพ |
+| `WIT_ScriptBank_Pack02_9EP_UrbanRules_v2.xlsx` | `1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ` | 57.6 KB | 9 ตอน (1,875–2,535 ตัวอักษร · ~2.2–3.8 นาที) · **สะอาดและพร้อมลงกรอบสั้นสุด** |
+| `WIT_ScriptBank_Pack03_9EP_OfficeAndHorror_All.xlsx` | `1oZL9v9T0XmtJ05tl_uVrBZLNokyDaNxD` | 56.3 KB | 9 ตอน (2,404–3,433 ตัวอักษร · ~2.9–5.2 นาที) · ออฟฟิศ/สยองขวัญ |
+| `WIT_ScriptBank_Pack04_9EP_LongForm_EP01-EP08_v2.xlsx` | `1F9TSRLhp4-Bdpf91WYdByKr_5eWVbxby` | 125.0 KB | 9 ตอน (3,393–7,172 ตัวอักษร · ~4.0–10.9 นาที) · Long-form *(แก้ปมฆ่าตัวตาย EP08-1/2 ก่อนผลิต)* |
+| `WIT_ScriptBank_Pack05_9EP_LongForm_DramaAndChat_v2.xlsx` | `1nOCmqIBUU352RL1fOs7Jz2MC9kzb8cpH` | 115.7 KB | 9 ตอน (2,993–5,281 ตัวอักษร · ~3.6–8.0 นาที) · ดราม่า/แชตตีสาม |
+| `WIT_ScriptBank_Pack06_9EP_DailyLifeTwists_EP01-09.zip` | `1ygj9cqW_9JuTBQ1sbT8VGZy8PCDzpyqJ` | 75.5 KB | 9 ไฟล์แยกตอน (2,382–3,183 ตัวอักษร · ~2.8–4.8 นาที) · สะอาด 0 คำหยาบ |
+
 ### สื่ออ้างอิง (References)
 | ไฟล์บน Drive | File ID | ขนาด | หมายเหตุ |
 | :--- | :--- | :---: | :--- |
