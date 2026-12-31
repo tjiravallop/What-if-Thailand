@@ -76,7 +76,7 @@ function grip(c,a,skin){
 }
 function handset(p,ear=false){
  if(ear)reach(p,0,[39,-152],[19,-204],'phone')
- else reach(p,0,[-33,-141],[-15,-179],'phone')
+ else reach(p,0,[-47,-158],[-15,-179],'phone')
 }
 function setupHands(p,id){
  if(id==='Z'){

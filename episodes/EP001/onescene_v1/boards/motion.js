@@ -101,7 +101,7 @@ function paintActor(member){
   if(atStop(n))stopHands(p,id,cue.frame)
   if(n===17&&id==='W08'){
    const pull=ease(ch.duck)
-   reach(p,0,[-35,-88-12*pull],[-12,-56-38*pull],'hold')
+   reach(p,0,[-10,-100-12*pull],[-12,-56-38*pull],'hold')
   }
   if(n===12&&id==='02')p.headRoll+=.085*ch.chinDown
   if(n===14&&id==='26')reach(p,1,[31,-145],[-8,-164],'hold')
@@ -113,6 +113,7 @@ function paintActor(member){
   if(n===32&&id==='05')p.headRoll-=.16*ch.lookPA
   if(id==='05'){
    const a=p.arms[1],lift=ch.raiseRadio??1
+   a.elbow[0]=38-6*lift;a.elbow[1]=-147-15*lift
    a.hand[1]=-158-33*lift+(ch.tremble||0)*sin(88*t)
    a.hand[0]=16-2*lift
   }

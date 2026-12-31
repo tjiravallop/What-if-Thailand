@@ -181,11 +181,11 @@ globalThis.P9=(()=>{
  }
  // Standing templates reuse the production wardrobe, including accessories
  // and head routing. No sampling or motion overrides on this path.
- // Keep the vendor's sleeve roots behind the torso even at 315 degrees.
- // Let motion sort the forearms so hand and prop depth stay locked.
+ // Front-facing grip and IK targets pin the hand, not the sleeve root.
+ // Motion still sorts each forearm and any explicitly recessed arm.
  function layeredArms(p,arm){
-  if(p.rig.outfit!=='08'||!p.front)return arm
-  const split=a=>a.grip&&!a.forceBehind&&a.layer>0
+  if(!p.front)return arm
+  const split=a=>!a.forceBehind&&a.layer>0&&(a.grip||a.layer===1000)
   for(const a of p.arms)if(split(a))arm(a,'upper')
   return a=>arm(a,split(a)?'lower':undefined)
  }

@@ -81,7 +81,10 @@ function stopHands(p,id,f){
   const biteX=p.face[0]+23,biteY=p.face[1]+(f<277?38:30)
   ax=29+9*approach-69*turn+(biteX-38)*eat
   ay=-109-53*approach+9*turn+(biteY+162)*eat
-  ex=30-55*turn+9*eat;ey=-145-6*eat+11*sin(PI*turn)
+  // Foreshorten the elbow through the turn while the skewer tracks the mouth.
+  const arc=sin(PI*turn)
+  ex=30-55*turn-10*eat+(70*turn-31)*arc
+  ey=-145-16*eat-27*arc
   p.headRoll=.12*eat+.04*withdraw
 
  }else{

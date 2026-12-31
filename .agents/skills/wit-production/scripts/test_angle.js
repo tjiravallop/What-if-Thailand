@@ -35,8 +35,14 @@ for(const kind of ['loose','skewer']){
  assert.deepEqual(trace('08',true),['upper0','upper1','torso','lower0','lower1'])
  assert.equal(JSON.stringify(arms),before)
  assert.deepEqual(trace('08',false),['torso','whole0','whole1'])
- assert.deepEqual(trace('01',true),['torso','whole0','whole1'])
+ for(const id of ['01','02','03','05','26','W05','W08'])
+  assert.deepEqual(trace(id,true),['upper0','upper1','torso','lower0','lower1'])
  arms[1].forceBehind=true
  assert.deepEqual(trace('08',true),['upper0','torso','lower0','whole1'])
 }
-console.log('Vendor grip section checks passed')
+Object.assign(arms[0],{layer:1000,grip:null})
+Object.assign(arms[1],{layer:-10,forceBehind:false})
+assert.deepEqual(trace('26',true),['upper0','torso','lower0','whole1'])
+arms[0].layer=undefined
+assert.deepEqual(trace('26',true),['torso','whole0','whole1'])
+console.log('Grip and IK section checks passed')
