@@ -57,6 +57,45 @@ def decode(path, first, count, crop=None):
     return np.frombuffer(raw, np.uint8).reshape(count,240,135).astype(np.float32)
 
 
+def opening(path):
+    """Visual regressions for the approved geometry of the Pass 04 review edit."""
+    def rgb(first, count):
+        raw = subprocess.check_output(["ffmpeg","-v","error","-xerror","-threads","2","-ss",
+            str(first/24),"-i",path,"-frames:v",str(count),"-vf",
+            "scale=270:480:flags=area,format=rgb24","-f","rawvideo","-"])
+        return np.frombuffer(raw,np.uint8).reshape(count,480,270,3).astype(np.int16)
+
+    hand = rgb(0,24)[:,301:376,11:68]
+    skin = ((hand[...,0]-hand[...,2] > 56) & (hand[...,0] > 145)).sum((1,2))
+    # This checks presence in the calibrated rail region, not knuckle anatomy.
+    held = int(skin[:19].min())
+    clear = int(skin[21:].max())
+    cuts = []
+    for f in (288,360):
+        pair = rgb(f-1,2)
+        cuts.append(float(np.abs(pair[1]-pair[0]).mean()))
+    # Once the camera stops tilting, track two strips across the train windows.
+    # Match by horizontal translation in half-resolution pixels.
+    train = rgb(406,14).mean(-1)
+    motion = []
+    for y in (66,90):
+        band = train[:,y:y+18]
+        error = np.array([np.abs(band[:-1,:,25+d:245+d] -
+                                 band[1:,:,25:245]).mean((1,2)) for d in range(-19,21)])
+        motion.append(error.argmin(0)-19)
+    shifts = np.array(motion)
+    print(f"S01 grip region held={held} cleared={clear} | S06/07/08 RGB deltas "
+          f"{cuts[0]:.2f}, {cuts[1]:.2f} | S08 leftward px/frame {shifts.min()}..{shifts.max()}")
+    failures = []
+    if held < 700 or clear > 150:
+        failures.append("S01 grip/release")
+    if max(cuts) > 5:
+        failures.append("bus stop cut jumps")
+    if shifts.min() < 11 or shifts.max() > 18 or np.ptp(shifts) > 3:
+        failures.append("S08 train tracking")
+    require(not failures, ", ".join(failures))
+
+
 def review(path):
     streams = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams",
         "-of","json",path]))["streams"]
@@ -94,11 +133,16 @@ if __name__ == "__main__":
     cli.add_argument("shotlist", type=Path)
     cli.add_argument("--clips", type=Path)
     cli.add_argument("--video", type=Path)
+    cli.add_argument("--opening", action="store_true", help="Pass 04 rail, bus stop and train framing")
     args = cli.parse_args()
+    if args.opening and not args.video:
+        cli.error("--opening requires --video")
     if not (args.video or args.clips):
         cli.error("provide --video or --clips")
     timeline(args.shotlist)
     if args.clips:
         provenance(args.clips)
     if args.video:
+        if args.opening:
+            opening(args.video)
         review(args.video)

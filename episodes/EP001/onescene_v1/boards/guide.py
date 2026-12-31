@@ -63,4 +63,4 @@ def guide(folder):
         out.setparams((2,2,RATE,0,'NONE',''))
         out.writeframes((np.clip(mix*1.65,-.91,.91)*32767).astype('<i2').tobytes())
 
-if __name__=='__main__':guide(root/'motion_pass03')
+if __name__=='__main__':guide(root/'motion_pass04')

@@ -86,6 +86,7 @@ function draw(i,f){
  renderer.render(sc,cam);g.drawImage(renderer.domElement,0,0)
  for(let fn of over)fn()
  const vig=g.createRadialGradient(270,450,180,270,450,620);vig.addColorStop(0,'#15223b00');vig.addColorStop(1,'#0e1a313f');g.fillStyle=vig;g.fillRect(0,0,540,960)
+ if(parts&&i===8)return
  sc.traverse(o=>{o.geometry?.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material?.dispose()})
  dispose.forEach(m=>m.dispose());dispose=[]
  return g.canvas.toDataURL()
@@ -107,8 +108,13 @@ function station(){
  bts(n<=13&&![4,5,12].includes(n)?1:0)
  if(n===1){
  const kit=EP001AsokStairsKit.buildAsokStairs3D(T,{heroS01Rail:true,skywalkS02:true,gridlockStreet:true});sc.add(kit.group)
- const label=canvas(720,190);label.fillStyle=ink;label.fillRect(0,0,720,190);letter(label,'อโศก   ASOK',360,120,72);plane(label.canvas,4.58,.85,10.062,1.32,.35,PI)
- view([5.45,1.52,7.29],[5.05,-.26,10.4],59,-.065)
+ const label=canvas(720,190);label.fillStyle=ink;label.fillRect(0,0,720,190);letter(label,'อโศก   ASOK',360,120,72);plane(label.canvas,5.21,.85,10.062,1.32,.35,PI)
+ if(parts){
+  parts.stairs=kit
+  kit.khehaHousing.parent.visible=false
+  for(const x of [4.75,5.67])bar([x,1,10.1],[x,3.36,10.1],.022,'#2d3d4a')
+ }
+ view([5.72,1.38,7.56],[5.5,-.27,10.4],69,.01)
  for(let [id,x,z,u] of [['01',5.61,8.42,.62],['13',4.78,10.6,.19]])actor(id,x,kit.surfaceYAt(x,z),z,0,'runPanic',u,'fear')
  }else if(n===9){
  view([4.2,1.53,3.34],[1.8,1.19,-.45],47,-.035)
@@ -173,11 +179,11 @@ function city(){
  }
  box(0,6.21,-4,45,.55,5.1,'#394659',true)
  box(0,6.44,-1.4,45,.14,.12,'#abafb2')
- const trainStart=sc.children.length
+ if(parts&&atStop(n)){if(n===8)buildTrain()}else{
  box(0,7.74,-4,29,2.38,2.6,'#d9d5c6',true)
  for(let j=-10;j<=10;j++)box(j*1.41,7.99,-2.67,1.21,1,.05,'#303d55',true)
  box(0,7.18,-2.65,29,.34,.08,'#a74343')
- if(parts&&n===8)parts.train=sc.children.slice(trainStart)
+ }
  for(let j=0;j<4;j++)bar([-18,4.11+j*.12,-6],[16,3.8+j*.15,-6],.023,ink)
 }
 function bus(x,z){
@@ -233,7 +239,7 @@ function stall(){
  for(let i of [1]){
  bar([x+i*.51,.16,1.1],[x+i*.51,2.13,1.1],.023,ink)
  }
- if(n!==8)for(let i=-4;i<=4;i++)box(x+i*.17,2.13,1.19,.169,.105,.98,i%2?'#bf4541':'#ffedc0',true).rotation.x=.18
+ if(parts||n!==8)for(let i=-4;i<=4;i++)box(x+i*.17,2.13,1.19,.169,.105,.98,i%2?'#bf4541':'#ffedc0',true).rotation.x=.18
  for(let i=0;i<9;i++)skewer(.68+i*.079,1.038,1.46,PI/2)
 }
 function skewer(x,y,z,a=0,count=3){
@@ -249,7 +255,9 @@ function street(){
  box(-.135,2.44,.66,.36,.42,.09,ink,true)
  const sign=canvas(320,330);sign.fillStyle='#26496f';sign.fillRect(0,0,320,330);letter(sign,'BUS',160,138,100);letter(sign,'ป้ายรถเมล์',160,235,55,gold)
  plane(sign.canvas,-.135,2.44,.71,.33,.37)
- view(n===8?[-.16,.63,3.89]:n===6?[.12,1.45,5.65]:[-.26,1.32,4.82],n===8?[.42,3.29,-1.88]:[n===7?-.195:.12,1.29,.72],n===8?70:53)
+ if(parts){
+  stopCamera(cue.frame)
+ }else view(n===8?[-.16,.63,3.89]:n===6?[.12,1.45,5.65]:[-.26,1.32,4.82],n===8?[.42,3.29,-1.88]:[n===7?-.195:.12,1.29,.72],n===8?70:53)
  if(n!==8){
  actor('01',n===6?-.305:-.585,.08,1.13,n===6?45:315,'idleBreath',.15,'worry')
  }

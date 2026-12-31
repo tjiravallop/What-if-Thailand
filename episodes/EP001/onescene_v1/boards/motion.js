@@ -70,7 +70,10 @@ function paintActor(member){
  }
  if(id==='Z'&&n===9)x+=.2*ease(t)
  if(id==='Z'&&n===10){x+=.31*ch.hipStumble;y-=.064*sin(PI*ch.hipStumble)}
- if(n===7&&id==='01'&&t>.46){const step=ease((t-.46)*2);action='walk';x-=.29*step;z-=.22*step;u=.12+.31*step}
+ if(atStop(n)){
+  const state=stopPose(id,cue.frame)
+  ;({x,y,z,angle,action,u}=state)
+ }
  if(n===17&&id==='W08'){z-=.72*ease(ch.duck);x+=.43*ease(ch.duck);y-=.24*ch.closeTaxi;u=.3+.21*ch.duck-.19*ch.closeTaxi}
  if(n===44&&id==='W05')y+=.033*ch.shoulderTwitch
  if(n===39&&id==='02')y-=.014*ch.swallow
@@ -91,21 +94,11 @@ function paintActor(member){
  if(n===17&&id==='W08'){
   g.beginPath();g.rect(0,0,540,960-492*ease((cue.frame-886)/18));g.clip()
  }
+ if(atStop(n)&&id==='01')doorMask(cue.frame)
  g.translate(px,py);g.rotate(Math.atan2(mx-px,py-my));g.scale(scale,scale)
  g.fillStyle='#10172c40';g.beginPath();g.ellipse(0,0,44,7,0,0,2*PI);g.fill()
  projection=(c,p)=>{
-  if(n===6){
-   // Share one screen-space contact, including the grip offset of the skewer.
-   const r=ch.receiveSkewer, buyer=id==='01',take=r>=.5
-   const i=buyer?1:0, a=p.arms[i], attach=buyer===take
-   const close=buyer?ease(2*r):ease(2-2*r)
-   const aim=screenPoint(.112,1.178,1.04)
-   const tx=(aim[0]-px)/scale-(attach?3:0),ty=(aim[1]-py)/scale
-   a.grip=attach?'skewer':'hold'
-   a.hand[0]=tx*close+(buyer?34:-34)*(1-close)
-   a.hand[1]=ty*close+(buyer&&take?-177:-145)*(1-close)
-   a.elbow[0]+=(a.hand[0]-(buyer?46:-46))*.48
-  }
+  if(atStop(n))stopHands(p,id,cue.frame)
   if(n===17&&id==='W08'){
    const pull=ease(ch.duck)
    reach(p,0,[-35,-88-12*pull],[-12,-56-38*pull],'hold')
@@ -190,27 +183,16 @@ function movieFrame(i,f,r){
   cast.sort((a,b)=>b.d-a.d);loaded=i
  }
  cue=sample(f);offset=f-ref
- const t=cue.phase,zoom=1+.037*ease(t)
+ const t=cue.phase,zoom=atStop(i)?1:1+.037*ease(t)
  g.save()
  g.translate(270,480);g.scale(zoom,zoom)
- if(i===1){const slip=ease((f-16)/9);g.scale(1.17,1.17);g.rotate(.09*slip+.013*sin(f*.5));g.translate(0,38*slip)}
+ if(i===1){const slip=ease((f-16)/9);g.scale(1.095,1.095);g.rotate(.067*slip+.008*sin(f*.5));g.translate(0,15*slip)}
  if(i===2){const slip=ease((t-.33)*2);g.scale(1+.28*slip,1+.28*slip);g.rotate(.12*slip);g.translate(0,-60*slip)}
  g.translate(-270,-480)
  if(i===34){g.translate(270,480);g.scale(1.16,1.16);g.translate(-270,-480-58*(1-cue.channels.strapPass))}
+ if(i===8)moveTrain(f)
  g.drawImage(plate.canvas,0,0)
- if(parts.blur){
-  const shift=Math.round(900*t)%109
-  for(const x of [shift-109,shift]){g.save();g.beginPath();g.rect(x===shift?shift:0,0,x===shift?540:shift,960);g.clip();g.drawImage(parts.blur.canvas,x,0);g.restore()}
- }
- if(i===1){
-  const s=ease((f-14)/9)
-  g.save();g.translate(421,787);g.rotate(.34)
-  rect(g,-27,-325,54,730,ink,20);rect(g,-23,-324,46,730,'#95acb6',18);rect(g,-14,-312,9,726,'#ede8d9',4)
-  g.translate(-198*s,200*s);g.rotate(-.38*s)
-  strokeHand(g,'M-229 277 L-107 49 Q-101 -9 -53 -45 L-3 -50 Q27 -38 19 -10 L-13 2 L-31 82 L-92 290Z','#df955c',4)
-  for(let i=0;i<4;i++){rect(g,-14,-25+i*27,57-3*i,29,ink,13);rect(g,-11,-22+i*27,51-3*i,23,'#f5b872',11)}
-  g.restore()
- }
+ if(atStop(i))foldingPanels(f)
  if(i===5){
   g.save();g.translate(352+6*sin(7*t),557-22*ease(t*4));g.rotate(-.11+.021*sin(t*6))
   strokeHand(g,'M42 485 L44 318 Q-29 264 -26 197 L-21 29 Q-15 -9 9 5 Q20 9 20 31 L27 144 Q52 120 73 154 Q107 140 121 175 Q159 165 169 211 L178 474Z','#edaa65',5)
@@ -226,6 +208,8 @@ function movieFrame(i,f,r){
   g.closePath();g.strokeStyle='#a7ed4a';g.lineWidth=7;g.stroke();g.restore()
  }
  for(const a of cast)paintActor(a)
+ if(i===1)wetGrip(f)
+ if(atStop(i))finishStop(f)
  if(parts.hand)g.drawImage(parts.layers[0],0,-150*(1-ease(cue.channels.tapCard)))
  if(parts.door)g.drawImage(parts.layers[Math.round(10*cue.channels.closeTaxi)],0,0)
  movingRadio()
@@ -245,12 +229,11 @@ function movieFrame(i,f,r){
 }
 
 function prepareParts(){
- if(parts.train){
-  const front=new T.Scene()
-  for(const o of parts.train)front.add(o)
-  renderer.setClearColor(0,0);renderer.render(front,cam)
-  parts.blur=canvas(540,960);parts.blur.drawImage(renderer.domElement,0,0)
-  front.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()})
+ if(parts.stairs){
+  const railScene=new T.Scene()
+  railScene.add(parts.stairs.heroRailGrp)
+  renderer.setClearColor(0,0);renderer.render(railScene,cam)
+  parts.rail=canvas(540,960);parts.rail.drawImage(renderer.domElement,0,0)
  }
  if(!parts.door&&!parts.hand)return
  const front=new T.Scene()

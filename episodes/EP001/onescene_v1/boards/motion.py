@@ -2,14 +2,14 @@
 import subprocess,base64,os,json,hashlib
 
 def render(p,here,root,rows,locked,frames,args):
- dest=root/'motion_pass03'
+ dest=root/'motion_pass04'
  dest.mkdir(exist_ok=True)
  lib=root/'input/creative/library'
  terrain=subprocess.check_output(['git','show','ba19f6cd8a1ffb466824b275fde8d96dbcafd986:creative/library/terrain/terrain_adapter.js'],cwd=here,text=True)
  for source in [(lib/'motion/adapter.js').read_text(),terrain,(lib/'expression/expression.js').read_text()]:
   p.add_script_tag(content=source)
  p.evaluate('s=>{const module={exports:{}};Function("module","require",s)(module,{});window.flow=module.exports}',(lib/'motion/interaction2/flow.cjs').read_text())
- script='\n'.join((here/file).read_text() for file in ('stage.js','grip.js','motion.js'))
+ script='\n'.join((here/file).read_text() for file in ('stage.js','grip.js','motion.js','opening.js'))
  p.evaluate('(s)=>{window.movie=Function(s+";return movieFrame")()}',script)
  order=list(map(int,args)) if args else list(range(1,50))
  # Feed inserts use frames from this same pass.

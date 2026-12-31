@@ -20,10 +20,10 @@ function grip(c,a,skin){
  }else{
  if(kind!=='phone'&&kind!=='radio')path('M-3 -4 L1 -4 Q7 -9 13 -5 L15 2 Q13 7 6 7 L-3 4')
  if(kind==='skewer'){
- c.save();c.rotate(-theta-.16)
+ c.save();c.rotate(-theta);c.translate(a.skewer?.dx??0,a.skewer?.dy??0);c.rotate(a.skewer?.angle??-.16)
  rect(c,2,-37,2,42,ink);rect(c,2.5,-36,1,40,'#ffdc89')
- for(let j=0;j<(n===6?3:1);j++){
- const y=-30+9*j
+ for(let j=0;j<(a.skewer?.count??(n===6?3:1));j++){
+ const y=-12-9*j-(a.skewer?.lift??0)
  dot(c,3,y,5,ink);dot(c,3,y,4.2,'#bc602d');dot(c,2,y-1,2.2,'#ecaa5a')
  }
  c.restore()
@@ -119,9 +119,9 @@ function setupHands(p,id){
  reach(p,0,[-31,-143],[-44,-162],'hold')
  }
  if(id==='02'&&[4,12,28,31,33].includes(n))handset(p,n===33)
- if(id==='01'&&[6,7].includes(n))reach(p,n===6?1:0,n===6?[29,-145]:[-26,-140],n===6?[53,-156]:[-38,-167],'skewer')
- if(id==='01'&&n===7)reach(p,1,[24,-146],[21,-106])
- if(id==='08'&&[6,7,8].includes(n))reach(p,0,[-26,-144],n===6?[-51,-158]:[-36,-124],n===6?'hold':'loose')
+ if(!projection&&id==='01'&&[6,7].includes(n))reach(p,n===6?1:0,n===6?[29,-145]:[-26,-140],n===6?[53,-156]:[-38,-167],'skewer')
+ if(!projection&&id==='01'&&n===7)reach(p,1,[24,-146],[21,-106])
+ if(!projection&&id==='08'&&[6,7,8].includes(n))reach(p,0,[-26,-144],n===6?[-51,-158]:[-36,-124],n===6?'hold':'loose')
  const base=p.palm
  p.palm=(c,side,col)=>{
  const a=p.arms[side>0?1:0]
