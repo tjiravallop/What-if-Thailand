@@ -121,3 +121,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [Z05 Audit R1](episodes/standalone/z05/audit-v1/README.md) • [ข้อเสนอ 31 รายการ](episodes/standalone/z05/audit-v1/findings.psv) พร้อมสคริปต์ตรวจตารางและส่งออกรายงาน ไม่มี Asset ใหม่สำหรับเรนเดอร์
 
 [Z05 V2](episodes/standalone/z05/v2/README.md) • ท่าฐานแยกคนและแบบทดลองผัง เสียงเบาะ เก้าอี้ และกรอบข้อความใน proof.py ใช้ตรวจบท ยังไม่ใช่ Asset ผลิตจริง
+
+[S05 01 ยืมดวงพรุ่งนี้](episodes/standalone/s05/01-luck/README.md) • เสนอ T26/T34 ขอแอปธนาคารดวง ปฏิทินชีวิต สลากสมมติ ออฟฟิศและร้านหมูกระทะ ยังไม่สร้าง Asset
