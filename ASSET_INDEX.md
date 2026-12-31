@@ -1,5 +1,8 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- EP001 V5.1 • [Rough Cut ต้นฉบับ 540×960](https://drive.google.com/file/d/1LCl188ApItt9aN8iUp_H20cZmmcEeYCJ/view) สำหรับ WORK/input/orig.mp4 ตรวจ SHA-256 ตรง 24a709a19e9381a387ac1c929535c142107bb4890a1ffcb6f5956b3109c73c9a ใช้เฉพาะช็อตที่ล็อกไว้ตาม NEXT_CHAT แยกจาก Pass04
+- EP001 V5.1 Rig F • คลิปทดลองภายใน F216–419 ใน WORK/shared/downloads ของเครื่องตรวจเท่านั้น ไม่มีอัปโหลด Drive รุ่นปกติ EP001_RigF_S06-S08_Guide.mp4 (SHA-256 d0e52b3bf492b979a90e696f0d1fb71bbeef6c0475719fe6b6670599828bbbd2), รุ่นเงียบครึ่งความเร็ว EP001_RigF_S06-S08_Slow.mp4 และภาพขยาย EP001_RigF_contact.jpg แผนเสียง EP001_V51_Gemini_TTS_TH.md เป็นรายการตรวจงบ ไม่มี WAV จริง
+
 - EP001 V5.1 • Motion Pass 04 ภาพ S01 และ S06–08 ผ่านแล้ว ใช้เทียบภายใน 540×960 24 fps เอฟเฟกต์ไกด์ [วิธีสร้าง](episodes/EP001/onescene_v1/boards/README.md) และ [สกิลตรวจความต่อเนื่อง](.agents/skills/wit-motion-continuity/SKILL.md) ไฟล์ MP4 อยู่ในพื้นที่งาน ยังไม่ได้อัปโหลด Drive
 - EP001 V5.1 • ภาพเทียบมือและท่าจับอุปกรณ์ รวม S13 F0691 รอบ 4 (P9 05/Z05 • zWalkReach) สร้างด้วย episodes/EP001/onescene_v1/boards/grip.js และ sheets.py สำหรับตรวจภายใน
 - EP001 V5.1 • ชุดภาพตรวจ 49 ช็อต สำหรับใช้ภายใน ดู episodes/EP001/onescene_v1/boards/README.md
