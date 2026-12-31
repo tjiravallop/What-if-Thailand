@@ -1,0 +1,3420 @@
+{
+  "id": "Z05_01",
+  "title": "รถแห่คันสุดท้าย",
+  "version": "V2",
+  "series": {
+    "voiceSeries": "what_if_thailand",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "gate": "HOLD",
+  "scriptStatus": "V2 รอ 00 ตรวจ",
+  "fps": 24,
+  "frameConvention": "inclusive f0/f1, exclusive TC out",
+  "sourceSHA256": "895db631de029f315de9445112420a7e2417375cf1addef104ff27f61b529a19",
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": []
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 23,
+      "frames": 24,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดด้วยภาพ",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "scene": "1 • งานที่ไม่มีคนจ้าง",
+      "tc": "00:00+00–00:01+00",
+      "visual": "ฝูงซอมบี้เดินเต็มถนนตามตู้ลำโพงท้ายรถ ขึ้น “เหตุการณ์สมมติ” มุมบน",
+      "acting": "ลากเท้าเป็นแนวช้า",
+      "camera": "สูง ถอยนำตั้งแต่เฟรมแรก",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ถนนเลียบคลอง รถแห่ ป้ายทาง",
+      "sfx": "เบสกระแทกสองที",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S01",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 24,
+      "f1": 71,
+      "frames": 48,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "งานนี้… ไม่มีใครจ้างครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ทิ้งครึ่งยิ้มหลังงานนี้",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "งานนี้… ไม่มีใครจ้างครับ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ทิ้งครึ่งยิ้มหลังงานนี้",
+      "scene": "1 • งานที่ไม่มีคนจ้าง",
+      "tc": "00:01+00–00:03+00",
+      "visual": "ลุงหมุนขีดขาวสุดท้ายจนชนจุดสีแดง เห็นฝูงเต็มกระจก",
+      "acting": "ยิ้มแห้ง มือสั่น",
+      "camera": "ใกล้ทะลุกระจกหน้า",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "แกร๊ก",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        26,
+        67
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S02",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… ซอมบี้บุกไทย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พักหลังถ้าเกิดว่า",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… ซอมบี้บุกไทย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย พักหลังถ้าเกิดว่า",
+      "scene": "1 • งานที่ไม่มีคนจ้าง",
+      "tc": "00:03+00–00:06+00",
+      "visual": "รถแห่สีบานเย็นเคลื่อนช้า ๆเลียบคลองไปขวา ขึ้น “ถ้าเกิดว่า…” เป็นชื่อช่วง • ชื่อ WHAT IF THAILAND เหนือซับไทยถึงท้าย S04",
+      "acting": "ธงท้ายรถสะบัด",
+      "camera": "ข้างตามรถ",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ถนนเลียบคลอง รถแห่ ป้ายทาง",
+      "sfx": "เบสลอดกระจก",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        74,
+        139
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S03",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แล้วทั้งตลาดต้องพึ่งรถแห่ล่ะครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ถามเหมือนเล่าเรื่องเหลือเชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แล้วทั้งตลาดต้องพึ่งรถแห่ล่ะครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ถามเหมือนเล่าเรื่องเหลือเชื่อ",
+      "scene": "1 • งานที่ไม่มีคนจ้าง",
+      "tc": "00:06+00–00:10+00",
+      "visual": "ผ่านป้าย “เขตตลาดริมน้ำ สิ้นสุด” ฝูงยังยาวพ้นโค้ง",
+      "acting": "ทยอยเดินตาม",
+      "camera": "เครนขึ้นเห็นแนวคลอง",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ถนนเลียบคลอง รถแห่ ป้ายทาง",
+      "sfx": "ฝีเท้าแทรก",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        146,
+        235
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S04",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 240,
+      "f1": 275,
+      "frames": 36,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดตรงเบส",
+      "syncEvents": [
+        [
+          240,
+          "flashback"
+        ]
+      ],
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:10+00–00:11+12",
+      "visual": "ตัดตามจังหวะเบสเข้าชามที่สั่นบนเรือ ขึ้น “สามวันก่อน” ชามตั้งริมกาบเรือ",
+      "acting": "ช้อนกระดก",
+      "camera": "มาโครขอบชาม",
+      "motion": null,
+      "cast": [],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "ช้อนกริ๊งสองครั้ง",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S05",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 276,
+      "f1": 347,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้าติ๋มขายก๋วยเตี๋ยวเรืออยู่ท่าตลาดครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เล่าสบาย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้าติ๋มขายก๋วยเตี๋ยวเรืออยู่ท่าตลาดครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เล่าสบาย",
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:11+12–00:14+12",
+      "visual": "ป้าติ๋มจอดเรือก๋วยเตี๋ยวติดท่าตลาด กำลังรินน้ำซุป",
+      "acting": "ประคองชาม",
+      "camera": "กลางเผยผ้ากันเปื้อนลายดอก",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "น้ำซุปไหล",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        278,
+        343
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S06",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 348,
+      "f1": 419,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทุกทีที่ลุงชาญรับงานแห่นาค…",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เว้นรอมุก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทุกทีที่ลุงชาญรับงานแห่นาค…",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เว้นรอมุก",
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:14+12–00:17+12",
+      "visual": "ลุงขับผ่านพร้อมขบวนแห่นาค เบสลง ชามไถล ป้าคว้าทันแต่ช้อนกระดก",
+      "acting": "คว้าหมับ",
+      "camera": "แพนจากตู้ไปชาม",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "ช้อนกระทบชาม",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        350,
+        415
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S07",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 420,
+      "f1": 479,
+      "frames": 60,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ปลาแถวนี้ก็ได้กินลูกชิ้นฟรี",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "หน้าตาย เน้นฟรี",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ปลาแถวนี้ก็ได้กินลูกชิ้นฟรี",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย หน้าตาย เน้นฟรี",
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:17+12–00:20+00",
+      "visual": "ลูกชิ้นบนช้อนกลิ้งข้ามขอบชามตกน้ำข้างกาบเรือ ปลาฮุบ",
+      "acting": "ป้ามองตาม",
+      "camera": "ต่ำเสมอน้ำ",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "จ๋อม",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        422,
+        475
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S08",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 480,
+      "f1": 515,
+      "frames": 36,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดที่ให้สายตา",
+      "syncEvents": [],
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:20+00–00:21+12",
+      "visual": "ป้าชูตะแกรงชี้ ลุงจอดลดกระจก",
+      "acting": "ปากป้าขยับ ลุงหดคอ",
+      "camera": "ข้ามไหล่ป้า",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "กระจกลง เบสอู้อี้",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S09",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 516,
+      "f1": 587,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้าแกด่าลั่นเลยครับ ลุง! หกโมงเช้า!",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เลียนจังหวะป้าในเสียงเล่าเดิม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้าแกด่าลั่นเลยครับ ลุง! หกโมงเช้า!",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เลียนจังหวะป้าในเสียงเล่าเดิม",
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:21+12–00:24+12",
+      "visual": "ป้าเท้าเอวชี้นาฬิกาหกโมงเช้า",
+      "acting": "คิ้วขมวด",
+      "camera": "ดันเข้าหน้าป้า",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "เสียงเรือเบา",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        518,
+        583
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S10",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 588,
+      "f1": 671,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "จะเปิดให้มันดังไปถึงท่าวัดเลยรึไง!",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ขึ้นเสียงที่ท่าวัด หยุดสั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "จะเปิดให้มันดังไปถึงท่าวัดเลยรึไง!",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ขึ้นเสียงที่ท่าวัด หยุดสั้น",
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:24+12–00:28+00",
+      "visual": "ป้าชี้ตามคลองไปทางยอดวัดไกลลิบ มีป้ายท่าวัด",
+      "acting": "เหวี่ยงแขนไปซ้าย",
+      "camera": "ตามปลายตะแกรง",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "ลมคลอง",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        590,
+        667
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S11",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 672,
+      "f1": 731,
+      "frames": 60,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงแกถามกลับ… ป้าว่าไงนะ",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ลดเสียงก่อนถามซื่อ ๆ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงแกถามกลับ… ป้าว่าไงนะ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ลดเสียงก่อนถามซื่อ ๆ",
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:28+00–00:30+12",
+      "visual": "ลุงยกมือป้องหู ชะโงกไปทางป้า",
+      "acting": "ยิ้มซื่อ",
+      "camera": "ย้อนกลับหน้าลุง",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "เบสกลับเต็ม",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        674,
+        727
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S12",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 732,
+      "f1": 767,
+      "frames": 36,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "งดคำด่าเพิ่ม",
+      "syncEvents": [],
+      "scene": "2 • สามวันก่อน",
+      "tc": "00:30+12–00:32+00",
+      "visual": "ป้ากำตะแกรงแน่น ค้างแล้วตัดภาพตรงรูปวงกลม",
+      "acting": "มือเกร็ง",
+      "camera": "ใกล้ตะแกรง",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "โลหะลั่น",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S13",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 768,
+      "f1": 815,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดเบสทันที",
+      "syncEvents": [
+        [
+          768,
+          "present"
+        ]
+      ],
+      "scene": "3 • วันนี้",
+      "tc": "00:32+00–00:34+00",
+      "visual": "วงตะแกรงเปลี่ยนเป็นตะแกรงลำโพงเงียบ ขึ้น “วันนี้” เรืออพยพลำอื่นออกไปแล้ว ผู้ใหญ่สองคนสุดท้ายติดบนท่า",
+      "acting": "ฝูงหันเข้าท่า",
+      "camera": "ถอยเผยรถจอดขวาของท่า",
+      "motion": "zIdleHunch",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT",
+        "ผู้ใหญ่ 26/26A 27/27A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "เสียงหอบกับน้ำตบไม้",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S14",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zIdleHunch"
+      }
+    },
+    {
+      "id": "S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 816,
+      "f1": 899,
+      "frames": 84,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอซอมบี้มา คนทั้งตลาดก็หนีลงเรือ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เร่งขึ้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอซอมบี้มา คนทั้งตลาดก็หนีลงเรือ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เร่งขึ้น",
+      "scene": "3 • วันนี้",
+      "tc": "00:34+00–00:37+12",
+      "visual": "ฝูงเบียดตรงทางลงท่า ผู้ใหญ่ติดระหว่างรั้วกับฝูง",
+      "acting": "เบียดถอย",
+      "camera": "สูงเห็นทางตัน",
+      "motion": "zIdleHunch",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT",
+        "ผู้ใหญ่ 26/26A 27/27A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "รั้วสั่น",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        818,
+        895
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S15",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zIdleHunch"
+      }
+    },
+    {
+      "id": "S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 900,
+      "f1": 971,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่ตรงบันได… พวกมันยืนขวางอยู่เต็มเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กดเสียงลง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่ตรงบันได… พวกมันยืนขวางอยู่เต็มเลย",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย กดเสียงลง",
+      "scene": "3 • วันนี้",
+      "tc": "00:37+12–00:40+12",
+      "visual": "ป้าผูกเรือรอตรงบันได คนติดบนชานอีกฝั่ง",
+      "acting": "ป้ายื่นมือไม่ถึง",
+      "camera": "มองจากเรือ",
+      "motion": "zIdleHunch",
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ฝูง 02/Z02 + ADAPT",
+        "ผู้ใหญ่ 26/26A 27/27A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "เชือกตึง",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        902,
+        967
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S16",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zIdleHunch"
+      }
+    },
+    {
+      "id": "S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 972,
+      "f1": 1031,
+      "frames": 60,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ศอกลุงดันโดนสวิตช์",
+      "delay": 2,
+      "voiceBudgetFrames": 49,
+      "direction": "ปิดคำก่อนคลิก",
+      "syncEvents": [
+        [
+          1026,
+          "switchClick"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ศอกลุงดันโดนสวิตช์",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ปิดคำก่อนคลิก",
+      "scene": "3 • วันนี้",
+      "tc": "00:40+12–00:43+00",
+      "visual": "ลุงเอื้อมหยิบไมค์ในรถริมถนน ศอกโดนสวิตช์",
+      "acting": "ชะงัก",
+      "camera": "ใกล้ศอก",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "คลิกท้ายช็อต",
+      "pause": "นำ 2f ท้าย 9f",
+      "voiceWindow": [
+        974,
+        1022
+      ],
+      "lead": 2,
+      "tail": 9,
+      "takeId": "Z05_01_V2_S17",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1032,
+      "f1": 1067,
+      "frames": 36,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นเหตุก่อนผล",
+      "syncEvents": [],
+      "scene": "3 • วันนี้",
+      "tc": "00:43+00–00:44+12",
+      "visual": "ไมค์เปิดจ่อมอนิเตอร์ ตัวหน้าสุดหันออกจากท่า",
+      "acting": "ค่อย ๆ หัน",
+      "camera": "ตัดตรงเสียง",
+      "motion": "zAlertTurn",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "ไมค์หอนสั้นจำกัดระดับ",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S18",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zAlertTurn"
+      }
+    },
+    {
+      "id": "S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1068,
+      "f1": 1115,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูคิดทัน",
+      "syncEvents": [],
+      "scene": "3 • วันนี้",
+      "tc": "00:44+12–00:46+12",
+      "visual": "ตัวถัดไปหมุนตาม เผยขั้นบันไดหนึ่งขั้น",
+      "acting": "เดินหนึ่งก้าว",
+      "camera": "ล็อกช่องว่าง",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "รองเท้าครูด",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S19",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1116,
+      "f1": 1175,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คราวนี้ป้าติ๋มเป็นคนบอกเองครับ…",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "อมยิ้ม ค้าง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คราวนี้ป้าติ๋มเป็นคนบอกเองครับ…",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย อมยิ้ม ค้าง",
+      "scene": "3 • วันนี้",
+      "tc": "00:46+12–00:49+00",
+      "visual": "ลุงมองป้าในกระจก ป้าทำมือหมุนขึ้น",
+      "acting": "ป้าพยักหน้าแรง",
+      "camera": "กรอบกระจก",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "หายใจเข้า",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        1118,
+        1171
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S20",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1176,
+      "f1": 1211,
+      "frames": 36,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เอาอีกลุง!",
+      "delay": 2,
+      "voiceBudgetFrames": 30,
+      "direction": "สั้นชัด ไม่เปลี่ยนคนพูด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เอาอีกลุง!",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย สั้นชัด ไม่เปลี่ยนคนพูด",
+      "scene": "3 • วันนี้",
+      "tc": "00:49+00–00:50+12",
+      "visual": "ลุงหมุนวอลุ่มเร็ว เหลือหนึ่งขีดขาวก่อนจุดแดง",
+      "acting": "บิดขวา",
+      "camera": "ใกล้ปุ่มมุมเดียวกับ S02",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "เบสเข้าหลังคำ",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1178,
+        1207
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S21",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1212,
+      "f1": 1283,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงค่อย ๆ ขับเลาะคลองออกไป",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เล่าคล่อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงค่อย ๆ ขับเลาะคลองออกไป",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เล่าคล่อง",
+      "scene": "4 • คนละทาง",
+      "tc": "00:50+12–00:53+12",
+      "visual": "รถออกขวา ฝูงละจากบันไดทีละตัว",
+      "acting": "ลากเท้าตาม",
+      "camera": "กว้างแกนเดิม",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "จังหวะรถแห่ต้นฉบับ",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1214,
+        1279
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S22",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1284,
+      "f1": 1355,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอบันไดโล่ง ป้าก็รับคนลงเรือ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "โล่งเพียงนิด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอบันไดโล่ง ป้าก็รับคนลงเรือ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย โล่งเพียงนิด",
+      "scene": "4 • คนละทาง",
+      "tc": "00:53+12–00:56+12",
+      "visual": "ตัวท้ายห่างออกไป คนถึงลงเรือ ป้ารับมือคนสุดท้าย",
+      "acting": "จับข้อมือ",
+      "camera": "ตามลงขั้น",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ผู้ใหญ่ 26/26A 27/27A"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "เรือเอียง น้ำกระเพื่อม",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1286,
+        1351
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S23",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1356,
+      "f1": 1439,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้าไปส่งคนที่ท่าวัด ลุงไปทางบ่อทราย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "แบ่งสองวรรค",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้าไปส่งคนที่ท่าวัด ลุงไปทางบ่อทราย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย แบ่งสองวรรค",
+      "scene": "4 • คนละทาง",
+      "tc": "00:56+12–01:00+00",
+      "visual": "เรือออกซ้ายผ่านป้ายท่าวัดชี้ซ้าย รถไปขวาผ่านป้ายบ่อทราย ป้ายท่าตลาดสีเหลืองอยู่กลางภาพ",
+      "acting": "ป้าหันกลับมอง",
+      "camera": "สูงแยกสองทิศ",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ผู้ใหญ่ 26/26A 27/27A",
+        "ลุงชาญ 30/30A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 • ตลาดริมน้ำ เรือก๋วยเตี๋ยว ชาม ตะแกรง บันไดท่า รถแห่",
+      "sfx": "เครื่องเรือแยกจากเบส",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1358,
+        1435
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S24",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1440,
+      "f1": 1511,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เร็วไปก็ไม่ได้… เดี๋ยวมันตามไม่ทัน",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ขำเบา ๆ ที่ตามไม่ทัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เร็วไปก็ไม่ได้… เดี๋ยวมันตามไม่ทัน",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ขำเบา ๆ ที่ตามไม่ทัน",
+      "scene": "4 • คนละทาง",
+      "tc": "01:00+00–01:03+00",
+      "visual": "ลุงเห็นตัวท้ายเกือบหยุดตรงทางแยก จึงผ่อนรถรอ",
+      "acting": "ถอนเท้าจากคันเร่ง",
+      "camera": "ผ่านไหล่มองกระจกข้าง",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "รอบเครื่องลด",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        1442,
+        1507
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S25",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1512,
+      "f1": 1559,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างเห็นท้ายฝูงพ้นแยก",
+      "syncEvents": [],
+      "scene": "4 • คนละทาง",
+      "tc": "01:03+00–01:05+00",
+      "visual": "ฝูงผ่านทางแยกตามรถมา ลุงเช็ดเหงื่อ",
+      "acting": "เดินช้าต่อ",
+      "camera": "ยาวบีบระยะ",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ถนนเลียบคลอง รถแห่ ป้ายทาง",
+      "sfx": "เบสห่างออก",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S26",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 1560,
+      "f1": 1619,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เบสอู้อยู่ข้างนอก",
+      "syncEvents": [],
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:05+00–01:07+12",
+      "visual": "เงาแดดข้ามหน้าปัดผ่านเวลา ไฟน้ำมันติด เข็มเฉียด E เห็นป้าย “สุดทาง • ท่าทราย” ผ่านกระจก",
+      "acting": "มือบังแดด",
+      "camera": "ก้มสู่หน้าปัด",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "ติ๊งเดียว",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S27",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 1620,
+      "f1": 1691,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ปั๊มใกล้สุด อยู่ตรงตลาดที่เพิ่งออกมา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หนักที่ตลาด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ปั๊มใกล้สุด อยู่ตรงตลาดที่เพิ่งออกมา",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย หนักที่ตลาด",
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:07+12–01:10+12",
+      "visual": "ลุงเหลือบมองป้ายย้อนทาง “ปั๊มน้ำมัน ตลาด”",
+      "acting": "กลืนน้ำลาย",
+      "camera": "ดึงโฟกัสจากเข็ม",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ถนนเลียบคลอง รถแห่ ป้ายทาง",
+      "sfx": "ไฟเลี้ยว",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1622,
+        1687
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S28",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 1692,
+      "f1": 1763,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าวกกลับไป… ก็พากลับไปทั้งขบวน",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พักกลางประโยค",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าวกกลับไป… ก็พากลับไปทั้งขบวน",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย พักกลางประโยค",
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:10+12–01:13+12",
+      "visual": "ในกระจก ฝูงเรียงเต็มทางกลับ ลุงปัดไฟเลี้ยวคืน",
+      "acting": "เหลือบป้ายสุดทางแล้วปิดไฟเลี้ยว",
+      "camera": "ล็อกกระจก",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "ไฟเลี้ยวหยุด",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        1694,
+        1759
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S29",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 1764,
+      "f1": 1835,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงเลยจอดที่ท่าขนทรายเก่า",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เริ่มช้าลง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงเลยจอดที่ท่าขนทรายเก่า",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เริ่มช้าลง",
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:13+12–01:16+12",
+      "visual": "รถเลี้ยวเข้าลานบ่อทรายติดน้ำ ท่าไม้เล็กอยู่ฝั่งผู้โดยสาร จอดให้ตัวรถคั่นฝูงกับท่า",
+      "acting": "จอดขนานคลอง",
+      "camera": "สูงรักษาทิศขวา",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ท่าทราย เสาไม้ รถแห่ เรือ",
+      "sfx": "กรวดบด",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1766,
+        1831
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S30",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 1836,
+      "f1": 1895,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ซ่อนเสียงโลหะในเบส",
+      "syncEvents": [],
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:16+12–01:19+00",
+      "visual": "ลุงดับเครื่อง ตู้ยังดัง แบตเสริมติดข้างแอมป์ ไฟสีเขียว",
+      "acting": "หันหาเสียงแทรก",
+      "camera": "ตามมือไปแอมป์",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "เครื่องดับ เบสหลบกริ๊งแผ่ว",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S31",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 1896,
+      "f1": 1967,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่ลุงได้ยินเสียงอะไรแทรกเข้ามา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลดเสียงลง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่ลุงได้ยินเสียงอะไรแทรกเข้ามา",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ลดเสียงลง",
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:19+00–01:22+00",
+      "visual": "ลุงเอียงหู มองกระจกฝั่งคลอง มีเสาท่าบัง",
+      "acting": "เงี่ยหู",
+      "camera": "ชิดแก้ม",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "กริ๊งพอได้ยินในช่องเบส",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        1898,
+        1963
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S32",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 1968,
+      "f1": 2015,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทิ้งเงียบ",
+      "syncEvents": [],
+      "scene": "5 • ไฟเตือน",
+      "tc": "01:22+00–01:24+00",
+      "visual": "มือค้างบนปุ่มแล้วหมุนลงสุด",
+      "acting": "กลั้นหายใจ",
+      "camera": "ดันชิดปุ่ม",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "เบสลดจนเงียบ",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S33",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามเร่งซอมบี้",
+      "syncEvents": [],
+      "scene": "6 • เสียงที่เหลือ",
+      "tc": "01:24+00–01:27+00",
+      "visual": "ฝูงหัวแถวยังมุ่งเข้าหาลุงที่ขยับในกระจกหน้า รถยังคั่นทางลงท่า",
+      "acting": "เดินใกล้ขึ้น",
+      "camera": "มุมลุงเห็นระยะสิบกว่าเมตร",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ท่าทราย เสาไม้ รถแห่ เรือ",
+      "sfx": "กรวดกับเสียงคราง",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S34",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงบอก… เบาให้แล้วนะป้า",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เบาเหมือนพูดกับตัวเอง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงบอก… เบาให้แล้วนะป้า",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เบาเหมือนพูดกับตัวเอง",
+      "scene": "6 • เสียงที่เหลือ",
+      "tc": "01:27+00–01:30+00",
+      "visual": "ลุงมองปุ่มที่ปิดสนิทแล้วฝืนยิ้ม",
+      "acting": "ขยับปากเบา ๆ",
+      "camera": "กลางตรงหน้า",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "ลมหายใจ",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        2090,
+        2155
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S35",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2160,
+      "f1": 2207,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "งดดนตรี",
+      "syncEvents": [],
+      "scene": "6 • เสียงที่เหลือ",
+      "tc": "01:30+00–01:32+00",
+      "visual": "ลุงนิ่ง ได้ยินเสียงโลหะสองครั้งด้านคลอง",
+      "acting": "หันหาประตูฝั่งคลอง",
+      "camera": "ใกล้หู",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": "T31",
+      "candidateFiles": [
+        "creative/environments/handoff/T31/scene.json"
+      ],
+      "assetNeeds": "ADAPT T31 • คอนโซลรถแห่ กระจกข้าง ไมค์ แอมป์ แบตเสริม",
+      "sfx": "กริ๊ง กริ๊ง แบบชามช็อตห้า",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S36",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2208,
+      "f1": 2267,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดภาพก่อนเสียงเล่า",
+      "syncEvents": [],
+      "scene": "6 • เสียงที่เหลือ",
+      "tc": "01:32+00–01:34+12",
+      "visual": "หลังเสาท่า ตะแกรงด้ามเดิมเคาะขอบหม้อ ป้ายื่นมือ ตัดเห็นลุงเอื้อมมือไปฝั่งผู้โดยสาร",
+      "acting": "ผ้าลายดอกโผล่",
+      "camera": "เลื่อนผ่านเสา",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ท่าทราย เสาไม้ รถแห่ เรือ",
+      "sfx": "น้ำตบไม้",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S37",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2268,
+      "f1": 2339,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ส่งคนเสร็จ ป้าก็วกเรือกลับมา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "คลายเสียง",
+      "syncEvents": [
+        [
+          2268,
+          "flashback"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ส่งคนเสร็จ ป้าก็วกเรือกลับมา",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย คลายเสียง",
+      "scene": "7 • เที่ยวกลับ",
+      "tc": "01:34+12–01:37+12",
+      "visual": "ย้อนสั้น “ก่อนหน้านี้ • ท่าวัด” คนสุดท้ายขึ้นฝั่ง ป้าหันตามเบสไกล",
+      "acting": "ปลดเชือก",
+      "camera": "กว้างท่าวัด",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ผู้ใหญ่ 26/26A 27/27A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ท่าวัด เรือ",
+      "sfx": "เบสไกลสองที",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        2270,
+        2335
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S38",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2340,
+      "f1": 2435,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แกขับตามเสียงรถแห่มาตลอดทาง",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ให้ภาพนำ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แกขับตามเสียงรถแห่มาตลอดทาง",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ให้ภาพนำ",
+      "scene": "7 • เที่ยวกลับ",
+      "tc": "01:37+12–01:41+12",
+      "visual": "เรือผ่านป้ายท่าตลาดสีเหลืองไปขวา ตัดข้ามถึงท่าทราย ป้าดับเครื่องลอยเข้าเสา ตู้ยังสั่น",
+      "acting": "ป้ามองแนวตู้",
+      "camera": "ตามจากน้ำ",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ถนนเลียบคลอง รถแห่ ป้ายทาง",
+      "sfx": "เบสใกล้ขึ้น เครื่องเรือดับก่อนเบสหาย",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        2342,
+        2431
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S39",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 2436,
+      "f1": 2513,
+      "frames": 78,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดตอนมือจับ",
+      "syncEvents": [
+        [
+          2436,
+          "present"
+        ]
+      ],
+      "scene": "7 • เที่ยวกลับ",
+      "tc": "01:41+12–01:44+18",
+      "visual": "กลับปัจจุบัน มือดึงเปิดบานฝั่งคลอง ตัดข้ามการปีนลงไปที่ท่า ป้าจับแขนลุงขึ้นเรือ รถบังฝูง",
+      "acting": "ลงเรือ",
+      "camera": "มือเปิดบาน ตัดคู่มือจับแขน แล้วกว้าง",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ป้าติ๋ม 08/08A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ท่าทราย เสาไม้ รถแห่ เรือ",
+      "sfx": "เปิดบาน ตัดข้ามลงท่า น้ำกระเพื่อม",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S40",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ลุงชาญ": "walkSlow",
+        "ป้าติ๋ม": "idleBreath",
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 2514,
+      "f1": 2573,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามข้ามน้ำ",
+      "syncEvents": [],
+      "scene": "7 • เที่ยวกลับ",
+      "tc": "01:44+18–01:47+06",
+      "visual": "เรือถอยห่างท่า ฝูงเพิ่งถึงท้ายรถ",
+      "acting": "ป้าบิดหางเสือ",
+      "camera": "สูงเห็นน้ำคั่น",
+      "motion": "zWalkDrag",
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ป้าติ๋ม 08/08A",
+        "ฝูง 02/Z02 + ADAPT"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • ท่าทราย เสาไม้ รถแห่ เรือ",
+      "sfx": "เรือเร่ง",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S41",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {
+        "ฝูง 02/Z02 + ADAPT": "zWalkDrag"
+      }
+    },
+    {
+      "id": "S42",
+      "shotIds": [
+        "S42"
+      ],
+      "f0": 2574,
+      "f1": 2645,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอขึ้นเรือได้ ลุงก็ขอโทษป้า",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงอ่อน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอขึ้นเรือได้ ลุงก็ขอโทษป้า",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เสียงอ่อน",
+      "scene": "8 • ถึงท่าวัด",
+      "tc": "01:47+06–01:50+06",
+      "visual": "ลุงนั่งหอบอยู่ข้างหม้อ มองรถไกลออกไป",
+      "acting": "หลบตาป้า",
+      "camera": "กลางสองคน",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A",
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • เรือ หม้อ ชาม ลูกชิ้น ยอดวัด",
+      "sfx": "เครื่องเรือเบาลง",
+      "pause": "นำ 2f ท้าย 4f",
+      "voiceWindow": [
+        2576,
+        2641
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S42",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S43",
+      "shotIds": [
+        "S43"
+      ],
+      "f0": 2646,
+      "f1": 2717,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ต่อไปนี้… จะไม่เปิดดังอีกแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "จริงใจ ไม่เล่นมุก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ต่อไปนี้… จะไม่เปิดดังอีกแล้ว",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย จริงใจ ไม่เล่นมุก",
+      "scene": "8 • ถึงท่าวัด",
+      "tc": "01:50+06–01:53+06",
+      "visual": "ลุงประคองชามที่ไหลตอนเรือโคลง",
+      "acting": "จับได้ก่อนตก",
+      "camera": "ใกล้มือรับชาม",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • เรือ หม้อ ชาม ลูกชิ้น ยอดวัด",
+      "sfx": "ช้อนกริ๊ง",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        2648,
+        2713
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S43",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S44",
+      "shotIds": [
+        "S44"
+      ],
+      "f0": 2718,
+      "f1": 2765,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นให้สบตา",
+      "syncEvents": [],
+      "scene": "8 • ถึงท่าวัด",
+      "tc": "01:53+06–01:55+06",
+      "visual": "ป้ารับชาม กลั้นยิ้ม",
+      "acting": "เหล่มองลุง",
+      "camera": "ช้าเข้าหาป้า",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • เรือ หม้อ ชาม ลูกชิ้น ยอดวัด",
+      "sfx": "ลมคลอง",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S44",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S45",
+      "shotIds": [
+        "S45"
+      ],
+      "f0": 2766,
+      "f1": 2861,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทีนี้เชื่อยังลุง… ว่ามันดังไปถึงท่าวัด",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ยิ้มในเสียง พักหลังลุง จบเรียบ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทีนี้เชื่อยังลุง… ว่ามันดังไปถึงท่าวัด",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ยิ้มในเสียง พักหลังลุง จบเรียบ",
+      "scene": "8 • ถึงท่าวัด",
+      "tc": "01:55+06–01:59+06",
+      "visual": "ป้าตักลูกชิ้นแล้วยื่นชามให้ลุง ยอดวัดเห็นไกล ๆ หลังเรือ",
+      "acting": "ยิ้มมุมปาก",
+      "camera": "นิ่งคู่ระดับสายตา",
+      "motion": null,
+      "cast": [
+        "ป้าติ๋ม 08/08A",
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • เรือ หม้อ ชาม ลูกชิ้น ยอดวัด",
+      "sfx": "ถอนเครื่องเรือใต้คำ",
+      "pause": "นำ 2f ท้าย 4f พักที่ …",
+      "voiceWindow": [
+        2768,
+        2857
+      ],
+      "lead": 2,
+      "tail": 4,
+      "takeId": "Z05_01_V2_S45",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    },
+    {
+      "id": "S46",
+      "shotIds": [
+        "S46"
+      ],
+      "f0": 2862,
+      "f1": 2909,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่สรุปซ้ำ",
+      "syncEvents": [],
+      "scene": "8 • ถึงท่าวัด",
+      "tc": "01:59+06–02:01+06",
+      "visual": "ชามที่ป้าตักลูกชิ้นให้ ลุงใช้ช้อนกันไว้หนึ่งลูก ตัดดำ",
+      "acting": "หัวเราะเงียบ",
+      "camera": "ต่ำเสมอน้ำมุม S08 คราวนี้ช้อนกันลูกชิ้นไว้",
+      "motion": null,
+      "cast": [
+        "ลุงชาญ 30/30A"
+      ],
+      "environment": null,
+      "candidateFiles": [],
+      "assetNeeds": "MISSING • เรือ หม้อ ชาม ลูกชิ้น ยอดวัด",
+      "sfx": "กริ๊งเดียว",
+      "pause": "งดพากย์",
+      "voiceWindow": null,
+      "lead": 0,
+      "tail": 0,
+      "takeId": "Z05_01_V2_S46",
+      "renderReady": false,
+      "status": "HOLD • รอภาพและเสียง",
+      "motionByActor": {}
+    }
+  ],
+  "takes": [
+    {
+      "shotIds": [
+        "S01"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 0,
+      "f1": 23,
+      "frames": 24,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดด้วยภาพ",
+      "syncEvents": [
+        [
+          0,
+          "disclaimer"
+        ]
+      ],
+      "id": "Z05_01_V2_S01"
+    },
+    {
+      "shotIds": [
+        "S02"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "งานนี้… ไม่มีใครจ้างครับ",
+      "f0": 24,
+      "f1": 71,
+      "frames": 48,
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "ทิ้งครึ่งยิ้มหลังงานนี้",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "งานนี้… ไม่มีใครจ้างครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ทิ้งครึ่งยิ้มหลังงานนี้",
+      "emotion": "deadpan",
+      "id": "Z05_01_V2_S02",
+      "cacheKey": "317676c71e5663216d255f1803c17374348510caff3e2faa76e295a0d4d78198",
+      "normalizedPreview": "งานนี้… ไม่มีใครจ้างครับ"
+    },
+    {
+      "shotIds": [
+        "S03"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… ซอมบี้บุกไทย",
+      "f0": 72,
+      "f1": 143,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พักหลังถ้าเกิดว่า",
+      "syncEvents": [
+        [
+          72,
+          "titleIn"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… ซอมบี้บุกไทย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย พักหลังถ้าเกิดว่า",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S03",
+      "cacheKey": "5df0e36ac2059dbd09bd42e078503e5fc0b5b481c01f2bf663b910975a473112",
+      "normalizedPreview": "ถ้าเกิดว่า… ซอมบี้บุกไทย"
+    },
+    {
+      "shotIds": [
+        "S04"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แล้วทั้งตลาดต้องพึ่งรถแห่ล่ะครับ",
+      "f0": 144,
+      "f1": 239,
+      "frames": 96,
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ถามเหมือนเล่าเรื่องเหลือเชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แล้วทั้งตลาดต้องพึ่งรถแห่ล่ะครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ถามเหมือนเล่าเรื่องเหลือเชื่อ",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S04",
+      "cacheKey": "ae9af551ce64b640040fd41989ffe63dc0bda969c988a24ae7ccff59a3ff7fb5",
+      "normalizedPreview": "แล้วทั้งตลาดต้องพึ่งรถแห่ล่ะครับ"
+    },
+    {
+      "shotIds": [
+        "S05"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 240,
+      "f1": 275,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดตรงเบส",
+      "syncEvents": [
+        [
+          240,
+          "flashback"
+        ]
+      ],
+      "id": "Z05_01_V2_S05"
+    },
+    {
+      "shotIds": [
+        "S06"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้าติ๋มขายก๋วยเตี๋ยวเรืออยู่ท่าตลาดครับ",
+      "f0": 276,
+      "f1": 347,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เล่าสบาย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้าติ๋มขายก๋วยเตี๋ยวเรืออยู่ท่าตลาดครับ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เล่าสบาย",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S06",
+      "cacheKey": "758b68418059a1744048159c863b4897455130f8297b7365e3ba329e29fc8b37",
+      "normalizedPreview": "ป้าติ๋มขายก๋วยเตี๋ยวเรืออยู่ท่าตลาดครับ"
+    },
+    {
+      "shotIds": [
+        "S07"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทุกทีที่ลุงชาญรับงานแห่นาค…",
+      "f0": 348,
+      "f1": 419,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เว้นรอมุก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทุกทีที่ลุงชาญรับงานแห่นาค…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เว้นรอมุก",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S07",
+      "cacheKey": "89d40ee4c993141df599972db548bf4b6ecbab642c89f43836d81f27c8a11f4a",
+      "normalizedPreview": "ทุกทีที่ลุงชาญรับงานแห่นาค…"
+    },
+    {
+      "shotIds": [
+        "S08"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ปลาแถวนี้ก็ได้กินลูกชิ้นฟรี",
+      "f0": 420,
+      "f1": 479,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "หน้าตาย เน้นฟรี",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ปลาแถวนี้ก็ได้กินลูกชิ้นฟรี",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย หน้าตาย เน้นฟรี",
+      "emotion": "deadpan",
+      "id": "Z05_01_V2_S08",
+      "cacheKey": "34dc0ca5aaf41ee8893f08439713a89afd6393832a98d8f6c72b749751cd449e",
+      "normalizedPreview": "ปลาแถวนี้ก็ได้กินลูกชิ้นฟรี"
+    },
+    {
+      "shotIds": [
+        "S09"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 480,
+      "f1": 515,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดที่ให้สายตา",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S09"
+    },
+    {
+      "shotIds": [
+        "S10"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้าแกด่าลั่นเลยครับ ลุง! หกโมงเช้า!",
+      "f0": 516,
+      "f1": 587,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เลียนจังหวะป้าในเสียงเล่าเดิม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้าแกด่าลั่นเลยครับ ลุง! หกโมงเช้า!",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เลียนจังหวะป้าในเสียงเล่าเดิม",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S10",
+      "cacheKey": "51000d9bad8233e69a114f95e1584f84cf16fdef398f4c5e11d2e2add8a6078f",
+      "normalizedPreview": "ป้าแกด่าลั่นเลยครับ ลุง! หกโมงเช้า!"
+    },
+    {
+      "shotIds": [
+        "S11"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "จะเปิดให้มันดังไปถึงท่าวัดเลยรึไง!",
+      "f0": 588,
+      "f1": 671,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ขึ้นเสียงที่ท่าวัด หยุดสั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "จะเปิดให้มันดังไปถึงท่าวัดเลยรึไง!",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ขึ้นเสียงที่ท่าวัด หยุดสั้น",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S11",
+      "cacheKey": "ab25718fcef8f43cc748fca6dfa9775ca62a0086cd9abc6c01a21ee69f0cb1f8",
+      "normalizedPreview": "จะเปิดให้มันดังไปถึงท่าวัดเลยรึไง!"
+    },
+    {
+      "shotIds": [
+        "S12"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงแกถามกลับ… ป้าว่าไงนะ",
+      "f0": 672,
+      "f1": 731,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ลดเสียงก่อนถามซื่อ ๆ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงแกถามกลับ… ป้าว่าไงนะ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ลดเสียงก่อนถามซื่อ ๆ",
+      "emotion": "deadpan",
+      "id": "Z05_01_V2_S12",
+      "cacheKey": "74b11d8c78d1ce613ab42cb2bebcabb23969fdcc7ad29cfe4e18206766908965",
+      "normalizedPreview": "ลุงแกถามกลับ… ป้าว่าไงนะ"
+    },
+    {
+      "shotIds": [
+        "S13"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 732,
+      "f1": 767,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "งดคำด่าเพิ่ม",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S13"
+    },
+    {
+      "shotIds": [
+        "S14"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 768,
+      "f1": 815,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดเบสทันที",
+      "syncEvents": [
+        [
+          768,
+          "present"
+        ]
+      ],
+      "id": "Z05_01_V2_S14"
+    },
+    {
+      "shotIds": [
+        "S15"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอซอมบี้มา คนทั้งตลาดก็หนีลงเรือ",
+      "f0": 816,
+      "f1": 899,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เร่งขึ้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอซอมบี้มา คนทั้งตลาดก็หนีลงเรือ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เร่งขึ้น",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S15",
+      "cacheKey": "7e79db8e8a316f5ac78828d2eb14ec9785d829392756bd13ccecbc58b6368972",
+      "normalizedPreview": "พอซอมบี้มา คนทั้งตลาดก็หนีลงเรือ"
+    },
+    {
+      "shotIds": [
+        "S16"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่ตรงบันได… พวกมันยืนขวางอยู่เต็มเลย",
+      "f0": 900,
+      "f1": 971,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กดเสียงลง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่ตรงบันได… พวกมันยืนขวางอยู่เต็มเลย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย กดเสียงลง",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S16",
+      "cacheKey": "7d7479f19402066d92d35d7778eb34b5a24691595331b5b518e02cc86fc672fa",
+      "normalizedPreview": "แต่ตรงบันได… พวกมันยืนขวางอยู่เต็มเลย"
+    },
+    {
+      "shotIds": [
+        "S17"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ศอกลุงดันโดนสวิตช์",
+      "f0": 972,
+      "f1": 1031,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 49,
+      "direction": "ปิดคำก่อนคลิก",
+      "syncEvents": [
+        [
+          1026,
+          "switchClick"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ศอกลุงดันโดนสวิตช์",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ปิดคำก่อนคลิก",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S17",
+      "cacheKey": "389df0c2d2aa7cd88e92dfc3d490a111a9baeb6cee11a9a2a31c07cfd642ac48",
+      "normalizedPreview": "ศอกลุงดันโดนสวิตช์"
+    },
+    {
+      "shotIds": [
+        "S18"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1032,
+      "f1": 1067,
+      "frames": 36,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นเหตุก่อนผล",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S18"
+    },
+    {
+      "shotIds": [
+        "S19"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1068,
+      "f1": 1115,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูคิดทัน",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S19"
+    },
+    {
+      "shotIds": [
+        "S20"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คราวนี้ป้าติ๋มเป็นคนบอกเองครับ…",
+      "f0": 1116,
+      "f1": 1175,
+      "frames": 60,
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "อมยิ้ม ค้าง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คราวนี้ป้าติ๋มเป็นคนบอกเองครับ…",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย อมยิ้ม ค้าง",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S20",
+      "cacheKey": "d276639594bb193950beace1d016c0aef87325dbe645a5dc25c6b800c95d7f53",
+      "normalizedPreview": "คราวนี้ป้าติ๋มเป็นคนบอกเองครับ…"
+    },
+    {
+      "shotIds": [
+        "S21"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เอาอีกลุง!",
+      "f0": 1176,
+      "f1": 1211,
+      "frames": 36,
+      "delay": 2,
+      "voiceBudgetFrames": 30,
+      "direction": "สั้นชัด ไม่เปลี่ยนคนพูด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เอาอีกลุง!",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย สั้นชัด ไม่เปลี่ยนคนพูด",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S21",
+      "cacheKey": "aabaa18409af8ce146380d731208b14957bbce818c2934290e8fb80d06d66bd8",
+      "normalizedPreview": "เอาอีกลุง!"
+    },
+    {
+      "shotIds": [
+        "S22"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงค่อย ๆ ขับเลาะคลองออกไป",
+      "f0": 1212,
+      "f1": 1283,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เล่าคล่อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงค่อย ๆ ขับเลาะคลองออกไป",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เล่าคล่อง",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S22",
+      "cacheKey": "59756b84c912dae5743c65ab99fca7e34205377c361398f014e67c2e20089d3b",
+      "normalizedPreview": "ลุงค่อย ๆ ขับเลาะคลองออกไป"
+    },
+    {
+      "shotIds": [
+        "S23"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอบันไดโล่ง ป้าก็รับคนลงเรือ",
+      "f0": 1284,
+      "f1": 1355,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "โล่งเพียงนิด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอบันไดโล่ง ป้าก็รับคนลงเรือ",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย โล่งเพียงนิด",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S23",
+      "cacheKey": "92f84d6370495ccf2f12df09ddfce677a3532edb99355b3205b96c9484c5ed01",
+      "normalizedPreview": "พอบันไดโล่ง ป้าก็รับคนลงเรือ"
+    },
+    {
+      "shotIds": [
+        "S24"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้าไปส่งคนที่ท่าวัด ลุงไปทางบ่อทราย",
+      "f0": 1356,
+      "f1": 1439,
+      "frames": 84,
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "แบ่งสองวรรค",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้าไปส่งคนที่ท่าวัด ลุงไปทางบ่อทราย",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย แบ่งสองวรรค",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S24",
+      "cacheKey": "add9ae05dd043838ffcf594b2dcccae28531ac87acdd2d73a288a1b5f1f3c217",
+      "normalizedPreview": "ป้าไปส่งคนที่ท่าวัด ลุงไปทางบ่อทราย"
+    },
+    {
+      "shotIds": [
+        "S25"
+      ],
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เร็วไปก็ไม่ได้… เดี๋ยวมันตามไม่ทัน",
+      "f0": 1440,
+      "f1": 1511,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ขำเบา ๆ ที่ตามไม่ทัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เร็วไปก็ไม่ได้… เดี๋ยวมันตามไม่ทัน",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ขำเบา ๆ ที่ตามไม่ทัน",
+      "emotion": "deadpan",
+      "id": "Z05_01_V2_S25",
+      "cacheKey": "9c4fd950847199d42dde3eecb66e37af3e8deb4299009e841c8814f85080c75d",
+      "normalizedPreview": "เร็วไปก็ไม่ได้… เดี๋ยวมันตามไม่ทัน"
+    },
+    {
+      "shotIds": [
+        "S26"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1512,
+      "f1": 1559,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างเห็นท้ายฝูงพ้นแยก",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S26"
+    },
+    {
+      "shotIds": [
+        "S27"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1560,
+      "f1": 1619,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เบสอู้อยู่ข้างนอก",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S27"
+    },
+    {
+      "shotIds": [
+        "S28"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ปั๊มใกล้สุด อยู่ตรงตลาดที่เพิ่งออกมา",
+      "f0": 1620,
+      "f1": 1691,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หนักที่ตลาด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ปั๊มใกล้สุด อยู่ตรงตลาดที่เพิ่งออกมา",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย หนักที่ตลาด",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S28",
+      "cacheKey": "162bff1992975978d1153c03af4a074418b1e54b4d6aca1ea464db08c7dad120",
+      "normalizedPreview": "ปั๊มใกล้สุด อยู่ตรงตลาดที่เพิ่งออกมา"
+    },
+    {
+      "shotIds": [
+        "S29"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าวกกลับไป… ก็พากลับไปทั้งขบวน",
+      "f0": 1692,
+      "f1": 1763,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พักกลางประโยค",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าวกกลับไป… ก็พากลับไปทั้งขบวน",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย พักกลางประโยค",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S29",
+      "cacheKey": "9442c54c059d78c7a6955f13e1ebd5a4010fe1ed156a1c88fc00b1fce87b2957",
+      "normalizedPreview": "ถ้าวกกลับไป… ก็พากลับไปทั้งขบวน"
+    },
+    {
+      "shotIds": [
+        "S30"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงเลยจอดที่ท่าขนทรายเก่า",
+      "f0": 1764,
+      "f1": 1835,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เริ่มช้าลง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงเลยจอดที่ท่าขนทรายเก่า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เริ่มช้าลง",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S30",
+      "cacheKey": "09a170f45470fed0713967d6cd12df66ed817845e9f0826366658cfc5fd58460",
+      "normalizedPreview": "ลุงเลยจอดที่ท่าขนทรายเก่า"
+    },
+    {
+      "shotIds": [
+        "S31"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1836,
+      "f1": 1895,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ซ่อนเสียงโลหะในเบส",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S31"
+    },
+    {
+      "shotIds": [
+        "S32"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่ลุงได้ยินเสียงอะไรแทรกเข้ามา",
+      "f0": 1896,
+      "f1": 1967,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลดเสียงลง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่ลุงได้ยินเสียงอะไรแทรกเข้ามา",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ลดเสียงลง",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S32",
+      "cacheKey": "a4d8c1c388f9529efde61787952aadb5aa1f02e31b34cfe50407e304e09b68cb",
+      "normalizedPreview": "แต่ลุงได้ยินเสียงอะไรแทรกเข้ามา"
+    },
+    {
+      "shotIds": [
+        "S33"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 1968,
+      "f1": 2015,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทิ้งเงียบ",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S33"
+    },
+    {
+      "shotIds": [
+        "S34"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามเร่งซอมบี้",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S34"
+    },
+    {
+      "shotIds": [
+        "S35"
+      ],
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลุงบอก… เบาให้แล้วนะป้า",
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เบาเหมือนพูดกับตัวเอง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลุงบอก… เบาให้แล้วนะป้า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เบาเหมือนพูดกับตัวเอง",
+      "emotion": "suspense",
+      "id": "Z05_01_V2_S35",
+      "cacheKey": "23aad150ebcf77c94136f1efea3f41d3f626d783512773afc1914a1aa3409051",
+      "normalizedPreview": "ลุงบอก… เบาให้แล้วนะป้า"
+    },
+    {
+      "shotIds": [
+        "S36"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2160,
+      "f1": 2207,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "งดดนตรี",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S36"
+    },
+    {
+      "shotIds": [
+        "S37"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2208,
+      "f1": 2267,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เปิดภาพก่อนเสียงเล่า",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S37"
+    },
+    {
+      "shotIds": [
+        "S38"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ส่งคนเสร็จ ป้าก็วกเรือกลับมา",
+      "f0": 2268,
+      "f1": 2339,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "คลายเสียง",
+      "syncEvents": [
+        [
+          2268,
+          "flashback"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ส่งคนเสร็จ ป้าก็วกเรือกลับมา",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย คลายเสียง",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S38",
+      "cacheKey": "711960cbac437c38467c3f240aca57c726450a763dcfb5bb59bbbe433fa8fcb5",
+      "normalizedPreview": "ส่งคนเสร็จ ป้าก็วกเรือกลับมา"
+    },
+    {
+      "shotIds": [
+        "S39"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แกขับตามเสียงรถแห่มาตลอดทาง",
+      "f0": 2340,
+      "f1": 2435,
+      "frames": 96,
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ให้ภาพนำ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แกขับตามเสียงรถแห่มาตลอดทาง",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ให้ภาพนำ",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S39",
+      "cacheKey": "b2d2fefc4f55390cd8087c40620a12b027aae51bdf9faeccd245502c32f625e8",
+      "normalizedPreview": "แกขับตามเสียงรถแห่มาตลอดทาง"
+    },
+    {
+      "shotIds": [
+        "S40"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2436,
+      "f1": 2513,
+      "frames": 78,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ตัดตอนมือจับ",
+      "syncEvents": [
+        [
+          2436,
+          "present"
+        ]
+      ],
+      "id": "Z05_01_V2_S40"
+    },
+    {
+      "shotIds": [
+        "S41"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2514,
+      "f1": 2573,
+      "frames": 60,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ห้ามข้ามน้ำ",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S41"
+    },
+    {
+      "shotIds": [
+        "S42"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอขึ้นเรือได้ ลุงก็ขอโทษป้า",
+      "f0": 2574,
+      "f1": 2645,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงอ่อน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอขึ้นเรือได้ ลุงก็ขอโทษป้า",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย เสียงอ่อน",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S42",
+      "cacheKey": "385550f960143aa69c2f8367816a829865c230c72381150f107556ea2c32f429",
+      "normalizedPreview": "พอขึ้นเรือได้ ลุงก็ขอโทษป้า"
+    },
+    {
+      "shotIds": [
+        "S43"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ต่อไปนี้… จะไม่เปิดดังอีกแล้ว",
+      "f0": 2646,
+      "f1": 2717,
+      "frames": 72,
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "จริงใจ ไม่เล่นมุก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ต่อไปนี้… จะไม่เปิดดังอีกแล้ว",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย จริงใจ ไม่เล่นมุก",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S43",
+      "cacheKey": "b30080b5f468cd890cf48c2586730730b977083e130e8a347f09e452ed105d35",
+      "normalizedPreview": "ต่อไปนี้… จะไม่เปิดดังอีกแล้ว"
+    },
+    {
+      "shotIds": [
+        "S44"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2718,
+      "f1": 2765,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นให้สบตา",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S44"
+    },
+    {
+      "shotIds": [
+        "S45"
+      ],
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทีนี้เชื่อยังลุง… ว่ามันดังไปถึงท่าวัด",
+      "f0": 2766,
+      "f1": 2861,
+      "frames": 96,
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ยิ้มในเสียง พักหลังลุง จบเรียบ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทีนี้เชื่อยังลุง… ว่ามันดังไปถึงท่าวัด",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าคนเดิมตลอดเรื่อง อ่านเฉพาะบทภาษาไทย ยิ้มในเสียง พักหลังลุง จบเรียบ",
+      "emotion": "conversational",
+      "id": "Z05_01_V2_S45",
+      "cacheKey": "c172457498c8f2831fec975601ff52a80effcc5d72daa65ef1380c9b0675165e",
+      "normalizedPreview": "ทีนี้เชื่อยังลุง… ว่ามันดังไปถึงท่าวัด"
+    },
+    {
+      "shotIds": [
+        "S46"
+      ],
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "f0": 2862,
+      "f1": 2909,
+      "frames": 48,
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่สรุปซ้ำ",
+      "syncEvents": [],
+      "id": "Z05_01_V2_S46"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 23
+    },
+    {
+      "id": "S02",
+      "f0": 24,
+      "f1": 71
+    },
+    {
+      "id": "S03",
+      "f0": 72,
+      "f1": 143
+    },
+    {
+      "id": "S04",
+      "f0": 144,
+      "f1": 239
+    },
+    {
+      "id": "S05",
+      "f0": 240,
+      "f1": 275
+    },
+    {
+      "id": "S06",
+      "f0": 276,
+      "f1": 347
+    },
+    {
+      "id": "S07",
+      "f0": 348,
+      "f1": 419
+    },
+    {
+      "id": "S08",
+      "f0": 420,
+      "f1": 479
+    },
+    {
+      "id": "S09",
+      "f0": 480,
+      "f1": 515
+    },
+    {
+      "id": "S10",
+      "f0": 516,
+      "f1": 587
+    },
+    {
+      "id": "S11",
+      "f0": 588,
+      "f1": 671
+    },
+    {
+      "id": "S12",
+      "f0": 672,
+      "f1": 731
+    },
+    {
+      "id": "S13",
+      "f0": 732,
+      "f1": 767
+    },
+    {
+      "id": "S14",
+      "f0": 768,
+      "f1": 815
+    },
+    {
+      "id": "S15",
+      "f0": 816,
+      "f1": 899
+    },
+    {
+      "id": "S16",
+      "f0": 900,
+      "f1": 971
+    },
+    {
+      "id": "S17",
+      "f0": 972,
+      "f1": 1031
+    },
+    {
+      "id": "S18",
+      "f0": 1032,
+      "f1": 1067
+    },
+    {
+      "id": "S19",
+      "f0": 1068,
+      "f1": 1115
+    },
+    {
+      "id": "S20",
+      "f0": 1116,
+      "f1": 1175
+    },
+    {
+      "id": "S21",
+      "f0": 1176,
+      "f1": 1211
+    },
+    {
+      "id": "S22",
+      "f0": 1212,
+      "f1": 1283
+    },
+    {
+      "id": "S23",
+      "f0": 1284,
+      "f1": 1355
+    },
+    {
+      "id": "S24",
+      "f0": 1356,
+      "f1": 1439
+    },
+    {
+      "id": "S25",
+      "f0": 1440,
+      "f1": 1511
+    },
+    {
+      "id": "S26",
+      "f0": 1512,
+      "f1": 1559
+    },
+    {
+      "id": "S27",
+      "f0": 1560,
+      "f1": 1619
+    },
+    {
+      "id": "S28",
+      "f0": 1620,
+      "f1": 1691
+    },
+    {
+      "id": "S29",
+      "f0": 1692,
+      "f1": 1763
+    },
+    {
+      "id": "S30",
+      "f0": 1764,
+      "f1": 1835
+    },
+    {
+      "id": "S31",
+      "f0": 1836,
+      "f1": 1895
+    },
+    {
+      "id": "S32",
+      "f0": 1896,
+      "f1": 1967
+    },
+    {
+      "id": "S33",
+      "f0": 1968,
+      "f1": 2015
+    },
+    {
+      "id": "S34",
+      "f0": 2016,
+      "f1": 2087
+    },
+    {
+      "id": "S35",
+      "f0": 2088,
+      "f1": 2159
+    },
+    {
+      "id": "S36",
+      "f0": 2160,
+      "f1": 2207
+    },
+    {
+      "id": "S37",
+      "f0": 2208,
+      "f1": 2267
+    },
+    {
+      "id": "S38",
+      "f0": 2268,
+      "f1": 2339
+    },
+    {
+      "id": "S39",
+      "f0": 2340,
+      "f1": 2435
+    },
+    {
+      "id": "S40",
+      "f0": 2436,
+      "f1": 2513
+    },
+    {
+      "id": "S41",
+      "f0": 2514,
+      "f1": 2573
+    },
+    {
+      "id": "S42",
+      "f0": 2574,
+      "f1": 2645
+    },
+    {
+      "id": "S43",
+      "f0": 2646,
+      "f1": 2717
+    },
+    {
+      "id": "S44",
+      "f0": 2718,
+      "f1": 2765
+    },
+    {
+      "id": "S45",
+      "f0": 2766,
+      "f1": 2861
+    },
+    {
+      "id": "S46",
+      "f0": 2862,
+      "f1": 2909
+    }
+  ],
+  "mixWindows": [
+    [
+      26,
+      67
+    ],
+    [
+      74,
+      139
+    ],
+    [
+      146,
+      235
+    ],
+    [
+      278,
+      343
+    ],
+    [
+      350,
+      415
+    ],
+    [
+      422,
+      475
+    ],
+    [
+      518,
+      583
+    ],
+    [
+      590,
+      667
+    ],
+    [
+      674,
+      727
+    ],
+    [
+      818,
+      895
+    ],
+    [
+      902,
+      967
+    ],
+    [
+      974,
+      1022
+    ],
+    [
+      1118,
+      1171
+    ],
+    [
+      1178,
+      1207
+    ],
+    [
+      1214,
+      1279
+    ],
+    [
+      1286,
+      1351
+    ],
+    [
+      1358,
+      1435
+    ],
+    [
+      1442,
+      1507
+    ],
+    [
+      1622,
+      1687
+    ],
+    [
+      1694,
+      1759
+    ],
+    [
+      1766,
+      1831
+    ],
+    [
+      1898,
+      1963
+    ],
+    [
+      2090,
+      2155
+    ],
+    [
+      2270,
+      2335
+    ],
+    [
+      2342,
+      2431
+    ],
+    [
+      2576,
+      2641
+    ],
+    [
+      2648,
+      2713
+    ],
+    [
+      2768,
+      2857
+    ]
+  ],
+  "totalFrames": 2910,
+  "revisionSHA256": "807f07a520fe1200380d2bc426dd8de199be9500ad96f9eff68b241e70caf70f",
+  "source": "Z05_01_V1.json",
+  "motionNote": "ฐานท่าเสนอแยกคน • ต้องทดสอบ contact ก่อนใช้"
+}
