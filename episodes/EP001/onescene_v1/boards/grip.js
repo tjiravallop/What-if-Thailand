@@ -29,8 +29,19 @@ function grip(c,a,skin){
  c.restore()
  }
  if(kind==='phone'||kind==='radio'){
+ if(kind==='radio'&&projection&&n===13){
+  const drop=1-cue.channels.radioGripL
+  if(drop>.19){
+   c.rotate(-theta)
+   c.save();c.translate(-4*drop,160*drop*drop);c.rotate(3.58+drop)
+   c.drawImage(img.front,-10,-38,20,40);c.restore()
+   path('M-6 -4 Q-10 1 -11 12 L-8 14 L-6 9 L-5 15 Q-2 17 0 13 L3 13 L6 1 L5 -4')
+   c.restore();return
+  }
+ }
  // The back of the device faces the lens. Hide the far thumb behind its rim.
- c.rotate(-theta+(kind==='phone'?-.116:n===13?3.58:-.09))
+ const deviceAngle=n===12&&projection?1.43+2.15*ease((cue.frame-635)/12):3.58
+ c.rotate(-theta+(kind==='phone'?-.116:[12,13].includes(n)?deviceAngle:-.09))
  const mobile=kind==='phone',dir=mobile?-1:1
  path('M-5 2 L-7 -6 Q-8 -12 2 -12 L7 -9 Q9 2 3 4 L-3 4 Z')
  if(mobile){
@@ -98,6 +109,11 @@ function setupHands(p,id){
  else reach(p,0,[-27,-146],[-61,-144],'hold')
  reach(p,1,[31,-148],[36,-108])
  }
+ if(n===12&&id==='26'&&projection){
+  const up=ease((cue.frame-634)/13)
+  const closing=ease((cue.frame-624)/8)
+  reach(p,0,[-50+21*up,-65-79*up],[-65+37*up,-43+34*closing-85*up],cue.frame<632?'loose':'radio')
+ }
  if(id==='05'){
  reach(p,1,[38,-147],n===32?[16,-158]:[14,-191],'radio')
  reach(p,0,[-31,-143],[-44,-162],'hold')
@@ -137,6 +153,6 @@ function landing(){
  bar([v.x,-1.59,v.z],[v.x,v.y,v.z],.021,'#8e9dac')
  bar([v.x,v.y,v.z],[v.x-1.13,v.y-.63,v.z],.031,'#cbd4da')
  actor('W05',5.27,-1.60,10.98,315,'idleBreath',.025,'worry',p=>{
- reach(p,1,[31,-151],[-15,-178],'hold')
+ if(!projection||cue.phase<.54)reach(p,1,[31,-151],[-15,-178],'hold')
  })
 }

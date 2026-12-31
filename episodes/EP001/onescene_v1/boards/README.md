@@ -1,6 +1,6 @@
 # EP001 V5.1 • ภาพตรวจรายช็อต
 
-สำหรับตรวจภายในเท่านั้น อนุมัติให้ทำรอบตรวจการเคลื่อนไหว ใช้ช็อตลิสต์ 47b18b5 เป็นฐาน ภาพสีเขียว 8 ช็อตมาจาก Rough Cut ต้นทาง ภาพสีส้ม 41 ช็อตจัดใหม่ด้วย Three.js และ P9 ใช้ภาพนิ่งตรวจการจัดเฟรม แยกจากการตรวจการเคลื่อนไหวและเสียงด้านล่าง
+สำหรับตรวจภายในเท่านั้น อนุมัติให้ทำรอบตรวจการเคลื่อนไหว ใช้ช็อตลิสต์ 47b18b5 เป็นฐาน ภาพสีเขียว 6 ช็อตมาจาก Rough Cut ต้นทาง ภาพสีส้ม 43 ช็อตจัดใหม่ด้วย Three.js และ P9 ใช้ภาพนิ่งตรวจการจัดเฟรม แยกจากการตรวจการเคลื่อนไหวและเสียงด้านล่าง
 
 ## Reproduce
 
@@ -30,15 +30,19 @@ To review a subset, pass space-separated shot numbers. Generate S03 before S22 a
 
 The review poses use projected elbow and wrist targets. The palm follows the forearm. Devices and fingers use separate drawing layers. S20 now uses the stair kit with a rail at the supporting hand. For optional comparisons, place the previous review PNGs (S01.png through S49.png) in WORK/beforeHands before running sheets.py. The PDF includes the comparison pages when those inputs exist. These are single-frame checks only.
 
-## Motion Pass 02 • วิดีโอตรวจภายใน
+## Motion Pass 03 • ตรวจภายใน
 
-Use the same inputs as the boards. Start with an empty WORK/motion_pass folder for a fresh build. The renderer reuses completed clips on resume. Pass specific shot numbers to replace those clips, e.g. `python stills.py motion 3 22 23`. Rebuild S03 before S22/S23 and S29 before S27.
+Use the board inputs above, NumPy and the motion and expression libraries in WORK/input/creative/library from 8cd2269 and 3ee4ab8. Terrain is read from Git object ba19f6cd8a1ffb466824b275fde8d96dbcafd986 in this checkout. Keep the original 2.5D cut available for S19, S21, S45–46 and S48–49. The sampler uses the approved shot lengths. Generated frames and media stay outside Git.
 
     python stills.py motion
+    python guide.py
     python assemble.py
 
-The output is WORK/shared/downloads/EP001_V51_MotionPass02_Guide.mp4. The assembler verifies the frame count of every shot and decodes the full output. It copies the existing internal guide audio from input/orig.mp4. No TTS request is made.
+A full run replaces all segments in WORK/motion_pass03. For partial runs, include any derived shots when changing the parent. For example, run `python stills.py motion 13 1 2 14 47` when revising the grab and the group. For the feed, use `python stills.py motion 3 22 23 29 27`. The renderer schedules parents first. Never assemble while another process is changing clips.
 
-The infected guard uses 05/Z05 and the P9 infected palette in S02, S03, S09, S10, S11 and S13. The earlier guard uses 05/05A in S29, S30 and S32. S22/S23 and S27 reuse frames from the corresponding clips. S13 uses the planned reach and an authored forearm target. S02 is staged separately, so the replay is not yet a pixel-identical crop.
+The assembler checks each MP4 against its JSON sidecar, inherited shots and source hashes. It runs [wit-motion-continuity](../../../../.agents/skills/wit-motion-continuity/SKILL.md) before and after encoding and only replaces WORK/shared/downloads/EP001_V51_MotionPass03_Guide.mp4 after validation. Stills are for composition only. Use the decoded movie for continuity, replay and timing.
 
-Static set lighting and distant extras are cached per shot. P9 samples the foreground rig on the shot clock. The taxi door and fare card have their own layers. This workprint still needs final voice timing and checks for contact, foreground occlusion and continuity. The eight locked shots come from the original cut.
+- S01 uses the terrain solver before cutting to the approach in S13. S02 reuses the grip at F684–695. S12 changes from the witness to the pickup at F624. S14 places G03, G02 and G01 from left to right. S47 repeats F736–742 and holds the last frame for 41 more frames.
+- S03, S09–11 and S13 use 05/Z05. S29, S30 and S32 use 05/05A. S22–23 and S27 use frames from the corresponding clips. S15 and S18 use simulated crowd lanes. S25 moves the pass with the hand.
+- This internal cut uses a synthesized ambience and effects guide from the motion events. It contains no final narration, dialogue or PA. No paid call is involved. Check the Google TTS cache, voice timing and rights before mastering.
+- Review the S06 handoff, S17 door occlusion, S20 turn and S41–43 queue at speed. The inherited S45–46 badge close-ups still differ in sharpness. S48–49 retain the original restrained turn. Requires visual and listening sign-off before release.
