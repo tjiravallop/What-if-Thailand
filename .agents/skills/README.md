@@ -1,5 +1,7 @@
 # สกิลหลักสำหรับ What If Thailand (2.5D Active Stack)
 
+EP001 / Rig F / Lab → [ตารางส่งต่องานและคำสั่ง](../../NEXT_CHAT.md) · ตรวจจาก root ด้วย `python .agents/skills/wit-handoff/preflight.py`
+
 เลือกเปิดเฉพาะสกิลที่ตรงงาน และเปิดเฉพาะไฟล์ `references/*.md` ที่ต้องใช้ในเทิร์นนั้นเพื่อประหยัด Usage — ยึดคำสั่งล่าสุดของเจ้าของ, [PROJECT_STATUS.md](../../PROJECT_STATUS.md) และ [ASSET_INDEX.md](../../ASSET_INDEX.md) เป็นหลัก
 
 ## สกิล Active (5 ตัวใน `.agents/skills/`)

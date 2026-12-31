@@ -1,5 +1,7 @@
 # Signal Studio (2.5D Active Rules)
 
+เมื่อรับงาน EP001 V5.1, Rig F หรือ Production Lab ให้อ่าน PROJECT_STATUS.md แล้วเปิด [NEXT_CHAT.md](NEXT_CHAT.md) ก่อนเลือกสกิล หากทำบน branch ทีมเดิม ตรวจเทียบกับ wit/rig/approved-f ผ่าน worktree แยก ห้ามสันนิษฐานว่าโค้ดใหม่เข้า main แล้ว
+
 เริ่มจาก [PROJECT_STATUS.md](PROJECT_STATUS.md) ทุกครั้ง ใช้ภาษาไทยกับเจ้าของ เปิดเฉพาะส่วนที่เกี่ยวกับคำขอใน [MASTER_PROJECT_BIBLE.md](MASTER_PROJECT_BIBLE.md), [ASSET_INDEX.md](ASSET_INDEX.md) และ README ของงานนั้น **ห้ามอ่านไฟล์ใน `docs/archive/` หรือประวัติ Git ทั้งหมดโดยไม่จำเป็น**
 
 ## กติกาทำงานและส่งต่อข้าม AI (Antigravity ↔ Codex)

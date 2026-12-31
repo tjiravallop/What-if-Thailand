@@ -1,5 +1,9 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 28 ธ.ค. 2026)
 
+## เริ่มแชทใหม่ • EP001 V5.1 และ Rig F
+
+ใช้ [NEXT_CHAT.md](NEXT_CHAT.md) บน `wit/rig/approved-f` เป็นจุดรับงาน ภาพอ้างอิง F อนุมัติแล้ว แต่ MP4 Pass04 ยังเป็นคัตเดิมพร้อมเสียงไกด์ ตรวจสกิลและอินพุตด้วย `python .agents/skills/wit-handoff/preflight.py --ep001` ก่อนทำภาพใหม่
+
 ## EP001 V5.1 • Motion Pass 04 • เจ้าของให้ผ่านภาพ S01 และ S06–08
 
 สาขา `wit/ep001/continuity-pass04` อิงบท `47b18b5` แก้ S01 จับราวตามพิกัดจริง และ S06–08 รับลูกชิ้น กลับขึ้นรถ เงยกล้องตามรถไฟ 3D เก็บ 45 ช็อตที่เหลือกับเสียงจาก Pass 03 ตรวจด้วย [wit-motion-continuity](.agents/skills/wit-motion-continuity/SKILL.md) ตอนประกอบ วิดีโอ 49 ช็อตมีเสียงเอฟเฟกต์ไกด์เท่านั้น ค้างเสียงพูด Google TTS V5.1 และเกลาท่ากับการบังภาพ ดู [วิธีสร้างและข้อค้าง](episodes/EP001/onescene_v1/boards/README.md) เก็บภายใน ยังไม่อนุมัติเผยแพร่

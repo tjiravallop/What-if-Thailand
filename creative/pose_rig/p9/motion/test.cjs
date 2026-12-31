@@ -2,6 +2,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 const prepare=require('./browser.cjs')
 global.F3Rig=require('../../output/f3-rig.js')
 global.F3Wardrobe=require('../../output/f3-wardrobe.js')
+require('../../../../.agents/skills/wit-production/scripts/angle.js')
 require('./motion')
 const lib=F3Motion
 const phases={walk:.21,jump:.49,roll:.42,faceDown:.8,faceUp:.69}
@@ -41,6 +42,10 @@ for(const pair of ['01/01A','02/02B','03/03A','04/04B','05/05A','12/12A'])for(co
 }
 console.log('Contact, loop and end poses OK')
 prepare(async(p,out)=>{
+ const fit=await p.evaluate("("+fs.readFileSync(path.join(__dirname,"test_fit.js"),"utf8")+"\n)()")
+ assert.equal(fit.pairs,F3Wardrobe.pairs.length+F3Wardrobe.undead.length)
+ assert.equal(fit.poses,fit.pairs*24)
+ console.log("Rig F",fit)
  await p.click('#pause')
  await p.selectOption('#cast','04/04B')
  await p.click('[value="roll"]')

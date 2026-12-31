@@ -1,9 +1,11 @@
 ---
 name: wit-production
-description: Produce and revise Thai vertical F3 cartoon reels from script to checked MP4 using local rigs, shot plans, Thai captions, dialogue, sound design and reusable renders. ใช้ทำคลิป What If Thailand ตอนใหม่ งานอนิเมชันแนวตั้ง พากย์ไทย แก้ช็อต มิกซ์เสียง และตรวจมาสเตอร์
+description: EP001 V5.1, Production Lab, P9 Rig F, ซอมบี้, สีผิวและสัดส่วนตัวละคร. Produce and revise Thai vertical F3 cartoon reels from script to checked MP4 using local rigs, shot plans, Thai captions, dialogue, sound design and reusable renders. ใช้ทำคลิป What If Thailand ตอนใหม่ งานอนิเมชันแนวตั้ง พากย์ไทย แก้ช็อต มิกซ์เสียง และตรวจมาสเตอร์
 ---
 
 # What If Thailand • Production
+
+EP001 V5.1 / Production Lab / Rig F → [ตารางมอบงาน](../../../NEXT_CHAT.md) เริ่มด้วย `lab.py plan` แล้วใช้ `trial` เฉพาะช็อตที่ต้องตรวจ คำสั่ง review ต้องชี้ --video ไปยังไฟล์ที่ตรวจจริง
 
 ทุกตอนตรวจ [Hook, Signature และจังหวะภาพกับเสียง](references/production.md#opening) ใน G1–G2 และ G5–G6 ดู 10 วินาทีแรกทั้งเปิดและปิดเสียง ตรวจ motion ตั้งแต่เฟรม 0 สีหน้า MCU/CU ข้อความไม่บังตัวละคร และอารมณ์เพลง 3–4 ช่วงสำหรับตอน 120–150 วินาที
 
