@@ -181,6 +181,14 @@ globalThis.P9=(()=>{
  }
  // Standing templates reuse the production wardrobe, including accessories
  // and head routing. No sampling or motion overrides on this path.
+ // Keep the vendor's sleeve roots behind the torso even at 315 degrees.
+ // Let motion sort the forearms so hand and prop depth stay locked.
+ function layeredArms(p,arm){
+  if(p.rig.outfit!=='08'||!p.front)return arm
+  const split=a=>a.grip&&!a.forceBehind&&a.layer>0
+  for(const a of p.arms)if(split(a))arm(a,'upper')
+  return a=>arm(a,split(a)?'lower':undefined)
+ }
  function drawPart(c,a,p,layer){
   paint(c,a,p,null,layer)
  }
@@ -520,7 +528,7 @@ globalThis.P9=(()=>{
      if(front)body()
      arms.forEach(a=>arm(a,'lower'))
      if(!front)body()
-    }else p.paint(c,{arm,leg,torso,portrait,skin})
+    }else p.paint(c,{arm:layeredArms(p,arm),leg,torso,portrait,skin})
    }
    else if(layer==='legs')legs.forEach(leg)
    else if(layer==='torso')torso()
@@ -554,5 +562,5 @@ globalThis.P9=(()=>{
   const x=a.x+(a.dx||0)*u*(track?1-(a.lock??1):1)
   return {x:540+(x-540)*r,y:860+(a.y+(a.dy||0)*u-860)*r,scale:a.scale*r}
  }
- return {fit,heads,outfits,motions,pose,draw,camera,drawPart}
+ return {layeredArms,fit,heads,outfits,motions,pose,draw,camera,drawPart}
 })()
