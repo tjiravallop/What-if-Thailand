@@ -117,3 +117,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [Z05 04 หมู่บ้านนี้ปลอดซอมบี้](episodes/standalone/z05/04-estate/README.md) • เสนอปรับ T26 ขอคลับเฮาส์ รั้ว 88/8 รถกอล์ฟพ่วงกรง และแอปสมมติ ยังไม่ได้สร้าง Asset
 
 [Z05 05 เก้าสิบเก้าเปอร์เซ็นต์](episodes/standalone/z05/05-ninety-nine/README.md) • เสนอปรับ T26 ขอห้องน้ำ กลอน บานกระจกและจอกล้องย้อนหลัง ยังไม่ได้สร้าง Asset
+
+[Z05 Audit R1](episodes/standalone/z05/audit-v1/README.md) • [ข้อเสนอ 31 รายการ](episodes/standalone/z05/audit-v1/findings.psv) พร้อมสคริปต์ตรวจตารางและส่งออกรายงาน ไม่มี Asset ใหม่สำหรับเรนเดอร์
