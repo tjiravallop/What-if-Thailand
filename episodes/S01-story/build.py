@@ -92,7 +92,8 @@ for n,(day,tm,title,place,hook,q,cast,lines) in entries.items():
     index.append([eid(n),day,tm,title,place,duration,hook])
     out=target(n);out.mkdir(exist_ok=True,parents=True)
     write(out/'beats.csv',fields,rows)
-    body=f'# {eid(n)} · {title}\n\n**G1 R01 · รอเจ้าของรีวิว** · วันที่ {day} เวลา {tm} · {place} · เป้า {time(t)} ที่ 24 fps รวมการ์ดท้าย\n\n[ทะเบียน F3](../../S01-story/README.md) · [คิวบท](beats.csv) · Charon B+C · ซับตามเสียงทุกคำ · ภาพเหตุการณ์สมมติ งดเลือด\n\n'
+    review_status = 'ยกเลิกแล้ว • ประวัติเท่านั้น • [ซีรีส์จบที่ EP006](../../README.md)' if n > 6 else 'รอเจ้าของรีวิว'
+    body=f'# {eid(n)} · {title}\n\n**G1 R01 · {review_status}** · วันที่ {day} เวลา {tm} · {place} · เป้า {time(t)} ที่ 24 fps รวมการ์ดท้าย\n\n[ทะเบียน F3](../../S01-story/README.md) · [คิวบท](beats.csv) · Charon B+C · ซับตามเสียงทุกคำ · ภาพเหตุการณ์สมมติ งดเลือด\n\n'
     body+=' · '.join(ids(k) for k in cast)+'\n'
     for sc,b,a,z,v,s,pic in rows:
         if a in (0,240,rows[5][2],rows[-3][2]):

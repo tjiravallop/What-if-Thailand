@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[สารบัญบทและแผนรายช็อต](episodes/README.md) • ซีรีส์หลัก EP001–EP006 เท่านั้น ลิงก์บทตอนเดี่ยวแยกชุด พร้อมสถานะและแหล่งอ้างอิง
+
 สารบัญ Ref กลางจุดเดียวสำหรับ **Antigravity ↔ Codex** ใช้หยิบ **เสียง/Rig/ฉากที่ใช้ซ้ำได้** (รวมถึงสำหรับรีบูต **EP001 2.5D**) และหา File ID บน Google Drive โดยไม่ต้องอ่านประวัติเก่าใน `docs/archive/`
 
 - **GitHub Repo (Source of Truth งานโค้ด/สกิล/สเปก/สถานะ):** ยึดฐานล่าสุดสาย **`wit/p2/integration` / `wit/p2/slim-25d` / `work`** *(อย่าทำงานจาก `main` เก่า)*

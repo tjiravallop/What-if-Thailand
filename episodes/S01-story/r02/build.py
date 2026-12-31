@@ -114,7 +114,8 @@ for n,(day,time,place,keys,title,hook,q,p1,p2,lines) in data.items():
     index.append([ep(n),day,time,title,place,t//24,len(rows),hook])
     out=E/ep(n)/'r02';out.mkdir(parents=True,exist_ok=True)
     write(out/'beats.csv',fields,rows)
-    md=[f'# {ep(n)} · {title}',f'**G1 R02 · รอเจ้าของรีวิว** · วันที่ {day} {time} · {place} · เป้า {stamp(t)} ที่ 24 fps · [คิวเสียงและซับ](beats.csv) · [ทะเบียน](../../S01-story/r02/README.md)',' · '.join(k+' '+cast[k][0] for k in keys),'Charon B+C เล่าเป็นหลัก ขึ้นป้ายเหตุการณ์สมมติบนภาพข่าวและแชต ซับคำพูดจริง ไม่อ่านคิวเสียงในวงเล็บ งดเลือด ไม่มีภาพหรือเสียงเด็กถูกคุกคาม']
+    review_status = 'ยกเลิกแล้ว • ประวัติเท่านั้น • [ซีรีส์จบที่ EP006](../../README.md)' if n > 6 else 'รอเจ้าของรีวิว'
+    md=[f'# {ep(n)} · {title}',f'**G1 R02 · {review_status}** · วันที่ {day} {time} · {place} · เป้า {stamp(t)} ที่ 24 fps · [คิวเสียงและซับ](beats.csv) · [ทะเบียน](../../S01-story/r02/README.md)',' · '.join(k+' '+cast[k][0] for k in keys),'Charon B+C เล่าเป็นหลัก ขึ้นป้ายเหตุการณ์สมมติบนภาพข่าวและแชต ซับคำพูดจริง ไม่อ่านคิวเสียงในวงเล็บ งดเลือด ไม่มีภาพหรือเสียงเด็กถูกคุกคาม']
     for sc,g in group.items():
         if sc in (1,2,3,len(lines)+1):
             name={1:'เปิดปมและ Signature',2:'บริบท',3:'เหตุการณ์',len(lines)+1:'ท้ายตอน'}[sc]
