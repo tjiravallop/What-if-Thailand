@@ -113,3 +113,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [Z05 02 กรุณาปิดเสียงโทรศัพท์](episodes/standalone/z05/02-silent/README.md) • ขอฉากโรงภาพยนตร์ เบาะพับ ประตูหลัง จอและเสียงเตือนสมมติ ยังไม่ได้สร้าง Asset
 
 [Z05 03 แม่ยังไม่ได้กินข้าว](episodes/standalone/z05/03-mother/README.md) • เสนอปรับ T28/T29 ขอเก้าอี้ จานฟ้าเขียว ตู้เย็นและประตูกระจกฝ้า ยังไม่ได้สร้าง Asset
+
+[Z05 04 หมู่บ้านนี้ปลอดซอมบี้](episodes/standalone/z05/04-estate/README.md) • เสนอปรับ T26 ขอคลับเฮาส์ รั้ว 88/8 รถกอล์ฟพ่วงกรง และแอปสมมติ ยังไม่ได้สร้าง Asset
