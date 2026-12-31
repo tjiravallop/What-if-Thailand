@@ -111,3 +111,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [Z05 01 รถแห่คันสุดท้าย](episodes/standalone/z05/01-parade/README.md) • แผน V1 ขอรถแห่ เรือก๋วยเตี๋ยว ท่าวัด ท่าทราย และตลาดริมน้ำ ยังไม่ได้สร้าง Asset
 
 [Z05 02 กรุณาปิดเสียงโทรศัพท์](episodes/standalone/z05/02-silent/README.md) • ขอฉากโรงภาพยนตร์ เบาะพับ ประตูหลัง จอและเสียงเตือนสมมติ ยังไม่ได้สร้าง Asset
+
+[Z05 03 แม่ยังไม่ได้กินข้าว](episodes/standalone/z05/03-mother/README.md) • เสนอปรับ T28/T29 ขอเก้าอี้ จานฟ้าเขียว ตู้เย็นและประตูกระจกฝ้า ยังไม่ได้สร้าง Asset
