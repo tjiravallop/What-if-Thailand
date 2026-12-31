@@ -7,6 +7,7 @@
 | [001 · ชาเย็นสองร้าน](REF_001_THAI_TEA_HD25D.md) | เล่าหน้าตาย ให้พร็อพเฉลยแทนคำพูด และนำเสียงเดิมกลับมาในตอนจบ | 00:11 เว้นก่อนเฉลย · 00:44 มุมในกระติก · 03:27 เปลี่ยนความหวัง · 05:15 สีหน้าคนแพ้ |
 | [002 · เกณฑ์การ์ตูนไทย 2D/2.5D ล้านวิว (FB & YT)](REF_002_THAI_2D_MILLION_BENCHMARK.md) | 11 Facebook Reels และ 10 วิดีโอ YouTube (รวมคลิปยาวและรายการที่ตรวจเฉพาะปก/ยอด) • 5 กฎ Mid-Story, พิมพ์เขียว 135 วิ, Cold-Cut คลิปรวม, HUD เวลา, Prop Insert, Safe Area ซับ และสูตรปก | §1 11 คลิป FB · §2 10 คลิป YT · §3 กฎ Mid-Story · §4 พิมพ์เขียว 135 วิ |
 | [003 · ถอดวิธีกำกับจากคลิปล้านวิว](REF_003_REUSABLE_DIRECTION_TECHNIQUES.md) | เลือกเทคนิคจากปัญหาภาพ แยกหลักฐานออกจากข้อเสนอ ทดลองกับ F3 และ Stage 2.5D | §1 ดูช่วงต้นทาง · §2 เลือกใช้ห้าหลัก · §3 กล้องและซับ · §4 ทดสอบ A/B · §5 ทะเบียน 25 ลิงก์ |
+| [005 · เทคนิค 3D/IBL/QA จาก explainer-video (MIT)](REF_005_EXPLAINER_VIDEO_TECHNIQUES.md) | แสง Procedural PMREM IBL + ACES Filmic, ผังห้องตัดผ่า 3D (Isometric Cutaway), Auto-Instancing, 3D Obstacle Readcheck และ `.glb` Scrub สำหรับใช้เสริม Stage 2.5D + Rig F | §1 6 เทคนิค MIT · §2 ข้อจำกัดเทียบ WIT · §3 สไตล์ที่เหมาะเป็นช็อตแทรก |
 
 ## เพิ่มเรฟครั้งถัดไป
 
