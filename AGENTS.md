@@ -13,5 +13,6 @@
 เปิดเฉพาะสกิลที่ตรงงาน และอ่าน `references/*.md` เฉพาะหัวข้อที่ต้องใช้ในเทิร์นนั้น:
 - [`wit-production`](.agents/skills/wit-production/SKILL.md) — ผลิตคลิป F3 2.5D (`Stage 2.5D`, `P9`, `Studio`, `Gemini TTS`, `QC`, `check_delivery`)
 - [`wit-reel-direction`](.agents/skills/wit-reel-direction/SKILL.md) — กำกับบท ภาพ กล้อง การแสดง เสียง และตารางซิงก์ 2.5D
+- [`wit-motion-continuity`](.agents/skills/wit-motion-continuity/SKILL.md) — ตรวจรอยต่อ ตัวละคร มือ พร็อพ ภาพย้อน และจังหวะจากแผนเดิม ดู [คิวตรวจภาพ](episodes/continuity/README.md)
 - [`ffmpeg-skill`](.agents/skills/ffmpeg-skill/SKILL.md) — ตรวจมาสเตอร์หลังประกอบ ซับ ความดัง และส่งออก (`production/post_qc.py` ใช้พาธนี้)
 - [`wit-handoff`](.agents/skills/wit-handoff/SKILL.md) — รับ-ส่งงานข้าม AI, เช็กสาขา, ซิงก์ Drive และคุม Usage

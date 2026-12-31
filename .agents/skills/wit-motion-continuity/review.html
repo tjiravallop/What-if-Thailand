@@ -1,0 +1,65 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What If Thailand • คิวตรวจภาพ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#162f36;font:16px/1.65 system-ui,sans-serif}
+header{background:#112e37;color:white;padding:32px max(5%,(100% - 1020px)/2)}
+main,nav>div{width:min(90%,1020px);margin:auto}header small{color:#9de7cd;font:bold 13px monospace;letter-spacing:1px}
+h1{font-size:clamp(25px,5vw,40px);margin:8px 0 0;line-height:1.35}header p{margin:6px 0;color:#dcedea}
+nav{background:#fff;position:sticky;top:0;z-index:1;border-bottom:1px solid #cecfc6;padding:12px 0}
+nav>div{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+select,input{background:#fff;border:1px solid #b8c9c7;border-radius:8px;width:100%;min-width:0;padding:10px 8px;color:inherit;font:inherit}
+main{padding-bottom:50px}h2{font-size:22px;margin:22px 0 4px}p{margin:5px 0}
+article,details{border:1px solid #ddded5;background:#fff;border-radius:12px;padding:16px 20px;margin:12px 0}
+article{border-left:5px solid #738f91}article.hot{border-left-color:#db603c}article.note{border-left-color:#13886e}
+.top{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}b,code{font:bold 15px/1.5 monospace}
+b{font-size:18px}code{color:#275f61}strong{background:#e6f4ed;color:#1a6754;border-radius:6px;padding:3px 8px;font-size:14px}
+.hot strong{background:#ffebe2;color:#9a3015}small,footer{color:#4e6467}p.focus{background:#edf6f2;border-radius:8px;padding:10px 13px}
+summary{cursor:pointer;font-weight:bold}article details{border:none;border-top:1px solid #e2e5dd;border-radius:0;margin:12px 0 0;padding:10px 0 0;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:640px){nav>div{grid-template-columns:1fr 1fr}select:first-child{grid-column:span 2}header{padding-top:20px;padding-bottom:18px}article{padding:14px}select,input{padding:7px 5px}.top{gap:6px 10px}}
+</style>
+<header><small>WHAT IF THAILAND　 /　 24 FPS　 •　 HOLD</small><h1>คิวตรวจความต่อเนื่องของภาพ</h1>
+<p>30 เรื่อง　·　1,154 ช็อต　·　32 ช่วงจากบทแบ่งเวลา</p></header>
+<nav><div><select aria-label="เลือกเรื่อง" id="story"></select>
+<select aria-label="ตัวกรอง" id="mode"><option value="">ทุกคิว</option><option value="hot">เตือนท่าทาง</option><option value="note">จุดเน้นเฉพาะเรื่อง</option><option value="reuse">ภาพอ้างอิง</option><option value="adapt">ท่าที่ต้องปรับ</option><option value="hold">ขาด Asset</option></select>
+<input id="query" aria-label="ค้นหา" placeholder="ค้นหา S06, มือ, …"></div></nav>
+<main><details><summary>วิธีตรวจและขอบเขตหลักฐาน</summary>
+<p>คงคำพากย์และเวลาเดิม เปิดเทียบก่อนสัมผัส ขณะจับ และหลังปล่อย ตรวจความเร็วจริงแล้วดูช้า ค่าต้นและท้ายรวมทั้งสองเฟรม รูปแบบเวลาคือนาที วินาที และเฟรม</p>
+<p>EP001 วัดท่า 37 ช็อตจาก 49 ช็อต พบ 14 กลุ่มเตือน วงเล็บบอกจำนวนครั้งภายในช่วง อาจไม่ได้เกิดต่อเนื่อง ตรวจ S17 และ S41–43 ก่อน แล้วเทียบ S06–07 กับภาพที่เคยผ่าน</p>
+<p>อีก 12 ช็อตต้องเทียบภาพต้นทางและคลิปเดิม เรื่องอื่นตรวจจากแผนเท่านั้น READY หรือ ADAPT เป็นสถานะท่าในคลัง ช่องที่ไม่มีรหัสต้องตรวจเพิ่ม ทั้งชุดยังรอรีวิว</p>
+<p>เวลา cutBlack ที่ตรงความยาวทั้งตอนคือขอบหลังเฟรมสุดท้าย ป้ายตรวจภาพมาจากคำในคำกำกับ ส่วนรหัส C คือบันทึกเฉพาะเรื่อง</p></details>
+<h2 id="title"></h2><small id="count" aria-live="polite"></small><section id="list"></section>
+<footer>เอกสารกำกับภาพแยกจากบท • ไม่มีไฟล์เสียงหรือคำสั่งสร้างเสียง</footer></main>
+<script>
+const [rows,notes,stories]=/*PAYLOAD*/;
+const el=id=>document.getElementById(id), pick=el('story'),mode=el('mode'),q=el('query');
+const pad=v=>String(v).padStart(2,'0'),tc=f=>pad(Math.floor(f/1440))+':'+pad(Math.floor(f/24)%60)+'+'+pad(f%24);
+pick.add(new Option('รวมทุกเรื่อง',''));
+for(const [id,[title]] of Object.entries(stories))pick.add(new Option(id+'　'+title,id));
+pick.value='EP001';
+const label={PLAN:'แผนรายช็อต',BLOCK:'ช่วงเวลาโดยประมาณ',PROBE:'วัดท่าแล้ว',INHERITED:'คลิปเดิม',REPLAY:'เทียบต้นทาง'};
+function add(parent,tag,text,cls=''){let a=document.createElement(tag);a.textContent=text;a.className=cls;parent.append(a);return a}
+function draw(){
+ let list=el('list'),n=0,sel=pick.value,query=q.value.toLowerCase().trim(),fragment=document.createDocumentFragment();
+ el('title').textContent=sel?stories[sel][0]+' · '+tc(stories[sel][1]):'รวมทุกเรื่อง';
+ for(const r of rows){
+  let [id,key,a,b,ref,status,pair,motion,tags,events,source,cast,props,asset,cut]=r;
+  if(sel&&id!==sel)continue;
+  let hot=!label[status],checks=ref?ref.split(' ').map(k=>k+'　'+notes[k][1]+'　'+notes[k][2]):[];
+  if(mode.value&&!({hot,note:ref,reuse:source,adapt:motion.includes('=ADAPT'),hold:asset.includes('MISSING')})[mode.value])continue;
+  if(query&&![...r,stories[id][0],...checks].join(' ').toLowerCase().includes(query))continue;
+  n++;
+  let box=add(fragment,'article','',hot?'hot':ref?'note':''),top=add(box,'div','','top');
+  add(top,'b',id+' / '+key);add(top,'code','F'+a+'–'+b);add(top,'small',tc(a)+' – '+tc(b));
+  add(top,'strong',label[status]||status.replace('fold','ศอกพับ').replace('reach','ระยะเอื้อม').replace('faceOverlap','ใบหน้าซ้อน'));
+  for(let msg of checks)add(box,'p',msg,'focus');
+  if(source)add(box,'p','เทียบภาพจาก '+source);
+  add(box,'p',tags);
+  let d=add(box,'details','');add(d,'summary','เฟรมคัต · คิวกำกับ · ตัวละครและท่า');
+  for(let [k,v] of [['คัตเข้า',cut],['เหตุการณ์',events],['ตัวละคร',cast],['ชุด/หัว',pair],['ท่า',motion],['พร็อพ',props],['Asset',asset]])if(v)add(d,'p',k+'　'+v);
+ }
+ list.replaceChildren(fragment);
+ el('count').textContent=n?'แสดง '+n+' คิว':'ไม่พบคิวที่ตรงกัน ลองเลือกทุกเรื่องหรือล้างคำค้น';
+}
+for(let x of [pick,mode,q])x.oninput=()=>{draw();scrollTo(0,0)};draw();
+</script></html>

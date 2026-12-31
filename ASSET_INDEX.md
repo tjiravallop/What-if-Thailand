@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[คิวตรวจภาพ 30 เรื่อง](episodes/continuity/README.md) • [รายช็อต](episodes/continuity/index.csv) • [คู่ Rig F อ้างอิง](episodes/continuity/pairs.json) • [ที่มารายไฟล์](episodes/continuity/sources.json) • ข้อกำกับภาพรอรีวิว
+
 [สารบัญบทและแผนรายช็อต](episodes/README.md) • ซีรีส์หลัก EP001–EP006 เท่านั้น ลิงก์บทตอนเดี่ยวแยกชุด พร้อมสถานะและแหล่งอ้างอิง
 
 สารบัญ Ref กลางจุดเดียวสำหรับ **Antigravity ↔ Codex** ใช้หยิบ **เสียง/Rig/ฉากที่ใช้ซ้ำได้** (รวมถึงสำหรับรีบูต **EP001 2.5D**) และหา File ID บน Google Drive โดยไม่ต้องอ่านประวัติเก่าใน `docs/archive/`
