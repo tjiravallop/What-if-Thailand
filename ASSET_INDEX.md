@@ -129,3 +129,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [S05 03 กระจกช้าไปสิบวินาที](episodes/standalone/s05/03-mirror/README.md) • เสนอ T26 และ 14/14A สองเลเยอร์ ขอห้องน้ำ กระจกฝ้า ท่ามือ และพร็อพ ยังไม่สร้าง Asset
 
 [S05 04 เงินเดือนจากความฝัน](episodes/standalone/s05/04-salary/README.md) • เสนอ T26 กับตัวละคร 26, 14, 27 ขอร้านข้าวแกง โต๊ะกลางเมฆ ใบขอปลุก ตราปั๊ม มือ POV ยังไม่สร้าง Asset
+
+[S05 05 โปรดเลือกความทรงจำที่จะลบ](episodes/standalone/s05/05-delete/README.md) • เสนอ T26 กับ 02, 27, 14 ขอแป้งวัยเด็ก รั้วบ้าน กระจกสองห้อง งานแต่ง จอเลือกช่วงและพร็อพ ยังไม่สร้าง Asset
