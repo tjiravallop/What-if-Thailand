@@ -1,6 +1,6 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
-- EP001 V5.1 • Motion Pass 04 ตรวจภายใน 540×960 24 fps เอฟเฟกต์ไกด์ [วิธีสร้าง](episodes/EP001/onescene_v1/boards/README.md) และ [สกิลตรวจความต่อเนื่อง](.agents/skills/wit-motion-continuity/SKILL.md) ไฟล์ MP4 อยู่ในพื้นที่งาน ยังไม่ได้อัปโหลด Drive
+- EP001 V5.1 • Motion Pass 04 ภาพ S01 และ S06–08 ผ่านแล้ว ใช้เทียบภายใน 540×960 24 fps เอฟเฟกต์ไกด์ [วิธีสร้าง](episodes/EP001/onescene_v1/boards/README.md) และ [สกิลตรวจความต่อเนื่อง](.agents/skills/wit-motion-continuity/SKILL.md) ไฟล์ MP4 อยู่ในพื้นที่งาน ยังไม่ได้อัปโหลด Drive
 - EP001 V5.1 • ภาพเทียบมือและท่าจับอุปกรณ์ รวม S13 F0691 รอบ 4 (P9 05/Z05 • zWalkReach) สร้างด้วย episodes/EP001/onescene_v1/boards/grip.js และ sheets.py สำหรับตรวจภายใน
 - EP001 V5.1 • ชุดภาพตรวจ 49 ช็อต สำหรับใช้ภายใน ดู episodes/EP001/onescene_v1/boards/README.md
 
