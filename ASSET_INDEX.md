@@ -125,3 +125,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [S05 01 ยืมดวงพรุ่งนี้](episodes/standalone/s05/01-luck/README.md) • เสนอ T26/T34 ขอแอปธนาคารดวง ปฏิทินชีวิต สลากสมมติ ออฟฟิศและร้านหมูกระทะ ยังไม่สร้าง Asset
 
 [S05 02 ห้องเก็บของที่หายไป](episodes/standalone/s05/02-lost/README.md) • เสนอ T26 ขอห้องของหาย บันไดบ้านสองวัย หมูปิ้งสองวัย รองเท้าแตะและอุปกรณ์ ยังไม่สร้าง Asset
+
+[S05 03 กระจกช้าไปสิบวินาที](episodes/standalone/s05/03-mirror/README.md) • เสนอ T26 และ 14/14A สองเลเยอร์ ขอห้องน้ำ กระจกฝ้า ท่ามือ และพร็อพ ยังไม่สร้าง Asset
