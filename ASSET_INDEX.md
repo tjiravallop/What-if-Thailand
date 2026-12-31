@@ -131,3 +131,5 @@ gdrive readonly download <FILE_ID> --out /tmp/<filename>
 [S05 04 เงินเดือนจากความฝัน](episodes/standalone/s05/04-salary/README.md) • เสนอ T26 กับตัวละคร 26, 14, 27 ขอร้านข้าวแกง โต๊ะกลางเมฆ ใบขอปลุก ตราปั๊ม มือ POV ยังไม่สร้าง Asset
 
 [S05 05 โปรดเลือกความทรงจำที่จะลบ](episodes/standalone/s05/05-delete/README.md) • เสนอ T26 กับ 02, 27, 14 ขอแป้งวัยเด็ก รั้วบ้าน กระจกสองห้อง งานแต่ง จอเลือกช่วงและพร็อพ ยังไม่สร้าง Asset
+
+[S05 V2 ทั้ง 5 เรื่อง](episodes/standalone/s05/v2/README.md) • บท คิว Charon แผนภาพและเสียง พร้อม verify.py รายการ ADAPT/MISSING ในแต่ละ JSON ยังไม่ได้เพิ่มริกหรือฉากจริง
