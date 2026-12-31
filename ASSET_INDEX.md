@@ -107,3 +107,5 @@
 gdrive readonly ls 1ckAk9cMxZK34VRb7K1XgUt-4QF5vZIFD --max 50
 gdrive readonly download <FILE_ID> --out /tmp/<filename>
 ```
+
+[Z05 01 รถแห่คันสุดท้าย](episodes/standalone/z05/01-parade/README.md) • แผน V1 ขอรถแห่ เรือก๋วยเตี๋ยว ท่าวัด ท่าทราย และตลาดริมน้ำ ยังไม่ได้สร้าง Asset
