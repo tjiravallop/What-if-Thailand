@@ -100,3 +100,5 @@ episodes/EP001/onescene_v1/boards/{lab.py,lab.js,test_lab.py,README.md} — opti
 
 ## Handoff • Rig F / EP001
 [NEXT_CHAT.md](NEXT_CHAT.md) — task routing, source revisions, Drive comparison links and remaining review. Run python .agents/skills/wit-handoff/preflight.py --ep001 from the repo root with WORK prepared.
+
+- `tools/ep001_vm.py` — EP001 V5.1 ตรวจแคชและจำลองเสียง 3 คิวผ่าน Studio ดู PROJECT_STATUS.md หัวข้อ VM voice preflight

@@ -100,3 +100,14 @@ Opt-in boards/lab.py on wit/ep001/production-lab. Pass04 unchanged. Local S41–
 
 ## Rig F • wit/rig/approved-f
 Owner approved F proportions and portrait-based skin for the full P9 cast. Updated angle.js and motion.js as a pair. EP001 board loader and lab cache read both from this checkout. Existing Pass04 exports are unchanged. Full episode playback and contact review remain separate from pose checks.
+
+### EP001 V5.1 • VM voice preflight (HOLD)
+บน VM ที่เปิดแล้ว ใช้ checkout สะอาด wit/ep001/rig-f-review พร้อม .venv Python 3.12 และ git fetch origin wit/ep001/v51-voice ให้มีข้อมูล d7eae10 ครบก่อนตรวจ เปลี่ยน alias และ path ให้ตรงเครื่อง เก็บข้อมูลเชื่อมต่อนอก Git
+
+```sh
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes wit-vm 'cd ~/What-if-Thailand && git rev-parse HEAD'
+# เทียบ SHA กับรีวิวก่อนรัน
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes wit-vm 'cd ~/What-if-Thailand && .venv/bin/python tools/ep001_vm.py --cache ~/voice'
+```
+
+ตรวจรายชื่อ WAV เท่านั้น จากนั้นจำลอง S02/34/48 ในพื้นที่ว่าง จึงมี TTS_MISSING ตามคาด ห้ามใช้ยอด pending ตัดสินใจเจนซ้ำ ตรวจเสียงแยกส่วน S34/S48 ก่อนเสมอ
