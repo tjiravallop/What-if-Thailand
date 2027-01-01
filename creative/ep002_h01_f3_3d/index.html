@@ -380,13 +380,13 @@
   addF3Box(shuttleGroup, new THREE.MeshBasicMaterial({ color: '#ffe89e' }), -0.66, -0.05, 1.4, 0.04, 0.22, 0.26, { outline: false });
   addF3Box(shuttleGroup, new THREE.MeshBasicMaterial({ color: '#ffe89e' }), -0.66, -0.05, -1.4, 0.04, 0.22, 0.26, { outline: false });
 
-  // --- Nurse Triage Counter (back-left: x in [-4.0, -0.9], z = -3.15) ---
-  addF3Box(set, mCounterBody, -2.50, 0.50, -3.15, 2.90, 1.00, 0.72);
-  addF3Box(set, mCounterTop, -2.50, 1.03, -3.15, 3.00, 0.07, 0.82);
-  addF3Box(set, mStainless, -2.50, 0.10, -2.78, 2.88, 0.14, 0.03);
-  // Monitor & acrylic shield on counter
-  addF3Box(set, mTrimDark, -1.65, 1.32, -3.12, 0.48, 0.34, 0.05, { ry: 0.28 });
-  addF3Box(set, mGlass, -2.50, 1.42, -2.82, 2.40, 0.70, 0.02);
+  // --- Nurse Triage Counter (back-left: x in [-4.0, -0.9], z = -3.15, real height 0.95m) ---
+  addF3Box(set, mCounterBody, -2.50, 0.46, -3.15, 2.90, 0.92, 0.72);
+  addF3Box(set, mCounterTop, -2.50, 0.95, -3.15, 3.00, 0.06, 0.82);
+  addF3Box(set, mStainless, -2.50, 0.09, -2.78, 2.88, 0.14, 0.03);
+  // Monitor shifted to right edge of counter so Nurse (19/19A) is never occluded!
+  addF3Box(set, mTrimDark, -1.32, 1.22, -3.12, 0.44, 0.30, 0.05, { ry: 0.28 });
+  addF3Box(set, mGlass, -2.50, 1.32, -2.82, 2.40, 0.68, 0.02);
 
   // --- Queue Ticket Kiosk (near entrance, x = -2.85, z = 0.75) ---
   addF3Box(set, mKiosk, -2.85, 0.72, 0.75, 0.52, 1.44, 0.42, { ry: 0.35 });
@@ -400,35 +400,35 @@
   addF3Box(set, mTrimDark, 2.15, 0.07, -0.75, 0.68, 0.14, 0.68);
 
   // Trash Bin right next to pillar (where G03 drops ticket 084 in S43/S46!)
-  addF3Box(set, mTrash, 2.15, 0.34, -0.10, 0.42, 0.68, 0.38);
-  addF3Box(set, mTrimDark, 2.15, 0.69, -0.10, 0.46, 0.06, 0.42);
-  const droppedTicket = addF3Box(set, mTicket, 2.15, 0.72, -0.10, 0.10, 0.01, 0.14, { ry: 0.4, outline: false });
+  addF3Box(set, mTrash, 2.15, 0.32, -0.10, 0.40, 0.64, 0.36);
+  addF3Box(set, mTrimDark, 2.15, 0.65, -0.10, 0.44, 0.05, 0.40);
+  const droppedTicket = addF3Box(set, mTicket, 2.15, 0.68, -0.10, 0.10, 0.01, 0.14, { ry: 0.4, outline: false });
   droppedTicket.visible = false;
 
-  // --- Hospital Waiting Chair Rows (Metal Beam + Teal Molded Seats with F3 outlines!) ---
+  // --- Hospital Waiting Chair Rows (real scale: seat 0.43m, backrest top 0.80m) ---
   function addChairRow(rx, rz, count, rotY = 0) {
     const row = new THREE.Group();
     row.position.set(rx, 0, rz);
     row.rotation.y = rotY;
     set.add(row);
-    const spacing = 0.58;
+    const spacing = 0.56;
     const totalW = count * spacing;
     // Stainless steel cross-beam & legs
-    addF3Box(row, mStainless, 0, 0.36, 0, totalW - 0.18, 0.06, 0.08);
-    addF3Box(row, mStainless, -totalW / 2 + 0.24, 0.18, 0, 0.07, 0.36, 0.44);
-    addF3Box(row, mStainless, totalW / 2 - 0.24, 0.18, 0, 0.07, 0.36, 0.44);
+    addF3Box(row, mStainless, 0, 0.35, 0, totalW - 0.18, 0.06, 0.08);
+    addF3Box(row, mStainless, -totalW / 2 + 0.24, 0.175, 0, 0.06, 0.35, 0.42);
+    addF3Box(row, mStainless, totalW / 2 - 0.24, 0.175, 0, 0.06, 0.35, 0.42);
     for (let i = 0; i < count; i++) {
       const sx = -totalW / 2 + (i + 0.5) * spacing;
-      addF3Box(row, mChairSeat, sx, 0.44, 0.02, 0.48, 0.07, 0.44);   // seat pan
-      addF3Box(row, mChairSeat, sx, 0.74, -0.18, 0.48, 0.48, 0.07);  // backrest
+      addF3Box(row, mChairSeat, sx, 0.42, 0.02, 0.46, 0.06, 0.42);   // seat pan @ 0.42m
+      addF3Box(row, mChairSeat, sx, 0.64, -0.17, 0.46, 0.34, 0.06);  // backrest top @ 0.81m
     }
   }
   addChairRow(0.55, -1.55, 4, 0);          // Back waiting row facing camera
   addChairRow(0.55, 0.15, 4, 0);           // Front waiting row (G01 & G03 row!)
   addChairRow(3.45, -1.60, 3, -Math.PI/2); // Side row along window
 
-  // --- 6. THREE REAL WIT RIG F / P9 CHARACTERS (Smart Standees + Silhouette Shadows!) ---
-  function createRigFActor(pairId, heightM = 1.78) {
+  // --- 6. THREE REAL WIT RIG F / P9 CHARACTERS (Auto-Calibrated to Real-World Meters!) ---
+  function createRigFActor(pairId, realHeightM = 1.68) {
     const cv = document.createElement('canvas');
     cv.width = 640;
     cv.height = 640;
@@ -438,8 +438,9 @@
     tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
 
-    const geo = new THREE.PlaneGeometry(heightM, heightM);
-    geo.translate(0, heightM * 0.5, 0);
+    // Initial placeholder plane; calibrated automatically once F3Wardrobe is ready!
+    const geo = new THREE.PlaneGeometry(1, 1);
+    geo.translate(0, 0.5, 0);
     const mat = new THREE.MeshStandardMaterial({
       map: tex,
       alphaTest: 0.42,
@@ -463,7 +464,6 @@
     });
     scene.add(mesh);
 
-    // Contact AO shadow under shoes
     const aoTex = makeCanvasTex(128, 128, (g, w, h) => {
       const gr = g.createRadialGradient(w/2, h/2, 4, w/2, h/2, w/2);
       gr.addColorStop(0, 'rgba(20,42,48,0.44)');
@@ -473,34 +473,59 @@
       g.fillRect(0, 0, w, h);
     });
     const ao = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.84, 0.42),
+      new THREE.PlaneGeometry(0.95, 0.48),
       new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false })
     );
     ao.rotation.x = -Math.PI / 2;
     ao.position.y = 0.012;
     scene.add(ao);
 
+    let yGroundOffset = 0;
+
+    function drawRaw(angleDeg, u, motion = 'walk') {
+      ctx.clearRect(0, 0, 640, 640);
+      ctx.save();
+      const a = { pair: pairId, motion, angle: angleDeg };
+      const p = F3Motion.pose(a, u);
+      const sc = 1.92;
+      const slideX = motion === 'walk' ? p.travel * Math.sin(p.yaw) : 0;
+      ctx.translate(320 - slideX * sc, 608);
+      ctx.scale(sc, sc);
+      F3Motion.draw(ctx, a, u, p);
+      ctx.restore();
+      tex.needsUpdate = true;
+    }
+
+    function calibrate() {
+      drawRaw(0, 0, 'walk');
+      const data = ctx.getImageData(0, 0, 640, 640).data;
+      let minY = 640, maxY = 0;
+      for (let y = 0; y < 640; y++) {
+        for (let x = 0; x < 640; x++) {
+          if (data[(y * 640 + x) * 4 + 3] > 108) {
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      const pxH = Math.max(100, maxY - minY);
+      const bottomGapPx = 640 - maxY;
+      // Scale plane so actual crown-to-sole pixels equal exact realHeightM in 3D meters!
+      const planeSize = realHeightM * (640 / pxH);
+      mesh.scale.set(planeSize, planeSize, 1);
+      yGroundOffset = -(bottomGapPx / 640) * planeSize;
+    }
+
     return {
       pair: pairId,
       mesh,
       ao,
-      draw(angleDeg, u, motion = 'walk') {
-        ctx.clearRect(0, 0, 640, 640);
-        ctx.save();
-        const a = { pair: pairId, motion, angle: angleDeg };
-        const p = F3Motion.pose(a, u);
-        const sc = 1.92;
-        const slideX = motion === 'walk' ? p.travel * Math.sin(p.yaw) : 0;
-        ctx.translate(320 - slideX * sc, 608);
-        ctx.scale(sc, sc);
-        F3Motion.draw(ctx, a, u, p);
-        ctx.restore();
-        tex.needsUpdate = true;
-      },
+      calibrate,
+      draw: drawRaw,
       place(x, z, visible = true) {
         mesh.visible = visible;
         ao.visible = visible;
-        mesh.position.set(x, 0.0, z);
+        mesh.position.set(x, yGroundOffset, z);
         ao.position.set(x, 0.012, z);
       },
       faceCamera(cam) {
@@ -509,9 +534,10 @@
     };
   }
 
-  const actorNurse = createRigFActor('19/19A', 1.72); // พยาบาล behind triage counter
-  const actorG01   = createRigFActor('03/03A', 1.76); // ลุง G01 (ชายสูงวัย)
-  const actorG03   = createRigFActor('W16/T16', 1.68); // G03 เสื้อฟ้า (สาวโรงงาน)
+  // Exact real-world Thai adult heights (sole to crown):
+  const actorNurse = createRigFActor('19/19A', 1.62); // พยาบาล 162 ซม. (พ้นเคาน์เตอร์ 95 ซม. ชัดเจน)
+  const actorG01   = createRigFActor('03/03A', 1.68); // ลุง G01 168 ซม. (เทียบประตู 2.20 ม. = 76% สมจริง)
+  const actorG03   = createRigFActor('W16/T16', 1.60); // G03 เสื้อฟ้า 160 ซม.
 
   // --- 7. Camera + Lighting Mood Presets (18:45 Dusk vs 20:44 Night) ---
   const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 60);
@@ -578,15 +604,15 @@
       drawHud('EP002 S23 • H01 18:45 (Wide)', 'TRUE F3 3D + IBL • G01 + พยาบาล + G03', 'CAM 1 / 4');
     } else if (shotCode === 'S25') {
       setTimeMood(false);
-      actorNurse.place(-2.05, -3.55, true); actorNurse.draw(45, 0.0);
+      actorNurse.place(-2.25, -3.55, true); actorNurse.draw(45, 0.0);
       actorG03.place(1.45, 0.85, true);     actorG03.draw(315, 0.0);
-      actorG01.place(-1.15, -1.55, true);   actorG01.draw(315, 0.0);
+      actorG01.place(-1.25, -1.55, true);   actorG01.draw(315, 0.0);
       camera.fov = 46; camera.updateProjectionMatrix();
-      camera.position.set(-0.25, 1.76, 1.35);
-      camera.lookAt(-1.15, 1.52, -3.55);
+      camera.position.set(-0.25, 1.72, 1.45);
+      camera.lookAt(-1.45, 1.45, -3.55);
       [actorNurse, actorG01, actorG03].forEach(a => a.faceCamera(camera));
       renderer.render(scene, camera);
-      drawHud('EP002 S25 • เคาน์เตอร์ 18:46', 'TRUE F3 3D + IBL • พยาบาล 19/19A + จอ 061', 'CAM 2 / 4');
+      drawHud('EP002 S25 • เคาน์เตอร์ 18:46', 'TRUE F3 3D + IBL • พยาบาล 162ซม. + จอ 061', 'CAM 2 / 4');
     } else if (shotCode === 'S27') {
       setTimeMood(false);
       actorNurse.place(-2.05, -3.55, true); actorNurse.draw(0, 0.0);
@@ -656,6 +682,9 @@
   window.seekTo = seekTo;
 
   F3Wardrobe.ready.then(() => {
+    actorNurse.calibrate();
+    actorG01.calibrate();
+    actorG03.calibrate();
     renderPreset(params.get('shot') || 'S23');
     window.DEMO_READY = true;
   });
