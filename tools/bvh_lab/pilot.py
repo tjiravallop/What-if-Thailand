@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parents[1]/'episodes/EP001/onescene_v1/boards'))
 from rig_guard import scripts
 
 FPS = 24
-PARTS = ['Arm','ForeArm','Hand','UpLeg','Leg','Foot','ToeBase']
+PARTS = ['Arm','ForeArm','Hand','HandIndex1','UpLeg','Leg','Foot','ToeBase']
 
 
 def read_bvh(path):

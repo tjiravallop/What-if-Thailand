@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- BVH เดินรอบ 2 ตรวจภายใน RigF_Walk_R2.mp4, RigF_Walk_R2_Slow.mp4 และ BVH_Waist_AB.jpg แถวบนก่อนแก้ แถวล่างหลังแก้
+
 - [BVH Pilot](tools/bvh_lab/README.md) • RigF_BVH_Walk.mp4 และ RigF_BVH_Slow.mp4 สำหรับตรวจภายใน แยกจากงานจริง
 
 - EP001_Hands_Review.mp4 ตรวจภายใน 660 เฟรม SHA256 4806a42d21cd5dd37049acac832310a53e4aed174dcaa60d8e483e28891141ac รวม S02/05/12/13/22/23/25/27/33/36/38 จาก WORK/production_lab/variant-hands3/clips พร้อม EP001_Hands_AB.jpg, EP001_Hands_QC.json และ EP001_Locked_Check.jpg ใน shared/downloads
