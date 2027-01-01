@@ -328,6 +328,12 @@ function forecourt(){
 }
 function rect(c,x,y,w,h,col,r=0){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+// S36 uses the same cropped station grid for labels and fingertip targets.
+const stationStep=160,phoneRouteLeft=-520
+function stationFinger(stop){
+ const px=phoneRouteLeft+(7-stop)*stationStep
+ return -132+px*264/560
+}
 function route(c,x,y,scale,count,light=false){
  const ch=cue.channels
  if(n===35)count=ch.station1
@@ -339,10 +345,11 @@ function route(c,x,y,scale,count,light=false){
  rect(c,-86,-147,1132,285,light?'#efece1':'#142238',8)
  rect(c,-86,-145,1132,8,lime)
  rect(c,-80,-4,1120,8,light?'#91ba37':'#506174')
- if(count)rect(c,(7-count)*160,-5,(count-1)*160,10,lime)
+ if(count)rect(c,(7-count)*stationStep,-5,(count-1)*stationStep,10,lime)
  for(let j=0;j<7;j++){
- let on=j>0&&7-j<=count,x=j*160,col=on?lime:light?ink:'#8699b1'
- dot(c,x,0,25,col);dot(c,x,0,21,on?lime:light?'#ffffed':'#223047')
+ if(n===36&&j<4)continue
+ let on=j>0&&7-j<=count,x=j*stationStep,col=on?lime:light?ink:'#8699b1'
+ dot(c,x,0,25,col);dot(c,x,0,21,on||(light&&j===1)?lime:light?'#ffffed':'#223047')
  letter(c,'E'+(j+4),x,7,18,on||light?ink:white)
  letter(c,labels[j],x,61,24,col)
  if(on){
@@ -359,10 +366,11 @@ function screen(n){
  rect(c,0,76,560,3,'#5d819c');dot(c,63,136,33,'#ddac56');letter(c,'B',63,147,34,ink)
  letter(c,'@bkk_commuter_live',257,141,28)
  if(n===36||n===38){
- letter(c,'สายสุขุมวิท',280,265,44,lime)
- if(n===36)route(c,-595,478,1.05,3)
- else route(c,91,475,1.17,6)
- letter(c,n===36?'บางจาก  ←  อ่อนนุช':'E5   พร้อมพงษ์',280,721,35)
+ // Keep the direction and destination above the moving thumb and lower bezel.
+ letter(c,'สายสุขุมวิท',280,233,44,lime)
+ letter(c,n===36?'พระโขนง  ←  อ่อนนุช  ←  บางจาก':'E5   พร้อมพงษ์',280,299,n===36?29:35)
+ if(n===36)route(c,phoneRouteLeft,466,1,3)
+ else route(c,91,490,1.17,6)
  }else{
  let older=n===27
  c.save();c.beginPath();c.rect(0,179,560,819);c.clip()
@@ -396,10 +404,26 @@ function handScreen(){
  strokeHand(g,'M0 23 Q0 0 21 0 L'+l+' 0 q26 15 0 37 L17 40 Q0 40 0 23Z',skin,3.5)
  rect(g,l-15,7,21,21,'#ffd394',8);g.restore()
  }
- g.translate(n===36?49-36*(cue.channels.fingerStop-2):123,n===36?46:96-108*(cue.channels.swipe||cue.channels.closeAttempt||0));g.rotate(-.44)
+ g.save()
+ if(n===36){
+  const tip=stationFinger(cue.channels.fingerStop)
+  // Pivot toward the base of the hand as the thumb reaches to the left.
+  g.translate(tip,56)
+  g.rotate(-Math.atan2(130-tip,175))
+ }else{
+  g.translate(123,96-108*(cue.channels.swipe||cue.channels.closeAttempt||0))
+  g.rotate(-.44)
+ }
  labelProbe?.thumb(g.getTransform())
  rect(g,-29,-14,61,293,ink,26);rect(g,-26,-11,55,291,skin,25);rect(g,-16,1,34,44,'#ffd394',16);rect(g,-14,65,31,2,'#b67042')
- rect(g,-35,136,188,239,ink,53);rect(g,-32,139,181,236,skin,52)
+ if(n!==36){
+  rect(g,-35,136,188,239,ink,53);rect(g,-32,139,181,236,skin,52)
+ }
+ g.restore()
+ if(n===36){
+  // The wrist stays at the right bezel while only the thumb pivots.
+  strokeHand(g,'M71 231 Q52 193 80 174 L134 131 Q165 110 190 144 L265 236 Q291 267 321 437 L129 437 L118 315 Q112 288 71 231Z',skin,3.5)
+ }
  }
  g.restore()
 }
@@ -410,7 +434,7 @@ function outside(){
  if(n===22||n===23)over.push(handScreen)
  else over.push(()=>{
  rect(g,0,0,540,960,'#0c1831a5')
- if(n===24){route(g,118,390,1.83,0,true);rect(g,164,381,202,17,'#94c935',8);dot(g,411,390,44,lime);letter(g,'E5',411,404,34,ink);letter(g,'ลงก่อนหนึ่งสถานี',270,764,31)}
+ if(n===24){route(g,118,390,1.83,0,true);letter(g,'ลงก่อนหนึ่งสถานี',270,764,31)}
  else if(n===40){
  rect(g,0,265,540,423,'#142238');letter(g,'ประตูเปิดแล้ว',270,348,38);route(g,45,486,.47,6);letter(g,(5+Math.round(cue.channels.door6))+' / 6',270,635,54,lime)
  }else{
@@ -454,10 +478,11 @@ function outside(){
  if(n>=41&&n<=43){
  view(n===41?[0,1.45,6.1]:n===42?[1.63,1.59,5.68]:[.28,1.63,4.24],[0,n===41?1.6:1.28,.74],n===41?46:49)
  forecourt()
- actor('13',-.34,.08,.84,180,'walk',.43)
+ // Stagger the front of the queue to camera right through the three cuts.
+ actor('13',.62,.08,.84,180,'walk',.43)
  actor('W05',.17,.08,1.64,180,n===43?'walk':'idleBreath',.28)
- actor('02',n===43?-.048:-.3,.08,n===43?2.86:2.36,180,'walk',.16)
- if(n===41){actor('03',.96,.08,1.35,225,'walk',.52);actor('01',-1.09,.08,1.74,135,'walk',.23)}
+ actor('02',n===43?-.048:-.22,.08,n===43?2.86:2.36,180,'walk',.16)
+ if(n===41){actor('03',1.14,.08,1.35,225,'walk',.52);actor('01',-1.09,.08,1.74,135,'walk',.23)}
  }else{
  let rear=n===33,angle=rear?90:n===39||n===44?315:0
  view([.08,1.588,n===26?3.85:rear?2.55:2.94],[n===44?-.056:0,rear?1.598:1.51,2],n===26?44:rear?38:42)

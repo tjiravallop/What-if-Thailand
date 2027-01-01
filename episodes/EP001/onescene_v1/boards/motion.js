@@ -58,7 +58,7 @@ function paintActor(member){
  }
  if(n>=41&&n<=43&&id!=='07'){
   let travel=0
-  if(n===41&&['01','03'].includes(id)){travel=.68*ease(ch.mergeQueue);x*=1-.39*travel}
+  if(n===41&&['01','03'].includes(id)){travel=.68*ease(ch.mergeQueue);x*=1-(id==='03'?.16:.39)*travel}
   if(n===42&&id==='13')travel=.41*ch.frontSteps
   if(n===43){
    if(id==='13')z-=.82
@@ -77,7 +77,7 @@ function paintActor(member){
  if(n===17&&id==='W08'){z-=.72*ease(ch.duck);x+=.43*ease(ch.duck);y-=.24*ch.closeTaxi;u=.3+.21*ch.duck-.19*ch.closeTaxi}
  if(n===44&&id==='W05')y+=.033*ch.shoulderTwitch
  if(n===39&&id==='02')y-=.014*ch.swallow
- if(n===20&&id==='W05'&&t>.53){const step=ease((t-.53)*2.2);z+=.44*step;x-=.29*step;action='walk';angle=270;u=.05+.45*step}
+ if(n===20&&id==='W05'&&t>.53){const step=ease((t-.53)*2.2);z+=.34*step;x-=.23*step;action='walk';angle=270;u=.05+.45*step}
  if(n===26&&id==='02'){face='worry';y-=.028*ch.relax}
  if(n===14){
   const split=ease((t-.22)*1.55)

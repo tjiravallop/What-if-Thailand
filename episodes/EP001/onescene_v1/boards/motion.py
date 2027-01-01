@@ -1,6 +1,26 @@
 """Per-shot motion workprint. Run via stills.py motion [shot numbers]."""
 import subprocess,base64,os,json,hashlib
 
+# Local frame numbers of the two original phone inserts. Review and render
+# must decode exactly the same source frame, never a stale storyboard still.
+PHONE_FEEDS={22:(3,'drop',42),23:(3,'drop',42),27:(29,'guard',68)}
+
+def phone_feed(p,n,dest,review=False):
+ parent,key,index=PHONE_FEEDS[n]
+ source=dest/f'S{parent:02}.mp4'
+ if review:
+  p.evaluate('key=>{delete img[key]}',key)
+  sidecar=source.with_suffix('.json')
+  if not source.is_file() or not sidecar.is_file():return None
+  digest=hashlib.sha256(source.read_bytes()).hexdigest()
+  if digest!=json.loads(sidecar.read_text())['sha256']:
+   raise ValueError('Source hash mismatch: '+source.name)
+ data=subprocess.check_output(['ffmpeg','-v','error','-ss',str(index/24),'-i',source,
+     '-frames:v','1','-f','image2pipe','-vcodec','png','-'])
+ if not data:raise ValueError('No frame '+str(index)+' in '+source.name)
+ p.evaluate('async ([k,s])=>{let a=img[k]=new Image();a.src="data:image/png;base64,"+s;await a.decode()}',[key,base64.b64encode(data).decode()])
+ if review:return dict(source=source.name,frame=index,sha256=digest)
+
 def render(p,here,root,rows,locked,frames,args):
  lab=os.environ.get('WIT_LAB')
  options=json.loads(lab or '{}')
@@ -34,15 +54,18 @@ def render(p,here,root,rows,locked,frames,args):
   return
  if options.get('dry'):
   coverage={}
+  feeds={}
   for n in order:
    if n in locked or n in (2,47):continue
    row=rows[n-1]
+   if n in PHONE_FEEDS:feeds[row['id']]=phone_feed(p,n,dest,review=True)
    last=24 if n==1 else row['f1']+1
    p.evaluate('window.castSeen={}')
    p.evaluate('([i,f,e,r])=>{for(;f<e;f++)movie(i,f,r)}',[n,row['f0'],last,frames[n-1]])
    coverage[row['id']]=last-row['f0']
   report=p.evaluate('stats()')
   report['coverage']=coverage
+  report['phoneFeeds']=feeds
   report['skipped']=[rows[i-1]['id'] for i in order if rows[i-1]['id'] not in coverage]
   name='readcheck.json' if options.get('readcheck') else 'preflight.json'
   (dest.parent/name).write_text(json.dumps(report,indent=2))
@@ -58,7 +81,7 @@ def render(p,here,root,rows,locked,frames,args):
   print('start',n,flush=True)
   encode=['-an','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-threads','2',str(tmp)]
   cmd=['ffmpeg','-loglevel','error','-y']
-  dependency={1:13,2:13,47:14,22:3,23:3,27:29}.get(n)
+  dependency=PHONE_FEEDS[n][0] if n in PHONE_FEEDS else {1:13,2:13,47:14}.get(n)
   if dependency:
    source=dest/f'S{dependency:02}.mp4'
    digest=hashlib.sha256(source.read_bytes()).hexdigest()
@@ -80,10 +103,7 @@ def render(p,here,root,rows,locked,frames,args):
   elif n in locked:
    subprocess.run(cmd+['-ss',str(start/24),'-i',str(root/'input/orig.mp4'),'-frames:v',str(end-start)]+encode,check=True)
   else:
-   if n in [22,23,27]:
-    key,index=('guard',68) if n==27 else ('drop',42)
-    data=subprocess.check_output(cmd+['-ss',str(index/24),'-i',source,'-frames:v','1','-f','image2pipe','-vcodec','png','-'])
-    p.evaluate('async ([k,s])=>{let a=img[k]=new Image();a.src="data:image/png;base64,"+s;await a.decode()}',[key,base64.b64encode(data).decode()])
+   if n in PHONE_FEEDS:phone_feed(p,n,dest)
    enc=subprocess.Popen(cmd+['-framerate','24','-f','image2pipe','-vcodec','mjpeg','-i','-']+encode,stdin=subprocess.PIPE)
    try:
     for f in range(start,24 if n==1 else end,6):

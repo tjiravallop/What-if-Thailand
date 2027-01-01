@@ -50,6 +50,43 @@ def provenance(folder):
     print("PASS 49 hashes, six source links, critical cast and inherited shots")
 
 
+def layout(work, shots):
+    """Regression check for the actual Lab review set, independent of the master."""
+    report = json.loads((work / "readcheck.json").read_text())
+    labels = {22, 23, 24, 27, 36, 38}
+    checked = labels | {20, 41, 42, 43}
+    feeds = {22:(3,42), 23:(3,42), 27:(29,68)}
+    for n in sorted(checked | {3,29}):
+        key = f"S{n:02}"
+        clip = work / "clips" / (key + ".mp4")
+        meta = json.loads(clip.with_suffix(".json").read_text())
+        require(meta["sha256"] == digest(clip), "stale " + key)
+        # A disappearing character must never count as resolving the overlap.
+        if n in (20,41,42,43):
+            expected = {"03/03A","W05/T05"} if n==20 else {"13/13A","02/02A","W05/T05"}
+            row = shots[n-1]
+            require(all(meta["cast"].get(pair)==[row["f0"],row["f1"]] for pair in expected),
+                    "missing actor " + key)
+        if n not in checked:
+            continue
+        count = shots[n-1]["frames"]
+        require(report["coverage"].get(key) == count, "incomplete " + key)
+        if n in labels:
+            data = report["labelCoverage"].get(str(n), {})
+            require(data.get("frames") == count and data.get("texts", 0) >= count, "labels " + key)
+            if n in (22,27,36,38):
+                require(data.get("thumbFrames") == count, "thumb " + key)
+        if n in feeds:
+            parent, frame = feeds[n]
+            name = f"S{parent:02}.mp4"
+            sha = digest(work / "clips" / name)
+            require(report["phoneFeeds"].get(key) == dict(source=name,frame=frame,sha256=sha)
+                    and meta.get("source") == sha, "phone source " + key)
+    failures = [i for i in report["issues"] if i["shot"] in checked]
+    require(not failures, "layout warnings: " + str(failures))
+    print("PASS 10 layout shots, 12 clip hashes and three phone source links")
+
+
 def decode(path, first, count, crop=None):
     vf = (crop + "," if crop else "") + "scale=135:240:flags=area,format=gray"
     raw = subprocess.check_output(["ffmpeg","-v","error","-xerror","-threads","2","-ss",
@@ -132,14 +169,17 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("shotlist", type=Path)
     cli.add_argument("--clips", type=Path)
+    cli.add_argument("--layout", type=Path, help="Lab folder with readcheck.json and clips/")
     cli.add_argument("--video", type=Path)
     cli.add_argument("--opening", action="store_true", help="Pass 04 rail, bus stop and train framing")
     args = cli.parse_args()
     if args.opening and not args.video:
         cli.error("--opening requires --video")
-    if not (args.video or args.clips):
-        cli.error("provide --video or --clips")
-    timeline(args.shotlist)
+    if not (args.video or args.clips or args.layout):
+        cli.error("provide --video, --clips or --layout")
+    shots = timeline(args.shotlist)
+    if args.layout:
+        layout(args.layout, shots)
     if args.clips:
         provenance(args.clips)
     if args.video:

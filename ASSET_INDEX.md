@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- EP001 • คลิปตรวจภายใน EP001_RigF_Layout_Review.mp4 (SHA-256 8a34e238cd819da00df7991fbaa7889247b6c07a81047ac25f6373f42e2419b8) 540×960 24 fps 552 เฟรม ตัดเฉพาะ S20/24/36/38/41–43 พร้อมเสียงไกด์ มี EP001_Layout_Before_After.jpg และ EP001_Layout_Readcheck.json ใน shared/downloads ของเซสชันนี้ ไฟล์สื่ออยู่นอก Git ยังไม่ขึ้น Drive
+
 - [Explainer Video 4.0.0](.agents/skills/wit-production/references/explainer.md) · 133 แบบใน WORK/production_lab/tools แยกจาก Rig F · [Room404](creative/cutaway_ibl_demo/README.md) · [ผังทดลอง S36](.agents/skills/wit-production/scripts/explainer/route.html) · [REF_005](docs/references/REF_005_EXPLAINER_VIDEO_TECHNIQUES.md) ทั้งหมดสำหรับทดลองภายใน
 
 - EP001 V5.1 • [Rough Cut ต้นฉบับ 540×960](https://drive.google.com/file/d/1LCl188ApItt9aN8iUp_H20cZmmcEeYCJ/view) สำหรับ WORK/input/orig.mp4 ตรวจ SHA-256 ตรง 24a709a19e9381a387ac1c929535c142107bb4890a1ffcb6f5956b3109c73c9a ใช้เฉพาะช็อตที่ล็อกไว้ตาม NEXT_CHAT แยกจาก Pass04

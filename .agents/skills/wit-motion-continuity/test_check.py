@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 import unittest
-from check import provenance, digest
+from check import provenance, digest, layout
 
 
 class RenderLogTests(unittest.TestCase):
@@ -36,6 +36,41 @@ class RenderLogTests(unittest.TestCase):
         path.write_text(json.dumps(row))
         with self.assertRaisesRegex(ValueError,label):
             provenance(self.folder)
+
+    def test_layout(self):
+        work = self.folder / "lab"
+        work.mkdir()
+        clips = work / "clips"
+        clips.mkdir()
+        for path in self.folder.glob("S*"):
+            path.rename(clips / path.name)
+        for n in (20,41,42,43):
+            path = clips/f"S{n:02}.json"
+            meta = json.loads(path.read_text())
+            meta["cast"] = {pair:[0,1] for pair in ("13/13A","02/02A","W05/T05","03/03A")}
+            path.write_text(json.dumps(meta))
+        report = dict(issues=[], coverage={f"S{i:02}":2 for i in range(1,50)},
+                      labelCoverage={str(i):dict(frames=2,texts=6,thumbFrames=2) for i in (22,23,24,27,36,38)},
+                      phoneFeeds={})
+        for n,parent,index in [(22,3,42),(23,3,42),(27,29,68)]:
+            name = f"S{parent:02}.mp4"
+            report["phoneFeeds"][f"S{n:02}"] = dict(source=name,frame=index,sha256=digest(clips/name))
+
+        def run():
+            (work/"readcheck.json").write_text(json.dumps(report))
+            layout(work, [{"frames":2,"f0":0,"f1":1}]*49)
+
+        run()
+        report["issues"].append({"shot":41,"code":"faceOverlap"})
+        with self.assertRaisesRegex(ValueError,"faceOverlap"):
+            run()
+        report["issues"].clear()
+        report["phoneFeeds"]["S22"]["frame"] = 41
+        with self.assertRaisesRegex(ValueError,"phone source S22"):
+            run()
+        report["labelCoverage"]["22"]["thumbFrames"] = 0
+        with self.assertRaisesRegex(ValueError,"thumb S22"):
+            run()
 
     def test_valid(self):
         provenance(self.folder)
