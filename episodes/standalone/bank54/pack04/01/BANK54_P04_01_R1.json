@@ -1,0 +1,5138 @@
+{
+  "id": "BANK54_P04_01",
+  "title": "ภาษีคำว่า “ไม่เป็นไร”",
+  "version": "R1",
+  "series": "Bank54",
+  "gate": "HOLD",
+  "scriptStatus": "PROPOSAL",
+  "fps": 24,
+  "frameConvention": "zero-based inclusive, tc end exclusive",
+  "sourceSHA256": "e9b24171fd1207e2edac634d912671d9accfed7db1d3f7f01e20cda9c05cdfc4",
+  "originalSHA256": "e64bfde9bebb3476ba10623d2e9c51e85286fa46e920ab7e95e3370867ac5b64",
+  "refs": {
+    "system": "dcf9752",
+    "bank": "91394f7",
+    "motion": "8cd2269"
+  },
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": []
+  },
+  "savingsGoalTHB": 100000,
+  "basToPloyTHB": [
+    2500,
+    400,
+    0,
+    0
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลืมวันเกิดแฟน… ยิ้มทำไมครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชวนสงสัย เว้นก่อนยิ้ม",
+      "syncEvents": [
+        [
+          6,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลืมวันเกิดแฟน… ยิ้มทำไมครับ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S01",
+      "scene": "ทำไมยิ้ม",
+      "tc": "00:00+00–00:03+00",
+      "visual": "บาสก้มดูมือถือแล้วยิ้ม ขอบจอพ้นเฟรม ป้ายเรื่องสมมติ",
+      "camera": "ใกล้ใบหน้าเหนือขอบมือถือ",
+      "acting": "คิ้วคลาย ยิ้มโล่ง",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "g.phoneLook"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "ล่วงหน้าจาก S34",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": true,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "เสียงเงินออกสองจังหวะ",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2,
+        67
+      ],
+      "continuity": "ภาพล่วงหน้า ห้ามเห็นยอด ไม่คิดซ้ำ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S34"
+      ],
+      "soundRefs": [
+        "S34"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชวนสงสัย เว้นก่อนยิ้ม"
+    },
+    {
+      "id": "S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 72,
+      "f1": 167,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… คนไทยเสียภาษีคำว่าไม่เป็นไร",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ยิ้มตอนเอ่ยชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… คนไทยเสียภาษีคำว่าไม่เป็นไร",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S02",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:03+00–00:07+00",
+      "visual": "ย้อนสามเดือน ร้านตามสั่งมีคนรอ ลุงยื่นข้าวหมูกรอบผิดโต๊ะ ชื่อช่อง",
+      "camera": "เคลื่อนผ่านไอเตาเข้าจาน",
+      "acting": "ลุงชะงักเมื่อเห็นใบสั่ง",
+      "motion": "giveItem",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ลุง": "giveItem"
+      },
+      "cast": [
+        "ลุง 24/24A ADAPT",
+        "ลูกค้า 01/01A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "กระทะฉ่า เสียงตลาด",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        74,
+        163
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ยิ้มตอนเอ่ยชื่อ"
+    },
+    {
+      "id": "S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 168,
+      "f1": 251,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สั่งไข่เจียว ลุงทำหมูกรอบมาให้",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นผิดจาน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สั่งไข่เจียว ลุงทำหมูกรอบมาให้",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S03",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:07+00–00:10+12",
+      "visual": "ลุงมองข้าวหมูกรอบเทียบใบสั่งไข่เจียว ลูกค้าจะพูด",
+      "camera": "ข้ามไหล่ลูกค้าไปที่ลุง",
+      "acting": "ลุงรีบยกมือห้าม",
+      "motion": "stop",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ลุง": "stop"
+      },
+      "cast": [
+        "ลุง 24/24A ADAPT",
+        "ลูกค้า 01/01A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "ตะหลิววาง",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        170,
+        247
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นผิดจาน"
+    },
+    {
+      "id": "S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 252,
+      "f1": 335,
+      "frames": 84,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ด่าลุงเถอะลูก อย่าพูดคำนั้นเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นหลังลูก พูดเหมือนขอชีวิต",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ด่าลุงเถอะลูก อย่าพูดคำนั้นเลย",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_01_R1_S04",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:10+12–00:14+00",
+      "visual": "ลุงยกมือไหว้ ลูกค้าอ้าปากค้าง",
+      "camera": "ดันสั้นเข้าหน้าลุง",
+      "acting": "ก้มขอร้อง",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ลุง": "talk"
+      },
+      "cast": [
+        "ลุง 24/24A ADAPT",
+        "ลูกค้า 01/01A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "ลุง",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "ถอนเสียงตลาด",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        254,
+        331
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นหลังลูก พูดเหมือนขอชีวิต"
+    },
+    {
+      "id": "S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 336,
+      "f1": 383,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงจริงทั้งช็อต ไม่มีคำหยาบ",
+      "syncEvents": [
+        [
+          344,
+          "bleep"
+        ]
+      ],
+      "takeId": "BANK54_P04_01_R1_S05",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:14+00–00:16+00",
+      "visual": "หลุดจินตนาการเป็นฟองคำสบถมีแต่สัญลักษณ์ เส้นเงินถูกขีดทิ้ง",
+      "camera": "กราฟิกตัวอย่างบนจาน",
+      "acting": "ไอคอนลำโพงขยับ",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "—",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "ติ๊ดเซนเซอร์หนึ่งที ไม่มีเงินออก",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ด่าก็จบ แต่ถ้าลูกค้าบอกว่า…",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ส่งประโยคต่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ด่าก็จบ แต่ถ้าลูกค้าบอกว่า…",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S06",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:16+00–00:19+00",
+      "visual": "ฟองสบถหุบ ลูกค้าตัวจริงยิ้มหวาน",
+      "camera": "กลับมุมลูกค้า",
+      "acting": "ส่ายหน้า มองลุง",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ลูกค้า": "talk"
+      },
+      "cast": [
+        "ลูกค้า 01/01A ADAPT",
+        "ลุง 24/24A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "ตลาดกลับเบา",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        386,
+        451
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ส่งประโยคต่อ"
+    },
+    {
+      "id": "S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 456,
+      "f1": 515,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับลุง",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "นุ่มเกินคาด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับลุง",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S07",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:19+00–00:21+12",
+      "visual": "ลูกค้ารับจาน ลุงหลับตารอ",
+      "camera": "คู่ระดับอก",
+      "acting": "ลูกค้ายิ้ม ลุงกลั้นใจ",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ลูกค้า": "talk"
+      },
+      "cast": [
+        "ลูกค้า 01/01A ADAPT",
+        "ลุง 24/24A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "ลูกค้า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "เว้นให้ได้ยินคำชัด",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        458,
+        511
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร นุ่มเกินคาด"
+    },
+    {
+      "id": "S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 516,
+      "f1": 611,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เงินลุงก็เข้าไปอยู่ในบัญชีลูกค้าทันที",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นเงินลุง",
+      "syncEvents": [
+        [
+          521,
+          "debit"
+        ],
+        [
+          544,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เงินลุงก็เข้าไปอยู่ในบัญชีลูกค้าทันที",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S08",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:21+12–00:25+12",
+      "visual": "เส้นจากบัญชีลุงผู้ผิดไหลเข้าบัญชีลูกค้า วางสองจอคนละข้าง",
+      "camera": "ตามยอดจากซ้ายไปขวา",
+      "acting": "ลุงก้มดูจอ",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ลุง": "g.phoneLook"
+      },
+      "cast": [
+        "ลุง 24/24A ADAPT",
+        "ลูกค้า 01/01A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "ร้านตามสั่ง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "ลุง → ลูกค้า",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านตามสั่ง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "เงินออกแล้วเสียงรับสั้น",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        518,
+        607
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเงินลุง"
+    },
+    {
+      "id": "S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 612,
+      "f1": 707,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ยิ่งเจ็บใจ คนทำผิดยิ่งจ่ายแพง",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นเสียใจ",
+      "syncEvents": [
+        [
+          664,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ยิ่งเจ็บใจ คนทำผิดยิ่งจ่ายแพง",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S09",
+      "scene": "ด่าลุงเถอะ",
+      "tc": "00:25+12–00:29+12",
+      "visual": "ตัวอย่างคนโดนปาด รถจอดติดไฟแดง คนขับหลังรับ 500 บาท",
+      "camera": "มองผ่านกระจกหน้าตอนรถหยุด ย้ายชัดยอด",
+      "acting": "คนขับกำพวงมาลัย",
+      "motion": "drive",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "คนขับ": "drive"
+      },
+      "cast": [
+        "คนขับ 21/21A ADAPT"
+      ],
+      "storyTime": "ตัวอย่างกฎ",
+      "view": "รถตัวอย่าง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "คนปาด → คนขับ 500",
+      "playback": false,
+      "environmentLayers": [
+        "T32"
+      ],
+      "environment": "T32",
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json"
+      ],
+      "assetNeeds": "ADAPT T32 เป็นรถตัวอย่าง • MISSING หน้าจอสมมติ รถ ประตู รอยสี",
+      "sfx": "แตรไกล เงินเข้า",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        614,
+        703
+      ],
+      "continuity": "สาธิตกติกา ไม่รวมในยอดเงินเก็บของบาส",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเสียใจ"
+    },
+    {
+      "id": "S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 708,
+      "f1": 779,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "บาสฟังแล้วเห็นช่องทำเงินครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ขำเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "บาสฟังแล้วเห็นช่องทำเงินครับ",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_01_R1_S10",
+      "scene": "เงินหนึ่งแสน",
+      "tc": "00:29+12–00:32+12",
+      "visual": "บาสฟังเพื่อนที่โต๊ะทำงาน หยิบกระดาษมาคิดเลข",
+      "camera": "จากบานกระจกเข้าหน้าบาส",
+      "acting": "แววตาวาว",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "pick"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "เพื่อน 26/26A ADAPT"
+      ],
+      "storyTime": "สามเดือนก่อน",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "ปากกากด",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        710,
+        775
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ขำเบา"
+    },
+    {
+      "id": "S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 780,
+      "f1": 875,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เขาอยากเก็บให้ครบแสน ไว้ขอพลอยแต่งงาน",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "อบอุ่น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เขาอยากเก็บให้ครบแสน ไว้ขอพลอยแต่งงาน",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S11",
+      "scene": "เงินหนึ่งแสน",
+      "tc": "00:32+12–00:36+12",
+      "visual": "รูปคู่บาสพลอยข้างแบบแหวน บนโต๊ะเขียนเป้าเงินเก็บ 100,000",
+      "camera": "ดิ่งโต๊ะ หยุดที่วงแหวน",
+      "acting": "นิ้วบาสวงยอด",
+      "motion": "point",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "point"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "สามเดือนก่อน",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "ขีดปากกา",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        782,
+        871
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อบอุ่น"
+    },
+    {
+      "id": "S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 876,
+      "f1": 947,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สองคนนี้คบกันมาเกือบห้าปีแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "สบาย ๆ",
+      "syncEvents": [
+        [
+          897,
+          "plate"
+        ],
+        [
+          909,
+          "plate"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สองคนนี้คบกันมาเกือบห้าปีแล้ว",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S12",
+      "scene": "เงินหนึ่งแสน",
+      "tc": "00:36+12–00:39+12",
+      "visual": "เย็นวันนั้น พลอยขยับจานให้บาสนั่งข้างกัน กุญแจสีฟ้าวางฝั่งพลอย โต๊ะติดหน้าต่าง",
+      "camera": "กว้างจากประตูให้เห็นสองที่",
+      "acting": "พลอยยิ้ม บาสนั่งซ้าย",
+      "motion": "sit",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "sit"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "พลอย 14/14A ADAPT"
+      ],
+      "storyTime": "เย็นก่อนเริ่มเก็บเงิน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "ช้อนแตะจานสองครั้ง",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        878,
+        943
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สบาย ๆ"
+    },
+    {
+      "id": "S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 948,
+      "f1": 1031,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "วันแรก บาสไปเดินอ้อยอิ่งให้คนชน",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "อมยิ้ม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "วันแรก บาสไปเดินอ้อยอิ่งให้คนชน",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S13",
+      "scene": "ลองของ",
+      "tc": "00:39+12–00:43+00",
+      "visual": "วันถัดมาบาสเดินช้าในฝูงชนสยาม โดนกระเป๋าเฉี่ยวไหล่",
+      "camera": "ตามข้างผ่านคนหน้าเฟรม",
+      "acting": "บาสแอบมองจอรอ",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "บาส": "f3.walk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "คนเดิน 21/21A ADAPT"
+      ],
+      "storyTime": "วันถัดมา",
+      "view": "ทางเดินสยาม",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นทางเดินสยาม • MISSING หน้าจอสมมติ ทางเดินและฝูงชน",
+      "sfx": "ผ้าครูด",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        950,
+        1027
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อมยิ้ม"
+    },
+    {
+      "id": "S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 1032,
+      "f1": 1079,
+      "frames": 48,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เร็วและเต็มใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S14",
+      "scene": "ลองของ",
+      "tc": "00:43+00–00:45+00",
+      "visual": "บาสรีบหันยิ้มให้คนที่ขอโทษ",
+      "camera": "ใกล้ปากไปตา",
+      "acting": "ยิ้มรอเงิน",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "talk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "คนเดิน 21/21A ADAPT"
+      ],
+      "storyTime": "วันถัดมา",
+      "view": "ทางเดินสยาม",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นทางเดินสยาม • MISSING หน้าจอสมมติ ทางเดินและฝูงชน",
+      "sfx": "เท้าเดินผ่าน",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1034,
+        1075
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร็วและเต็มใจ"
+    },
+    {
+      "id": "S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 1080,
+      "f1": 1139,
+      "frames": 60,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ได้มาศูนย์บาทครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ลงศูนย์แห้ง ๆ",
+      "syncEvents": [
+        [
+          1084,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ได้มาศูนย์บาทครับ",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_01_R1_S15",
+      "scene": "ลองของ",
+      "tc": "00:45+00–00:47+12",
+      "visual": "จอบาสขึ้นรับ 0.00 บาท ค้างให้เห็นชัด",
+      "camera": "ตรงจอไม่ซูมเพิ่ม",
+      "acting": "นิ้วค้าง",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "g.phoneLook"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "วันถัดมา",
+      "view": "ทางเดินสยาม",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "คนชน → บาส 0",
+      "playback": false,
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นทางเดินสยาม • MISSING หน้าจอสมมติ ทางเดินและฝูงชน",
+      "sfx": "เสียงรับเหมือนยอดบวก",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1082,
+        1135
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลงศูนย์แห้ง ๆ"
+    },
+    {
+      "id": "S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 1140,
+      "f1": 1235,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก็ไม่ได้เจ็บใจจริง ๆ ไงครับ เลยไม่ได้อะไร",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ธรรมดา เก็บไว้ย้อน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก็ไม่ได้เจ็บใจจริง ๆ ไงครับ เลยไม่ได้อะไร",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S16",
+      "scene": "ลองของ",
+      "tc": "00:47+12–00:51+12",
+      "visual": "บาสหุบยิ้ม คนอื่นเดินผ่านไป",
+      "camera": "นิ่งที่หน้า ฝูงชนเลื่อนสวนสองระยะ",
+      "acting": "เก็บมือถือ",
+      "motion": "shrug",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "shrug"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "วันถัดมา",
+      "view": "ทางเดินสยาม",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นทางเดินสยาม • MISSING หน้าจอสมมติ ทางเดินและฝูงชน",
+      "sfx": "เสียงทางเท้า",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1142,
+        1231
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ธรรมดา เก็บไว้ย้อน"
+    },
+    {
+      "id": "S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 1236,
+      "f1": 1319,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่พอหัวหน้าโยนงานให้ตอนสี่ทุ่ม",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เปลี่ยนเป็นกดดัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่พอหัวหน้าโยนงานให้ตอนสี่ทุ่ม",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S17",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "00:51+12–00:55+00",
+      "visual": "สี่ทุ่ม หัวหน้าวางแฟ้มบนโต๊ะบาส เปิดหน้าแก้งานด่วน",
+      "camera": "โต๊ะมืดเหลือดวงไฟเดียว",
+      "acting": "หัวหน้าปล่อยแฟ้ม บาสกลืนน้ำลาย",
+      "motion": "giveItem",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "หัวหน้า": "giveItem"
+      },
+      "cast": [
+        "หัวหน้า 24/24A ADAPT",
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "สี่ทุ่ม",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "แฟ้มกระแทก",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1238,
+        1315
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เปลี่ยนเป็นกดดัน"
+    },
+    {
+      "id": "S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1320,
+      "f1": 1391,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับพี่ เดี๋ยวผมทำให้",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กัดฟันยิ้ม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับพี่ เดี๋ยวผมทำให้",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S18",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "00:55+00–00:58+00",
+      "visual": "บาสกำหมัดใต้โต๊ะ เงยยิ้มให้หัวหน้า",
+      "camera": "ต่ำเลื่อนจากหมัดถึงปาก",
+      "acting": "กำซ้าย ขวารับงาน",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "talk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "หัวหน้า 24/24A ADAPT"
+      ],
+      "storyTime": "สี่ทุ่ม",
+      "view": "ออฟฟิศ",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "ข้อเก้าอี้ลั่น",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1322,
+        1387
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กัดฟันยิ้ม"
+    },
+    {
+      "id": "S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1392,
+      "f1": 1439,
+      "frames": 48,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พันห้า",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "สั้น ปล่อยให้ขำ",
+      "syncEvents": [
+        [
+          1396,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พันห้า",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_01_R1_S19",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "00:58+00–01:00+00",
+      "visual": "จอรับ 1,500 บาท ยอดเข้าแยกจากยอดเงินเก็บ",
+      "camera": "แทรกมือถือ",
+      "acting": "บาสปล่อยหมัด",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สี่ทุ่ม",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "หัวหน้า → บาส 1,500",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "เสียงรับเดิม",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1394,
+        1435
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S15"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สั้น ปล่อยให้ขำ"
+    },
+    {
+      "id": "S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1440,
+      "f1": 1535,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตากแดดรอตั้งนาน โดนแซงคิว อีกแปดร้อย",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เร่งท้าย",
+      "syncEvents": [
+        [
+          1511,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตากแดดรอตั้งนาน โดนแซงคิว อีกแปดร้อย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S20",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "01:00+00–01:04+00",
+      "visual": "เสาร์ แดดจัด คนแทรกคิว บาสฝืนยิ้มตอบไม่เป็นไร จอรับ 800",
+      "camera": "ข้างแนวคิว เห็นเงาหดที่เท้า",
+      "acting": "บาสปาดเหงื่อ กัดฟัน",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "talk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "คนแซง 02/02A ADAPT"
+      ],
+      "storyTime": "วันหยุด",
+      "view": "แถวรอหน้าร้านดัง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "คนแซง → บาส 800",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นแถวรอหน้าร้านดัง • MISSING หน้าจอสมมติ ร้านและภาชนะ",
+      "sfx": "คนจอแจ เงินเข้า",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1442,
+        1531
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S15"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งท้าย"
+    },
+    {
+      "id": "S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1536,
+      "f1": 1619,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "รถยังผ่อนไม่หมด โดนเปิดประตูใส่",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นยังผ่อนไม่หมด",
+      "syncEvents": [
+        [
+          1546,
+          "dent"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "รถยังผ่อนไม่หมด โดนเปิดประตูใส่",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S21",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "01:04+00–01:07+12",
+      "visual": "ลานจอด ประตูรถข้าง ๆ กระแทกสีรถบาสมีรอย",
+      "camera": "มุมต่ำตามเงาสะท้อนประตู",
+      "acting": "บาสย่อตัวดู",
+      "motion": "squat",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "squat"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "วันหยุด",
+      "view": "ลานจอดรถห้าง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T32"
+      ],
+      "environment": "T32",
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json"
+      ],
+      "assetNeeds": "ADAPT T32 เป็นลานจอดรถห้าง • MISSING หน้าจอสมมติ รถ ประตู รอยสี",
+      "sfx": "โลหะกระทบแล้วเงียบ",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1538,
+        1615
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นยังผ่อนไม่หมด"
+    },
+    {
+      "id": "S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1620,
+      "f1": 1691,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่… เป็นไรครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลั้นก่อนพูดให้ครบ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่… เป็นไรครับ",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_01_R1_S22",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "01:07+12–01:10+12",
+      "visual": "บาสอ้าปากจะด่า เห็นรูปพลอยบนมือถือแล้วเปลี่ยนคำ",
+      "camera": "ใกล้ตาผ่านกระจกข้าง",
+      "acting": "สูดลมนับหนึ่ง",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "talk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "วันหยุด",
+      "view": "ลานจอดรถห้าง",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T32"
+      ],
+      "environment": "T32",
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json"
+      ],
+      "assetNeeds": "ADAPT T32 เป็นลานจอดรถห้าง • MISSING หน้าจอสมมติ รถ ประตู รอยสี",
+      "sfx": "ตัดลานจอดก่อนพูด",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1622,
+        1687
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลั้นก่อนพูดให้ครบ"
+    },
+    {
+      "id": "S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1692,
+      "f1": 1775,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทีนี้บาสก็ติดใจเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ลดความขำ",
+      "syncEvents": [
+        [
+          1695,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทีนี้บาสก็ติดใจเลยครับ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S23",
+      "scene": "ยิ่งเจ็บยิ่งได้",
+      "tc": "01:10+12–01:14+00",
+      "visual": "เสียงรับดัง บาสเปิดสมุดเงินเก็บ ภาพตัดหลายวันติ๊กเพิ่มทีละช่อง",
+      "camera": "แมตช์ปลายปากกาหลายวัน",
+      "acting": "บาสเริ่มนับเงินทุกคืน",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "pick"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "วันหยุด",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "เจ้าของรถ → บาส",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "เสียงรับกับปากกา",
+      "bgm": "จังหวะเบาจากเสียงสถานที่ แยกเสียงรับสั้นกับเสียงจ่ายคู่",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1694,
+        1771
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S15"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดความขำ"
+    },
+    {
+      "id": "S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1776,
+      "f1": 1871,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "บาสผิดนัดพลอย มัวไปรอคนปาดหน้า",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "พูดเหมือนเล่าให้เพื่อนฟัง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "บาสผิดนัดพลอย มัวไปรอคนปาดหน้า",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S24",
+      "scene": "นัดที่ลืม",
+      "tc": "01:14+00–01:18+00",
+      "visual": "เดือนแรก รถบาสติดแยกอโศก ป้ายเลยเวลานัด โทรออกตอนจอดข้างทาง",
+      "camera": "ผ่านกระจกหน้าเข้าเวลาโทร",
+      "acting": "บาสก้มมองนาฬิกา",
+      "motion": "call",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "call"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนแรก สองทุ่ม",
+      "view": "รถบาสจอดข้างทาง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T32"
+      ],
+      "environment": "T32",
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json"
+      ],
+      "assetNeeds": "ADAPT T32 เป็นรถบาสจอดข้างทาง • MISSING หน้าจอสมมติ รถ ประตู รอยสี",
+      "sfx": "ฝนบนกระจก เสียงโทรออก",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1778,
+        1867
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พูดเหมือนเล่าให้เพื่อนฟัง"
+    },
+    {
+      "id": "S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1872,
+      "f1": 1943,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "กว่าจะโทรขอโทษ ก็สองทุ่มแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงอ่อนลง",
+      "syncEvents": [
+        [
+          1888,
+          "plate"
+        ],
+        [
+          1900,
+          "plate"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "กว่าจะโทรขอโทษ ก็สองทุ่มแล้ว",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S25",
+      "scene": "นัดที่ลืม",
+      "tc": "01:18+00–01:21+00",
+      "visual": "พลอยอยู่โต๊ะเดิม มีสองจาน ที่ซ้ายว่าง ตักข้าวค้าง",
+      "camera": "มุมเดิมจากประตู เห็นไอน้ำ",
+      "acting": "พลอยคีบอาหารใส่จานบาส",
+      "motion": "eatDrink",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "พลอย": "eatDrink"
+      },
+      "cast": [
+        "พลอย 14/14A ADAPT"
+      ],
+      "storyTime": "เดือนแรก สองทุ่ม",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "ช้อนแตะจานสองครั้ง",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1874,
+        1939
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S12"
+      ],
+      "soundRefs": [
+        "S12"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงอ่อนลง"
+    },
+    {
+      "id": "S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1944,
+      "f1": 2015,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรค่ะพี่บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลั้นน้อยใจ พักก่อนชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรค่ะพี่บาส",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S26",
+      "scene": "นัดที่ลืม",
+      "tc": "01:21+00–01:24+00",
+      "visual": "พลอยรับสายที่โต๊ะ เก็บช้อนลง พยายามยิ้ม",
+      "camera": "ใกล้มือแล้วเงยถึงหน้า",
+      "acting": "เม้มปาก หายใจเข้า",
+      "motion": "call",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "พลอย": "call"
+      },
+      "cast": [
+        "พลอย 14/14A ADAPT"
+      ],
+      "storyTime": "เดือนแรก สองทุ่ม",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "พลอย",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "เสียงห้องจริง ไม่มีเสียงแจ้งเตือน",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1946,
+        2011
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลั้นน้อยใจ พักก่อนชื่อ"
+    },
+    {
+      "id": "S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "บาสเสียไปสองพันห้าร้อย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เน้นเสีย",
+      "syncEvents": [
+        [
+          2022,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "บาสเสียไปสองพันห้าร้อย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S27",
+      "scene": "นัดที่ลืม",
+      "tc": "01:24+00–01:27+00",
+      "visual": "จอบาส เงินออกให้พลอย 2,500 บาท",
+      "camera": "ตรงจอ ลูกศรออกพร้อมชื่อปลายทาง",
+      "acting": "บาสผงะ",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "g.phoneLook"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนแรก สองทุ่ม",
+      "view": "รถบาสจอดข้างทาง",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "บาส → พลอย 2,500",
+      "playback": false,
+      "environmentLayers": [
+        "T32"
+      ],
+      "environment": "T32",
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json"
+      ],
+      "assetNeeds": "ADAPT T32 เป็นรถบาสจอดข้างทาง • MISSING หน้าจอสมมติ รถ ประตู รอยสี",
+      "sfx": "เสียงออกคู่",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2018,
+        2083
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเสีย"
+    },
+    {
+      "id": "S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ช่างเถอะ พรุ่งนี้หาใหม่ก็ได้",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ปลอบตัวเอง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ช่างเถอะ พรุ่งนี้หาใหม่ก็ได้",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_01_R1_S28",
+      "scene": "นัดที่ลืม",
+      "tc": "01:27+00–01:30+00",
+      "visual": "บาสกดปิดจอ เอนพิงเบาะ",
+      "camera": "ใกล้เฉียงซ้าย",
+      "acting": "ยักไหล่",
+      "motion": "shrug",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "shrug"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนแรก สองทุ่ม",
+      "view": "รถบาสจอดข้างทาง",
+      "voiceSource": "บาสคิด",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T32"
+      ],
+      "environment": "T32",
+      "candidateFiles": [
+        "creative/environments/handoff/T32/scene.json"
+      ],
+      "assetNeeds": "ADAPT T32 เป็นรถบาสจอดข้างทาง • MISSING หน้าจอสมมติ รถ ประตู รอยสี",
+      "sfx": "เบาะดังเบา",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2090,
+        2155
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ปลอบตัวเอง"
+    },
+    {
+      "id": "S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 2160,
+      "f1": 2255,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เดือนต่อมา บาสลืมวันครบรอบห้าปี",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ทิ้งจังหวะ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เดือนต่อมา บาสลืมวันครบรอบห้าปี",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S29",
+      "scene": "ครบรอบห้าปี",
+      "tc": "01:30+00–01:34+00",
+      "visual": "เดือนสอง เที่ยงคืน บาสเปิดห้อง เห็นการ์ดห้าปีและข้าวเย็นชืด",
+      "camera": "มุมเดิมโต๊ะขวา เงาประตูพาดหน้า",
+      "acting": "บาสค้างที่ประตู",
+      "motion": "openDoor",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "openDoor"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "พลอย 14/14A ADAPT"
+      ],
+      "storyTime": "เดือนสอง คืนครบรอบ",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "กุญแจครูด",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2162,
+        2251
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S25"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งจังหวะ"
+    },
+    {
+      "id": "S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรค่ะ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เรียบกว่าเดิม",
+      "syncEvents": [
+        [
+          2309,
+          "plate"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรค่ะ",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S30",
+      "scene": "ครบรอบห้าปี",
+      "tc": "01:34+00–01:37+00",
+      "visual": "พลอยนั่งขวา เก็บจานที่ไม่ได้แตะ บาสพนมมือขอโทษ",
+      "camera": "กว้างเดิม ไม่มีไอน้ำ",
+      "acting": "พลอยพยักหน้า ไม่สบตา",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "พลอย": "pick"
+      },
+      "cast": [
+        "พลอย 14/14A ADAPT",
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนสอง คืนครบรอบ",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "พลอย",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "ช้อนแตะจานครั้งเดียว",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2258,
+        2323
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เรียบกว่าเดิม"
+    },
+    {
+      "id": "S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 2328,
+      "f1": 2411,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คราวนี้แค่สี่ร้อย บาสโล่งอกเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นให้ตัวเลขนำ",
+      "syncEvents": [
+        [
+          2334,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คราวนี้แค่สี่ร้อย บาสโล่งอกเลย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S31",
+      "scene": "ครบรอบห้าปี",
+      "tc": "01:37+00–01:40+12",
+      "visual": "จอบาส เงินออกให้พลอย 400 บาท ยกขึ้นบังการ์ด",
+      "camera": "ชัดที่ยอดแล้วผ่อนเห็นบาส",
+      "acting": "บาสถอนใจโล่ง",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "g.phoneLook"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนสอง คืนครบรอบ",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "บาส → พลอย 400",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "เสียงออกคู่เดิม",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2330,
+        2407
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S27"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นให้ตัวเลขนำ"
+    },
+    {
+      "id": "S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 2412,
+      "f1": 2507,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เดือนที่สาม ลืมวันเกิดพลอยไปเต็ม ๆ วัน",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ต่อเนื่อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เดือนที่สาม ลืมวันเกิดพลอยไปเต็ม ๆ วัน",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S32",
+      "scene": "วันเกิด",
+      "tc": "01:40+12–01:44+12",
+      "visual": "เดือนสาม เช้าวันถัดมา มือถือเตือนย้อนหลังรูปเค้ก บาสรีบโทร",
+      "camera": "ชิดจอบนโต๊ะสำนักงาน เงยตามมือ",
+      "acting": "บาสตาโต",
+      "motion": "call",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "call"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนสาม เช้าหลังวันเกิด",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "ลากเก้าอี้",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2414,
+        2503
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ต่อเนื่อง"
+    },
+    {
+      "id": "S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 2508,
+      "f1": 2579,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรค่ะพี่บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "สบาย ๆ เหมือนคุยคนรู้จัก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรค่ะพี่บาส",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S33",
+      "scene": "วันเกิด",
+      "tc": "01:44+12–01:47+12",
+      "visual": "พลอยที่โต๊ะขวา มีแก้วเดียว ที่ซ้ายเก็บจานแล้ว",
+      "camera": "มุมเดิม ล็อกทั้งสามระยะ",
+      "acting": "พลอยมองนอกหน้าต่าง",
+      "motion": "call",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "พลอย": "call"
+      },
+      "cast": [
+        "พลอย 14/14A ADAPT"
+      ],
+      "storyTime": "เดือนสาม เช้าหลังวันเกิด",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "พลอย",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า",
+      "sfx": "ห้องสงบ ไม่ได้ยินช้อน",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2510,
+        2575
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S29"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สบาย ๆ เหมือนคุยคนรู้จัก"
+    },
+    {
+      "id": "S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2580,
+      "f1": 2651,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทีนี้บาสยิ้มเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชวนย้อนภาพเปิด",
+      "syncEvents": [
+        [
+          2586,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทีนี้บาสยิ้มเลยครับ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S34",
+      "scene": "วันเกิด",
+      "tc": "01:47+12–01:50+12",
+      "visual": "บาสก้มดูมือถือแล้วยิ้ม ขอบจอพ้นเฟรม",
+      "camera": "ใกล้ใบหน้าเหนือขอบมือถือ",
+      "acting": "คิ้วคลาย ยิ้มโล่ง",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "g.phoneLook"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "เดือนสาม เช้าหลังวันเกิด",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "บาส → พลอย 0",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "เสียงเงินออกสองจังหวะ",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2582,
+        2647
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S27"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชวนย้อนภาพเปิด"
+    },
+    {
+      "id": "S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2652,
+      "f1": 2723,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ดูดิ ศูนย์บาท แฟนเราไม่โกรธเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "อวดอย่างภูมิใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ดูดิ ศูนย์บาท แฟนเราไม่โกรธเลย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S35",
+      "scene": "วันเกิด",
+      "tc": "01:50+12–01:53+12",
+      "visual": "บาสชูจอให้เพื่อนดู เงินออกให้พลอย 0.00 บาท",
+      "camera": "มุมเพื่อนเห็นหน้าบาสหลังจอ",
+      "acting": "บาสยิ้มกว้าง",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "talk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "เพื่อน 26/26A ADAPT"
+      ],
+      "storyTime": "เดือนสาม เช้าหลังวันเกิด",
+      "view": "ออฟฟิศ",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "งดเสียงเงินซ้ำ",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2654,
+        2719
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อวดอย่างภูมิใจ"
+    },
+    {
+      "id": "S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2724,
+      "f1": 2819,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อาทิตย์ถัดมา หัวหน้าโยนความผิดให้บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "หนักที่ความผิด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อาทิตย์ถัดมา หัวหน้าโยนความผิดให้บาส",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S36",
+      "scene": "ครบแสน",
+      "tc": "01:53+12–01:57+12",
+      "visual": "อาทิตย์ถัดมา ห้องประชุม หัวหน้าชี้บาสต่อหน้าเพื่อน",
+      "camera": "สูงผ่านแฟ้มถูกส่งคืน บาสอยู่ปลายโต๊ะ",
+      "acting": "หัวหน้าชี้ บาสหน้าเสีย",
+      "motion": "point",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "หัวหน้า": "point"
+      },
+      "cast": [
+        "หัวหน้า 24/24A ADAPT",
+        "บาส 13/13A ADAPT",
+        "เพื่อน 26/26A ADAPT"
+      ],
+      "storyTime": "สัปดาห์ถัดมา",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "พัดลมโปรเจกเตอร์",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2726,
+        2815
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หนักที่ความผิด"
+    },
+    {
+      "id": "S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2820,
+      "f1": 2903,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับพี่ ผมรับผิดชอบเอง",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "สะกดอารมณ์",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับพี่ ผมรับผิดชอบเอง",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S37",
+      "scene": "ครบแสน",
+      "tc": "01:57+12–02:01+00",
+      "visual": "บาสจับขอบโต๊ะ พยักหน้าต่อหน้าทุกคน",
+      "camera": "ดันช้าเข้าปาก",
+      "acting": "ยิ้มฝืนจนปลายเสียงสั่น",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "talk"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT",
+        "หัวหน้า 24/24A ADAPT",
+        "เพื่อน 26/26A ADAPT"
+      ],
+      "storyTime": "สัปดาห์ถัดมา",
+      "view": "ออฟฟิศ",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "เล็บครูดโต๊ะ",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2822,
+        2899
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สะกดอารมณ์"
+    },
+    {
+      "id": "S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2904,
+      "f1": 2987,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เงินก้อนสุดท้ายเข้ามา ครบแสนพอดี",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ยิ้มจริงครั้งแรก",
+      "syncEvents": [
+        [
+          2908,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เงินก้อนสุดท้ายเข้ามา ครบแสนพอดี",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S38",
+      "scene": "ครบแสน",
+      "tc": "02:01+00–02:04+12",
+      "visual": "ยอดเงินเก็บก่อนซื้อของขึ้น 100,000 บาทพอดี",
+      "camera": "ชิดหน้าจอ เห็นคำว่าเงินเก็บ",
+      "acting": "บาสปล่อยมือ",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "g.phoneLook"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "สัปดาห์ถัดมา",
+      "view": "ออฟฟิศ",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "หัวหน้า → บาส ครบเป้าก่อนซื้อแหวน",
+      "playback": false,
+      "environmentLayers": [
+        "T46"
+      ],
+      "environment": "T46",
+      "candidateFiles": [
+        "creative/environments/handoff/T46/scene.json"
+      ],
+      "assetNeeds": "ADAPT T46 เป็นออฟฟิศ • MISSING หน้าจอสมมติ มือถือ แฟ้ม สมุดเงินเก็บ",
+      "sfx": "เสียงรับครั้งสุดท้าย",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2906,
+        2983
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S15"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ยิ้มจริงครั้งแรก"
+    },
+    {
+      "id": "S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2988,
+      "f1": 3059,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คืนนั้นบาสซื้อแหวน ซื้อดอกไม้",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เร่งอย่างดีใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คืนนั้นบาสซื้อแหวน ซื้อดอกไม้",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S39",
+      "scene": "ครบแสน",
+      "tc": "02:04+12–02:07+12",
+      "visual": "กล่องแหวน ดอกไม้ กุญแจห้องของบาสสีดำในมือบาส",
+      "camera": "ตัดตามทรงกลมแหวนไปห่วงกุญแจ",
+      "acting": "บาสหอบช่อดอกไม้",
+      "motion": "carry",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "carry"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "สัปดาห์ถัดมา",
+      "view": "หน้าร้านแหวน",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นหน้าร้านแหวน • MISSING หน้าจอสมมติ ร้านและภาชนะ แหวน กล่อง ดอกไม้",
+      "sfx": "กระดาษห่อเสียด",
+      "bgm": "ลดดนตรีใต้คำพลอย เสียงเงินออกเหมือนเดิมแม้ยอดเป็นศูนย์",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2990,
+        3055
+      ],
+      "continuity": "แสดงยอดแต่ละรายการ แยกทิศด้วยชื่อและลูกศร ไม่ใช้สีอย่างเดียว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งอย่างดีใจ"
+    },
+    {
+      "id": "S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 3060,
+      "f1": 3119,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พลอย… พี่กลับมาแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เรียกเหมือนทุกวัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พลอย… พี่กลับมาแล้ว",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S40",
+      "scene": "กลับห้อง",
+      "tc": "02:07+12–02:10+00",
+      "visual": "ประตูเปิด บาสถือช่อดอกไม้บังหน้า",
+      "camera": "หลังไหล่บาส ค้างก่อนเห็นโต๊ะ",
+      "acting": "บาสซ่อนกล่องไว้ในกระเป๋า",
+      "motion": "openDoor",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "openDoor"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โถงและตู้เสื้อผ้าคอนโด",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นโถงและตู้เสื้อผ้าคอนโด • MISSING หน้าจอสมมติ ตู้เสื้อผ้า ประตู แหวน กล่อง ดอกไม้",
+      "sfx": "กุญแจหมุน",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3062,
+        3115
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เรียกเหมือนทุกวัน"
+    },
+    {
+      "id": "S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 3120,
+      "f1": 3191,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ตาเจอกุญแจเอง",
+      "syncEvents": [],
+      "takeId": "BANK54_P04_01_R1_S41",
+      "scene": "กลับห้อง",
+      "tc": "02:10+00–02:13+00",
+      "visual": "โต๊ะเดิมว่างทั้งสองที่ เหลือกุญแจพลอยสีฟ้าวางฝั่งขวา",
+      "camera": "มุมเดิมทั้งภาพ ไม่มีการดัน",
+      "acting": "ปลายดอกไม้ลดพ้นกรอบ",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "—",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "ไม่มีช้อน ไม่มีเสียงตอบ",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "งดพากย์ 72f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S12"
+      ],
+      "soundRefs": []
+    },
+    {
+      "id": "S42",
+      "shotIds": [
+        "S42"
+      ],
+      "f0": 3192,
+      "f1": 3263,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทิ้งเสียงไม้แขวน",
+      "syncEvents": [
+        [
+          3212,
+          "hanger"
+        ],
+        [
+          3224,
+          "hanger"
+        ]
+      ],
+      "takeId": "BANK54_P04_01_R1_S42",
+      "scene": "กลับห้อง",
+      "tc": "02:13+00–02:16+00",
+      "visual": "ตู้เสื้อผ้าฝั่งขวาเหลือไม้แขวนเปล่า",
+      "camera": "สไลด์ตามบานตู้จนสุด",
+      "acting": "บาสปล่อยมือ",
+      "motion": "pull",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "pull"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โถงและตู้เสื้อผ้าคอนโด",
+      "voiceSource": "—",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นโถงและตู้เสื้อผ้าคอนโด • MISSING หน้าจอสมมติ ตู้เสื้อผ้า ประตู แหวน กล่อง ดอกไม้",
+      "sfx": "ไม้แขวนชนกันสองที",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "งดพากย์ 72f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S43",
+      "shotIds": [
+        "S43"
+      ],
+      "f0": 3264,
+      "f1": 3359,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พลอย อยู่ไหน พี่เก็บได้ครบแสนแล้วนะ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "หอบ หยุดรอฟัง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พลอย อยู่ไหน พี่เก็บได้ครบแสนแล้วนะ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S43",
+      "scene": "เพื่อเรา",
+      "tc": "02:16+00–02:20+00",
+      "visual": "บาสกดโทรกลับ มือสั่น วางดอกไม้ลงบนโต๊ะฝั่งซ้าย",
+      "camera": "จากจอตามลงเก้าอี้",
+      "acting": "กดมือถือแนบหู",
+      "motion": "call",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "call"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "สัญญาณสั้นแล้วเงียบ",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3266,
+        3355
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หอบ หยุดรอฟัง"
+    },
+    {
+      "id": "S44",
+      "shotIds": [
+        "S44"
+      ],
+      "f0": 3360,
+      "f1": 3443,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พี่ขอโทษ… พี่ทำทั้งหมดก็เพื่อเรา",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นหลังขอโทษ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พี่ขอโทษ… พี่ทำทั้งหมดก็เพื่อเรา",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S44",
+      "scene": "เพื่อเรา",
+      "tc": "02:20+00–02:23+12",
+      "visual": "เปิดกล่องแหวนข้างกุญแจสีฟ้า บาสนั่งซ้าย",
+      "camera": "ชิดกล่อง เงาสะท้อนขอบแหวน",
+      "acting": "นิ้วโป้งสั่น",
+      "motion": "call",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "call"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "บาส",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "ลมหายใจชิดไมค์",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3362,
+        3439
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นหลังขอโทษ"
+    },
+    {
+      "id": "S45",
+      "shotIds": [
+        "S45"
+      ],
+      "f0": 3444,
+      "f1": 3491,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "พักเต็มสองวินาที",
+      "syncEvents": [],
+      "takeId": "BANK54_P04_01_R1_S45",
+      "scene": "เพื่อเรา",
+      "tc": "02:23+12–02:25+12",
+      "visual": "ค้างช่องว่างที่เก้าอี้ขวา เสียงสายยังเปิด",
+      "camera": "มองจากบาสไปที่ว่าง",
+      "acting": "ไม่มีคนเดินเข้า",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "—",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "เสียงพื้นปลายสาย",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S46",
+      "shotIds": [
+        "S46"
+      ],
+      "f0": 3492,
+      "f1": 3563,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ยินดีด้วยนะคะ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พลอยสุภาพ ไม่ประชด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ยินดีด้วยนะคะ",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S46",
+      "scene": "เพื่อเรา",
+      "tc": "02:25+12–02:28+12",
+      "visual": "บาสฟังเสียงปลายสาย หยุดหมุนกล่องแหวน",
+      "camera": "ใกล้หน้าด้านข้าง",
+      "acting": "กลั้นหายใจ",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "บาส": "freeze"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "พลอยปลายสาย",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "เสียงห้องเบา",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3494,
+        3559
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พลอยสุภาพ ไม่ประชด"
+    },
+    {
+      "id": "S47",
+      "shotIds": [
+        "S47"
+      ],
+      "f0": 3564,
+      "f1": 3659,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เรื่องของเรา… ไม่เป็นไรแล้วค่ะพี่บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "น้ำเสียงเดียวกับตอนลืมวันเกิด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เรื่องของเรา… ไม่เป็นไรแล้วค่ะพี่บาส",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S47",
+      "scene": "เพื่อเรา",
+      "tc": "02:28+12–02:32+12",
+      "visual": "แหวนยังเปิดอยู่ข้างกุญแจ เห็นขอบมือถือ",
+      "camera": "เลื่อนชัดจากแหวนไปกุญแจ",
+      "acting": "มือบาสนิ่ง",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "พลอยปลายสาย",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "ปลายสายสงบ",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3566,
+        3655
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร น้ำเสียงเดียวกับตอนลืมวันเกิด"
+    },
+    {
+      "id": "S48",
+      "shotIds": [
+        "S48"
+      ],
+      "f0": 3660,
+      "f1": 3731,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เสียงเดิมเปลี่ยนความหมาย",
+      "syncEvents": [
+        [
+          3663,
+          "endCall"
+        ],
+        [
+          3677,
+          "debit"
+        ]
+      ],
+      "takeId": "BANK54_P04_01_R1_S48",
+      "scene": "ราคาเดิม",
+      "tc": "02:32+12–02:35+12",
+      "visual": "สายวาง จอบาสขึ้นเงินออกให้พลอย 0.00 บาท ตัวเลขค้าง",
+      "camera": "ตรงจอเต็มกรอบ ไม่มีตัวเลขอื่น",
+      "acting": "ไม่มีนิ้วปิดแจ้งเตือน",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "—",
+      "transfer": "บาส → พลอย 0",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "วางสายแล้วเงินออกคู่เหมือนเดิม",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "งดพากย์ 72f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S27"
+      ]
+    },
+    {
+      "id": "S49",
+      "shotIds": [
+        "S49"
+      ],
+      "f0": 3732,
+      "f1": 3803,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ศูนย์บาท… เท่าวันเกิดเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงตก ไม่เร่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ศูนย์บาท… เท่าวันเกิดเลยครับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S49",
+      "scene": "ราคาเดิม",
+      "tc": "02:35+12–02:38+12",
+      "visual": "หน้าเดิมของบาสตอนเห็นศูนย์ คราวนี้ยิ้มไม่ออก",
+      "camera": "ระยะเดียวกับภาพเปิด",
+      "acting": "ขอบตาแดง ไม่ร้อง",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "บาส": "freeze"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "เหลือแอร์ในห้อง",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3734,
+        3799
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S34"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงตก ไม่เร่ง"
+    },
+    {
+      "id": "S50",
+      "shotIds": [
+        "S50"
+      ],
+      "f0": 3804,
+      "f1": 3899,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "วันนั้น บาสนึกว่าพลอยหายโกรธแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "พักหลังวันนั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "วันนั้น บาสนึกว่าพลอยหายโกรธแล้ว",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_01_R1_S50",
+      "scene": "ราคาเดิม",
+      "tc": "02:38+12–02:42+12",
+      "visual": "ไฟมือถือดับ เห็นกุญแจยังอยู่ พลอยไม่อยู่",
+      "camera": "ถอยจากโต๊ะให้เห็นบาสคนเดียว",
+      "acting": "บาสค่อย ๆ ปิดกล่อง",
+      "motion": "sit",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "บาส": "sit"
+      },
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "ฝากล่องคลิก",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3806,
+        3895
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พักหลังวันนั้น"
+    },
+    {
+      "id": "S51",
+      "shotIds": [
+        "S51"
+      ],
+      "f0": 3900,
+      "f1": 3971,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ที่จริง… เธอเลิกรอแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เบามากแต่ชัด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ที่จริง… เธอเลิกรอแล้ว",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_01_R1_S51",
+      "scene": "ราคาเดิม",
+      "tc": "02:42+12–02:45+12",
+      "visual": "เหลือแค่จานเปล่าในความทรงจำซ้อนทาบที่ว่างแล้วจาง",
+      "camera": "ค้างโต๊ะมุมเดิม",
+      "acting": "ภาพจำไม่มีคน",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "ไม่มีเสียงช้อนกลับมา",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3902,
+        3967
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S41"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เบามากแต่ชัด"
+    },
+    {
+      "id": "S52",
+      "shotIds": [
+        "S52"
+      ],
+      "f0": 3972,
+      "f1": 4103,
+      "frames": 132,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แล้วคำว่าไม่เป็นไรที่คุณได้ยินล่าสุด ราคาเท่าไหร่ครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 116,
+      "direction": "ถามเหมือนคุยคนเดียว",
+      "syncEvents": [
+        [
+          4092,
+          "fade"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แล้วคำว่าไม่เป็นไรที่คุณได้ยินล่าสุด ราคาเท่าไหร่ครับ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_01_R1_S52",
+      "scene": "ราคาเดิม",
+      "tc": "02:45+12–02:51+00",
+      "visual": "โต๊ะโล่งตอนนี้ กุญแจ แหวนในกล่องปิด เว้นที่ขวาให้คำถาม",
+      "camera": "ค่อยถอยจากโต๊ะแล้วดำ",
+      "acting": "บาสอยู่ที่เดิม",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [
+        "บาส 13/13A ADAPT"
+      ],
+      "storyTime": "คืนขอแต่งงาน",
+      "view": "โต๊ะกินข้าวคอนโด",
+      "voiceSource": "ผู้เล่า",
+      "transfer": "—",
+      "playback": false,
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นโต๊ะกินข้าวคอนโด • MISSING หน้าจอสมมติ โต๊ะอาหาร จานคู่ กุญแจฟ้า แหวน กล่อง ดอกไม้",
+      "sfx": "เสียงห้องจาง",
+      "bgm": "งดเพลง ได้ยินเสียงห้องกับปลายสาย ไม่เติมช้อนหรือเสียงคนอื่น",
+      "pause": "หัว 2f ท้าย 14f",
+      "lead": 2,
+      "tail": 14,
+      "voiceWindow": [
+        3974,
+        4089
+      ],
+      "continuity": "บาสซ้าย พลอยขวา กุญแจฟ้าฝั่งขวา จานและช้อนลดลงแต่ละนัด • พลอยไม่อยู่ในห้อง ใช้เสียงปลายสายเท่านั้น ไม่โชว์ยอดคงเหลือ",
+      "transition": "ตัดดำท้าย",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเหมือนคุยคนเดียว"
+    }
+  ],
+  "takes": [
+    {
+      "id": "BANK54_P04_01_R1_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ลืมวันเกิดแฟน… ยิ้มทำไมครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชวนสงสัย เว้นก่อนยิ้ม",
+      "syncEvents": [
+        [
+          6,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ลืมวันเกิดแฟน… ยิ้มทำไมครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชวนสงสัย เว้นก่อนยิ้ม",
+      "cacheKey": "8d91985c424ab43dfe5f18d5f1be3700be5f2042bfd463994d4a191456aeb5e8",
+      "normalizedPreview": "ลืมวันเกิดแฟน… ยิ้มทำไมครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 72,
+      "f1": 167,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… คนไทยเสียภาษีคำว่าไม่เป็นไร",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ยิ้มตอนเอ่ยชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… คนไทยเสียภาษีคำว่าไม่เป็นไร",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ยิ้มตอนเอ่ยชื่อ",
+      "cacheKey": "065b282074d6b456c1dbbcbda7b76ce6870d20efa840c9f8b4e2707887365b2f",
+      "normalizedPreview": "ถ้าเกิดว่า… คนไทยเสียภาษีคำว่าไม่เป็นไร"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 168,
+      "f1": 251,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สั่งไข่เจียว ลุงทำหมูกรอบมาให้",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นผิดจาน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สั่งไข่เจียว ลุงทำหมูกรอบมาให้",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นผิดจาน",
+      "cacheKey": "0efade5ca92de702cea1685e628a5539a62921be6e03f8045bf927c3e3d8312c",
+      "normalizedPreview": "สั่งไข่เจียว ลุงทำหมูกรอบมาให้"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 252,
+      "f1": 335,
+      "frames": 84,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ด่าลุงเถอะลูก อย่าพูดคำนั้นเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นหลังลูก พูดเหมือนขอชีวิต",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ด่าลุงเถอะลูก อย่าพูดคำนั้นเลย",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นหลังลูก พูดเหมือนขอชีวิต",
+      "cacheKey": "55f754387ecc85160abef5770938226a994f680fab795ffe1b539dec3525bbd1",
+      "normalizedPreview": "ด่าลุงเถอะลูก อย่าพูดคำนั้นเลย"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 336,
+      "f1": 383,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นเสียงจริงทั้งช็อต ไม่มีคำหยาบ",
+      "syncEvents": [
+        [
+          344,
+          "bleep"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_01_R1_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 384,
+      "f1": 455,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ด่าก็จบ แต่ถ้าลูกค้าบอกว่า…",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ส่งประโยคต่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ด่าก็จบ แต่ถ้าลูกค้าบอกว่า…",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ส่งประโยคต่อ",
+      "cacheKey": "d848e0b1e5708b20c010b055bc69167f25ff6a0ca22d3ec4fd2aeec8f0908175",
+      "normalizedPreview": "ด่าก็จบ แต่ถ้าลูกค้าบอกว่า…"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 456,
+      "f1": 515,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับลุง",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "นุ่มเกินคาด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับลุง",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร นุ่มเกินคาด",
+      "cacheKey": "5d13f53896f05ddb37814887feeaf62371032c5209aef0861a6298af90b5ae38",
+      "normalizedPreview": "ไม่เป็นไรครับลุง"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 516,
+      "f1": 611,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เงินลุงก็เข้าไปอยู่ในบัญชีลูกค้าทันที",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นเงินลุง",
+      "syncEvents": [
+        [
+          521,
+          "debit"
+        ],
+        [
+          544,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เงินลุงก็เข้าไปอยู่ในบัญชีลูกค้าทันที",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเงินลุง",
+      "cacheKey": "e7edf8a2ad3d9334aa42d2b285d113d74075f8c8f0fb9a43f3ee5c9f837cf2a3",
+      "normalizedPreview": "เงินลุงก็เข้าไปอยู่ในบัญชีลูกค้าทันที"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 612,
+      "f1": 707,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ยิ่งเจ็บใจ คนทำผิดยิ่งจ่ายแพง",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นเสียใจ",
+      "syncEvents": [
+        [
+          664,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ยิ่งเจ็บใจ คนทำผิดยิ่งจ่ายแพง",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเสียใจ",
+      "cacheKey": "2edcd385f30824b9525aa8d2a9b13b58499a23c521e592b33fff6169c457ac01",
+      "normalizedPreview": "ยิ่งเจ็บใจ คนทำผิดยิ่งจ่ายแพง"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 708,
+      "f1": 779,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "บาสฟังแล้วเห็นช่องทำเงินครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ขำเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "บาสฟังแล้วเห็นช่องทำเงินครับ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ขำเบา",
+      "cacheKey": "9ff27b54f64f3494e62c76385370fe72d8d887e801b88a9f8e26408a2b9dc2be",
+      "normalizedPreview": "บาสฟังแล้วเห็นช่องทำเงินครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 780,
+      "f1": 875,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เขาอยากเก็บให้ครบแสน ไว้ขอพลอยแต่งงาน",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "อบอุ่น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เขาอยากเก็บให้ครบแสน ไว้ขอพลอยแต่งงาน",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อบอุ่น",
+      "cacheKey": "68ec9849e699593e9cf3854f6ce3fbfa7bdd697408ae575c9ea26b51055da7b7",
+      "normalizedPreview": "เขาอยากเก็บให้ครบแสน ไว้ขอพลอยแต่งงาน"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 876,
+      "f1": 947,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สองคนนี้คบกันมาเกือบห้าปีแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "สบาย ๆ",
+      "syncEvents": [
+        [
+          897,
+          "plate"
+        ],
+        [
+          909,
+          "plate"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สองคนนี้คบกันมาเกือบห้าปีแล้ว",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สบาย ๆ",
+      "cacheKey": "7b94397510a6ac24d91378a4dc497098ffd4de3bdcf9db04f3d61a87e420f7ac",
+      "normalizedPreview": "สองคนนี้คบกันมาเกือบห้าปีแล้ว"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 948,
+      "f1": 1031,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "วันแรก บาสไปเดินอ้อยอิ่งให้คนชน",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "อมยิ้ม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "วันแรก บาสไปเดินอ้อยอิ่งให้คนชน",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อมยิ้ม",
+      "cacheKey": "9ee4bb2e392a0e7d6a7747c6148eca50b1bdbf9699c15d49c9cfda07f6efa17c",
+      "normalizedPreview": "วันแรก บาสไปเดินอ้อยอิ่งให้คนชน"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 1032,
+      "f1": 1079,
+      "frames": 48,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "เร็วและเต็มใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร็วและเต็มใจ",
+      "cacheKey": "87906e9f713239b95c86baaa939792548e2a6ee644d6b2da62fdd81de06f4a2f",
+      "normalizedPreview": "ไม่เป็นไรครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 1080,
+      "f1": 1139,
+      "frames": 60,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ได้มาศูนย์บาทครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ลงศูนย์แห้ง ๆ",
+      "syncEvents": [
+        [
+          1084,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ได้มาศูนย์บาทครับ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลงศูนย์แห้ง ๆ",
+      "cacheKey": "fa28b2a6e813669f2f69c8767d783a506cb032b442126c2c392164020bd9edb4",
+      "normalizedPreview": "ได้มาศูนย์บาทครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 1140,
+      "f1": 1235,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก็ไม่ได้เจ็บใจจริง ๆ ไงครับ เลยไม่ได้อะไร",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ธรรมดา เก็บไว้ย้อน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก็ไม่ได้เจ็บใจจริง ๆ ไงครับ เลยไม่ได้อะไร",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ธรรมดา เก็บไว้ย้อน",
+      "cacheKey": "6c7d5b025281b368b8314e07d1701de350332c9612f54644c4a3fb1d8c9a5b4e",
+      "normalizedPreview": "ก็ไม่ได้เจ็บใจจริง ๆ ไงครับ เลยไม่ได้อะไร"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 1236,
+      "f1": 1319,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่พอหัวหน้าโยนงานให้ตอนสี่ทุ่ม",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เปลี่ยนเป็นกดดัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่พอหัวหน้าโยนงานให้ตอนสี่ทุ่ม",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เปลี่ยนเป็นกดดัน",
+      "cacheKey": "94ffe6de437c3fa0c00a5da9fcb9eccff57b13f5fbf6c62b4709ca4b3f9b0397",
+      "normalizedPreview": "แต่พอหัวหน้าโยนงานให้ตอนสี่ทุ่ม"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1320,
+      "f1": 1391,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับพี่ เดี๋ยวผมทำให้",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กัดฟันยิ้ม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับพี่ เดี๋ยวผมทำให้",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กัดฟันยิ้ม",
+      "cacheKey": "da0047f658c9d52b690a5637c1fd38a2f2da84e1eb406696c8c3b61a5a27b798",
+      "normalizedPreview": "ไม่เป็นไรครับพี่ เดี๋ยวผมทำให้"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1392,
+      "f1": 1439,
+      "frames": 48,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พันห้า",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "สั้น ปล่อยให้ขำ",
+      "syncEvents": [
+        [
+          1396,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พันห้า",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สั้น ปล่อยให้ขำ",
+      "cacheKey": "bfdc1a206f36627720fedd34f6c37e4847790384c2908586eab9f5081cdea13d",
+      "normalizedPreview": "พันห้า"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1440,
+      "f1": 1535,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตากแดดรอตั้งนาน โดนแซงคิว อีกแปดร้อย",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เร่งท้าย",
+      "syncEvents": [
+        [
+          1511,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตากแดดรอตั้งนาน โดนแซงคิว อีกแปดร้อย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งท้าย",
+      "cacheKey": "6f3c199b87a0025f0c42e91bc7db12394d3b58d17d22aaee7555bf51024c4462",
+      "normalizedPreview": "ตากแดดรอตั้งนาน โดนแซงคิว อีกแปดร้อย"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1536,
+      "f1": 1619,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "รถยังผ่อนไม่หมด โดนเปิดประตูใส่",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นยังผ่อนไม่หมด",
+      "syncEvents": [
+        [
+          1546,
+          "dent"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "รถยังผ่อนไม่หมด โดนเปิดประตูใส่",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นยังผ่อนไม่หมด",
+      "cacheKey": "95ce935b404701e5494471566bce072384fa729f5d16b410b5f40dc6fdbd8749",
+      "normalizedPreview": "รถยังผ่อนไม่หมด โดนเปิดประตูใส่"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1620,
+      "f1": 1691,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่… เป็นไรครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลั้นก่อนพูดให้ครบ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่… เป็นไรครับ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลั้นก่อนพูดให้ครบ",
+      "cacheKey": "369a2d2e8fd0850972e693ba686c70a2e7b67268a8467d15a818b26a0b92adf6",
+      "normalizedPreview": "ไม่… เป็นไรครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1692,
+      "f1": 1775,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทีนี้บาสก็ติดใจเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ลดความขำ",
+      "syncEvents": [
+        [
+          1695,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทีนี้บาสก็ติดใจเลยครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดความขำ",
+      "cacheKey": "f3ce511e795ba960b0fe077aaba336adc6ecfc90f5105d17cb5f71c8d54e116a",
+      "normalizedPreview": "ทีนี้บาสก็ติดใจเลยครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1776,
+      "f1": 1871,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "บาสผิดนัดพลอย มัวไปรอคนปาดหน้า",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "พูดเหมือนเล่าให้เพื่อนฟัง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "บาสผิดนัดพลอย มัวไปรอคนปาดหน้า",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พูดเหมือนเล่าให้เพื่อนฟัง",
+      "cacheKey": "3b96547d500ae3f0185c26aee5846a4c0e56d1179282a2241d3b9815886912e1",
+      "normalizedPreview": "บาสผิดนัดพลอย มัวไปรอคนปาดหน้า"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1872,
+      "f1": 1943,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "กว่าจะโทรขอโทษ ก็สองทุ่มแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงอ่อนลง",
+      "syncEvents": [
+        [
+          1888,
+          "plate"
+        ],
+        [
+          1900,
+          "plate"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "กว่าจะโทรขอโทษ ก็สองทุ่มแล้ว",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงอ่อนลง",
+      "cacheKey": "839e2d6d0e81082f9a65ad86d41a2164078c4060999b20581a1b13ad6c118f0d",
+      "normalizedPreview": "กว่าจะโทรขอโทษ ก็สองทุ่มแล้ว"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1944,
+      "f1": 2015,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรค่ะพี่บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลั้นน้อยใจ พักก่อนชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรค่ะพี่บาส",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลั้นน้อยใจ พักก่อนชื่อ",
+      "cacheKey": "2988b2aab5e0927817fe566980977cba715f4ac0240d8923d8e742866a1d9a6d",
+      "normalizedPreview": "ไม่เป็นไรค่ะพี่บาส"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 2016,
+      "f1": 2087,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "บาสเสียไปสองพันห้าร้อย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เน้นเสีย",
+      "syncEvents": [
+        [
+          2022,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "บาสเสียไปสองพันห้าร้อย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเสีย",
+      "cacheKey": "0a5455c9e2fea33c06ef334f37eae87f748bd63fc22ed5cf16eaf71f43ceb1b1",
+      "normalizedPreview": "บาสเสียไปสองพันห้าร้อย"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ช่างเถอะ พรุ่งนี้หาใหม่ก็ได้",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ปลอบตัวเอง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ช่างเถอะ พรุ่งนี้หาใหม่ก็ได้",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ปลอบตัวเอง",
+      "cacheKey": "4db197e508cdec05d5e78fa4cdb445bf4d108efe534bd2e406b14cc34d5c53cb",
+      "normalizedPreview": "ช่างเถอะ พรุ่งนี้หาใหม่ก็ได้"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 2160,
+      "f1": 2255,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เดือนต่อมา บาสลืมวันครบรอบห้าปี",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ทิ้งจังหวะ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เดือนต่อมา บาสลืมวันครบรอบห้าปี",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งจังหวะ",
+      "cacheKey": "5071fbc76cdf96cc2d598fe4e4246edd2a92cf0b577111be0ba0d8de60747aed",
+      "normalizedPreview": "เดือนต่อมา บาสลืมวันครบรอบห้าปี"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 2256,
+      "f1": 2327,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรค่ะ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เรียบกว่าเดิม",
+      "syncEvents": [
+        [
+          2309,
+          "plate"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรค่ะ",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เรียบกว่าเดิม",
+      "cacheKey": "4f589ea25f6051d46cb924b5568e907ec67db4da3ac63b187114eca60bbcabf9",
+      "normalizedPreview": "ไม่เป็นไรค่ะ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 2328,
+      "f1": 2411,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คราวนี้แค่สี่ร้อย บาสโล่งอกเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นให้ตัวเลขนำ",
+      "syncEvents": [
+        [
+          2334,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คราวนี้แค่สี่ร้อย บาสโล่งอกเลย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นให้ตัวเลขนำ",
+      "cacheKey": "3929c500ae92aec12668dd436cd386c9840c57d030c862db640d89059ecf9526",
+      "normalizedPreview": "คราวนี้แค่สี่ร้อย บาสโล่งอกเลย"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 2412,
+      "f1": 2507,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เดือนที่สาม ลืมวันเกิดพลอยไปเต็ม ๆ วัน",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ต่อเนื่อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เดือนที่สาม ลืมวันเกิดพลอยไปเต็ม ๆ วัน",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ต่อเนื่อง",
+      "cacheKey": "bab9238533c176368a6c71d59bbda473f9302518b7c53d4f3943244f0d6ab9fd",
+      "normalizedPreview": "เดือนที่สาม ลืมวันเกิดพลอยไปเต็ม ๆ วัน"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 2508,
+      "f1": 2579,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรค่ะพี่บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "สบาย ๆ เหมือนคุยคนรู้จัก",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรค่ะพี่บาส",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สบาย ๆ เหมือนคุยคนรู้จัก",
+      "cacheKey": "a10ebb819a2683e9692570ad3434f9e0b5c4ed0146a38a9b2fa4f76462f68e4c",
+      "normalizedPreview": "ไม่เป็นไรค่ะพี่บาส"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2580,
+      "f1": 2651,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทีนี้บาสยิ้มเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชวนย้อนภาพเปิด",
+      "syncEvents": [
+        [
+          2586,
+          "debit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทีนี้บาสยิ้มเลยครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชวนย้อนภาพเปิด",
+      "cacheKey": "6be4a9b12bbdc16d97a2188ec544f633efc555149679ede8fe5622bd056c273d",
+      "normalizedPreview": "ทีนี้บาสยิ้มเลยครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2652,
+      "f1": 2723,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ดูดิ ศูนย์บาท แฟนเราไม่โกรธเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "อวดอย่างภูมิใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ดูดิ ศูนย์บาท แฟนเราไม่โกรธเลย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อวดอย่างภูมิใจ",
+      "cacheKey": "554a6bb625e633fd433389734d50aaaf11bd6b23b6497d2c30b7a6f98b4bd71d",
+      "normalizedPreview": "ดูดิ ศูนย์บาท แฟนเราไม่โกรธเลย"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2724,
+      "f1": 2819,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อาทิตย์ถัดมา หัวหน้าโยนความผิดให้บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "หนักที่ความผิด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อาทิตย์ถัดมา หัวหน้าโยนความผิดให้บาส",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หนักที่ความผิด",
+      "cacheKey": "9f8c97239371806a93c0eb334f527ae0d532a5fdbf193a512c30ec3e15452e99",
+      "normalizedPreview": "อาทิตย์ถัดมา หัวหน้าโยนความผิดให้บาส"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2820,
+      "f1": 2903,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เป็นไรครับพี่ ผมรับผิดชอบเอง",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "สะกดอารมณ์",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เป็นไรครับพี่ ผมรับผิดชอบเอง",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สะกดอารมณ์",
+      "cacheKey": "5faa33b93ed3f367b5b193b2d6190bffc32267ddd654d00f4bf2e8c51fc5cb07",
+      "normalizedPreview": "ไม่เป็นไรครับพี่ ผมรับผิดชอบเอง"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2904,
+      "f1": 2987,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เงินก้อนสุดท้ายเข้ามา ครบแสนพอดี",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ยิ้มจริงครั้งแรก",
+      "syncEvents": [
+        [
+          2908,
+          "credit"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เงินก้อนสุดท้ายเข้ามา ครบแสนพอดี",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ยิ้มจริงครั้งแรก",
+      "cacheKey": "5e531483c9484735e13286a2c6191d5fd3996a19b9e721fafc79f543b2e84c8a",
+      "normalizedPreview": "เงินก้อนสุดท้ายเข้ามา ครบแสนพอดี"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2988,
+      "f1": 3059,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คืนนั้นบาสซื้อแหวน ซื้อดอกไม้",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เร่งอย่างดีใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คืนนั้นบาสซื้อแหวน ซื้อดอกไม้",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งอย่างดีใจ",
+      "cacheKey": "53f518286553b9bb9811f4a0d40f6f3ac91b4ca66c4aaa1bd1c4ec5ab9ba6491",
+      "normalizedPreview": "คืนนั้นบาสซื้อแหวน ซื้อดอกไม้"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 3060,
+      "f1": 3119,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พลอย… พี่กลับมาแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เรียกเหมือนทุกวัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พลอย… พี่กลับมาแล้ว",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เรียกเหมือนทุกวัน",
+      "cacheKey": "14a6ba5799918f7766478cc67c64c9c88d7a22f2b5a68b82b95944b88fd068f1",
+      "normalizedPreview": "พลอย… พี่กลับมาแล้ว"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 3120,
+      "f1": 3191,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้ตาเจอกุญแจเอง",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P04_01_R1_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "f0": 3192,
+      "f1": 3263,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ทิ้งเสียงไม้แขวน",
+      "syncEvents": [
+        [
+          3212,
+          "hanger"
+        ],
+        [
+          3224,
+          "hanger"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_01_R1_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "f0": 3264,
+      "f1": 3359,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พลอย อยู่ไหน พี่เก็บได้ครบแสนแล้วนะ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "หอบ หยุดรอฟัง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พลอย อยู่ไหน พี่เก็บได้ครบแสนแล้วนะ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หอบ หยุดรอฟัง",
+      "cacheKey": "ff6fb2fd770b7b796f0a4dab03573e60b292ed44526ef73f5f1dfaf95eba5053",
+      "normalizedPreview": "พลอย อยู่ไหน พี่เก็บได้ครบแสนแล้วนะ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "f0": 3360,
+      "f1": 3443,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พี่ขอโทษ… พี่ทำทั้งหมดก็เพื่อเรา",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เว้นหลังขอโทษ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พี่ขอโทษ… พี่ทำทั้งหมดก็เพื่อเรา",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นหลังขอโทษ",
+      "cacheKey": "962282adf9be4186443770ed662b773bd176a25b18084e74d5247db5cc47b485",
+      "normalizedPreview": "พี่ขอโทษ… พี่ทำทั้งหมดก็เพื่อเรา"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "f0": 3444,
+      "f1": 3491,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "พักเต็มสองวินาที",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P04_01_R1_S46",
+      "shotIds": [
+        "S46"
+      ],
+      "f0": 3492,
+      "f1": 3563,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ยินดีด้วยนะคะ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พลอยสุภาพ ไม่ประชด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ยินดีด้วยนะคะ",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พลอยสุภาพ ไม่ประชด",
+      "cacheKey": "b3744c999726c1afbbd2aa1331377ad918881f3d770f306692027c34b84cd410",
+      "normalizedPreview": "ยินดีด้วยนะคะ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S47",
+      "shotIds": [
+        "S47"
+      ],
+      "f0": 3564,
+      "f1": 3659,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เรื่องของเรา… ไม่เป็นไรแล้วค่ะพี่บาส",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "น้ำเสียงเดียวกับตอนลืมวันเกิด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เรื่องของเรา… ไม่เป็นไรแล้วค่ะพี่บาส",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร น้ำเสียงเดียวกับตอนลืมวันเกิด",
+      "cacheKey": "2e2a5fad5720ac04f6ecf9b17a84ddfa0d8ad258ab9bb28817610a2717c776ab",
+      "normalizedPreview": "เรื่องของเรา… ไม่เป็นไรแล้วค่ะพี่บาส"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S48",
+      "shotIds": [
+        "S48"
+      ],
+      "f0": 3660,
+      "f1": 3731,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เสียงเดิมเปลี่ยนความหมาย",
+      "syncEvents": [
+        [
+          3663,
+          "endCall"
+        ],
+        [
+          3677,
+          "debit"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_01_R1_S49",
+      "shotIds": [
+        "S49"
+      ],
+      "f0": 3732,
+      "f1": 3803,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ศูนย์บาท… เท่าวันเกิดเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงตก ไม่เร่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ศูนย์บาท… เท่าวันเกิดเลยครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงตก ไม่เร่ง",
+      "cacheKey": "23635bb8c24003ae8d07f7dd59ebeb369e642260dea59c6b360721bf1246f836",
+      "normalizedPreview": "ศูนย์บาท… เท่าวันเกิดเลยครับ"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S50",
+      "shotIds": [
+        "S50"
+      ],
+      "f0": 3804,
+      "f1": 3899,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "วันนั้น บาสนึกว่าพลอยหายโกรธแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "พักหลังวันนั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "วันนั้น บาสนึกว่าพลอยหายโกรธแล้ว",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พักหลังวันนั้น",
+      "cacheKey": "793f9153df02dec24d00156da201904f0e34d821b8a7426b6950b39185482591",
+      "normalizedPreview": "วันนั้น บาสนึกว่าพลอยหายโกรธแล้ว"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S51",
+      "shotIds": [
+        "S51"
+      ],
+      "f0": 3900,
+      "f1": 3971,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ที่จริง… เธอเลิกรอแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เบามากแต่ชัด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ที่จริง… เธอเลิกรอแล้ว",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เบามากแต่ชัด",
+      "cacheKey": "dc5df204a66cf82165117c4b31492e7eec7649ccf343dfc5ae88f985bb6c86e5",
+      "normalizedPreview": "ที่จริง… เธอเลิกรอแล้ว"
+    },
+    {
+      "id": "BANK54_P04_01_R1_S52",
+      "shotIds": [
+        "S52"
+      ],
+      "f0": 3972,
+      "f1": 4103,
+      "frames": 132,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แล้วคำว่าไม่เป็นไรที่คุณได้ยินล่าสุด ราคาเท่าไหร่ครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 116,
+      "direction": "ถามเหมือนคุยคนเดียว",
+      "syncEvents": [
+        [
+          4092,
+          "fade"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แล้วคำว่าไม่เป็นไรที่คุณได้ยินล่าสุด ราคาเท่าไหร่ครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเหมือนคุยคนเดียว",
+      "cacheKey": "65e169135f9221e3df352f4901995f7bfc3be5079205c9c3f0a0253c579b9561",
+      "normalizedPreview": "แล้วคำว่าไม่เป็นไรที่คุณได้ยินล่าสุด ราคาเท่าไหร่ครับ"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 167
+    },
+    {
+      "id": "S03",
+      "f0": 168,
+      "f1": 251
+    },
+    {
+      "id": "S04",
+      "f0": 252,
+      "f1": 335
+    },
+    {
+      "id": "S05",
+      "f0": 336,
+      "f1": 383
+    },
+    {
+      "id": "S06",
+      "f0": 384,
+      "f1": 455
+    },
+    {
+      "id": "S07",
+      "f0": 456,
+      "f1": 515
+    },
+    {
+      "id": "S08",
+      "f0": 516,
+      "f1": 611
+    },
+    {
+      "id": "S09",
+      "f0": 612,
+      "f1": 707
+    },
+    {
+      "id": "S10",
+      "f0": 708,
+      "f1": 779
+    },
+    {
+      "id": "S11",
+      "f0": 780,
+      "f1": 875
+    },
+    {
+      "id": "S12",
+      "f0": 876,
+      "f1": 947
+    },
+    {
+      "id": "S13",
+      "f0": 948,
+      "f1": 1031
+    },
+    {
+      "id": "S14",
+      "f0": 1032,
+      "f1": 1079
+    },
+    {
+      "id": "S15",
+      "f0": 1080,
+      "f1": 1139
+    },
+    {
+      "id": "S16",
+      "f0": 1140,
+      "f1": 1235
+    },
+    {
+      "id": "S17",
+      "f0": 1236,
+      "f1": 1319
+    },
+    {
+      "id": "S18",
+      "f0": 1320,
+      "f1": 1391
+    },
+    {
+      "id": "S19",
+      "f0": 1392,
+      "f1": 1439
+    },
+    {
+      "id": "S20",
+      "f0": 1440,
+      "f1": 1535
+    },
+    {
+      "id": "S21",
+      "f0": 1536,
+      "f1": 1619
+    },
+    {
+      "id": "S22",
+      "f0": 1620,
+      "f1": 1691
+    },
+    {
+      "id": "S23",
+      "f0": 1692,
+      "f1": 1775
+    },
+    {
+      "id": "S24",
+      "f0": 1776,
+      "f1": 1871
+    },
+    {
+      "id": "S25",
+      "f0": 1872,
+      "f1": 1943
+    },
+    {
+      "id": "S26",
+      "f0": 1944,
+      "f1": 2015
+    },
+    {
+      "id": "S27",
+      "f0": 2016,
+      "f1": 2087
+    },
+    {
+      "id": "S28",
+      "f0": 2088,
+      "f1": 2159
+    },
+    {
+      "id": "S29",
+      "f0": 2160,
+      "f1": 2255
+    },
+    {
+      "id": "S30",
+      "f0": 2256,
+      "f1": 2327
+    },
+    {
+      "id": "S31",
+      "f0": 2328,
+      "f1": 2411
+    },
+    {
+      "id": "S32",
+      "f0": 2412,
+      "f1": 2507
+    },
+    {
+      "id": "S33",
+      "f0": 2508,
+      "f1": 2579
+    },
+    {
+      "id": "S34",
+      "f0": 2580,
+      "f1": 2651
+    },
+    {
+      "id": "S35",
+      "f0": 2652,
+      "f1": 2723
+    },
+    {
+      "id": "S36",
+      "f0": 2724,
+      "f1": 2819
+    },
+    {
+      "id": "S37",
+      "f0": 2820,
+      "f1": 2903
+    },
+    {
+      "id": "S38",
+      "f0": 2904,
+      "f1": 2987
+    },
+    {
+      "id": "S39",
+      "f0": 2988,
+      "f1": 3059
+    },
+    {
+      "id": "S40",
+      "f0": 3060,
+      "f1": 3119
+    },
+    {
+      "id": "S41",
+      "f0": 3120,
+      "f1": 3191
+    },
+    {
+      "id": "S42",
+      "f0": 3192,
+      "f1": 3263
+    },
+    {
+      "id": "S43",
+      "f0": 3264,
+      "f1": 3359
+    },
+    {
+      "id": "S44",
+      "f0": 3360,
+      "f1": 3443
+    },
+    {
+      "id": "S45",
+      "f0": 3444,
+      "f1": 3491
+    },
+    {
+      "id": "S46",
+      "f0": 3492,
+      "f1": 3563
+    },
+    {
+      "id": "S47",
+      "f0": 3564,
+      "f1": 3659
+    },
+    {
+      "id": "S48",
+      "f0": 3660,
+      "f1": 3731
+    },
+    {
+      "id": "S49",
+      "f0": 3732,
+      "f1": 3803
+    },
+    {
+      "id": "S50",
+      "f0": 3804,
+      "f1": 3899
+    },
+    {
+      "id": "S51",
+      "f0": 3900,
+      "f1": 3971
+    },
+    {
+      "id": "S52",
+      "f0": 3972,
+      "f1": 4103
+    }
+  ],
+  "mixWindows": [
+    [
+      2,
+      67
+    ],
+    [
+      74,
+      163
+    ],
+    [
+      170,
+      247
+    ],
+    [
+      254,
+      331
+    ],
+    [
+      386,
+      451
+    ],
+    [
+      458,
+      511
+    ],
+    [
+      518,
+      607
+    ],
+    [
+      614,
+      703
+    ],
+    [
+      710,
+      775
+    ],
+    [
+      782,
+      871
+    ],
+    [
+      878,
+      943
+    ],
+    [
+      950,
+      1027
+    ],
+    [
+      1034,
+      1075
+    ],
+    [
+      1082,
+      1135
+    ],
+    [
+      1142,
+      1231
+    ],
+    [
+      1238,
+      1315
+    ],
+    [
+      1322,
+      1387
+    ],
+    [
+      1394,
+      1435
+    ],
+    [
+      1442,
+      1531
+    ],
+    [
+      1538,
+      1615
+    ],
+    [
+      1622,
+      1687
+    ],
+    [
+      1694,
+      1771
+    ],
+    [
+      1778,
+      1867
+    ],
+    [
+      1874,
+      1939
+    ],
+    [
+      1946,
+      2011
+    ],
+    [
+      2018,
+      2083
+    ],
+    [
+      2090,
+      2155
+    ],
+    [
+      2162,
+      2251
+    ],
+    [
+      2258,
+      2323
+    ],
+    [
+      2330,
+      2407
+    ],
+    [
+      2414,
+      2503
+    ],
+    [
+      2510,
+      2575
+    ],
+    [
+      2582,
+      2647
+    ],
+    [
+      2654,
+      2719
+    ],
+    [
+      2726,
+      2815
+    ],
+    [
+      2822,
+      2899
+    ],
+    [
+      2906,
+      2983
+    ],
+    [
+      2990,
+      3055
+    ],
+    [
+      3062,
+      3115
+    ],
+    [
+      3266,
+      3355
+    ],
+    [
+      3362,
+      3439
+    ],
+    [
+      3494,
+      3559
+    ],
+    [
+      3566,
+      3655
+    ],
+    [
+      3734,
+      3799
+    ],
+    [
+      3806,
+      3895
+    ],
+    [
+      3902,
+      3967
+    ],
+    [
+      3974,
+      4089
+    ]
+  ],
+  "totalFrames": 4104
+}
