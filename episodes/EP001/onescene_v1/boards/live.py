@@ -50,7 +50,18 @@ def renderer(page, dest, script, rows, locked, refs, folder):
     page.evaluate("""script => {
       window.castSeen = {};
       window.liveFrame = Function(script + `
+        // Inspect the projected pose at paint time, after grip/IK overrides.
+        const paint=drawRigPart, seen=new Set()
+        drawRigPart=(ctx,outfit,p,layer)=>{
+          if(ctx===g && !seen.has(outfit.pair)){
+            seen.add(outfit.pair)
+            const id=outfit.pair==='05/Z05'?'Z':outfit.pair.split('/')[0]
+            inspectPose(p,id,outfit)
+          }
+          return paint(ctx,outfit,p,layer)
+        }
         return (i, f, r) => {
+          issues.clear();seen.clear();poses=[];joints=0
           if (loaded === 8 && i !== 8) {
             sc.traverse(o => {
               o.geometry?.dispose();
@@ -60,7 +71,9 @@ def renderer(page, dest, script, rows, locked, refs, folder):
             dispose = [];
           }
           if (i === 12 && loaded === 12 && (cue.frame < 624) !== (f < 624)) loaded = 0;
-          return movieFrame(i, f, r);
+          const image=movieFrame(i,f,r)
+          inspectFrame()
+          return [image,{frame:f,joints,issues:Array.from(issues.values())}]
         }`)();
     }""", script)
     indices = [n for n, r in enumerate(rows, 1) for _ in range(r['frames'])]
@@ -71,10 +84,10 @@ def renderer(page, dest, script, rows, locked, refs, folder):
     @lru_cache(maxsize=240)
     def frame(f):
         if f in edits:
-            return edits[f].read_bytes()
+            return edits[f].read_bytes(), dict(frame=f, joints=0, issues=[], source='clip')
         n = indices[f]
-        data = page.evaluate('args => liveFrame(...args)', [n, f, refs[n-1]])
-        return base64.b64decode(data, validate=True)
+        data, report = page.evaluate('args => liveFrame(...args)', [n, f, refs[n-1]])
+        return base64.b64decode(data, validate=True), report
 
     return frame
 
@@ -91,6 +104,7 @@ def serve(page, dest, script, rows, locked, refs):
             pass
 
         def do_GET(self):
+            report = None
             path = self.path.partition('?')[0]
             if path == '/':
                 mime, data = 'text/html; charset=utf-8', (HERE/'live.html').read_bytes()
@@ -105,9 +119,12 @@ def serve(page, dest, script, rows, locked, refs):
                     return self.send_error(503)
                 if data is None:
                     return self.send_error(500)
+                data, report = data
             else:
                 return self.send_error(404)
             self.send_response(200)
+            if report is not None:
+                self.send_header('X-Rig-Check', json.dumps(report))
             self.send_header('Content-Type', mime)
             self.send_header('Cache-Control', 'private, no-store')
             self.send_header('Cross-Origin-Resource-Policy', 'same-origin')

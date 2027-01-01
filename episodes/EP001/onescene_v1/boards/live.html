@@ -48,6 +48,7 @@ footer{padding:12px 2px;justify-content:space-between}
  #seek{margin:0}
 }
 @media(max-width:365px){.tools{display:grid;grid-template-columns:repeat(5,1fr) 1.6fr 1.35fr;gap:2px}.tools>*,#play{min-width:0;width:100%;padding:0 1px;font-size:13px}header{font-size:10px}header small{font-size:11px}}
+#rigCheck{font-size:13px;color:var(--muted);padding-bottom:6px}#rigCheck.warn{color:var(--gold)}
 </style>
 <header><span class="brand">W?</span> WHAT IF THAILAND <small class="right">EP001　·　ตรวจภายใน</small></header>
 <main>
@@ -66,6 +67,7 @@ footer{padding:12px 2px;justify-content:space-between}
 </div>
 <select id="jump" aria-label="เลือกช็อต"></select>
 <footer><span id="source">EP001</span><span>24 fps · 02:15 · ไม่มีเสียง</span></footer>
+<div id="rigCheck"></div>
 </section>
 <aside><nav><b>รายการช็อต</b><small class="right" id="count"></small></nav><div id="list"></div></aside>
 </main>
@@ -84,9 +86,14 @@ function notice(message){
 }
 function image(f){
   if(cache.has(f)) return cache.get(f)
-  const im=new Image()
-  im.src='/frame/'+f
-  const decoding=im.decode().then(()=>im).catch(error=>{cache.delete(f);throw error})
+  const decoding=fetch('/frame/'+f).then(async response=>{
+    if(!response.ok)throw Error('Frame unavailable')
+    const report=JSON.parse(response.headers.get('X-Rig-Check'))
+    const im=new Image()
+    im.src=URL.createObjectURL(await response.blob())
+    try{await im.decode()}finally{URL.revokeObjectURL(im.src)}
+    return {im,report}
+  }).catch(error=>{cache.delete(f);throw error})
   cache.set(f,decoding)
   if(cache.size>28)cache.delete(cache.keys().next().value)
   return decoding
@@ -101,7 +108,16 @@ function pause(){
   $('play').textContent='▶︎'
   $('play').setAttribute('aria-label','เล่น')
 }
-function display(im,f){
+function display({im,report},f){
+  const check=$('rigCheck')
+  const codes={reach:'ระยะแขน',fold:'มุมศอก',faceOverlap:'ใบหน้าซ้อน',ownership:'ผู้ถือไม้',handoff:'ระยะส่งของ'}
+  const valid=report?.frame===f
+  const warnings=valid?report.issues.map(x=>(codes[x.code]||x.code)+' · '+x.actor):[]
+  check.classList.toggle('warn',!valid||warnings.length>0)
+  check.textContent=!valid?'ไม่มีผลตรวจเฟรมนี้':
+    report.source==='clip'?'เฟรมจากคลิป · ตรวจข้อต่อสดไม่ได้':
+    warnings.length?'ตรวจเพิ่ม F'+f+' · '+warnings.join(' / '):
+    report.joints?'ตรวจ '+report.joints+' ข้อต่อ · ไม่พบคำเตือนในจุดที่วัด':'ไม่มีข้อต่อที่วัดได้ในเฟรมนี้'
   const i=index(f), shot=shots[i]
   ctx.drawImage(im,0,0)
   if(shown<0 || index(shown)!==i){

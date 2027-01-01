@@ -64,6 +64,7 @@ def run(url):
                 }
             }""")
             wait(244)
+            assert "ข้อต่อ" in p.inner_text("#rigCheck")
             p.screenshot(path=f'/tmp/ep001-{width}.png')
             p.click('#play')
             p.wait_for_function("parseInt(document.querySelector('#seek').value)>244")
