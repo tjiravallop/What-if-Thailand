@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- BVH รอบ 3 • RigF_Front_R3.mp4 มุมหน้า RigF_Front_AB.mp4 เปรียบเทียบช้า และ RigF_Walk_R3.mp4 รวมภาพมุม 65° ที่อนุมัติจาก R2 ตรงกันทั้ง 69 เฟรม
+
 - BVH เดินรอบ 2 ตรวจภายใน RigF_Walk_R2.mp4, RigF_Walk_R2_Slow.mp4 และ BVH_Waist_AB.jpg แถวบนก่อนแก้ แถวล่างหลังแก้
 
 - [BVH Pilot](tools/bvh_lab/README.md) • RigF_BVH_Walk.mp4 และ RigF_BVH_Slow.mp4 สำหรับตรวจภายใน แยกจากงานจริง

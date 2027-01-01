@@ -53,6 +53,7 @@ function drawPilot(points,frame,count,startX){
    sides.forEach((side,i)=>{
     const arm=p.arms[i],leg=p.legs[i]
     drive(arm,['sh','elbow','hand'],['Arm','ForeArm','Hand'].map(k=>side+k))
+    if(angle===0)frontSwing(arm,i?1:-1,delta(side+'Arm',side+'Hand')[2])
     drive(leg,['h','knee','foot','toe'],['UpLeg','Leg','Foot','ToeBase'].map(k=>side+k))
     // Keep the near thigh behind the belt, retaining near/far leg order.
     const z=(leg.knee[2]+leg.foot[2]+leg.h[2])/3
@@ -72,9 +73,11 @@ function drawPilot(points,frame,count,startX){
     const turn=heading(axis)-heading(forearm)
     // Limit wrist deviation when the camera foreshortens a hand.
     const bend=Math.max(-.48,Math.min(.48,Math.atan2(Math.sin(turn),Math.cos(turn))))
-    const rotation=heading(forearm)+bend
+    // The frontal finger ray includes sideways knuckle offset, not wrist yaw.
+    const rotation=heading(forearm)+(angle===0?.09*Math.tanh(bend*2):bend)
     if(!Number.isFinite(rotation))throw Error('Invalid wrist')
-    relaxedHand(ctx,hand,rotation,sign,angle,skin,p.limbWidth,axis)
+    if(angle===0)frontPalm(ctx,hand,rotation,sign,skin,p.limbWidth,p.arms[i].advance)
+    else relaxedHand(ctx,hand,rotation,sign,angle,skin,p.limbWidth,axis)
     hands++
    }
    const floor=Math.max(...p.legs.map(l=>l.foot[1]))
@@ -133,5 +136,43 @@ function relaxedHand(ctx,hand,angle,sign,view,skin,width,axis){
  }
  ctx.strokeStyle='#161829';ctx.lineWidth=4.7;ctx.stroke(thumb)
  ctx.strokeStyle=skin;ctx.lineWidth=3;ctx.stroke(thumb)
+ ctx.restore()
+}
+
+
+// Front projection only: clear the waist on the return stroke and bring
+// the hand inward in front of the hip. Preserve both 3D segment lengths.
+function frontSwing(a,sign,depth){
+ const {sh,elbow,hand}=a
+ const advance=Math.max(0,Math.min(1,(depth+2)/6))
+ a.advance=advance
+ const length=(u,v)=>Math.hypot(...u.map((x,k)=>x-v[k]))
+ const upper=length(elbow,sh),lower=length(hand,elbow)
+ const uz=elbow[2]-sh[2],lz=hand[2]-elbow[2]
+ function place(end,start,len,x,z){
+  const y=Math.sqrt(len*len-x*x-z*z)
+  if(!Number.isFinite(y))throw Error('Front arm out of reach')
+  end.splice(0,3,start[0]+x,start[1]+y,start[2]+z)
+ }
+ sh[1]+=(.5-advance)*2
+ place(elbow,sh,upper,sign*(9-2*advance),uz)
+ place(hand,elbow,lower,sign*(1-14*advance),lz*.88)
+ // P9 layeredArms places the sleeve root behind the shirt.
+ a.layer=1000
+}
+
+function frontPalm(ctx,wrist,angle,sign,skin,w,advance){
+ ctx.save()
+ ctx.translate(wrist[0],wrist[1]);ctx.rotate(angle-Math.PI)
+ ctx.scale(sign*w,w*(1-.18*advance))
+ ctx.lineJoin='round';ctx.lineCap='round'
+ const shape=new Path2D('M-4 -1 Q-5 3 -5 8 L-4 13 Q-4 16 -2 16 Q0 18 2 16 Q4 16 5 13 Q6 7 4 -1')
+ ctx.fillStyle=skin;ctx.strokeStyle='#161829';ctx.lineWidth=1.15
+ ctx.fill(shape);ctx.stroke(shape)
+ ctx.strokeStyle='#a85f39';ctx.lineWidth=.6
+ ctx.stroke(new Path2D('M-2 16 L-2 12 M.5 16 L1 12 M3 15 L3.5 12'))
+ const thumb=new Path2D('M-4 3 Q-7 6 -6 10 Q-5 12 -3 10 L-2 7')
+ ctx.strokeStyle='#161829';ctx.lineWidth=1
+ ctx.fill(thumb);ctx.stroke(thumb)
  ctx.restore()
 }
