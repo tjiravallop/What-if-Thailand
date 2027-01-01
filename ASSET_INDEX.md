@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- BVH Batch 01 รอรีวิว • [รายการ 30 คลิป](tools/bvh_lab/batch01.json) • RigF_01.html ดูทีละท่าและบันทึกผล JSON พร้อม 02_01 อ้างอิง • RigF_01.mp4 คลิปรวม SHA-256 `0f52d8f61c5f0e85f43e0dbe367adbaaff6a1eff164e545f4226865f4fdda005` และ RigF_01.json เก็บแฮชรายคลิป ส่งในแชต ยังไม่ขึ้น Drive
+
 - BVH 02_01 อนุมัติ 0° R3 และ 65° R2 • RigF_Front_R3.mp4 มุมหน้า RigF_Front_AB.mp4 เปรียบเทียบช้า และ RigF_Walk_R3.mp4 รวมภาพมุม 65° ที่อนุมัติจาก R2 ตรงกันทั้ง 69 เฟรม SHA-256 คลิปรวม `a5d646891027d35acb394e95dd1f07f719ed4bbe614fdb141f9ce95831e4001b`
 
 - BVH เดินรอบ 2 ตรวจภายใน RigF_Walk_R2.mp4, RigF_Walk_R2_Slow.mp4 และ BVH_Waist_AB.jpg แถวบนก่อนแก้ แถวล่างหลังแก้

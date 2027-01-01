@@ -2,25 +2,37 @@ const canvas=document.createElement('canvas')
 canvas.width=1080;canvas.height=656
 const g=canvas.getContext('2d')
 const rig=F3Wardrobe.bind('02','02A')
-function drawPilot(points,frame,count,startX){
+function drawPilot(points,frame,count,startX,batch=null){
  const label=(text,x,y,size,color='#e7edf6')=>{
   g.font='600 '+size+'px sans-serif';g.fillStyle=color;g.fillText(text,x,y)
  }
  g.fillStyle='#101720';g.fillRect(0,0,1080,656)
  label('WHAT IF THAILAND    /    MOTION LAB',32,42,21,'#fbc562')
- label('CMU 02_01   •   24 FPS   /   F'+String(frame).padStart(2,'0'),735,42,18)
- for(const [j,angle,title] of [[0,65,'BVH   /   SOURCE'],[1,65,'RIG F   /   65°'],[2,0,'RIG F   /   FRONT']]){
+ label('CMU '+(batch?.id||'02_01')+'   •   24 FPS   /   F'+String(frame).padStart(2,'0'),735,42,18)
+ for(const [j,base,title] of [[0,65,'BVH   /   SOURCE'],[1,65,'RIG F   /   65°'],[2,0,'RIG F   /   FRONT']]){
+  const angle=batch&&j?(base+batch.yaw+360)%360:base
   const yaw=angle*Math.PI/180,c=Math.cos(yaw),s=Math.sin(yaw)
   const project=([x,y,z])=>[x*c+z*s,-y,z*c-x*s]
   const diff=(a,b)=>a.map((x,i)=>x-b[i])
   const delta=(a,b)=>project(diff(points[b],points[a]))
   const x=j*356+12
   g.fillStyle='#1b2633';g.fillRect(x,72,344,510)
-  label(title,x+24,108,18,'#a8bccd')
+  const caption=!j?'ORIGINAL   /   '+batch?.group.toUpperCase()+(batch?.group==='turn'?' 180°':''):
+    'BVH   /   '+(j===1?'65°':'FRONT')+(batch?.group==='turn'?' START':'')
+  label(batch?caption:title,x+24,108,18,'#a8bccd')
   g.save();g.translate(x+172,544);g.scale(1.42,1.42)
   g.fillStyle='#0d1421';g.beginPath();g.ellipse(0,6,88,9,0,0,2*Math.PI);g.fill()
   const sides=['Right','Left']
-  if(!j){
+  if(!j&&batch){
+   const motion=batch.group
+   const cycle=motion==='walk'||motion==='run'
+   const u=cycle?(frame/(24*F3Rig.actions[motion].seconds))%1:frame/(count-1)
+   const m=rig.sample(motion,u)
+   const view=motion==='turn'?(425-Math.acos(Math.max(-1,Math.min(1,m.face)))*180/Math.PI)%360:65
+   const pose=WitMotion.projectMaster(rig,{motion,m},view)
+   g.translate(-pose.hip[0],-Math.max(...pose.legs.map(l=>l.foot[1]))-7)
+   P9.drawPart(g,{angle:view,pair:'02/02A',face:'worry',motion},pose,'motion')
+  }else if(!j){
    g.lineCap='round'
    for(const side of sides){
     for(const chain of [['Hips',side+'UpLeg',side+'Leg',side+'Foot',side+'ToeBase'],['Neck',side+'Arm',side+'ForeArm',side+'Hand'],['Hips','Neck','Head']]){
@@ -53,7 +65,11 @@ function drawPilot(points,frame,count,startX){
    sides.forEach((side,i)=>{
     const arm=p.arms[i],leg=p.legs[i]
     drive(arm,['sh','elbow','hand'],['Arm','ForeArm','Hand'].map(k=>side+k))
-    if(angle===0)frontSwing(arm,i?1:-1,delta(side+'Arm',side+'Hand')[2])
+    if(batch?.group==='turn')arm.layer=arm.sh[2]
+    else if(angle===0&&batch?.running){
+     arm.advance=.65
+     arm.layer=1000
+    }else if(angle===0)frontSwing(arm,i?1:-1,delta(side+'Arm',side+'Hand')[2])
     drive(leg,['h','knee','foot','toe'],['UpLeg','Leg','Foot','ToeBase'].map(k=>side+k))
     // Keep the near thigh behind the belt, retaining near/far leg order.
     const z=(leg.knee[2]+leg.foot[2]+leg.h[2])/3
@@ -74,9 +90,10 @@ function drawPilot(points,frame,count,startX){
     // Limit wrist deviation when the camera foreshortens a hand.
     const bend=Math.max(-.48,Math.min(.48,Math.atan2(Math.sin(turn),Math.cos(turn))))
     // The frontal finger ray includes sideways knuckle offset, not wrist yaw.
-    const rotation=heading(forearm)+(angle===0?.09*Math.tanh(bend*2):bend)
+    const frontal=angle===0&&batch?.group!=='turn'
+    const rotation=heading(forearm)+(frontal?.09*Math.tanh(bend*2):bend)
     if(!Number.isFinite(rotation))throw Error('Invalid wrist')
-    if(angle===0)frontPalm(ctx,hand,rotation,sign,skin,p.limbWidth,p.arms[i].advance)
+    if(frontal)frontPalm(ctx,hand,rotation,sign,skin,p.limbWidth,p.arms[i].advance)
     else relaxedHand(ctx,hand,rotation,sign,angle,skin,p.limbWidth,axis)
     hands++
    }
@@ -92,6 +109,10 @@ function drawPilot(points,frame,count,startX){
  }
  g.fillStyle='#344256';g.fillRect(32,609,1016,4)
  g.fillStyle='#ffca66';g.fillRect(32,609,1016*(frame+1)/count,4)
+ if(batch){
+  label('RIG F    /    02 + 02A      •      '+batch.title.toUpperCase()+'      /      IN PLACE      •      REFERENCE TIMING INDEPENDENT',32,640,14,'#a8bccd')
+  return canvas.toDataURL('image/jpeg',.94).split(',')[1]
+ }
  label('INTERNAL REVIEW     /     IN-PLACE WALK',32,640,14,'#a8bccd')
  return canvas.toDataURL('image/png').split(',')[1]
 }

@@ -1,0 +1,81 @@
+<!doctype html><html lang="th"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rig F · Motion Library 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:16px;max-width:1180px;background:#101720;color:#edf4ff;font:16px/1.55 system-ui}
+header,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}
+main{display:grid;grid-template-columns:2fr 1fr;gap:20px}h1,h2,p{margin:6px 0 12px}h1{font-size:23px}h2{font-size:18px}
+small,p{color:#acbed1}strong{color:#ffca66}video{width:100%;border-radius:12px;background:#080b11}
+button,textarea{background:#213043;color:inherit;border:1px solid #35485c;border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer}
+button:hover,button[aria-current=true]{border-color:#ffca66}button[aria-pressed=true]{background:#ffca66;color:#101720}
+textarea{width:100%;margin-top:12px;cursor:text}aside{max-height:80vh;overflow:auto;padding:0 6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}.grid button{padding:5px;font-size:14px}
+img{width:100%;display:block;border-radius:5px}b{color:#7ce5d2}em{color:#ffad97}
+@media(max-width:760px){main{display:block}aside{max-height:none}.bar{gap:5px}button{font-size:14px}body{padding:10px}}
+</style>
+<header><div><strong>WHAT IF THAILAND　/　RIG F</strong><h1>คลังท่าเคลื่อนไหว · ชุด 01</h1></div>
+<div class="bar"><span id="total"></span><button id="save">บันทึกผล JSON</button></div></header>
+<main><section>
+<video id="player" controls playsinline muted loop></video>
+<div class="bar"><button id="prev">←</button><button id="next">→</button><button id="slow">ช้า ½×</button><button id="anchor">เทียบท่าเดินที่ผ่าน 02_01</button></div>
+<h2 id="name"></h2><p id="desc"></p>
+<div class="bar" id="votes"><button>รอตรวจ</button><button>ผ่าน</button><button>แก้ไข</button></div>
+<textarea id="note" rows="2" placeholder="ระบุมุม เฟรม และจุดที่อยากแก้"></textarea>
+<small>ผลตรวจอยู่ในเบราว์เซอร์นี้เท่านั้น ควรบันทึก JSON ก่อนปิด</small>
+</section><aside id="list"></aside></main>
+<p>CMU Motion Capture Database · mocap.cs.cmu.edu · NSF EIA-0196217 · BVH conversion by Bruce Hahne</p>
+<script>
+const items=__ITEMS__, $=id=>document.getElementById(id), player=$('player')
+const key='wit-bvh01-'+items[0].sha256
+let state={},current=0,ref=false,slow=false
+try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const groups={walk:'เดิน',run:'วิ่ง',brake:'หยุด',turn:'เลี้ยว'}
+const votes=[...$('votes').children]
+function refresh(){
+ let done=0
+ $('list').replaceChildren()
+ for(const [group,title] of Object.entries(groups)){
+  const h=document.createElement('strong'),grid=document.createElement('div')
+  h.textContent=title;grid.className='grid';$('list').append(h,grid)
+  items.forEach(({id,thumb,group:g},i)=>{
+   if(g!==group)return
+   const btn=document.createElement('button'),v=state[id]?.vote||0
+   if(v)done++
+   btn.innerHTML='<img alt="" src="data:image/jpeg;base64,'+thumb+'">'+id+(v===1?' <b>✓</b>':v===2?' <em>แก้</em>':'')
+   btn.setAttribute('aria-current',i===current);btn.onclick=()=>play(i);grid.append(btn)
+  })
+ }
+ $('total').textContent='ตรวจแล้ว '+done+' / 30'
+ votes.forEach((btn,i)=>btn.setAttribute('aria-pressed',(state[items[current].id]?.vote||0)===i))
+}
+function play(i,original=false){
+ current=(i+30)%30;ref=original
+ const clip=items[ref?30:current]
+ player.src='data:video/mp4;base64,'+clip.video
+ player.playbackRate=slow?.5:1;player.play().catch(()=>{})
+ $('name').textContent=ref?'02_01 · อนุมัติแล้ว · 65° R2 และด้านหน้า R3':groups[clip.group]+' · '+clip.id+' · '+clip.title
+ $('desc').textContent=ref?'ซ้ายเป็นโครง BVH ต้นทาง':'ซ้ายเป็น Motion Rig ต้นฉบับ จังหวะแยกจาก BVH ตรงกลางและขวาเริ่มที่ 65° และ 0°'+(clip.group==='turn'?' · ต้นฉบับกลับตัว 180° ส่วน BVH เลี้ยวประมาณ 90°':'')
+ $('anchor').textContent=ref?'กลับไป '+items[current].id:'เทียบท่าเดินที่ผ่าน 02_01'
+ $('note').value=ref?'':state[clip.id]?.note||''
+ for(const el of [...votes,$('note')])el.disabled=ref
+ refresh()
+}
+function record(vote){
+ const id=items[current].id
+ state[id]={vote:vote??state[id]?.vote??0,note:$('note').value}
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+ if(vote!==undefined)refresh()
+}
+votes.forEach((btn,i)=>btn.onclick=()=>record(i))
+$('note').oninput=()=>record()
+$('slow').onclick=()=>{slow=!slow;player.playbackRate=slow?.5:1;$('slow').textContent=slow?'ปกติ 1×':'ช้า ½×'}
+$('prev').onclick=()=>play(current-1);$('next').onclick=()=>play(current+1)
+$('anchor').onclick=()=>play(current,!ref)
+$('save').onclick=()=>{
+ const rows=items.slice(0,30).map(({id,sha256})=>({id,sha256,status:votes[state[id]?.vote||0].textContent,note:state[id]?.note||''}))
+ const a=document.createElement('a');a.download='RigF_01_review.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+play(0)
+</script></html>
