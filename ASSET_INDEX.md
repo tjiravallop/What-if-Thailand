@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[Bank54 • Pack 04 ตอน 03 กระจกโค้งกะดึก R1](episodes/standalone/bank54/pack04/03/README.md) • 52 ช็อต 166.5 วิ Charon 44 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 04 ตอน 02 ห้องเช่าเลขสีแดง R1](episodes/standalone/bank54/pack04/02/README.md) • 53 ช็อต 171 วิ Charon 46 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 04 ตอน 01 ภาษีคำว่า “ไม่เป็นไร” R1](episodes/standalone/bank54/pack04/01/README.md) • 52 ช็อต 171 วิ Charon 47 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
