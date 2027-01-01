@@ -1,0 +1,4198 @@
+{
+  "id": "BANK54_P03_08",
+  "title": "คืนไฟดับที่เขาใหญ่ (EP.1)",
+  "version": "R1",
+  "series": "Bank54",
+  "gate": "HOLD",
+  "scriptStatus": "PROPOSAL",
+  "fps": 24,
+  "frameConvention": "zero-based inclusive, tc end exclusive",
+  "sourceSHA256": "0db8f81c18859058a3955c517eba93449540bed4d413338fad7d7790ae6c90b7",
+  "originalSHA256": "b05c472fa021ec815fde5d23b6e6a16ec6db7101a2468e00d0b1c93edd5ede2a",
+  "refs": {
+    "system": "dcf9752",
+    "bank": "91394f7",
+    "motion": "8cd2269"
+  },
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": []
+  },
+  "handoff": {
+    "part": 1,
+    "nextPart": 2,
+    "slots": {
+      "ก": "ก้อง 13/13A",
+      "ท": "ก้องถือเทียน 13/13A",
+      "ห": "ก้องจากโถง 13/13A",
+      "ม": "มิ้นท์ 14/14A",
+      "บ": "เบียร์ 01/01A",
+      "ฟ": "ฟ้า 02/02A"
+    },
+    "phone": "เคสเหลืองบนพรม",
+    "tube": "เคาน์เตอร์ครัว",
+    "power": "ดับ",
+    "door": "ห้องเก็บของเปิด ประตูกระจกปิด"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามเบา เสียงขาดที่ชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S01",
+      "scene": "คนสุดท้าย",
+      "tc": "00:00+00–00:03+00",
+      "visual": "มิ้นท์น้ำตาคลอ ปลายนิ้วก้องเลื่อนมาชี้จากซ้าย ป้ายเรื่องสมมติ",
+      "camera": "ชิดตาเห็นนิ้วพร่าหน้าเลนส์",
+      "acting": "มิ้นท์สบตาก้อง ไม่มองนิ้ว",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "มิ้นท์": "freeze"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "ล่วงหน้าจาก S30",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "มิ้นท์",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": true,
+      "castSlots": [
+        "ม",
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฝนหาย เหลือลมหายใจ",
+      "bgm": "ถอนเสียงฝน เหลือเฉพาะเสียงที่กำกับ งดเพลง",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2,
+        67
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S30"
+      ],
+      "soundRefs": [
+        "S30"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเบา เสียงขาดที่ชื่อ"
+    },
+    {
+      "id": "S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 72,
+      "f1": 167,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… คืนไหนไฟดับในบ้านที่มีคนอยู่",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เว้นหลังว่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… คืนไหนไฟดับในบ้านที่มีคนอยู่",
+      "emotion": "conversational",
+      "takeId": "BANK54_P03_08_R1_S02",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:03+00–00:07+00",
+      "visual": "ไฟบ้านกลางเขาดับทีละหลัง ชื่อช่องเหนือแนวไม้",
+      "camera": "ผ่านใบไม้เข้าหาหน้าต่าง",
+      "acting": "เงาสี่คนในกระจก",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "นอกวิลล่าริมสระ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นนอกวิลล่าริมสระ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "ลมกับไฟตัดไกล",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        74,
+        163
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นหลังว่า"
+    },
+    {
+      "id": "S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 168,
+      "f1": 251,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สามคนขึ้นไป จะมีตัวปลอมหนึ่งคน",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นหนึ่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สามคนขึ้นไป จะมีตัวปลอมหนึ่งคน",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S03",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:07+00–00:10+12",
+      "visual": "ภาพสาธิตคนสามคน เงาหนึ่งคนถูกสับแทนทันที",
+      "camera": "ตั้งตรงกราฟิก เหลือสามคนเท่าเดิม",
+      "acting": "สีเปลี่ยนเพียงขณะสลับ",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "เสียงวูบต่ำ",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        170,
+        247
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นหนึ่ง"
+    },
+    {
+      "id": "S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 252,
+      "f1": 335,
+      "frames": 84,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มันขังตัวจริงในความมืด แล้วสวมรอย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ทิ้งคำสวมรอย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มันขังตัวจริงในความมืด แล้วสวมรอย",
+      "emotion": "normal",
+      "takeId": "BANK54_P03_08_R1_S04",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:10+12–00:14+00",
+      "visual": "ภาพตัดบ้าน เงาจริงอยู่หลังผนังดำ สำเนาครองที่เดิม",
+      "camera": "เลื่อนไปหลังผนัง",
+      "acting": "มือเงาเคาะไร้เสียง",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "อากาศอื้อ",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        254,
+        331
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งคำสวมรอย"
+    },
+    {
+      "id": "S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 336,
+      "f1": 407,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หน้า เสียง ความจำ เหมือนหมด",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ไล่เร็ว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หน้า เสียง ความจำ เหมือนหมด",
+      "emotion": "normal",
+      "takeId": "BANK54_P03_08_R1_S05",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:14+00–00:17+00",
+      "visual": "รูปถ่าย เส้นเสียงและความทรงจำทับสนิท",
+      "camera": "ดันเข้าใบหน้าไร้รายละเอียด",
+      "acting": "เส้นซ้อนพอดี",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "กระดาษพลิก",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        338,
+        403
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ไล่เร็ว"
+    },
+    {
+      "id": "S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 408,
+      "f1": 503,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มันไม่รู้สึกเจ็บ แต่แกล้งร้องเป็นนะครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เว้นก่อนแต่",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มันไม่รู้สึกเจ็บ แต่แกล้งร้องเป็นนะครับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S06",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:17+00–00:21+00",
+      "visual": "หน้ากากเปลี่ยนจากเฉยเป็นเบ้ปากเมื่อเห็นคนมอง",
+      "camera": "ชิดดวงตากราฟิก",
+      "acting": "ตาเหลือบก่อนแสดง",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "ห้องเงียบ",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        410,
+        499
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นก่อนแต่"
+    },
+    {
+      "id": "S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 504,
+      "f1": 599,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ชี้พร้อมกันก่อนไฟมา ชี้ถูกมันสลาย",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นพร้อมกัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ชี้พร้อมกันก่อนไฟมา ชี้ถูกมันสลาย",
+      "emotion": "normal",
+      "takeId": "BANK54_P03_08_R1_S07",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:21+00–00:25+00",
+      "visual": "คนอื่นชี้พร้อมกัน ขึ้นคำว่าชี้ถูก ตัวปลอมแตกเป็นควันก่อนโคมสว่าง",
+      "camera": "มุมบนภาพสาธิต",
+      "acting": "ลูกศรรวมเป้าเดียว",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "ฟู่สั้น",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        506,
+        595
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นพร้อมกัน"
+    },
+    {
+      "id": "S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 600,
+      "f1": 683,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ชี้ผิด คนนั้นหาย ตัวปลอมยังอยู่",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "สามช่วงสั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ชี้ผิด คนนั้นหาย ตัวปลอมยังอยู่",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S08",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:25+00–00:28+12",
+      "visual": "สลับเป็นชี้ผิด เงาดึงคนหาย ตัวปลอมยืนต่อ",
+      "camera": "กรอบเดิม เปลี่ยนเฉพาะเป้า",
+      "acting": "วงดำปิดคนถูกชี้",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "ดูดอากาศ",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        602,
+        679
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สามช่วงสั้น"
+    },
+    {
+      "id": "S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 684,
+      "f1": 755,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เปิดประตูหนี ก็หายเหมือนกัน",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "จบห้วน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เปิดประตูหนี ก็หายเหมือนกัน",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P03_08_R1_S09",
+      "scene": "กติกาคืนไฟดับ",
+      "tc": "00:28+12–00:31+12",
+      "visual": "เงาก้าวข้ามธรณีออกสู่ฝนแล้วหาย",
+      "camera": "จากในบ้านสู่ประตูกระจก",
+      "acting": "ค้างเส้นเขตบ้าน",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "ภาพสาธิตกฎ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T26"
+      ],
+      "environment": "T26",
+      "candidateFiles": [
+        "creative/environments/handoff/T26/scene.json"
+      ],
+      "assetNeeds": "ADAPT T26 เป็นภาพสาธิตกฎ • MISSING แผนภาพบ้าน เงาสลับคน หน้ากาก กราฟิกกฎ",
+      "sfx": "ลมวาบ",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        686,
+        751
+      ],
+      "continuity": "แผนภาพสมมติ ชี้ถูกสลายเป็นควัน ชี้ผิดถูกเงาดึง • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร จบห้วน"
+    },
+    {
+      "id": "S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 756,
+      "f1": 851,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คืนวันเสาร์ เพื่อนสี่คนเช่าบ้านที่เขาใหญ่",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ผ่อนเข้าทริป",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คืนวันเสาร์ เพื่อนสี่คนเช่าบ้านที่เขาใหญ่",
+      "emotion": "conversational",
+      "takeId": "BANK54_P03_08_R1_S10",
+      "scene": "ริมสระ",
+      "tc": "00:31+12–00:35+12",
+      "visual": "เสาร์ หัวค่ำ วิลล่าเขาใหญ่ ก้องมิ้นท์เตาซ้าย เบียร์ฟ้าลำโพงขวาริมสระ",
+      "camera": "กว้างผ่านขอบสระ แยกหน้าและหลัง",
+      "acting": "ก้องคีบหมู มิ้นท์หัวเราะ",
+      "motion": "eatDrink",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้อง": "eatDrink"
+      },
+      "cast": [
+        "ก้อง 13/13A ADAPT",
+        "มิ้นท์ 14/14A ADAPT",
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT"
+      ],
+      "storyTime": "เสาร์หัวค่ำ",
+      "view": "นอกวิลล่าริมสระ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "ก",
+        "ม",
+        "บ",
+        "ฟ"
+      ],
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นนอกวิลล่าริมสระ • MISSING สระ เตา ลำโพง หลอดยาสีฟ้า เคาน์เตอร์",
+      "sfx": "เตาฉ่า น้ำกระเพื่อม",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        758,
+        847
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ผ่อนเข้าทริป"
+    },
+    {
+      "id": "S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 852,
+      "f1": 935,
+      "frames": 84,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์กับฟ้าต่อลำโพงจนหมูสุก",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ขำเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์กับฟ้าต่อลำโพงจนหมูสุก",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P03_08_R1_S11",
+      "scene": "ริมสระ",
+      "tc": "00:35+12–00:39+00",
+      "visual": "เบียร์ต่อสายลำโพง ฟ้ารอเสียง มีแต่ไฟกะพริบ",
+      "camera": "ชิดปลั๊กขึ้นหน้าคู่",
+      "acting": "เบียร์ยักไหล่",
+      "motion": "shrug",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "เบียร์": "shrug"
+      },
+      "cast": [
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT"
+      ],
+      "storyTime": "เสาร์หัวค่ำ",
+      "view": "นอกวิลล่าริมสระ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "บ",
+        "ฟ"
+      ],
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นนอกวิลล่าริมสระ • MISSING สระ เตา ลำโพง หลอดยาสีฟ้า เคาน์เตอร์",
+      "sfx": "ลำโพงเตือนสั้น",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        854,
+        931
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ขำเบา"
+    },
+    {
+      "id": "S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 936,
+      "f1": 1007,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มิ้นท์โดนตะแกรงลวกหลังมือขวา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ตัดมุกทันที",
+      "syncEvents": [
+        [
+          944,
+          "tongs"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มิ้นท์โดนตะแกรงลวกหลังมือขวา",
+      "emotion": "normal",
+      "takeId": "BANK54_P03_08_R1_S12",
+      "scene": "ริมสระ",
+      "tc": "00:39+00–00:42+00",
+      "visual": "มิ้นท์ชักมือขวาหนีขอบตะแกรง ไม่เห็นแผลใกล้",
+      "camera": "ข้ามไหล่ก้องตามมือ",
+      "acting": "สะดุ้งฉับ ก้องหัน",
+      "motion": "flinch",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "มิ้นท์": "flinch"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "ก้อง 13/13A ADAPT"
+      ],
+      "storyTime": "เสาร์หัวค่ำ",
+      "view": "นอกวิลล่าริมสระ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "ม",
+        "ก"
+      ],
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นนอกวิลล่าริมสระ • MISSING สระ เตา ลำโพง หลอดยาสีฟ้า เคาน์เตอร์",
+      "sfx": "คีมตก",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        938,
+        1003
+      ],
+      "continuity": "หลังมือขวามิ้นท์ ห้ามกลับภาพ หลอดฟ้าอยู่ครัวต่อถึง EP2 • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ตัดมุกทันที"
+    },
+    {
+      "id": "S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 1008,
+      "f1": 1103,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้องแฟนมิ้นท์ พาเข้าครัวไปทายาให้",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ผ่านคำว่ายาธรรมดา",
+      "syncEvents": [
+        [
+          1080,
+          "cap"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้องแฟนมิ้นท์ พาเข้าครัวไปทายาให้",
+      "emotion": "conversational",
+      "takeId": "BANK54_P03_08_R1_S13",
+      "scene": "ริมสระ",
+      "tc": "00:42+00–00:46+00",
+      "visual": "ต่อมาในครัว ก้องแต้มยา มือขวามิ้นท์คว่ำ หลอดฟ้าวางบนเคาน์เตอร์ฉลากหันออกอีกด้าน",
+      "camera": "มุมสูงไม่กลับซ้ายขวา",
+      "acting": "ก้องประคองข้อมือ มิ้นท์เกร็ง",
+      "motion": "help",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้อง": "help"
+      },
+      "cast": [
+        "ก้อง 13/13A ADAPT",
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "เสาร์หัวค่ำ",
+      "view": "ครัววิลล่า",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "ก",
+        "ม"
+      ],
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นครัววิลล่า • MISSING สระ เตา ลำโพง หลอดยาสีฟ้า เคาน์เตอร์",
+      "sfx": "ฝาหลอดคลิก",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1010,
+        1099
+      ],
+      "continuity": "หลังมือขวามิ้นท์ ห้ามกลับภาพ หลอดฟ้าอยู่ครัวต่อถึง EP2 • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ผ่านคำว่ายาธรรมดา"
+    },
+    {
+      "id": "S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 1104,
+      "f1": 1175,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อีกสองคนอยู่ข้างนอก ไม่เห็น",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลดปลาย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อีกสองคนอยู่ข้างนอก ไม่เห็น",
+      "emotion": "normal",
+      "takeId": "BANK54_P03_08_R1_S14",
+      "scene": "ริมสระ",
+      "tc": "00:46+00–00:49+00",
+      "visual": "จากครัวผ่านกระจกเห็นเพื่อนยังง่วนกับสายลำโพง",
+      "camera": "ย้ายชัดจากหลอดไปสระ",
+      "acting": "ฟ้าเงยเมื่อฝนลง",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ฟ้า": "glance"
+      },
+      "cast": [
+        "ฟ้า 02/02A ADAPT",
+        "เบียร์ 01/01A ADAPT"
+      ],
+      "storyTime": "เสาร์หัวค่ำ",
+      "view": "นอกวิลล่าริมสระ",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "ฟ",
+        "บ"
+      ],
+      "environmentLayers": [
+        "T34",
+        "T28"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json",
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34+T28 เป็นนอกวิลล่าริมสระ • MISSING สระ เตา ลำโพง หลอดยาสีฟ้า เคาน์เตอร์",
+      "sfx": "ฝนเม็ดแรก",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1106,
+        1171
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดปลาย"
+    },
+    {
+      "id": "S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 1176,
+      "f1": 1259,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สี่ทุ่มครึ่ง พายุเข้า ไฟดับทั้งซอย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "หยุดที่ดับ",
+      "syncEvents": [
+        [
+          1218,
+          "out"
+        ],
+        [
+          1235,
+          "scrape"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สี่ทุ่มครึ่ง พายุเข้า ไฟดับทั้งซอย",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S15",
+      "scene": "สี่ทุ่มครึ่ง",
+      "tc": "00:49+00–00:52+12",
+      "visual": "22:30 ฝนซัดกระจก ก้องพ้นกรอบแล้ว เหลือมิ้นท์มองโถงด้านขวา ไฟดับทั้งแนวบ้าน",
+      "camera": "กว้าง ประตูกระจกซ้าย โถงในขวา",
+      "acting": "มิ้นท์หันไปหาโถง",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "มิ้นท์": "glance"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "เสาร์ 22:30 ไฟดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "ม"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฟ้าผ่า ไฟตัด เสียงไม้ครูดกลืนในฝน",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1178,
+        1255
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หยุดที่ดับ"
+    },
+    {
+      "id": "S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 1260,
+      "f1": 1331,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มือถือก็ไม่มีสัญญาณ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เว้นให้มองเคส",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มือถือก็ไม่มีสัญญาณ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S16",
+      "scene": "สี่ทุ่มครึ่ง",
+      "tc": "00:52+12–00:55+12",
+      "visual": "มือถือมิ้นท์เคสเหลืองขึ้นไร้สัญญาณ วางข้างเข่าขวา",
+      "camera": "จากจอลงพรม",
+      "acting": "มิ้นท์วางมือสั่น",
+      "motion": "g.phoneLook",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "มิ้นท์": "g.phoneLook"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": false,
+      "castSlots": [
+        "ม"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฝนเบาลงหลังปิดกระจก",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1262,
+        1327
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นให้มองเคส"
+    },
+    {
+      "id": "S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 1332,
+      "f1": 1415,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอจุดเทียน นับได้สี่คนเท่าเดิม",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ลดเสียงที่เท่าเดิม",
+      "syncEvents": [
+        [
+          1338,
+          "light"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอจุดเทียน นับได้สี่คนเท่าเดิม",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S17",
+      "scene": "สี่ทุ่มครึ่ง",
+      "tc": "00:55+12–00:59+00",
+      "visual": "จุดเทียนกลางโต๊ะ ก้องซ้าย มิ้นท์ขวา เบียร์ใกล้ขวา ฟ้าใกล้ซ้าย เก้าอี้เอียงท้ายโถง",
+      "camera": "เผยทีละหน้าจนครบสี่",
+      "acting": "ก้องวางเทียน ทั้งกลุ่มชะงัก",
+      "motion": "sit",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้องถือเทียน": "sit"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT",
+        "มิ้นท์ 14/14A ADAPT",
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "กลางโต๊ะ",
+      "playback": false,
+      "castSlots": [
+        "ท",
+        "ม",
+        "บ",
+        "ฟ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ไม้ขีดและเบาะยุบ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1334,
+        1411
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต กลางโต๊ะ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดเสียงที่เท่าเดิม"
+    },
+    {
+      "id": "S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1416,
+      "f1": 1475,
+      "frames": 60,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่คนจริง ๆ มีแค่สาม",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ทิ้งช่องเงียบ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่คนจริง ๆ มีแค่สาม",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S18",
+      "scene": "สี่ทุ่มครึ่ง",
+      "tc": "00:59+00–01:01+12",
+      "visual": "เงาคนสี่เงาบนผนัง ไม่เพิ่มเงาที่ห้า",
+      "camera": "ค้างเหนือเปลว",
+      "acting": "ไม่มีใครสบตา",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "กลางโต๊ะ",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ลมรอดขอบบาน",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1418,
+        1471
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เทียนท้ายช็อต กลางโต๊ะ",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งช่องเงียบ"
+    },
+    {
+      "id": "S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1476,
+      "f1": 1571,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้องบอก ใช้เทียนลองดู หลังมือขวานะ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "พูดเหมือนคิดสด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้องบอก ใช้เทียนลองดู หลังมือขวานะ",
+      "emotion": "normal",
+      "takeId": "BANK54_P03_08_R1_S19",
+      "scene": "หลังมือขวา",
+      "tc": "01:01+12–01:05+12",
+      "visual": "ก้องใช้ซ้ายหยิบเทียน ยกหลังมือขวาตัวเอง",
+      "camera": "ระดับโต๊ะ เอียงตามข้อมือ",
+      "acting": "มองวนทั่ววง",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้องถือเทียน": "pick"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ก้องถือเทียน",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฐานเทียนขูดโต๊ะ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1478,
+        1567
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พูดเหมือนคิดสด"
+    },
+    {
+      "id": "S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1572,
+      "f1": 1643,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้องลองก่อน ร้องซี้ดเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ธรรมดาไม่ชี้นำ",
+      "syncEvents": [
+        [
+          1581,
+          "hiss"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้องลองก่อน ร้องซี้ดเลย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P03_08_R1_S20",
+      "scene": "หลังมือขวา",
+      "tc": "01:05+12–01:08+12",
+      "visual": "ก้องรีบชักขวากลับ ซ้ายถือเทียนตั้ง",
+      "camera": "ใกล้ใบหน้า ไฟอยู่นอกขอบล่าง",
+      "acting": "เบ้ปากแล้วสะบัดมือ",
+      "motion": "flinch",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ก้องถือเทียน": "flinch"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "สูดลมสั้น ไม่เพิ่มเสียงคนพูด",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1574,
+        1639
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ธรรมดาไม่ชี้นำ"
+    },
+    {
+      "id": "S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1644,
+      "f1": 1703,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์แทบหงายหลัง",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เร่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์แทบหงายหลัง",
+      "emotion": "conversational",
+      "takeId": "BANK54_P03_08_R1_S21",
+      "scene": "หลังมือขวา",
+      "tc": "01:08+12–01:11+00",
+      "visual": "เบียร์สะดุ้งหลังพ้นขอบเฟรม ก้องถือเทียนซ้าย",
+      "camera": "ต่ำตามหลังชนโซฟา",
+      "acting": "เบียร์ถอยแรง",
+      "motion": "retreat",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เบียร์": "retreat"
+      },
+      "cast": [
+        "เบียร์ 01/01A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "บ",
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "เบาะกระแทก",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1646,
+        1699
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่ง"
+    },
+    {
+      "id": "S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1704,
+      "f1": 1763,
+      "frames": 60,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ฟ้าก็สะดุ้งจนน้ำตาไหล",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ลดความเร็ว",
+      "syncEvents": [
+        [
+          1755,
+          "setDown"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ฟ้าก็สะดุ้งจนน้ำตาไหล",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S22",
+      "scene": "หลังมือขวา",
+      "tc": "01:11+00–01:13+12",
+      "visual": "ฟ้าดึงขวาชิดอก ก้องวางเทียนกลางโต๊ะ",
+      "camera": "ชิดตาฟ้าแล้วลงฐาน",
+      "acting": "น้ำตาคลอ",
+      "motion": "flinch",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ฟ้า": "flinch"
+      },
+      "cast": [
+        "ฟ้า 02/02A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "กลางโต๊ะ",
+      "playback": false,
+      "castSlots": [
+        "ฟ",
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฐานแตะไม้",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1706,
+        1759
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต กลางโต๊ะ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดความเร็ว"
+    },
+    {
+      "id": "S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1764,
+      "f1": 1847,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถึงคิวมิ้นท์ เธอซ่อนมือไว้ข้างหลัง",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นซ่อน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถึงคิวมิ้นท์ เธอซ่อนมือไว้ข้างหลัง",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S23",
+      "scene": "ถึงคิวมิ้นท์",
+      "tc": "01:13+12–01:17+00",
+      "visual": "มิ้นท์ซ่อนมือขวาไว้ด้านหลัง มือถือยังบนพรม",
+      "camera": "ข้ามก้องไปมิ้นท์ รักษาแกน",
+      "acting": "ส่ายหน้า มองแฟน",
+      "motion": "shake",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "มิ้นท์": "shake"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "กลางโต๊ะ",
+      "playback": false,
+      "castSlots": [
+        "ม",
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ผ้าถูเบาะ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1766,
+        1843
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต กลางโต๊ะ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นซ่อน"
+    },
+    {
+      "id": "S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1848,
+      "f1": 1919,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เอา ก้อง… มิ้นท์กลัวมันพอง",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "แผ่วขอร้อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เอา ก้อง… มิ้นท์กลัวมันพอง",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S24",
+      "scene": "ถึงคิวมิ้นท์",
+      "tc": "01:17+00–01:20+00",
+      "visual": "เบียร์เหลือบเทียน มิ้นท์ขยับขวากลับมาหยิบมือถือ",
+      "camera": "ร่นกรอบแคบ มือขวาพ้นหลัง",
+      "acting": "มิ้นท์ก้ม เบียร์โน้ม",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "มิ้นท์": "pick"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "เบียร์ 01/01A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "มิ้นท์",
+      "candleEnd": "กลางโต๊ะ",
+      "playback": false,
+      "castSlots": [
+        "ม",
+        "บ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฝนกลบเสียงมือ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1850,
+        1915
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต กลางโต๊ะ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร แผ่วขอร้อง"
+    },
+    {
+      "id": "S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1920,
+      "f1": 1991,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์เอาเทียนจี้ตอนมิ้นท์เผลอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "รวบก่อนเงียบ",
+      "syncEvents": [
+        [
+          1932,
+          "snatch"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์เอาเทียนจี้ตอนมิ้นท์เผลอ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S25",
+      "scene": "ถึงคิวมิ้นท์",
+      "tc": "01:20+00–01:23+00",
+      "visual": "เบียร์ฉวยเทียนเข้าหามือขวาขณะมิ้นท์มองก้อง ตัดก่อนสัมผัส",
+      "camera": "วิปสั้นจากฐานไปตา",
+      "acting": "เบียร์เคลื่อนเร็ว มิ้นท์ตาโต",
+      "motion": "grab",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "เบียร์": "grab"
+      },
+      "cast": [
+        "เบียร์ 01/01A ADAPT",
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "เบียร์",
+      "playback": false,
+      "castSlots": [
+        "บ",
+        "ม"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฐานไถโต๊ะแล้วตัดพื้น",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1922,
+        1987
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต เบียร์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร รวบก่อนเงียบ"
+    },
+    {
+      "id": "S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1992,
+      "f1": 2039,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "รอปฏิกิริยาที่ไม่มา",
+      "syncEvents": [],
+      "takeId": "BANK54_P03_08_R1_S26",
+      "scene": "ถึงคิวมิ้นท์",
+      "tc": "01:23+00–01:25+00",
+      "visual": "แสงผ่านหน้ามิ้นท์ เบียร์ชะงักดึงเทียนกลับ มือถือค้างในมือขวา",
+      "camera": "ค้างหน้าไม่โชว์ผิวสัมผัส",
+      "acting": "มิ้นท์ไม่ชักมือ",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "มิ้นท์": "freeze"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "เบียร์ 01/01A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "—",
+      "candleEnd": "เบียร์",
+      "playback": false,
+      "castSlots": [
+        "ม",
+        "บ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "เงียบสนิท",
+      "bgm": "ถอนเสียงฝน เหลือเฉพาะเสียงที่กำกับ งดเพลง",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต เบียร์",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 2040,
+      "f1": 2111,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มิ้นท์ไม่สะดุ้งเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลงเบา",
+      "syncEvents": [
+        [
+          2045,
+          "setDown"
+        ],
+        [
+          2082,
+          "take"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มิ้นท์ไม่สะดุ้งเลยครับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S27",
+      "scene": "ถึงคิวมิ้นท์",
+      "tc": "01:25+00–01:28+00",
+      "visual": "เบียร์วางเทียน ก้องหยิบด้วยซ้าย",
+      "camera": "ตามฐานผ่านกลางโต๊ะ",
+      "acting": "เบียร์ถอย ฟ้ากลั้นหายใจ",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้องถือเทียน": "pick"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT",
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท",
+        "บ",
+        "ฟ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฐานกระทบโต๊ะ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2042,
+        2107
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลงเบา"
+    },
+    {
+      "id": "S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 2112,
+      "f1": 2183,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้อง ชี้สิ รออะไรอยู่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงเบียร์ผ่านผู้เล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้อง ชี้สิ รออะไรอยู่",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S28",
+      "scene": "นิ้วที่สาม",
+      "tc": "01:28+00–01:31+00",
+      "visual": "เบียร์กับฟ้าชี้มิ้นท์พร้อมกัน ก้องยังไม่ชี้",
+      "camera": "จากข้างมิ้นท์เห็นสองนิ้วและมือก้องที่กำอยู่",
+      "acting": "เบียร์เร่งก้อง ฟ้าผวา",
+      "motion": "point",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "เบียร์": "point"
+      },
+      "cast": [
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT",
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "เบียร์",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "บ",
+        "ฟ",
+        "ท",
+        "ม"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "เสียงหายใจเร่ง",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2114,
+        2179
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงเบียร์ผ่านผู้เล่า"
+    },
+    {
+      "id": "S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 2184,
+      "f1": 2243,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างก่อนตัดสินใจ",
+      "syncEvents": [],
+      "takeId": "BANK54_P03_08_R1_S29",
+      "scene": "นิ้วที่สาม",
+      "tc": "01:31+00–01:33+12",
+      "visual": "ก้องมองมิ้นท์ ซ้ายถือเทียน ขวาเริ่มยก",
+      "camera": "ชิดปลายนิ้วก้องก่อนเปลี่ยนชัด",
+      "acting": "ก้องลังเล",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ก้องถือเทียน": "freeze"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT",
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "—",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท",
+        "ม"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ลมหายใจสะดุด",
+      "bgm": "ถอนเสียงฝน เหลือเฉพาะเสียงที่กำกับ งดเพลง",
+      "pause": "งดพากย์ 60f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 2244,
+      "f1": 2315,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามเบา เสียงขาดที่ชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S30",
+      "scene": "นิ้วที่สาม",
+      "tc": "01:33+12–01:36+12",
+      "visual": "มิ้นท์น้ำตาคลอ ปลายนิ้วก้องเลื่อนมาชี้จากซ้าย",
+      "camera": "ซ้ำเฟรมเปิด ไม่มีป้ายทับตา",
+      "acting": "มิ้นท์สบตาก้อง ไม่มองนิ้ว",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "มิ้นท์": "freeze"
+      },
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "มิ้นท์",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ม",
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฝนหาย เหลือลมหายใจ",
+      "bgm": "ถอนเสียงฝน เหลือเฉพาะเสียงที่กำกับ งดเพลง",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2246,
+        2311
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเบา เสียงขาดที่ชื่อ"
+    },
+    {
+      "id": "S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 2316,
+      "f1": 2387,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยให้ภาพเล่า",
+      "syncEvents": [
+        [
+          2322,
+          "vote"
+        ],
+        [
+          2339,
+          "gone"
+        ],
+        [
+          2356,
+          "drop"
+        ]
+      ],
+      "takeId": "BANK54_P03_08_R1_S31",
+      "scene": "นิ้วที่สาม",
+      "tc": "01:36+12–01:39+12",
+      "visual": "ครบสามนิ้ว เงาดึงมิ้นท์จากขวาหายเข้าผนัง เคสเหลืองหล่น",
+      "camera": "กว้างนิ่ง ไม่ใช้ควันสลาย",
+      "acting": "มือคลายปล่อยมือถือ",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [
+        "มิ้นท์ 14/14A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT",
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "—",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ม",
+        "ท",
+        "บ",
+        "ฟ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ดูดอากาศ จอแตะพรม",
+      "bgm": "ถอนเสียงฝน เหลือเฉพาะเสียงที่กำกับ งดเพลง",
+      "pause": "งดพากย์ 72f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • ทดสอบขวา ไม่เห็นสัมผัสไฟ ไม่มีแผลหรือเลือด • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S08"
+      ]
+    },
+    {
+      "id": "S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 2388,
+      "f1": 2459,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เงาดึงเธอไป… พวกเขาชี้ผิด",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หยุดหลังไป",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เงาดึงเธอไป… พวกเขาชี้ผิด",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S32",
+      "scene": "หลอดในครัว",
+      "tc": "01:39+12–01:42+12",
+      "visual": "เบียร์มองที่ว่าง มือถือเคสเหลืองอยู่หน้าโต๊ะ",
+      "camera": "ลงระดับพื้น เห็นเงาแค่สาม",
+      "acting": "เบียร์ลดนิ้ว",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เบียร์": "glance"
+      },
+      "cast": [
+        "เบียร์ 01/01A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "บ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ฝนค่อยกลับ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2390,
+        2455
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หยุดหลังไป"
+    },
+    {
+      "id": "S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 2460,
+      "f1": 2543,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เดี๋ยวนะ… หลังมือขวาข้างนั้น",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "แตกเสียงท้าย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เดี๋ยวนะ… หลังมือขวาข้างนั้น",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S33",
+      "scene": "หลอดในครัว",
+      "tc": "01:42+12–01:46+00",
+      "visual": "ก้องยกขวากุมหัว ซ้ายยังถือเทียน",
+      "camera": "ดันช้าเข้าตาก้อง",
+      "acting": "ปากสั่นเหมือนเพิ่งนึกได้",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ก้องถือเทียน": "freeze"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ก้องถือเทียน",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "หอบสั้น",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2462,
+        2539
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร แตกเสียงท้าย"
+    },
+    {
+      "id": "S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2544,
+      "f1": 2627,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตอนเย็น เราเพิ่งทายาชาให้มิ้นท์เอง",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นชา ไม่อธิบายเพิ่ม",
+      "syncEvents": [
+        [
+          2616,
+          "cap"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตอนเย็น เราเพิ่งทายาชาให้มิ้นท์เอง",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S34",
+      "scene": "หลอดในครัว",
+      "tc": "01:46+00–01:49+12",
+      "visual": "ย้อนครัวจากฝั่งเคาน์เตอร์ เห็นฉลากยาชาและมือขวาเดิม",
+      "camera": "อินเสิร์ตอีกมุม ไม่กลับภาพ",
+      "acting": "ก้องวางหลอดที่เดิม",
+      "motion": "help",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้อง": "help"
+      },
+      "cast": [
+        "ก้อง 13/13A ADAPT",
+        "มิ้นท์ 14/14A ADAPT"
+      ],
+      "storyTime": "ย้อนหัวค่ำ",
+      "view": "ครัววิลล่า",
+      "voiceSource": "ก้องถือเทียน",
+      "candleEnd": "นอกเหตุการณ์",
+      "playback": true,
+      "castSlots": [
+        "ก",
+        "ม"
+      ],
+      "environmentLayers": [
+        "T28"
+      ],
+      "environment": "T28",
+      "candidateFiles": [
+        "creative/environments/handoff/T28/scene.json"
+      ],
+      "assetNeeds": "ADAPT T28 เป็นครัววิลล่า • MISSING สระ เตา ลำโพง หลอดยาสีฟ้า เคาน์เตอร์",
+      "sfx": "ฝาหลอดคลิกซ้ำ",
+      "bgm": "บรรยากาศจริง ลดใต้ผู้เล่า งดเสียงชี้ตัวล่วงหน้า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2546,
+        2623
+      ],
+      "continuity": "หลังมือขวามิ้นท์ ห้ามกลับภาพ หลอดฟ้าอยู่ครัวต่อถึง EP2 • เทียนท้ายช็อต นอกเหตุการณ์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S13"
+      ],
+      "soundRefs": [
+        "S13"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นชา ไม่อธิบายเพิ่ม"
+    },
+    {
+      "id": "S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2628,
+      "f1": 2711,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์มองฟ้า ฟ้ามองเบียร์… ใครล่ะ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ถามเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์มองฟ้า ฟ้ามองเบียร์… ใครล่ะ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S35",
+      "scene": "หลอดในครัว",
+      "tc": "01:49+12–01:53+00",
+      "visual": "กลับห้อง เบียร์ถอยจากฟ้า ฟ้าก็ถอยจากเบียร์",
+      "camera": "จากหลังก้องแยกคู่คนละขอบ",
+      "acting": "ต่างกอดแขน ไม่มีใครชี้",
+      "motion": "retreat",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เบียร์": "retreat"
+      },
+      "cast": [
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "บ",
+        "ฟ",
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "พื้นไม้เอี๊ยด",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2630,
+        2707
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเบา"
+    },
+    {
+      "id": "S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2712,
+      "f1": 2759,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เน้นเสียงจากโถงใน",
+      "syncEvents": [
+        [
+          2713,
+          "bang"
+        ],
+        [
+          2727,
+          "bang"
+        ],
+        [
+          2743,
+          "scrape"
+        ]
+      ],
+      "takeId": "BANK54_P03_08_R1_S36",
+      "scene": "หลังประตู",
+      "tc": "01:53+00–01:55+00",
+      "visual": "ประตูทึบห้องเก็บของขวาหลังสั่น ขาเก้าอี้เลื่อน",
+      "camera": "ตัดที่เสียงแรกเข้าใต้ลูกบิด",
+      "acting": "เงาบานสั่นสองครั้ง",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "—",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ทุบสองที ครูดซ้ำตอนดับ",
+      "bgm": "ถอนเสียงฝน เหลือเฉพาะเสียงที่กำกับ งดเพลง",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S15"
+      ]
+    },
+    {
+      "id": "S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2760,
+      "f1": 2831,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ประตูห้องเก็บของเปิดผาง",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เร่งก่อนหยุด",
+      "syncEvents": [
+        [
+          2766,
+          "door"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ประตูห้องเก็บของเปิดผาง",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S37",
+      "scene": "หลังประตู",
+      "tc": "01:55+00–01:58+00",
+      "visual": "เก้าอี้ล้ม ประตูห้องเก็บของเปิดออกสู่โถง กระจกนอกยังปิด",
+      "camera": "ต่ำจากขอบโต๊ะรับเงาคน",
+      "acting": "บานสั่นบังคนข้างใน",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "บานกระแทกผนัง",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2762,
+        2827
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S17"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งก่อนหยุด"
+    },
+    {
+      "id": "S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2832,
+      "f1": 2915,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คนที่เดินออกมา… ก็ก้องครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "พักก่อนชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คนที่เดินออกมา… ก็ก้องครับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S38",
+      "scene": "ก้องอีกคน",
+      "tc": "01:58+00–02:01+12",
+      "visual": "ก้องถือเทียนซ้ายเฟรม ก้องเสื้อเดียวกันเหงื่อท่วมออกขวา",
+      "camera": "ถอยผ่านไหล่เบียร์เห็นสองหน้าพร้อมกัน",
+      "acting": "คนขวาหอบ คนซ้ายนิ่ง",
+      "motion": "pant",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้องจากโถง": "pant"
+      },
+      "cast": [
+        "ก้องจากโถง 13/13A ADAPT",
+        "ก้องถือเทียน 13/13A ADAPT",
+        "เบียร์ 01/01A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ห",
+        "ท",
+        "บ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "หอบฝั่งขวา",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2834,
+        2911
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • ก้องทั้งคู่ใช้หน้าชุดเดียวกัน คนซ้ายถือเทียนตั้ง คนขวามือเปล่าเหงื่อเต็มหน้า • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พักก่อนชื่อ"
+    },
+    {
+      "id": "S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2916,
+      "f1": 3011,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์ ฟ้า ถอยมา มันขังเราไว้ตอนไฟดับ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เร่งด้วยความกลัว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์ ฟ้า ถอยมา มันขังเราไว้ตอนไฟดับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S39",
+      "scene": "ก้องอีกคน",
+      "tc": "02:01+12–02:05+12",
+      "visual": "ก้องจากโถงห้ามเพื่อน มือเปล่าทั้งคู่",
+      "camera": "ชิดด้านขวาหันมองซ้าย",
+      "acting": "ยกฝ่ามือเปิด ไม่ชี้ลงมติ",
+      "motion": "handsUp",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ก้องจากโถง": "handsUp"
+      },
+      "cast": [
+        "ก้องจากโถง 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ก้องจากโถง",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ห"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ลมหอบคั่น",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2918,
+        3007
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • ก้องทั้งคู่ใช้หน้าชุดเดียวกัน คนซ้ายถือเทียนตั้ง คนขวามือเปล่าเหงื่อเต็มหน้า • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งด้วยความกลัว"
+    },
+    {
+      "id": "S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 3012,
+      "f1": 3083,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คนที่ถือเทียนนั่น… ไม่ใช่เรา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงจากคนขวาต่อเนื่อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คนที่ถือเทียนนั่น… ไม่ใช่เรา",
+      "emotion": "suspense",
+      "takeId": "BANK54_P03_08_R1_S40",
+      "scene": "ก้องอีกคน",
+      "tc": "02:05+12–02:08+12",
+      "visual": "ก้องถือเทียนหันช้า เปลวตั้งตรง ไม่มีหยด",
+      "camera": "จากกลางวงไปทางซ้าย",
+      "acting": "คนถือเทียนจ้องกลับ",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ก้องถือเทียน": "glance"
+      },
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ก้องจากโถง นอกกรอบ",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ลมหายใจขวาต่อ",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3014,
+        3079
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • ก้องทั้งคู่ใช้หน้าชุดเดียวกัน คนซ้ายถือเทียนตั้ง คนขวามือเปล่าเหงื่อเต็มหน้า • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงจากคนขวาต่อเนื่อง"
+    },
+    {
+      "id": "S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 3084,
+      "f1": 3191,
+      "frames": 108,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คุณจะชี้ก้องคนไหน… หรือยังไม่ชี้",
+      "delay": 2,
+      "voiceBudgetFrames": 86,
+      "direction": "เว้นกลางถามจริง",
+      "syncEvents": [
+        [
+          3174,
+          "echo"
+        ],
+        [
+          3188,
+          "echo"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คุณจะชี้ก้องคนไหน… หรือยังไม่ชี้",
+      "emotion": "conversational",
+      "takeId": "BANK54_P03_08_R1_S41",
+      "scene": "ก้องอีกคน",
+      "tc": "02:08+12–02:13+00",
+      "visual": "สองก้องในกรอบเดียว เบียร์ฟ้าคั่นกลาง เคสเหลืองบนพรม ขึ้นติดตามตอนสอง",
+      "camera": "กว้างล็อกแนวเดิม ดำท้าย",
+      "acting": "ทุกคนค้างก่อนคำตอบ",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [
+        "ก้องถือเทียน 13/13A ADAPT",
+        "ก้องจากโถง 13/13A ADAPT",
+        "เบียร์ 01/01A ADAPT",
+        "ฟ้า 02/02A ADAPT"
+      ],
+      "storyTime": "หลัง 22:30 ไฟยังดับ",
+      "view": "ห้องนั่งเล่นและโถงด้านขวา",
+      "voiceSource": "ผู้เล่า",
+      "candleEnd": "ก้องถือซ้าย",
+      "playback": false,
+      "castSlots": [
+        "ท",
+        "ห",
+        "บ",
+        "ฟ"
+      ],
+      "environmentLayers": [
+        "T29"
+      ],
+      "environment": "T29",
+      "candidateFiles": [
+        "creative/environments/handoff/T29/scene.json"
+      ],
+      "assetNeeds": "ADAPT T29 เป็นห้องนั่งเล่นและโถงด้านขวา • MISSING เทียน เคสเหลือง เก้าอี้ ประตูกระจกและบานทึบ เงา",
+      "sfx": "ทุบคู่ย้อนแล้วตัด",
+      "bgm": "ฝนด้านกระจกซ้าย ไม้ครูดและทุบทางขวา ฟังแยกได้เมื่อรวมโมโน",
+      "pause": "หัว 2f ท้าย 20f",
+      "lead": 2,
+      "tail": 20,
+      "voiceWindow": [
+        3086,
+        3171
+      ],
+      "continuity": "ก้องซ้าย มิ้นท์ขวา ประตูกระจกออกนอกบ้านซ้าย ห้องเก็บของขวา • เหลือแต่เคสเหลืองบนพรม เก้าอี้ขวาพ้นบานตั้งแต่ S37 • ก้องทั้งคู่ใช้หน้าชุดเดียวกัน คนซ้ายถือเทียนตั้ง คนขวามือเปล่าเหงื่อเต็มหน้า • เทียนท้ายช็อต ก้องถือซ้าย",
+      "transition": "ตัดดำท้าย",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S38"
+      ],
+      "soundRefs": [
+        "S36"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นกลางถามจริง"
+    }
+  ],
+  "takes": [
+    {
+      "id": "BANK54_P03_08_R1_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามเบา เสียงขาดที่ชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเบา เสียงขาดที่ชื่อ",
+      "cacheKey": "dd7f0dc84ca11863cfd4114350bb8cf6831a8bcf4ba1125a982aa175386f4689",
+      "normalizedPreview": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 72,
+      "f1": 167,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… คืนไหนไฟดับในบ้านที่มีคนอยู่",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เว้นหลังว่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… คืนไหนไฟดับในบ้านที่มีคนอยู่",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นหลังว่า",
+      "cacheKey": "e5a32029a76055e5be019743dc5bb3074b34caedde47c07f3696f2fbd3b30c91",
+      "normalizedPreview": "ถ้าเกิดว่า… คืนไหนไฟดับในบ้านที่มีคนอยู่"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 168,
+      "f1": 251,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สามคนขึ้นไป จะมีตัวปลอมหนึ่งคน",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นหนึ่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สามคนขึ้นไป จะมีตัวปลอมหนึ่งคน",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นหนึ่ง",
+      "cacheKey": "5c8cb7fa0688b119f61cef8ff013301f3522b0e409a6723b22e0080c807855ad",
+      "normalizedPreview": "สามคนขึ้นไป จะมีตัวปลอมหนึ่งคน"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 252,
+      "f1": 335,
+      "frames": 84,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มันขังตัวจริงในความมืด แล้วสวมรอย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ทิ้งคำสวมรอย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มันขังตัวจริงในความมืด แล้วสวมรอย",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งคำสวมรอย",
+      "cacheKey": "f944242fa9b622ed564c238123b438d2d1219ce9c7d60f6e6fea8fcd5b10c08b",
+      "normalizedPreview": "มันขังตัวจริงในความมืด แล้วสวมรอย"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 336,
+      "f1": 407,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หน้า เสียง ความจำ เหมือนหมด",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ไล่เร็ว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หน้า เสียง ความจำ เหมือนหมด",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ไล่เร็ว",
+      "cacheKey": "d4dcb6888214eccf9ecd9b2d2bd10f98f4b8a60e3d389f3842d4d5f2f2e58587",
+      "normalizedPreview": "หน้า เสียง ความจำ เหมือนหมด"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 408,
+      "f1": 503,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มันไม่รู้สึกเจ็บ แต่แกล้งร้องเป็นนะครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เว้นก่อนแต่",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มันไม่รู้สึกเจ็บ แต่แกล้งร้องเป็นนะครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นก่อนแต่",
+      "cacheKey": "28224def6c1ae770911f481ef326c2c4324d99988da6f1486c51e3922f38ec3d",
+      "normalizedPreview": "มันไม่รู้สึกเจ็บ แต่แกล้งร้องเป็นนะครับ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 504,
+      "f1": 599,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ชี้พร้อมกันก่อนไฟมา ชี้ถูกมันสลาย",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นพร้อมกัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ชี้พร้อมกันก่อนไฟมา ชี้ถูกมันสลาย",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นพร้อมกัน",
+      "cacheKey": "9abd617df45a50f66e6df90a6452a48d6cb78d7a0da7770b4419dca803aa0040",
+      "normalizedPreview": "ชี้พร้อมกันก่อนไฟมา ชี้ถูกมันสลาย"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 600,
+      "f1": 683,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ชี้ผิด คนนั้นหาย ตัวปลอมยังอยู่",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "สามช่วงสั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ชี้ผิด คนนั้นหาย ตัวปลอมยังอยู่",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สามช่วงสั้น",
+      "cacheKey": "47d39b94fd5abc8b307933848813579d895e2c3a330674150f06440b0964597c",
+      "normalizedPreview": "ชี้ผิด คนนั้นหาย ตัวปลอมยังอยู่"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 684,
+      "f1": 755,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เปิดประตูหนี ก็หายเหมือนกัน",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "จบห้วน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เปิดประตูหนี ก็หายเหมือนกัน",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร จบห้วน",
+      "cacheKey": "a2b52a4281c71cee954d5260d1c071f680feddc623c7b63d03a394e9ccbb9778",
+      "normalizedPreview": "เปิดประตูหนี ก็หายเหมือนกัน"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 756,
+      "f1": 851,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คืนวันเสาร์ เพื่อนสี่คนเช่าบ้านที่เขาใหญ่",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ผ่อนเข้าทริป",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คืนวันเสาร์ เพื่อนสี่คนเช่าบ้านที่เขาใหญ่",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ผ่อนเข้าทริป",
+      "cacheKey": "cf86215b7ee8af4edff676041c5baacdd87993c5702418ff64732cab439e7d2e",
+      "normalizedPreview": "คืนวันเสาร์ เพื่อนสี่คนเช่าบ้านที่เขาใหญ่"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 852,
+      "f1": 935,
+      "frames": 84,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์กับฟ้าต่อลำโพงจนหมูสุก",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ขำเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์กับฟ้าต่อลำโพงจนหมูสุก",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ขำเบา",
+      "cacheKey": "1297a1a2a0310f2b4016787d5f58c5cbb2c197a8b7bc59adcbf35c810cba1f19",
+      "normalizedPreview": "เบียร์กับฟ้าต่อลำโพงจนหมูสุก"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 936,
+      "f1": 1007,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มิ้นท์โดนตะแกรงลวกหลังมือขวา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ตัดมุกทันที",
+      "syncEvents": [
+        [
+          944,
+          "tongs"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มิ้นท์โดนตะแกรงลวกหลังมือขวา",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ตัดมุกทันที",
+      "cacheKey": "0cc5ecaf556592a5e46b7a04808b65e69226fa0a155559a56dd72d66b145d213",
+      "normalizedPreview": "มิ้นท์โดนตะแกรงลวกหลังมือขวา"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 1008,
+      "f1": 1103,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้องแฟนมิ้นท์ พาเข้าครัวไปทายาให้",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ผ่านคำว่ายาธรรมดา",
+      "syncEvents": [
+        [
+          1080,
+          "cap"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้องแฟนมิ้นท์ พาเข้าครัวไปทายาให้",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ผ่านคำว่ายาธรรมดา",
+      "cacheKey": "66243c8dd56ccf17bcdc43dd43efc88273830f55c988ca18791f35ee7259f353",
+      "normalizedPreview": "ก้องแฟนมิ้นท์ พาเข้าครัวไปทายาให้"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 1104,
+      "f1": 1175,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อีกสองคนอยู่ข้างนอก ไม่เห็น",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลดปลาย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อีกสองคนอยู่ข้างนอก ไม่เห็น",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดปลาย",
+      "cacheKey": "4a1b2699759c6df7e3c1ba3401b1665a57035bc772799b98e88712f5822daa0b",
+      "normalizedPreview": "อีกสองคนอยู่ข้างนอก ไม่เห็น"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 1176,
+      "f1": 1259,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "สี่ทุ่มครึ่ง พายุเข้า ไฟดับทั้งซอย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "หยุดที่ดับ",
+      "syncEvents": [
+        [
+          1218,
+          "out"
+        ],
+        [
+          1235,
+          "scrape"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "สี่ทุ่มครึ่ง พายุเข้า ไฟดับทั้งซอย",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หยุดที่ดับ",
+      "cacheKey": "4af73f4185a62f87eb52312431dcd2dec75babc0879baddf51c38e77ee481d90",
+      "normalizedPreview": "สี่ทุ่มครึ่ง พายุเข้า ไฟดับทั้งซอย"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 1260,
+      "f1": 1331,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มือถือก็ไม่มีสัญญาณ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เว้นให้มองเคส",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มือถือก็ไม่มีสัญญาณ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นให้มองเคส",
+      "cacheKey": "3d6adc443b3d07f3e69c16f35785d695c40c815b0318a8bbb156ab6ba3c3b3c1",
+      "normalizedPreview": "มือถือก็ไม่มีสัญญาณ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 1332,
+      "f1": 1415,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พอจุดเทียน นับได้สี่คนเท่าเดิม",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ลดเสียงที่เท่าเดิม",
+      "syncEvents": [
+        [
+          1338,
+          "light"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พอจุดเทียน นับได้สี่คนเท่าเดิม",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดเสียงที่เท่าเดิม",
+      "cacheKey": "72d2bf05fea9eb0d7504a1682b195ebd7a02bf896e1c86e03689b092cf37aa3b",
+      "normalizedPreview": "พอจุดเทียน นับได้สี่คนเท่าเดิม"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1416,
+      "f1": 1475,
+      "frames": 60,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่คนจริง ๆ มีแค่สาม",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ทิ้งช่องเงียบ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่คนจริง ๆ มีแค่สาม",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งช่องเงียบ",
+      "cacheKey": "c58135f6d7cc124a16a3c9bd554164cfdd37cb674f811dc361a2bafdd3e0c512",
+      "normalizedPreview": "แต่คนจริง ๆ มีแค่สาม"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1476,
+      "f1": 1571,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้องบอก ใช้เทียนลองดู หลังมือขวานะ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "พูดเหมือนคิดสด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้องบอก ใช้เทียนลองดู หลังมือขวานะ",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พูดเหมือนคิดสด",
+      "cacheKey": "8a9bfed107c249bf0cdf248baf12623c6d53b0d8d557d9c507182ee4c8c42128",
+      "normalizedPreview": "ก้องบอก ใช้เทียนลองดู หลังมือขวานะ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1572,
+      "f1": 1643,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้องลองก่อน ร้องซี้ดเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ธรรมดาไม่ชี้นำ",
+      "syncEvents": [
+        [
+          1581,
+          "hiss"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้องลองก่อน ร้องซี้ดเลย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ธรรมดาไม่ชี้นำ",
+      "cacheKey": "390a472c7e3764c0e055888efac5df1db078d3ea52c5dd025c526840d5594278",
+      "normalizedPreview": "ก้องลองก่อน ร้องซี้ดเลย"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1644,
+      "f1": 1703,
+      "frames": 60,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์แทบหงายหลัง",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "เร่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์แทบหงายหลัง",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่ง",
+      "cacheKey": "665e0e0290ae6439128fb786ea64f4aaa59cecbb2d109ca6f07389bd70f1cb5e",
+      "normalizedPreview": "เบียร์แทบหงายหลัง"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1704,
+      "f1": 1763,
+      "frames": 60,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ฟ้าก็สะดุ้งจนน้ำตาไหล",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "ลดความเร็ว",
+      "syncEvents": [
+        [
+          1755,
+          "setDown"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ฟ้าก็สะดุ้งจนน้ำตาไหล",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลดความเร็ว",
+      "cacheKey": "c9c5d884a6bfdd3252a05af2e6602c5200cd3cd3e089b349f7de877432463237",
+      "normalizedPreview": "ฟ้าก็สะดุ้งจนน้ำตาไหล"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1764,
+      "f1": 1847,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถึงคิวมิ้นท์ เธอซ่อนมือไว้ข้างหลัง",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นซ่อน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถึงคิวมิ้นท์ เธอซ่อนมือไว้ข้างหลัง",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นซ่อน",
+      "cacheKey": "e17ae2c9ff84d371ed5f8abcac5ec145f2b097442d5a78e89c1951fc512fdffc",
+      "normalizedPreview": "ถึงคิวมิ้นท์ เธอซ่อนมือไว้ข้างหลัง"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1848,
+      "f1": 1919,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่เอา ก้อง… มิ้นท์กลัวมันพอง",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "แผ่วขอร้อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่เอา ก้อง… มิ้นท์กลัวมันพอง",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร แผ่วขอร้อง",
+      "cacheKey": "d86bf5bad6ea62546e08f7a1eaed94e2e4cc8d2fe269537fda394085b33f693a",
+      "normalizedPreview": "ไม่เอา ก้อง… มิ้นท์กลัวมันพอง"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1920,
+      "f1": 1991,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์เอาเทียนจี้ตอนมิ้นท์เผลอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "รวบก่อนเงียบ",
+      "syncEvents": [
+        [
+          1932,
+          "snatch"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์เอาเทียนจี้ตอนมิ้นท์เผลอ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร รวบก่อนเงียบ",
+      "cacheKey": "8c35b7563964a06038335e956eb61b629654f67c118e086fe45a7da8d8871c4c",
+      "normalizedPreview": "เบียร์เอาเทียนจี้ตอนมิ้นท์เผลอ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1992,
+      "f1": 2039,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "รอปฏิกิริยาที่ไม่มา",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P03_08_R1_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 2040,
+      "f1": 2111,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "มิ้นท์ไม่สะดุ้งเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลงเบา",
+      "syncEvents": [
+        [
+          2045,
+          "setDown"
+        ],
+        [
+          2082,
+          "take"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "มิ้นท์ไม่สะดุ้งเลยครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลงเบา",
+      "cacheKey": "33f150adf5ea3794832c761e2822fba85825aac0d7fe0fe84f9aecb2e5923f07",
+      "normalizedPreview": "มิ้นท์ไม่สะดุ้งเลยครับ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 2112,
+      "f1": 2183,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้อง ชี้สิ รออะไรอยู่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงเบียร์ผ่านผู้เล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้อง ชี้สิ รออะไรอยู่",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงเบียร์ผ่านผู้เล่า",
+      "cacheKey": "8cc5c10472e5cffe190b72f113c53381e485cdb3aa0cce85f66daf741a5dc80e",
+      "normalizedPreview": "ก้อง ชี้สิ รออะไรอยู่"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 2184,
+      "f1": 2243,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ค้างก่อนตัดสินใจ",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P03_08_R1_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 2244,
+      "f1": 2315,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามเบา เสียงขาดที่ชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเบา เสียงขาดที่ชื่อ",
+      "cacheKey": "dd7f0dc84ca11863cfd4114350bb8cf6831a8bcf4ba1125a982aa175386f4689",
+      "normalizedPreview": "ก้อง… ก้องก็จะชี้มิ้นท์เหรอ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 2316,
+      "f1": 2387,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยให้ภาพเล่า",
+      "syncEvents": [
+        [
+          2322,
+          "vote"
+        ],
+        [
+          2339,
+          "gone"
+        ],
+        [
+          2356,
+          "drop"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P03_08_R1_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 2388,
+      "f1": 2459,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เงาดึงเธอไป… พวกเขาชี้ผิด",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หยุดหลังไป",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เงาดึงเธอไป… พวกเขาชี้ผิด",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หยุดหลังไป",
+      "cacheKey": "6647aa07ffcf3bd4ea478b5819d489ec66f9822be2b8ec729516b451c871c97f",
+      "normalizedPreview": "เงาดึงเธอไป… พวกเขาชี้ผิด"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 2460,
+      "f1": 2543,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เดี๋ยวนะ… หลังมือขวาข้างนั้น",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "แตกเสียงท้าย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เดี๋ยวนะ… หลังมือขวาข้างนั้น",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร แตกเสียงท้าย",
+      "cacheKey": "285b30094d4c4dd7f17301bb1fc6fc0651842a61978f51329832d3f0aa09bfa8",
+      "normalizedPreview": "เดี๋ยวนะ… หลังมือขวาข้างนั้น"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2544,
+      "f1": 2627,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตอนเย็น เราเพิ่งทายาชาให้มิ้นท์เอง",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เน้นชา ไม่อธิบายเพิ่ม",
+      "syncEvents": [
+        [
+          2616,
+          "cap"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตอนเย็น เราเพิ่งทายาชาให้มิ้นท์เอง",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นชา ไม่อธิบายเพิ่ม",
+      "cacheKey": "3524466b3faf45ef8689fcf03b9e6820816c274f11b04343a129b89bc0fe5d40",
+      "normalizedPreview": "ตอนเย็น เราเพิ่งทายาชาให้มิ้นท์เอง"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2628,
+      "f1": 2711,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์มองฟ้า ฟ้ามองเบียร์… ใครล่ะ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ถามเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์มองฟ้า ฟ้ามองเบียร์… ใครล่ะ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามเบา",
+      "cacheKey": "5f2a919e97a14c525ae837bea97b8549ec2a7b6cb2725c8adb5fd0711ea9a913",
+      "normalizedPreview": "เบียร์มองฟ้า ฟ้ามองเบียร์… ใครล่ะ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2712,
+      "f1": 2759,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เน้นเสียงจากโถงใน",
+      "syncEvents": [
+        [
+          2713,
+          "bang"
+        ],
+        [
+          2727,
+          "bang"
+        ],
+        [
+          2743,
+          "scrape"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P03_08_R1_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2760,
+      "f1": 2831,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ประตูห้องเก็บของเปิดผาง",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เร่งก่อนหยุด",
+      "syncEvents": [
+        [
+          2766,
+          "door"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ประตูห้องเก็บของเปิดผาง",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งก่อนหยุด",
+      "cacheKey": "eca009d45fa8991c5dc8412104a3ae41511790b2adde6b01a35cc0705c8c84d7",
+      "normalizedPreview": "ประตูห้องเก็บของเปิดผาง"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2832,
+      "f1": 2915,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คนที่เดินออกมา… ก็ก้องครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "พักก่อนชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คนที่เดินออกมา… ก็ก้องครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พักก่อนชื่อ",
+      "cacheKey": "f6f6bf5b15030205742843861c074936a3d50c3184cb0ed4984b27604466b9a8",
+      "normalizedPreview": "คนที่เดินออกมา… ก็ก้องครับ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2916,
+      "f1": 3011,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เบียร์ ฟ้า ถอยมา มันขังเราไว้ตอนไฟดับ",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เร่งด้วยความกลัว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เบียร์ ฟ้า ถอยมา มันขังเราไว้ตอนไฟดับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เร่งด้วยความกลัว",
+      "cacheKey": "a980821bc3af4146946dadbd659f9b2ca2a770f3224908bbdd77d72a29220957",
+      "normalizedPreview": "เบียร์ ฟ้า ถอยมา มันขังเราไว้ตอนไฟดับ"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 3012,
+      "f1": 3083,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คนที่ถือเทียนนั่น… ไม่ใช่เรา",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงจากคนขวาต่อเนื่อง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คนที่ถือเทียนนั่น… ไม่ใช่เรา",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงจากคนขวาต่อเนื่อง",
+      "cacheKey": "be7fa7d2a2d35937bbc3ac21cd2c8c259b7b5d0ca7cbdba4d0f0cb2dc0eca3a2",
+      "normalizedPreview": "คนที่ถือเทียนนั่น… ไม่ใช่เรา"
+    },
+    {
+      "id": "BANK54_P03_08_R1_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 3084,
+      "f1": 3191,
+      "frames": 108,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คุณจะชี้ก้องคนไหน… หรือยังไม่ชี้",
+      "delay": 2,
+      "voiceBudgetFrames": 86,
+      "direction": "เว้นกลางถามจริง",
+      "syncEvents": [
+        [
+          3174,
+          "echo"
+        ],
+        [
+          3188,
+          "echo"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คุณจะชี้ก้องคนไหน… หรือยังไม่ชี้",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นกลางถามจริง",
+      "cacheKey": "142e20766a8306008635a3a320521ab3a8aed7940db15c8f91e9d9e8e4dc39b4",
+      "normalizedPreview": "คุณจะชี้ก้องคนไหน… หรือยังไม่ชี้"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 167
+    },
+    {
+      "id": "S03",
+      "f0": 168,
+      "f1": 251
+    },
+    {
+      "id": "S04",
+      "f0": 252,
+      "f1": 335
+    },
+    {
+      "id": "S05",
+      "f0": 336,
+      "f1": 407
+    },
+    {
+      "id": "S06",
+      "f0": 408,
+      "f1": 503
+    },
+    {
+      "id": "S07",
+      "f0": 504,
+      "f1": 599
+    },
+    {
+      "id": "S08",
+      "f0": 600,
+      "f1": 683
+    },
+    {
+      "id": "S09",
+      "f0": 684,
+      "f1": 755
+    },
+    {
+      "id": "S10",
+      "f0": 756,
+      "f1": 851
+    },
+    {
+      "id": "S11",
+      "f0": 852,
+      "f1": 935
+    },
+    {
+      "id": "S12",
+      "f0": 936,
+      "f1": 1007
+    },
+    {
+      "id": "S13",
+      "f0": 1008,
+      "f1": 1103
+    },
+    {
+      "id": "S14",
+      "f0": 1104,
+      "f1": 1175
+    },
+    {
+      "id": "S15",
+      "f0": 1176,
+      "f1": 1259
+    },
+    {
+      "id": "S16",
+      "f0": 1260,
+      "f1": 1331
+    },
+    {
+      "id": "S17",
+      "f0": 1332,
+      "f1": 1415
+    },
+    {
+      "id": "S18",
+      "f0": 1416,
+      "f1": 1475
+    },
+    {
+      "id": "S19",
+      "f0": 1476,
+      "f1": 1571
+    },
+    {
+      "id": "S20",
+      "f0": 1572,
+      "f1": 1643
+    },
+    {
+      "id": "S21",
+      "f0": 1644,
+      "f1": 1703
+    },
+    {
+      "id": "S22",
+      "f0": 1704,
+      "f1": 1763
+    },
+    {
+      "id": "S23",
+      "f0": 1764,
+      "f1": 1847
+    },
+    {
+      "id": "S24",
+      "f0": 1848,
+      "f1": 1919
+    },
+    {
+      "id": "S25",
+      "f0": 1920,
+      "f1": 1991
+    },
+    {
+      "id": "S26",
+      "f0": 1992,
+      "f1": 2039
+    },
+    {
+      "id": "S27",
+      "f0": 2040,
+      "f1": 2111
+    },
+    {
+      "id": "S28",
+      "f0": 2112,
+      "f1": 2183
+    },
+    {
+      "id": "S29",
+      "f0": 2184,
+      "f1": 2243
+    },
+    {
+      "id": "S30",
+      "f0": 2244,
+      "f1": 2315
+    },
+    {
+      "id": "S31",
+      "f0": 2316,
+      "f1": 2387
+    },
+    {
+      "id": "S32",
+      "f0": 2388,
+      "f1": 2459
+    },
+    {
+      "id": "S33",
+      "f0": 2460,
+      "f1": 2543
+    },
+    {
+      "id": "S34",
+      "f0": 2544,
+      "f1": 2627
+    },
+    {
+      "id": "S35",
+      "f0": 2628,
+      "f1": 2711
+    },
+    {
+      "id": "S36",
+      "f0": 2712,
+      "f1": 2759
+    },
+    {
+      "id": "S37",
+      "f0": 2760,
+      "f1": 2831
+    },
+    {
+      "id": "S38",
+      "f0": 2832,
+      "f1": 2915
+    },
+    {
+      "id": "S39",
+      "f0": 2916,
+      "f1": 3011
+    },
+    {
+      "id": "S40",
+      "f0": 3012,
+      "f1": 3083
+    },
+    {
+      "id": "S41",
+      "f0": 3084,
+      "f1": 3191
+    }
+  ],
+  "mixWindows": [
+    [
+      2,
+      67
+    ],
+    [
+      74,
+      163
+    ],
+    [
+      170,
+      247
+    ],
+    [
+      254,
+      331
+    ],
+    [
+      338,
+      403
+    ],
+    [
+      410,
+      499
+    ],
+    [
+      506,
+      595
+    ],
+    [
+      602,
+      679
+    ],
+    [
+      686,
+      751
+    ],
+    [
+      758,
+      847
+    ],
+    [
+      854,
+      931
+    ],
+    [
+      938,
+      1003
+    ],
+    [
+      1010,
+      1099
+    ],
+    [
+      1106,
+      1171
+    ],
+    [
+      1178,
+      1255
+    ],
+    [
+      1262,
+      1327
+    ],
+    [
+      1334,
+      1411
+    ],
+    [
+      1418,
+      1471
+    ],
+    [
+      1478,
+      1567
+    ],
+    [
+      1574,
+      1639
+    ],
+    [
+      1646,
+      1699
+    ],
+    [
+      1706,
+      1759
+    ],
+    [
+      1766,
+      1843
+    ],
+    [
+      1850,
+      1915
+    ],
+    [
+      1922,
+      1987
+    ],
+    [
+      2042,
+      2107
+    ],
+    [
+      2114,
+      2179
+    ],
+    [
+      2246,
+      2311
+    ],
+    [
+      2390,
+      2455
+    ],
+    [
+      2462,
+      2539
+    ],
+    [
+      2546,
+      2623
+    ],
+    [
+      2630,
+      2707
+    ],
+    [
+      2762,
+      2827
+    ],
+    [
+      2834,
+      2911
+    ],
+    [
+      2918,
+      3007
+    ],
+    [
+      3014,
+      3079
+    ],
+    [
+      3086,
+      3171
+    ]
+  ],
+  "totalFrames": 3192
+}
