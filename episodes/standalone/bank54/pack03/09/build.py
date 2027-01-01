@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P03_09'
-name = code+'_R1'
+name = code+'_R2'
 title = 'คืนไฟดับที่เขาใหญ่ (EP.2)'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -21,7 +21,7 @@ assert {x.split()[-1] for x in roster.values()} <= set(json.loads((root/'episode
 original = json.loads((D/'original.json').read_text())
 assert [r[0] for r in original['rows']]==list(range(1,20))
 roles = {'D':'deadpan','B':'conversational','C':'normal','S':'suspense'}
-previous=json.loads((D.parent/'08/BANK54_P03_08_R1.json').read_text())
+previous=json.loads((D.parent/'08/BANK54_P03_08_R2.json').read_text())
 assert previous['handoff']['slots']==roster
 stages={1:'ยังมีสี่คน',5:'ใครอยู่กับใคร',12:'ทำไมต้องขวา',20:'เพื่อนกี่ปี',27:'หยุดพูด',30:'สามนิ้ว',33:'ไฟกลับมา',37:'ของที่ยังอยู่'}
 replays={3:31,11:20,13:34}
@@ -34,6 +34,7 @@ def view(i):
     if i in (13,38):return 'T28','ครัววิลล่า'
     return 'T29','ห้องนั่งเล่นและโถงด้านขวา'
 def cast(i):
+    if i==21:return 'ทฟ'
     return ('ทหบฟ หท มทบฟ ฟบ ท ท หท ห บห ห ท ฟบ กม ฟท ท ท ทห ทห บฟ ทบ ท ฟท ฟบ ท ท บฟ ท ท ฟบหท ฟบหท ท บฟห หบฟ ห ห บฟ - - หบฟ หบฟ หบฟ'.split()[i-1]).replace('-','')
 def candle(i):
     if i==13:return 'ก่อนจุด'
@@ -108,6 +109,8 @@ for i,row in enumerate(source.decode().splitlines(),1):
     s['ep1PictureRef']=f'S{replays[i]:02}' if i in replays else 'S41' if i==1 else None
     s['ep1SoundRef']=f'S{replays[i]:02}' if i in replays else 'S36' if i==8 else None
     if i==30:s['motionByActor']={roster[k].split()[0]:'point' for k in 'ฟบห'}
+    if i in replays:
+        s['motionByActor']=previous['shots'][replays[i]-1]['motionByActor'].copy()
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
     f=end
@@ -143,7 +146,7 @@ events={e:k for x in shots for k,e in x['syncEvents']}
 assert events['wax1']<events['tug']<events['wax2']<events['vote']<events['smoke']<events['fall']<events['dark']<events['power']
 assert events['power']-events['dark']==28
 assert len(shots[29]['motionByActor'])==3
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -151,7 +154,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

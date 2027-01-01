@@ -11,13 +11,13 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P03_04'
-name = code+'_R1'
+name = code+'_R2'
 title = 'ลิฟต์น้ำหนักเกินหลังเที่ยงคืน • ภาค 2'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
 states = {m['id']:m['status'] for m in motion['motions']}
 roster={'ภ':'ภูมิ 01/01A','ญ':'หญิงถือถุง 14/14A'}
-prior=(D.parent/'03/BANK54_P03_03_R1.json').read_bytes()
+prior=(D.parent/'03/BANK54_P03_03_R2.json').read_bytes()
 part1=json.loads(prior)
 bridge=part1['part2']
 assert bridge['anchor']=='S39' and bridge['remainingFrames']==120 and bridge['floor']==14
@@ -29,7 +29,8 @@ roles = {'D':'deadpan','B':'conversational','C':'normal','S':'suspense'}
 stages={1:'มือที่ค้างอยู่',2:'กฎลิฟต์',6:'ห้าวินาทีสุดท้าย',9:'ออกมาสองคน',13:'ทางหนีไฟ',18:'อีกสองเมตร',21:'ของในถุง',24:'เสียงเดิม',28:'ยื่นมือ',31:'เปิดให้ครั้งแรก',34:'ประตูปิด',37:'คุณจะเลือกอะไร'}
 refs={2:'S22',3:'S24',4:'S09',5:'S39',24:'S29',25:'S16',31:'S15'}
 def cast(i):
-    if i in (4,9,20,22,23,26):return ''
+    if i in (4,9,22,23):return ''
+    if i in (20,26):return 'ภ'
     if i in (24,25):return 'ญภ'
     if i in (31,32,33) or i>=35:return 'ภ'
     return 'ญภ' if i in (1,7,18,19,28,29,30) else 'ภญ'
@@ -93,6 +94,7 @@ for i,row in enumerate(source.decode().splitlines(),1):
     assert all((root/x).exists() for x in files)
     asset='MISSING ผังจำลองลิฟต์' if not env else 'ADAPT T43 โถง • MISSING ลิฟต์ นาฬิกา ถุง ราว ป้ายเขียว ประตูหนีไฟ บาร์ ชานพัก ไอเย็น'
     if i==1 or i>=20 and i not in refs:asset+=' พาวเวอร์แบงก์ ทิชชู กระเป๋าซิปเปิด ตลับแป้ง ลิปสติก'
+    if i==20:asset+=' รองเท้าภูมิแยกชั้น'
     motion_id=None if m=='—' else m
     if motion_id: assert states[motion_id]!='MISSING'
     actors=cast(i)
@@ -147,7 +149,7 @@ for i,src in refs.items():
     assert shots[i-1]['frames']-hold<=part1['shots'][int(src[1:])-1]['frames']
 assert all(s['motionByActor'].keys()=={'ภูมิ','หญิงถือถุง'} for s in shots[12:15])
 handoff=dict(id=part1['id'],sha256=hashlib.sha256(prior).hexdigest(),anchor=bridge['anchor'],resume=anchor,exitFrame=anchor+96)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -155,7 +157,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P03_07'
-name = code+'_R1'
+name = code+'_R2'
 title = 'โหมดออโต้ไพลอต'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -60,7 +60,7 @@ for i,row in enumerate(source.decode().splitlines(),1):
     n=int(float(sec)*24)
     end=f+n
     lead=2 if text else 0
-    tail=(20 if i==42 else 4) if text else 0
+    tail=(20 if i==42 else 18 if i==16 else 4) if text else 0
     window=[f+lead,end-tail-1] if text else None
     ev=[[f+int(k),label] for k,label in (e.split(':') for e in events.split(',') if e)]
     assert all(f<=k<end for k,_ in ev)
@@ -103,6 +103,13 @@ for i,row in enumerate(source.decode().splitlines(),1):
            renderReady=False,status='HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง')
     s['pictureRefs']={1:['S27'],4:['S03'],9:['S08'],16:['S14'],28:['S19'],40:['S28']}.get(i,[])
     s['soundRefs']={1:['S27'],8:['S03'],16:['S14'],29:['S14'],37:['S03'],42:['S14']}.get(i,[])
+    if i==10:
+        assert states['grab']!='MISSING'
+        s['motionSegments']=[dict(actor='แทน',motion='grab',f0=f,f1=f+35),dict(actor='แทน',motion='eatDrink',f0=f+36,f1=end-1)]
+    if i==13:
+        s['screenOnlyCast']=[roster['ม']+' ADAPT']
+        s['cast']=[roster['ท']+' ADAPT']
+        s['continuity']='แทนอยู่คนเดียว เมย์และแทนในภาพคู่เป็นรูปนิ่งบนจอเท่านั้น'
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
     f=end
@@ -133,7 +140,7 @@ assert [x['id'] for x in shots if any(e=='tap' for _,e in x['syncEvents'])]==['S
 for i in (14,16,29,42):
     a,b=shots[i-1]['syncEvents']
     assert b[0]-a[0]==11
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -141,7 +148,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']
