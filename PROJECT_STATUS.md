@@ -1,5 +1,7 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D
 
+[Bank54 • Pack 03 ตอน 06 หลอดความอดทน 0% R1](episodes/standalone/bank54/pack03/06/README.md) • 41 ช็อต 139 วิ Charon 38 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 03 ตอน 05 ค่าจ้างคำด่า R1](episodes/standalone/bank54/pack03/05/README.md) • 42 ช็อต 139 วิ Charon 38 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 03 ตอน 04 ลิฟต์น้ำหนักเกินหลังเที่ยงคืน ภาค 2 จบ R1](episodes/standalone/bank54/pack03/04/README.md) • 38 ช็อต 110 วิ Charon 29 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
