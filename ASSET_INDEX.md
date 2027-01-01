@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[Bank54 • Pack 02 ตอน 01 วงเล็บความจริง R1](episodes/standalone/bank54/pack02/01/README.md) • 39 ช็อต 134 วิ Charon 33 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือภาพ คงต้นฉบับแยกจากบทเกลา
+
 [คิวตรวจภาพ 30 เรื่อง](episodes/continuity/README.md) • [รายช็อต](episodes/continuity/index.csv) • [คู่ Rig F อ้างอิง](episodes/continuity/pairs.json) • [ที่มารายไฟล์](episodes/continuity/sources.json) • ข้อกำกับภาพรอรีวิว
 
 [สารบัญบทและแผนรายช็อต](episodes/README.md) • ซีรีส์หลัก EP001–EP006 เท่านั้น ลิงก์บทตอนเดี่ยวแยกชุด พร้อมสถานะและแหล่งอ้างอิง
