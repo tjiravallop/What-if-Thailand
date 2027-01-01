@@ -14,6 +14,10 @@ function grip(c,a,skin){
  c.save();c.translate(x,y);c.rotate(theta)
  const path=(d,col=skin,w)=>strokeHand(c,d,col,w)
  if(kind==='loose'){
+ if(n===12&&projection&&cue.frame>=628){
+  // Curl across the top of the radio instead of passing through the platform.
+  c.rotate(-1.62*ease((cue.frame-628)/4))
+ }
  path('M-3 -4 L4 -5 Q7 -6 13 -3 L18 0 Q19 2 17 2 L14 1 Q17 5 13 5 L5 5 L-3 4')
  path('M3 0 Q8 -1 11 2 L14 4 Q13 6 10 5 L6 4',skin,.65)
  path('M9 -3 L15 1 M8 -1 L13 2',skin,.45)
@@ -35,7 +39,8 @@ function grip(c,a,skin){
    c.rotate(-theta)
    c.save();c.translate(-4*drop,160*drop*drop);c.rotate(3.58+drop)
    c.drawImage(img.front,-10,-38,20,40);c.restore()
-   path('M-6 -4 Q-10 1 -11 12 L-8 14 L-6 9 L-5 15 Q-2 17 0 13 L3 13 L6 1 L5 -4')
+   // Rotate from the wrist as the fingers open after the radio clears.
+   F3Hands.draw(c,'open',{side:'left',view:45,width:8.6,angle:Math.PI+.42*(1-drop),skin})
    c.restore();return
   }
  }
@@ -65,7 +70,12 @@ function grip(c,a,skin){
  }
  }else if(kind==='grasp'){
  path('M0 -4 Q6 -10 12 -9 L16 -5 L16 4 Q12 8 6 6 L0 4')
- for(let i=0;i<4;i++){let h=-6+i*3.2;path('M8 '+h+' l6 -1 q4 0 4 2 l-1 2 -8 .2',skin,.65)}
+ for(let i=0;i<4;i++){
+  c.save();c.translate(8,-5.7+i*3.1);c.rotate((i-1.5)*.07)
+  const len=[8.7,9.6,8.4,6][i]
+  path('M0 0 Q3 -1 '+len+' 0 q3.1 1.2 .4 3 L0 3',skin,.62)
+  c.restore()
+ }
  path('M2 -3 Q6 -10 10 -10 L15 -9 Q17 -6 14 -6 L10 -6 L7 -2')
  }else{
  for(let i=0;i<3;i++){let yy=-3+i*3;path('M6 '+yy+' q9 -3 8 1 l-1 2 -6 0',skin,.65)}
@@ -75,7 +85,10 @@ function grip(c,a,skin){
  c.restore()
 }
 function handset(p,ear=false){
- if(ear)reach(p,0,[39,-152],[19,-204],'phone')
+ if(ear){
+  const tilt=cue.channels.earTilt||0
+  reach(p,0,[28,-177],[11-2*tilt,-204-2*tilt],'phone')
+ }
  else reach(p,0,[-47,-158],[-15,-179],'phone')
 }
 function setupHands(p,id){
@@ -112,7 +125,13 @@ function setupHands(p,id){
  if(n===12&&id==='26'&&projection){
   const up=ease((cue.frame-634)/13)
   const closing=ease((cue.frame-624)/8)
-  reach(p,0,[-50+21*up,-65-79*up],[-65+37*up,-43+34*closing-85*up],cue.frame<632?'loose':'radio')
+  // Lead with fingertips. Keep the wrist above the platform through the pickup.
+  const open=cue.frame<632
+  const lead=closing*(1-ease((cue.frame-628)/4))
+  const wrist=[-65+37*up+12*lead,-43+34*closing-85*up-14*lead]
+  const shoulder=p.arms[0].sh
+  const elbow=[(shoulder[0]+wrist[0])*.5+6*(1-up),(shoulder[1]+wrist[1])*.5]
+  reach(p,0,elbow,wrist,open?'loose':'radio')
  }
  if(id==='05'){
  reach(p,1,[38,-147],n===32?[16,-158]:[14,-191],'radio')

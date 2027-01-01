@@ -203,10 +203,12 @@ function movieFrame(i,f,r){
  if(atStop(i))foldingPanels(f)
  if(i===5){
   g.save();g.translate(352+6*sin(7*t),557-22*ease(t*4));g.rotate(-.11+.021*sin(t*6))
-  strokeHand(g,'M42 485 L44 318 Q-29 264 -26 197 L-21 29 Q-15 -9 9 5 Q20 9 20 31 L27 144 Q52 120 73 154 Q107 140 121 175 Q159 165 169 211 L178 474Z','#edaa65',5)
-  rect(g,-14,15,26,39,'#ffd095',11)
-  g.strokeStyle='#9e5e41';g.lineWidth=3
-  for(let [x,y] of [[27,145],[73,155],[122,175]]){g.beginPath();g.moveTo(x,y);g.lineTo(x+4,y+50);g.stroke()}
+  // Point from the wrist; keep the fingertip below the E5 label.
+  strokeHand(g,'M39 476 L41 333 Q-14 275 -19 220 L-21 49 C-24 -10 20 -10 23 31 L30 159 Q54 136 75 163 Q101 150 117 177 Q142 166 156 196 L172 261 Q174 302 155 338 L181 478Z','#eeaa68',5)
+  g.fillStyle='#d48a4e';g.fill(new Path2D('M-16 53 L-6 169 Q-9 261 63 315 L61 470 L42 470 L44 331 Q-12 272 -16 218Z'))
+  strokeHand(g,'M-12 22 Q3 9 15 22 L15 49 Q3 56 -11 50Z','#ffd69c',1.8)
+  g.strokeStyle='#a86038';g.lineWidth=3
+  g.stroke(new Path2D('M-10 75 Q0 79 12 74 M-8 84 L6 85 M29 157 Q34 188 30 215 M74 162 Q84 181 78 210 M117 176 L123 211 M53 312 Q90 330 130 316'))
   g.restore()
  }
  if(i===25&&cue.channels.green){
@@ -222,7 +224,18 @@ function movieFrame(i,f,r){
  }
  if(i===1)wetGrip(f)
  if(atStop(i))finishStop(f)
- if(parts.hand)g.drawImage(parts.layers[0],0,-150*(1-ease(cue.channels.tapCard)))
+ if(parts.hand){
+  // Composite detail in the card's coordinate system, before camera zoom.
+  g.save();g.translate(0,-150*(1-ease(cue.channels.tapCard)))
+  g.drawImage(parts.layers[0],0,0)
+  const [x,y]=screenPoint(.081,1.22,1.682)
+  g.translate(x,y);g.rotate(.13)
+  strokeHand(g,'M155 -25 Q116 -29 97 -26 Q83 -23 67 -25 L-4 -25 Q-25 -23 -25 3 Q-22 24 -4 25 L69 26 Q84 32 95 28 Q137 24 164 42','#ffbd7a',2.5)
+  strokeHand(g,'M-13 -14 Q-1 -22 24 -16 Q34 -4 27 12 Q9 19 -11 12 Q-17 4 -13 -14Z','#ffdaa3',1.8)
+  g.strokeStyle='#bf7441';g.lineWidth=2
+  g.stroke(new Path2D('M63 -13 Q59 -1 64 11 M72 -8 Q70 1 73 7'))
+  g.restore()
+ }
  if(parts.door)g.drawImage(parts.layers[Math.round(10*cue.channels.closeTaxi)],0,0)
  movingRadio()
  if(i===14&&f>=744){

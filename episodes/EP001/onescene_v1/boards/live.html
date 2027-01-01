@@ -65,7 +65,7 @@ footer{padding:12px 2px;justify-content:space-between}
 <select id="speed" aria-label="ความเร็ว"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
 </div>
 <select id="jump" aria-label="เลือกช็อต"></select>
-<footer><span id="source">Rig F</span><span>24 fps · 02:15 · ไม่มีเสียง</span></footer>
+<footer><span id="source">EP001</span><span>24 fps · 02:15 · ไม่มีเสียง</span></footer>
 </section>
 <aside><nav><b>รายการช็อต</b><small class="right" id="count"></small></nav><div id="list"></div></aside>
 </main>
@@ -116,7 +116,12 @@ function display(im,f){
   $('jump').selectedIndex=i
   $('number').textContent=shot.id
   $('caption').textContent=shot.title
-  $('source').textContent=shot.locked?'ต้นฉบับล็อกภาพ':(f>=24&&f<72||shot.id==='S47')?'คลิปตัดต่อ':'Rig F · วาดสด'
+  const details={S01:'Rig F + มือจับราว',S05:'มือชี้ป้าย',S23:'ภาพแทรก S03',S25:'Rig F + มือแตะบัตร',
+    S24:'ผังสถานี',S34:'ลำโพง',S35:'ผังสถานี',S37:'ผังสถานี',S40:'ผังสถานี'}
+  $('source').textContent=shot.locked?'ต้นฉบับล็อกภาพ':
+    (f>=24&&f<72||shot.id==='S47')?'คลิปตัดต่อ':
+    ['S22','S27','S36','S38'].includes(shot.id)?'Rig F + มือระยะใกล้':
+    details[shot.id]||'Rig F · วาดสด'
   $('frame').textContent='F'+f
   document.querySelector('time').textContent=clock(f)+'.'+pad(f%24)
   $('seek').value=f

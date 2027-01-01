@@ -404,33 +404,43 @@ function handScreen(){
  labelProbe?.phone(g.getTransform())
  g.drawImage(screen(n),-132,-250,264,495)
  if(!close){
- const skin='#f2b16e'
+ const skin='#efaa68'
+ // The four pads stay curled around the bezel, independent of screen gestures.
  for(let j=0;j<4;j++){
- g.save();g.translate(-168+j*j,50+40*j);g.rotate(-.14+j*.07)
- const l=[51,57,52,40][j]
- strokeHand(g,'M0 23 Q0 0 21 0 L'+l+' 0 q26 15 0 37 L17 40 Q0 40 0 23Z',skin,3.5)
- rect(g,l-15,7,21,21,'#ffd394',8);g.restore()
+  g.save();g.translate(-168+j*j,50+40*j);g.rotate(-.14+j*.07)
+  const l=[51,57,52,40][j]
+  g.scale(l/53,1)
+  strokeHand(g,'M0 22 Q1 3 19 1 L47 0 C74 -1 77 31 55 37 L18 40 Q1 41 0 22Z',skin,3.5)
+  strokeHand(g,'M3 22 Q10 34 34 32 L60 28 Q56 36 39 36 L16 38 Q5 37 3 22Z','#d2874d',0.1)
+  strokeHand(g,'M36 9 Q46 3 56 8 Q65 16 57 25 Q47 29 36 26 Q31 19 36 9Z','#ffd399',1.3)
+  g.restore()
  }
- g.save()
- if(n===36){
-  const tip=stationFinger(cue.channels.fingerStop)
-  // Pivot toward the base of the hand as the thumb reaches to the left.
-  g.translate(tip,56)
-  g.rotate(-Math.atan2(130-tip,175))
- }else{
-  g.translate(123,96-108*(cue.channels.swipe||cue.channels.closeAttempt||0))
-  g.rotate(-.44)
- }
- labelProbe?.thumb(g.getTransform())
- rect(g,-29,-14,61,293,ink,26);rect(g,-26,-11,55,291,skin,25);rect(g,-16,1,34,44,'#ffd394',16);rect(g,-14,65,31,2,'#b67042')
- if(n!==36){
-  rect(g,-35,136,188,239,ink,53);rect(g,-32,139,181,236,skin,52)
- }
+ // Fixed thenar anchor in phone space. Preserve the route and swipe tip tracks.
+ const routeShot=n===36
+ const tx=routeShot?stationFinger(cue.channels.fingerStop):123
+ const ty=routeShot?56:96-108*(cue.channels.swipe||cue.channels.closeAttempt||0)
+ const bx=routeShot?130:189,by=routeShot?231:224
+ // Draw one contour across the thumb joint, even at full extension.
+ const angle=-Math.atan2(bx-tx,by-ty),length=Math.hypot(bx-tx,by-ty)
+ const tip=(x,y)=>[tx+x*cos(angle)-y*sin(angle),ty+x*sin(angle)+y*cos(angle)]
+ g.beginPath();g.moveTo(bx-2,by+330)
+ g.bezierCurveTo(bx+8,by+160,bx-24,by+117,bx-40,by+54)
+ g.bezierCurveTo(bx-58,by+6,...tip(-24,length*.71),...tip(-26,82))
+ g.lineTo(...tip(-28,32))
+ g.bezierCurveTo(...tip(-32,-26),...tip(24,-28),...tip(30,17))
+ g.bezierCurveTo(...tip(36,58),...tip(25,83),...tip(43,109))
+ g.bezierCurveTo(...tip(58,128),bx+102,by-42,bx+141,by+74)
+ g.lineTo(bx+207,by+330);g.closePath()
+ g.fillStyle=skin;g.fill();g.strokeStyle=ink;g.lineWidth=3.5;g.stroke()
+ g.save();g.translate(tx,ty);g.rotate(angle)
+ g.save();g.scale(1,length/175);labelProbe?.thumb(g.getTransform());g.restore()
+ strokeHand(g,'M-18 13 C-15 -3 13 -6 19 12 L18 38 Q4 47 -16 40Z','#ffd398',1.6)
+ g.strokeStyle='#ae623c';g.lineWidth=2.2;g.stroke(new Path2D('M-16 68 Q-2 74 17 66 M-8 77 Q1 80 11 75'))
  g.restore()
- if(n===36){
-  // The wrist stays at the right bezel while only the thumb pivots.
-  strokeHand(g,'M71 231 Q52 193 80 174 L134 131 Q165 110 190 144 L265 236 Q291 267 321 437 L129 437 L118 315 Q112 288 71 231Z',skin,3.5)
- }
+ g.save();g.translate(bx,by)
+ g.fillStyle='#d2884c';g.fill(new Path2D('M-33 41 Q-12 76 6 87 Q23 121 21 192 L9 192 Q6 138 -17 100 Q-27 74 -33 41'))
+ g.strokeStyle='#b76b3f';g.lineWidth=2.6;g.stroke(new Path2D('M-28 12 Q-28 56 30 76 M-5 92 Q12 103 38 99'))
+ g.restore()
  }
  g.restore()
 }
@@ -476,7 +486,10 @@ function outside(){
  ball(.224,1.205,1.704,.081,.039,.073,'#e18f4f')
  bar([.08,1.22,1.682],[.218,1.233,1.753],.023,'#ffc177')
  ball(.081,1.22,1.682,.023,.023,.022,'#ffc177')
- ball(.084,1.241,1.682,.019,.004,.013,'#ffdfb0')
+ // Nail and knuckle follow the card on the same moving layer.
+ ball(.085,1.225,1.702,.014,.012,.004,'#ffdda3')
+ ball(.155,1.226,1.721,.03,.024,.024,'#f8ae65')
+
 
  bar([.238,1.193,1.723],[.461,1.125,1.82],.053,'#eaa465');bar([.297,1.174,1.749],[.46,1.125,1.82],.07,'#176568')
  if(parts)parts.hand=sc.children.slice(handStart)

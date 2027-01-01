@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- EP001_Hands_Review.mp4 ตรวจภายใน 660 เฟรม SHA256 4806a42d21cd5dd37049acac832310a53e4aed174dcaa60d8e483e28891141ac รวม S02/05/12/13/22/23/25/27/33/36/38 จาก WORK/production_lab/variant-hands3/clips พร้อม EP001_Hands_AB.jpg, EP001_Hands_QC.json และ EP001_Locked_Check.jpg ใน shared/downloads
+
 - EP001 ตรวจการใช้คลังด้วย boards/audit_resources.py ผล WORK/production_lab/resources.json [ผลและวิธีตรวจ](episodes/EP001/onescene_v1/boards/RESOURCE_AUDIT.md)
 
 - [EP001 Rig F · ไฟล์อ้างอิงและการตรวจคลิป](episodes/EP001/onescene_v1/boards/rig_guard.py) ดูวิธีใช้ใน boards/README.md
