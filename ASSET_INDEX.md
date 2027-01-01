@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- [EP001 Rig F · ไฟล์อ้างอิงและการตรวจคลิป](episodes/EP001/onescene_v1/boards/rig_guard.py) ดูวิธีใช้ใน boards/README.md
+
 - EP001 • [Live Preview](episodes/EP001/onescene_v1/boards/live.py) และ [หน้าตรวจภาพ](episodes/EP001/onescene_v1/boards/live.html) รัน python lab.py live ใน boards ตาม [คู่มือ](episodes/EP001/onescene_v1/boards/README.md) ใช้ WORK/production_lab/variant-live เฉพาะภายใน
 
 - EP001 • คลิปตรวจภายใน EP001_RigF_Layout_Review.mp4 (SHA-256 8a34e238cd819da00df7991fbaa7889247b6c07a81047ac25f6373f42e2419b8) 540×960 24 fps 552 เฟรม ตัดเฉพาะ S20/24/36/38/41–43 พร้อมเสียงไกด์ มี EP001_Layout_Before_After.jpg และ EP001_Layout_Readcheck.json ใน shared/downloads ของเซสชันนี้ ไฟล์สื่ออยู่นอก Git ยังไม่ขึ้น Drive

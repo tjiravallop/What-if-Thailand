@@ -8,6 +8,7 @@ if __name__=='__main__' and sys.argv[1:2]==['explainer']:
     raise SystemExit(subprocess.call([sys.executable,bridge,*sys.argv[2:]]))
 
 import numpy as np
+from rig_guard import scripts, stamp, ORIGINAL, verify
 from stills import root, here, rows, art, mot, plan, rig, lib, engine
 
 work=root/'production_lab'
@@ -124,6 +125,8 @@ def closure(ids):
 def catalog(options,voice):
     arts=json.loads((art/'ep001_shot_asset_manifest.json').read_text())['shots']
     files=[here/name for name in ('stage.js','grip.js','motion.js','lab.js','motion.py','stills.py')]
+    scripts(rig)
+    verify(root/'input/orig.mp4', ORIGINAL)
     files+=[mot/'onescene.mjs',rig/'output/f3-rig.js',rig/'output/f3-wardrobe.js',here.parents[3]/'.agents/skills/wit-production/scripts/angle.js',
             lib/'bts_layout.js',lib/'bts_stage.js',engine/'glb_loader.js',lib/'vendor/three.min.js',
             rig/'p9/hands/hands.js',here.parents[3]/'creative/pose_rig/p9/motion/motion.js',rig.parent/'environments/stage_25d_art/p3/MATERIAL_LIBRARY.json']
@@ -156,6 +159,7 @@ def reusable(n,key):
     meta=file.with_suffix('.json')
     if not file.exists() or not meta.exists():return False
     data=json.loads(meta.read_text())
+    if not stamp(n).items() <= data.items():return False
     if data.get('key')!=key or data['sha256']!=hashof(file):return False
     if n in parents:
         parent=clips/f'S{parents[n]:02}.mp4'
@@ -182,7 +186,6 @@ def render(shots,options,dirty,workers):
     save(work/'jobs.json',log)
 
 def prepare_live():
-    from live import ORIGINAL
     if hashof(root/'input/orig.mp4') != ORIGINAL:
         raise ValueError('Unexpected original cut')
     options = dict(lod=False, minute=None, variant='variant-live')

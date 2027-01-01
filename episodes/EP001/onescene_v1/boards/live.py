@@ -13,7 +13,7 @@ import threading
 import traceback
 
 HERE = Path(__file__).resolve().parent
-ORIGINAL = '24a709a19e9381a387ac1c929535c142107bb4890a1ffcb6f5956b3109c73c9a'
+
 
 
 def decode(folder, shot, start, count, source):

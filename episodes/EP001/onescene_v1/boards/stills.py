@@ -17,7 +17,7 @@ out.mkdir(exist_ok=True)
 plan=json.loads((mot/'motion-manifest.json').read_text())
 rows=json.loads((here.parent/'production/EP001_V5_1.json').read_text())['shots']
 frames=[17,43,103,160,193,249,319,391,458,509,570,631,691,742,801,858,896,967,1084,1127,1205,1257,1344,1447,1495,1552,1648,1683,1796,1824,1912,1981,2005,2072,2160,2252,2336,2417,2474,2601,2687,2732,2800,2873,2934,2972,3049,3168,3227]
-locked={19,21,45,46,48,49}
+from rig_guard import LOCKED as locked, scripts, verify, ORIGINAL
 assets={}
 class Files(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -49,6 +49,8 @@ def run(args):
    path.write_bytes(base64.b64decode(data.split(',')[1]))
   print(n,flush=True)
 if __name__=='__main__':
+ checked=scripts(rig)
+ verify(src/'orig.mp4',ORIGINAL)
  server=ThreadingHTTPServer(('127.0.0.1',0),Files)
  threading.Thread(target=server.serve_forever,daemon=True).start()
  with sync_playwright() as pw:
@@ -57,7 +59,7 @@ if __name__=='__main__':
   p=b.new_page()
   p.on('pageerror',lambda e:print(e,flush=True))
   p.goto(url(here/'index.html'))
-  for js in [lib/'vendor/three.min.js',rig/'output/f3-rig.js',rig/'output/f3-wardrobe.js',here.parents[3]/'.agents/skills/wit-production/scripts/angle.js',rig/'p9/hands/hands.js',here.parents[3]/'creative/pose_rig/p9/motion/motion.js',lib/'bts_layout.js',lib/'bts_stage.js',engine/'glb_loader.js',art/'sets/asok_stairs_ep001_kit.js']:
+  for js in [lib/'vendor/three.min.js',*checked,lib/'bts_layout.js',lib/'bts_stage.js',engine/'glb_loader.js',art/'sets/asok_stairs_ep001_kit.js']:
    p.add_script_tag(url=url(js))
   images={v.stem:url(v) for v in art.rglob('*.png') if 'contact_sheet' not in str(v)}
   for k,i in [("drop",3),("guard",29)]:

@@ -38,6 +38,13 @@ function arm(p,i,x,y,bend=1){
  const l=p.arms[i],dx=x-l.sh[0],dy=y-l.sh[1],d=Math.max(1,Math.hypot(dx,dy)),b=Math.sqrt(Math.max(0,42**2-(d/2)**2))*bend
  l.hand[0]=x;l.hand[1]=y;l.elbow[0]=l.sh[0]+dx*.5-dy*b/d;l.elbow[1]=l.sh[1]+dy*.5+dx*b/d;l.layer=1000
 }
+let rigDrawCount=0
+const approvedDraw=P9.drawPart
+function drawRigPart(...args){
+ if(P9.drawPart!==approvedDraw)throw Error('Rig F renderer changed')
+ approvedDraw(...args)
+ rigDrawCount++
+}
 function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,grey=false){
  const pair=id=='Z'?['05','Z05']:[id,id.startsWith('W')?'T'+id.slice(1):id+'A']
  if(window.castSeen&&projection){
@@ -70,7 +77,7 @@ function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,
  if(projection)projection(c,p);else c.setTransform(k,0,0,k,540,1184)
  const outfit={angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action}
  if(projection&&window.labOptions?.dry){inspectPose(p,id,outfit);return}
- P9.drawPart(c,outfit,p,'motion')
+ drawRigPart(c,outfit,p,'motion')
  if(projection)return
  const o=plane(c.canvas,x,y+134*r,z,270*r,324*r)
  o.rotation.y=Math.atan2(cam.position.x-x,cam.position.z-z);o.renderOrder=3

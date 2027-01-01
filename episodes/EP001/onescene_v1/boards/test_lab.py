@@ -51,3 +51,27 @@ with tempfile.TemporaryDirectory() as folder:
   (d/'readcheck.json').write_text(json.dumps(qa))
   check({},[36])
 print('PASS isolated insert gates')
+
+# A matching filename, clip digest or visual key alone cannot prove the rig.
+from rig_guard import require_clip, stamp, verify, STAMP, ORIGINAL
+with tempfile.TemporaryDirectory() as folder:
+ clip=Path(folder)/'S06.mp4'
+ clip.write_bytes(b'review')
+ digest=lab.hashof(clip)
+ verify(clip,digest)
+ try:
+  verify(clip,'0'*64)
+ except ValueError:pass
+ else:raise AssertionError('modified rig accepted')
+ for n,origin,valid in [(6,{},False),(6,{'rigF':'old'},False),
+                        (6,stamp(19),False),(19,stamp(6),False),
+                        (19,{'lockedOriginal':ORIGINAL},True),(6,{'rigF':STAMP},True)]:
+  clip.with_suffix('.json').write_text(json.dumps(dict(origin,sha256=digest,key='same')))
+  try:require_clip(clip,n)
+  except ValueError:assert not valid
+  else:assert valid
+ clip.write_bytes(b'changed')
+ try:require_clip(clip,6)
+ except ValueError:pass
+ else:raise AssertionError('modified clip accepted')
+print('PASS Rig F input and clip guards')

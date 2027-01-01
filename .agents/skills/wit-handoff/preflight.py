@@ -1,4 +1,5 @@
 """Read-only readiness checks. No downloads, synthesis or rendering."""
+import sys
 import argparse, hashlib, os, shutil, subprocess
 from pathlib import Path
 from importlib.util import find_spec
@@ -39,6 +40,12 @@ if args.ep001:
     for module in ['numpy','playwright','PIL']:
         check(find_spec(module),module)
     base = work/'scratch/f'
+    sys.path.insert(0, str(boards))
+    from rig_guard import scripts
+    try:
+        scripts(base/'creative/pose_rig')
+    except (OSError, ValueError) as exc:
+        check(False, exc)
     check(git('-C',str(base),'rev-parse','HEAD')=='34454611e939697471028319316fea24394e624b',base)
     for file in ['creative/pose_rig/output/f3-rig.js','creative/pose_rig/output/f3-wardrobe.js',
                  'creative/pose_rig/p9/hands/hands.js','.agents/skills/wit-stage-onescene/engine/glb_loader.js']:

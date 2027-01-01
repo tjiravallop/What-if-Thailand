@@ -1,4 +1,5 @@
 """Per-shot motion workprint. Run via stills.py motion [shot numbers]."""
+from rig_guard import stamp, require_clip
 import subprocess,base64,os,json,hashlib
 
 # Local frame numbers of the two original phone inserts. Review and render
@@ -87,6 +88,7 @@ def render(p,here,root,rows,locked,frames,args):
   dependency=PHONE_FEEDS[n][0] if n in PHONE_FEEDS else {1:13,2:13,47:14}.get(n)
   if dependency:
    source=dest/f'S{dependency:02}.mp4'
+   require_clip(source,dependency)
    digest=hashlib.sha256(source.read_bytes()).hexdigest()
   if n in (2,47):
    # 36..47 use the actual contact in 684..695. Slip, catch, then scrub back.
@@ -125,7 +127,7 @@ def render(p,here,root,rows,locked,frames,args):
   if int(meta['nb_frames'])!=end-start or meta['avg_frame_rate']!='24/1' or abs(float(meta['duration'])*24-(end-start))>.01:
    raise ValueError((n,meta,end-start))
   tmp.replace(target)
-  provenance={'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'cast':p.evaluate('window.castSeen')}
+  provenance={**stamp(n),'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'cast':p.evaluate('window.castSeen')}
   if dependency:provenance['source']=digest
   elif n in locked:provenance['source']='orig.mp4'
   target.with_suffix('.json').write_text(json.dumps(provenance))

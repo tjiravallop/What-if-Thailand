@@ -1,4 +1,5 @@
 """Assemble and verify the internal EP001 motion pass, with a timed effects guide."""
+from rig_guard import require_clip
 from stills import here,root,rows
 import sys
 import json,subprocess
@@ -16,6 +17,7 @@ def assemble(folder=None,target=None):
  paths=[]
  for i,row in enumerate(rows,1):
   p=folder/f'S{i:02}.mp4'
+  require_clip(p,i)
   v,=probe(p)
   assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(540,960,'24/1',row['frames']),p
   paths.append(f"file '{p.name}'")

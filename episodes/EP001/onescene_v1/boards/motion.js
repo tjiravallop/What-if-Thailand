@@ -138,7 +138,7 @@ function paintActor(member){
   rect(g,-53,-410,6.4,510,ink);rect(g,-52,-410,4.6,510,'#bac9cb');rect(g,-50,-410,1.5,510,'#fdf8de')
  }
  if(terrainPose&&lab?.dry)inspectPose(terrainPose.p,id)
- else if(terrainPose)P9.drawPart(g,{angle:0,pair:id+'/'+id+'A',face,motion:'idleBreath'},terrainPose.p,'motion')
+ else if(terrainPose)drawRigPart(g,{angle:0,pair:id+'/'+id+'A',face,motion:'idleBreath'},terrainPose.p,'motion')
  else stageActor(id,x,y,z,angle,action,u,face,mod,grey)
  if(n===26&&id==='02'){
   const q={emotion:'Happy',actingStyle:'Cinematic',onsetFrames:16,startFrame:1540,holdFrames:60,releaseFrames:0,intensity:100}
@@ -215,7 +215,11 @@ function movieFrame(i,f,r){
   for(const [x,z] of [[-.137,1.495],[.137,1.495],[.137,1.765],[-.137,1.765]])g.lineTo(...screenPoint(x,1.17,z))
   g.closePath();g.strokeStyle='#a7ed4a';g.lineWidth=7;g.stroke();g.restore()
  }
- for(const a of cast)paintActor(a)
+ for(const a of cast){
+  const before=rigDrawCount
+  paintActor(a)
+  if(before===rigDrawCount)throw Error('Rig F bypass S'+i+' F'+f+' actor '+a.args[0])
+ }
  if(i===1)wetGrip(f)
  if(atStop(i))finishStop(f)
  if(parts.hand)g.drawImage(parts.layers[0],0,-150*(1-ease(cue.channels.tapCard)))
