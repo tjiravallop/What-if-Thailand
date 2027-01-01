@@ -94,3 +94,19 @@ measures encoding pre-rendered S41 frames, not complete H.264 export.
 --minute is minutes since midnight, an experimental evening tint on newly
 drawn frames only. --lod changes distant grey extras at 4/6 world units.
 Inspect cuts against locked footage before adopting either option.
+
+## Live Preview • ตรวจภาพ EP001 แบบไม่มีเสียง
+
+ใช้ WORK และ dependencies ชุดเดียวกับ Motion Pass 04 รวมถึง Chromium, FFmpeg, Git object ของ Terrain และไฟล์ต้นฉบับตาม SHA ข้างต้น จากโฟลเดอร์นี้รัน
+
+    python lab.py live
+
+รอข้อความ EP001 live แล้วเปิด URL ที่พิมพ์ออกมา ใช้พารามิเตอร์ `?f=244` สำหรับเปิดที่เฟรมส่งไม้ หยุดด้วย Ctrl+C รันใหม่เมื่อแก้ฉากหรือ Rig แล้วรีเฟรชหน้าเว็บ ใช้โปรเซสเดียวต่อ WORK และอย่าเปลี่ยนไฟล์กลางคัน
+
+- เวลาบนจอเป็น MM:SS.FF ที่ 24 fps เฟรมเริ่มที่ 0 ปุ่ม −1/+1 หรือปุ่มลูกศรขยับทีละเฟรม กด วนช็อต เพื่อกลับต้นช็อตเมื่อเล่นจบ ความเร็วเป็นเป้าหมาย หากโหลดไม่ทันจะเล่นช้าลงโดยไม่ข้ามเฟรม ใช้ไฟล์เรนเดอร์สำหรับตัดสินความเร็วและเสียงจริง
+- ค่าเริ่มต้นเปิดเฉพาะ 127.0.0.1 ใช้ SSH tunnel เมื่ออยู่บน VM ไม่มีระบบล็อกอินในตัว สงวน WIT_CLOUD_PREVIEW=1 สำหรับพอร์ต 3000 หลังระบบ Cloud Preview ส่วนตัวที่ต้องยืนยันตัวตนเท่านั้น ห้ามเปิดพอร์ตสาธารณะ
+- WORK/production_lab/variant-live แยกจาก clips ปกติและ motion_pass04 สร้างเฉพาะ S01/02/03/13/14/29/47 ตาม visualKey และ SHA เมื่อจำเป็น อาจใช้เวลาหลายนาทีในการเริ่มครั้งแรก เตรียมแคชก่อนเปิดผ่านบริการที่มีเวลารอจำกัด
+- วาดด้วย movieFrame และ Rig F เดิม อ่าน S01 F24–35, S02 และ S47 จากคลิปตัดต่อ ตรวจโทรศัพท์ S22/23/27 จาก S03 และ S29 อ่าน S19/21/45/46/48/49 จาก orig.mp4 ตามขอบเขตที่ล็อก ภาพพรีวิวเป็น JPEG อาจต่างจากภาพบีบอัดในวิดีโอสุดท้าย
+- ทดสอบด้วย `python test_live.py http://127.0.0.1:PORT/` แทน PORT ด้วยพอร์ตที่เปิดจริง ตรวจจุดตัด S12, ภาพค้าง S47, หัวท้ายครบ 49 ช็อต, การลากเร็ว กดเล่น หยุด เลื่อนเฟรม และวนช็อตบน Chromium สามขนาดจอ เก็บภาพทดสอบที่ /tmp/ep001-*.png
+
+คำสั่ง `python lab.py preview` ยังใช้แยกช่วง MP4 ตามเดิม

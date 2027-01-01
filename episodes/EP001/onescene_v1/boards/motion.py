@@ -43,6 +43,9 @@ def render(p,here,root,rows,locked,frames,args):
  if options.get('dry'):
   p.add_script_tag(content=(here.parents[3]/'.agents/skills/wit-production/scripts/explainer/readcheck.js').read_text())
  script='\n'.join((here/file).read_text() for file in ('stage.js','grip.js','motion.js','opening.js','lab.js'))
+ if options.get('live'):
+  from live import serve
+  return serve(p,dest,script,rows,locked,frames)
  p.evaluate('(s)=>{window.movie=Function(s+";window.stats=()=>({issues:Array.from(issues.values()),joints,labelCoverage,faceMasks});return movieFrame")()}',script)
  order=list(map(int,args)) if args else list(range(1,50))
  # Feed inserts use frames from this same pass.

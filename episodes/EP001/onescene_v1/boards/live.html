@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EP001 · What If Thailand</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#111316;--panel:#1a1e23;--line:#30353b;--gold:#ffcb66;--muted:#adb6c1}
+body{margin:auto;background:var(--base);color:#f2f4f7;font:15px system-ui,sans-serif;max-width:1200px}
+header,footer,.row,nav,.tools{display:flex;align-items:center;gap:12px}
+header{height:64px;border-bottom:1px solid var(--line);padding:0 20px;font-weight:700;letter-spacing:1px}
+.brand{background:var(--gold);color:#1b1811;padding:3px 7px;border-radius:5px;font-weight:1000;transform:skew(-9deg)}
+small,footer,.dim{color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0}
+.right{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;padding:20px}
+section,aside{min-width:0}
+.stage{background:#08090b;display:grid;place-items:center;height:clamp(320px,calc(100dvh - 322px),960px);border-radius:14px;position:relative;overflow:hidden}
+canvas{width:100%;height:100%;object-fit:contain;position:absolute}
+#notice{position:absolute;max-width:90%;padding:8px 14px;border-radius:8px;background:#101317ed;bottom:10px;text-align:center}
+.row{padding:12px 0 4px;gap:8px}
+#caption{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#number,time,.mono{font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#number,.gold{color:var(--gold)}
+.tools{gap:6px;justify-content:center}
+button,select{font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px;height:44px;min-width:44px;color:inherit;cursor:pointer;touch-action:manipulation}
+button:hover,button[aria-pressed=true]{background:#373328;border-color:var(--gold);color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+#play{color:#161719;background:var(--gold);font-size:21px;width:58px}
+#seek{accent-color:var(--gold);width:100%;height:34px;cursor:pointer;margin:0 0 5px;touch-action:none}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+nav{padding:16px;border-bottom:1px solid var(--line)}
+#list{overflow:auto;height:clamp(360px,calc(100dvh - 245px),1020px)}
+#list button{width:100%;height:auto;display:flex;gap:12px;align-items:center;text-align:left;border:0;border-radius:0;padding:13px 16px;border-bottom:1px solid var(--line)}
+#list button[aria-current=true]{background:#373127;color:var(--gold);box-shadow:inset 3px 0 var(--gold)}
+#list span{flex:1}
+footer{padding:12px 2px;justify-content:space-between}
+#jump{display:none}
+@media(max-width:780px){
+ header{height:47px;font-size:12px;gap:7px;padding:0 12px}
+ main{display:block;padding:9px 12px max(6px,env(safe-area-inset-bottom))}
+ aside,.wide{display:none}
+ .stage{height:clamp(216px,min(158vw,100dvh - 266px - env(safe-area-inset-bottom)),850px)}
+ #jump{display:block;width:100%;margin-top:8px}
+ .tools{gap:4px;justify-content:space-between}
+ .tools>*{padding:0 5px;font-size:14px}
+ .row{font-size:13px;padding-top:6px}
+ footer{padding:5px 0;font-size:12px}
+ #seek{margin:0}
+}
+@media(max-width:365px){.tools{display:grid;grid-template-columns:repeat(5,1fr) 1.6fr 1.35fr;gap:2px}.tools>*,#play{min-width:0;width:100%;padding:0 1px;font-size:13px}header{font-size:10px}header small{font-size:11px}}
+</style>
+<header><span class="brand">W?</span> WHAT IF THAILAND <small class="right">EP001　·　ตรวจภายใน</small></header>
+<main>
+<section>
+<div class="stage"><canvas width="540" height="960" aria-label="ภาพตัวอย่าง EP001"></canvas><div id="notice" role="status">กำลังเปิดพรีวิว…</div></div>
+<div class="row"><b id="number"></b><span id="caption"></span><span id="frame" class="mono right"></span><time></time></div>
+<input id="seek" type="range" aria-label="เฟรมทั้งตอน" min="0" max="3239" value="0" step="1">
+<div class="tools">
+<button id="back" aria-label="ช็อตก่อนหน้า">❮</button>
+<button id="prev" aria-label="ย้อนหนึ่งเฟรม">−1</button>
+<button id="play" aria-label="เล่น">▶︎</button>
+<button id="next" aria-label="เดินหน้าหนึ่งเฟรม">+1</button>
+<button id="forward" aria-label="ช็อตถัดไป">❯</button>
+<button id="loop" aria-pressed="false">วนช็อต</button>
+<select id="speed" aria-label="ความเร็ว"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+</div>
+<select id="jump" aria-label="เลือกช็อต"></select>
+<footer><span id="source">Rig F</span><span>24 fps · 02:15 · ไม่มีเสียง</span></footer>
+</section>
+<aside><nav><b>รายการช็อต</b><small class="right" id="count"></small></nav><div id="list"></div></aside>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const ctx = document.querySelector('canvas').getContext('2d')
+const pad = v => String(v).padStart(2,'0')
+const clock = f => pad(Math.floor(f/1440))+':'+pad(Math.floor(f/24)%60)
+const index = f => shots.findIndex(s=>s.end>=f)
+const cache = new Map()
+let shots=[], shown=-1, target=0, version=0, playing=false, loop=false, timer, pending=false
+const last = () => shots.at(-1).end
+function notice(message){
+  $('notice').hidden=!message
+  $('notice').textContent=message
+}
+function image(f){
+  if(cache.has(f)) return cache.get(f)
+  const im=new Image()
+  im.src='/frame/'+f
+  const decoding=im.decode().then(()=>im).catch(error=>{cache.delete(f);throw error})
+  cache.set(f,decoding)
+  if(cache.size>28)cache.delete(cache.keys().next().value)
+  return decoding
+}
+function advance(f){
+  const shot=shots[index(f)]
+  return loop && f===shot.end ? shot.start : f+1
+}
+function pause(){
+  clearTimeout(timer)
+  playing=false
+  $('play').textContent='▶︎'
+  $('play').setAttribute('aria-label','เล่น')
+}
+function display(im,f){
+  const i=index(f), shot=shots[i]
+  ctx.drawImage(im,0,0)
+  if(shown<0 || index(shown)!==i){
+    const list=$('list')
+    list.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    const item=list.children[i]
+    item.setAttribute('aria-current','true')
+    if(item.offsetTop-list.offsetTop<list.scrollTop || item.offsetTop-list.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)
+      list.scrollTop=item.offsetTop-list.offsetTop-list.clientHeight/2
+  }
+  shown=f
+  $('jump').selectedIndex=i
+  $('number').textContent=shot.id
+  $('caption').textContent=shot.title
+  $('source').textContent=shot.locked?'ต้นฉบับล็อกภาพ':(f>=24&&f<72||shot.id==='S47')?'คลิปตัดต่อ':'Rig F · วาดสด'
+  $('frame').textContent='F'+f
+  document.querySelector('time').textContent=clock(f)+'.'+pad(f%24)
+  $('seek').value=f
+  notice('')
+}
+async function request(f){
+  target=Math.max(0,Math.min(last(),f))
+  const id=++version
+  if(pending)return
+  pending=true
+  const start=performance.now()
+  const wait=setTimeout(()=>notice('กำลังโหลด F'+target+'…'),250)
+  try{
+    const im=await image(target)
+    if(id!==version)return
+    display(im,target)
+    if(playing){
+      const next=advance(target)
+      if(next>last())return pause()
+      // Prefetch only while playing. Slow connections stretch time, never skip.
+      for(let k=next,j=0;j<4 && k<=last();j++,k=advance(k))image(k).catch(()=>{})
+      const delay=1000/(24*Number($('speed').value))
+      timer=setTimeout(()=>request(advance(shown)),Math.max(0,delay-(performance.now()-start)))
+    }
+  }catch(error){
+    if(id===version){
+      pause()
+      notice('โหลด F'+target+' ไม่สำเร็จ · เลือกเฟรมเพื่อลองอีกครั้ง')
+    }
+  }finally{
+    clearTimeout(wait)
+    pending=false
+    if(id!==version)request(target)
+  }
+}
+function seek(f){pause();request(f)}
+function toggle(){
+  if(playing){pause();if(pending && shown>=0)request(shown);return}
+  playing=true
+  $('play').textContent='Ⅱ'
+  $('play').setAttribute('aria-label','หยุด')
+  request(target===last()&&!loop?0:target)
+}
+function jump(i){seek(shots[Math.max(0,Math.min(i,shots.length-1))].start)}
+async function init(){
+  shots=await (await fetch('/shots')).json()
+  $('count').textContent=shots.length+' ช็อต'
+  $('seek').max=last()
+  shots.forEach((s,i)=>{
+    const item=document.createElement('button')
+    item.innerHTML='<b class="mono"></b><span></span><small></small>'
+    item.firstChild.textContent=s.id
+    item.children[1].textContent=s.title
+    item.lastChild.textContent=clock(s.start)
+    item.onclick=()=>jump(i)
+    $('list').append(item)
+    $('jump').add(new Option(s.id+'　'+s.title,i))
+  })
+  $('jump').onchange=e=>jump(e.target.selectedIndex)
+  $('back').onclick=()=>jump(index(target)-1)
+  $('forward').onclick=()=>jump(index(target)+1)
+  $('prev').onclick=()=>seek(target-1)
+  $('next').onclick=()=>seek(target+1)
+  $('play').onclick=toggle
+  $('seek').oninput=e=>seek(+e.target.value)
+  $('loop').onclick=()=>{
+    loop=!loop
+    $('loop').setAttribute('aria-pressed',String(loop))
+    if(playing){pause();toggle()}
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.target.matches('input,select')||e.altKey||e.ctrlKey||e.metaKey)return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(target+(e.key==='ArrowRight'?1:-1))}
+    if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();toggle()}
+  })
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)toggle()})
+  const start=Number(new URLSearchParams(location.search).get('f'))
+  seek(Number.isInteger(start)?start:0)
+}
+init().catch(()=>notice('เปิดข้อมูลช็อตไม่ได้ · ลองโหลดหน้าใหม่'))
+</script>
+</html>

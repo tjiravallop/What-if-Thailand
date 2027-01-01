@@ -181,6 +181,23 @@ def render(shots,options,dirty,workers):
             log+=list(pool.map(batch,[order[i:i+size] for i in range(0,len(order),size)]))
     save(work/'jobs.json',log)
 
+def prepare_live():
+    from live import ORIGINAL
+    if hashof(root/'input/orig.mp4') != ORIGINAL:
+        raise ValueError('Unexpected original cut')
+    options = dict(lod=False, minute=None, variant='variant-live')
+    shots = catalog(options, {})
+    # Only transitions, replays and phone source clips require a video encoder.
+    required = {1, 2, 47} | set(parents.values())
+    dirty = closure({i for i in required if not reusable(i, shots[i]['visualKey'])}) & required
+    if dirty:
+        render(shots, options, dirty, 1)
+    for i in required:
+        if not reusable(i, shots[i]['visualKey']):
+            raise ValueError(f'Invalid live source S{i:02}')
+    browser(dict(options, live=True))
+
+
 def preview(path):
     for label,start,end in [('hook',0,216),('contact',480,768),('reveal',2892,3240)]:
         target=work/(label+'.mp4')
@@ -247,7 +264,7 @@ def trial(ids):
 def main():
     global clips,work
     cli=argparse.ArgumentParser()
-    cli.add_argument('task',choices=['plan','render','probe','audit','readcheck','review','assemble','preview','trial'])
+    cli.add_argument('task',choices=['live','plan','render','probe','audit','readcheck','review','assemble','preview','trial'])
     cli.add_argument('--minute',type=int,choices=range(1440),metavar='0..1439')
     cli.add_argument('--insert',type=Path,help='review directory from explainer preview (trial only)')
     cli.add_argument('--studio-light',action='store_true',help='isolated ACES + PMREM trial')
@@ -263,6 +280,13 @@ def main():
     if not 0<=args.node<args.nodes<=49:cli.error('node index out of range')
     if args.nodes>1 and args.task not in ('plan','render'):cli.error('partition only plan/render')
     opts=dict(lod=args.lod,minute=args.minute)
+    if args.task=='live':
+        if len(sys.argv)!=2:cli.error("live accepts no render overrides")
+        work=work/'variant-live'
+        clips=work/'clips'
+        clips.mkdir(parents=True,exist_ok=True)
+        prepare_live()
+        return
     if args.insert or args.studio_light:
         if not args.shots or (args.task!='trial' and (args.insert or args.task!='readcheck')):
             cli.error('use trial --shots for inserts, trial/readcheck --shots for studio lighting')
