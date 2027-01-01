@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[Bank54 • Pack 02 ตอน 08 ช่องสี่หลังตีสอง ภาค 1 R1](episodes/standalone/bank54/pack02/08/README.md) • 43 ช็อต 135 วิ Charon 39 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 02 ตอน 07 ค่าเสียเวลา R1](episodes/standalone/bank54/pack02/07/README.md) • 41 ช็อต 130 วิ Charon 37 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 02 ตอน 06 เงินทอนความลับ R1](episodes/standalone/bank54/pack02/06/README.md) • 40 ช็อต 127 วิ Charon 36 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
