@@ -93,3 +93,7 @@ episodes/EP001/onescene_v1/boards/{lab.py,lab.js,test_lab.py,README.md} — opti
 
 ## Handoff • Rig F / EP001
 [NEXT_CHAT.md](NEXT_CHAT.md) — task routing, source revisions, Drive comparison links and remaining review. Run python .agents/skills/wit-handoff/preflight.py --ep001 from the repo root with WORK prepared.
+
+## Modular 3D Sets (TRUE F3 + Auto-Calibrated Rig F)
+- [`creative/sets/f3_hospital_kit/`](creative/sets/f3_hospital_kit/README.md) (`wit/sets/f3-hospital-kit`) — คลังชิ้นส่วนกลางโรงพยาบาล TRUE F3 (`f3_hospital_kit.js`: โครงห้อง/แสง 3 ช่วงเวลา, ประตูคู่ OPD, จอคิว Dynamic, เคาน์เตอร์, เก้าอี้, ตู้คิว, เสา/ถังขยะ, เตียงตรวจ, เสา IV, ตัววาง Rig F `calibrate()`) · Drive Showcase: [`Demo_F3_Hospital_Modular_Kit`](https://drive.google.com/drive/folders/1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK) (`1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK`, `f3_hospital_kit_3up.png`: `1wK9PAwr0DajI3bJDgQjBuLphR0mCQe9B`)
+

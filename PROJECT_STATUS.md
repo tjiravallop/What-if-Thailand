@@ -75,3 +75,7 @@ Opt-in boards/lab.py on wit/ep001/production-lab. Pass04 unchanged. Local S41–
 
 ## Rig F • wit/rig/approved-f
 Owner approved F proportions and portrait-based skin for the full P9 cast. Updated angle.js and motion.js as a pair. EP001 board loader and lab cache read both from this checkout. Existing Pass04 exports are unchanged. Full episode playback and contact review remain separate from pose checks.
+
+## TRUE F3 Modular 3D Hospital Kit • wit/sets/f3-hospital-kit
+Reusable Three.js modular hospital kit ([`creative/sets/f3_hospital_kit/f3_hospital_kit.js`](creative/sets/f3_hospital_kit/f3_hospital_kit.js)) following [`wit-f3-3d-set`](.agents/skills/wit-f3-3d-set/SKILL.md) (T37 palette + `#1D3338` Telltale-style clean ink edges + selective PMREM IBL + 1 unit = 1m + auto-calibrated Rig F `calibrate()`). Verified 3-panel showcase (`Waiting Room H01`, `Exam Room T40`, `Modular Prop Catalog`, demo layout only — not yet locked to shot blocking) uploaded to Drive [`Demo_F3_Hospital_Modular_Kit`](https://drive.google.com/drive/folders/1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK) (`1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK`).
+
