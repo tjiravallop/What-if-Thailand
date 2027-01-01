@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- EP001 ตรวจการใช้คลังด้วย boards/audit_resources.py ผล WORK/production_lab/resources.json [ผลและวิธีตรวจ](episodes/EP001/onescene_v1/boards/RESOURCE_AUDIT.md)
+
 - [EP001 Rig F · ไฟล์อ้างอิงและการตรวจคลิป](episodes/EP001/onescene_v1/boards/rig_guard.py) ดูวิธีใช้ใน boards/README.md
 
 - EP001 • [Live Preview](episodes/EP001/onescene_v1/boards/live.py) และ [หน้าตรวจภาพ](episodes/EP001/onescene_v1/boards/live.html) รัน python lab.py live ใน boards ตาม [คู่มือ](episodes/EP001/onescene_v1/boards/README.md) ใช้ WORK/production_lab/variant-live เฉพาะภายใน
