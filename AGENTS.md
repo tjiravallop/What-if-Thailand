@@ -14,6 +14,7 @@
 ## สกิล Active (`.agents/skills/` — ดูรายละเอียดใน [README](.agents/skills/README.md))
 เปิดเฉพาะสกิลที่ตรงงาน และอ่าน `references/*.md` เฉพาะหัวข้อที่ต้องใช้ในเทิร์นนั้น:
 - [`wit-production`](.agents/skills/wit-production/SKILL.md) — ผลิตคลิป F3 2.5D (`Stage 2.5D`, `P9`, `Studio`, `Gemini TTS`, `QC`, `check_delivery`)
+- [`wit-f3-3d-set`](.agents/skills/wit-f3-3d-set/SKILL.md) — ปั้นฉาก/พร็อพ 3D คุมธีม TRUE F3 (เส้นขอบหมึก, PMREM IBL เฉพาะจุด, Auto-Calibrate สัดส่วนจริง Rig F, ตรวจกรอบ 9:16)
 - [`wit-motion-continuity`](.agents/skills/wit-motion-continuity/SKILL.md) — เปิดเมื่อแก้ท่าหรือประกอบตอน ตรวจตัวละคร ข้อมือ พร็อพ ภาพย้อน และไฟล์ส่งจริง บังคับใช้ตัวตรวจ EP001 V5.1 เฉพาะคัตที่ตรงสเปก
 - [`wit-reel-direction`](.agents/skills/wit-reel-direction/SKILL.md) — กำกับบท ภาพ กล้อง การแสดง เสียง และตารางซิงก์ 2.5D
 - [`ffmpeg-skill`](.agents/skills/ffmpeg-skill/SKILL.md) — ตรวจมาสเตอร์หลังประกอบ ซับ ความดัง และส่งออก (`production/post_qc.py` ใช้พาธนี้)

@@ -4,11 +4,12 @@ EP001 / Rig F / Lab → [ตารางส่งต่องานและค�
 
 เลือกเปิดเฉพาะสกิลที่ตรงงาน และเปิดเฉพาะไฟล์ `references/*.md` ที่ต้องใช้ในเทิร์นนั้นเพื่อประหยัด Usage — ยึดคำสั่งล่าสุดของเจ้าของ, [PROJECT_STATUS.md](../../PROJECT_STATUS.md) และ [ASSET_INDEX.md](../../ASSET_INDEX.md) เป็นหลัก
 
-## สกิล Active (5 ตัวใน `.agents/skills/`)
+## สกิล Active (6 ตัวใน `.agents/skills/`)
 
 | งาน | สกิล |
 | --- | --- |
 | ผลิตคลิป F3 2.5D (`Stage 2.5D`, `P9`, `Studio`, `Gemini TTS`, `QC`, `check_delivery`) | [wit-production](wit-production/SKILL.md) · [วิธีอัปเดต](wit-production/README.md) |
+| ปั้นฉาก/พร็อพ 3D คุมธีม TRUE F3 (`EdgesGeometry`, `PMREM IBL`, Auto-Calibrate สัดส่วน Rig F, กรอบ 9:16) | [wit-f3-3d-set](wit-f3-3d-set/SKILL.md) |
 | ตรวจตัวละคร จุดสัมผัส รีเพลย์ และ MP4 หลังประกอบ | [wit-motion-continuity](wit-motion-continuity/SKILL.md) |
 | กำกับบท ภาพ กล้อง การแสดง เสียง และตารางซิงก์ 2.5D | [wit-reel-direction](wit-reel-direction/SKILL.md) |
 | ตรวจมาสเตอร์หลังประกอบ ซับ ความดัง และส่งออก (`production/post_qc.py` อ้างพาธนี้) | [ffmpeg-skill](ffmpeg-skill/SKILL.md) |
