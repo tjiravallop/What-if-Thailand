@@ -1,8 +1,8 @@
-# กล้องล่วงหน้าสิบนาที • Pack 02 ตอน 02 • Director’s Cut R1
+# กล้องล่วงหน้าสิบนาที • Pack 02 ตอน 02 • Director’s Cut R2
 
 **รอ 00 ตรวจ • HOLD** 43 ช็อต 3,216 เฟรม 24 fps เวลาเป้าหมาย 2:14 ผู้เล่า Charon คนเดียว 35 คิว เว้นพากย์ 8 ช็อต
 
-[บทและภาพรายช็อต](SCRIPT.md) · [คำพากย์](voice.txt) · [แผน JSON](BANK54_P02_02_R1.json) · [ต้นฉบับ 25 แถว](original.json) · [สมุดงานเดิม](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทและภาพรายช็อต](SCRIPT.md) · [คำพากย์](voice.txt) · [แผน JSON](BANK54_P02_02_R2.json) · [ต้นฉบับ 25 แถว](original.json) · [สมุดงานเดิม](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 ## บทและจุดที่เปลี่ยนจากต้นฉบับ
 

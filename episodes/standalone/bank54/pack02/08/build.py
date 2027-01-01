@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P02_08'
-name = code+'_R1'
+name = code+'_R2'
 title = 'ช่องสี่หลังตีสอง • ภาค 1'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -75,7 +75,7 @@ for i,row in enumerate(source.decode().splitlines(),1):
     env=ids[0]
     files=[f'creative/environments/handoff/{x}/scene.json' for x in ids]
     assert all((root/x).exists() for x in files)
-    props='วอเทปเหลือง CH04 '+('จอสด ' if i in feed else '')
+    props=('วอ CH04 ' if i in (27,36,43) else 'วอเทปเหลือง CH04 ')+('จอสด ' if i in feed else '')
     if 'T43' in ids:props+='โถงชั้นสอง บันได' if i in (7,11) else 'ลิฟต์ ไฟฉุกเฉิน ประตูไม้ ป้าย 1204'
     if 'T46' in ids:props+=' ป้อมกระจก พัดลม กาแฟ ใบลาออก สมุดเวร CCTV'
     asset='ADAPT ลบป้ายโรงพยาบาล '+'+'.join(ids)+' • MISSING '+props
@@ -90,6 +90,11 @@ for i,row in enumerate(source.decode().splitlines(),1):
     if i in feed:notes='กล้องคงที่ ไม่กลับซ้ายขวา • ต้น 01 นั่ง ต้น 12 ยืน ใช้แบบเดียวกัน'
     if 37<=i<=42:notes='วอขวาต่อเนื่อง ป้ายทองขวาวงกบ อ่านเลขได้ตั้งแต่ S41'
     if i==43:notes='ย้อน S27 จบด้วยภาพค้าง ไม่อ้างว่ายังมีคนอยู่ตอนลงไป'
+    if i in (27,36,43):
+        props='ชั้น 01 วอไม่มีเทป มุมบนบิ่น • ชั้น 12 เทปเหลือง'
+        asset+=' • '+props
+        notes+=' • '+props
+    if i==17:notes+=' • ไฟชั้น 12 กลับมาติดที่ +19'
     s=dict(t,id=sid,takeId=t['id'],scene=scene,tc=tc(f)+'–'+tc(end),visual=visual,camera=camera,
            acting=acting,motion=motion_id,motionStatus=states.get(m,'MANUAL'),motionByActor={leadActor:m} if motion_id else {},
            cast=cast,storyTime=clock(i),view=view(i),voiceSource=voice_source(i) if text else '—',playback=i in (1,24,43),environmentLayers=ids,environment=env,candidateFiles=files,
@@ -132,7 +137,7 @@ assert mark(33,'word')==mark(33,'rx')+12
 assert shots[8]['frames']==72 and not shots[8]['spokenText']
 assert shots[0]['frames']==shots[28]['frames']==72
 assert all(shots[k-1]['cast']==shots[34]['cast'] for k in (1,27,29,36,42,43))
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -140,7 +145,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

@@ -1,10 +1,10 @@
-# เงินทอนความลับ • Pack 02 ตอน 06 • R1
+# เงินทอนความลับ • Pack 02 ตอน 06 • R2
 
-[บทและตารางกำกับ](SCRIPT.md) · [Charon](voice.txt) · [Shot Plan](BANK54_P02_06_R1.json) · [ต้นฉบับ 28 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทและตารางกำกับ](SCRIPT.md) · [Charon](voice.txt) · [Shot Plan](BANK54_P02_06_R2.json) · [ต้นฉบับ 28 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 HOLD รอ 00 ตรวจบทและภาพ • 02:07 ที่ 24 fps • 40 ช็อต • 36 คิวพากย์เดี่ยว
 
-## จุดตรวจ R1
+## จุดตรวจ R2
 
 - S01 ใช้ 72 เฟรมเดียวกับ S31 ต่างกันที่ป้ายเหตุการณ์สมมติและเสียงเล่า เก็บหน้าผู้จัดการกับข้อความบนสลิปไว้นอกกรอบ
 - S02–10 เงินสด 20 ลบ 15 เหลือ 5 บาท ป้าอยู่ถัดจากเต้ เสียงฝาหม้อกับคำพูดทางโทรศัพท์ยืนยันว่าเรื่องบนสลิปเป็นจริง

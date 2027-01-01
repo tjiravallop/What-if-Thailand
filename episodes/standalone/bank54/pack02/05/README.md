@@ -1,6 +1,6 @@
-# ผู้เช่าร่วม • Pack 02 ตอน 05 • R1
+# ผู้เช่าร่วม • Pack 02 ตอน 05 • R2
 
-[บทและตารางกำกับ](SCRIPT.md) · [อ่านเสียงผู้เล่า](voice.txt) · [Shot Plan](BANK54_P02_05_R1.json) · [ต้นฉบับ 29 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทและตารางกำกับ](SCRIPT.md) · [อ่านเสียงผู้เล่า](voice.txt) · [Shot Plan](BANK54_P02_05_R2.json) · [ต้นฉบับ 29 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 HOLD รอ 00 ตรวจบทและภาพ • 02:30 ที่ 24 fps • 48 ช็อต • Charon 42 คิว • 6 ช็อตให้ภาพเล่า
 

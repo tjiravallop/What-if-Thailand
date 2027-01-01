@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P02_07'
-name = code+'_R1'
+name = code+'_R2'
 title = 'ค่าเสียเวลา'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -21,7 +21,7 @@ assert {x.split()[-1] for x in roster.values()} <= set(json.loads((root/'episode
 original = json.loads((D/'original.json').read_text())
 assert [r[0] for r in original['rows']]==list(range(1,28))
 roles = {'D':'deadpan','B':'conversational','C':'normal','S':'suspense'}
-stages={1:'สายพันห้า',2:'ค่าเสียเวลา',8:'ก่อนเริ่มงาน',11:'เพื่อนรัก',15:'รับแต่นัด',19:'ร้านเดิม',23:'พ่อสาย',27:'ปุ่มแดง',31:'อีกสิบห้านาที',35:'คนที่โทร',39:'จานของพ่อ'}
+stages={1:'สายพ่อ',2:'ค่าเสียเวลา',8:'ก่อนเริ่มงาน',11:'เพื่อนรัก',15:'รับแต่นัด',19:'ร้านเดิม',23:'พ่อสาย',27:'ปุ่มแดง',31:'อีกสิบห้านาที',35:'คนที่โทร',39:'จานของพ่อ'}
 rate=100
 # Story minutes are independent of edit frames. A jump can sample two payments.
 ticks={1:45,2:0,3:1,4:2,8:29,9:30,10:30,13:60,14:60,22:0,23:1,24:1,25:15,26:15,
@@ -40,7 +40,7 @@ def device(i):
     if i==30:return 'หงาย → คว่ำ'
     if i in (31,32):return 'คว่ำ ห้ามโชว์ยอด'
     if i==33:return 'คว่ำ → หงาย'
-    if i==39:return 'ย้อนหงาย → คว่ำ'
+    if i==39:return 'ย้อนจอหงาย ตัดสาย +8 ค้าง +12'
     if i in (19,40):return 'แนบหูขวา'
     if i in (21,41):return 'นอกภาพ'
     return 'หงาย'
@@ -129,7 +129,7 @@ def local(i):
 assert local(1)==local(28) and shots[0]['frames']==shots[27]['frames']
 assert local(39)==local(30)[:1] and local(26)==local(21)
 assert all(shots[i-1]['phone'].startswith('คว่ำ') for i in (31,32,33))
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -137,7 +137,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

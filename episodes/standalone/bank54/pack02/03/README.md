@@ -1,8 +1,8 @@
-# ค่าลัดคิว • Pack 02 ตอน 03 • Director’s Cut R1
+# ค่าลัดคิว • Pack 02 ตอน 03 • Director’s Cut R2
 
 **รอ 00 ตรวจ • HOLD** 139 วินาที 3,336 เฟรม 24 fps • 43 ช็อต ผู้เล่า Charon คนเดียว 37 คิว เว้นเสียงพากย์ 6 ช็อต
 
-[บทเต็มและตารางกำกับ](SCRIPT.md) · [คำพากย์](voice.txt) · [JSON](BANK54_P02_03_R1.json) · [ต้นฉบับ 29 แถว](original.json) · [Pack 02 ต้นทาง](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทเต็มและตารางกำกับ](SCRIPT.md) · [คำพากย์](voice.txt) · [JSON](BANK54_P02_03_R2.json) · [ต้นฉบับ 29 แถว](original.json) · [Pack 02 ต้นทาง](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 ## จุดตัดสินใจสำหรับ 00
 

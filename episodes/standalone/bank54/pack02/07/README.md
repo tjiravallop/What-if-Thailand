@@ -1,10 +1,10 @@
-# ค่าเสียเวลา • Pack 02 ตอน 07 • R1
+# ค่าเสียเวลา • Pack 02 ตอน 07 • R2
 
-[บทและตารางกำกับ](SCRIPT.md) · [Charon](voice.txt) · [Shot Plan](BANK54_P02_07_R1.json) · [ต้นฉบับ 27 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทและตารางกำกับ](SCRIPT.md) · [Charon](voice.txt) · [Shot Plan](BANK54_P02_07_R2.json) · [ต้นฉบับ 27 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 HOLD รอ 00 ตรวจบทและภาพ • 02:10 ที่ 24 fps • 41 ช็อต • 37 คิวเดี่ยว
 
-## จุดตรวจ R1
+## จุดตรวจ R2
 
 - S01 ยืมภาพและเสียงเรียกเข้า 72 เฟรมจาก S28 ตัดก่อนแตะปุ่มแดง ยอดเพิ่ม 1,500 เป็นผลที่เกิดขึ้นจริงภายหลัง ต้นยังไม่รู้ว่าใครถือโทรศัพท์
 - S02–07 ให้กติกาขึ้นทีละข้อ นับนาทีเต็มที่สาย หยุดเมื่อมาถึง พูดหรือพิมพ์ขอโทษ หรือเงินหมดบัญชี

@@ -11,13 +11,13 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P02_09'
-name = code+'_R1'
+name = code+'_R2'
 title = 'ช่องสี่หลังตีสอง • ภาค 2'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
 states = {m['id']:m['status'] for m in motion['motions']}
 roster={'ต':'ต้น 02/02A','ง':'เงาชุดยาม 21/21A'}
-prior=(D.parent/'08/BANK54_P02_08_R1.json').read_bytes()
+prior=(D.parent/'08/BANK54_P02_08_R2.json').read_bytes()
 part1=json.loads(prior)
 assert part1['part2Anchor']=='S42' and part1['channel']==4
 assert {x.split()[-1] for x in roster.values()} <= set(json.loads((root/'episodes/continuity/pairs.json').read_text()))
@@ -43,12 +43,12 @@ def voice_source(i):
     return 'ผู้เล่า'
 def device(i):
     if i==33:return 'นอกภาพ • ย้อนเฉพาะจอ'
-    if i==4:return 'สองภาพจากภาคแรก'
-    if i in (17,26,27,29):return 'นอกกรอบ / ภาพแทรก'
+    if i==4:return '01 มุมบิ่น • 12 เทปเหลือง'
+    if i in (17,26,27):return 'นอกกรอบ / ภาพแทรก'
     if i==18:return 'ขวา → โต๊ะ'
     if 19<=i<=21:return 'บนโต๊ะขวาจอ'
     if i==22:return 'โต๊ะ → ขวา'
-    if i>=36:return 'ขวาเทปเหลือง • เงาถือเครื่องไฟแดง'
+    if i>=36:return 'ขวาเทปเหลือง • เงาถือเครื่องมุมบิ่นไฟแดง'
     return 'ขวาเทปเหลือง'
 def tc(f):
     return f'{f//1440:02}:{f//24%60:02}+{f%24:02}'
@@ -78,14 +78,14 @@ for i,row in enumerate(source.decode().splitlines(),1):
         windows.append(window)
         t.update(character='NARRATOR',voice='Charon',speech=text,emotion=roles[role])
     takes.append(t)
-    ids=['T46','T43'] if i in (4,16,22,33) else ['T43'] if i<=15 or i in (26,27) else ['T46']
+    ids=['T46','T43'] if i in (4,16,22,23,33) else ['T43'] if i<=15 or i in (26,27) else ['T46']
     env=ids[0]
     files=[f'creative/environments/handoff/{x}/scene.json' for x in ids]
     assert all((root/x).exists() for x in files)
     props='วอเทปเหลือง CH04 '+('จอสด ' if i in (17,22,33) or i>=34 else '')
-    if 'T43' in ids:props+=' บันได ชานพัก ราว บาร์ประตู' if 12<=i<=16 else ' ป้ายห้องช่าง ลิฟต์ ประตู 1204 ไฟทางลง'
+    if 'T43' in ids:props+=' บันได ชานพัก ราว บาร์ประตู' if 12<=i<=16 else ' ป้ายห้องช่าง กลอนแม่เหล็ก ลิฟต์ ประตู 1204 ไฟทางลง'
     if 'T46' in ids:props+=' ป้อม กระจก กาแฟ ใบลาออก สมุดเวร พัดลม สวิตช์ 12 CCTV'
-    if i>=36:props+=' เงาสะท้อน วอไฟแดง'
+    if i==4 or i>=36:props+=' เงาและวอไร้เทปมุมบิ่น ไฟแดง'
     asset='ADAPT ลบป้ายโรงพยาบาล '+'+'.join(ids)+' • MISSING '+props
     motion_id=None if m=='—' else m
     if motion_id: assert states[motion_id]!='MISSING'
@@ -98,13 +98,15 @@ for i,row in enumerate(source.decode().splitlines(),1):
     if i>=21 and i not in past:notes+=' • สวิตช์ 12 ลงค้าง'
     if i>=36:notes+=' • เงาเฉพาะกระจก ห้ามปรากฏตรง ๆ หรือเผยหน้า'
     notes+=' • '+device(i)
+    if i==33:notes='ย้อนแสงบันไดจาก S22–23 ขณะวอปัจจุบันยังพูด'
+    if i==29:notes='ภาพ P1.S09 ขวาถือวอเทปเหลือง เข็มวินาทีเดิน 3 ช่อง'
     s=dict(t,id=sid,takeId=t['id'],scene=scene,tc=tc(f)+'–'+tc(end),visual=visual,camera=camera,
            acting=acting,motion=motion_id,motionStatus=states.get(m,'MANUAL'),motionByActor={leadActor:m} if motion_id else {},
            cast=cast,storyTime=clock(i),view=view(i),voiceSource=voice_source(i) if text else '—',playback=i in past,radioProp=device(i),environmentLayers=ids,environment=env,candidateFiles=files,
            assetNeeds=asset,sfx=sfx,bgm=sound(i),pause=f'หัว {lead}f ท้าย {tail}f' if text else f'งดพากย์ {n}f',
            lead=lead,tail=tail,voiceWindow=window,continuity=notes,transition='ค้างต่อ' if i in (8,9,10,23,24,31,32,38) else 'ตัดดำท้าย' if i==39 else 'คัต',
            renderReady=False,status='HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง')
-    s['pictureRefs']={1:['P1.S42'],4:['P1.S36'],17:['P1.S15'],19:['P1.S16'],24:['P1.S09'],26:['P1.S41'],27:['S09'],29:['P1.S09'],32:['S24'],33:['S22','S23'],35:['S17'],38:['S35']}.get(i,[])
+    s['pictureRefs']={1:['P1.S42'],4:['P1.S36'],17:['P1.S15'],19:['P1.S16'],24:['P1.S09'],26:['P1.S41'],27:['S09','S10'],37:['P1.S27'],29:['P1.S09'],32:['S24'],33:['S22','S23'],35:['S17'],38:['S35']}.get(i,[])
     s['soundRefs']={1:['P1.S42'],4:['P1.S27'],17:['P1.S16'],24:['P1.S09'],32:['S09'],38:['S17']}.get(i,[])
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
@@ -145,7 +147,7 @@ assert all(('เงาชุดยาม' in str(sh['cast']))==(i>=36) for i,sh 
 for i,sh in enumerate(shots,1):
     for ref in sh['pictureRefs']+sh['soundRefs']:
         assert ref.split('.')[-1] in [x['id'] for x in (part1['shots'] if ref.startswith('P1.') else shots[:i-1])]
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -153,7 +155,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

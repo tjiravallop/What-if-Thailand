@@ -1,6 +1,6 @@
-# ช่องสี่หลังตีสอง • ภาค 2 (จบ) • Pack 02 ตอน 09 • R1
+# ช่องสี่หลังตีสอง • ภาค 2 (จบ) • Pack 02 ตอน 09 • R2
 
-[บทและตารางกำกับ](SCRIPT.md) · [Charon](voice.txt) · [Shot Plan](BANK54_P02_09_R1.json) · [ต้นฉบับ 29 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทและตารางกำกับ](SCRIPT.md) · [Charon](voice.txt) · [Shot Plan](BANK54_P02_09_R2.json) · [ต้นฉบับ 29 แถว](original.json) · [สมุดงาน](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 HOLD รอ 00 ตรวจบทและภาพ • 02:01 ที่ 24 fps • 39 ช็อต • 32 คิวเดี่ยว
 

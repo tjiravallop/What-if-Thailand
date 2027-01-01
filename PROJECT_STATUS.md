@@ -1,22 +1,24 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D
 
-[Bank54 • Pack 02 ตอน 09 ช่องสี่หลังตีสอง ภาค 2 จบ R1](episodes/standalone/bank54/pack02/09/README.md) • 39 ช็อต 121 วิ Charon 32 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Pack 02 • ผลตรวจ R2 ทั้ง 9 ตอน](episodes/standalone/bank54/pack02/AUDIT_R2.md) • 380 ช็อต 327 คิว เปลี่ยนคำพากย์ 28 คิว ตรวจเฟรมและต้นฉบับแล้ว • HOLD รอรีวิว ยังไม่สร้างเสียงหรือเรนเดอร์ • เก็บ JSON R1 สำหรับเทียบ
 
-[Bank54 • Pack 02 ตอน 08 ช่องสี่หลังตีสอง ภาค 1 R1](episodes/standalone/bank54/pack02/08/README.md) • 43 ช็อต 135 วิ Charon 39 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 09 ช่องสี่หลังตีสอง ภาค 2 จบ R2](episodes/standalone/bank54/pack02/09/README.md) • 39 ช็อต 121 วิ Charon 32 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 07 ค่าเสียเวลา R1](episodes/standalone/bank54/pack02/07/README.md) • 41 ช็อต 130 วิ Charon 37 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 08 ช่องสี่หลังตีสอง ภาค 1 R2](episodes/standalone/bank54/pack02/08/README.md) • 43 ช็อต 135 วิ Charon 39 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 06 เงินทอนความลับ R1](episodes/standalone/bank54/pack02/06/README.md) • 40 ช็อต 127 วิ Charon 36 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 07 ค่าเสียเวลา R2](episodes/standalone/bank54/pack02/07/README.md) • 41 ช็อต 130 วิ Charon 37 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 05 ผู้เช่าร่วม R1](episodes/standalone/bank54/pack02/05/README.md) • 48 ช็อต 150 วิ Charon 42 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 06 เงินทอนความลับ R2](episodes/standalone/bank54/pack02/06/README.md) • 40 ช็อต 127 วิ Charon 36 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 04 แบตเตอรี่ความอดทน R1](episodes/standalone/bank54/pack02/04/README.md) • 44 ช็อต 140 วิ Charon 36 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 05 ผู้เช่าร่วม R2](episodes/standalone/bank54/pack02/05/README.md) • 48 ช็อต 150 วิ Charon 42 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 03 ค่าลัดคิว R1](episodes/standalone/bank54/pack02/03/README.md) • 43 ช็อต 139 วิ Charon 37 คิว • HOLD รอ 00 ตรวจกฎค่ารอและตอนจบ ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 04 แบตเตอรี่ความอดทน R2](episodes/standalone/bank54/pack02/04/README.md) • 44 ช็อต 140 วิ Charon 36 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 02 กล้องล่วงหน้าสิบนาที R1](episodes/standalone/bank54/pack02/02/README.md) • 43 ช็อต 134 วิ Charon 35 คิว • HOLD รอรีวิวภาพและบท ยังไม่สร้างเสียงหรือเรนเดอร์
+[Bank54 • Pack 02 ตอน 03 ค่าลัดคิว R2](episodes/standalone/bank54/pack02/03/README.md) • 43 ช็อต 139 วิ Charon 37 คิว • HOLD รอ 00 ตรวจกฎค่ารอและตอนจบ ยังไม่สร้างเสียงหรือเรนเดอร์
 
-[Bank54 • Pack 02 ตอน 01 วงเล็บความจริง R1](episodes/standalone/bank54/pack02/01/README.md) • 39 ช็อต 134 วิ Charon 33 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือภาพ คงต้นฉบับแยกจากบทเกลา
+[Bank54 • Pack 02 ตอน 02 กล้องล่วงหน้าสิบนาที R2](episodes/standalone/bank54/pack02/02/README.md) • 43 ช็อต 134 วิ Charon 35 คิว • HOLD รอรีวิวภาพและบท ยังไม่สร้างเสียงหรือเรนเดอร์
+
+[Bank54 • Pack 02 ตอน 01 วงเล็บความจริง R2](episodes/standalone/bank54/pack02/01/README.md) • 39 ช็อต 134 วิ Charon 33 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือภาพ คงต้นฉบับแยกจากบทเกลา
 
 **[คิวตรวจความต่อเนื่อง 30 เรื่อง](episodes/continuity/README.md) • รอรีวิวภาพ** ใช้บทฐานเดิม 1,154 ช็อตและ 32 ช่วงเวลา ตรวจท่า EP001 ได้ 37 ช็อต มี 14 กลุ่มเตือน เปิด S17 และ S41–43 ก่อน คงคำพากย์และทุก Gate เดิม
 

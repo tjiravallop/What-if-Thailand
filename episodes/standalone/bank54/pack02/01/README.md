@@ -1,8 +1,8 @@
-# วงเล็บความจริง • Pack 02 ตอน 01 • Director’s Cut R1
+# วงเล็บความจริง • Pack 02 ตอน 01 • Director’s Cut R2
 
 **HOLD รอ 00 ตรวจ** เรื่องจบในตอน 134 วินาทีตามแผน 39 ช็อต 3,216 เฟรมที่ 24 fps เสียง Charon คนเดียว 33 คิว อีก 6 ช็อตงดพากย์
 
-[บทและตารางกำกับ](SCRIPT.md) · [คำพากย์](voice.txt) · [แผน OneScene](BANK54_P02_01_R1.json) · [ข้อความเดิม 26 แถว](original.json) · [แพ็กต้นทาง](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
+[บทและตารางกำกับ](SCRIPT.md) · [คำพากย์](voice.txt) · [แผน OneScene](BANK54_P02_01_R2.json) · [ข้อความเดิม 26 แถว](original.json) · [แพ็กต้นทาง](https://drive.google.com/open?id=1DeSKSBr59xQbdCPhaTP40APxWZztmPMQ)
 
 ## ข้อเสนอแก้บท
 
