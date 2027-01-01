@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>WIT TRUE F3 Modular Hospital Kit · Multi-Room Showcase</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1d3338; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+<script src="/creative/sets/f3_hospital_kit/f3_hospital_kit.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W; hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  const Kit = F3HospitalKit;
+  const world = Kit.createWorld(glCanvas, { width: W, height: H, fov: 46 });
+  const mats = Kit.createMaterials();
+
+  // --- ROOM A: Waiting Room H01 (built cleanly from modular Kit!) ---
+  const roomWaiting = new THREE.Group();
+  world.scene.add(roomWaiting);
+  Kit.buildRoomShell(roomWaiting, mats, { width: 8.6, depth: 9.8, height: 3.4 });
+  Kit.buildHospitalWall(roomWaiting, mats, { x: 0, z: -4.6, length: 8.6, height: 3.4, rotY: 0 });
+  Kit.buildHospitalWall(roomWaiting, mats, { x: -4.3, z: -1.8, length: 5.6, height: 3.4, rotY: Math.PI / 2 });
+  Kit.buildDoubleOPDDoor(roomWaiting, mats, { x: 0.85, z: -4.48 });
+  const qScreen = Kit.buildQueueScreen(roomWaiting, mats, { x: 0.85, y: 2.70, z: -4.42 });
+  Kit.buildTriageCounter(roomWaiting, mats, { x: -2.10, z: -3.15, width: 2.5, monitorSide: 'right' });
+  Kit.buildWaitingChairRow(roomWaiting, mats, { x: 0.55, z: -1.55, count: 4 });
+  Kit.buildWaitingChairRow(roomWaiting, mats, { x: 0.55, z: 0.15, count: 4 });
+  Kit.buildQueueKiosk(roomWaiting, mats, { x: -2.75, z: 0.85, rotY: 0.35 });
+  const pillar = Kit.buildPillarAndTrash(roomWaiting, mats, { x: 2.15, z: -0.75, showTicket: false });
+
+  // --- ROOM B: Exam Room H01 (T40-style — assembled from the EXACT SAME Kit!) ---
+  const roomExam = new THREE.Group();
+  roomExam.visible = false;
+  world.scene.add(roomExam);
+  Kit.buildRoomShell(roomExam, mats, { width: 5.6, depth: 6.2, height: 3.1, lightZ: [-1.0, 1.0] });
+  Kit.buildHospitalWall(roomExam, mats, { x: 0, z: -3.0, length: 5.6, height: 3.1, rotY: 0 });
+  Kit.buildHospitalWall(roomExam, mats, { x: -2.8, z: 0, length: 6.2, height: 3.1, rotY: Math.PI / 2 });
+  Kit.buildHospitalWall(roomExam, mats, { x: 2.8, z: 0, length: 6.2, height: 3.1, rotY: -Math.PI / 2 });
+  Kit.buildDoubleOPDDoor(roomExam, mats, { x: -1.10, z: -2.88 });
+  Kit.buildTriageCounter(roomExam, mats, { x: 1.55, z: -2.10, width: 1.9, monitorSide: 'left' });
+  Kit.buildExamBed(roomExam, mats, { x: 1.05, z: 0.35, rotY: Math.PI / 2 });
+  Kit.buildIVStand(roomExam, mats, { x: 0.15, z: -0.45 });
+
+  // --- ROOM C: Modular Prop Kit Lineup (Isometric Cutaway Reference) ---
+  const roomCatalog = new THREE.Group();
+  roomCatalog.visible = false;
+  world.scene.add(roomCatalog);
+  const catFloor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), mats.floor);
+  catFloor.rotation.x = -Math.PI / 2;
+  catFloor.receiveShadow = true;
+  roomCatalog.add(catFloor);
+  Kit.buildHospitalWall(roomCatalog, mats, { x: 0, z: -2.6, length: 6.8, height: 3.2 });
+  Kit.buildDoubleOPDDoor(roomCatalog, mats, { x: -1.45, z: -2.48 });
+  Kit.buildQueueScreen(roomCatalog, mats, { x: -1.45, y: 2.66, z: -2.42, queueNum: '085', channelText: 'เชิญช่องตรวจ 2', timeText: '20:44' });
+  Kit.buildTriageCounter(roomCatalog, mats, { x: 1.10, z: -1.55, width: 2.0, monitorSide: 'right' });
+  Kit.buildWaitingChairRow(roomCatalog, mats, { x: -1.30, z: 0.65, count: 3 });
+  Kit.buildQueueKiosk(roomCatalog, mats, { x: 0.05, z: 0.65, rotY: 0.15 });
+  Kit.buildExamBed(roomCatalog, mats, { x: 1.25, z: 0.95, rotY: 0 });
+  Kit.buildIVStand(roomCatalog, mats, { x: 1.95, z: 0.20 });
+
+  // --- Auto-calibrated Rig F Characters (168cm G01, 162cm Nurse, 160cm G03) ---
+  const nurse = Kit.createRigFStandee(world.scene, '19/19A', 1.62);
+  const g01   = Kit.createRigFStandee(world.scene, '03/03A', 1.68);
+  const g03   = Kit.createRigFStandee(world.scene, 'W16/T16', 1.60);
+
+  function drawHud(title, sub, tag) {
+    hud.clearRect(0, 0, W, H);
+    const s = W / 540;
+    hud.save();
+    const bx = 22 * s, by = 112 * s, bw = 310 * s, bh = 54 * s;
+    hud.fillStyle = 'rgba(20, 42, 48, 0.80)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = '#7ad2ce';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#eefaf8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(title, bx + 14 * s, by + 23 * s);
+    hud.fillStyle = '#9fe8e3';
+    hud.font = `600 ${Math.round(11 * s)}px monospace`;
+    hud.fillText(sub, bx + 14 * s, by + 42 * s);
+    hud.fillStyle = 'rgba(238,250,248,0.88)';
+    hud.textAlign = 'right';
+    hud.fillText(tag, W - 22 * s, by + 24 * s);
+    hud.restore();
+  }
+
+  function showMode(mode) {
+    roomWaiting.visible = mode === 'waiting';
+    roomExam.visible = mode === 'exam';
+    roomCatalog.visible = mode === 'catalog';
+
+    if (mode === 'waiting') {
+      world.setMood('dusk_1845');
+      qScreen.update('061', 'เชิญช่องตรวจ 1', '18:45');
+      pillar.ticket.visible = false;
+      nurse.place(-2.05, -3.55, true); nurse.draw(0, 0);
+      g01.place(-0.78, 1.55, true);    g01.draw(45, 0.25);
+      g03.place(1.05, 0.55, true);     g03.draw(315, 0);
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-0.20, 2.08, 7.20);
+      world.camera.lookAt(-0.12, 1.28, -1.80);
+      [nurse, g01, g03].forEach(a => a.faceCamera(world.camera));
+      world.renderer.render(world.scene, world.camera);
+      drawHud('ROOM 1 • โถงรอตรวจ (Waiting H01)', 'F3 Hospital Kit • 18:45 • Rig F 168/162/160cm', '1 / 3');
+    } else if (mode === 'exam') {
+      world.setMood('daylight');
+      nurse.place(0.95, -1.05, true);  nurse.draw(315, 0);
+      g01.place(-0.65, 0.85, true);    g01.draw(45, 0.15);
+      g03.place(0, 0, false);
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-1.35, 1.82, 4.15);
+      world.camera.lookAt(0.45, 1.18, -0.75);
+      [nurse, g01].forEach(a => a.faceCamera(world.camera));
+      world.renderer.render(world.scene, world.camera);
+      drawHud('ROOM 2 • ห้องตรวจ (Exam Room T40)', 'ใช้ Kit เดียวกัน + เตียงตรวจ + เสาน้ำเกลือ', '2 / 3');
+    } else if (mode === 'catalog') {
+      world.setMood('daylight');
+      nurse.place(1.00, -1.95, true);  nurse.draw(0, 0);
+      g01.place(-0.55, 1.85, true);    g01.draw(45, 0);
+      g03.place(0, 0, false);
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.00, 4.60, 9.60);
+      world.camera.lookAt(0.00, 0.95, -0.35);
+      [nurse, g01].forEach(a => a.faceCamera(world.camera));
+      world.renderer.render(world.scene, world.camera);
+      drawHud('MODULAR KIT • ชิ้นส่วนกลาง รพ. F3', 'ประตู + จอคิว + เคาน์เตอร์ + เก้าอี้ + ตู้คิว + เตียง + เสา IV', '3 / 3');
+    }
+  }
+
+  window.showMode = showMode;
+  F3Wardrobe.ready.then(() => {
+    nurse.calibrate();
+    g01.calibrate();
+    g03.calibrate();
+    showMode(params.get('mode') || 'waiting');
+    window.KIT_READY = true;
+  });
+})();
+</script>
+</body>
+</html>
