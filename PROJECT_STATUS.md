@@ -1,5 +1,7 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D
 
+[Bank54 • Pack 03 ตอน 02 ห้ามจอดรถหลังเที่ยงคืน R1](episodes/standalone/bank54/pack03/02/README.md) • 42 ช็อต 130 วิ Charon 38 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 03 ตอน 01 โควต้าคำว่า “ไม่เป็นไร” R1](episodes/standalone/bank54/pack03/01/README.md) • 43 ช็อต 130 วิ Charon 37 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Pack 02 • ผลตรวจ R2 ทั้ง 9 ตอน](episodes/standalone/bank54/pack02/AUDIT_R2.md) • 380 ช็อต 327 คิว เปลี่ยนคำพากย์ 28 คิว ตรวจเฟรมและต้นฉบับแล้ว • HOLD รอรีวิว ยังไม่สร้างเสียงหรือเรนเดอร์ • เก็บ JSON R1 สำหรับเทียบ
