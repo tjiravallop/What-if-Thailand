@@ -1,6 +1,9 @@
+const studioLight=window.labOptions?.studio===true
+let releaseStudio=null
 const T=THREE,V=(...a)=>new T.Vector3(...a),ink='#182337',lime='#abe044',gold='#ffd35a',white='#fff8e4'
 const canvas=(w,h)=>{let a=document.createElement('canvas');a.width=w;a.height=h;return a.getContext('2d',{willReadFrequently:true})}
 const g=canvas(540,960),{sin,cos,PI}=Math
+let labelProbe=null
 let projection,parts,sc,cam,n,cue,over,dispose=[]
 function mesh(geo,color,x,y,z,parent=sc) {
  const m=new T.Mesh(geo,new T.MeshBasicMaterial(typeof color=='object'?color:{color}))
@@ -8,6 +11,11 @@ function mesh(geo,color,x,y,z,parent=sc) {
 }
 function box(x,y,z,w,h,d,col,edge=false,parent=sc){
  const o=mesh(new T.BoxGeometry(w,h,d),col,x,y,z,parent)
+ if(studioLight && !o.material.map && !o.material.transparent){
+  const flat=o.material
+  o.material=new T.MeshStandardMaterial({color:flat.color,roughness:.72,metalness:.06})
+  flat.dispose()
+ }
  if(edge)o.add(new T.LineSegments(new T.EdgesGeometry(o.geometry),new T.LineBasicMaterial({color:ink,transparent:true,opacity:.65})))
  return o
 }
@@ -60,8 +68,9 @@ function actor(id,x,y,z,angle=0,action='idleBreath',u=.16,face='worry',mod=null,
  }
  setupHands(p,id)
  if(projection)projection(c,p);else c.setTransform(k,0,0,k,540,1184)
- if(projection&&window.labOptions?.dry){inspectPose(p,id);return}
- P9.drawPart(c,{angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action},p,'motion')
+ const outfit={angle,pair:pair.join('/'),face:id=='Z'?'infected':face,motion:action}
+ if(projection&&window.labOptions?.dry){inspectPose(p,id,outfit);return}
+ P9.drawPart(c,outfit,p,'motion')
  if(projection)return
  const o=plane(c.canvas,x,y+134*r,z,270*r,324*r)
  o.rotation.y=Math.atan2(cam.position.x-x,cam.position.z-z);o.renderOrder=3
@@ -89,11 +98,13 @@ function radio(x,y,z,yaw=0,rz=0,rx=0,sz=1){
  let r=OneSceneGLB.parseGLB(T,radioData,{ink:true}).group;r.position.set(x,y,z);r.rotation.set(rx,yaw,rz,'YXZ');r.scale.setScalar(sz);sc.add(r)
 }
 function draw(i,f){
+ if(releaseStudio){releaseStudio();releaseStudio=null}
  n=i;cue=sample(f);over=[];sc=new T.Scene();sc.background=new T.Color('#667f99');sc.fog=new T.Fog('#91a0b1',6,24)
  sc.add(new T.AmbientLight(0xffffff,.78));let l=new T.DirectionalLight(0xffebcc,1.27);l.position.set(2,6,3);sc.add(l)
  if([1,2,3,4,5,9,10,11,12,13,14,20,29,30,32,34].includes(n))station()
  else if([6,7,8,15,16,17,18].includes(n))street()
  else outside()
+ if(studioLight)releaseStudio=WitStudio.attach(T,renderer,sc)
  if(parts)prepareParts()
  renderer.render(sc,cam);g.drawImage(renderer.domElement,0,0)
  for(let fn of over)fn()
@@ -168,7 +179,7 @@ function station(){
  actor('01',.42,0,-1.26,315,'idleBreath',.24)
  }
 }
-function letter(c,str,x,y,k,col=white){c.font='bold '+k+'px "Noto Sans Thai"';c.textAlign='center';c.fillStyle=col;c.fillText(str,x,y)}
+function letter(c,str,x,y,k,col=white){c.font='bold '+k+'px "Noto Sans Thai"';c.textAlign='center';c.fillStyle=col;c.fillText(str,x,y);labelProbe?.text(c,str,x,y)}
 function wheel(x,y,z,r){
  for(let [d,k,col] of [[0,1,ink],[.025,.62,'#838c98'],[.04,.33,'#343e51'],[.052,.17,'#d5d7cc']])bar([x,y,z-.07],[x,y,z+d],r*k,col)
 }
@@ -359,7 +370,9 @@ function screen(n){
  letter(c,older?'คลิปก่อนหน้า  •  17:33':'อย่าไปอโศกนะ',280,249,older?36:46,white)
  letter(c,older?'ในขบวนรถไฟฟ้า':'ลงพร้อมพงษ์เลย!',280,315,44,gold)
  let image=older?img.guard:img.drop
- c.drawImage(image,0,older?130:300,540,542,24,362,512,512)
+ if(!image && window.labOptions?.dry){
+  if(labelProbe)flag('missingInsert',older?'S29':'S03',cue.frame)
+ }else c.drawImage(image,0,older?130:300,540,542,24,362,512,512)
  rect(c,38,382,213,53,'#0c172ce3',8);letter(c,older?'17:33  •  ในรถ':'17:50  •  อโศก',143,418,25)
  if(!older){c.globalAlpha=n===23?cue.channels.shareReveal:1;letter(c,'18.4K แชร์',144,946,35,lime)}
  else letter(c,'◀    00:03   ━━━   00:12',280,945,24)
@@ -373,6 +386,7 @@ function handScreen(){
  g.save();g.translate(x,y);g.rotate(close?0:n===36?.07:-.05);g.scale(k,k)
  if(!close)strokeHand(g,'M-168 79 Q-166 49 -126 30 L100 66 Q178 115 209 267 L269 542 L-59 542 L-53 327 Q-157 286 -165 181 Z','#dc904f',4)
  rect(g,-146,-269,292,545,'#111621',22);rect(g,-143,-266,286,539,'#8998a7',21);rect(g,-141,-264,282,535,ink,20)
+ labelProbe?.phone(g.getTransform())
  g.drawImage(screen(n),-132,-250,264,495)
  if(!close){
  const skin='#f2b16e'
@@ -383,6 +397,7 @@ function handScreen(){
  rect(g,l-15,7,21,21,'#ffd394',8);g.restore()
  }
  g.translate(n===36?49-36*(cue.channels.fingerStop-2):123,n===36?46:96-108*(cue.channels.swipe||cue.channels.closeAttempt||0));g.rotate(-.44)
+ labelProbe?.thumb(g.getTransform())
  rect(g,-29,-14,61,293,ink,26);rect(g,-26,-11,55,291,skin,25);rect(g,-16,1,34,44,'#ffd394',16);rect(g,-14,65,31,2,'#b67042')
  rect(g,-35,136,188,239,ink,53);rect(g,-32,139,181,236,skin,52)
  }

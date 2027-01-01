@@ -1,0 +1,56 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>What If Thailand • S36 route study</title>
+<body><script type="module">
+import {ExplainerStage} from '/core/runtime/stage.js'
+import {lerp} from '/core/runtime/motion.js'
+const {start,frames,keys}=window.WIT_CUE
+const st=new ExplainerStage({id:'wit-route',duration:frames/24,fps:24,lang:'th'})
+const c=st.ctx, W=st.W,H=st.H, portrait=W<H
+const lime='#c6ef62', cream='#fff9e9', muted='#9bbac6', ink='#0b2033'
+const stations=['พระโขนง','อ่อนนุช','บางจาก']
+const x=i=>W/2+(i-1)*W*.305
+const y=H*.51
+const text=(str,x,y,size,color=cream,align='center')=>st.drawText(str,x,y,
+  {family:'"Noto Sans Thai", sans-serif',weight:700,size,color,align})
+function line(a,b,color,width){
+ c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=color;c.fill()}
+function position(f){
+ let left=keys[0]
+ for(const right of keys.slice(1)){
+  if(f<=right[0])return lerp(left[1],right[1],(f-left[0])/(right[0]-left[0]))
+  left=right
+ }
+ return left[1]
+}
+st.start(t=>{
+ const f=start+Math.min(frames-1,Math.floor(t*24+1e-7))
+ const stop=position(f), cursor=x(3-stop)
+ const bg=c.createRadialGradient(cursor,y,10,cursor,y,W*.9)
+ bg.addColorStop(0,'#154755');bg.addColorStop(1,ink)
+ c.fillStyle=bg;c.fillRect(0,0,W,H)
+ c.lineCap='round'
+ for(let i=0;i<22;i++){
+   const a=(i*139+t*16)%(W+250)-250
+   line([a,H*.82],[a+190,H*.82-120],'#ffffff08',2)
+ }
+ text('WHAT IF  /  THAILAND',W*.09,H*.14,32,lime,'left')
+ text('S36',W*.91,H*.14,32,muted,'right')
+ line([W*.09,H*.18],[W*.91,H*.18],'#54707c',2)
+ text('สายสุขุมวิท',W/2,H*.32,portrait?88:72)
+ line([0,y],[W,y],'#587584',19)
+ line([cursor,y],[x(2),y],lime,19)
+ for(let i=0;i<3;i++){
+   const lit=stop>=3-i
+   dot(x(i),y,34,lit?lime:muted);dot(x(i),y,17,ink)
+   text('E'+(8+i),x(i),y-74,38,lit?lime:muted)
+   text(stations[i],x(i),y+115,portrait?48:54,lit?cream:muted)
+   text('0'+(3-i),x(i),y+191,42,lit?lime:muted)
+ }
+ c.strokeStyle=lime;c.lineWidth=5;c.beginPath();c.arc(cursor,y,47+6*Math.sin(t*6),0,7);c.stroke()
+ st.registerObstacleRect(cursor-54,y-54,cursor+54,y+54,{label:'station cursor'})
+ const edge=W*.09,end=W-edge
+ line([edge,H*.86],[end,H*.86],'#4b6573',6)
+ line([edge,H*.86],[lerp(edge,end,(f-start)/(frames-1)),H*.86],lime,6)
+})
+</script></body></html>

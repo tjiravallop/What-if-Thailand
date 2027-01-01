@@ -195,6 +195,7 @@ function movieFrame(i,f,r){
  if(lab?.dry){
   if(i===8)stopCamera(f)
   for(const member of cast)paintActor(member)
+  if(lab.readcheck)inspectLabels(i,t)
   inspectFrame();g.restore();return
  }
  if(i===8)moveTrain(f)
@@ -224,11 +225,7 @@ function movieFrame(i,f,r){
   g.save();g.translate(700-300*ease((f-743)/15),805);g.rotate(-.35)
   g.shadowBlur=32;g.shadowColor='#402616';rect(g,-155,-610,380,1200,'#35251f',182);g.restore()
  }
- for(const fn of over){
-  g.save()
-  if(fn===handScreen)g.translate(2*sin(6*t),6*sin(7*t)+((i===38)?260*cue.channels.lowerPhone-120:0))
-  fn();g.restore()
- }
+ drawOverlays(i,t)
  g.restore()
  const v=g.createRadialGradient(270,450,180,270,450,620)
  v.addColorStop(0,'#15223b00');v.addColorStop(1,'#0e1a313f');g.fillStyle=v;g.fillRect(0,0,540,960)
@@ -255,4 +252,12 @@ function prepareParts(){
   layer.drawImage(renderer.domElement,0,0);parts.layers.push(layer.canvas)
  }
  front.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()})
+}
+
+function drawOverlays(i,t){
+ for(const fn of over){
+  g.save()
+  if(fn===handScreen)g.translate(2*sin(6*t),6*sin(7*t)+((i===38)?260*cue.channels.lowerPhone-120:0))
+  fn();g.restore()
+ }
 }

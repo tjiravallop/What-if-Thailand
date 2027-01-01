@@ -2,6 +2,11 @@
 import argparse, hashlib, json, os, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+# Catalog, setup and standalone previews also work without the EP001 asset tree.
+if __name__=='__main__' and sys.argv[1:2]==['explainer']:
+    bridge=Path(__file__).resolve().parents[4]/'.agents/skills/wit-production/scripts/explainer/bridge.py'
+    raise SystemExit(subprocess.call([sys.executable,bridge,*sys.argv[2:]]))
+
 import numpy as np
 from stills import root, here, rows, art, mot, plan, rig, lib, engine
 
@@ -197,6 +202,31 @@ def partition(ids,nodes):
         min(buckets,key=cost).update(group)
     return buckets
 
+def check_insert(folder,ids):
+    from assemble import probe
+    from stills import locked
+    folder=folder.resolve()
+    job=json.loads((folder/'job.json').read_text())
+    video=folder/'video.mp4'
+    n=next((i for i in ids if rows[i-1]['id']==job.get('shot')),None)
+    if n is None or n in locked or n in parents or n in parents.values() or n in (6,7,8):
+        raise ValueError('Choose a matching non-reference shot without replay dependencies')
+    row=rows[n-1]
+    qa=json.loads((folder/'readcheck.json').read_text())
+    if job.get('source')=='wit-route' and job.get('cue',{}).get('keys')!=plan['shots'][n-1]['channels'].get('fingerStop'):
+        raise ValueError('Stale station cue')
+    if (job.get('action')!='preview' or not qa.get('passed') or not qa.get('aspects',{}).get('9:16',{}).get('passed') or
+        job.get('target')!=qa.get('target') or job.get('fps')!=24 or
+        job.get('sha256')!=hashof(video) or job.get('aspect')!='9:16' or
+        job.get('start')!=row['f0'] or job.get('frames')!=row['frames']):
+        raise ValueError('Mismatched insert, QA or digest')
+    v,=probe(video,True)
+    if (v['codec_name'],v['width'],v['height'],v['avg_frame_rate'],int(v['nb_read_frames']))!=(
+            'h264',540,960,'24/1',row['frames']):
+        raise ValueError('Use a silent 540x960 Lab preview at 24 fps')
+    return n,video
+
+
 def trial(ids):
     from assemble import probe
     from guide import guide
@@ -215,9 +245,12 @@ def trial(ids):
     print(target,count)
 
 def main():
+    global clips,work
     cli=argparse.ArgumentParser()
-    cli.add_argument('task',choices=['plan','render','probe','audit','review','assemble','preview','trial'])
+    cli.add_argument('task',choices=['plan','render','probe','audit','readcheck','review','assemble','preview','trial'])
     cli.add_argument('--minute',type=int,choices=range(1440),metavar='0..1439')
+    cli.add_argument('--insert',type=Path,help='review directory from explainer preview (trial only)')
+    cli.add_argument('--studio-light',action='store_true',help='isolated ACES + PMREM trial')
     cli.add_argument('--lod',action='store_true')
     cli.add_argument('--voice',type=Path,default=work/'voice')
     cli.add_argument('--groups',type=Path)
@@ -229,9 +262,24 @@ def main():
     args=cli.parse_args()
     if not 0<=args.node<args.nodes<=49:cli.error('node index out of range')
     if args.nodes>1 and args.task not in ('plan','render'):cli.error('partition only plan/render')
-    clips.mkdir(parents=True,exist_ok=True)
     opts=dict(lod=args.lod,minute=args.minute)
+    if args.insert or args.studio_light:
+        if not args.shots or (args.task!='trial' and (args.insert or args.task!='readcheck')):
+            cli.error('use trial --shots for inserts, trial/readcheck --shots for studio lighting')
+        import tempfile
+        work.mkdir(parents=True,exist_ok=True)
+        work=Path(tempfile.mkdtemp(prefix='variant-',dir=work))
+        clips=work/'clips'
+        opts.update(variant=work.name,studio=args.studio_light)
+    clips.mkdir(parents=True,exist_ok=True)
     task=args.task
+    if task=='readcheck':
+        selected=sorted(set(args.shots or range(1,50)))
+        if not set(selected)<=set(range(1,50)):cli.error('shots must be 1..49')
+        browser(dict(opts,dry=True,readcheck=True),selected)
+        report=json.loads((work/'readcheck.json').read_text())
+        print(work/'readcheck.json','review findings' if report['issues'] else 'no findings in measured areas')
+        return
     if task=='probe':return browser(dict(opts,probe=True))
     if task=='preview':return preview(args.video)
     if task=='review':
@@ -244,7 +292,13 @@ def main():
     if task=='trial' and (not args.shots or max(wanted)-min(wanted)+1!=len(wanted)):
         cli.error('trial needs consecutive --shots')
     if task=='audit':return browser(dict(opts,dry=True),sorted(wanted))
-    dirty=closure({i for i,s in shots.items() if not reusable(i,s['visualKey'])})
+    if args.insert:
+        index,video=check_insert(args.insert,wanted)
+        shutil.copyfile(video,clips/f'S{index:02}.mp4')
+        save(work/'insert.json',dict(shot=index,sha256=hashof(video),source=str(video),approved=False))
+        shots[index]['insertReviewOnly']=True
+        save(work/'film.json',dict(fps=24,internalOnly=True,commercialLicenseApproved=False,shots=shots))
+    dirty=closure({i for i,s in shots.items() if not s.get("insertReviewOnly") and not reusable(i,s['visualKey'])})
     selected=closure(wanted)
     selected.update(parents[i] for i in list(selected) if i in parents)
     selected=partition(selected,args.nodes)[args.node]

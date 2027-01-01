@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- [Explainer Video 4.0.0](.agents/skills/wit-production/references/explainer.md) · 133 แบบใน WORK/production_lab/tools แยกจาก Rig F · [Room404](creative/cutaway_ibl_demo/README.md) · [ผังทดลอง S36](.agents/skills/wit-production/scripts/explainer/route.html) · [REF_005](docs/references/REF_005_EXPLAINER_VIDEO_TECHNIQUES.md) ทั้งหมดสำหรับทดลองภายใน
+
 - EP001 V5.1 • [Rough Cut ต้นฉบับ 540×960](https://drive.google.com/file/d/1LCl188ApItt9aN8iUp_H20cZmmcEeYCJ/view) สำหรับ WORK/input/orig.mp4 ตรวจ SHA-256 ตรง 24a709a19e9381a387ac1c929535c142107bb4890a1ffcb6f5956b3109c73c9a ใช้เฉพาะช็อตที่ล็อกไว้ตาม NEXT_CHAT แยกจาก Pass04
 - EP001 V5.1 Rig F • คลิปทดลองภายใน F216–419 ใน WORK/shared/downloads ของเครื่องตรวจเท่านั้น ไม่มีอัปโหลด Drive รุ่นปกติ EP001_RigF_S06-S08_Guide.mp4 (SHA-256 d0e52b3bf492b979a90e696f0d1fb71bbeef6c0475719fe6b6670599828bbbd2), รุ่นเงียบครึ่งความเร็ว EP001_RigF_S06-S08_Slow.mp4 และภาพขยาย EP001_RigF_contact.jpg แผนเสียง EP001_V51_Gemini_TTS_TH.md เป็นรายการตรวจงบ ไม่มี WAV จริง
 

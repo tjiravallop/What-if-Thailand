@@ -1,5 +1,7 @@
 # EP001 V5.1 • ภาพตรวจรายช็อต
 
+[Explainer Video 4.0.0](../../../../.agents/skills/wit-production/references/explainer.md) • lab.py explainer, readcheck, trial --insert และ --studio-light สำหรับทดลองแยก
+
 สำหรับตรวจภายในเท่านั้น อนุมัติให้ทำรอบตรวจการเคลื่อนไหว ใช้ช็อตลิสต์ 47b18b5 เป็นฐาน ภาพสีเขียว 6 ช็อตมาจาก Rough Cut ต้นทาง ภาพสีส้ม 43 ช็อตจัดใหม่ด้วย Three.js และ P9 ใช้ภาพนิ่งตรวจการจัดเฟรม แยกจากการตรวจการเคลื่อนไหวและเสียงด้านล่าง
 
 ## Reproduce

@@ -1,8 +1,10 @@
 # 00 ต้น • รับงาน What If Thailand ต่อจากเจมส์
 
+**ส่วนเสริมล่าสุดบน wit/ep001/rig-f-review** ใช้คู่มือ [Explainer Video 4.0.0](.agents/skills/wit-production/references/explainer.md) และ REF_005 จาก agy ก่อนเปิดงานแสง ภาพแทรก หรือ QA มือถือ คงคอมมิตแก้แขน 4a7cfa7 ไว้ด้วย ฐาน approved-f เดี่ยวไม่มีส่วนเสริมนี้
+
 ## ข้อความเปิดแชท คัดลอกได้เลย
 
-> ต้น ทำงานต่อใน repo tjiravallop/What-if-Thailand ใช้ branch wit/rig/approved-f ตรวจ Git และอ่าน PROJECT_STATUS.md กับ NEXT_CHAT.md บน branch นี้ก่อน ดูคำสั่งล่าสุดของเจมส์เป็นหลัก ใช้ Rig F ที่ผ่านแล้วและบท EP001 V5.1 ทำงานในพื้นที่แยก รักษา Pass04 ไว้ ต้นรับผิดชอบภาพรวมคนเดียว เว้นแต่เจมส์สั่งให้แบ่งทีม ถ้าเริ่มทำภาพต่อ ให้ตรวจ S06–07 ในกล้องจริงก่อน แล้วส่งคลิปสั้นให้ดู อย่าเปิดงานระบบใหม่เอง
+> ต้น ทำงานต่อใน repo tjiravallop/What-if-Thailand ใช้ branch wit/ep001/rig-f-review สำหรับส่วนเสริมและเทียบกับฐาน wit/rig/approved-f ตรวจ Git และอ่าน PROJECT_STATUS.md กับ NEXT_CHAT.md บน branch นี้ก่อน ดูคำสั่งล่าสุดของเจมส์เป็นหลัก ใช้ Rig F ที่ผ่านแล้วและบท EP001 V5.1 ทำงานในพื้นที่แยก รักษา Pass04 ไว้ ต้นรับผิดชอบภาพรวมคนเดียว เว้นแต่เจมส์สั่งให้แบ่งทีม ถ้าเริ่มทำภาพต่อ ให้ตรวจ S06–07 ในกล้องจริงก่อน แล้วส่งคลิปสั้นให้ดู อย่าเปิดงานระบบใหม่เอง
 
 [เปิดสาขาทำงานบน GitHub](https://github.com/tjiravallop/What-if-Thailand/tree/wit/rig/approved-f) · [สรุปฉบับใน repo](https://github.com/tjiravallop/What-if-Thailand/blob/wit/rig/approved-f/NEXT_CHAT.md)
 

@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP Demo · 3D Room Cutaway + PMREM IBL + WIT Rig F</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #070d16; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<!-- Offline local Three.js + WIT Rig F / P9 stack (matched revision from wit/rig/approved-f) -->
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+
+<script src="/.agents/skills/wit-production/scripts/explainer/studio.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const USE_IBL = params.get('ibl') !== '0';
+  const SHOW_HUD = params.get('hud') !== '0';
+  const PAIR = params.get('pair') || '02/02A';
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+  const FPS = 24;
+  const TOTAL_FRAMES = 120; // 5.0 seconds
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W;
+  hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  // --- Deterministic helpers ---
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (a, b, x) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  function makeRng(seedStr) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return () => {
+      h += 0x6D2B79F5;
+      let t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // --- 1. WebGLRenderer with ACES Filmic + PCFSoftShadowMap (MIT pattern from explainer-video) ---
+  const renderer = new THREE.WebGLRenderer({
+    canvas: glCanvas,
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true,
+    powerPreference: 'high-performance',
+  });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+  } else {
+    renderer.outputEncoding = THREE.sRGBEncoding;
+  }
+  renderer.toneMapping = USE_IBL ? THREE.ACESFilmicToneMapping : THREE.LinearToneMapping;
+  renderer.toneMappingExposure = USE_IBL ? 1.14 : 0.96;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(USE_IBL ? '#08101a' : '#101822');
+  scene.fog = new THREE.FogExp2(USE_IBL ? '#0b1624' : '#101822', USE_IBL ? 0.022 : 0.014);
+
+  // --- 2. Procedural PMREM Studio IBL (zero .hdr files — adapted from explainer-video MIT) ---
+  // ?ibl=1&reflection=0 retains the same lighting, fog, exposure and tone curve.
+  const reflection = USE_IBL && params.get('reflection') !== '0';
+  if (USE_IBL) {
+    const release = WitStudio.attach(THREE,renderer,scene,{reflection});
+    window.addEventListener('pagehide', release, { once:true });
+  }
+
+
+  // --- 3. Motivated 3-Point + Practical Lighting ---
+  const hemi = new THREE.HemisphereLight(
+    USE_IBL ? 0x9ec5e8 : 0x7d92a8,
+    USE_IBL ? 0x161922 : 0x222630,
+    USE_IBL ? 0.55 : 0.78
+  );
+  scene.add(hemi);
+
+  const keySun = new THREE.DirectionalLight(USE_IBL ? 0xd0e8ff : 0xc8d8e8, USE_IBL ? 1.85 : 1.35);
+  keySun.position.set(5.5, 9.2, 4.4);
+  keySun.castShadow = true;
+  keySun.shadow.mapSize.set(2048, 2048);
+  keySun.shadow.camera.near = 0.5;
+  keySun.shadow.camera.far = 26;
+  keySun.shadow.camera.left = -5.5;
+  keySun.shadow.camera.right = 5.5;
+  keySun.shadow.camera.top = 5.5;
+  keySun.shadow.camera.bottom = -5.5;
+  keySun.shadow.bias = -0.00035;
+  keySun.shadow.normalBias = 0.018;
+  scene.add(keySun);
+
+  const rimLight = new THREE.DirectionalLight(0x7be0ff, USE_IBL ? 2.15 : 0.45);
+  rimLight.position.set(-5.8, 3.6, -6.2);
+  scene.add(rimLight);
+
+  // Warm practical desk lamp inside Room 404
+  const deskLampLight = new THREE.PointLight(0xffb45c, USE_IBL ? 3.2 : 1.8, 7.5, 1.8);
+  deskLampLight.position.set(1.38, 1.25, -1.32);
+  deskLampLight.castShadow = true;
+  deskLampLight.shadow.mapSize.set(1024, 1024);
+  deskLampLight.shadow.bias = -0.0006;
+  scene.add(deskLampLight);
+
+  // Corridor sodium/warm light spilling through open door 404
+  const corridorLight = new THREE.PointLight(0xffc982, USE_IBL ? 2.0 : 1.0, 5.5, 1.8);
+  corridorLight.position.set(-2.65, 2.25, -1.25);
+  scene.add(corridorLight);
+
+  // Subtle red CCTV indicator bounce
+  const cctvBounce = new THREE.PointLight(0xff2a44, 0.7, 2.8, 2.0);
+  cctvBounce.position.set(1.88, 2.52, -1.85);
+  scene.add(cctvBounce);
+
+  // --- 4. Procedural Canvas Textures + Beveled Auto-Instancing (Fern-inspired MIT pattern) ---
+  function makeCanvasTex(w, h, paint, repeatX = 1, repeatY = 1) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    paint(c.getContext('2d'), w, h);
+    const tex = new THREE.CanvasTexture(c);
+    if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repeatX, repeatY);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  const rng = makeRng('room-404-bkk');
+  const plasterTex = makeCanvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#c9ccd0';
+    g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4000; i++) {
+      const v = 188 + Math.floor(rng() * 34);
+      g.fillStyle = `rgba(${v},${v+2},${v+5},0.16)`;
+      g.fillRect(rng() * w, rng() * h, 2 + rng() * 3, 2 + rng() * 3);
+    }
+  }, 2, 2);
+
+  const woodTex = makeCanvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#6c4932';
+    g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 3) {
+      const d = (rng() - 0.5) * 18;
+      g.fillStyle = `rgb(${106 + d},${72 + d * 0.7},${48 + d * 0.5})`;
+      g.fillRect(0, y, w, 3);
+    }
+  }, 1, 1);
+
+  const doorPlateTex = makeCanvasTex(256, 128, (g, w, h) => {
+    g.fillStyle = '#18222f';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#d8a95b';
+    g.lineWidth = 8;
+    g.strokeRect(8, 8, w - 16, h - 16);
+    g.fillStyle = '#f5d491';
+    g.font = 'bold 72px system-ui, sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('404', w / 2, h / 2 + 4);
+  });
+
+  const screenTex = makeCanvasTex(256, 160, (g, w, h) => {
+    g.fillStyle = '#0c1826';
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = '#142b42';
+    g.fillRect(10, 10, w - 20, 26);
+    g.fillStyle = '#ff3852';
+    g.beginPath(); g.arc(26, 23, 6, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#dbeafe';
+    g.font = 'bold 14px monospace';
+    g.fillText('CAM 04 • LIVE 02:14', 40, 28);
+    g.strokeStyle = '#38bdf8';
+    g.lineWidth = 2;
+    g.strokeRect(18, 48, 120, 90);
+    g.fillStyle = 'rgba(56,189,248,0.16)';
+    g.fillRect(18, 48, 120, 90);
+    g.fillStyle = '#93c5fd';
+    g.font = '12px monospace';
+    g.fillText('MOTION DETECTED', 148, 72);
+    g.fillStyle = '#f87171';
+    g.fillText('ROOM 404', 148, 94);
+    g.fillStyle = '#64748b';
+    g.fillText('24 FPS • REC', 148, 118);
+  });
+
+  // Materials — metallic & brushed surfaces show dramatic IBL highlights!
+  const mat = (opts) => new THREE.MeshStandardMaterial({
+    envMapIntensity: USE_IBL ? (opts.envMapIntensity ?? 1.15) : 0.0,
+    ...opts,
+  });
+  const mWall = mat({ color: '#9ba6b4', map: plasterTex, roughness: 0.84, metalness: 0.04 });
+  const mWallOuter = mat({ color: '#3b4a5a', roughness: 0.72, metalness: 0.14 });
+  const mCutSteel = mat({ color: '#536878', roughness: 0.34, metalness: 0.76, envMapIntensity: 1.45 });
+  const mCutDark = mat({ color: '#131d27', roughness: 0.55, metalness: 0.35 });
+  const mTileA = mat({ color: '#505e6e', roughness: 0.32, metalness: 0.18, envMapIntensity: 1.1 });
+  const mTileB = mat({ color: '#445160', roughness: 0.36, metalness: 0.16, envMapIntensity: 1.0 });
+  const mCorridorTile = mat({ color: '#333d4a', roughness: 0.42, metalness: 0.15 });
+  const mWood = mat({ color: '#7a5238', map: woodTex, roughness: 0.52, metalness: 0.08 });
+  const mDarkWood = mat({ color: '#3c281c', roughness: 0.58, metalness: 0.08 });
+  const mSteel = mat({ color: '#9eb1be', roughness: 0.24, metalness: 0.86, envMapIntensity: 1.65 });
+  const mBrass = mat({ color: '#d9a453', roughness: 0.26, metalness: 0.88, envMapIntensity: 1.7 });
+  const mMattress = mat({ color: '#d8dee6', roughness: 0.90, metalness: 0.02 });
+  const mDuvet = mat({ color: '#345373', roughness: 0.86, metalness: 0.02 });
+  const mPillow = mat({ color: '#eef2f6', roughness: 0.88, metalness: 0.02 });
+  const mAC = mat({ color: '#dce4ec', roughness: 0.30, metalness: 0.18, envMapIntensity: 1.2 });
+  const mDarkMetal = mat({ color: '#1b242f', roughness: 0.35, metalness: 0.78, envMapIntensity: 1.4 });
+  const mGlass = mat({ color: '#72b4e8', roughness: 0.12, metalness: 0.15, transparent: true, opacity: 0.36, envMapIntensity: 1.8 });
+  const mWarmGlow = new THREE.MeshBasicMaterial({ color: '#ffd996' });
+  const mCoolGlow = new THREE.MeshBasicMaterial({ color: '#c4f1ff' });
+  const mRedLed = new THREE.MeshBasicMaterial({ color: '#ff2344' });
+  const mGreenLed = new THREE.MeshBasicMaterial({ color: '#34d399' });
+  const mDoorPlate = mat({ map: doorPlateTex, roughness: 0.32, metalness: 0.65 });
+  const mScreen = new THREE.MeshBasicMaterial({ map: screenTex });
+
+  // Rounded-edge unit box geometry (Fern bevel trick — edges catch specular IBL & rim light!)
+  function makeBeveledUnitBox() {
+    const geo = new THREE.BoxGeometry(1, 1, 1, 3, 3, 3);
+    const p = geo.attributes.position;
+    const n = geo.attributes.normal;
+    const v = new THREE.Vector3();
+    const core = new THREE.Vector3();
+    const edge = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      core.set(Math.sign(v.x), Math.sign(v.y), Math.sign(v.z)).multiplyScalar(0.468);
+      edge.copy(v).sub(core);
+      if (Math.abs(edge.x) > 0.1) edge.x = 0;
+      if (Math.abs(edge.y) > 0.1) edge.y = 0;
+      if (Math.abs(edge.z) > 0.1) edge.z = 0;
+      edge.normalize();
+      n.setXYZ(i, edge.x, edge.y, edge.z);
+      core.addScaledVector(edge, 0.032);
+      p.setXYZ(i, core.x, core.y, core.z);
+    }
+    return geo;
+  }
+
+  const geoBox = new THREE.BoxGeometry(1, 1, 1);
+  const geoBevel = makeBeveledUnitBox();
+  const geoCyl = new THREE.CylinderGeometry(1, 1, 1, 20);
+  const geoSphere = new THREE.SphereGeometry(1, 18, 14);
+
+  // Auto-Instancing batcher (explainer-video Fern pattern)
+  const batches = new Map();
+  const dummy = new THREE.Object3D();
+  let totalPartsCount = 0;
+
+  function part(parent, geo, material, x, y, z, w, h, d, rx = 0, ry = 0, rz = 0) {
+    const key = `${parent.id}/${geo.id}/${material.id}`;
+    if (!batches.has(key)) batches.set(key, { parent, geo, material, matrices: [] });
+    dummy.position.set(x, y, z);
+    dummy.rotation.set(rx, ry, rz);
+    dummy.scale.set(w, h, d);
+    dummy.updateMatrix();
+    batches.get(key).matrices.push(dummy.matrix.clone());
+    totalPartsCount++;
+  }
+  const box = (p, m, x, y, z, w, h, d, ry = 0) => part(p, geoBox, m, x, y, z, w, h, d, 0, ry, 0);
+  const bevel = (p, m, x, y, z, w, h, d, ry = 0) => part(p, geoBevel, m, x, y, z, w, h, d, 0, ry, 0);
+  const cyl = (p, m, x, y, z, r, len, axis = 'y') =>
+    part(p, geoCyl, m, x, y, z, r, len, r, axis === 'z' ? Math.PI / 2 : 0, 0, axis === 'x' ? Math.PI / 2 : 0);
+
+  let instancedBatchCount = 0;
+  function assembleBatches() {
+    for (const { parent, geo, material, matrices } of batches.values()) {
+      const im = new THREE.InstancedMesh(geo, material, matrices.length);
+      for (let i = 0; i < matrices.length; i++) im.setMatrixAt(i, matrices[i]);
+      const isGlow = material.isMeshBasicMaterial;
+      im.castShadow = !isGlow;
+      im.receiveShadow = !isGlow;
+      parent.add(im);
+      instancedBatchCount++;
+    }
+    batches.clear();
+  }
+
+  // --- 5. Build Isometric 3D Room 404 Cutaway (Thai Condo / Dorm) ---
+  const room = new THREE.Group();
+  scene.add(room);
+
+  // Room dimensions: x in [-2.2, 2.2] (4.4m wide), z in [-2.2, 2.2] (4.4m deep), height 2.95m
+  // Left wall (x = -2.2) has doorway to outside corridor (x in [-3.4, -2.2])
+  // Back wall (z = -2.2) has AC unit + frosted window + CCTV corner
+  // Front-right (x = +2.2) & front (z = +2.2) are CUT AWAY low plinths with steel section reveals!
+
+  // Structural base slab (plinth cutaway)
+  bevel(room, mCutDark, -0.5, -0.18, 0.0, 5.9, 0.34, 4.9);
+  bevel(room, mCutSteel, -0.5, -0.015, 0.0, 5.96, 0.035, 4.96);
+
+  // Floor tiles inside Room 404 (8x8 beveled glossy-matte tiles -> 1 InstancedMesh per color!)
+  const tileSize = 0.54;
+  for (let ix = 0; ix < 8; ix++) {
+    for (let iz = 0; iz < 8; iz++) {
+      const tx = -2.16 + (ix + 0.5) * tileSize;
+      const tz = -2.16 + (iz + 0.5) * tileSize;
+      const tm = (ix + iz) % 2 === 0 ? mTileA : mTileB;
+      bevel(room, tm, tx, 0.015, tz, tileSize - 0.016, 0.03, tileSize - 0.016);
+    }
+  }
+  // Outside corridor strip (x in [-3.4, -2.2])
+  for (let ix = 0; ix < 2; ix++) {
+    for (let iz = 0; iz < 8; iz++) {
+      const tx = -3.30 + (ix + 0.5) * 0.54;
+      const tz = -2.16 + (iz + 0.5) * tileSize;
+      bevel(room, mCorridorTile, tx, 0.015, tz, 0.52, 0.03, 0.52);
+    }
+  }
+
+  // Back Wall (z = -2.28) with window opening at x in [-0.75, 0.55], y in [1.15, 2.35]
+  box(room, mWall, -1.48, 1.48, -2.28, 1.48, 2.96, 0.22); // left of window
+  box(room, mWall, 1.40, 1.48, -2.28, 1.72, 2.96, 0.22);  // right of window
+  box(room, mWall, -0.10, 0.57, -2.28, 1.32, 1.15, 0.22); // below window
+  box(room, mWall, -0.10, 2.66, -2.28, 1.32, 0.62, 0.22); // above window
+  // Metallic architectural cutaway cap along top & right cut edge of back wall
+  bevel(room, mCutSteel, 0.0, 2.97, -2.28, 4.62, 0.055, 0.26);
+  bevel(room, mCutSteel, 2.27, 1.48, -2.28, 0.055, 3.00, 0.26);
+  // Baseboard along back wall
+  bevel(room, mDarkWood, 0.0, 0.09, -2.15, 4.38, 0.14, 0.04);
+
+  // Window frame + mullions + glass + moonlit sill
+  bevel(room, mDarkMetal, -0.10, 1.15, -2.26, 1.34, 0.06, 0.24);
+  bevel(room, mDarkMetal, -0.10, 2.35, -2.26, 1.34, 0.06, 0.24);
+  bevel(room, mDarkMetal, -0.75, 1.75, -2.26, 0.06, 1.24, 0.24);
+  bevel(room, mDarkMetal, 0.55, 1.75, -2.26, 0.06, 1.24, 0.24);
+  bevel(room, mSteel, -0.10, 1.75, -2.26, 0.035, 1.16, 0.05);
+  bevel(room, mSteel, -0.10, 1.75, -2.26, 1.26, 0.03, 0.05);
+  const windowGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 1.14), mGlass);
+  windowGlass.position.set(-0.10, 1.75, -2.26);
+  room.add(windowGlass);
+
+  // Left Wall (x = -2.24) with Doorway at z in [-1.62, -0.64], y in [0, 2.15]
+  box(room, mWall, -2.24, 1.48, -1.96, 0.20, 2.96, 0.68); // behind door
+  box(room, mWall, -2.24, 1.48, 0.80, 0.20, 2.96, 2.88);  // front half
+  box(room, mWall, -2.24, 2.56, -1.13, 0.20, 0.80, 1.00); // transom above door
+  bevel(room, mCutSteel, -2.24, 2.97, 0.0, 0.25, 0.055, 4.62);
+  bevel(room, mCutSteel, -2.24, 1.48, 2.26, 0.25, 3.00, 0.055);
+  bevel(room, mDarkWood, -2.12, 0.09, 0.80, 0.04, 0.14, 2.82);
+
+  // Low architectural cutaway wall stubs on front & right (shows thickness cleanly!)
+  box(room, mWallOuter, 2.24, 0.14, 0.0, 0.16, 0.28, 4.56);
+  bevel(room, mCutSteel, 2.24, 0.29, 0.0, 0.20, 0.04, 4.62);
+  box(room, mWallOuter, 0.0, 0.14, 2.24, 4.56, 0.28, 0.16);
+  bevel(room, mCutSteel, 0.0, 0.29, 2.24, 4.62, 0.04, 0.20);
+
+  // Door frame + ajar wooden door 404 + brass handle + room plate
+  bevel(room, mDarkWood, -2.24, 1.08, -1.62, 0.24, 2.16, 0.06);
+  bevel(room, mDarkWood, -2.24, 1.08, -0.64, 0.24, 2.16, 0.06);
+  bevel(room, mDarkWood, -2.24, 2.16, -1.13, 0.24, 0.07, 1.04);
+  // Door swung inward 58 degrees
+  const doorPivot = new THREE.Group();
+  doorPivot.position.set(-2.14, 0, -1.58);
+  doorPivot.rotation.y = 0.96;
+  room.add(doorPivot);
+  const doorMesh = new THREE.Mesh(geoBevel, mWood);
+  doorMesh.scale.set(0.055, 2.10, 0.90);
+  doorMesh.position.set(0.02, 1.06, 0.45);
+  doorMesh.castShadow = doorMesh.receiveShadow = true;
+  doorPivot.add(doorMesh);
+  const handle = new THREE.Mesh(geoCyl, mBrass);
+  handle.scale.set(0.022, 0.14, 0.022);
+  handle.rotation.z = Math.PI / 2;
+  handle.position.set(0.02, 1.02, 0.78);
+  handle.castShadow = true;
+  doorPivot.add(handle);
+  // Room 404 plaque mounted on corridor side of left wall
+  const plateMesh = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, 0.28), mDoorPlate);
+  plateMesh.position.set(-2.36, 1.65, -0.32);
+  room.add(plateMesh);
+
+  // Corridor ceiling light fixture
+  bevel(room, mDarkMetal, -2.78, 2.84, -1.13, 0.46, 0.07, 0.85);
+  bevel(room, mWarmGlow, -2.78, 2.79, -1.13, 0.36, 0.03, 0.72);
+
+  // --- Room Furniture (all solid 3D with bevels & metallic hardware to showcase IBL) ---
+  // 1. Single Bed (front-left inside room: x in [-1.95, -0.82], z in [0.22, 2.02])
+  bevel(room, mDarkWood, -1.42, 0.16, 1.12, 1.14, 0.20, 1.82); // base frame
+  bevel(room, mDarkWood, -1.96, 0.56, 1.12, 0.08, 0.86, 1.82); // headboard
+  bevel(room, mMattress, -1.42, 0.36, 1.12, 1.06, 0.22, 1.74); // mattress
+  bevel(room, mDuvet, -1.36, 0.41, 1.32, 1.10, 0.18, 1.28);    // folded duvet
+  bevel(room, mPillow, -1.72, 0.52, 0.72, 0.36, 0.12, 0.56);   // pillow
+
+  // 2. Study Desk + Chair + Laptop + Brass Desk Lamp (back-right: x=1.35, z=-1.52)
+  bevel(room, mWood, 1.32, 0.75, -1.52, 1.36, 0.06, 0.68); // desktop
+  for (const lx of [0.70, 1.94]) {
+    for (const lz of [-1.80, -1.24]) {
+      cyl(room, mSteel, lx, 0.37, lz, 0.024, 0.74, 'y'); // chrome legs catch IBL!
+    }
+  }
+  // Chair tucked slightly angled
+  bevel(room, mDarkMetal, 1.22, 0.45, -0.92, 0.44, 0.05, 0.44, 0.28);
+  bevel(room, mDarkMetal, 1.26, 0.76, -0.74, 0.42, 0.42, 0.05, 0.28);
+  cyl(room, mSteel, 1.22, 0.24, -0.92, 0.025, 0.42, 'y');
+  bevel(room, mSteel, 1.22, 0.05, -0.92, 0.46, 0.04, 0.06, 0.28);
+  bevel(room, mSteel, 1.22, 0.05, -0.92, 0.06, 0.04, 0.46, 0.28);
+
+  // Laptop with glowing CCTV screen
+  bevel(room, mSteel, 1.05, 0.795, -1.50, 0.42, 0.02, 0.28, -0.14);
+  const lid = new THREE.Group();
+  lid.position.set(1.03, 0.805, -1.63);
+  lid.rotation.y = -0.14;
+  lid.rotation.x = -0.22;
+  room.add(lid);
+  const lidBody = new THREE.Mesh(geoBevel, mSteel);
+  lidBody.scale.set(0.42, 0.27, 0.016);
+  lidBody.position.set(0, 0.135, 0);
+  lidBody.castShadow = true;
+  lid.add(lidBody);
+  const lidScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.23), mScreen);
+  lidScreen.position.set(0, 0.135, 0.010);
+  lid.add(lidScreen);
+
+  // Metallic Brass Desk Lamp (shines warmly on desk & reflects IBL)
+  cyl(room, mBrass, 1.66, 0.80, -1.60, 0.10, 0.03, 'y');
+  cyl(room, mBrass, 1.66, 1.02, -1.62, 0.014, 0.44, 'y');
+  bevel(room, mDarkMetal, 1.54, 1.22, -1.54, 0.22, 0.12, 0.16, -0.35);
+  bevel(room, mWarmGlow, 1.52, 1.17, -1.52, 0.16, 0.03, 0.11, -0.35);
+
+  // 3. Thai Wall-Mounted Split AC Unit above desk (with instanced louver slats!)
+  bevel(room, mAC, 1.32, 2.38, -2.04, 1.08, 0.30, 0.24);
+  bevel(room, mDarkMetal, 1.32, 2.27, -1.93, 0.96, 0.045, 0.03);
+  for (let i = 0; i < 6; i++) {
+    bevel(room, mSteel, 0.90 + i * 0.168, 2.40, -1.915, 0.12, 0.012, 0.012);
+  }
+  bevel(room, mGreenLed, 1.76, 2.31, -1.915, 0.03, 0.016, 0.012);
+
+  // 4. Wall Fluorescent Strip above window
+  bevel(room, mDarkMetal, -0.10, 2.66, -2.14, 1.18, 0.07, 0.10);
+  bevel(room, mCoolGlow, -0.10, 2.62, -2.11, 1.06, 0.03, 0.045);
+
+  // 5. Corner CCTV Dome/Bullet Camera (back-right corner looking diagonally at our character!)
+  const cctvGroup = new THREE.Group();
+  cctvGroup.position.set(2.00, 2.64, -2.00);
+  room.add(cctvGroup);
+  const cctvMount = new THREE.Mesh(geoBevel, mDarkMetal);
+  cctvMount.scale.set(0.10, 0.10, 0.18);
+  cctvGroup.add(cctvMount);
+  const cctvHead = new THREE.Group();
+  cctvHead.position.set(-0.08, -0.06, 0.08);
+  cctvGroup.add(cctvHead);
+  const cctvBody = new THREE.Mesh(geoBevel, mAC);
+  cctvBody.scale.set(0.13, 0.11, 0.24);
+  cctvBody.castShadow = true;
+  cctvHead.add(cctvBody);
+  const cctvLens = new THREE.Mesh(geoCyl, mDarkMetal);
+  cctvLens.scale.set(0.042, 0.04, 0.042);
+  cctvLens.rotation.x = Math.PI / 2;
+  cctvLens.position.set(0, 0, 0.12);
+  cctvHead.add(cctvLens);
+  const cctvLed = new THREE.Mesh(geoSphere, mRedLed);
+  cctvLed.scale.setScalar(0.016);
+  cctvLed.position.set(0.04, 0.032, 0.122);
+  cctvHead.add(cctvLed);
+
+  // Subtle volumetric CCTV scan cone
+  const coneGeo = new THREE.ConeGeometry(0.95, 2.8, 24, 1, true);
+  coneGeo.translate(0, -1.4, 0);
+  coneGeo.rotateX(-Math.PI / 2);
+  const coneMat = new THREE.MeshBasicMaterial({
+    color: '#ff304f',
+    transparent: true,
+    opacity: 0.075,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const cctvCone = new THREE.Mesh(coneGeo, coneMat);
+  cctvCone.position.set(0, 0, 0.13);
+  cctvHead.add(cctvCone);
+
+  // Finalize all batched InstancedMeshes!
+  assembleBatches();
+
+  // --- 6. OUR REAL WIT CHARACTER + RIG F / P9 (True HD-2D Smart Standee with Real Shadow!) ---
+  const rigCanvas = document.createElement('canvas');
+  rigCanvas.width = 640;
+  rigCanvas.height = 640;
+  const rigCtx = rigCanvas.getContext('2d');
+  const rigTex = new THREE.CanvasTexture(rigCanvas);
+  if ('colorSpace' in rigTex && THREE.SRGBColorSpace) rigTex.colorSpace = THREE.SRGBColorSpace;
+  rigTex.minFilter = THREE.LinearFilter;
+  rigTex.magFilter = THREE.LinearFilter;
+
+  const STANDEE_H = 1.88; // ~1.72m real human height inside 2.95m room
+  const STANDEE_W = 1.88;
+  const standeeGeo = new THREE.PlaneGeometry(STANDEE_W, STANDEE_H);
+  // Shift plane so bottom edge sits cleanly at y = 0 (feet on tiled floor!)
+  standeeGeo.translate(0, STANDEE_H * 0.5, 0);
+
+  const standeeMat = new THREE.MeshStandardMaterial({
+    map: rigTex,
+    alphaTest: 0.42,
+    transparent: false,
+    roughness: 0.88,
+    metalness: 0.0,
+    side: THREE.DoubleSide,
+    emissive: new THREE.Color('#ffffff'),
+    emissiveMap: rigTex,
+    emissiveIntensity: USE_IBL ? 0.48 : 0.62,
+    envMapIntensity: USE_IBL ? 0.35 : 0.0,
+  });
+
+  const standee = new THREE.Mesh(standeeGeo, standeeMat);
+  standee.castShadow = true;
+  standee.receiveShadow = true;
+  standee.renderOrder = 3;
+  // Silhouette depth material so PCFSoftShadowMap casts our character's TRUE shape!
+  standee.customDepthMaterial = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+    map: rigTex,
+    alphaTest: 0.42,
+  });
+  scene.add(standee);
+
+  // Soft ground contact AO ellipse directly beneath character's feet
+  const aoTex = makeCanvasTex(128, 128, (g, w, h) => {
+    const gr = g.createRadialGradient(w/2, h/2, 4, w/2, h/2, w/2);
+    gr.addColorStop(0, 'rgba(4,8,14,0.52)');
+    gr.addColorStop(0.55, 'rgba(4,8,14,0.22)');
+    gr.addColorStop(1, 'rgba(4,8,14,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  });
+  const contactAO = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.92, 0.48),
+    new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false })
+  );
+  contactAO.rotation.x = -Math.PI / 2;
+  contactAO.position.y = 0.036;
+  scene.add(contactAO);
+
+  // Render WIT Rig F character frame onto rigCanvas (feet anchored cleanly at canvas bottom)
+  function drawRigFFrame(angleDeg, u, motionName) {
+    rigCtx.clearRect(0, 0, 640, 640);
+    rigCtx.save();
+    // Anchor Rig F floor (p.floor ≈ 0) at y = 602 inside 640px canvas so shoes touch Plane bottom
+    const a = { pair: PAIR, motion: motionName, angle: angleDeg };
+    const p = F3Motion.pose(a, u);
+    const scale = 1.92;
+    const slideX = motionName === 'walk' ? p.travel * Math.sin(p.yaw) : 0;
+    rigCtx.translate(320 - slideX * scale, 608);
+    rigCtx.scale(scale, scale);
+    F3Motion.draw(rigCtx, a, u, p);
+    rigCtx.restore();
+    rigTex.needsUpdate = true;
+  }
+
+  // --- 7. Camera + 5-Second Deterministic Animation (F000–F119 @ 24fps) ---
+  const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 80);
+
+  function drawHud(frame, t) {
+    hud.clearRect(0, 0, W, H);
+    if (!SHOW_HUD) return;
+    const s = W / 540;
+    // Top safe-zone editorial header (y >= 12% for TikTok/Reels safe zone)
+    hud.save();
+    hud.fillStyle = 'rgba(7, 13, 22, 0.62)';
+    const bx = 28 * s, by = 114 * s, bw = 248 * s, bh = 54 * s;
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = USE_IBL ? '#38bdf8' : '#94a3b8';
+    hud.fillRect(bx, by, 4 * s, bh);
+
+    hud.fillStyle = '#f8fafc';
+    hud.font = `700 ${Math.round(16 * s)}px system-ui, sans-serif`;
+    hud.fillText('ROOM 404 • 02:14', bx + 14 * s, by + 23 * s);
+    hud.fillStyle = USE_IBL ? '#7dd3fc' : '#cbd5e1';
+    hud.font = `600 ${Math.round(11 * s)}px monospace`;
+    const modeLabel = USE_IBL ? (reflection ? 'ACES + PMREM IBL • RIG F' : 'ACES • RIG F') : 'NO IBL (FLAT BASE) • RIG F';
+    hud.fillText(modeLabel, bx + 14 * s, by + 42 * s);
+
+    // Subtle REC dot top-right
+    const blink = Math.floor(frame / 10) % 2 === 0;
+    hud.fillStyle = blink ? '#ff2a44' : 'rgba(255,42,68,0.28)';
+    hud.beginPath();
+    hud.arc(W - 42 * s, by + 20 * s, 5.5 * s, 0, Math.PI * 2);
+    hud.fill();
+    hud.fillStyle = 'rgba(241,245,249,0.82)';
+    hud.font = `600 ${Math.round(11 * s)}px monospace`;
+    hud.textAlign = 'right';
+    hud.fillText(`F${String(frame).padStart(3, '0')} • ${PAIR}`, W - 54 * s, by + 24 * s);
+    hud.restore();
+  }
+
+  function seekTo(frame) {
+    const f = clamp(Math.round(frame), 0, TOTAL_FRAMES - 1);
+    const t = f / FPS;
+
+    // 1. Character trajectory: walks from doorway (-1.95, -1.05) to center-right (0.28, 0.25) over F0..F72, then stops & looks toward CCTV
+    const walkP = smoothstep(0, 72, f);
+    const cx = lerp(-1.92, 0.26, walkP);
+    const cz = lerp(-1.05, 0.22, walkP);
+    standee.position.set(cx, 0.03, cz);
+    contactAO.position.set(cx, 0.036, cz);
+
+    // Pick Rig F angle cleanly: walking diagonally right-front = 45° (F0..F72), then turns to look up at CCTV corner (F73..F119 -> 135° / 90°)
+    let rigAngle = 45;
+    let u = 0;
+    if (f <= 72) {
+      const cycleFrames = Math.max(1, Math.round(F3Motion.seconds({ pair: PAIR, motion: 'walk', angle: 45 }) * FPS));
+      u = (f % cycleFrames) / cycleFrames;
+      rigAngle = 45;
+    } else if (f <= 88) {
+      // Smooth settle to neutral stance
+      u = 0.0;
+      rigAngle = 45;
+    } else {
+      // Turn toward back-right CCTV camera
+      u = 0.0;
+      rigAngle = 135;
+    }
+    drawRigFFrame(rigAngle, u, 'walk');
+
+    // 2. Camera isometric cutaway orbit + slow push-in
+    const camP = smoothstep(0, 119, f);
+    const camAngle = lerp(0.72, 0.56, camP); // isometric 3/4 view from front-right
+    const camDist = lerp(10.6, 8.6, camP);
+    const camY = lerp(6.8, 5.4, camP);
+    camera.fov = lerp(33, 28, camP);
+    camera.updateProjectionMatrix();
+    camera.position.set(
+      Math.sin(camAngle) * camDist,
+      camY,
+      Math.cos(camAngle) * camDist
+    );
+    camera.lookAt(lerp(-0.25, 0.15, camP), lerp(1.02, 1.18, camP), lerp(-0.35, -0.22, camP));
+
+    // Billboard standee horizontally toward camera (Y-axis only so feet stay grounded!)
+    const dx = camera.position.x - standee.position.x;
+    const dz = camera.position.z - standee.position.z;
+    standee.rotation.y = Math.atan2(dx, dz);
+
+    // 3. CCTV tracks our character + blinking LED
+    cctvHead.lookAt(cx, 1.25, cz);
+    const ledOn = Math.floor(f / 10) % 2 === 0;
+    cctvLed.visible = ledOn;
+    cctvBounce.intensity = ledOn ? (USE_IBL ? 0.95 : 0.45) : 0.18;
+    coneMat.opacity = ledOn ? 0.085 : 0.045;
+
+    // Subtle warm desk lamp micro-flicker
+    deskLampLight.intensity = (USE_IBL ? 3.2 : 1.8) + Math.sin(t * 7.0) * 0.08;
+
+    renderer.render(scene, camera);
+    drawHud(f, t);
+    return {
+      frame: f,
+      pair: PAIR,
+      ibl: reflection,
+      screenBounds: WitStudio.projectBounds(THREE,standee,camera,W,H),
+      instancedBatches: instancedBatchCount,
+      totalParts: totalPartsCount,
+      charPos: [Number(cx.toFixed(2)), Number(cz.toFixed(2))],
+    };
+  }
+
+  window.seekTo = seekTo;
+  window.TOTAL_FRAMES = TOTAL_FRAMES;
+  window.FPS = FPS;
+
+  F3Wardrobe.ready.then(() => {
+    seekTo(0);
+    window.DEMO_READY = true;
+  });
+})();
+</script>
+</body>
+</html>

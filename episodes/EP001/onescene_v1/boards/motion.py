@@ -3,18 +3,27 @@ import subprocess,base64,os,json,hashlib
 
 def render(p,here,root,rows,locked,frames,args):
  lab=os.environ.get('WIT_LAB')
- dest=root/('production_lab/clips' if lab else 'motion_pass04')
- dest.mkdir(parents=True,exist_ok=True)
  options=json.loads(lab or '{}')
- p.evaluate('o=>window.labOptions=o',options)
- dest.mkdir(exist_ok=True)
+ dest=root/('production_lab/clips' if lab else 'motion_pass04')
+ if 'variant' in options:
+  import re
+  if not re.fullmatch('variant-[a-z0-9_]+',options['variant']):raise ValueError('Invalid variant')
+  dest=root/'production_lab'/options['variant']/'clips'
+ if options.get('studio'):
+  if 'variant' not in options:raise ValueError('Studio tests require isolated output')
+  p.add_script_tag(content=(here.parents[3]/'.agents/skills/wit-production/scripts/explainer/studio.js').read_text())
+ # Run label and face probes with the existing dry pass as well as standalone QA.
+ p.evaluate('o=>window.labOptions=o',dict(options,readcheck=True) if options.get('dry') else options)
+ dest.mkdir(parents=True,exist_ok=True)
  lib=root/'input/creative/library'
  terrain=subprocess.check_output(['git','show','ba19f6cd8a1ffb466824b275fde8d96dbcafd986:creative/library/terrain/terrain_adapter.js'],cwd=here,text=True)
  for source in [(lib/'motion/adapter.js').read_text(),terrain,(lib/'expression/expression.js').read_text()]:
   p.add_script_tag(content=source)
  p.evaluate('s=>{const module={exports:{}};Function("module","require",s)(module,{});window.flow=module.exports}',(lib/'motion/interaction2/flow.cjs').read_text())
+ if options.get('dry'):
+  p.add_script_tag(content=(here.parents[3]/'.agents/skills/wit-production/scripts/explainer/readcheck.js').read_text())
  script='\n'.join((here/file).read_text() for file in ('stage.js','grip.js','motion.js','opening.js','lab.js'))
- p.evaluate('(s)=>{window.movie=Function(s+";window.stats=()=>({issues:Array.from(issues.values()),joints});return movieFrame")()}',script)
+ p.evaluate('(s)=>{window.movie=Function(s+";window.stats=()=>({issues:Array.from(issues.values()),joints,labelCoverage,faceMasks});return movieFrame")()}',script)
  order=list(map(int,args)) if args else list(range(1,50))
  # Feed inserts use frames from this same pass.
  for n in [29,3,14,13]:
@@ -34,7 +43,9 @@ def render(p,here,root,rows,locked,frames,args):
    coverage[row['id']]=last-row['f0']
   report=p.evaluate('stats()')
   report['coverage']=coverage
-  (dest.parent/'preflight.json').write_text(json.dumps(report,indent=2))
+  report['skipped']=[rows[i-1]['id'] for i in order if rows[i-1]['id'] not in coverage]
+  name='readcheck.json' if options.get('readcheck') else 'preflight.json'
+  (dest.parent/name).write_text(json.dumps(report,indent=2))
   print('preflight',sum(coverage.values()),report['joints'],len(report['issues']))
   return
  for n in order:
