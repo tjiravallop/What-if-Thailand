@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[Bank54 • Pack 05 ตอน 02 อย่าปล่อยให้มืดเกินสามวินาที R1](episodes/standalone/bank54/pack05/02/README.md) • 53 ช็อต 170 วิ Charon 44 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 05 ตอน 01 อย่าแกล้งทำเป็นไม่เห็น R1](episodes/standalone/bank54/pack05/01/README.md) • 48 ช็อต 148 วิ Charon 40 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 04 R2](episodes/standalone/bank54/pack04/AUDIT_R2.md) • ครบ 9 ตอน 471 ช็อต 405 คิว ปรับ P0–P2 ครบ 31 ข้อ • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์ รายการ R1 ด้านล่างเป็นประวัติ
