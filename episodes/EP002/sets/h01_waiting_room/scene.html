@@ -76,21 +76,23 @@
   const g01   = Kit.createRigFStandee(world.scene, '03/03A', 1.68);
   const g03   = Kit.createRigFStandee(world.scene, 'W16/T16', 1.60, { lanyard: true });
 
-  // Background seated patients (snug against chair backrests at z = chairZ + 0.08)
+  // Background seated patients (using seat-locked placeSeated() at exact chair centers so ZERO chair-through-leg slicing occurs!)
+  // Row 1 (back) z = -1.45, Row 2 (front) z = +0.35; Seat Xs = [-1.19, -0.63, -0.07, +0.49]
   const bgSpecs = [
-    { pair: '02/02A',  h: 1.68, x: -1.19, z: -1.37, ang: 45,  u: 0.92 },
-    { pair: '01/01A',  h: 1.60, x: -0.63, z: -1.37, ang: 0,   u: 0.96 },
-    { pair: 'W08/T08', h: 1.70, x:  0.49, z: -1.37, ang: 315, u: 0.90 },
-    { pair: 'W12/T12', h: 1.67, x: -1.19, z:  0.43, ang: 45,  u: 0.94 },
-    { pair: '30/30A',  h: 1.63, x: -0.63, z:  0.43, ang: 0,   u: 0.98 },
-    { pair: 'W20/T20', h: 1.59, x: -0.07, z:  0.43, ang: 315, u: 0.92 },
+    { pair: '02/02A',  h: 1.68, x: -1.19, z: -1.45, ang: 45,  u: 0.94 },
+    { pair: '01/01A',  h: 1.60, x: -0.63, z: -1.45, ang: 315, u: 0.96 },
+    { pair: 'W08/T08', h: 1.70, x:  0.49, z: -1.45, ang: 315, u: 0.92 },
+    { pair: 'W12/T12', h: 1.67, x: -1.19, z:  0.35, ang: 45,  u: 0.95 },
+    { pair: '30/30A',  h: 1.63, x: -0.63, z:  0.35, ang: 45,  u: 0.97 },
+    { pair: 'W20/T20', h: 1.59, x: -0.07, z:  0.35, ang: 315, u: 0.93 },
   ];
   const bgActors = bgSpecs.map(s => ({ spec: s, actor: Kit.createRigFStandee(world.scene, s.pair, s.h, { dim: true }) }));
 
   function placeBgPatients(countVisible = 6) {
     bgActors.forEach((b, idx) => {
       const vis = idx < countVisible;
-      b.actor.place(b.spec.x, b.spec.z, vis);
+      const lat = b.spec.ang === 45 ? -0.04 : 0.04;
+      b.actor.placeSeated(b.spec.x, b.spec.z, 0, vis, { seatClearance: 0.25, lateralOffset: lat });
       if (vis) b.actor.draw(b.spec.ang, b.spec.u, 'chair');
     });
   }
@@ -133,8 +135,9 @@
       placeBgPatients(6);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
-      g01.place(2.00, 1.55, true);     g01.draw(315, 0.22, 'walkSlow'); // Walking in from sliding door to kiosk
-      g03.place(0.49, 0.43, true);     g03.draw(45, 0.94, 'chair');     // Seated at end of front row
+      g01.place(2.00, 1.55, true);     g01.draw(315, 0.22, 'walkSlow');
+      g03.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g03.draw(45, 0.94, 'chair');
 
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(-1.45, 1.92, 5.85);
@@ -149,9 +152,10 @@
       bus.setVisible(false);
       placeBgPatients(6);
 
-      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0.2, 'idleBreath'); // Clearly visible behind counter left-center
-      g01.place(-0.82, -2.25, true);   g01.draw(225, 0, 'idleBreath');   // Facing nurse, clear of her face
-      g03.place(0.49, 0.43, true);     g03.draw(315, 0.94, 'chair');     // Looking up from end seat
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0.2, 'idleBreath');
+      g01.place(-0.82, -2.25, true);   g01.draw(225, 0, 'idleBreath');
+      g03.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: 0.04 });
+      g03.draw(315, 0.94, 'chair');
 
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(-1.75, 1.95, 4.15);
@@ -167,8 +171,9 @@
       placeBgPatients(6);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
-      g01.place(1.22, 0.72, true);     g01.draw(270, 0, 'idleBreath');  // Standing beside end seat with margin
-      g03.place(0.55, 0.62, true);     g03.draw(45, 0.42, 'chair');     // Rising up to offer her seat!
+      g01.place(1.22, 0.72, true);     g01.draw(270, 0, 'idleBreath');
+      g03.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.28, lateralOffset: 0.02 });
+      g03.draw(45, 0.42, 'chair');     // Rising cleanly in front of chair seat!
 
       world.camera.fov = 48; world.camera.updateProjectionMatrix();
       world.camera.position.set(0.32, 1.18, 3.75);
@@ -184,8 +189,9 @@
       placeBgPatients(6);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
-      g01.place(0.49, 0.43, true);     g01.draw(45, 0.94, 'chair');     // G01 seated in end chair
-      g03.place(1.88, -0.05, true);    g03.draw(315, 0.1, 'idleBreath');// G03 leaning beside pillar + trash bin
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.94, 'chair');
+      g03.place(1.88, -0.05, true);    g03.draw(315, 0.1, 'idleBreath');
 
       world.camera.fov = 50; world.camera.updateProjectionMatrix();
       world.camera.position.set(0.72, 1.54, 4.35);
@@ -202,8 +208,9 @@
       placeBgPatients(4);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0.3, 'idleBreath');
-      g01.place(0.49, 0.43, true);     g01.draw(0, 0.96, 'chair');
-      g03.place(1.88, -0.05, true);    g03.draw(315, 0, 'idleBreath');  // Perks up hearing "081"
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.95, 'chair');     // 3/4 seated pose — natural thighs & shins, zero clipping!
+      g03.place(1.88, -0.05, true);    g03.draw(315, 0, 'idleBreath');
 
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(-0.68, 1.88, 5.15);
@@ -220,12 +227,10 @@
       placeBgPatients(4);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
-      g01.place(0.49, 0.43, true);     g01.draw(45, 0.95, 'chair');
-      // G03 stepped toward the open glass window, completely clear of G01 (z=+0.43) & Pillar (z=+0.15)
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.95, 'chair');
       g03.place(1.88, -1.75, true);    g03.draw(45, 0.12, 'idleBreath');
 
-      // Camera placed AHEAD of G01 (z = +0.05) so G01 is behind camera!
-      // Sightline: Queue Screen 081 (upper-left) — G03 (center MCU) — Glowing Shuttle Bus outside glass (right)!
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(0.68, 1.44, 0.05);
       world.camera.lookAt(2.15, 1.54, -3.25);
@@ -235,13 +240,14 @@
       world.setMood('night_2044');
       clock.update(20, 44);
       qScreen.update('084', 'ติดต่อช่อง 2', '20:44');
-      pillar.ticket.visible = true; // Discarded 084 paper visible on trash bin on aisle side of pillar!
-      bus.setVisible(false);        // Shuttle bus has departed!
+      pillar.ticket.visible = true;
+      bus.setVisible(false);
       placeBgPatients(3);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
-      g01.place(0.49, 0.43, true);     g01.draw(45, 0.92, 'chair'); // Looking toward empty pillar & trash bin
-      g03.place(0, 0, false);                                        // G03 is gone!
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.94, 'chair');
+      g03.place(0, 0, false);
 
       world.camera.fov = 50; world.camera.updateProjectionMatrix();
       world.camera.position.set(0.68, 1.54, 4.45);
@@ -257,7 +263,8 @@
       placeBgPatients(3);
 
       nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
-      g01.place(0.55, 0.55, true);     g01.draw(315, 0.40, 'chair'); // Pushing up from chair on 085!
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.28, lateralOffset: 0.04 });
+      g01.draw(315, 0.40, 'chair');    // Rising cleanly in front of chair seat!
       g03.place(0, 0, false);
 
       world.camera.fov = 48; world.camera.updateProjectionMatrix();

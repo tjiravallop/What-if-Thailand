@@ -664,6 +664,8 @@ globalThis.F3HospitalKit = (() => {
 
     let yGroundOffset = 0;
     let boundRig = null;
+    let isSeatedLocked = false;
+    let lockedRotY = 0;
 
     function getRig() {
       if (!boundRig) boundRig = F3Wardrobe.bind(...pairId.split('/'));
@@ -751,12 +753,33 @@ globalThis.F3HospitalKit = (() => {
       calibrate,
       draw,
       place(x, z, visible = true, yExtra = 0) {
+        isSeatedLocked = false;
         mesh.visible = visible;
         ao.visible = visible;
         mesh.position.set(x, yGroundOffset + yExtra, z);
         ao.position.set(x, 0.012, z);
       },
+      /**
+       * Place a Rig F actor cleanly seated on a buildWaitingChairRow seat without Z-buffer slicing.
+       * Offsets plane just past the 0.23m front seat lip and locks rotation parallel to the chair row.
+       */
+      placeSeated(chairX, chairZ, chairRotY = 0, visible = true, { seatClearance = 0.25, lateralOffset = 0 } = {}) {
+        isSeatedLocked = true;
+        lockedRotY = chairRotY;
+        const sinR = Math.sin(chairRotY), cosR = Math.cos(chairRotY);
+        const wx = chairX + lateralOffset * cosR + seatClearance * sinR;
+        const wz = chairZ - lateralOffset * sinR + seatClearance * cosR;
+        mesh.visible = visible;
+        ao.visible = visible;
+        mesh.position.set(wx, yGroundOffset, wz);
+        mesh.rotation.y = chairRotY;
+        ao.position.set(wx + 0.08 * sinR, 0.012, wz + 0.08 * cosR);
+      },
       faceCamera(cam) {
+        if (isSeatedLocked) {
+          mesh.rotation.y = lockedRotY;
+          return;
+        }
         mesh.rotation.y = Math.atan2(cam.position.x - mesh.position.x, cam.position.z - mesh.position.z);
       },
     };
