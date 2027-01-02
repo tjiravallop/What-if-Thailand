@@ -20,8 +20,8 @@ function drawPilot(points,frame,count,startX,batch=null){
   const x=j*356+12
   g.fillStyle='#1b2633';g.fillRect(x,72,344,510)
   const caption=!j?'ORIGINAL   /   '+batch?.group.toUpperCase()+(batch?.group==='turn'?' 180°':''):
-    'BVH   /   '+(j===1?'65°':'FRONT')+(batch?.group==='turn'?' START':'')
-  label(abc?['A    /    ORIGINAL','B    /    BVH 01','C    /    F3 ARMS'][j]:batch?caption:title,x+24,108,18,abc&&j===2?'#64e4d3':'#a8bccd')
+    (batch?.hybrid?'C   /   ':'BVH   /   ')+(j===1?'65°':'FRONT')+(batch?.group==='turn'?' START':'')
+  label(abc?['A    /    ORIGINAL','B    /    BVH 01','C    /    F3 ARMS'][j]:batch?caption:title,x+24,108,18,(batch?.hybrid&&j||abc&&j===2)?'#64e4d3':'#a8bccd')
   g.save();g.translate(x+172,544);g.scale(1.42,1.42)
   g.fillStyle='#0d1421';g.beginPath();g.ellipse(0,6,88,9,0,0,2*Math.PI);g.fill()
   const sides=['Right','Left']
@@ -50,6 +50,7 @@ function drawPilot(points,frame,count,startX,batch=null){
   }else{
    // A single static rig sample supplies the proportions; no native walking cycle.
    const p=F3Motion.project(angle,'idleBreath',0,rig,rig.sample('idleBreath',0),{elevation:0})
+   const native=batch?.hybrid||(j===2&&abc)
    function drive(l,keys,bones){
     const lengths=keys.slice(1).map((k,i)=>Math.hypot(...diff(l[k],l[keys[i]])))
     lengths.forEach((length,i)=>{
@@ -66,7 +67,7 @@ function drawPilot(points,frame,count,startX,batch=null){
    }
    sides.forEach((side,i)=>{
     const arm=p.arms[i],leg=p.legs[i]
-    if(!(abc&&j===2)){
+    if(!native){
      drive(arm,['sh','elbow','hand'],['Arm','ForeArm','Hand'].map(k=>side+k))
      if(batch?.group==='turn')arm.layer=arm.sh[2]
      else if(angle===0&&batch?.running){
@@ -101,11 +102,11 @@ function drawPilot(points,frame,count,startX,batch=null){
     else relaxedHand(ctx,hand,rotation,sign,angle,skin,p.limbWidth,axis)
     hands++
    }
-   if(abc){
+   if(abc||native){
     const lower=JSON.stringify([p.hip,p.legs,p.m.leg])
-    if(j===1)baseline=lower
-    else{
-     const palm=applyNativeArms(p,angle,abc)
+    if(!abc||j===1)baseline=lower
+    if(native){
+     const palm=applyNativeArms(p,angle,native)
      p.palm=(...args)=>{hands++;palm(...args)}
      if(JSON.stringify([p.hip,p.legs,p.m.leg])!==baseline)throw Error('Leg mismatch')
     }
@@ -123,7 +124,7 @@ function drawPilot(points,frame,count,startX,batch=null){
  g.fillStyle='#344256';g.fillRect(32,609,1016,4)
  g.fillStyle='#ffca66';g.fillRect(32,609,1016*(frame+1)/count,4)
  if(batch){
-  label(abc?batch.title.toUpperCase()+'   /   '+abc.angle+'°     •     B + C   SAME LEGS     /     C   NATIVE F3 ARMS + HANDS':'RIG F    /    02 + 02A      •      '+batch.title.toUpperCase()+'      /      IN PLACE      •      REFERENCE TIMING INDEPENDENT',32,640,14,'#a8bccd')
+  label(batch.hybrid?'C    /    BVH LEGS + F3 ARMS     •     '+batch.title.toUpperCase()+'     /     IN PLACE     •     INDEPENDENT REFERENCE':abc?batch.title.toUpperCase()+'   /   '+abc.angle+'°     •     B + C   SAME LEGS     /     C   NATIVE F3 ARMS + HANDS':'RIG F    /    02 + 02A      •      '+batch.title.toUpperCase()+'      /      IN PLACE      •      REFERENCE TIMING INDEPENDENT',32,640,14,'#a8bccd')
   return canvas.toDataURL('image/jpeg',.94).split(',')[1]
  }
  label('INTERNAL REVIEW     /     IN-PLACE WALK',32,640,14,'#a8bccd')

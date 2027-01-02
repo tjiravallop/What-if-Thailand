@@ -32,11 +32,17 @@ def pack(src, anchor, out):
                 '-vf','crop=344:510:368:72,scale=96:142','-f','mjpeg','-'])
             rows.append(dict(clip,sha256=hashlib.sha256(video).hexdigest(),video=encode(video),thumb=encode(thumb)))
     page = (HERE/'review.html').read_text().replace('__ITEMS__',json.dumps(rows))
-    (out/'RigF_01.html').write_text(page)
+    stem = 'RigF_01'
+    if src.name=='hybrid-c':
+        stem = 'RigF_01_C'
+        page = (page.replace('ชุด 01','ชุด 01 · C').replace('Motion Library 01','Motion Library 01 · C')
+                .replace('RigF_01_review.json','RigF_01_C_review.json')
+                .replace('จังหวะแยกจาก BVH','จังหวะแยกจาก C ซึ่งใช้ขา BVH และแขน F3'))
+    (out/(stem+'.html')).write_text(page)
     playlist = src/'review.txt'
     playlist.write_text(''.join("file '%s.mp4'\n"%item['id'] for item in items))
-    subprocess.run(cmd+['-f','concat','-i',playlist,'-c','copy','-movflags','+faststart',out/'RigF_01.mp4'],check=True)
-    (out/'RigF_01.json').write_text(json.dumps([{k:v for k,v in row.items() if k not in ('video','thumb')}
+    subprocess.run(cmd+['-f','concat','-i',playlist,'-c','copy','-movflags','+faststart',out/(stem+'.mp4')],check=True)
+    (out/(stem+'.json')).write_text(json.dumps([{k:v for k,v in row.items() if k not in ('video','thumb')}
                                                for row in rows[:-1]],indent=2))
 
 

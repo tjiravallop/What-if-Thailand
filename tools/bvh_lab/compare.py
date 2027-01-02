@@ -15,8 +15,12 @@ TAKES = {'02_02':([2,15,26,39,49],.5), '07_04':([13,31,48,66,82],.5),
          '09_01':([5,14,23],0), '16_33':([2,16,30,39],0)}
 
 
-def track(name,poses):
-    peaks,start = TAKES[name]
+def track(name,poses,landmarks=None,key=None,settle=None):
+    peaks,start = TAKES[name] if landmarks is None else landmarks
+    if name=='16_33':
+        settle = (28,45)
+    if key is None:
+        key = 'run' if name=='09_01' else 'walk'
     gap = np.array([p['RightLeg'][2]-p['LeftLeg'][2] for p in poses])
     for i,t in enumerate(peaks):
         direction = (-1)**(i+int(start*2))
@@ -26,8 +30,8 @@ def track(name,poses):
     ticks = [peaks[0]-step,*peaks,peaks[-1]+step]
     phases = np.interp(np.arange(len(poses)),ticks,start+.5*np.arange(-1,len(peaks)+1))
     for i,phase in enumerate(phases):
-        fade = np.clip((i-28)/17,0,1) if name=='16_33' else 0
-        yield dict(key='run' if name=='09_01' else 'walk',phase=float(phase),
+        fade = np.clip((i-settle[0])/(settle[1]-settle[0]),0,1) if settle else 0
+        yield dict(key=key,phase=float(phase),
                    weight=float(1-fade*fade*(3-2*fade)))
 
 

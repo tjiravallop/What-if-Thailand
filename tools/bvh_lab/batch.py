@@ -39,7 +39,7 @@ def prepare(src, item):
     return frames,np.degrees(yaw-yaw[0]).tolist()
 
 
-def render(page, item, poses, angles, out, comparison=None):
+def render(page, item, poses, angles, out, comparison=None, hybrid=None):
     name = item['id']
     if comparison is not None:
         name += '_'+str(comparison[0]['angle'])
@@ -53,6 +53,8 @@ def render(page, item, poses, angles, out, comparison=None):
             meta = dict(item,yaw=a,running=running)
             if comparison is not None:
                 meta["compare"] = comparison[i]
+            if hybrid is not None:
+                meta["hybrid"] = hybrid[i]
             image = page.evaluate('args=>drawPilot(...args)',[pose,i,len(poses),0,meta])
             enc.stdin.write(base64.b64decode(image))
     if enc.returncode:
@@ -64,7 +66,7 @@ def render(page, item, poses, angles, out, comparison=None):
     tmp.replace(out/(name+'.mp4'))
 
 
-def main(src,out,group=None):
+def main(src,out,group=None,hybrid=False):
     items = json.loads((HERE/'batch01.json').read_text())
     if any(len({i[k] for i in items})!=30 for k in ('id','blob')) or len(items)!=30:
         raise ValueError('Expected 30 distinct takes')
@@ -74,15 +76,21 @@ def main(src,out,group=None):
     if group:
         items = [i for i in items if i['group']==group]
     prepared = [prepare(src,item) for item in items]
+    tracks = [None]*len(items)
+    if hybrid:
+        from strides import sync
+        out = out/'hybrid-c'
+        out.mkdir(exist_ok=True)
+        tracks = [sync(item,frames) for item,(frames,_) in zip(items,prepared)]
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
         page = browser.new_page()
-        for path in [*paths,work/'input/creative/library/motion/adapter.js',HERE/'view.js']:
+        for path in [*paths,work/'input/creative/library/motion/adapter.js',HERE/'view.js',HERE/'arms.js']:
             page.add_script_tag(path=str(path))
         page.evaluate('async()=>{await Promise.all([F3Rig.ready,F3Wardrobe.ready])}')
-        for item,(poses,angles) in zip(items,prepared):
+        for item,(poses,angles),timing in zip(items,prepared,tracks):
             print(item['id'],len(poses),round(angles[-1]),flush=True)
-            render(page,item,poses,angles,out)
+            render(page,item,poses,angles,out,hybrid=timing)
         browser.close()
 
 
@@ -91,5 +99,6 @@ if __name__=='__main__':
     parser.add_argument('src',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--group',choices=['walk','run','brake','turn'])
+    parser.add_argument('--hybrid-c',action='store_true')
     args = parser.parse_args()
-    main(args.src,args.out,args.group)
+    main(args.src,args.out,args.group,args.hybrid_c)
