@@ -100,6 +100,12 @@ Owner approved F proportions and portrait-based skin for the full P9 cast. Updat
 - Codified native Rig F `outfits.json` usage, vehicle curb clearance, and aerial pitch leveling (`< 18°` near 2.5D standees) into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md).
 - Drive Contact Sheets: [`EP002_Win_Moto_Blocking_3D`](https://drive.google.com/drive/folders/1FpaL92MY6E6Rl6QYKJlS_0thdE4yISLD) (`1FpaL92MY6E6Rl6QYKJlS_0thdE4yISLD`, `ep002_win_moto_5shots_blocking.png`: `1btz0rKhRViwqDyqOjFEsJYk2Hfu8yVjk`, `ep002_win_moto_5shots_aerial_flydown.png`: `1X8Z7Y9bdRRcEcw7XbEfBbMIO-jd3M-jX`).
 
+## TRUE F3 Thai Residential House 3D Kit & EP002 S11–S13 Blocking • wit/ep002/auntie-house-3d
+- Created central reusable 3D set catalog [`creative/sets/README.md`](creative/sets/README.md) indexing all reusable TRUE F3 kits (`f3_hospital_kit`, `f3_taxi_street_kit`, `f3_factory_kit`, `f3_win_moto_kit`, `f3_thai_house_kit`).
+- Built reusable Thai family home 3D kit [`creative/sets/f3_thai_house_kit/f3_thai_house_kit.js`](creative/sets/f3_thai_house_kit/f3_thai_house_kit.js) (`T28/T29` exact palette: warm cream-taupe upper plaster + vintage sage-mint wainscot + teak trim + terracotta ceramic floor tiles + warm amber pendant lamp cone, animatable hollow louvered shutter windows & 4-panel wooden front door + sliding mosquito screen `0..1`, teak sofa with `placeSeated()`, coffee table props, muted breaking-news TV, standing blue fan, 3D smartphones with 2-layer TRUE F3 cel-shaded inked illustrated hands, plus commuter van interior backdrop for `S13`).
+- Built EP002 V4 Auntie Jim's House & Match-Cut Chat 3D blocking at [`episodes/EP002/sets/auntie_house_s11_s13/`](episodes/EP002/sets/auntie_house_s11_s13/README.md) — 5 shots (`WIDE, S11, S12, S13, TEST_DOORS`) with native Rig F `10/10A` Auntie Jim and pixel-exact 1:1 `S12 ↔ S13` match-cut (`"ก่อนเขาปิด"` → `"ปิดแล้ว!"`), visually QA-verified by owner (v2).
+- Drive Contact Sheet: [`EP002_Auntie_House_Blocking_3D`](https://drive.google.com/drive/folders/14qz1y-iuQ47CmnEreqfneR1EAmPzTFsS) (`14qz1y-iuQ47CmnEreqfneR1EAmPzTFsS`, `ep002_auntie_house_5shots_blocking.png`: `1-RaaVI9vJkU6AMdekKxcnKuZNdQ1lFEE`).
+
 
 
 

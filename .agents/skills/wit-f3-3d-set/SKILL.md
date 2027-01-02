@@ -61,9 +61,11 @@ description: Build TRUE F3-styled 3D architectural sets and props in Three.js fo
 5. **จุดตรวจบัตร/ประตูทุกชนิดต้องปิดชนผนัง (Zero Bypass Gap) และเปิด-ปิดได้จริงด้วยค่า `0..1`:**
    - **ห้ามวางเครื่องกั้น/ช่องแตะบัตรลอยกลางโถงจนคนเดินอ้อมได้:** ต้องต่อรั้วกั้นตาข่าย, ป้อม รปภ., ประตูสวิง `ห้ามผ่าน` หรือประตูเลื่อนปิดสนิทชนผนังทั้งสองฝั่ง (`x_min..x_max`)
    - **ประตูทุกบานต้องเจาะผนังโปร่งจริงและขยับได้ (`0..1`):** ใช้แพตเทิร์นเดียวกับประตูรถไฟ EP001 — ประตูเลื่อนคู่แยก `doorL/doorR`, ประตูม้วนเหล็กม้วนขึ้นเก็บในกล่องบน (`scale.y` จากขอบบนเผยด้านนอกจริง), ประตูสวิงหมุนตามบานพับ และแขนกั้นสามขาพับลงตามแกน Z จริง (ถ่ายภาพ `TEST_DOORS_OPEN` ตรวจทุกครั้งว่าไม่มีผนังทึบซ้อนหลัง)
-6. **ใช้ชุดตัวละครแท้จาก `creative/pose_rig/outfits.json` เสมอ (ห้ามวาดชุด/เสื้อวินทับตัวละครผิดชุด):**
-   - ตรวจรายการชุดแท้ใน `outfits.json` ก่อนวางตัวละครทุกครั้ง เช่น วินมอเตอร์ไซค์ = `07/07A` & `07/07B` (`style: "vest"`), รปภ. = `05`, พนักงานโรงงาน = `21`, แท็กซี่ = `24`, พยาบาล = `19`, หมอ = `06`, G03 = `W16/T16`
+6. **ใช้ชุดตัวละครแท้จาก `creative/pose_rig/outfits.json` เสมอ (ห้ามวาดชุด/เสื้อวินทับตัวละครผิดชุด) และใช้มือลายเส้น F3 ในช็อต Close-Up พร็อพ:**
+   - ตรวจรายการชุดแท้ใน `outfits.json` ก่อนวางตัวละครทุกครั้ง เช่น วินมอเตอร์ไซค์ = `07/07A` & `07/07B` (`style: "vest"`), ป้า/ยายผ้าถุง = `10/10A`, รปภ. = `05`, พนักงานโรงงาน = `21`, แท็กซี่ = `24`, พยาบาล = `19`, หมอ = `06`, G03 = `W16/T16`
+   - **ห้ามใช้ทรงกระบอก 3D (`Cylinder/Sphere`) ทำนิ้ว/มือในช็อตถือมือถือหรือพร็อพใกล้กล้อง:** ให้วาดเป็นแผ่น Canvas ลายเส้นหมึก TRUE F3 Cel-Shaded 2 ชั้น (ฝ่ามือ+แขนเสื้อด้านหลังตัวเครื่อง และปลายนิ้ว+นิ้วโป้งพร้อมเล็บและเส้นหมึก `#1f1916` เกาะขอบด้านหน้าโดยไม่ทับข้อความ)
    - ห้ามจอดมอเตอร์ไซค์/รถชิดขอบฟุตบาทจนล้อหลังกินเข้าขอบปูนขาว-แดง และเมื่อทำช็อต Drone บินร่อนลงหาตัวละคร 2.5D ให้ค่อย ๆ เงย Pitch กล้อง (`< 18°`) เมื่อเข้าใกล้ระยะต่ำกว่า ~3.5 ม.
+   - **แยกคลังกลาง (`creative/sets/<kit>/`) ออกจากผังตอน (`episodes/EPxxx/sets/`) เสมอ** และลงทะเบียนใน [`creative/sets/README.md`](../../../creative/sets/README.md) เพื่อให้เรียกใช้ซ้ำได้ทุกตอน
 
 ## 3. กติกาจัดกรอบ 9:16 และตรวจภาพนิ่งก่อนเรนเดอร์คลิป
 1. **ชดเชยมุมมองแนวนอนของ 9:16:** เฟรมแนวตั้ง (`540×960` / `1080×1920`) มี Horizontal FOV แคบกว่า 16:9 มาก — สำหรับช็อตที่มี 2–3 ตัวละครให้ใช้ `fov = 44°–52°` หรือถอยกล้องออกไปที่ `4.2–6.2 m` ไม่ให้ตัดตัวละครข้างเฟรม
@@ -78,6 +80,7 @@ description: Build TRUE F3-styled 3D architectural sets and props in Three.js fo
    - [ ] ตัวละครทุกตัวอยู่ในกรอบ 9:16 ครบ ไม่โดนตัดขอบ
 
 ## แหล่งอ้างอิงตัวอย่างที่ผ่านตรวจแล้ว
+- สารบัญคลังฉาก 3D กลางทุกชุด (ใช้ซ้ำข้ามตอน): [`creative/sets/README.md`](../../../creative/sets/README.md)
 - คลังชิ้นส่วนกลางโรงพยาบาล TRUE F3 (มี `placeSeated()`, ผนังกระจก, นาฬิกา, รถรับส่ง): [`creative/sets/f3_hospital_kit/`](../../../creative/sets/f3_hospital_kit/README.md)
 - ผังฉากจริง EP002 H01 L-Shape 8 ช็อต Anchor: [`episodes/EP002/sets/h01_waiting_room/`](../../../episodes/EP002/sets/h01_waiting_room/README.md)
 - คลังชิ้นส่วนกลางถนนสุขุมวิท-อโศก & แท็กซี่ไทย TRUE F3 (เกาะกลางถนน, ตอม่อ BTS เซาะร่อง, รถโค้งเปิดประตูโปร่งไม่ซ้อน): [`creative/sets/f3_taxi_street_kit/`](../../../creative/sets/f3_taxi_street_kit/README.md)
@@ -86,6 +89,8 @@ description: Build TRUE F3-styled 3D architectural sets and props in Three.js fo
 - ผังฉากจริง EP002 โรงงานสมุทรปราการ 6 ช็อต Anchor (`S48–S53`): [`episodes/EP002/sets/factory_gate_s48_s53/`](../../../episodes/EP002/sets/factory_gate_s48_s53/README.md)
 - คลังชิ้นส่วนกลางคิววินมอเตอร์ไซค์พร้อมพงษ์ TRUE F3 `T30` (Honda Wave 110i เพรียว, ซุ้มวิน+เก้าอี้+ป้ายราคา กทม., ตัวละครวินแท้ `07/07A-B`): [`creative/sets/f3_win_moto_kit/`](../../../creative/sets/f3_win_moto_kit/README.md)
 - ผังฉากจริง EP002 คิววินพร้อมพงษ์ 5 ช็อต Anchor (`S15–S19`) + โหมดมุมสูง Drone Fly-Down (`A1–A5`): [`episodes/EP002/sets/win_moto_s15_s19/`](../../../episodes/EP002/sets/win_moto_s15_s19/README.md)
+- คลังชิ้นส่วนกลางบ้านพักอาศัยไทย TRUE F3 `T28/T29` (หน้าต่าง/ประตูเปิด `0..1`, มือถือพร้อมมือลายเส้น F3, ฉากหลังรถตู้): [`creative/sets/f3_thai_house_kit/`](../../../creative/sets/f3_thai_house_kit/README.md)
+- ผังฉากจริง EP002 บ้านป้าจิ๋ม & Match-Cut แชต 5 ช็อต (`WIDE, S11–S13, TEST_DOORS`): [`episodes/EP002/sets/auntie_house_s11_s13/`](../../../episodes/EP002/sets/auntie_house_s11_s13/README.md)
 - เดโมฉาก 3D คุมธีม TRUE F3 + Auto-Calibrate: [`creative/ep002_h01_f3_3d/`](../../../creative/ep002_h01_f3_3d/README.md)
 - บันทึกเทคนิค 3D/IBL/Instancing (MIT): [`docs/references/REF_005_EXPLAINER_VIDEO_TECHNIQUES.md`](../../../docs/references/REF_005_EXPLAINER_VIDEO_TECHNIQUES.md)
 
