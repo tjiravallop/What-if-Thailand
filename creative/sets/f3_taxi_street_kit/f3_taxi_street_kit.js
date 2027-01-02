@@ -476,6 +476,77 @@ globalThis.F3TaxiStreetKit = (() => {
       }
     }, 2, 2);
 
+    // 14. Distant Bangkok High-Rise Curtain-Wall Glass Tower Texture (TRUE F3 cool slate + warm/cyan office lights)
+    function makeSkyscraperTex(baseHex, ribHex, seedNum) {
+      return makeCanvasTex(512, 1024, (g, w, h) => {
+        const rnd = seeded(seedNum);
+        const bg = g.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0.0, ribHex);
+        bg.addColorStop(0.65, baseHex);
+        bg.addColorStop(1.0, '#162830');
+        g.fillStyle = bg; g.fillRect(0, 0, w, h);
+        // Floor spandrel bands & vertical mullions
+        const rows = 22, cols = 8;
+        const rw = w / cols, rh = h / rows;
+        for (let r = 1; r < rows - 1; r++) {
+          for (let c = 0; c < cols; c++) {
+            const v = rnd();
+            if (v > 0.68) {
+              g.fillStyle = v > 0.86 ? '#ffd88a' : (v > 0.77 ? '#e6a552' : '#7ec7cf');
+            } else {
+              g.fillStyle = 'rgba(18, 34, 42, 0.72)';
+            }
+            g.fillRect(c * rw + 5, r * rh + 6, rw - 10, rh - 14);
+          }
+          // Floor slab divider
+          g.fillStyle = ribHex; g.fillRect(0, r * rh, w, 5);
+        }
+        // Vertical crisp ink curtain-wall ribs
+        g.strokeStyle = '#102026'; g.lineWidth = 3;
+        for (let c = 0; c <= cols; c++) {
+          g.beginPath(); g.moveTo(c * rw, 0); g.lineTo(c * rw, h); g.stroke();
+        }
+      }, 1, 1, false);
+    }
+
+    // 15. Iconic Thai BTS Pillar Lower Base Texture (Yellow-Black Hazard Chevrons + Stencil Code + Rain Splash)
+    const btsBaseTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#2d4b55'; g.fillRect(0, 0, w, h);
+      // Lower rain splash darkening
+      const gr = g.createLinearGradient(0, h * 0.65, 0, h);
+      gr.addColorStop(0, 'rgba(16,32,38,0)'); gr.addColorStop(1, 'rgba(16,32,38,0.55)');
+      g.fillStyle = gr; g.fillRect(0, h * 0.65, w, h * 0.35);
+      // Yellow-black diagonal safety chevron band (middle)
+      g.save();
+      g.beginPath(); g.rect(0, 96, w, 72); g.clip();
+      g.fillStyle = '#e8be3a'; g.fillRect(0, 96, w, 72);
+      g.fillStyle = '#14242b';
+      for (let x = -80; x < w + 80; x += 48) {
+        g.beginPath();
+        g.moveTo(x, 168); g.lineTo(x + 24, 168);
+        g.lineTo(x + 56, 96); g.lineTo(x + 32, 96);
+        g.closePath(); g.fill();
+      }
+      g.restore();
+      g.strokeStyle = '#102026'; g.lineWidth = 5;
+      g.strokeRect(2, 96, w - 4, 72);
+      // Subtle Bangkok BTS pillar stencil number above chevrons
+      g.fillStyle = '#d4e6e8';
+      g.font = 'bold 28px monospace';
+      g.textAlign = 'center';
+      g.fillText('E4-12', w / 2, 62);
+    }, 1, 1, false);
+
+    // 16. Striped Thai Shopfront Fabric Awning Texture (กันสาดผ้าใบ)
+    const awningTex = makeCanvasTex(256, 128, (g, w, h) => {
+      for (let x = 0; x < w; x += 32) {
+        g.fillStyle = (x / 32) % 2 === 0 ? '#2b6770' : '#dce8e4';
+        g.fillRect(x, 0, 32, h);
+      }
+      g.fillStyle = 'rgba(16,32,38,0.22)'; g.fillRect(0, h - 18, w, 18);
+      g.strokeStyle = '#102026'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4);
+    }, 2, 1);
+
     return {
       inkLine,
       road: f3('#ffffff', { map: roadTex, roughness: 0.22, metalness: 0.16, envMapIntensity: 1.30 }),
@@ -483,7 +554,11 @@ globalThis.F3TaxiStreetKit = (() => {
       curb: f3('#ffffff', { map: curbTex, roughness: 0.70, envMapIntensity: 0.30 }),
       zebra: f3('#dce8e6', { roughness: 0.52, envMapIntensity: 0.45 }),
       bts: f3('#ffffff', { map: btsTex, roughness: 0.85, envMapIntensity: 0.24 }),
+      btsBase: f3('#ffffff', { map: btsBaseTex, roughness: 0.80, envMapIntensity: 0.26 }),
       btsDark: f3('#233f48', { roughness: 0.88, envMapIntensity: 0.20 }),
+      skyTowerA: f3('#ffffff', { map: makeSkyscraperTex('#223c47', '#355864', 501), roughness: 0.55, metalness: 0.22, envMapIntensity: 0.55 }),
+      skyTowerB: f3('#ffffff', { map: makeSkyscraperTex('#2a4550', '#3f6370', 502), roughness: 0.55, metalness: 0.20, envMapIntensity: 0.50 }),
+      awning: f3('#ffffff', { map: awningTex, roughness: 0.86, envMapIntensity: 0.18 }),
       shophouseA: f3('#ffffff', { map: makeShophouseWallTex('#4c7276', '#37585e', 401), roughness: 0.88, envMapIntensity: 0.20 }),
       shophouseB: f3('#ffffff', { map: makeShophouseWallTex('#628388', '#48686f', 402), roughness: 0.88, envMapIntensity: 0.20 }),
       windowWarm: new THREE.MeshBasicMaterial({ map: winWarmTex }),
@@ -576,28 +651,83 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
-   * Elevated Bangkok BTS Skytrain Viaduct & flared concrete pillars (textured precast concrete).
+   * Elevated Bangkok BTS Skytrain Viaduct, textured precast pillars with yellow-black hazard bases,
+   * ribbed under-deck cable trays, and distant BTS Station canopy (matching T30/far.png!).
    */
-  function buildBTSViaduct(parent, mats, { x = -1.6, zStart = -34, zEnd = 20, spacing = 14 } = {}) {
+  function buildBTSViaduct(parent, mats, { x = -1.6, zStart = -38, zEnd = 20, spacing = 13, stationZ = -30 } = {}) {
     const g = new THREE.Group();
     const len = zEnd - zStart;
     const zMid = (zStart + zEnd) / 2;
-    addF3Box(g, mats, mats.bts, x, 6.75, zMid, 4.6, 1.35, len, { castShadow: false });
-    addF3Box(g, mats, mats.btsDark, x, 6.02, zMid, 3.8, 0.24, len, { castShadow: false });
-    addF3Box(g, mats, mats.bts, x - 2.22, 7.65, zMid, 0.24, 0.65, len, { castShadow: false });
-    addF3Box(g, mats, mats.bts, x + 2.22, 7.65, zMid, 0.24, 0.65, len, { castShadow: false });
+    // Main concrete guideway beam + under-beam cable tray + acoustic parapet strips
+    addF3Box(g, mats, mats.bts, x, 6.75, zMid, 4.6, 1.32, len, { castShadow: false });
+    addF3Box(g, mats, mats.btsDark, x, 6.00, zMid, 3.6, 0.26, len, { castShadow: false });
+    addF3Box(g, mats, mats.bts, x - 2.24, 7.68, zMid, 0.24, 0.68, len, { castShadow: false });
+    addF3Box(g, mats, mats.bts, x + 2.24, 7.68, zMid, 0.24, 0.68, len, { castShadow: false });
+    // Iconic Bangkok BTS teal-green exterior trim stripe along parapet
+    addF3Box(g, mats, mats.cabinLight, x + 2.38, 7.55, zMid, 0.04, 0.16, len, { outline: false, castShadow: false });
+    addF3Box(g, mats, mats.cabinLight, x - 2.38, 7.55, zMid, 0.04, 0.16, len, { outline: false, castShadow: false });
 
+    // Concrete piers with yellow-black reflective hazard chevron base + flared T-capital + rib braces
     for (let z = zStart + 4; z <= zEnd - 4; z += spacing) {
-      addF3Box(g, mats, mats.bts, x, 2.85, z, 1.25, 5.7, 1.25);
-      addF3Box(g, mats, mats.bts, x, 5.65, z, 3.20, 0.72, 1.35);
-      addF3Box(g, mats, mats.btsDark, x, 0.40, z, 1.50, 0.80, 1.50);
+      addF3Box(g, mats, mats.btsBase, x, 0.85, z, 1.34, 1.70, 1.34);            // yellow-black hazard base!
+      addF3Box(g, mats, mats.bts,     x, 3.65, z, 1.24, 3.92, 1.24);            // precast shaft
+      addF3Box(g, mats, mats.bts,     x, 5.72, z, 3.40, 0.72, 1.38);            // flared pier cap
+      addF3Box(g, mats, mats.btsDark, x, 5.32, z, 2.25, 0.28, 1.28);            // structural corbel collar
+      addF3Box(g, mats, mats.btsDark, x, 0.14, z, 1.56, 0.28, 1.56);            // plinth bumper
+    }
+
+    // Distant Bangkok BTS Station arched canopy & warm glowing platform concourse (at stationZ!)
+    const st = new THREE.Group();
+    st.position.set(x, 0, stationZ);
+    // Concourse box & glowing platform band
+    addF3Box(st, mats, mats.bts, 0, 9.10, 0, 8.2, 2.3, 12.0, { castShadow: false });
+    addF3Box(st, mats, mats.windowWarm, 0, 8.85, 6.04, 6.4, 1.35, 0.08, { outline: true, castShadow: false });
+    // Arched metal station roof shell
+    addF3Box(st, mats, mats.btsDark, 0, 10.65, 0, 9.2, 0.72, 13.0, { castShadow: false });
+    addF3Box(st, mats, mats.cabinLight, 0, 11.15, 0, 6.8, 0.42, 12.6, { castShadow: false });
+    // Skywalk entry bridge to sidewalk right
+    addF3Box(st, mats, mats.bts, 5.0, 6.45, 2.2, 4.4, 1.25, 2.4, { castShadow: false });
+    addF3Box(st, mats, mats.windowWarm, 5.0, 6.55, 3.42, 3.6, 0.55, 0.06, { outline: true, castShadow: false });
+    g.add(st);
+
+    parent.add(g);
+    return g;
+  }
+
+  /**
+   * Distant Bangkok Sukhumvit / Asok High-Rise Skyline (textured glass office towers, warm lit grids,
+   * rooftop beacons & subtle haze depth — matches TRUE F3 clean-ink architectural style).
+   */
+  function buildBangkokSkyline(parent, mats) {
+    const g = new THREE.Group();
+    const towers = [
+      // Far horizon backdrop along the avenue vanishing point (visible in S03, S05, S22, S38!)
+      { x: -13.5, z: -48, w: 11.0, h: 36, d: 10.0, mat: mats.skyTowerA, beacon: true },
+      { x:  -1.5, z: -56, w: 13.0, h: 48, d: 11.0, mat: mats.skyTowerB, beacon: true },
+      { x:  11.5, z: -46, w: 10.5, h: 34, d: 10.0, mat: mats.skyTowerA, beacon: true },
+      { x:  21.5, z: -38, w: 12.0, h: 42, d: 11.0, mat: mats.skyTowerB, beacon: true },
+      // Mid-distant towers rising behind the left & right shophouse rows
+      { x: -19.0, z: -24, w: 10.0, h: 28, d: 12.0, mat: mats.skyTowerB, beacon: false },
+      { x: -20.0, z:  -6, w: 11.0, h: 32, d: 12.0, mat: mats.skyTowerA, beacon: true },
+      { x:  19.0, z: -22, w: 10.0, h: 30, d: 12.0, mat: mats.skyTowerA, beacon: true },
+      { x:  20.5, z:  -4, w: 11.0, h: 26, d: 12.0, mat: mats.skyTowerB, beacon: false },
+    ];
+    const beaconMat = new THREE.MeshBasicMaterial({ color: '#ff453a' });
+    for (const t of towers) {
+      addF3Box(g, mats, t.mat, t.x, t.h / 2, t.z, t.w, t.h, t.d, { castShadow: false, receiveShadow: false });
+      // Rooftop mechanical penthouse crown
+      addF3Box(g, mats, mats.btsDark, t.x, t.h + 1.4, t.z, t.w * 0.56, 2.8, t.d * 0.56, { castShadow: false });
+      if (t.beacon) {
+        addF3Box(g, mats, mats.btsDark, t.x, t.h + 4.4, t.z, 0.25, 3.2, 0.25, { outline: false, castShadow: false });
+        addF3Box(g, mats, beaconMat, t.x, t.h + 6.1, t.z, 0.45, 0.45, 0.45, { outline: false, castShadow: false });
+      }
     }
     parent.add(g);
     return g;
   }
 
   /**
-   * Bangkok Shophouses with roll-up shutters, AC condenser boxes, balcony ledges,
+   * Bangkok Shophouses with roll-up shutters, striped awnings, AC condenser boxes, balcony ledges,
    * mullioned warm windows & compliance-clean generic Thai street signs!
    */
   function buildShophouseRow(parent, mats, { side = 1, zStart = -30, count = 6 } = {}) {
@@ -615,13 +745,14 @@ globalThis.F3TaxiStreetKit = (() => {
       const h = 9.2 + (i % 2) * 2.2;
       const mat = i % 2 === 0 ? mats.shophouseA : mats.shophouseB;
       addF3Box(g, mats, mat, bx, h / 2, z, 4.8, h, 7.4, { castShadow: false });
-      // Ground-floor awning canopy + fascia ledge
+      // Ground-floor awning canopy + angled striped fabric awning (กันสาดผ้าใบ)
       addF3Box(g, mats, mats.btsDark, faceX - side * 0.45, 3.18, z, 1.15, 0.20, 7.2, { castShadow: false });
+      addF3Box(g, mats, mats.awning, faceX - side * 0.62, 2.86, z - 1.55, 1.05, 0.08, 2.85, { rz: side * 0.34, castShadow: false });
       // Mix of lit shopfront window & corrugated Thai metal roll-up shutter
       addF3Box(g, mats, mats.windowWarm, faceX, 1.55, z - 1.55, 0.10, 2.25, 2.55, { outline: true, castShadow: false });
       addF3Box(g, mats, i % 2 === 0 ? mats.shutter : mats.windowWarm, faceX, 1.55, z + 1.55, 0.10, 2.25, 2.55, { outline: true, castShadow: false });
 
-      // Generic compliance-clean Thai vertical/horizontal shop signboard protruding above awning
+      // Generic compliance-clean Thai shop signboard protruding above awning
       const sg = shopSigns[i % shopSigns.length];
       const sTex = makeCanvasTex(256, 80, (ctx, w, h2) => {
         ctx.fillStyle = sg.bg; ctx.fillRect(0, 0, w, h2);
@@ -631,7 +762,7 @@ globalThis.F3TaxiStreetKit = (() => {
         ctx.textAlign = 'center';
         ctx.fillText(sg.text, w / 2, 52);
       }, 1, 1, false);
-      const sBox = addF3Box(g, mats, mats.btsDark, faceX - side * 0.65, 3.68, z - 1.2, 0.14, 0.56, 1.75, { castShadow: false });
+      addF3Box(g, mats, mats.btsDark, faceX - side * 0.65, 3.68, z - 1.2, 0.14, 0.56, 1.75, { castShadow: false });
       const sPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 0.48), new THREE.MeshBasicMaterial({ map: sTex }));
       sPlane.position.set(faceX - side * 0.73, 3.68, z - 1.2);
       sPlane.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
@@ -639,9 +770,7 @@ globalThis.F3TaxiStreetKit = (() => {
 
       // Upper floor balconies, mullioned windows, and iconic Thai AC compressor boxes!
       for (const wy of [4.85, 7.45]) {
-        // Balcony concrete rail
         addF3Box(g, mats, mats.btsDark, faceX - side * 0.22, wy - 0.58, z, 0.48, 0.48, 6.8, { castShadow: false });
-        // AC condenser unit on balcony
         addF3Box(g, mats, mats.carSilver, faceX - side * 0.24, wy - 0.24, z + 2.55, 0.34, 0.48, 0.64, { castShadow: false });
         for (const wz of [-2.0, 0.0, 1.7]) {
           const lit = ((i + Math.round(wy) + Math.round(wz)) % 3) !== 0;
@@ -654,13 +783,29 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
-   * Thai Intersection Traffic Signal Gantry with toggleable Red / Green light (EP002 S37–S38).
+   * Thai Intersection Traffic Signal Gantry with toggleable Red / Green light + overhead Thai road direction sign!
    */
   function buildTrafficLight(parent, mats, { x = 4.6, z = -14.5 } = {}) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     addF3Box(g, mats, mats.btsDark, 0, 2.9, 0, 0.22, 5.8, 0.22);
     addF3Box(g, mats, mats.btsDark, -3.2, 5.55, 0, 6.4, 0.20, 0.20);
+
+    // Classic green Thai overhead road direction sign (generic fictional directional arrow — compliance-clean!)
+    const rdTex = makeCanvasTex(384, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#1b6e4a'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#eef7f4'; ctx.lineWidth = 8; ctx.strokeRect(8, 8, w - 16, h - 16);
+      ctx.fillStyle = '#eef7f4';
+      ctx.font = 'bold 34px "Noto Sans Thai", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↑ สุขุมวิท • อโศก', w / 2, 58);
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('SUKHUMVIT RD.', w / 2, 98);
+    }, 1, 1, false);
+    addF3Box(g, mats, mats.btsDark, -3.1, 6.28, 0.08, 2.30, 0.78, 0.08, { castShadow: false });
+    const rdFace = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 0.72), new THREE.MeshBasicMaterial({ map: rdTex }));
+    rdFace.position.set(-3.1, 6.28, 0.125);
+    g.add(rdFace);
 
     const lights = [];
     for (const hx of [-1.8, -4.4]) {
@@ -1245,6 +1390,7 @@ globalThis.F3TaxiStreetKit = (() => {
     addF3Box,
     buildSukhumvitRoad,
     buildBTSViaduct,
+    buildBangkokSkyline,
     buildShophouseRow,
     buildTrafficLight,
     buildMarigoldGarland,
