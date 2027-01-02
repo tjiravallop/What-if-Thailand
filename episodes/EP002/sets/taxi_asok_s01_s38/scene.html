@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP002 V4 · Taxi A/B & Sukhumvit Asok 3D Blocking (8 Anchor Shots)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #102026; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+<script src="/creative/sets/f3_taxi_street_kit/f3_taxi_street_kit.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W; hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  const Kit = F3TaxiStreetKit;
+  const world = Kit.createWorld(glCanvas, { width: W, height: H, fov: 48 });
+  const mats = Kit.createMaterials();
+
+  // =========================================================================
+  // SUKHUMVIT / ASOK 3D STREET ENVIRONMENT (1 unit = 1 real-world meter)
+  // Road runs along Z (-32 to +24). Right sidewalk x > +4.8, Left sidewalk x < -4.8.
+  // =========================================================================
+  const street = new THREE.Group();
+  world.scene.add(street);
+
+  Kit.buildSukhumvitRoad(street, mats, { length: 64, crosswalkZ: -12 });
+  Kit.buildBTSViaduct(street, mats, { x: -1.8, zStart: -34, zEnd: 24, spacing: 14 });
+  Kit.buildShophouseRow(street, mats, { side:  1, zStart: -30, count: 7 });
+  Kit.buildShophouseRow(street, mats, { side: -1, zStart: -30, count: 7 });
+  const signal = Kit.buildTrafficLight(street, mats, { x: 4.75, z: -14.2 });
+
+  // Hero Vehicles on curb lane (x = +3.05, right next to right red-white sidewalk x = +4.8!)
+  const taxiA = Kit.buildThaiTaxi(street, mats, { x: 3.05, z: 0.0, variant: 'green_yellow' });
+  const taxiB = Kit.buildThaiTaxi(street, mats, { x: 3.05, z: 6.2, variant: 'pink' });
+
+  // Detailed Cabin Interior (placed at exact Taxi A world position when shooting inside cabin!)
+  const cabinA = Kit.buildTaxiCabinInterior(street, mats, { x: 3.05, z: 0.0, variant: 'green_yellow' });
+  cabinA.group.visible = false;
+
+  // Gridlocked traffic cars ahead and in middle/left lanes (for S01, S02, S22, S34, S38)
+  const jamCars = [
+    Kit.buildTrafficCar(street, mats, { x:  3.05, z: -7.2, color: 'silver', brakeOn: true }),
+    Kit.buildTrafficCar(street, mats, { x:  0.15, z: -7.5, color: 'slate',  brakeOn: true, doorOpen: false }),
+    Kit.buildTrafficCar(street, mats, { x:  0.15, z: -1.2, color: 'dark',   brakeOn: true, doorOpen: false }),
+    Kit.buildTrafficCar(street, mats, { x: -2.95, z: -7.8, color: 'slate',  brakeOn: true }),
+    Kit.buildTrafficCar(street, mats, { x: -2.95, z: -1.5, color: 'silver', brakeOn: true }),
+    Kit.buildTrafficCar(street, mats, { x:  0.15, z:  5.4, color: 'silver', brakeOn: true }),
+  ];
+
+  // =========================================================================
+  // AUTO-CALIBRATED RIG F ACTORS (exact Thai adult heights)
+  // =========================================================================
+  const driverA = Kit.createRigFStandee(world.scene, '24/24A', 1.68);
+  const fahsai  = Kit.createRigFStandee(world.scene, 'W19/T19', 1.60); // Young woman purple top, no lanyard
+  const g02     = Kit.createRigFStandee(world.scene, 'W08/T08', 1.70, { bandageRightHand: true });
+  const g02Dark = Kit.createRigFStandee(world.scene, 'W08/T08', 1.70, { silhouette: true });
+  const g01     = Kit.createRigFStandee(world.scene, '03/03A', 1.68);
+
+  // Commuters running across crosswalk on Green Light (S38)
+  const runners = [
+    Kit.createRigFStandee(world.scene, '01/01A', 1.61),
+    Kit.createRigFStandee(world.scene, '02/02A', 1.69),
+    Kit.createRigFStandee(world.scene, 'W12/T12', 1.67),
+  ];
+
+  const allActors = [driverA, fahsai, g02, g02Dark, g01, ...runners];
+
+  function hideAllActors() {
+    allActors.forEach(a => a.place(0, 0, false));
+  }
+
+  function resetVehicles() {
+    taxiA.group.visible = true;
+    taxiB.group.visible = false;
+    cabinA.group.visible = false;
+    cabinA.bandagedHand.visible = false;
+    ['fl', 'fr', 'rl', 'rr'].forEach(k => {
+      taxiA.setDoorOpen(k, 0); taxiA.setWindowLevel(k, 1);
+      taxiB.setDoorOpen(k, 0); taxiB.setWindowLevel(k, 1);
+    });
+    taxiA.setBrakeLights(true);
+    taxiB.setBrakeLights(true);
+    signal.setState('red');
+  }
+
+  function drawHud(shotId, title, sub, timeBadge) {
+    hud.clearRect(0, 0, W, H);
+    const s = W / 540;
+    hud.save();
+    const bx = 20 * s, by = 92 * s, bw = 344 * s, bh = 56 * s;
+    hud.fillStyle = 'rgba(16, 32, 38, 0.86)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = '#f4c834';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#eefaf8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(`${shotId} • ${title}`, bx + 14 * s, by + 24 * s);
+    hud.fillStyle = '#9fe8e3';
+    hud.font = `600 ${Math.round(11 * s)}px "Noto Sans Thai", monospace`;
+    hud.fillText(sub, bx + 14 * s, by + 44 * s);
+    hud.fillStyle = 'rgba(16, 32, 38, 0.86)';
+    hud.fillRect(W - 96 * s, by, 76 * s, 32 * s);
+    hud.fillStyle = '#f4c834';
+    hud.font = `700 ${Math.round(14 * s)}px monospace`;
+    hud.textAlign = 'center';
+    hud.fillText(timeBadge, W - 58 * s, by + 21 * s);
+    hud.restore();
+  }
+
+  // =========================================================================
+  // 8 ANCHOR SHOTS FROM EP002_STORY_V4_PROPOSAL.md (S01–S38)
+  // =========================================================================
+  const SHOTS = {
+    S01() {
+      resetVehicles(); hideAllActors();
+      world.setMood('dusk_1855');
+      taxiA.group.visible = false;
+      cabinA.group.visible = true;
+      cabinA.setMirrorMode('shadow');
+      cabinA.bandagedHand.visible = true;
+
+      driverA.placeSeated(3.48, -0.08, Math.PI, true, { seatClearance: 0.0, yExtra: -0.02 });
+      driverA.draw(135, 0.94, 'chair');
+
+      // Pull back inside cabin so Rearview Mirror + Marigold Garland + "ส่งรถ 18:00" + Bandaged Hand all fit cleanly!
+      world.camera.fov = 54; world.camera.updateProjectionMatrix();
+      world.camera.position.set(2.94, 1.24, 0.56);
+      world.camera.lookAt(3.04, 1.12, -1.05);
+      drawHud('S01', 'เงาที่เบาะหลัง (Hook · T32)', 'กระจกมองหลัง + พวงมาลัยดอกไม้ + ป้ายส่งรถ 18:00', '18:55');
+    },
+    S03() {
+      resetVehicles(); hideAllActors();
+      world.setMood('rain_dusk_1755');
+      taxiA.setWindowLevel('fl', 0.15);
+      taxiB.group.visible = true;
+
+      fahsai.place(5.32, -0.35, true, 0.16);
+      fahsai.draw(270, 0.15, 'idleBreath');
+      driverA.placeSeated(3.38, -0.15, Math.PI / 2, true, { seatClearance: 0.05, yExtra: -0.02 });
+      driverA.draw(270, 0.94, 'chair');
+
+      // Match S05 balanced framing: Green-Yellow Taxi A left + Fahsai full body right!
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(5.28, 1.54, 4.15);
+      world.camera.lookAt(4.25, 1.12, -1.15);
+      drawHud('S03', 'ริมทาง • รถ A เขียวเหลือง', 'ฟ้าใสเสื้อม่วงฝั่งขวา • รถ A เขียวเหลืองฝั่งซ้าย', '17:55');
+    },
+    S05() {
+      resetVehicles(); hideAllActors();
+      world.setMood('rain_dusk_1755');
+      taxiB.group.visible = true;
+      taxiB.setWindowLevel('fl', 0.15);
+
+      fahsai.place(5.32, 5.85, true, 0.16);
+      fahsai.draw(270, 0.1, 'idleBreath');
+      driverA.placeSeated(3.38, 6.05, Math.PI / 2, true, { seatClearance: 0.05, yExtra: -0.02 });
+      driverA.draw(270, 0.94, 'chair');
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(5.35, 1.56, 10.15);
+      world.camera.lookAt(3.95, 1.12, 3.65);
+      drawHud('S05', 'สองคัน สองคำตอบ • รถ B ชมพู', 'ฟ้าใสถอยมารับรถ B ชมพู • เห็นรถ A เขียวเหลืองข้างหน้า', '17:55');
+    },
+    S10() {
+      resetVehicles(); hideAllActors();
+      world.setMood('rain_dusk_1755');
+      taxiA.setDoorOpen('rr', 0.95);
+
+      // G02 stepping cleanly into rear doorway; G01 passing cleanly inside right margin!
+      g02.place(4.32, 1.10, true, 0.02);
+      g02.draw(270, 0.25, 'walkSlow');
+      g01.place(5.48, -1.55, true, 0.16);
+      g01.draw(315, 0.35, 'walk');
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(4.65, 0.96, 5.15);
+      world.camera.lookAt(4.35, 1.02, -0.35);
+      drawHud('S10', 'ขึ้นรถ A ("เอ้า ขึ้นมา ๆ")', 'มุมต่ำข้างล้อ • G02 มือพันผ้าขึ้นประตูหลัง • G01 เดินผ่านขวา', '18:01');
+    },
+    S22() {
+      resetVehicles(); hideAllActors();
+      world.setMood('dusk_1855');
+      g01.place(5.55, -2.15, true, 0.16);
+      g01.draw(315, 0.65, 'walkBrisk');
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(6.35, 1.48, 3.25);
+      world.camera.lookAt(3.85, 1.32, -3.55);
+      drawHud('S22', 'เดินแซงรถติด ("เดินแซงไปจริง ๆ")', 'G01 เดินบนฟุตบาทขาวแดงแซงรถ A ใต้ราง BTS', '18:18');
+    },
+    S31() {
+      resetVehicles(); hideAllActors();
+      world.setMood('dusk_1855');
+      taxiA.group.visible = false;
+      cabinA.group.visible = true;
+      cabinA.setMirrorMode('white_eyes');
+      cabinA.bandagedHand.visible = true;
+
+      driverA.placeSeated(3.45, -0.02, Math.PI, true, { seatClearance: 0.0, yExtra: -0.02 });
+      driverA.draw(135, 0.94, 'chair');
+
+      world.camera.fov = 42; world.camera.updateProjectionMatrix();
+      world.camera.position.set(3.26, 1.34, 0.14);
+      world.camera.lookAt(3.04, 1.32, -0.82);
+      drawHud('S31', 'ตาในกระจก ("พี่ไม่ได้หลับใช่ไหม")', 'CU กระจกมองหลัง • ตาขาว G02 ในเงา + พวงมาลัยดอกไม้', '18:55');
+    },
+    S34() {
+      resetVehicles(); hideAllActors();
+      world.setMood('dusk_1855');
+      taxiA.setDoorOpen('fr', 1.05);
+      taxiA.setDoorOpen('fl', 0.85);
+
+      // Driver A springing out with full arms/body clear of right frame edge!
+      driverA.place(4.42, -1.45, true, 0.02);
+      driverA.draw(45, 0.35, 'runPanic');
+      g02Dark.place(3.30, 0.72, true, -0.25);
+      g02Dark.draw(90, 0.94, 'chair');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(5.75, 1.22, 2.75);
+      world.camera.lookAt(4.05, 1.12, -1.35);
+      drawHud('S34', 'ทิ้งรถ ("ไม่เอาค่ารถแล้วพี่!")', 'เปิดประตูรถ A • คนขับ A วิ่งหนีออกถนนเปียก', '18:55');
+    },
+    S38() {
+      resetVehicles(); hideAllActors();
+      world.setMood('dusk_1855');
+      signal.setState('green');
+      taxiA.setDoorOpen('fr', 0.85);
+
+      // Cars stopped dead at white stop line (-9.8) while people sprint across the zebra crosswalk (-12)!
+      driverA.place(1.85, -11.8, true, 0.0);    driverA.draw(270, 0.25, 'runPanic');
+      runners[0].place(-1.25, -12.1, true, 0.0); runners[0].draw(270, 0.55, 'runPanic');
+      runners[1].place(3.55, -11.4, true, 0.0);  runners[1].draw(270, 0.80, 'runPanic');
+      runners[2].place(-3.25, -12.4, true, 0.0); runners[2].draw(270, 0.15, 'runPanic');
+
+      // Camera positioned cleanly ahead of the rear row (z = -3.85) so full front cars + crosswalk + GREEN light read clearly!
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.35, 3.10, -3.85);
+      world.camera.lookAt(0.15, 2.05, -14.2);
+      drawHud('S38', 'ไฟเขียว ("พอไฟเขียว… ไปแต่คนครับ")', 'ไฟเขียวติดแล้ว • แถวรถจอดนิ่ง • คนวิ่งข้ามทางม้าลาย', '18:56');
+    },
+  };
+
+  function showShot(id) {
+    const fn = SHOTS[id] || SHOTS.S01;
+    fn();
+    allActors.forEach(a => a.faceCamera(world.camera));
+    world.renderer.render(world.scene, world.camera);
+  }
+
+  window.showShot = showShot;
+  window.SHOT_IDS = Object.keys(SHOTS);
+
+  F3Wardrobe.ready.then(() => {
+    allActors.forEach(a => a.calibrate());
+    showShot(params.get('shot') || 'S01');
+    window.BLOCKING_READY = true;
+  });
+})();
+</script>
+</body>
+</html>
