@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP002 V4 · Samut Prakan Factory Gate & Night Shift 3D Blocking (S48–S53)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0e1e26; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+<script src="/creative/sets/f3_factory_kit/f3_factory_kit.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W; hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  const Kit = F3FactoryKit;
+  const world = Kit.createWorld(glCanvas, { width: W, height: H, fov: 48 });
+  const mats = Kit.createMaterials();
+
+  // =========================================================================
+  // SAMUT PRAKAN FACTORY HALL & TURNSTILE GATE (1 unit = 1 real-world meter)
+  // Green walkway runs along Z (-18 to +12). Turnstiles at z = +2.0.
+  // =========================================================================
+  const factory = new THREE.Group();
+  world.scene.add(factory);
+
+  Kit.buildFactoryHall(factory, mats, { width: 14.0, length: 30.0, wallH: 6.2, backZ: -18.0 });
+  Kit.buildProductionLine(factory, mats, { side:  1, zStart: -14.2, count: 3 });
+  Kit.buildProductionLine(factory, mats, { side: -1, zStart: -14.2, count: 3 });
+  const turnstile = Kit.buildTurnstileGate(factory, mats, { z: 2.0 });
+  const breakTable = Kit.buildFactoryBreakTable(factory, mats, { x: 0.0, z: -10.4 });
+
+  // =========================================================================
+  // AUTO-CALIBRATED RIG F ACTORS (Exact EP002 H01 continuity: G03 = W16/T16 1.60m!)
+  // =========================================================================
+  const g03     = Kit.createRigFStandee(world.scene, 'W16/T16', 1.60, { lanyard: true });
+  const friend  = Kit.createRigFStandee(world.scene, '01/01A',  1.61, { workerLanyard: true });
+  const guard   = Kit.createRigFStandee(world.scene, '06/06A',  1.70, { workerLanyard: true });
+
+  const workers = [
+    Kit.createRigFStandee(world.scene, '30/30A',  1.63, { workerLanyard: true, dim: true }),
+    Kit.createRigFStandee(world.scene, '02/02A',  1.68, { workerLanyard: true, dim: true }),
+    Kit.createRigFStandee(world.scene, 'W12/T12', 1.67, { workerLanyard: true, dim: true }),
+    Kit.createRigFStandee(world.scene, '05/05A',  1.64, { workerLanyard: true, dim: true }),
+  ];
+
+  // Blurred dark running silhouettes behind break table in S53 (22:45)
+  const silhouettes = [
+    Kit.createRigFStandee(world.scene, '02/02A',  1.69, { silhouette: true }),
+    Kit.createRigFStandee(world.scene, 'W12/T12', 1.65, { silhouette: true }),
+  ];
+
+  const allActors = [g03, friend, guard, ...workers, ...silhouettes];
+
+  function resetScene() {
+    allActors.forEach(a => a.place(0, 0, false));
+    turnstile.setScanState(0, 'idle');
+    turnstile.setScanState(1, 'idle');
+    turnstile.setScanState(2, 'idle');
+    turnstile.heroBadge.visible = false;
+    breakTable.group.visible = false;
+  }
+
+  function drawHud(shotId, title, sub, timeBadge, opts = {}) {
+    hud.clearRect(0, 0, W, H);
+    const s = W / 540;
+    hud.save();
+    // Optional "เหตุการณ์สมมติ" compliance tag for S53 chat screen per EP002_STORY_V4_PROPOSAL.md!
+    if (opts.fictionalBadge) {
+      hud.fillStyle = 'rgba(14, 30, 38, 0.88)';
+      hud.fillRect(20 * s, 50 * s, 134 * s, 30 * s);
+      hud.strokeStyle = '#f4c41c';
+      hud.lineWidth = 1.6 * s;
+      hud.strokeRect(20 * s, 50 * s, 134 * s, 30 * s);
+      hud.fillStyle = '#f4c41c';
+      hud.font = `700 ${Math.round(13 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+      hud.fillText('เหตุการณ์สมมติ', 34 * s, 70 * s);
+    }
+    const bx = 20 * s, by = 92 * s, bw = 344 * s, bh = 56 * s;
+    hud.fillStyle = 'rgba(14, 30, 38, 0.88)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = opts.accent || '#f4c41c';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#eefaf8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(`${shotId} • ${title}`, bx + 14 * s, by + 24 * s);
+    hud.fillStyle = '#9fe8e3';
+    hud.font = `600 ${Math.round(11 * s)}px "Noto Sans Thai", monospace`;
+    hud.fillText(sub, bx + 14 * s, by + 44 * s);
+    hud.fillStyle = 'rgba(14, 30, 38, 0.88)';
+    hud.fillRect(W - 96 * s, by, 76 * s, 32 * s);
+    hud.fillStyle = '#f4c41c';
+    hud.font = `700 ${Math.round(14 * s)}px monospace`;
+    hud.textAlign = 'center';
+    hud.fillText(timeBadge, W - 58 * s, by + 21 * s);
+    hud.restore();
+  }
+
+  // =========================================================================
+  // 6 ANCHOR SHOTS FROM EP002_STORY_V4_PROPOSAL.md (S48–S53)
+  // =========================================================================
+  const SHOTS = {
+    S48() {
+      resetScene();
+      world.setMood('night_shift_2230');
+
+      // G03 walking into right turnstile lane (back view showing yellow-tape lanyard at collar), friend on left, workers behind!
+      g03.place(0.58, 3.65, true);        g03.draw(180, 0.25, 'walkSlow');
+      friend.place(-0.28, 3.95, true);    friend.draw(135, 0.45, 'walk');
+      guard.place(-2.05, 1.25, true);     guard.draw(315, 0.15, 'idleBreath');
+      workers[0].place(-0.62, 0.10, true); workers[0].draw(180, 0.60, 'walk');
+      workers[1].place( 0.55, -2.50, true); workers[1].draw(180, 0.15, 'walk');
+      workers[2].place( 0.95, 5.55, true); workers[2].draw(180, 0.35, 'walk');
+
+      // Pull back so full Thai gantry sign + clock 22:30 sit cleanly BELOW HUD with side breathing room!
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.05, 1.62, 8.55);
+      world.camera.lookAt(0.05, 1.65, 0.50);
+      drawHud('S48', 'เข้าช่องสแกนบัตร (สมุทรปราการ)', 'MS ตามหลัง G03 เทปเหลือง • เพื่อนด้านซ้าย • แถวคนงานกะดึก', '22:30');
+    },
+    S49() {
+      resetScene();
+      world.setMood('night_shift_2230');
+      turnstile.setScanState(2, 'fail');
+
+      // 3D Employee Badge with yellow tape missing the RFID pad (RED "แตะบัตรใหม่")!
+      turnstile.heroBadge.visible = true;
+      turnstile.heroBadge.position.set(1.06, 1.15, 0.44);
+      turnstile.heroBadge.rotation.set(0.15, -0.30, 0.22);
+
+      // G03 right-shoulder OTS on left foreground reaching toward the RED scanner on right!
+      g03.place(0.68, 2.75, true);       g03.draw(135, 0.12, 'idleBreath');
+      workers[0].place(-0.60, -0.80, true); workers[0].draw(180, 0.40, 'walk');
+
+      world.camera.fov = 44; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.82, 1.48, 4.18);
+      world.camera.lookAt(0.98, 1.12, 2.34);
+      drawHud('S49', 'ไม่ติด (แตะบัตรพลาด)', 'CU ข้ามไหล่ขวา G03 • บัตรเทปเหลืองเฉียดหัวอ่านสีแดง', '22:30', { accent: '#ff3b30' });
+    },
+    S50() {
+      resetScene();
+      world.setMood('night_shift_2230');
+      turnstile.setScanState(2, 'ok');
+
+      // Friend steps in cleanly from LEFT helping press G03's yellow-tape badge onto the glowing GREEN scanner on RIGHT!
+      turnstile.heroBadge.visible = true;
+      turnstile.heroBadge.position.set(1.23, 1.10, 0.40);
+      turnstile.heroBadge.rotation.set(-1.25, 0.10, 0.08);
+
+      g03.place(0.72, 2.55, true);        g03.draw(135, 0.20, 'idleBreath');
+      friend.place(0.12, 2.85, true);     friend.draw(45, 0.35, 'walkSlow');
+      workers[0].place(-0.60, -1.20, true); workers[0].draw(180, 0.55, 'walk');
+
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.55, 1.48, 5.25);
+      world.camera.lookAt(0.70, 1.15, 2.30);
+      drawHud('S50', 'ช่วยแตะ ("มา ๆ เดี๋ยวช่วย")', 'เพื่อนเข้าประคองจากซ้าย • ไฟเขียวติดพร้อมเสียงบี๊บ', '22:30', { accent: '#2ee67a' });
+    },
+    S51() {
+      resetScene();
+      world.setMood('night_shift_2230');
+      turnstile.setScanState(2, 'ok');
+
+      // Wide pullback from inside factory hall: G03 + friend in front, long line of night-shift workers streaming in!
+      g03.place(0.45, -1.20, true);       g03.draw(315, 0.30, 'walkSlow');
+      friend.place(-0.28, -1.05, true);   friend.draw(45,  0.50, 'walk');
+      guard.place(-2.05, 1.25, true);     guard.draw(45,  0.10, 'idleBreath');
+      workers[0].place( 0.62,  1.20, true); workers[0].draw(0, 0.25, 'walk');
+      workers[1].place(-0.62,  1.85, true); workers[1].draw(0, 0.65, 'walk');
+      workers[2].place( 0.58,  3.80, true); workers[2].draw(0, 0.15, 'walk');
+      workers[3].place(-0.55,  4.65, true); workers[3].draw(0, 0.80, 'walk');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-0.35, 2.15, -6.25);
+      world.camera.lookAt(0.05, 1.55, 2.20);
+      drawHud('S51', 'ทั้งกะ ("วันนี้พี่เขาไม่ขาดงานครับ…")', 'ถอยกว้างโถงโรงงาน T47/T48 • แนวคนงานกะดึกเดินเรียงยาวเข้ากะ', '22:30');
+    },
+    S52() {
+      resetScene();
+      world.setMood('night_shift_2230');
+
+      // Tight low-angle near friend's wrist & G03's blue sleeve/yellow lanyard — G03's eyes cropped ABOVE top edge ("ไม่เผยตา G03")!
+      friend.place(-0.20, -5.45, true);   friend.draw(315, 0.72, 'walk');
+      g03.place(0.18, -5.52, true);       g03.draw(270, 0.42, 'walkSlow');
+      workers[0].place(0.65, -2.50, true); workers[0].draw(0, 0.30, 'walk');
+      workers[1].place(-0.75, -1.20, true); workers[1].draw(0, 0.65, 'walk');
+
+      world.camera.fov = 40; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.18, 0.86, -4.18);
+      world.camera.lookAt(-0.02, 0.96, -5.50);
+      drawHud('S52', 'มือที่ไม่ปล่อย ("แต่พรุ่งนี้… อาจขาดทั้งกะ")', 'มุมต่ำใกล้ข้อมือและสายบัตรเทปเหลือง • ไม่เผยตา G03', '22:31', { accent: '#ff3b30' });
+    },
+    S53() {
+      resetScene();
+      world.setMood('alarm_2245');
+      breakTable.group.visible = true;
+
+      // Sprinting dark silhouettes crossing right in front of the locked factory steel gate behind the stainless break table!
+      silhouettes[0].place(-0.75, -15.6, true); silhouettes[0].draw(90,  0.35, 'runPanic');
+      silhouettes[1].place( 0.95, -16.2, true); silhouettes[1].draw(270, 0.70, 'runPanic');
+
+      // Table-level oblique framing: smartphone + iced coffee left + lunch bag right in lower half, locked steel gate + runners in upper half!
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.0, 1.12, -9.45);
+      world.camera.lookAt(0.0, 0.84, -10.82);
+      drawHud('S53', 'กลุ่มกะดึก ("อย่าเปิด! ผมยังอยู่ข้างใน!")', 'โต๊ะเหล็ก + มือถือ "ใครล็อกประตูโรงงาน?" + ถุงข้าว/กาแฟ + เงาวิ่ง', '22:45', { accent: '#ff3b30', fictionalBadge: true });
+    },
+  };
+
+  function showShot(id) {
+    const fn = SHOTS[id] || SHOTS.S48;
+    fn();
+    allActors.forEach(a => a.faceCamera(world.camera));
+    world.renderer.render(world.scene, world.camera);
+  }
+
+  window.showShot = showShot;
+  window.SHOT_IDS = Object.keys(SHOTS);
+
+  F3Wardrobe.ready.then(() => {
+    allActors.forEach(a => a.calibrate());
+    showShot(params.get('shot') || 'S48');
+    window.BLOCKING_READY = true;
+  });
+})();
+</script>
+</body>
+</html>
