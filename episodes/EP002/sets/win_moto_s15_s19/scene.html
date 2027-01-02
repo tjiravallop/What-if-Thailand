@@ -33,7 +33,7 @@
   hudCanvas.width = W; hudCanvas.height = H;
   const hud = hudCanvas.getContext('2d');
 
-  // Reuse verified TRUE F3 Sukhumvit / BTS Phrom Phong 3D environment + new Win-Moto 3D Prop Kit!
+  // Reuse verified TRUE F3 Sukhumvit / BTS Phrom Phong 3D environment + upgraded Win-Moto 3D Prop Kit!
   const Street = F3TaxiStreetKit;
   const Win = F3WinMotoKit;
   const world = Street.createWorld(glCanvas, { width: W, height: H, fov: 48 });
@@ -57,23 +57,25 @@
   Street.buildTrafficCar(env, sm, { x: -1.45, z:  0.8, color: 'dark',   brakeOn: true });
   Street.buildTrafficCar(env, sm, { x: -6.35, z: -12.0, rotY: Math.PI, color: 'silver', brakeOn: false });
 
-  // Phrom Phong Sidewalk Win-Moto Stand Shelter tucked along shophouse + 3 Sleek Curved Thai Scooters curbside!
-  Win.buildWinMotoStand(env, wm, { x: 7.45, y: 0.16, z: -0.95 });
-  const heroBike = Win.buildThaiMotorbike(env, wm, { x: 4.30, z: -0.65, rotY: 0.58, color: 'red' });
-  Win.buildThaiMotorbike(env, wm, { x: 4.22, z:  1.75, rotY: 0.16, color: 'blue', withHelmet: true });
-  Win.buildThaiMotorbike(env, wm, { x: 4.22, z:  4.10, rotY: 0.14, color: 'white' });
+  // Authentic Phrom Phong Sidewalk Win-Moto Stand + 3 Sleek Honda Wave 110i Scooters parked diagonally on wet asphalt!
+  Win.buildWinMotoStand(env, wm, { x: 7.35, y: 0.16, z: -0.95 });
+  const heroBike = Win.buildThaiMotorbike(env, wm, { x: 3.92, z: -1.15, rotY: 0.62, color: 'red' });
+  const bike2    = Win.buildThaiMotorbike(env, wm, { x: 3.96, z:  1.00, rotY: 0.56, color: 'blue', withHelmet: true });
+  const bike3    = Win.buildThaiMotorbike(env, wm, { x: 4.00, z:  3.15, rotY: 0.52, color: 'white' });
 
-  // Hero 3D Open-Face Helmet Prop held cleanly in Win-Moto Rider's extended hand in S19!
-  const heroHelmet = Win.buildHelmetProp(env, wm, { x: 5.06, y: 1.24, z: -0.82, rotY: -0.55, rotZ: 0.14, scale: 1.02 });
+  // Hero 3D Open-Face Helmet Prop held cleanly in native Win-Moto Rider's extended hand in S19!
+  const heroHelmet = Win.buildHelmetProp(env, wm, { x: 5.26, y: 1.19, z: -0.84, rotY: -0.65, rotZ: 0.14, scale: 0.94 });
   heroHelmet.visible = false;
 
   // =========================================================================
-  // AUTO-CALIBRATED RIG F ACTORS (Exact EP002 G03 = W16/T16 1.60m continuity!)
+  // AUTO-CALIBRATED NATIVE RIG F ACTORS
+  // - Uses NATIVE Rig F Win-Moto outfits: 07/07A & 07/07B (ZERO painted vest overlays!)
+  // - Exact EP002 G03 = W16/T16 (1.60m) with proportionate yellow-tape lanyard!
   // =========================================================================
   const g03      = Win.createWinStandee(world.scene, 'W16/T16', 1.60, { lanyard: true });
   const protag   = Win.createWinStandee(world.scene, '02/02A',  1.68);
-  const winRider = Win.createWinStandee(world.scene, '06/06A',  1.70, { winVest: true, vestNum: '14' });
-  const win2     = Win.createWinStandee(world.scene, 'W12/T12', 1.67, { winVest: true, vestNum: '09', dim: true });
+  const winRider = Win.createWinStandee(world.scene, '07/07A',  1.70);
+  const win2     = Win.createWinStandee(world.scene, '07/07B',  1.67, { dim: true });
   const q1       = Win.createWinStandee(world.scene, '01/01A',  1.61, { dim: true });
   const q2       = Win.createWinStandee(world.scene, '30/30A',  1.63, { dim: true });
 
@@ -82,6 +84,11 @@
   function resetScene() {
     allActors.forEach(a => a.place(0, 0, false));
     heroHelmet.visible = false;
+    // Restore default diagonal Bangkok curbside parking formation (100% clear of red-white curb!)
+    heroBike.position.set(3.92, 0, -1.15);
+    heroBike.rotation.y = 0.62;
+    bike2.visible = true;
+    bike3.visible = true;
   }
 
   function drawHud(shotId, title, sub, timeBadge) {
@@ -127,77 +134,86 @@
       resetScene();
       world.setMood('rain_dusk_1755');
 
-      // Clear unobstructed sidewalk view: curved red/blue win scooters left, G03 turning back, fare board right!
-      g03.place(5.45, -0.35, true, 0.16);      g03.draw(45,  0.15, 'idleBreath');
-      protag.place(6.05, 1.05, true, 0.16);    protag.draw(135, 0.10, 'idleBreath');
-      winRider.place(4.92, -1.35, true, 0.16); winRider.draw(315, 0.20, 'idleBreath');
-      win2.place(5.05, 2.25, true, 0.16);      win2.draw(270, 0.10, 'idleBreath');
-      q1.place(6.18, 2.55, true, 0.16);        q1.draw(180, 0.10, 'idleBreath');
+      // Unobstructed establishing shot: 3 sleek Wave scooters left curbside, native 07/07A by hero bike,
+      // G03 turning back center, Protagonist right foreground, native 07/07B under awning by stools & fare board!
+      winRider.place(4.92, -1.45, true, 0.16); winRider.draw(315, 0.20, 'idleBreath');
+      g03.place(5.52, -0.25, true, 0.16);      g03.draw(45,  0.15, 'idleBreath');
+      protag.place(6.28, 1.55, true, 0.16);    protag.draw(135, 0.10, 'idleBreath');
+      win2.place(6.62, -0.95, true, 0.16);     win2.draw(270, 0.10, 'idleBreath');
+      q1.place(6.48, 2.75, true, 0.16);        q1.draw(180, 0.10, 'idleBreath');
 
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
-      world.camera.position.set(5.32, 1.56, 3.85);
-      world.camera.lookAt(5.48, 1.32, -1.80);
-      drawHud('S15', 'คิววินพร้อมพงษ์ ("พี่คะ…")', 'G03 เทปเหลืองหันข้ามไหล่ • ซุ้มป้ายราคาวิน + รถวิน + BTS', '18:14');
+      world.camera.position.set(5.48, 1.58, 4.85);
+      world.camera.lookAt(5.36, 1.24, -1.65);
+      drawHud('S15', 'คิววินพร้อมพงษ์ ("พี่คะ…")', 'รถวินจอดเฉียงริมฟุตบาท • พี่วิน 07/07A-B • ซุ้มป้ายราคา + เก้าอี้วิน', '18:14');
     },
     S16() {
       resetScene();
       world.setMood('rain_dusk_1755');
 
-      // Clean OTS past G03 (left edge) -> Protagonist 100% unobstructed center-right, Win Rider #14 watching behind!
+      // Clean OTS past G03 (right edge) -> Protagonist center-left, native 07/07A Win Rider watching clearly in center-back!
       g03.place(5.12, -0.25, true, 0.16);      g03.draw(135, 0.12, 'idleBreath');
-      protag.place(5.98, 1.15, true, 0.16);    protag.draw(315, 0.15, 'idleBreath');
-      winRider.place(5.18, 2.15, true, 0.16);  winRider.draw(45,  0.20, 'idleBreath');
-      q1.place(6.32, 2.95, true, 0.16);        q1.draw(0,   0.10, 'idleBreath');
+      protag.place(6.02, 1.15, true, 0.16);    protag.draw(315, 0.15, 'idleBreath');
+      winRider.place(5.58, 2.15, true, 0.16);  winRider.draw(315, 0.20, 'idleBreath');
+      q1.place(6.38, 3.05, true, 0.16);        q1.draw(0,   0.10, 'idleBreath');
 
       world.camera.fov = 46; world.camera.updateProjectionMatrix();
       world.camera.position.set(5.05, 1.54, -1.55);
       world.camera.lookAt(5.68, 1.46, 1.05);
-      drawHud('S16', 'คนในคิว ("ไปโรงพยาบาล วินคิดเท่าไหร่คะ?")', 'MCU ข้ามไหล่ G03 หาตัวเอก • เห็นพี่วินเสื้อส้มระยะหลัง', '18:14');
+      drawHud('S16', 'คนในคิว ("ไปโรงพยาบาล วินคิดเท่าไหร่คะ?")', 'MCU ข้ามไหล่ G03 หาตัวเอก • พี่วิน 07/07A ยืนมองระยะหลัง', '18:14');
     },
     S17() {
       resetScene();
       world.setMood('rain_dusk_1755');
 
-      // Exact S16 axis — Orange-vest Win Rider #14 steps right into the OPEN CENTER GAP between G03 & Protagonist!
+      // Exact S16 camera lock — Native 07/07A Win Rider steps right into the OPEN CENTER GAP between G03 & Protagonist!
       g03.place(5.05, -0.30, true, 0.16);      g03.draw(135, 0.12, 'idleBreath');
-      winRider.place(5.55, 0.65, true, 0.16);  winRider.draw(315, 0.25, 'idleBreath');
+      winRider.place(5.54, 0.64, true, 0.16);  winRider.draw(315, 0.25, 'idleBreath');
       protag.place(6.22, 1.35, true, 0.16);    protag.draw(315, 0.10, 'idleBreath');
-      q1.place(6.45, 3.05, true, 0.16);        q1.draw(0,   0.10, 'idleBreath');
+      q1.place(6.48, 3.05, true, 0.16);        q1.draw(0,   0.10, 'idleBreath');
 
       world.camera.fov = 46; world.camera.updateProjectionMatrix();
       world.camera.position.set(5.05, 1.54, -1.55);
       world.camera.lookAt(5.68, 1.46, 1.05);
-      drawHud('S17', 'วินแทรก ("แล้วน้องเคยนั่งเท่าไหร่ล่ะ?")', 'พี่วินเบอร์ 14 แทรกกลางช่องระหว่าง G03 กับตัวเอก', '18:14');
+      drawHud('S17', 'วินแทรก ("แล้วน้องเคยนั่งเท่าไหร่ล่ะ?")', 'พี่วิน 07/07A เสื้อวินแท้แทรกกลางช่องระหว่าง G03 กับตัวเอก', '18:14');
     },
     S18() {
       resetScene();
       world.setMood('rain_dusk_1755');
 
-      // Eye-level CU of G03 locking yellow-tape lanyard cleanly on chest, fare board & shelter lights softly behind!
+      // Eye-level CU of G03 locking proportionate yellow-tape lanyard cleanly on chest, fare board & shelter lights softly behind!
       g03.place(5.52, -0.35, true, 0.16);      g03.draw(315, 0.10, 'idleBreath');
-      winRider.place(4.45, -1.85, true, 0.16); winRider.draw(45,  0.15, 'idleBreath');
+      winRider.place(4.48, -1.85, true, 0.16); winRider.draw(45,  0.15, 'idleBreath');
 
       world.camera.fov = 36; world.camera.updateProjectionMatrix();
       world.camera.position.set(5.76, 1.46, 0.92);
       world.camera.lookAt(5.52, 1.38, -0.35);
-      drawHud('S18', 'เสื้อฟ้า ("หนูไม่เคยค่ะ…")', 'CU ระดับตา G03 • ล็อกสายบัตรเทปเหลืองชัดบนอก', '18:14');
+      drawHud('S18', 'เสื้อฟ้า ("หนูไม่เคยค่ะ…")', 'CU ระดับตา G03 • ล็อกสายบัตรเทปเหลืองคมชัดบนอก', '18:14');
     },
     S19() {
       resetScene();
       world.setMood('rain_dusk_1755');
 
-      // MS beside sleek 3/4 red Thai scooter: Win Rider #14 extends his arm holding out 3D helmet to G03's reaching hand!
-      winRider.place(4.86, -1.10, true, 0.16);
-      winRider.draw(45, 0.20, 'idleBreath', { armIdx: 1, dx: 46, dy: 24, bend: 0.45 });
-      g03.place(5.54, -0.45, true, 0.16);
-      g03.draw(270, 0.18, 'idleBreath', { armIdx: 0, dx: -34, dy: 28, bend: -0.45 });
-      heroHelmet.visible = true;
-      heroHelmet.position.set(5.12, 1.24, -0.84);
+      // Showcase the ENTIRE sleek Honda Wave 110i cleanly on wet asphalt (ZERO curb clipping!)
+      // beside native 07/07A Win Rider handing the 3D helmet cleanly to full-frame G03!
+      heroBike.position.set(3.96, 0, -1.10);
+      heroBike.rotation.y = 0.56; // rearWheelX = 4.28 (< 4.60 curb) -> 100% clear of curb & full side-rear profile visible!
+      bike2.visible = false;
 
-      world.camera.fov = 48; world.camera.updateProjectionMatrix();
-      world.camera.position.set(5.65, 1.24, 2.05);
-      world.camera.lookAt(4.85, 1.08, -0.78);
-      drawHud('S19', 'หมวก ("เอ้า ขึ้นก่อน ๆ")', 'ข้างรถวินทรงโค้ง + ตะกร้าหน้า • พี่วินยื่นหมวกกันน็อก 3D ให้ G03', '18:14');
+      winRider.place(4.96, -1.15, true, 0.16);
+      winRider.draw(45, 0.20, 'idleBreath', { armIdx: 1, dx: 48, dy: 20, bend: 0.38 });
+      g03.place(5.72, -0.78, true, 0.16);
+      g03.draw(270, 0.18, 'idleBreath', { armIdx: 0, dx: -36, dy: 22, bend: -0.45 });
+
+      // Position 3D open-face helmet cleanly right in the outstretched handoff gap between winRider & G03!
+      heroHelmet.visible = true;
+      heroHelmet.position.set(5.32, 1.20, -0.94);
+      heroHelmet.rotation.set(0.08, -0.65, 0.14);
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(5.72, 1.32, 2.45);
+      world.camera.lookAt(4.86, 1.05, -1.00);
+      drawHud('S19', 'หมวก ("เอ้า ขึ้นก่อน ๆ")', 'รถ Wave ทรงเพรียว + ตะกร้าหน้า + ท่อกันร้อน • พี่วิน 07/07A ยื่นหมวกให้ G03', '18:14');
     },
   };
 

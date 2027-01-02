@@ -3,12 +3,17 @@
  *
  * Modular Bangkok sidewalk motorcycle-taxi (วินมอเตอร์ไซค์รับจ้าง) 3D prop kit styled to
  * blend seamlessly with f3_taxi_street_kit.js & T30 (Phrom Phong Sidewalk Win-Moto Stand):
- * - Sleek curved Thai underbone scooter (Honda Wave-style Bezier profile, spoked round wheels,
- *   wire front basket, chrome exhaust, mirrors, blank yellow commercial plate — compliance-clean!)
- * - Sidewalk Win-Moto shelter canopy (striped awning, warm bulb, orange-white Thai fare board,
- *   waiting bench, hanging spare orange win-vests, BTS entrance stair bay)
+ * - Sleek Honda Wave 110i-proportioned Thai underbone scooter (706mm width x 1919mm length x
+ *   1083mm height, seat 755mm, skinny 17" spoked wheels, two-tone dark matte inner leg-shield +
+ *   curved outer fairing, tapered tail with red/amber taillight cluster, tubular chrome U-grab rail,
+ *   black muffler with chrome heat shield, side kickstand, open tapered front wire basket, blank
+ *   yellow commercial plate — compliance-clean!)
+ * - Authentic Bangkok sidewalk win-moto stand (striped awning + rolled rain flap, warm bulb,
+ *   official Bangkok white-and-orange freestanding fare signboard, red/blue Thai plastic stools,
+ *   wooden bench, queue pegboard, spare hanging vests, red ice cooler jug, municipal trash bin)
  * - Hero 3D open-face Thai passenger helmet with tinted visor & dangling chin-strap (S19)
- * - Auto-calibrated Rig F standee helper with Thai orange win-moto vest (#14) & G03 yellow-tape lanyard
+ * - Auto-calibrated Rig F standee helper — uses NATIVE Rig F 07/07A & 07/07B win-moto outfits
+ *   (ZERO painted vest overlays!) + proportionate G03 yellow-tape lanyard + optional 2-bone arm IK.
  */
 (function (global) {
   'use strict';
@@ -21,11 +26,16 @@
     motoBlue:   '#28648f',
     motoWhite:  '#dde8e6',
     motoDark:   '#1a2c34',
-    chrome:     '#b8d0d6',
+    matteInner: '#18262d',
+    chrome:     '#bdd6dc',
     awningBlue: '#235c82',
     awningOrg:  '#df6a26',
     woodBench:  '#6e503b',
+    stoolRed:   '#c93c34',
+    stoolBlue:  '#26689c',
+    coolerRed:  '#d44438',
     helmetNavy: '#213f52',
+    amberLight: '#f5a623',
   };
 
   function makeCanvasTex(w, h, drawFn, rx = 1, ry = 1, repeat = true) {
@@ -63,55 +73,119 @@
       }
       const gr = g.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0, 'rgba(255,255,255,0.12)');
-      gr.addColorStop(1, 'rgba(16,32,38,0.28)');
+      gr.addColorStop(1, 'rgba(16,32,38,0.32)');
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
     }, 2, 1);
 
-    // Wire-mesh front motorbike basket texture
+    // Subtle brushed graphic stripe texture for Honda Wave outer fairings (no brand logos!)
+    function makeFairingTex(baseHex, stripeHex) {
+      return makeCanvasTex(256, 128, (g, w, h) => {
+        g.fillStyle = baseHex; g.fillRect(0, 0, w, h);
+        g.fillStyle = stripeHex;
+        g.beginPath();
+        g.moveTo(20, h * 0.72);
+        g.lineTo(w - 18, h * 0.36);
+        g.lineTo(w - 18, h * 0.50);
+        g.lineTo(20, h * 0.84);
+        g.closePath();
+        g.fill();
+        g.fillStyle = 'rgba(255,255,255,0.14)';
+        g.fillRect(0, 0, w, h * 0.20);
+        g.fillStyle = 'rgba(16,32,38,0.18)';
+        g.fillRect(0, h * 0.82, w, h * 0.18);
+      }, 1, 1, false);
+    }
+
+    // Open wire-mesh front motorbike basket texture (ตะกร้าเหล็กดำโปร่ง)
     const basketTex = makeCanvasTex(128, 128, (g, w, h) => {
       g.clearRect(0, 0, w, h);
-      g.strokeStyle = '#14242b'; g.lineWidth = 5;
+      g.strokeStyle = '#122128'; g.lineWidth = 5;
       for (let i = 0; i <= w; i += 16) {
         g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke();
         g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke();
       }
+      g.strokeStyle = '#2d4752'; g.lineWidth = 2;
+      g.strokeRect(2, 2, w - 4, h - 4);
     }, 1, 1);
 
-    // Spoked motorbike wheel hub texture
+    // Skinny 17-inch Honda Wave spoked wheel hub texture (transparent between spokes!)
     const spokeTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.clearRect(0, 0, w, h);
       const cx = w / 2, cy = h / 2;
-      g.fillStyle = '#1a2c34'; g.beginPath(); g.arc(cx, cy, 122, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#9bb8c0'; g.lineWidth = 10;
+      // Outer chrome rim ring
+      g.strokeStyle = '#bfd8de'; g.lineWidth = 11;
+      g.beginPath(); g.arc(cx, cy, 114, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = PALETTE.ink; g.lineWidth = 3;
+      g.beginPath(); g.arc(cx, cy, 120, 0, Math.PI * 2); g.stroke();
       g.beginPath(); g.arc(cx, cy, 108, 0, Math.PI * 2); g.stroke();
-      g.lineWidth = 4;
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * Math.PI * 2;
-        g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 106, cy + Math.sin(a) * 106); g.stroke();
+      // 18 thin crisp metal spokes
+      g.strokeStyle = '#a4c2ca'; g.lineWidth = 2.6;
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26);
+        g.lineTo(cx + Math.cos(a + 0.14) * 108, cy + Math.sin(a + 0.14) * 108);
+        g.stroke();
       }
-      g.fillStyle = '#b4ccd2'; g.beginPath(); g.arc(cx, cy, 24, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = PALETTE.ink; g.lineWidth = 4; g.stroke();
+      // Brake disc / drum center hub
+      g.fillStyle = '#92aeb6';
+      g.beginPath(); g.arc(cx, cy, 34, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = PALETTE.ink; g.lineWidth = 3.5; g.stroke();
+      g.fillStyle = '#243a44';
+      g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fill();
+    }, 1, 1, false);
+
+    // Subtle ribbed vinyl seat texture
+    const seatTex = makeCanvasTex(128, 128, (g, w, h) => {
+      g.fillStyle = '#17252c'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 2;
+      for (let y = 8; y < h; y += 12) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+      }
+    }, 1, 2);
+
+    // Speedometer / instrument cluster texture on rear of steering cowl
+    const dashTex = makeCanvasTex(128, 64, (g, w, h) => {
+      g.fillStyle = '#15232a'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#243b45'; g.beginPath(); g.arc(64, 34, 24, Math.PI, 0); g.fill();
+      g.strokeStyle = '#9ad8d4'; g.lineWidth = 3;
+      g.beginPath(); g.arc(64, 34, 19, Math.PI * 1.1, -Math.PI * 0.1); g.stroke();
+      g.fillStyle = '#4ad888'; g.fillRect(22, 24, 12, 10); // neutral N indicator
+      g.fillStyle = '#f0c638'; g.fillRect(94, 24, 14, 10); // fuel gauge
     }, 1, 1, false);
 
     return {
       inkLine,
-      motoRed:    f3(PALETTE.motoRed,   { roughness: 0.42, metalness: 0.14, envMapIntensity: 0.85 }),
-      motoBlue:   f3(PALETTE.motoBlue,  { roughness: 0.44, metalness: 0.14, envMapIntensity: 0.85 }),
-      motoWhite:  f3(PALETTE.motoWhite, { roughness: 0.46, metalness: 0.10, envMapIntensity: 0.75 }),
+      motoRed:    f3('#ffffff',         { map: makeFairingTex(PALETTE.motoRed, '#1c2b33'),   roughness: 0.40, metalness: 0.16, envMapIntensity: 0.90 }),
+      motoBlue:   f3('#ffffff',         { map: makeFairingTex(PALETTE.motoBlue, '#dce8e8'),  roughness: 0.42, metalness: 0.16, envMapIntensity: 0.90 }),
+      motoWhite:  f3('#ffffff',         { map: makeFairingTex(PALETTE.motoWhite, '#c93832'), roughness: 0.44, metalness: 0.12, envMapIntensity: 0.80 }),
+      motoRedSolid:  f3(PALETTE.motoRed,   { roughness: 0.42, metalness: 0.15, envMapIntensity: 0.85 }),
+      motoBlueSolid: f3(PALETTE.motoBlue,  { roughness: 0.44, metalness: 0.15, envMapIntensity: 0.85 }),
+      motoWhiteSolid:f3(PALETTE.motoWhite, { roughness: 0.46, metalness: 0.10, envMapIntensity: 0.78 }),
       motoDark:   f3(PALETTE.motoDark,  { roughness: 0.82, metalness: 0.08 }),
-      seatVinyl:  f3('#16242b',         { roughness: 0.72, metalness: 0.05 }),
-      chrome:     f3(PALETTE.chrome,    { roughness: 0.25, metalness: 0.72, envMapIntensity: 1.55 }),
-      tire:       f3('#162228',         { roughness: 0.90, metalness: 0.02 }),
-      spokeRim:   f3('#ffffff',         { map: spokeTex, roughness: 0.35, metalness: 0.55 }),
-      basket:     new THREE.MeshStandardMaterial({ map: basketTex, transparent: true, alphaTest: 0.2, side: THREE.DoubleSide, roughness: 0.7 }),
-      plateYellow:f3('#f0c638',         { roughness: 0.55 }),
-      headlight:  new THREE.MeshBasicMaterial({ color: '#fff3c4' }),
+      matteInner: f3(PALETTE.matteInner,{ roughness: 0.88, metalness: 0.04 }),
+      seatVinyl:  f3('#ffffff',         { map: seatTex, roughness: 0.70, metalness: 0.05 }),
+      chrome:     f3(PALETTE.chrome,    { roughness: 0.22, metalness: 0.78, envMapIntensity: 1.65 }),
+      tire:       f3('#152127',         { roughness: 0.90, metalness: 0.02 }),
+      spokeRim:   new THREE.MeshStandardMaterial({ map: spokeTex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide, roughness: 0.30, metalness: 0.62 }),
+      basket:     new THREE.MeshStandardMaterial({ map: basketTex, transparent: true, alphaTest: 0.20, side: THREE.DoubleSide, roughness: 0.68 }),
+      dash:       new THREE.MeshBasicMaterial({ map: dashTex }),
+      plateYellow:f3('#f0c638',         { roughness: 0.52 }),
+      headlight:  new THREE.MeshBasicMaterial({ color: '#fff5cc' }),
       taillight:  new THREE.MeshBasicMaterial({ color: '#ff3b30' }),
+      amberLight: new THREE.MeshBasicMaterial({ color: PALETTE.amberLight }),
       winOrange:  f3(PALETTE.winOrange, { roughness: 0.75 }),
       winReflect: new THREE.MeshBasicMaterial({ color: PALETTE.winReflect }),
       canopy:     f3('#ffffff',         { map: canopyTex, roughness: 0.82, side: THREE.DoubleSide }),
-      steelPole:  f3('#34525c',         { roughness: 0.62, metalness: 0.35 }),
+      rainFlap:   f3('#b6d6dc',         { roughness: 0.28, transparent: true, opacity: 0.34, side: THREE.DoubleSide }),
+      steelPole:  f3('#34525c',         { roughness: 0.58, metalness: 0.42 }),
+      galvPole:   f3('#7f9aa3',         { roughness: 0.48, metalness: 0.55 }),
       woodBench:  f3(PALETTE.woodBench, { roughness: 0.84 }),
-      helmetNavy: f3(PALETTE.helmetNavy,{ roughness: 0.38, metalness: 0.12, envMapIntensity: 0.95 }),
+      stoolRed:   f3(PALETTE.stoolRed,  { roughness: 0.54, metalness: 0.04 }),
+      stoolBlue:  f3(PALETTE.stoolBlue, { roughness: 0.54, metalness: 0.04 }),
+      coolerRed:  f3(PALETTE.coolerRed, { roughness: 0.48, metalness: 0.05 }),
+      helmetNavy: f3(PALETTE.helmetNavy,{ roughness: 0.36, metalness: 0.14, envMapIntensity: 0.95 }),
+      helmetRed:  f3('#a82e28',         { roughness: 0.36, metalness: 0.14, envMapIntensity: 0.95 }),
       visorTint:  f3('#122229',         { roughness: 0.15, transparent: true, opacity: 0.78, envMapIntensity: 1.4 }),
       bulbGlow:   new THREE.MeshBasicMaterial({ color: '#ffebb0' }),
     };
@@ -133,134 +207,282 @@
     return m;
   }
 
+  function addCyl(parent, wm, mat, x, y, z, rTop, rBot, h, segs = 12, opts = {}) {
+    const geo = new THREE.CylinderGeometry(rTop, rBot, h, segs);
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    if (opts.rx) m.rotation.x = opts.rx;
+    if (opts.ry) m.rotation.y = opts.ry;
+    if (opts.rz) m.rotation.z = opts.rz;
+    m.castShadow = opts.castShadow ?? true;
+    m.receiveShadow = opts.receiveShadow ?? true;
+    if (opts.outline) {
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, opts.threshold ?? 34), wm.inkLine));
+    }
+    parent.add(m);
+    return m;
+  }
+
   /**
-   * 1. Sleek Curved Thai Underbone Win-Moto Scooter (Honda Wave-style Bezier profile — NO boxy bricks!).
-   *    Length ~1.88m, Seat Height 0.77m, Handlebar Height 1.05m (exact real-world Thai 110cc scooter!).
+   * 1. Sleek Honda Wave 110i-Proportioned Thai Underbone Scooter (ZERO boxy walls!).
+   *    Real specs: Length 1.919m, Wheelbase 1.227m, Seat Height 0.755m, Handlebar Width 0.706m,
+   *    Slender body waist ~0.22m, Skinny 17" spoked wheels (r = 0.285m, tire ~0.072m).
    */
-  function buildThaiMotorbike(parent, wm, { x = 0, z = 0, rotY = 0, color = 'red', withHelmet = false } = {}) {
+  function buildThaiMotorbike(parent, wm, { x = 0, z = 0, rotY = 0, color = 'red', withHelmet = false, lean = 0.06 } = {}) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     g.rotation.y = rotY;
 
-    const bodyMat = color === 'blue' ? wm.motoBlue : (color === 'white' ? wm.motoWhite : wm.motoRed);
+    // Slight natural side-stand lean (Honda Wave resting on left kickstand!)
+    const bike = new THREE.Group();
+    bike.rotation.z = lean;
+    g.add(bike);
 
-    // 1. Round spoked front & rear wheels (radius 0.28m, width 0.095m)
-    function addMotoWheel(wz) {
+    const bodyMat  = color === 'blue' ? wm.motoBlue : (color === 'white' ? wm.motoWhite : wm.motoRed);
+    const solidMat = color === 'blue' ? wm.motoBlueSolid : (color === 'white' ? wm.motoWhiteSolid : wm.motoRedSolid);
+
+    // 1. Skinny 17-inch Spoked Front & Rear Wheels (Wheelbase 1.227m -> z = -0.62 & +0.61)
+    function addWaveWheel(wz, tubeR) {
       const wg = new THREE.Group();
-      wg.position.set(0, 0.28, wz);
-      const tGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.095, 20);
-      tGeo.rotateZ(Math.PI / 2);
-      const tire = new THREE.Mesh(tGeo, wm.tire);
+      wg.position.set(0, 0.285, wz);
+      // Rounded torus rubber tire (real motorcycle profile, not flat drum!)
+      const tireGeo = new THREE.TorusGeometry(0.242, tubeR, 10, 24);
+      tireGeo.rotateY(Math.PI / 2);
+      const tire = new THREE.Mesh(tireGeo, wm.tire);
       tire.castShadow = true;
-      tire.add(new THREE.LineSegments(new THREE.EdgesGeometry(tGeo, 35), wm.inkLine));
       wg.add(tire);
+      // Inner rim ring
+      const rimGeo = new THREE.TorusGeometry(0.205, 0.014, 8, 22);
+      rimGeo.rotateY(Math.PI / 2);
+      wg.add(new THREE.Mesh(rimGeo, wm.chrome));
+      // Transparent spoked wheel discs on both faces
       for (const sx of [-1, 1]) {
-        const rim = new THREE.Mesh(new THREE.CircleGeometry(0.20, 18), wm.spokeRim);
-        rim.position.x = sx * 0.050;
-        rim.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2;
-        wg.add(rim);
+        const sp = new THREE.Mesh(new THREE.CircleGeometry(0.212, 20), wm.spokeRim);
+        sp.position.x = sx * 0.014;
+        sp.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2;
+        wg.add(sp);
       }
-      g.add(wg);
+      // Axle hub cylinder
+      addCyl(wg, wm, wm.chrome, 0, 0, 0, 0.036, 0.036, 0.095, 10, { rz: Math.PI / 2, castShadow: false });
+      bike.add(wg);
     }
-    addMotoWheel(-0.62); // front wheel
-    addMotoWheel( 0.60); // rear wheel
+    addWaveWheel(-0.62, 0.042); // skinny 70/90-17 front tire
+    addWaveWheel( 0.61, 0.048); // 80/90-17 rear tire
 
-    // 2. Curved Underbone Scooter Body Silhouette (ExtrudeGeometry + Bezier curves!)
-    // Shape X maps to +Z via rotateY(-PI/2): Front = -0.82, Rear = +0.86
-    const bodyShape = new THREE.Shape();
-    bodyShape.moveTo(-0.74, 0.56);
-    bodyShape.quadraticCurveTo(-0.66, 0.88, -0.44, 0.96); // front fairing nose up to steering head
-    bodyShape.lineTo(-0.34, 0.96);
-    bodyShape.quadraticCurveTo(-0.38, 0.68, -0.22, 0.48); // step-through leg shield curve
-    bodyShape.lineTo( 0.06, 0.54);
-    bodyShape.quadraticCurveTo( 0.44, 0.68,  0.84, 0.78); // sleek swept rear tail cowling
-    bodyShape.lineTo( 0.76, 0.60);
-    bodyShape.quadraticCurveTo( 0.34, 0.48, -0.02, 0.34); // under-chassis belly
-    bodyShape.lineTo(-0.32, 0.34);
-    bodyShape.quadraticCurveTo(-0.56, 0.42, -0.74, 0.56);
-    bodyShape.closePath();
-
-    const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
-      depth: 0.24, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.030, bevelSegments: 2, curveSegments: 12,
+    // 2. Slim Dark-Matte Inner Step-Through Backbone + Belly Chassis (width ONLY 0.14m — authentic Wave neck!)
+    const spineShape = new THREE.Shape();
+    spineShape.moveTo(-0.56, 0.56);
+    spineShape.lineTo(-0.46, 0.90); // narrow inner steering neck
+    spineShape.lineTo(-0.37, 0.89);
+    spineShape.quadraticCurveTo(-0.34, 0.64, -0.22, 0.49); // open step-through dip!
+    spineShape.lineTo( 0.06, 0.52);
+    spineShape.lineTo( 0.64, 0.66);
+    spineShape.lineTo( 0.58, 0.56);
+    spineShape.quadraticCurveTo( 0.28, 0.46, -0.04, 0.34);
+    spineShape.lineTo(-0.32, 0.34);
+    spineShape.quadraticCurveTo(-0.48, 0.42, -0.56, 0.56);
+    spineShape.closePath();
+    const spineGeo = new THREE.ExtrudeGeometry(spineShape, {
+      depth: 0.13, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 2, curveSegments: 10,
     });
-    bodyGeo.translate(0, 0, -0.12);
-    bodyGeo.rotateY(-Math.PI / 2);
-    const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-    bodyMesh.castShadow = true;
-    bodyMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo, 34), wm.inkLine));
-    g.add(bodyMesh);
+    spineGeo.translate(0, 0, -0.065);
+    spineGeo.rotateY(-Math.PI / 2);
+    const spineMesh = new THREE.Mesh(spineGeo, wm.matteInner);
+    spineMesh.castShadow = true;
+    spineMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(spineGeo, 36), wm.inkLine));
+    bike.add(spineMesh);
 
-    // Front flared leg-shield wings (left/right aerodynamic fairing) + front mudguard over front wheel
-    addBox(g, wm, bodyMat, -0.16, 0.66, -0.44, 0.06, 0.38, 0.24, { ry:  0.22, rx: -0.22 });
-    addBox(g, wm, bodyMat,  0.16, 0.66, -0.44, 0.06, 0.38, 0.24, { ry: -0.22, rx: -0.22 });
-    addBox(g, wm, bodyMat,  0.00, 0.58, -0.64, 0.14, 0.06, 0.34, { rx: 0.28 });
+    // 3. Sleek Sculpted Rear Side Fairing Panels (Tapered sharply toward the tail — NO square suitcase rear!)
+    const tailShape = new THREE.Shape();
+    tailShape.moveTo(-0.14, 0.53);
+    tailShape.quadraticCurveTo( 0.18, 0.62,  0.54, 0.72);
+    tailShape.lineTo( 0.85, 0.77); // sharp swept Wave tail tip!
+    tailShape.lineTo( 0.77, 0.65);
+    tailShape.quadraticCurveTo( 0.42, 0.56,  0.04, 0.44);
+    tailShape.lineTo(-0.18, 0.44);
+    tailShape.closePath();
+    const tailGeo = new THREE.ExtrudeGeometry(tailShape, {
+      depth: 0.16, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.018, bevelSegments: 2, curveSegments: 12,
+    });
+    tailGeo.translate(0, 0, -0.08);
+    tailGeo.rotateY(-Math.PI / 2);
+    // Taper vertices progressively narrower toward rear tip (z > 0.25) so rear view looks sleek & pointy!
+    const tPos = tailGeo.attributes.position;
+    for (let i = 0; i < tPos.count; i++) {
+      const vz = tPos.getZ(i);
+      const vx = tPos.getX(i);
+      if (vz > 0.20) {
+        const taper = Math.max(0.56, 1.0 - (vz - 0.20) * 0.62);
+        tPos.setX(i, vx * taper);
+      }
+    }
+    tailGeo.computeVertexNormals();
+    const tailMesh = new THREE.Mesh(tailGeo, bodyMat);
+    tailMesh.castShadow = true;
+    tailMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(tailGeo, 35), wm.inkLine));
+    bike.add(tailMesh);
 
-    // 3. Sculpted Curved Two-Up Passenger Seat (เบาะรถมอเตอร์ไซค์ยาว) + Chrome Rear Grab Rail
+    // 4. Sculpted Aerodynamic Front Leg-Shield Fairing (Angled swept V-nose + flared left/right wings!)
+    const noseShape = new THREE.Shape();
+    noseShape.moveTo(-0.66, 0.56);
+    noseShape.quadraticCurveTo(-0.62, 0.78, -0.49, 0.90);
+    noseShape.lineTo(-0.42, 0.87);
+    noseShape.quadraticCurveTo(-0.44, 0.66, -0.34, 0.46);
+    noseShape.lineTo(-0.48, 0.44);
+    noseShape.closePath();
+    const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
+      depth: 0.17, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.018, bevelSegments: 2, curveSegments: 10,
+    });
+    noseGeo.translate(0, 0, -0.085);
+    noseGeo.rotateY(-Math.PI / 2);
+    const noseMesh = new THREE.Mesh(noseGeo, solidMat);
+    noseMesh.castShadow = true;
+    noseMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(noseGeo, 35), wm.inkLine));
+    bike.add(noseMesh);
+
+    // Flared left/right leg-shield wings (thin angled fairings protecting rider knees)
+    for (const sx of [-1, 1]) {
+      addBox(bike, wm, solidMat, sx * 0.145, 0.62, -0.46, 0.032, 0.36, 0.19, { ry: -sx * 0.34, rx: -0.24 });
+      // Front turn-signal accent vents
+      addBox(bike, wm, wm.amberLight, sx * 0.115, 0.77, -0.575, 0.045, 0.055, 0.02, { ry: -sx * 0.25, outline: false, castShadow: false });
+    }
+    // Curved front mudguard hugging top of 17" front wheel (Cylinder arc!)
+    const fMudGeo = new THREE.CylinderGeometry(0.325, 0.325, 0.115, 14, 1, true, -Math.PI * 0.34, Math.PI * 0.52);
+    fMudGeo.rotateZ(Math.PI / 2);
+    const fMud = new THREE.Mesh(fMudGeo, solidMat);
+    fMud.position.set(0, 0.29, -0.62);
+    fMud.material = solidMat.clone(); fMud.material.side = THREE.DoubleSide;
+    fMud.add(new THREE.LineSegments(new THREE.EdgesGeometry(fMudGeo, 34), wm.inkLine));
+    bike.add(fMud);
+
+    // 5. Sculpted Tapered Two-Up Ribbed Black Seat (Seat height ~0.755m!)
     const seatShape = new THREE.Shape();
-    seatShape.moveTo(-0.16, 0.60);
-    seatShape.quadraticCurveTo( 0.10, 0.72,  0.34, 0.76);
-    seatShape.quadraticCurveTo( 0.62, 0.80,  0.78, 0.78);
-    seatShape.lineTo( 0.76, 0.69);
-    seatShape.lineTo(-0.14, 0.54);
+    seatShape.moveTo(-0.14, 0.56);
+    seatShape.quadraticCurveTo( 0.06, 0.69,  0.26, 0.74); // slim rider saddle curve
+    seatShape.quadraticCurveTo( 0.54, 0.78,  0.76, 0.77); // pillion cushion
+    seatShape.lineTo( 0.75, 0.69);
+    seatShape.lineTo(-0.12, 0.51);
     seatShape.closePath();
     const seatGeo = new THREE.ExtrudeGeometry(seatShape, {
-      depth: 0.26, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.022, bevelSegments: 2, curveSegments: 10,
+      depth: 0.20, bevelEnabled: true, bevelThickness: 0.024, bevelSize: 0.020, bevelSegments: 2, curveSegments: 10,
     });
-    seatGeo.translate(0, 0, -0.13);
+    seatGeo.translate(0, 0, -0.10);
     seatGeo.rotateY(-Math.PI / 2);
+    // Taper seat nose narrower in front & slightly rounded at rear
+    const sPos = seatGeo.attributes.position;
+    for (let i = 0; i < sPos.count; i++) {
+      const vz = sPos.getZ(i);
+      const vx = sPos.getX(i);
+      if (vz < 0.15) {
+        const taper = Math.max(0.68, 0.68 + ((vz + 0.15) / 0.30) * 0.32);
+        sPos.setX(i, vx * taper);
+      }
+    }
+    seatGeo.computeVertexNormals();
     const seatMesh = new THREE.Mesh(seatGeo, wm.seatVinyl);
-    seatMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(seatGeo, 35), wm.inkLine));
-    g.add(seatMesh);
-    addBox(g, wm, wm.chrome, 0, 0.80, 0.84, 0.26, 0.03, 0.10);
+    seatMesh.castShadow = true;
+    seatMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(seatGeo, 36), wm.inkLine));
+    bike.add(seatMesh);
 
-    // 4. Front Fork Tubes, Steering Headlight Cowl, Handlebars & Side Mirrors
-    for (const sx of [-0.08, 0.08]) {
-      addBox(g, wm, wm.chrome, sx, 0.54, -0.54, 0.032, 0.62, 0.032, { rx: -0.34, outline: false });
-      // Rear twin shock springs
-      addBox(g, wm, wm.chrome, sx * 1.45, 0.44, 0.54, 0.030, 0.34, 0.030, { rx: 0.22, outline: false });
-    }
-    // Steering cowl + glowing headlight
-    addBox(g, wm, bodyMat, 0, 1.00, -0.44, 0.34, 0.14, 0.18, { rx: -0.18 });
-    addBox(g, wm, wm.headlight, 0, 1.00, -0.535, 0.22, 0.09, 0.02, { outline: true, castShadow: false });
-    // Handlebar grips + side mirrors
-    addBox(g, wm, wm.motoDark, 0, 1.01, -0.40, 0.68, 0.035, 0.04, { outline: false });
+    // Tubular Chrome U-Shaped Rear Grab Rail (เหล็กจับท้ายโครเมียมโค้งทรง U!)
+    const grabGroup = new THREE.Group();
+    grabGroup.position.set(0, 0.77, 0.79);
+    const uArcGeo = new THREE.TorusGeometry(0.088, 0.013, 8, 16, Math.PI);
+    uArcGeo.rotateX(Math.PI / 2);
+    grabGroup.add(new THREE.Mesh(uArcGeo, wm.chrome));
     for (const sx of [-1, 1]) {
-      addBox(g, wm, wm.chrome, sx * 0.22, 1.12, -0.40, 0.014, 0.18, 0.014, { rz: -sx * 0.30, outline: false });
-      addBox(g, wm, wm.motoDark, sx * 0.28, 1.21, -0.40, 0.11, 0.065, 0.025);
+      addCyl(grabGroup, wm, wm.chrome, sx * 0.088, -0.01, -0.06, 0.013, 0.013, 0.13, 8, { rx: Math.PI / 2, castShadow: false });
+    }
+    bike.add(grabGroup);
+
+    // 6. Front Fork Tubes, Rear Swingarm + Twin Chrome Coil Springs, Chain Case & Engine Block
+    for (const sx of [-1, 1]) {
+      // Telescopic front forks (upper chrome stanchion + lower silver slider)
+      addCyl(bike, wm, wm.chrome, sx * 0.072, 0.66, -0.50, 0.015, 0.015, 0.42, 8, { rx: -0.34, castShadow: false });
+      addCyl(bike, wm, wm.galvPole, sx * 0.072, 0.40, -0.58, 0.022, 0.020, 0.28, 8, { rx: -0.34, castShadow: false });
+      // Rear twin coil shocks (chrome coil + top/bottom caps)
+      addCyl(bike, wm, wm.chrome, sx * 0.105, 0.48, 0.56, 0.022, 0.022, 0.34, 8, { rx: 0.20, castShadow: false });
+      // Rear swingarm bars
+      addBox(bike, wm, wm.motoDark, sx * 0.082, 0.30, 0.38, 0.022, 0.042, 0.48, { outline: false });
+      // Rider & passenger folding rubber footpegs
+      addCyl(bike, wm, wm.motoDark, sx * 0.18, 0.27, -0.06, 0.016, 0.016, 0.12, 8, { rz: Math.PI / 2, castShadow: false });
+      addCyl(bike, wm, wm.motoDark, sx * 0.16, 0.35,  0.34, 0.015, 0.015, 0.10, 8, { rz: Math.PI / 2, castShadow: false });
+    }
+    // Air-cooled horizontal engine crankcase + cylinder head + left enclosed chain guard
+    addBox(bike, wm, wm.galvPole, 0.00, 0.29, -0.02, 0.18, 0.16, 0.30, { outline: true });
+    addBox(bike, wm, wm.matteInner, -0.095, 0.29, 0.38, 0.035, 0.10, 0.52, { outline: true }); // Wave enclosed chain guard!
+
+    // Iconic Honda Wave Black Tapered Exhaust Muffler + Bright Chrome Heat Shield (right side x = +0.145!)
+    const exhPipe = addCyl(bike, wm, wm.motoDark, 0.135, 0.31, 0.34, 0.042, 0.024, 0.72, 12, { rx: Math.PI / 2 - 0.17, outline: true });
+    // Curved chrome heat shield bolted on outside of muffler!
+    const shieldGeo = new THREE.CylinderGeometry(0.048, 0.036, 0.44, 10, 1, true, 0, Math.PI * 0.85);
+    shieldGeo.rotateX(Math.PI / 2 - 0.17);
+    const shield = new THREE.Mesh(shieldGeo, wm.chrome);
+    shield.position.set(0.142, 0.33, 0.42);
+    shield.material = wm.chrome.clone(); shield.material.side = THREE.DoubleSide;
+    bike.add(shield);
+    // Exhaust tip end-cap
+    addCyl(bike, wm, wm.chrome, 0.135, 0.37, 0.70, 0.020, 0.022, 0.06, 8, { rx: Math.PI / 2 - 0.17, castShadow: false });
+
+    // Angled Metal Side Kickstand touching asphalt on left side!
+    addCyl(bike, wm, wm.motoDark, -0.14, 0.14, 0.08, 0.010, 0.010, 0.31, 6, { rz: -0.45, rx: 0.18, castShadow: false });
+
+    // 7. Sleek Steering Headlight Cowl, Speedometer Dash, Handlebars, Brake Lever & Side Mirrors
+    addBox(bike, wm, solidMat, 0, 0.99, -0.44, 0.27, 0.115, 0.16, { rx: -0.18 });
+    addBox(bike, wm, wm.headlight, 0, 0.99, -0.525, 0.18, 0.075, 0.018, { outline: true, castShadow: false });
+    // Rear-facing black speedometer/dash cowl (visible from behind — looks realistic!)
+    const dashPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.20, 0.085), wm.dash);
+    dashPlane.position.set(0, 1.015, -0.355);
+    dashPlane.rotation.set(-0.35, Math.PI, 0);
+    bike.add(dashPlane);
+    // Handlebar grips (total width 0.706m!) + chrome mirror stalks + angled oval/hex mirrors
+    addCyl(bike, wm, wm.motoDark, 0, 0.99, -0.40, 0.017, 0.017, 0.69, 8, { rz: Math.PI / 2, castShadow: false });
+    for (const sx of [-1, 1]) {
+      addCyl(bike, wm, wm.chrome, sx * 0.20, 1.11, -0.40, 0.006, 0.006, 0.18, 6, { rz: -sx * 0.34, castShadow: false });
+      addBox(bike, wm, wm.motoDark, sx * 0.27, 1.19, -0.39, 0.11, 0.062, 0.020, { ry: sx * 0.18 });
     }
 
-    // 5. Iconic Thai Front Wire Basket (ตะกร้าหน้ามอเตอร์ไซค์วิน!)
+    // 8. Authentic Open-Top Tapered Black Wire Front Basket (ตะกร้าหน้ามอเตอร์ไซค์วิน!)
     const bk = new THREE.Group();
-    bk.position.set(0, 0.78, -0.66);
-    const bSides = [
-      [0, 0, -0.11, 0.28, 0.20, 0],
-      [0, 0,  0.11, 0.28, 0.20, 0],
-      [-0.14, 0, 0, 0.22, 0.20, Math.PI / 2],
-      [ 0.14, 0, 0, 0.22, 0.20, Math.PI / 2],
-    ];
-    for (const [bx, by, bz, bw, bh, ry] of bSides) {
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), wm.basket);
-      p.position.set(bx, by, bz); p.rotation.y = ry; bk.add(p);
+    bk.position.set(0, 0.77, -0.66);
+    // Mounting steel struts back to nose shield
+    for (const sx of [-0.07, 0.07]) {
+      addBox(bk, wm, wm.motoDark, sx, -0.04, 0.12, 0.018, 0.018, 0.16, { outline: false, castShadow: false });
     }
-    addBox(bk, wm, wm.motoDark, 0, 0.10, 0, 0.29, 0.02, 0.23, { outline: false, castShadow: false });
-    g.add(bk);
+    const bkSides = [
+      [0,     0, -0.105, 0.25, 0.19, 0,            0.14], // front angled outward
+      [0,     0,  0.095, 0.25, 0.19, 0,           -0.08], // back
+      [-0.125,0,  0,     0.20, 0.19, Math.PI / 2,  0.10], // left
+      [ 0.125,0,  0,     0.20, 0.19, Math.PI / 2, -0.10], // right
+    ];
+    for (const [bx, by, bz, bw, bh, ry, tilt] of bkSides) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), wm.basket);
+      p.position.set(bx, by, bz); p.rotation.y = ry;
+      if (ry === 0) p.rotation.x = tilt; else p.rotation.z = tilt;
+      bk.add(p);
+    }
+    // Wire mesh floor + dark tubular top rim (hollow open top, NOT a solid lid!)
+    const bkFloor = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.17), wm.basket);
+    bkFloor.position.set(0, -0.09, 0); bkFloor.rotation.x = -Math.PI / 2;
+    bk.add(bkFloor);
+    addBox(bk, wm, wm.motoDark,  0,     0.095, -0.115, 0.27, 0.015, 0.015, { outline: false, castShadow: false });
+    addBox(bk, wm, wm.motoDark,  0,     0.095,  0.100, 0.27, 0.015, 0.015, { outline: false, castShadow: false });
+    addBox(bk, wm, wm.motoDark, -0.132, 0.095, -0.008, 0.015, 0.015, 0.22, { outline: false, castShadow: false });
+    addBox(bk, wm, wm.motoDark,  0.132, 0.095, -0.008, 0.015, 0.015, 0.22, { outline: false, castShadow: false });
+    bike.add(bk);
 
-    // 6. Chrome Exhaust Pipe, Engine Crankcase, Rear Taillight & Blank Yellow Commercial Plate (ป้ายเหลืองวิน!)
-    addBox(g, wm, wm.motoDark, 0, 0.32, 0.04, 0.24, 0.22, 0.38, { outline: true });
-    const exhGeo = new THREE.CylinderGeometry(0.042, 0.030, 0.78, 10);
-    exhGeo.rotateX(Math.PI / 2 - 0.18);
-    const exh = new THREE.Mesh(exhGeo, wm.chrome);
-    exh.position.set(0.16, 0.32, 0.36);
-    exh.add(new THREE.LineSegments(new THREE.EdgesGeometry(exhGeo, 35), wm.inkLine));
-    g.add(exh);
-    // Rear mudguard, red taillight, blank yellow plate
-    addBox(g, wm, wm.taillight, 0, 0.74, 0.86, 0.18, 0.075, 0.03, { outline: true, castShadow: false });
-    addBox(g, wm, wm.motoDark, 0, 0.56, 0.84, 0.16, 0.24, 0.03, { rx: 0.28, outline: false });
-    addBox(g, wm, wm.plateYellow, 0, 0.56, 0.865, 0.17, 0.13, 0.015, { rx: 0.28 });
+    // 9. Sleek Rear Taillight Cluster (Red Brake + Amber Signals) + Slim Fender + Blank Yellow Plate!
+    addBox(bike, wm, wm.taillight,  0.00,  0.715, 0.845, 0.10, 0.068, 0.028, { outline: true, castShadow: false });
+    addBox(bike, wm, wm.amberLight,-0.072, 0.715, 0.835, 0.04, 0.060, 0.026, { ry: -0.25, outline: true, castShadow: false });
+    addBox(bike, wm, wm.amberLight, 0.072, 0.715, 0.835, 0.04, 0.060, 0.026, { ry:  0.25, outline: true, castShadow: false });
+    // Slim tapered matte-black rear mudguard + red safety reflector + blank yellow commercial plate
+    addBox(bike, wm, wm.matteInner, 0, 0.56, 0.835, 0.13, 0.26, 0.022, { rx: 0.28, outline: false });
+    addBox(bike, wm, wm.taillight,  0, 0.46, 0.810, 0.05, 0.022, 0.015, { rx: 0.28, outline: false, castShadow: false });
+    addBox(bike, wm, wm.plateYellow,0, 0.57, 0.855, 0.165, 0.125, 0.014, { rx: 0.28 });
 
-    // Optional spare passenger helmet resting on right mirror/seat
+    // Optional spare passenger helmet hanging naturally on right mirror stalk!
     if (withHelmet) {
-      buildHelmetProp(g, wm, { x: 0.0, y: 0.82, z: 0.48, scale: 0.92 });
+      buildHelmetProp(bike, wm, { x: 0.26, y: 1.09, z: -0.37, rotY: 0.45, rotZ: -0.22, scale: 0.86, color: 'red' });
     }
 
     parent.add(g);
@@ -270,134 +492,224 @@
   /**
    * 2. Hero 3D Open-Face Thai Win-Moto Passenger Helmet (หมวกกันน็อกวินมีสายรัดคาง — S19 hero prop!).
    */
-  function buildHelmetProp(parent, wm, { x = 0, y = 0, z = 0, rotY = 0, rotZ = 0, scale = 1.0 } = {}) {
+  function buildHelmetProp(parent, wm, { x = 0, y = 0, z = 0, rotY = 0, rotZ = 0, scale = 1.0, color = 'navy' } = {}) {
     const g = new THREE.Group();
     g.position.set(x, y, z);
     g.rotation.set(0, rotY, rotZ);
     g.scale.setScalar(scale);
 
-    // Rounded helmet shell dome + lower cheek guards
-    const domeGeo = new THREE.SphereGeometry(0.135, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.65);
-    const dome = new THREE.Mesh(domeGeo, wm.helmetNavy);
-    dome.position.y = 0.08;
+    const shellMat = color === 'red' ? wm.helmetRed : wm.helmetNavy;
+
+    // Rounded open-face helmet shell dome + subtle F3 ink outline ring
+    const domeGeo = new THREE.SphereGeometry(0.132, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.66);
+    const dome = new THREE.Mesh(domeGeo, shellMat);
+    dome.position.y = 0.078;
     dome.castShadow = true;
     g.add(dome);
-    // Crisp white center racing stripe + rubber bottom rim
-    const rimGeo = new THREE.TorusGeometry(0.125, 0.012, 8, 20);
+    // Center racing stripe band across top of helmet
+    const stripeGeo = new THREE.TorusGeometry(0.133, 0.010, 6, 18, Math.PI * 0.85);
+    stripeGeo.rotateY(Math.PI / 2);
+    stripeGeo.rotateX(-Math.PI * 0.08);
+    const stripe = new THREE.Mesh(stripeGeo, wm.motoWhiteSolid);
+    stripe.position.y = 0.078;
+    g.add(stripe);
+    // Rubber bottom rim trim
+    const rimGeo = new THREE.TorusGeometry(0.123, 0.012, 8, 20);
     rimGeo.rotateX(Math.PI / 2);
     const rim = new THREE.Mesh(rimGeo, wm.motoDark);
-    rim.position.y = 0.025;
+    rim.position.y = 0.022;
     g.add(rim);
     // Tinted flip-down clear/dark visor
-    const visorGeo = new THREE.CylinderGeometry(0.138, 0.138, 0.085, 16, 1, true, -Math.PI * 0.42, Math.PI * 0.84);
+    const visorGeo = new THREE.CylinderGeometry(0.136, 0.136, 0.082, 16, 1, true, -Math.PI * 0.42, Math.PI * 0.84);
     const visor = new THREE.Mesh(visorGeo, wm.visorTint);
-    visor.position.set(0, 0.085, 0.008);
+    visor.position.set(0, 0.082, 0.008);
     g.add(visor);
-    // Dangling chin-strap & buckle hanging beneath helmet (EP002 S19 beat: "สายรัดแกว่งกระทบเปลือกหมวก"!)
-    addBox(g, wm, wm.motoDark, -0.09, -0.055, 0.02, 0.018, 0.12, 0.008, { rz: 0.18, outline: false, castShadow: false });
-    addBox(g, wm, wm.motoDark,  0.09, -0.055, 0.02, 0.018, 0.12, 0.008, { rz: -0.22, outline: false, castShadow: false });
-    addBox(g, wm, wm.motoRed,   0.105, -0.115, 0.02, 0.026, 0.028, 0.014, { outline: false, castShadow: false });
+    // Dangling chin-strap & red quick-release buckle hanging beneath helmet (EP002 S19 beat!)
+    addBox(g, wm, wm.motoDark, -0.088, -0.055, 0.018, 0.016, 0.115, 0.007, { rz:  0.16, outline: false, castShadow: false });
+    addBox(g, wm, wm.motoDark,  0.088, -0.055, 0.018, 0.016, 0.115, 0.007, { rz: -0.22, outline: false, castShadow: false });
+    addBox(g, wm, wm.motoRedSolid, 0.102, -0.112, 0.018, 0.024, 0.026, 0.012, { outline: false, castShadow: false });
 
     parent.add(g);
     return g;
   }
 
   /**
-   * 3. Iconic Bangkok Sidewalk Win-Moto Shelter Stand (ซุ้มคิววินมอเตอร์ไซค์พร้อมพงษ์ — S15–S19).
-   *    Tucked cleanly along shophouse side (x = 7.45, depth 1.60m -> front post x = 6.65) leaving wide unobstructed sidewalk!
+   * 2b. Classic Thai Stackable Street-Corner Plastic Stool (เก้าอี้พลาสติกสีแดง/น้ำเงินตามซุ้มวิน กทม.!)
+   */
+  function buildPlasticStool(parent, wm, { x = 0, y = 0, z = 0, rotY = 0, color = 'red' } = {}) {
+    const g = new THREE.Group();
+    g.position.set(x, y, z);
+    g.rotation.y = rotY;
+    const mat = color === 'blue' ? wm.stoolBlue : wm.stoolRed;
+    // Rounded-square molded plastic seat top (0.45m high)
+    addBox(g, wm, mat, 0, 0.44, 0, 0.30, 0.036, 0.30);
+    // Center finger-lift hole accent
+    addBox(g, wm, wm.inkLine ? wm.matteInner : mat, 0, 0.459, 0, 0.06, 0.005, 0.025, { outline: false, castShadow: false });
+    // 4 slightly splayed plastic legs + side crossbar stretchers
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        addBox(g, wm, mat, sx * 0.125, 0.22, sz * 0.125, 0.032, 0.44, 0.032, { rz: sx * 0.07, rx: -sz * 0.07 });
+      }
+    }
+    addBox(g, wm, mat, 0, 0.16,  0.135, 0.25, 0.026, 0.020, { outline: false });
+    addBox(g, wm, mat, 0, 0.16, -0.135, 0.25, 0.026, 0.020, { outline: false });
+    parent.add(g);
+    return g;
+  }
+
+  /**
+   * 3. Authentic Bangkok Sidewalk Win-Moto Stand (ซุ้มคิววินปากซอยพร้อมพงษ์ — S15–S19).
+   *    Real-world Sukhumvit details:
+   *    - Striped tarp awning + rolled clear rain flap + warm tungsten bulb
+   *    - Official Bangkok DLT-style freestanding orange-white fare signboard on galvanized pipe
+   *    - Wooden bench + red & blue Thai plastic stools + red street ice-water cooler jug
+   *    - Hanging spare numbered orange win-vests + queue number whiteboard (กระดานคิววิน)
+   *    - Green Bangkok municipal sidewalk trash bin
    */
   function buildWinMotoStand(parent, wm, { x = 7.45, y = 0.16, z = -0.95 } = {}) {
     const g = new THREE.Group();
     g.position.set(x, y, z);
 
-    // Tubular steel canopy shelter frame (1.60m deep x 4.4m long x 2.55m high)
+    // 1. Tubular galvanized steel canopy shelter frame (1.60m deep x 4.4m long x 2.55m high)
     for (const px of [-0.78, 0.78]) {
       for (const pz of [-2.05, 2.05]) {
-        addBox(g, wm, wm.steelPole, px, 1.28, pz, 0.070, 2.56, 0.070);
+        addBox(g, wm, wm.steelPole, px, 1.28, pz, 0.068, 2.56, 0.068);
       }
     }
-    addBox(g, wm, wm.steelPole, -0.78, 2.52, 0, 0.065, 0.065, 4.18, { castShadow: false });
-    addBox(g, wm, wm.steelPole,  0.78, 2.52, 0, 0.065, 0.065, 4.18, { castShadow: false });
-    // Angled striped Thai tarp awning canopy overhanging sidewalk gently
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.06, 4.55), wm.canopy);
-    roof.position.set(-0.18, 2.58, 0);
-    roof.rotation.z = 0.14;
+    addBox(g, wm, wm.steelPole, -0.78, 2.52, 0, 0.062, 0.062, 4.18, { castShadow: false });
+    addBox(g, wm, wm.steelPole,  0.78, 2.52, 0, 0.062, 0.062, 4.18, { castShadow: false });
+    // Diagonal corner steel gusset braces (realistic Thai street welded awning!)
+    for (const pz of [-1.80, 1.80]) {
+      addBox(g, wm, wm.steelPole, -0.78, 2.28, pz, 0.04, 0.04, 0.56, { rx: pz < 0 ? 0.75 : -0.75, outline: false, castShadow: false });
+    }
+    // Angled striped Thai tarp awning canopy overhanging sidewalk gently + front valance skirt
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.055, 4.58), wm.canopy);
+    roof.position.set(-0.20, 2.58, 0);
+    roof.rotation.z = 0.15;
     roof.add(new THREE.LineSegments(new THREE.EdgesGeometry(roof.geometry, 25), wm.inkLine));
     g.add(roof);
+    // Scalloped front awning valance + translucent rolled rain sheet on north edge
+    addBox(g, wm, wm.canopy, -1.28, 2.34, 0, 0.03, 0.22, 4.58, { castShadow: false });
+    const rainSheet = new THREE.Mesh(new THREE.PlaneGeometry(1.70, 1.35), wm.rainFlap);
+    rainSheet.position.set(-0.08, 1.80, -2.06);
+    g.add(rainSheet);
 
-    // Hanging warm tungsten light bulb under shelter
-    addBox(g, wm, wm.motoDark, -0.20, 2.38, 0.0, 0.02, 0.30, 0.02, { outline: false, castShadow: false });
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), wm.bulbGlow);
-    bulb.position.set(-0.20, 2.20, 0.0);
+    // Hanging warm tungsten light bulb with classic green/white enamel shade under shelter
+    addCyl(g, wm, wm.motoDark, -0.22, 2.39, 0.0, 0.008, 0.008, 0.26, 6, { castShadow: false });
+    addCyl(g, wm, wm.steelPole, -0.22, 2.26, 0.0, 0.04, 0.14, 0.07, 12, { castShadow: false });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 10), wm.bulbGlow);
+    bulb.position.set(-0.22, 2.19, 0.0);
     g.add(bulb);
-    const shelterLight = new THREE.PointLight(0xffcb78, 2.6, 8.5, 1.5);
+    const shelterLight = new THREE.PointLight(0xffcb78, 2.8, 9.0, 1.5);
     shelterLight.position.set(-0.35, 2.12, 0.0);
     g.add(shelterLight);
 
-    // Official Thai Orange-White Win-Moto Fare Board ("วินรับจ้าง • ปากซอยพร้อมพงษ์" — clearly readable facing +Z & -X!)
-    const fareTex = makeCanvasTex(320, 420, (ctx, w, h) => {
-      ctx.fillStyle = '#f5f4ec'; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = PALETTE.winOrange; ctx.fillRect(0, 0, w, 92);
+    // 2. Official Bangkok DLT-Style Freestanding Orange-White Win-Moto Fare Board
+    //    ("จุดจอดรถจักรยานยนต์รับจ้างสาธารณะ • วินปากซอยพร้อมพงษ์")
+    const fareTex = makeCanvasTex(340, 460, (ctx, w, h) => {
+      ctx.fillStyle = '#f6f5ee'; ctx.fillRect(0, 0, w, h);
+      // Iconic Bangkok orange header banner with dark ink frame
+      ctx.fillStyle = PALETTE.winOrange; ctx.fillRect(0, 0, w, 108);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 34px "Noto Sans Thai", system-ui, sans-serif';
+      ctx.font = 'bold 20px "Noto Sans Thai", system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('วินรับจ้าง', w / 2, 44);
-      ctx.font = 'bold 24px "Noto Sans Thai", system-ui, sans-serif';
-      ctx.fillText('ปากซอยพร้อมพงษ์', w / 2, 78);
+      ctx.fillText('จุดจอดรถจักรยานยนต์รับจ้าง', w / 2, 34);
+      ctx.font = 'bold 34px "Noto Sans Thai", system-ui, sans-serif';
+      ctx.fillText('วินปากซอยพร้อมพงษ์', w / 2, 74);
+      ctx.fillStyle = '#fff0b3';
+      ctx.font = 'bold 16px "Noto Sans Thai", sans-serif';
+      ctx.fillText('อัตราค่าโดยสารตามประกาศ กทม.', w / 2, 98);
+
       const rows = [
-        ['ปากซอย', '15 บ.'],
-        ['BTS พร้อมพงษ์', '20 บ.'],
-        ['กลางซอย', '25 บ.'],
-        ['แยกอโศก', '35 บ.'],
-        ['โรงพยาบาล', '40 บ.'],
-        ['นอกเส้นทาง', 'ตกลงราคา'],
+        ['ปากซอย / ต้นซอย', '15 บ.'],
+        ['BTS พร้อมพงษ์',   '20 บ.'],
+        ['กลางซอย',        '25 บ.'],
+        ['แยกอโศก',        '35 บ.'],
+        ['โรงพยาบาล',      '40 บ.'],
+        ['นอกเส้นทาง',     'ตกลงราคา'],
       ];
       ctx.textAlign = 'left';
       rows.forEach((r, idx) => {
-        const ry = 136 + idx * 44;
+        const ry = 152 + idx * 45;
         if (idx % 2 === 1) {
-          ctx.fillStyle = 'rgba(242, 106, 27, 0.10)';
-          ctx.fillRect(14, ry - 28, w - 28, 38);
+          ctx.fillStyle = 'rgba(242, 106, 27, 0.11)';
+          ctx.fillRect(14, ry - 29, w - 28, 39);
         }
         ctx.fillStyle = '#14262e';
         ctx.font = 'bold 22px "Noto Sans Thai", sans-serif';
         ctx.fillText(r[0], 22, ry);
         ctx.textAlign = 'right';
-        ctx.fillStyle = idx === 4 ? '#c93832' : '#1b5064';
+        ctx.fillStyle = idx === 4 ? '#c93832' : '#184b5e';
         ctx.fillText(r[1], w - 22, ry);
         ctx.textAlign = 'left';
       });
+      // Bottom official yellow-orange accent footer
+      ctx.fillStyle = '#162d36'; ctx.fillRect(10, h - 42, w - 20, 30);
+      ctx.fillStyle = '#f5d442';
+      ctx.font = 'bold 16px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('กรุณาสวมหมวกนิรภัยทุกครั้ง • ป้ายเหลืองถูกกฎหมาย', w / 2, h - 21);
+
       ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = 8; ctx.strokeRect(4, 4, w - 8, h - 8);
     }, 1, 1, false);
-    addBox(g, wm, wm.steelPole, -0.78, 1.56, -1.96, 0.72, 0.96, 0.06, { castShadow: false });
-    const fbF = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.90), new THREE.MeshBasicMaterial({ map: fareTex }));
+
+    // Mounted prominently on front-north corner galvanized post (clearly visible in S15 & S18!)
+    addBox(g, wm, wm.galvPole, -0.78, 1.56, -1.96, 0.76, 1.02, 0.06, { castShadow: false });
+    const fbF = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.96), new THREE.MeshBasicMaterial({ map: fareTex }));
     fbF.position.set(-0.78, 1.56, -1.925); g.add(fbF);
-    const fbB = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.90), new THREE.MeshBasicMaterial({ map: fareTex }));
+    const fbB = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.96), new THREE.MeshBasicMaterial({ map: fareTex }));
     fbB.position.set(-0.78, 1.56, -1.995); fbB.rotation.y = Math.PI; g.add(fbB);
 
-    // Classic Thai Sidewalk Wooden Waiting Bench (ม้านั่งรอคิววิน)
-    addBox(g, wm, wm.woodBench, 0.35, 0.44, 0.15, 0.42, 0.06, 2.55);
-    addBox(g, wm, wm.steelPole, 0.35, 0.22, -0.95, 0.36, 0.44, 0.06);
-    addBox(g, wm, wm.steelPole, 0.35, 0.22,  1.25, 0.36, 0.44, 0.06);
+    // Small Orange-White Win Queue Number Board (กระดานคิววิน 01-20) on south post
+    const qBoardTex = makeCanvasTex(160, 220, (ctx, w, h) => {
+      ctx.fillStyle = '#f2f6f5'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#1a4c62'; ctx.fillRect(0, 0, w, 40);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px "Noto Sans Thai", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('ลำดับคิววิน', w / 2, 27);
+      ctx.fillStyle = '#14262e'; ctx.font = 'bold 18px monospace';
+      for (let i = 0; i < 6; i++) {
+        const y = 70 + i * 24;
+        ctx.fillStyle = i === 0 ? '#f26a1b' : '#1b343e';
+        ctx.fillText(`#${String(14 + i).padStart(2, '0')}  [OK]`, w / 2, y);
+      }
+      ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
+    }, 1, 1, false);
+    addBox(g, wm, wm.galvPole, -0.78, 1.52, 1.98, 0.42, 0.56, 0.04, { castShadow: false });
+    const qbF = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.52), new THREE.MeshBasicMaterial({ map: qBoardTex }));
+    qbF.position.set(-0.78, 1.52, 2.005); g.add(qbF);
 
-    // Hanging Spare Orange Win-Moto Vests Rack on rear post
-    addBox(g, wm, wm.steelPole, 0.62, 1.72, -1.55, 0.04, 0.04, 0.72, { outline: false });
-    for (const vz of [-1.72, -1.42]) {
-      addBox(g, wm, wm.winOrange, 0.60, 1.44, vz, 0.05, 0.46, 0.24);
-      addBox(g, wm, wm.winReflect, 0.57, 1.48, vz, 0.015, 0.05, 0.24, { outline: false, castShadow: false });
+    // 3. Classic Thai Sidewalk Wooden Waiting Bench + Red & Blue Stackable Plastic Stools!
+    addBox(g, wm, wm.woodBench, 0.36, 0.44, -0.10, 0.42, 0.055, 2.35);
+    addBox(g, wm, wm.steelPole, 0.36, 0.22, -1.10, 0.36, 0.44, 0.055);
+    addBox(g, wm, wm.steelPole, 0.36, 0.22,  0.90, 0.36, 0.44, 0.055);
+    // Iconic Bangkok win-moto plastic stools (red & blue) tucked neatly by the bench & front post!
+    buildPlasticStool(g, wm, { x: -0.35, y: 0, z: -0.75, rotY:  0.22, color: 'red'  });
+    buildPlasticStool(g, wm, { x: -0.38, y: 0, z:  0.55, rotY: -0.30, color: 'blue' });
+    buildPlasticStool(g, wm, { x:  0.28, y: 0, z:  1.45, rotY:  0.12, color: 'red'  });
+
+    // Classic Thai Red Street Ice-Water Cooler Jug (กระติกน้ำแข็งสีแดงประจำซุ้มวิน!)
+    addCyl(g, wm, wm.coolerRed, 0.36, 0.65, -0.95, 0.145, 0.135, 0.36, 12, { outline: true });
+    addCyl(g, wm, wm.motoWhiteSolid, 0.36, 0.84, -0.95, 0.152, 0.152, 0.045, 12, { outline: true });
+
+    // Hanging Spare Orange Win-Moto Vests Rack + Extra Helmet Hook on rear post
+    addBox(g, wm, wm.steelPole, 0.62, 1.74, -1.55, 0.036, 0.036, 0.78, { outline: false });
+    for (const vz of [-1.76, -1.44]) {
+      addBox(g, wm, wm.winOrange, 0.60, 1.46, vz, 0.048, 0.46, 0.25);
+      addBox(g, wm, wm.winReflect, 0.57, 1.50, vz, 0.014, 0.05, 0.25, { outline: false, castShadow: false });
     }
+    buildHelmetProp(g, wm, { x: 0.60, y: 1.55, z: -1.16, rotY: -1.2, rotZ: 0.15, scale: 0.88, color: 'navy' });
 
     // Green Bangkok Municipal Sidewalk Trash Bin
-    addBox(g, wm, new THREE.MeshStandardMaterial({ color: '#277a58', roughness: 0.7 }), 0.45, 0.42, 1.85, 0.44, 0.84, 0.44);
-    addBox(g, wm, wm.motoDark, 0.45, 0.86, 1.85, 0.46, 0.06, 0.46, { outline: false });
+    addBox(g, wm, new THREE.MeshStandardMaterial({ color: '#277a58', roughness: 0.7 }), 0.42, 0.42, 1.92, 0.44, 0.84, 0.44);
+    addBox(g, wm, wm.motoDark, 0.42, 0.86, 1.92, 0.46, 0.06, 0.46, { outline: false });
 
     parent.add(g);
     return { group: g, shelterLight };
   }
 
   /**
-   * 4. Auto-Calibrated Rig F Standee with Fitted Thai Orange Win-Moto Vest (#14), G03 Yellow-Tape Lanyard,
-   *    and optional 2-bone arm IK (reach) without touching motion.js!
+   * 4. Auto-Calibrated Rig F Standee — Uses NATIVE Rig F 07/07A & 07/07B win-moto outfits
+   *    (NEVER paints a fake vest over another outfit!) + proportionate G03 yellow-tape lanyard + 2-bone arm IK.
    */
   function createWinStandee(scene, pairId, realHeightM = 1.65, opts = {}) {
     const cv = document.createElement('canvas');
@@ -468,83 +780,49 @@
     }
 
     function drawOverlays(g, p, angleDeg) {
+      if (!opts.lanyard) return;
       const nk = p.neck || [0, -172];
       const nx = nk[0], ny = nk[1];
       const isBack = (angleDeg >= 135 && angleDeg <= 225);
 
-      // A. G03 Signature Yellow-Tape Lanyard
-      if (opts.lanyard) {
-        g.save();
-        g.lineCap = 'round';
-        if (!isBack) {
-          g.strokeStyle = '#f4c41c';
-          g.lineWidth = 4.0;
-          g.beginPath();
-          g.moveTo(nx - 10, ny + 4);
-          g.lineTo(nx, ny + 42);
-          g.lineTo(nx + 10, ny + 4);
-          g.stroke();
-          g.fillStyle = '#eef8f7';
-          g.strokeStyle = PALETTE.ink;
-          g.lineWidth = 1.6;
-          g.fillRect(nx - 7, ny + 40, 14, 18);
-          g.strokeRect(nx - 7, ny + 40, 14, 18);
-          g.fillStyle = '#ffd22e';
-          g.fillRect(nx - 9, ny + 36, 18, 6);
-          g.strokeRect(nx - 9, ny + 36, 18, 6);
-        } else {
-          g.strokeStyle = '#f4c41c';
-          g.lineWidth = 4.4;
-          g.beginPath();
-          g.moveTo(nx - 12, ny + 5);
-          g.quadraticCurveTo(nx, ny + 15, nx + 12, ny + 5);
-          g.stroke();
-          g.strokeStyle = PALETTE.ink; g.lineWidth = 1.1; g.stroke();
-        }
-        g.restore();
-      }
-
-      // B. Fitted Thai Orange Win-Moto Rider Vest hugging actual Rig F shoulders & waist!
-      if (opts.winVest) {
-        const s0 = (p.arms && p.arms[0] && p.arms[0].sh) || [nx - 16, ny + 10];
-        const s1 = (p.arms && p.arms[1] && p.arms[1].sh) || [nx + 16, ny + 10];
-        const shL = Math.min(s0[0], s1[0]), shR = Math.max(s0[0], s1[0]);
-        const cx = (shL + shR) / 2;
-        const halfW = Math.max(12, Math.min(18, (shR - shL) * 0.56));
-        const topY = ny + 5;
-        const botY = ny + 58;
-        g.save();
-        g.fillStyle = PALETTE.winOrange;
+      // Proportionate G03 Signature Yellow-Tape Lanyard (clean even in tight S18 CU!)
+      g.save();
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      if (!isBack) {
         g.strokeStyle = PALETTE.ink;
-        g.lineWidth = 1.8;
+        g.lineWidth = 4.2;
         g.beginPath();
-        // Tailored sleeveless V-neck vest contour
-        g.moveTo(cx - halfW * 0.85, topY);
-        g.lineTo(cx - 5, topY);
-        g.lineTo(cx, isBack ? topY + 4 : topY + 15);
-        g.lineTo(cx + 5, topY);
-        g.lineTo(cx + halfW * 0.85, topY);
-        g.quadraticCurveTo(cx + halfW * 0.65, topY + 16, cx + halfW * 0.96, topY + 24); // right armhole scoop
-        g.lineTo(cx + halfW * 0.88, botY);
-        g.lineTo(cx - halfW * 0.88, botY);
-        g.lineTo(cx - halfW * 0.96, topY + 24);
-        g.quadraticCurveTo(cx - halfW * 0.65, topY + 16, cx - halfW * 0.85, topY); // left armhole scoop
-        g.closePath();
-        g.fill();
+        g.moveTo(nx - 8, ny + 4);
+        g.lineTo(nx, ny + 36);
+        g.lineTo(nx + 8, ny + 4);
         g.stroke();
-        // Reflective lime-yellow safety band across waist + clean rider number patch
-        g.fillStyle = PALETTE.winReflect;
-        g.fillRect(cx - halfW * 0.86, botY - 16, halfW * 1.72, 6);
-        g.fillStyle = '#ffffff';
-        g.fillRect(cx - 9.5, topY + 18, 19, 14);
-        g.strokeStyle = PALETTE.ink; g.lineWidth = 1.2;
-        g.strokeRect(cx - 9.5, topY + 18, 19, 14);
-        g.fillStyle = '#102026';
-        g.font = 'bold 11px monospace';
-        g.textAlign = 'center';
-        g.fillText(opts.vestNum || '14', cx, topY + 29);
-        g.restore();
+
+        g.strokeStyle = '#f4c41c';
+        g.lineWidth = 2.4;
+        g.stroke();
+
+        // Crisp employee ID card + yellow adhesive tape wrap across top clip
+        g.fillStyle = '#eef8f7';
+        g.strokeStyle = PALETTE.ink;
+        g.lineWidth = 1.4;
+        g.fillRect(nx - 5.5, ny + 35, 11, 14);
+        g.strokeRect(nx - 5.5, ny + 35, 11, 14);
+        g.fillStyle = '#ffd22e';
+        g.fillRect(nx - 7, ny + 32, 14, 4.5);
+        g.strokeRect(nx - 7, ny + 32, 14, 4.5);
+      } else {
+        g.strokeStyle = PALETTE.ink;
+        g.lineWidth = 4.4;
+        g.beginPath();
+        g.moveTo(nx - 10, ny + 5);
+        g.quadraticCurveTo(nx, ny + 13, nx + 10, ny + 5);
+        g.stroke();
+        g.strokeStyle = '#f4c41c';
+        g.lineWidth = 2.5;
+        g.stroke();
       }
+      g.restore();
     }
 
     function draw(angleDeg, u = 0, motion = 'walk', armReach = null) {
@@ -609,6 +887,7 @@
     createWinMaterials,
     buildThaiMotorbike,
     buildHelmetProp,
+    buildPlasticStool,
     buildWinMotoStand,
     createWinStandee,
   };
