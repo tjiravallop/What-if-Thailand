@@ -91,6 +91,8 @@ description: Build TRUE F3-styled 3D architectural sets and props in Three.js fo
 - ผังฉากจริง EP002 คิววินพร้อมพงษ์ 5 ช็อต Anchor (`S15–S19`) + โหมดมุมสูง Drone Fly-Down (`A1–A5`): [`episodes/EP002/sets/win_moto_s15_s19/`](../../../episodes/EP002/sets/win_moto_s15_s19/README.md)
 - คลังชิ้นส่วนกลางบ้านพักอาศัยไทย TRUE F3 `T28/T29` (หน้าต่าง/ประตูเปิด `0..1`, มือถือพร้อมมือลายเส้น F3, ฉากหลังรถตู้): [`creative/sets/f3_thai_house_kit/`](../../../creative/sets/f3_thai_house_kit/README.md)
 - ผังฉากจริง EP002 บ้านป้าจิ๋ม & Match-Cut แชต 5 ช็อต (`WIDE, S11–S13, TEST_DOORS`): [`episodes/EP002/sets/auntie_house_s11_s13/`](../../../episodes/EP002/sets/auntie_house_s11_s13/README.md)
+- คลังชิ้นส่วนกลางทางด่วนยกระดับ & รถตู้โดยสารไทย TRUE F3 (ถนนเปียก `roughnessMap` + `addWetVehicleGlow`, ป้ายโครงเหล็ก EXAT+สปอตไลต์, รถตู้ HiAce เงาเปียก): [`creative/sets/f3_expressway_kit/`](../../../creative/sets/f3_expressway_kit/README.md)
+- ผังฉากจริง EP002 ทางขึ้นทางด่วน & รถตู้คอขวด 4 ช็อต (`S14, S14_VAN, S20, S20_GROUND`): [`episodes/EP002/sets/expressway_van_s14_s20/`](../../../episodes/EP002/sets/expressway_van_s14_s20/README.md)
 - เดโมฉาก 3D คุมธีม TRUE F3 + Auto-Calibrate: [`creative/ep002_h01_f3_3d/`](../../../creative/ep002_h01_f3_3d/README.md)
 - บันทึกเทคนิค 3D/IBL/Instancing (MIT): [`docs/references/REF_005_EXPLAINER_VIDEO_TECHNIQUES.md`](../../../docs/references/REF_005_EXPLAINER_VIDEO_TECHNIQUES.md)
 

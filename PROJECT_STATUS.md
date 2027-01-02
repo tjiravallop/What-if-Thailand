@@ -106,6 +106,11 @@ Owner approved F proportions and portrait-based skin for the full P9 cast. Updat
 - Built EP002 V4 Auntie Jim's House & Match-Cut Chat 3D blocking at [`episodes/EP002/sets/auntie_house_s11_s13/`](episodes/EP002/sets/auntie_house_s11_s13/README.md) — 5 shots (`WIDE, S11, S12, S13, TEST_DOORS`) with native Rig F `10/10A` Auntie Jim and pixel-exact 1:1 `S12 ↔ S13` match-cut (`"ก่อนเขาปิด"` → `"ปิดแล้ว!"`), visually QA-verified by owner (v2).
 - Drive Contact Sheet: [`EP002_Auntie_House_Blocking_3D`](https://drive.google.com/drive/folders/14qz1y-iuQ47CmnEreqfneR1EAmPzTFsS) (`14qz1y-iuQ47CmnEreqfneR1EAmPzTFsS`, `ep002_auntie_house_5shots_blocking.png`: `1-RaaVI9vJkU6AMdekKxcnKuZNdQ1lFEE`).
 
+## TRUE F3 Expressway Bottleneck & Commuter Van 3D Kit & EP002 S14/S20 Blocking (100% EP002 Sets Complete!) • wit/ep002/expressway-van-3d
+- Built reusable Bangkok elevated highway & commuter van 3D kit [`creative/sets/f3_expressway_kit/f3_expressway_kit.js`](creative/sets/f3_expressway_kit/f3_expressway_kit.js) (v2 high-detail): wet rainy Bangkok asphalt with `roughnessMap` puddles, tire wear tracks, tar seams, painted road arrows, storm drains & additive wet-road headlight/brake/hazard reflection pools (`addWetVehicleGlow`), weathered precast concrete viaduct & fluted T-piers on black-and-white Jersey islands, warm sodium rain-mist lamp cones, EXAT-style reflective truss gantry signs with hooded floodlights (`buildHighwayGantry`), and wet-sheen HiAce Commuter Van with reflective windshield/steering silhouette, multi-reflector headlights + fog lamps, crisp white triangle windshield sticker, and animatable sliding door (`0..1`).
+- Built EP002 V4 Expressway On-Ramp & Commuter Van 3D blocking at [`episodes/EP002/sets/expressway_van_s14_s20/`](episodes/EP002/sets/expressway_van_s14_s20/README.md) — 4 shots (`S14, S14_VAN, S20, S20_GROUND`) visually QA-verified by owner (v2), completing **100% 3D set coverage across all 53 shots of EP002 V4 (6 reusable central kits in [`creative/sets/README.md`](creative/sets/README.md))**.
+- Drive Contact Sheet: [`EP002_Expressway_Van_Blocking_3D`](https://drive.google.com/drive/folders/1kYQDbHbht41M6zqULtPoSl3wO0w7kN7P) (`1kYQDbHbht41M6zqULtPoSl3wO0w7kN7P`, `ep002_expressway_van_4shots_blocking.png`: `1hF70REjVSqcpdN4W0KPkqtFfzQMhQ_Rp`).
+
 
 
 
