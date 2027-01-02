@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP002 · Hospital H01 TRUE F3 3D Set + PMREM IBL + Rig F Cast</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1d3338; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<!-- Offline local Three.js + WIT Rig F / P9 (matched wit/rig/approved-f) -->
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+  const SHOW_HUD = params.get('hud') !== '0';
+  const FPS = 24;
+  const TOTAL_FRAMES = 120; // 5.0 seconds
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W;
+  hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstep = (a, b, x) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  // --- 1. WebGLRenderer (TRUE F3 Color Fidelity + Soft Shadows + Subtle ACES) ---
+  const renderer = new THREE.WebGLRenderer({
+    canvas: glCanvas,
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true,
+    powerPreference: 'high-performance',
+  });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+  } else {
+    renderer.outputEncoding = THREE.sRGBEncoding;
+  }
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#27434a');
+  scene.fog = new THREE.FogExp2('#4b6d74', 0.018);
+
+  // --- 2. F3 Hospital Procedural PMREM IBL (cool fluorescent ceiling + teal-mint bounce) ---
+  function buildF3HospitalEnv(r) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 256;
+    const g = c.getContext('2d');
+    const sky = g.createLinearGradient(0, 0, 0, 256);
+    sky.addColorStop(0.0, '#cfe8e6');
+    sky.addColorStop(0.32, '#8cb0ad');
+    sky.addColorStop(0.50, '#72949c');
+    sky.addColorStop(0.56, '#48646c');
+    sky.addColorStop(1.0, '#2a3e45');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, 512, 256);
+
+    // Recessed fluorescent ceiling strips (makes T37 stainless bumper rails gleam naturally!)
+    g.fillStyle = 'rgba(238, 253, 252, 0.95)';
+    g.fillRect(64, 24, 150, 32);
+    g.fillRect(280, 24, 150, 32);
+    g.fillStyle = 'rgba(130, 214, 208, 0.65)';
+    g.fillRect(170, 82, 160, 22);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    const pmrem = new THREE.PMREMGenerator(r);
+    pmrem.compileEquirectangularShader();
+    const rt = pmrem.fromEquirectangular(tex);
+    pmrem.dispose();
+    tex.dispose();
+    return rt.texture;
+  }
+  scene.environment = buildF3HospitalEnv(renderer);
+
+  // --- 3. Lighting (Even clean F3 hospital daylight-fluorescent, adjustable for 18:45 vs 20:44) ---
+  const hemi = new THREE.HemisphereLight(0xe2f5f3, 0x5c7c85, 1.05);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xf2fffd, 1.15);
+  keyLight.position.set(2.5, 8.5, 4.5);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 0.5;
+  keyLight.shadow.camera.far = 26;
+  keyLight.shadow.camera.left = -8;
+  keyLight.shadow.camera.right = 8;
+  keyLight.shadow.camera.top = 8;
+  keyLight.shadow.camera.bottom = -8;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.02;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xaad5d6, 0.45);
+  fillLight.position.set(-5.0, 4.5, -3.5);
+  scene.add(fillLight);
+
+  const counterLamp = new THREE.PointLight(0xe6fbf9, 1.1, 8.0, 1.6);
+  counterLamp.position.set(-2.5, 2.8, -3.0);
+  scene.add(counterLamp);
+
+  // --- 4. TRUE F3 Palette (sampled directly from creative/environments/handoff/T37/far.png) ---
+  const F3_INK = 0x1d3338; // Deep teal-charcoal ink line (NEVER pure black!)
+  const inkLineMat = new THREE.LineBasicMaterial({ color: F3_INK });
+
+  function makeCanvasTex(w, h, paint, rx = 1, ry = 1) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    paint(c.getContext('2d'), w, h);
+    const tex = new THREE.CanvasTexture(c);
+    if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(rx, ry);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  // T37 Hospital Floor Tiles (#7393A0 with crisp #47646E grout lines)
+  const floorTex = makeCanvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#7b9aa6';
+    g.fillRect(0, 0, w, h);
+    // Subtle painted F3 variation per tile
+    const shades = ['#7b9aa6', '#7594a0', '#7f9eaa', '#73919e'];
+    const n = 2, sz = w / n;
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        g.fillStyle = shades[(x + y * 2) % shades.length];
+        g.fillRect(x * sz + 2, y * sz + 2, sz - 4, sz - 4);
+      }
+    }
+    g.strokeStyle = '#3f5b65';
+    g.lineWidth = 4;
+    for (let i = 0; i <= n; i++) {
+      g.beginPath(); g.moveTo(i * sz, 0); g.lineTo(i * sz, h); g.stroke();
+      g.beginPath(); g.moveTo(0, i * sz); g.lineTo(w, i * sz); g.stroke();
+    }
+  }, 5, 6);
+
+  // T37 Acoustic Grid Ceiling (#8DA8A6 with #314b50 grid)
+  const ceilTex = makeCanvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#92adaa';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#2d474d';
+    g.lineWidth = 5;
+    const step = 128;
+    for (let i = 0; i <= w; i += step) {
+      g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke();
+      g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke();
+    }
+  }, 3, 4);
+
+  // Dynamic Queue Display Screen (can switch between 061 @ 18:45 and 084 ช่อง 2 @ 20:44!)
+  const qCanvas = document.createElement('canvas');
+  qCanvas.width = 512;
+  qCanvas.height = 256;
+  const qCtx = qCanvas.getContext('2d');
+  const qTex = new THREE.CanvasTexture(qCanvas);
+  if ('colorSpace' in qTex && THREE.SRGBColorSpace) qTex.colorSpace = THREE.SRGBColorSpace;
+
+  function drawQueueScreen(queueNum, channelText, timeText) {
+    const g = qCtx;
+    g.fillStyle = '#18333a';
+    g.fillRect(0, 0, 512, 256);
+    g.fillStyle = '#7ad2ce';
+    g.fillRect(14, 14, 484, 228);
+    g.fillStyle = '#1b3d44';
+    g.fillRect(14, 14, 484, 56);
+    g.fillStyle = '#e8faf8';
+    g.font = 'bold 26px "Noto Sans Thai", system-ui, sans-serif';
+    g.textAlign = 'left';
+    g.fillText('คิวตรวจผู้ป่วยนอก (OPD)', 32, 52);
+    g.textAlign = 'right';
+    g.fillStyle = '#9fe8e3';
+    g.font = 'bold 24px monospace';
+    g.fillText(timeText, 480, 51);
+
+    g.fillStyle = '#102930';
+    g.textAlign = 'center';
+    g.font = 'bold 116px system-ui, sans-serif';
+    g.fillText(queueNum, 256, 178);
+
+    g.fillStyle = '#1e4a52';
+    g.font = 'bold 30px "Noto Sans Thai", system-ui, sans-serif';
+    g.fillText(channelText, 256, 226);
+    qTex.needsUpdate = true;
+  }
+  drawQueueScreen('061', 'เชิญช่องตรวจ 1', '18:45');
+
+  // Hospital Directory Sign (T37 muted terracotta & sage-teal style)
+  const signTex = makeCanvasTex(256, 384, (g, w, h) => {
+    g.fillStyle = '#c8d6cf';
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#1d3338';
+    g.lineWidth = 10;
+    g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#4e7370';
+    g.fillRect(10, 10, w - 20, 54);
+    g.fillStyle = '#e8faf8';
+    g.font = 'bold 26px "Noto Sans Thai", system-ui, sans-serif';
+    g.fillText('← ห้องตรวจ OPD', 24, 46);
+    g.fillStyle = '#c88f7b';
+    g.fillRect(24, 86, w - 48, 56);
+    g.fillStyle = '#1d3338';
+    g.font = 'bold 24px "Noto Sans Thai", system-ui, sans-serif';
+    g.fillText('คัดกรอง / รับบัตรคิว', 36, 122);
+    g.fillStyle = '#6e948c';
+    g.fillRect(24, 160, w - 48, 56);
+    g.fillStyle = '#f0fbf9';
+    g.fillText('ห้องจ่ายยา • การเงิน', 36, 196);
+    g.fillStyle = '#4e7370';
+    g.fillRect(24, 234, w - 48, 56);
+    g.fillStyle = '#f0fbf9';
+    g.fillText('ทางออกรถรับส่ง →', 36, 270);
+  });
+
+  // Materials: Matte F3 Painted surfaces (low metalness, clean pastel tones) + IBL ONLY on Stainless Bumper/Glass/Floor Sheen!
+  const f3Mat = (color, opts = {}) => new THREE.MeshStandardMaterial({
+    color,
+    roughness: opts.roughness ?? 0.86,
+    metalness: opts.metalness ?? 0.02,
+    envMapIntensity: opts.envMapIntensity ?? 0.32,
+    ...opts,
+  });
+
+  const mWallUpper = f3Mat('#c8d6cf', { roughness: 0.90, envMapIntensity: 0.22 });
+  const mWallLower = f3Mat('#7fa298', { roughness: 0.88, envMapIntensity: 0.25 });
+  const mTrimDark = f3Mat('#3a575d', { roughness: 0.72, envMapIntensity: 0.35 });
+  // Stainless bumper rail (T37 signature horizontal silver band -> IBL makes it gleam!)
+  const mStainless = f3Mat('#b9cbd0', { roughness: 0.24, metalness: 0.82, envMapIntensity: 1.45 });
+  const mFloor = f3Mat('#ffffff', { map: floorTex, roughness: 0.34, metalness: 0.08, envMapIntensity: 0.85 });
+  const mCeil = f3Mat('#ffffff', { map: ceilTex, roughness: 0.92, envMapIntensity: 0.15 });
+  const mCounterTop = f3Mat('#d8e4e0', { roughness: 0.45, metalness: 0.06, envMapIntensity: 0.55 });
+  const mCounterBody = f3Mat('#6d9189', { roughness: 0.82, envMapIntensity: 0.25 });
+  const mChairSeat = f3Mat('#547e88', { roughness: 0.65, metalness: 0.08, envMapIntensity: 0.45 });
+  const mDoorLeaf = f3Mat('#a2bab6', { roughness: 0.72, envMapIntensity: 0.35 });
+  const mKiosk = f3Mat('#dce8e4', { roughness: 0.42, metalness: 0.12, envMapIntensity: 0.55 });
+  const mTrash = f3Mat('#5d7b82', { roughness: 0.55, metalness: 0.22, envMapIntensity: 0.55 });
+  const mGlass = new THREE.MeshStandardMaterial({
+    color: '#9ad0d4',
+    roughness: 0.14,
+    metalness: 0.12,
+    transparent: true,
+    opacity: 0.30,
+    envMapIntensity: 1.35,
+  });
+  const mFluor = new THREE.MeshBasicMaterial({ color: '#e9fbfa' });
+  const mScreenMat = new THREE.MeshBasicMaterial({ map: qTex });
+  const mSignMat = f3Mat('#ffffff', { map: signTex, roughness: 0.65 });
+  const mTicket = new THREE.MeshBasicMaterial({ color: '#fff7e6' });
+
+  // Helper: add 3D box WITH crisp TRUE F3 ink outline (EdgesGeometry)!
+  function addF3Box(parent, material, x, y, z, w, h, d, opts = {}) {
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.position.set(x, y, z);
+    if (opts.ry) mesh.rotation.y = opts.ry;
+    mesh.castShadow = opts.castShadow ?? !material.isMeshBasicMaterial;
+    mesh.receiveShadow = opts.receiveShadow ?? !material.isMeshBasicMaterial;
+    if (opts.outline !== false) {
+      const edges = new THREE.EdgesGeometry(geo, 24);
+      const line = new THREE.LineSegments(edges, inkLineMat);
+      mesh.add(line);
+    }
+    parent.add(mesh);
+    return mesh;
+  }
+
+  // --- 5. Build TRUE F3 Hospital H01 Waiting Room (8.4m × 10.0m × 3.4m) ---
+  const set = new THREE.Group();
+  scene.add(set);
+
+  // Floor & Ceiling
+  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 10.8), mFloor);
+  floorMesh.rotation.x = -Math.PI / 2;
+  floorMesh.receiveShadow = true;
+  set.add(floorMesh);
+
+  const ceilMesh = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 10.8), mCeil);
+  ceilMesh.rotation.x = Math.PI / 2;
+  ceilMesh.position.y = 3.42;
+  set.add(ceilMesh);
+
+  // Recessed fluorescent panels (matching T37 ceiling)
+  for (const lz of [-3.2, -0.6, 2.0]) {
+    addF3Box(set, mTrimDark, 0, 3.39, lz, 1.85, 0.05, 0.56, { castShadow: false });
+    addF3Box(set, mFluor, 0, 3.36, lz, 1.72, 0.02, 0.44, { outline: false, castShadow: false });
+  }
+
+  // Back Wall (z = -4.6): Double OPD Exam Doors + Queue Screen above + Triage Counter left
+  // Upper wall (#C8D6CF) + Lower sage-teal wainscoting (#7FA298) + Stainless bumper rail (#B9CBD0) + Baseboard
+  addF3Box(set, mWallUpper, 0, 2.30, -4.65, 8.8, 2.24, 0.22, { castShadow: false });
+  addF3Box(set, mWallLower, 0, 0.58, -4.62, 8.8, 1.16, 0.20, { castShadow: false });
+  addF3Box(set, mStainless, 0, 1.16, -4.51, 8.76, 0.14, 0.06); // Signature T37 brushed stainless bumper rail!
+  addF3Box(set, mTrimDark, 0, 0.07, -4.52, 8.76, 0.14, 0.05);
+  addF3Box(set, mTrimDark, 0, 3.30, -4.53, 8.76, 0.24, 0.08);
+
+  // Double OPD Doors (center-right x = 0.85, z = -4.52)
+  addF3Box(set, mTrimDark, 0.85, 1.15, -4.50, 2.08, 2.30, 0.10);
+  addF3Box(set, mDoorLeaf, 0.36, 1.12, -4.46, 0.94, 2.20, 0.06);
+  addF3Box(set, mDoorLeaf, 1.34, 1.12, -4.46, 0.94, 2.20, 0.06);
+  // Stainless kickplates & handles on double doors (exact T37 detail!)
+  addF3Box(set, mStainless, 0.36, 0.18, -4.42, 0.90, 0.28, 0.02);
+  addF3Box(set, mStainless, 1.34, 0.18, -4.42, 0.90, 0.28, 0.02);
+  addF3Box(set, mStainless, 0.72, 1.10, -4.40, 0.05, 0.34, 0.04);
+  addF3Box(set, mStainless, 0.98, 1.10, -4.40, 0.05, 0.34, 0.04);
+  // Door vision windows
+  addF3Box(set, mGlass, 0.36, 1.56, -4.42, 0.42, 0.68, 0.02);
+  addF3Box(set, mGlass, 1.34, 1.56, -4.42, 0.42, 0.68, 0.02);
+
+  // Queue Display TV Screen mounted above OPD doors
+  addF3Box(set, mTrimDark, 0.85, 2.74, -4.42, 1.66, 0.84, 0.10);
+  const qScreenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.54, 0.74), mScreenMat);
+  qScreenMesh.position.set(0.85, 2.74, -4.365);
+  set.add(qScreenMesh);
+
+  // Left Wall (x = -4.3): Glass Entrance + Triage Counter Alcove
+  addF3Box(set, mWallUpper, -4.35, 2.30, -2.1, 0.22, 2.24, 5.2, { castShadow: false });
+  addF3Box(set, mWallLower, -4.32, 0.58, -2.1, 0.20, 1.16, 5.2, { castShadow: false });
+  addF3Box(set, mStainless, -4.21, 1.16, -2.1, 0.06, 0.14, 5.18);
+  addF3Box(set, mTrimDark, -4.22, 0.07, -2.1, 0.05, 0.14, 5.18);
+  // Directory sign on left wall
+  const leftSign = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.96, 0.64), mSignMat);
+  leftSign.position.set(-4.20, 1.88, -0.35);
+  leftSign.add(new THREE.LineSegments(new THREE.EdgesGeometry(leftSign.geometry, 24), inkLineMat));
+  set.add(leftSign);
+
+  // Right Wall (x = +4.3): Large Hospital Glass Window overlooking Parking / Shuttle Bus (for S42 & S45 dark night!)
+  addF3Box(set, mWallUpper, 4.35, 2.95, 0.0, 0.22, 0.96, 10.2, { castShadow: false });
+  addF3Box(set, mWallLower, 4.32, 0.48, 0.0, 0.20, 0.96, 10.2, { castShadow: false });
+  addF3Box(set, mStainless, 4.21, 0.96, 0.0, 0.06, 0.12, 10.1);
+  // Aluminum window mullions
+  for (const wz of [-4.2, -2.1, 0.0, 2.1, 4.2]) {
+    addF3Box(set, mTrimDark, 4.25, 1.74, wz, 0.10, 1.60, 0.08);
+  }
+  const extGlass = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 1.54), mGlass);
+  extGlass.rotation.y = -Math.PI / 2;
+  extGlass.position.set(4.25, 1.74, 0.0);
+  set.add(extGlass);
+
+  // Exterior Backdrop Plane outside right glass window (changes color smoothly from 18:45 rainy dusk -> 20:44 dark night!)
+  const extSkyMat = new THREE.MeshBasicMaterial({ color: '#4c6c7d' });
+  const extBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), extSkyMat);
+  extBackdrop.rotation.y = -Math.PI / 2;
+  extBackdrop.position.set(7.5, 2.2, 0.0);
+  set.add(extBackdrop);
+  // Distant shuttle bus silhouette headlights outside window (visible in S42, gone in S45)
+  const shuttleGroup = new THREE.Group();
+  shuttleGroup.position.set(6.2, 0.85, -0.4);
+  set.add(shuttleGroup);
+  addF3Box(shuttleGroup, f3Mat('#546a7b'), 0, 0.4, 0, 1.3, 1.5, 3.6);
+  addF3Box(shuttleGroup, new THREE.MeshBasicMaterial({ color: '#ffe89e' }), -0.66, -0.05, 1.4, 0.04, 0.22, 0.26, { outline: false });
+  addF3Box(shuttleGroup, new THREE.MeshBasicMaterial({ color: '#ffe89e' }), -0.66, -0.05, -1.4, 0.04, 0.22, 0.26, { outline: false });
+
+  // --- Nurse Triage Counter (back-left: x in [-4.0, -0.9], z = -3.15, real height 0.95m) ---
+  addF3Box(set, mCounterBody, -2.50, 0.46, -3.15, 2.90, 0.92, 0.72);
+  addF3Box(set, mCounterTop, -2.50, 0.95, -3.15, 3.00, 0.06, 0.82);
+  addF3Box(set, mStainless, -2.50, 0.09, -2.78, 2.88, 0.14, 0.03);
+  // Monitor shifted to right edge of counter so Nurse (19/19A) is never occluded!
+  addF3Box(set, mTrimDark, -1.32, 1.22, -3.12, 0.44, 0.30, 0.05, { ry: 0.28 });
+  addF3Box(set, mGlass, -2.50, 1.32, -2.82, 2.40, 0.68, 0.02);
+
+  // --- Queue Ticket Kiosk (near entrance, x = -2.85, z = 0.75) ---
+  addF3Box(set, mKiosk, -2.85, 0.72, 0.75, 0.52, 1.44, 0.42, { ry: 0.35 });
+  addF3Box(set, mTrimDark, -2.78, 1.12, 0.88, 0.36, 0.26, 0.05, { ry: 0.35 });
+  addF3Box(set, mFluor, -2.77, 1.12, 0.90, 0.30, 0.20, 0.02, { ry: 0.35, outline: false });
+
+  // --- Structural Pillar (right-center: x = 2.15, z = -0.75 — G03 leans/sits by this pillar in S25–S42, empty in S45!) ---
+  addF3Box(set, mWallUpper, 2.15, 2.30, -0.75, 0.62, 2.24, 0.62);
+  addF3Box(set, mWallLower, 2.15, 0.58, -0.75, 0.64, 1.16, 0.64);
+  addF3Box(set, mStainless, 2.15, 1.16, -0.75, 0.68, 0.14, 0.68);
+  addF3Box(set, mTrimDark, 2.15, 0.07, -0.75, 0.68, 0.14, 0.68);
+
+  // Trash Bin right next to pillar (where G03 drops ticket 084 in S43/S46!)
+  addF3Box(set, mTrash, 2.15, 0.32, -0.10, 0.40, 0.64, 0.36);
+  addF3Box(set, mTrimDark, 2.15, 0.65, -0.10, 0.44, 0.05, 0.40);
+  const droppedTicket = addF3Box(set, mTicket, 2.15, 0.68, -0.10, 0.10, 0.01, 0.14, { ry: 0.4, outline: false });
+  droppedTicket.visible = false;
+
+  // --- Hospital Waiting Chair Rows (real scale: seat 0.43m, backrest top 0.80m) ---
+  function addChairRow(rx, rz, count, rotY = 0) {
+    const row = new THREE.Group();
+    row.position.set(rx, 0, rz);
+    row.rotation.y = rotY;
+    set.add(row);
+    const spacing = 0.56;
+    const totalW = count * spacing;
+    // Stainless steel cross-beam & legs
+    addF3Box(row, mStainless, 0, 0.35, 0, totalW - 0.18, 0.06, 0.08);
+    addF3Box(row, mStainless, -totalW / 2 + 0.24, 0.175, 0, 0.06, 0.35, 0.42);
+    addF3Box(row, mStainless, totalW / 2 - 0.24, 0.175, 0, 0.06, 0.35, 0.42);
+    for (let i = 0; i < count; i++) {
+      const sx = -totalW / 2 + (i + 0.5) * spacing;
+      addF3Box(row, mChairSeat, sx, 0.42, 0.02, 0.46, 0.06, 0.42);   // seat pan @ 0.42m
+      addF3Box(row, mChairSeat, sx, 0.64, -0.17, 0.46, 0.34, 0.06);  // backrest top @ 0.81m
+    }
+  }
+  addChairRow(0.55, -1.55, 4, 0);          // Back waiting row facing camera
+  addChairRow(0.55, 0.15, 4, 0);           // Front waiting row (G01 & G03 row!)
+  addChairRow(3.45, -1.60, 3, -Math.PI/2); // Side row along window
+
+  // --- 6. THREE REAL WIT RIG F / P9 CHARACTERS (Auto-Calibrated to Real-World Meters!) ---
+  function createRigFActor(pairId, realHeightM = 1.68) {
+    const cv = document.createElement('canvas');
+    cv.width = 640;
+    cv.height = 640;
+    const ctx = cv.getContext('2d');
+    const tex = new THREE.CanvasTexture(cv);
+    if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+
+    // Initial placeholder plane; calibrated automatically once F3Wardrobe is ready!
+    const geo = new THREE.PlaneGeometry(1, 1);
+    geo.translate(0, 0.5, 0);
+    const mat = new THREE.MeshStandardMaterial({
+      map: tex,
+      alphaTest: 0.42,
+      transparent: false,
+      roughness: 0.92,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+      emissive: new THREE.Color('#ffffff'),
+      emissiveMap: tex,
+      emissiveIntensity: 0.58,
+      envMapIntensity: 0.18,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.renderOrder = 3;
+    mesh.customDepthMaterial = new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking,
+      map: tex,
+      alphaTest: 0.42,
+    });
+    scene.add(mesh);
+
+    const aoTex = makeCanvasTex(128, 128, (g, w, h) => {
+      const gr = g.createRadialGradient(w/2, h/2, 4, w/2, h/2, w/2);
+      gr.addColorStop(0, 'rgba(20,42,48,0.44)');
+      gr.addColorStop(0.55, 'rgba(20,42,48,0.16)');
+      gr.addColorStop(1, 'rgba(20,42,48,0)');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, w, h);
+    });
+    const ao = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.95, 0.48),
+      new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false })
+    );
+    ao.rotation.x = -Math.PI / 2;
+    ao.position.y = 0.012;
+    scene.add(ao);
+
+    let yGroundOffset = 0;
+
+    function drawRaw(angleDeg, u, motion = 'walk') {
+      ctx.clearRect(0, 0, 640, 640);
+      ctx.save();
+      const a = { pair: pairId, motion, angle: angleDeg };
+      const p = F3Motion.pose(a, u);
+      const sc = 1.92;
+      const slideX = motion === 'walk' ? p.travel * Math.sin(p.yaw) : 0;
+      ctx.translate(320 - slideX * sc, 608);
+      ctx.scale(sc, sc);
+      F3Motion.draw(ctx, a, u, p);
+      ctx.restore();
+      tex.needsUpdate = true;
+    }
+
+    function calibrate() {
+      drawRaw(0, 0, 'walk');
+      const data = ctx.getImageData(0, 0, 640, 640).data;
+      let minY = 640, maxY = 0;
+      for (let y = 0; y < 640; y++) {
+        for (let x = 0; x < 640; x++) {
+          if (data[(y * 640 + x) * 4 + 3] > 108) {
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      const pxH = Math.max(100, maxY - minY);
+      const bottomGapPx = 640 - maxY;
+      // Scale plane so actual crown-to-sole pixels equal exact realHeightM in 3D meters!
+      const planeSize = realHeightM * (640 / pxH);
+      mesh.scale.set(planeSize, planeSize, 1);
+      yGroundOffset = -(bottomGapPx / 640) * planeSize;
+    }
+
+    return {
+      pair: pairId,
+      mesh,
+      ao,
+      calibrate,
+      draw: drawRaw,
+      place(x, z, visible = true) {
+        mesh.visible = visible;
+        ao.visible = visible;
+        mesh.position.set(x, yGroundOffset, z);
+        ao.position.set(x, 0.012, z);
+      },
+      faceCamera(cam) {
+        mesh.rotation.y = Math.atan2(cam.position.x - mesh.position.x, cam.position.z - mesh.position.z);
+      },
+    };
+  }
+
+  // Exact real-world Thai adult heights (sole to crown):
+  const actorNurse = createRigFActor('19/19A', 1.62); // พยาบาล 162 ซม. (พ้นเคาน์เตอร์ 95 ซม. ชัดเจน)
+  const actorG01   = createRigFActor('03/03A', 1.68); // ลุง G01 168 ซม. (เทียบประตู 2.20 ม. = 76% สมจริง)
+  const actorG03   = createRigFActor('W16/T16', 1.60); // G03 เสื้อฟ้า 160 ซม.
+
+  // --- 7. Camera + Lighting Mood Presets (18:45 Dusk vs 20:44 Night) ---
+  const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 60);
+
+  function setTimeMood(isNight) {
+    if (isNight) {
+      scene.background.set('#14252b');
+      scene.fog.color.set('#223b42');
+      extSkyMat.color.set('#0c1722');
+      hemi.intensity = 0.72;
+      keyLight.intensity = 0.85;
+      fillLight.intensity = 0.28;
+      shuttleGroup.visible = false;
+      droppedTicket.visible = true;
+      drawQueueScreen('084', 'เชิญช่องตรวจ 2', '20:44');
+    } else {
+      scene.background.set('#27434a');
+      scene.fog.color.set('#4b6d74');
+      extSkyMat.color.set('#4f7386');
+      hemi.intensity = 1.05;
+      keyLight.intensity = 1.15;
+      fillLight.intensity = 0.45;
+      shuttleGroup.visible = true;
+      droppedTicket.visible = false;
+      drawQueueScreen('061', 'เชิญช่องตรวจ 1', '18:45');
+    }
+  }
+
+  function drawHud(shotTag, subtitle, frameLabel) {
+    hud.clearRect(0, 0, W, H);
+    if (!SHOW_HUD) return;
+    const s = W / 540;
+    hud.save();
+    const bx = 24 * s, by = 112 * s, bw = 278 * s, bh = 54 * s;
+    hud.fillStyle = 'rgba(20, 42, 48, 0.76)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = '#7ad2ce';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#eefaf8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(shotTag, bx + 14 * s, by + 23 * s);
+    hud.fillStyle = '#9fe8e3';
+    hud.font = `600 ${Math.round(11 * s)}px monospace`;
+    hud.fillText(subtitle, bx + 14 * s, by + 42 * s);
+
+    hud.fillStyle = 'rgba(238,250,248,0.85)';
+    hud.font = `600 ${Math.round(11 * s)}px monospace`;
+    hud.textAlign = 'right';
+    hud.fillText(frameLabel, W - 24 * s, by + 24 * s);
+    hud.restore();
+  }
+
+  function renderPreset(shotCode) {
+    if (shotCode === 'S23') {
+      setTimeMood(false);
+      actorNurse.place(-1.75, -3.55, true); actorNurse.draw(0, 0.0);
+      actorG03.place(1.38, 0.88, true);     actorG03.draw(315, 0.0);
+      actorG01.place(-0.92, 1.72, true);    actorG01.draw(45, 0.25);
+      camera.fov = 48; camera.updateProjectionMatrix();
+      camera.position.set(0.05, 2.05, 6.25);
+      camera.lookAt(0.10, 1.32, -1.80);
+      [actorNurse, actorG01, actorG03].forEach(a => a.faceCamera(camera));
+      renderer.render(scene, camera);
+      drawHud('EP002 S23 • H01 18:45 (Wide)', 'TRUE F3 3D + IBL • G01 + พยาบาล + G03', 'CAM 1 / 4');
+    } else if (shotCode === 'S25') {
+      setTimeMood(false);
+      actorNurse.place(-2.25, -3.55, true); actorNurse.draw(45, 0.0);
+      actorG03.place(1.45, 0.85, true);     actorG03.draw(315, 0.0);
+      actorG01.place(-1.25, -1.55, true);   actorG01.draw(315, 0.0);
+      camera.fov = 46; camera.updateProjectionMatrix();
+      camera.position.set(-0.25, 1.72, 1.45);
+      camera.lookAt(-1.45, 1.45, -3.55);
+      [actorNurse, actorG01, actorG03].forEach(a => a.faceCamera(camera));
+      renderer.render(scene, camera);
+      drawHud('EP002 S25 • เคาน์เตอร์ 18:46', 'TRUE F3 3D + IBL • พยาบาล 162ซม. + จอ 061', 'CAM 2 / 4');
+    } else if (shotCode === 'S27') {
+      setTimeMood(false);
+      actorNurse.place(-2.05, -3.55, true); actorNurse.draw(0, 0.0);
+      actorG03.place(1.32, 0.92, true);     actorG03.draw(270, 0.0);
+      actorG01.place(0.08, 0.96, true);     actorG01.draw(90, 0.12);
+      camera.fov = 44; camera.updateProjectionMatrix();
+      camera.position.set(0.42, 1.52, 4.55);
+      camera.lookAt(0.76, 1.10, 0.25);
+      [actorNurse, actorG01, actorG03].forEach(a => a.faceCamera(camera));
+      renderer.render(scene, camera);
+      drawHud('EP002 S27 • ลุกให้นั่ง (เสา + ถัง)', 'TRUE F3 3D + IBL • G01 03/03A + G03 W16', 'CAM 3 / 4');
+    } else if (shotCode === 'S45') {
+      setTimeMood(true);
+      actorNurse.place(-1.75, -3.55, true); actorNurse.draw(0, 0.0);
+      actorG03.place(1.38, 0.88, false);    // G03 left on shuttle! Pillar spot is EMPTY!
+      actorG01.place(-0.12, 0.88, true);    actorG01.draw(0, 0.0);
+      camera.fov = 46; camera.updateProjectionMatrix();
+      camera.position.set(0.35, 1.98, 5.85);
+      camera.lookAt(0.78, 1.35, -1.75);
+      [actorNurse, actorG01].forEach(a => a.faceCamera(camera));
+      renderer.render(scene, camera);
+      drawHud('EP002 S45 • ห้องรอ 20:44 (มืด)', 'TRUE F3 3D • เสาว่าง + จอ 084 ช่อง 2', 'CAM 4 / 4');
+    }
+    return { shot: shotCode };
+  }
+
+  function seekTo(frame) {
+    const f = clamp(Math.round(frame), 0, TOTAL_FRAMES - 1);
+    // 5.0s animation: F0..79 = 18:45 (G01 walks in toward G03 & chairs + camera glides across H01); F80..119 = cut to 20:44 Night (G03 gone, Queue 084)
+    if (f < 80) {
+      setTimeMood(false);
+      const p = smoothstep(0, 79, f);
+      const gx = lerp(-1.25, 0.05, p);
+      const gz = lerp(1.95, 0.94, p);
+      actorNurse.place(-1.75, -3.55, true); actorNurse.draw(0, 0.0);
+      actorG03.place(1.36, 0.90, true);     actorG03.draw(315, 0.0);
+      actorG01.place(gx, gz, true);
+      const cyc = Math.max(1, Math.round(F3Motion.seconds({ pair: '03/03A', motion: 'walk', angle: 45 }) * FPS));
+      actorG01.draw(45, (f % cyc) / cyc, 'walk');
+
+      camera.fov = lerp(48, 43, p);
+      camera.updateProjectionMatrix();
+      camera.position.set(lerp(0.10, 0.35, p), lerp(2.05, 1.62, p), lerp(6.25, 4.75, p));
+      camera.lookAt(lerp(0.05, 0.62, p), lerp(1.32, 1.18, p), lerp(-1.80, -0.35, p));
+      [actorNurse, actorG01, actorG03].forEach(a => a.faceCamera(camera));
+      renderer.render(scene, camera);
+      drawHud('EP002 H01 • 18:45 (TRUE F3 3D)', '1 ฉาก 3D ถ่ายหลายมุม + IBL + Rig F', `F${String(f).padStart(3, '0')}`);
+    } else {
+      setTimeMood(true);
+      const p = smoothstep(80, 119, f);
+      actorNurse.place(-1.75, -3.55, true); actorNurse.draw(0, 0.0);
+      actorG03.place(1.38, 0.88, false);
+      actorG01.place(-0.12, 0.88, true);    actorG01.draw(0, 0.0);
+
+      camera.fov = lerp(46, 40, p);
+      camera.updateProjectionMatrix();
+      camera.position.set(lerp(0.35, 0.55, p), lerp(1.98, 1.82, p), lerp(5.85, 4.85, p));
+      camera.lookAt(lerp(0.78, 0.85, p), lerp(1.35, 1.62, p), lerp(-1.75, -2.65, p));
+      [actorNurse, actorG01].forEach(a => a.faceCamera(camera));
+      renderer.render(scene, camera);
+      drawHud('EP002 S45 • 20:44 (เสาว่าง • 084)', 'เปลี่ยนแสง + จอคิวบนฉาก 3D เดิม', `F${String(f).padStart(3, '0')}`);
+    }
+    return { frame: f };
+  }
+
+  window.renderPreset = renderPreset;
+  window.seekTo = seekTo;
+
+  F3Wardrobe.ready.then(() => {
+    actorNurse.calibrate();
+    actorG01.calibrate();
+    actorG03.calibrate();
+    renderPreset(params.get('shot') || 'S23');
+    window.DEMO_READY = true;
+  });
+})();
+</script>
+</body>
+</html>

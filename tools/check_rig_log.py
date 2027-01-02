@@ -19,7 +19,7 @@ def valid(line):
             return False
     except ValueError:
         return False
-    return (cells[2] in {f'P{i}' for i in range(1,9)} and '/' in cells[3]
+    return (cells[2] in {f'P{i}' for i in range(1,10)} and '/' in cells[3]
             and cells[4] in {'กำลังทำ','ติดขัด','รอรีวิว','ผ่าน','พัก'})
 
 def main():
@@ -31,7 +31,7 @@ def main():
     old = rows(base)
     new = rows(tip)
     if new[:len(old)] != old or not new[len(old):] or not all(map(valid,new[len(old):])):
-        sys.exit('เพิ่มแถวความคืบหน้า P1–P8 ใน RIG_ROADMAP.md ต่อท้ายประวัติเดิม และ git add ไฟล์นี้')
+        sys.exit('เพิ่มแถวความคืบหน้า P1–P9 ใน RIG_ROADMAP.md ต่อท้ายประวัติเดิม และ git add ไฟล์นี้')
 
 if __name__ == '__main__':
     main()

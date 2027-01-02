@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP002 V4 · H01 Waiting Room L-Shape 3D Blocking (8 Anchor Shots)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #14252b; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+<script src="/creative/sets/f3_hospital_kit/f3_hospital_kit.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W; hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  const Kit = F3HospitalKit;
+  const world = Kit.createWorld(glCanvas, { width: W, height: H, fov: 48 });
+  const mats = Kit.createMaterials();
+
+  // =========================================================================
+  // L-SHAPE EP002 H01 WAITING ROOM ARCHITECTURE (1 unit = 1 real-world meter)
+  // Back wall z=-4.6: Triage Counter (left) + Wall Clock + OPD Door & Queue Screen (center-right)
+  // Right wall x=+3.5: Full Glass Curtain Wall + Sliding Entrance + Outside Shuttle Bus
+  // =========================================================================
+  const room = new THREE.Group();
+  world.scene.add(room);
+
+  Kit.buildRoomShell(room, mats, { width: 8.2, depth: 9.6, height: 3.4, lightZ: [-2.6, 0.0, 2.4] });
+  Kit.buildHospitalWall(room, mats, { x: -0.3, z: -4.6, length: 7.8, height: 3.4, rotY: 0 });
+  Kit.buildHospitalWall(room, mats, { x: -4.1, z: 0, length: 9.6, height: 3.4, rotY: Math.PI / 2 });
+
+  // Right glass wall & automatic sliding entrance doors (world z center = +1.55)
+  Kit.buildGlassEntryWall(room, mats, { x: 3.55, z: 0, length: 9.6, height: 3.4, rotY: -Math.PI / 2, doorCenter: 1.55, doorWidth: 2.2 });
+
+  // Back wall fixtures (balanced so S25/S39 show Nurse + Clock + Queue Screen cleanly!)
+  Kit.buildTriageCounter(room, mats, { x: -1.85, z: -3.15, width: 2.20, monitorSide: 'left' });
+  const clock = Kit.buildWallClock(room, mats, { x: -0.25, y: 2.68, z: -4.44, hour: 18, minute: 45 });
+  Kit.buildDoubleOPDDoor(room, mats, { x: 1.15, z: -4.48 });
+  const qScreen = Kit.buildQueueScreen(room, mats, { x: 1.15, y: 2.68, z: -4.42, queueNum: '061', channelText: 'เชิญช่องตรวจ 1', timeText: '18:45' });
+
+  // Interior waiting chairs (2 rows x 4 seats, facing +Z so actors face aisle/camera cleanly)
+  // Seat X positions for row at x = -0.35 (sp = 0.56): [-1.19, -0.63, -0.07, +0.49]
+  Kit.buildWaitingChairRow(room, mats, { x: -0.35, z: -1.45, count: 4 });
+  Kit.buildWaitingChairRow(room, mats, { x: -0.35, z:  0.35, count: 4 });
+
+  // Queue kiosk near sliding glass entry & pillar + trash bin (trash on aisle side so S29/S45 show 084 paper clearly!)
+  Kit.buildQueueKiosk(room, mats, { x: 2.55, z: 1.95, rotY: -0.75 });
+  const pillar = Kit.buildPillarAndTrash(room, mats, { x: 2.45, z: 0.15, trashOffset: [-0.52, 0.12], showTicket: false });
+
+  // Factory employee shuttle bus parked right outside the right glass wall (clear view through glass in S42 @ 20:25!)
+  const bus = Kit.buildShuttleBus(room, mats, { x: 5.55, z: -3.55, rotY: 0.06, visible: false });
+
+  // =========================================================================
+  // AUTO-CALIBRATED RIG F ACTORS (No modifications to core motion.js)
+  // =========================================================================
+  const nurse = Kit.createRigFStandee(world.scene, '19/19A', 1.62);
+  const g01   = Kit.createRigFStandee(world.scene, '03/03A', 1.68);
+  const g03   = Kit.createRigFStandee(world.scene, 'W16/T16', 1.60, { lanyard: true });
+
+  // Background seated patients (using seat-locked placeSeated() at exact chair centers so ZERO chair-through-leg slicing occurs!)
+  // Row 1 (back) z = -1.45, Row 2 (front) z = +0.35; Seat Xs = [-1.19, -0.63, -0.07, +0.49]
+  const bgSpecs = [
+    { pair: '02/02A',  h: 1.68, x: -1.19, z: -1.45, ang: 45,  u: 0.94 },
+    { pair: '01/01A',  h: 1.60, x: -0.63, z: -1.45, ang: 315, u: 0.96 },
+    { pair: 'W08/T08', h: 1.70, x:  0.49, z: -1.45, ang: 315, u: 0.92 },
+    { pair: 'W12/T12', h: 1.67, x: -1.19, z:  0.35, ang: 45,  u: 0.95 },
+    { pair: '30/30A',  h: 1.63, x: -0.63, z:  0.35, ang: 45,  u: 0.97 },
+    { pair: 'W20/T20', h: 1.59, x: -0.07, z:  0.35, ang: 315, u: 0.93 },
+  ];
+  const bgActors = bgSpecs.map(s => ({ spec: s, actor: Kit.createRigFStandee(world.scene, s.pair, s.h, { dim: true }) }));
+
+  function placeBgPatients(countVisible = 6) {
+    bgActors.forEach((b, idx) => {
+      const vis = idx < countVisible;
+      const lat = b.spec.ang === 45 ? -0.04 : 0.04;
+      b.actor.placeSeated(b.spec.x, b.spec.z, 0, vis, { seatClearance: 0.25, lateralOffset: lat });
+      if (vis) b.actor.draw(b.spec.ang, b.spec.u, 'chair');
+    });
+  }
+
+  function drawHud(shotId, title, sub, timeBadge) {
+    hud.clearRect(0, 0, W, H);
+    const s = W / 540;
+    hud.save();
+    const bx = 20 * s, by = 92 * s, bw = 340 * s, bh = 56 * s;
+    hud.fillStyle = 'rgba(18, 38, 44, 0.84)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = '#f6d04d';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#eefaf8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(`${shotId} • ${title}`, bx + 14 * s, by + 24 * s);
+    hud.fillStyle = '#9fe8e3';
+    hud.font = `600 ${Math.round(11 * s)}px "Noto Sans Thai", monospace`;
+    hud.fillText(sub, bx + 14 * s, by + 44 * s);
+    // Right clock pill
+    hud.fillStyle = 'rgba(18, 38, 44, 0.84)';
+    hud.fillRect(W - 96 * s, by, 76 * s, 32 * s);
+    hud.fillStyle = '#f6d04d';
+    hud.font = `700 ${Math.round(14 * s)}px monospace`;
+    hud.textAlign = 'center';
+    hud.fillText(timeBadge, W - 58 * s, by + 21 * s);
+    hud.restore();
+  }
+
+  // =========================================================================
+  // 8 ANCHOR SHOTS FROM EP002_STORY_V4_PROPOSAL.md (S23–S47)
+  // =========================================================================
+  const SHOTS = {
+    S23() {
+      world.setMood('dusk_1845');
+      clock.update(18, 45);
+      qScreen.update('061', 'เชิญช่องตรวจ 1', '18:45');
+      pillar.ticket.visible = false;
+      bus.setVisible(false);
+      placeBgPatients(6);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
+      g01.place(2.00, 1.55, true);     g01.draw(315, 0.22, 'walkSlow');
+      g03.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g03.draw(45, 0.94, 'chair');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-1.45, 1.92, 5.85);
+      world.camera.lookAt(1.75, 1.28, 0.45);
+      drawHud('S23', 'เดินเข้าโถงรอตรวจ (WS)', 'G01 เข้าประตูเลื่อนหาตู้คิว • เก้าอี้เต็มห้อง', '18:45');
+    },
+    S25() {
+      world.setMood('dusk_1845');
+      clock.update(18, 46);
+      qScreen.update('061', 'เชิญช่องตรวจ 1', '18:46');
+      pillar.ticket.visible = false;
+      bus.setVisible(false);
+      placeBgPatients(6);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0.2, 'idleBreath');
+      g01.place(-0.82, -2.25, true);   g01.draw(225, 0, 'idleBreath');
+      g03.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: 0.04 });
+      g03.draw(315, 0.94, 'chair');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-1.75, 1.95, 4.15);
+      world.camera.lookAt(-0.52, 1.44, -2.75);
+      drawHud('S25', 'เคาน์เตอร์คัดกรอง ("รอสองชั่วโมง")', 'พยาบาล + G01 + จอ 061 + แถวเก้าอี้เต็ม + G03', '18:46');
+    },
+    S27() {
+      world.setMood('dusk_1845');
+      clock.update(18, 46);
+      qScreen.update('061', 'เชิญช่องตรวจ 1', '18:46');
+      pillar.ticket.visible = false;
+      bus.setVisible(false);
+      placeBgPatients(6);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
+      g01.place(1.22, 0.72, true);     g01.draw(270, 0, 'idleBreath');
+      g03.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.28, lateralOffset: 0.02 });
+      g03.draw(45, 0.42, 'chair');     // Rising cleanly in front of chair seat!
+
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.32, 1.18, 3.75);
+      world.camera.lookAt(0.75, 1.08, 0.35);
+      drawHud('S27', 'ลุกให้ที่นั่ง ("พี่… นั่งนี่ก่อนค่ะ")', 'ระดับคนนั่ง • G03 ลุกจากปลายแถวให้ G01', '18:46');
+    },
+    S29() {
+      world.setMood('dusk_1845');
+      clock.update(18, 46);
+      qScreen.update('061', 'เชิญช่องตรวจ 1', '18:46');
+      pillar.ticket.visible = false;
+      bus.setVisible(false);
+      placeBgPatients(6);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.94, 'chair');
+      g03.place(1.88, -0.05, true);    g03.draw(315, 0.1, 'idleBreath');
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.72, 1.54, 4.35);
+      world.camera.lookAt(1.38, 1.46, -1.25);
+      drawHud('S29', 'ที่เดิม ("หนูแค่ถาก ๆ เอง")', 'G03 พิงเสาข้างถังขยะ + นาฬิกาผนัง + จอ 061', '18:46');
+    },
+    S39() {
+      world.setMood('night_2025');
+      clock.update(20, 25);
+      qScreen.update('081', 'เชิญช่องตรวจ 2', '20:25');
+      pillar.ticket.visible = false;
+      bus.setVisible(true);
+      bus.setNightLights(true);
+      placeBgPatients(4);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0.3, 'idleBreath');
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.95, 'chair');     // 3/4 seated pose — natural thighs & shins, zero clipping!
+      g03.place(1.88, -0.05, true);    g03.draw(315, 0, 'idleBreath');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-0.68, 1.88, 5.15);
+      world.camera.lookAt(0.75, 1.44, -1.65);
+      drawHud('S39', 'คืนมุม S25 • เรียกคิว 081', 'มืดลง 20:25 • จอ 081 + G01 + G03 ชะงักข้างเสา', '20:25');
+    },
+    S42() {
+      world.setMood('night_2025');
+      clock.update(20, 25);
+      qScreen.update('081', 'เชิญช่องตรวจ 2', '20:25');
+      pillar.ticket.visible = false;
+      bus.setVisible(true);
+      bus.setNightLights(true);
+      placeBgPatients(4);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.95, 'chair');
+      g03.place(1.88, -1.75, true);    g03.draw(45, 0.12, 'idleBreath');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.68, 1.44, 0.05);
+      world.camera.lookAt(2.15, 1.54, -3.25);
+      drawHud('S42', 'ตัดสินใจ ("อีกวันเดียวครบเบี้ยขยัน")', 'MCU L-Shape: จอ 081 ซ้าย • G03 กลาง • รถรับส่งนอกกระจกขวา', '20:25');
+    },
+    S45() {
+      world.setMood('night_2044');
+      clock.update(20, 44);
+      qScreen.update('084', 'ติดต่อช่อง 2', '20:44');
+      pillar.ticket.visible = true;
+      bus.setVisible(false);
+      placeBgPatients(3);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.25, lateralOffset: -0.04 });
+      g01.draw(45, 0.94, 'chair');
+      g03.place(0, 0, false);
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.68, 1.54, 4.45);
+      world.camera.lookAt(1.42, 1.38, -1.15);
+      drawHud('S45', 'เรียกซ้ำ 084 • เสาว่างเปล่า (WS)', 'คืนมุม S29 • จอ 084 • เสาว่าง + บัตร 084 บนถังขยะ', '20:44');
+    },
+    S47() {
+      world.setMood('night_2044');
+      clock.update(20, 44);
+      qScreen.update('085', 'เชิญช่องตรวจ 2', '20:44');
+      pillar.ticket.visible = true;
+      bus.setVisible(false);
+      placeBgPatients(3);
+
+      nurse.place(-1.45, -3.55, true); nurse.draw(0, 0, 'idleBreath');
+      g01.placeSeated(0.49, 0.35, 0, true, { seatClearance: 0.28, lateralOffset: 0.04 });
+      g01.draw(315, 0.40, 'chair');    // Rising cleanly in front of chair seat!
+      g03.place(0, 0, false);
+
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.38, 1.18, 3.65);
+      world.camera.lookAt(0.42, 1.18, -0.35);
+      drawHud('S47', 'คิวถัดไป ("งั้น… ศูนย์แปดห้าค่ะ")', 'คืนระดับเก้าอี้ S27 • G01 ยันตัวลุกเข้าช่องตรวจ', '20:44');
+    },
+  };
+
+  function showShot(id) {
+    const fn = SHOTS[id] || SHOTS.S23;
+    fn();
+    [nurse, g01, g03, ...bgActors.map(b => b.actor)].forEach(a => a.faceCamera(world.camera));
+    world.renderer.render(world.scene, world.camera);
+  }
+
+  window.showShot = showShot;
+  window.SHOT_IDS = Object.keys(SHOTS);
+
+  F3Wardrobe.ready.then(() => {
+    [nurse, g01, g03, ...bgActors.map(b => b.actor)].forEach(a => a.calibrate());
+    showShot(params.get('shot') || 'S23');
+    window.BLOCKING_READY = true;
+  });
+})();
+</script>
+</body>
+</html>

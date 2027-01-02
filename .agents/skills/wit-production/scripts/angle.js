@@ -2,8 +2,72 @@
 globalThis.P9=(()=>{
  const heads={nok:['#ecaa76','#202131',0],fon:['#edb88c','#502538',1],chai:['#b47250','#161e29',2]}
  const outfits={win:['#f35b30','#253040','#ffd466'],crew:['#1b9196','#202137','#efe0bb'],office:['#f7e2bb','#55334a','#bf3846']}
- const dark=new Set(['T16','T17','T18','T19','T20'])
- const older=new Set(['03A','03B','10A','10B','30A','30B','T06'])
+ // Rig F. Wardrobe front portrait midtones, with the four approved swatches.
+ const tones={
+  "01A":"#fba249","01B":"#f99d49","02A":"#faa149","02B":"#f99c47","03A":"#f9a049",
+  "03B":"#f99a46","04A":"#f8a24c","04B":"#fba14a","05A":"#fba248","05B":"#f99b45",
+  "06A":"#fb9e4a","06B":"#fa9d49","07A":"#fb9d49","07B":"#fa9c48","08A":"#fa9d4a",
+  "08B":"#fa9d49","09A":"#fa9e4b","09B":"#fa9e4a","10A":"#f99c49","10B":"#f99c4a",
+  "11A":"#f59b47","11B":"#f59c48","12A":"#f69c47","12B":"#f69c48","13A":"#f59b47",
+  "13B":"#f59b47","14A":"#f69c48","14B":"#f69c49","15A":"#f69c48","15B":"#f69d49",
+  "16A":"#f79c4b","16B":"#f69a4b","17A":"#f79d4c","17B":"#f79c4c","18A":"#f79c4c",
+  "18B":"#f69b4b","19A":"#f79c4c","19B":"#f79b4c","20A":"#f69a4a","20B":"#f89b4a",
+  "21A":"#fa9c43","21B":"#f99c45","22A":"#fa9b43","22B":"#f99c46","23A":"#fa9c44",
+  "23B":"#fa9c46","24A":"#fa9c44","24B":"#fa9c45","25A":"#f99b45","25B":"#fa9c45",
+  "26A":"#f89c35","26B":"#f89c33","27A":"#f99c36","27B":"#f89c33","28A":"#f99c35",
+  "28B":"#f89c34","29A":"#f99b35","29B":"#f79b34","30A":"#f79a36","30B":"#f79b34",
+  "C01":"#fba44d","C02":"#fba44d","C03":"#fba44d","C04":"#fba44c","C05":"#fba44d",
+  "C06":"#fba54d","C07":"#fba34c","C08":"#fba44d","C09":"#fba34d","C10":"#fba34c",
+  "T01":"#fbac5d","T02":"#fba95b","T03":"#faad63","T04":"#faab5d","T05":"#faad61",
+  "T06":"#f8ac65","T07":"#fbae61","T08":"#fbab5d","T09":"#fbac5d","T10":"#fcb165",
+  "T11":"#f29249","T12":"#eb8c48","T13":"#f29249","T14":"#f2934c","T15":"#f3934a",
+  "T16":"#c8662d","T17":"#b85d2a","T18":"#d36c2e","T19":"#dc7635","T20":"#d77334",
+  "Z01":"#b79c5a","Z02":"#b79c5a","Z03":"#bba365","Z04":"#b89c59","Z05":"#b79c5a",
+  "Z06":"#b79c59","Z07":"#b89c5a","Z08":"#b89c5a","Z09":"#b79c59","Z10":"#b79c59",
+  "Z11":"#c7a367","Z12":"#c8a368","Z13":"#c7a368","Z14":"#c7a369","Z15":"#c7a469",
+  "Z16":"#c7a368","Z17":"#c8a469","Z18":"#c7a367","Z19":"#c9a469","Z20":"#c7a369",
+  "Z21":"#c4a465","Z22":"#c5a466","Z23":"#c4a466","Z24":"#c4a466","Z25":"#c4a466",
+  "Z26":"#c5a466","Z27":"#c4a567","Z28":"#c5a467","Z29":"#c4a466","Z30":"#c6a467"
+ }
+ // upper, forearm, torso, shoulder spread, drop. Outfit drives build even on R08.
+ const builds={
+  adult:[.88,.80,1,1,0], narrow:[.82,.73,.91,.78,3],
+  child:[.80,.75,.97,.90,1], elder:[1,.84,1,1.02,3]
+ }
+ function fit(p,targets=false){
+  const {rig,neck,arms,yaw}=p
+  const {outfit:id,head}=rig
+  const profile=F3Wardrobe.outfits.find(x=>x.id===id).profile
+  const build=profile==='R04'?'child':profile==='R05'?'elder':
+   profile==='R02'||id.startsWith('W')||['12','29'].includes(id)?'narrow':'adult'
+  const [upper,lower,width,inset,drop]=builds[build]
+  const front=cos(yaw),side=sin(yaw)
+  p.z=!!(rig.zombie||p.z)
+  p.skin=tones[head]??(p.z?'#b79c5a':'#faa149')
+  p.upper=upper;p.lower=lower;p.bodyWidth=width
+  p.noRim=build==='narrow'||build==='elder'
+  p.relaxed=!targets&&!p.z&&p.key==='idleBreath'
+  p.split=p.relaxed&&Math.abs(side)<.3
+  if(p.cut)p.cut.width*=width
+  if(Math.abs(side)<.3){
+   const cap=build==='narrow'?['M-8 3C-8 -10 -6 -12 10 -20L9 3','M-9 3L-10 -20C6 -12 8 -10 8 3']:
+    ['M-10 3C-10 -9 -6 -11 10 -20L9 3','M-9 3L-10 -20C6 -11 10 -9 10 3']
+   p.cap=left=>cap[left?0:1]+'L9 26L8 32L10 40L8 44L9 49Q0 52 -9 49L-10 45L-8 39L-9 34Z'
+  }
+  for(const a of arms){
+   if(targets)continue
+   a.sh[0]+=(a.sh[0]-neck[0])*(inset-1)*front**2
+   a.sh[1]+=drop
+   if(!p.relaxed)continue
+   if(build==='narrow')for(const pt of [a.elbow,a.hand])pt[0]-=(pt[0]-neck[0])*.11*front**2
+   if(build==='elder'){
+    a.elbow[0]+=a.s*front*2-2*side
+    a.hand[0]+=-a.s*front*4+5*side
+    a.hand[1]-=3
+   }
+  }
+  return p
+ }
  const motions=['idle','look','walk','run','sprint','turn','stop','lookBack','trip','fall','crawl','rise','stagger','chase','lunge']
  const ink='#151421',pi=Math.PI,rad=pi/180,{sin,cos}=Math
  // P9 units are half a master unit. T17 convention: forward motion becomes depth.
@@ -109,14 +173,10 @@ globalThis.P9=(()=>{
    res.zShoulderBoost=1+(zFront?.065:.04)*ax
    res.zHeadRoll=Math.max(-.205,Math.min(.205,zSide*across*ax*((zDrag?.15:.135)+.03*sin(beat))))
   }
-  return res
+  return fit(res)
  }
  function draw(c,a,t,u,emit){
   const p=pose(a,t,u),{yaw,z}=p
-  if(!emit && !(u>0 && u<1 && (a.turn || a.motion==="turn")) && Math.abs(cos(yaw))<1e-8){
-   p.rig.draw(c,p.m,z?'infected':a.face||'worry',{x:0,y:0,scale:.5,flip:sin(yaw)<0,shadow:false})
-   return
-  }
   paint(c,a,p,emit)
  }
  // Standing templates reuse the production wardrobe, including accessories
@@ -129,7 +189,7 @@ globalThis.P9=(()=>{
   const o=F3Wardrobe.outfits.find(x=>x.id===p.rig.outfit),id=o.id
   const is=(...ids)=>ids.includes(id)
   const female=o.profile==='R02', senior=o.profile==='R05'
-  const skin=p.skin??(z?'#c2aa65':dark.has(p.rig.head)?'#ae6032':older.has(p.rig.head)?'#edaf6c':female?'#ffb461':'#fca04b')
+  const skin=p.skin??tones[p.rig.head]??(z?'#b79c5a':'#faa149')
   const sea='#00b4bd',paper='#fff0ce',gold='#ffbd37',shade='#100e2566',fold='#161320a8',light='#fff6d671'
   const sleeve=is('09')?'#ffe3c2':is('05')?paper:o.shirt
   const shirt=is('07')?'#ff581c':is('05')?'#262637':is('22')?'#ff711f':o.shirt
@@ -138,6 +198,7 @@ globalThis.P9=(()=>{
   const shorts=is('04','11','28','W02','W06','W07','W09','W13')
   const bare=shorts||skirt, boot=is('05','15','16','17','18','20','21','22','23','25','28','W13','W19')
   const moving=layer==='motion'
+  if(moving)p.skirtBehind=skirt&&!p.drawSkirt
   const front=moving?p.front:cos(yaw)>=(layer?-1e-8:0),side=sin(yaw),oblique=Math.abs(side),dir=side<0?-1:1
   const w=p.limbWidth??p.m.profileSpec.limbWidth
   const part=(name,j,fn)=>{c.save();fn();c.restore();if(emit)emit(name,j,p.shift)}
@@ -153,7 +214,7 @@ globalThis.P9=(()=>{
    c.beginPath();c.ellipse(x,y,r,h,0,0,2*pi);c.fillStyle=color;c.fill()
    if(stroke){c.lineWidth=stroke;c.strokeStyle=ink;c.stroke()}
   }
-  function textile(color,r=12){
+  function textile(color,r=12){if(color===skin)return skin
    const g=c.createLinearGradient(-r,0,r,0)
    const tone=f=>'#'+color.slice(1).match(/../g).map(x=>Math.max(0,Math.min(255,Math.round(parseInt(x,16)*f))).toString(16).padStart(2,'0')).join('')
    for(const [x,f] of [[0,.68],[.19,.88],[.64,1.07],[1,.92]])g.addColorStop(x,tone(f))
@@ -202,7 +263,7 @@ globalThis.P9=(()=>{
     if(!bare){
      path('M-12 1L6 -4L-5 7L4 5L-8 24L-5 17L-8 38L-11 40Z M-11 36L8 30L-2 36L10 42L-4 39L-9 49Z M8 9L4 24L7 22Z',fold)
      path('M-5 1L6 0L-4 4Z M-6 28L-8 13L-5 12Z M-6 43L4 42L-1 45Z',light)
-    }else path('M-9 1L6 0L-5 8L-3 28Z','#81353170')
+    }else path('M-9 1L6 0L-5 8L-3 28Z','#81353118')
     if(is('17'))pattern('camo')
     if(boot||is('04','11','12','W07'))path('M-12 27L11 29L11 55L-12 55Z',boot?(is('28')?gold:'#292633'):paper,1.1)
     if(foot[0]<hip[0])mark('M-8 4L-9 18L-8 39',sea,1.3)
@@ -240,16 +301,16 @@ globalThis.P9=(()=>{
    }
    path('M-4 0L2 -1L-3 3Z',shade)
   }
-  function arm({s,sh,elbow,hand}){
+  function arm({s,sh,elbow,hand},section){
    const long=o.sleeve===2&&!is('06','08','18','30','W03','W19'),tank=!o.sleeve
    const cloth=is('09')?'#ffe6bb':sleeve
-   segment('sleeve'+s,sh,elbow,w,()=>{
+   if(section!=='lower')segment('sleeve'+s,sh,elbow,w*(p.upper??1),()=>{
     path('M-7 1Q-1 -9 7 -3L8 11L6 48L4 53L-5 53L-7 48L-9 16Z',textile(skin),1.1)
     if(tank)return
     c.save()
     if(!long)c.scale(1,is('01','06','18')?.95:.68)
-    const cut=path(moving?p.sleeve:'M-9 2Q-5 -11 5 -7L10 -1L10 24L8 30L10 37L8 41L10 47L6 51L-10 49L-9 42L-11 38L-8 30Z',textile(cloth),1.45)
-    if(sh[0]<hip[0])mark('M-9 3L-10 22L-9 30L-11 37',sea,1.4)
+    const cut=path(moving?(p.cap?.(sh[0]<hip[0])??p.sleeve):'M-9 2Q-5 -11 5 -7L10 -1L10 24L8 30L10 37L8 41L10 47L6 51L-10 49L-9 42L-11 38L-8 30Z',textile(cloth),1.45)
+    if(!p.noRim&&sh[0]<hip[0])mark('M-9 3L-10 22L-9 30L-11 37',sea,1.4)
     c.clip(cut)
     if(is('03','W04'))pattern('checks')
     if(is('08','27','W06','W09','W20'))pattern('flowers')
@@ -263,11 +324,11 @@ globalThis.P9=(()=>{
     }
     c.restore()
    })
-   segment('forearm'+s,elbow,hand,w,()=>{
+   if(section==='upper')return;segment('forearm'+s,elbow,hand,w*(p.lower??1),()=>{
     const fabric=long?cloth:skin
-    path(long?'M-8 -2L8 -3L10 4L7 11L9 20L6 41L6 48L-5 50L-7 44L-6 39L-10 17L-8 9L-10 5Z':'M-6 -2L6 -2Q9 7 6 19L4 49L-4 49L-8 12Z',textile(fabric),1.15)
-    path('M-7 -1L6 -1L-5 6L-2 29L-6 19Z',shade)
-    path('M6 2L4 23L2 18Z',light)
+    path(long?'M-8 -2L8 -3L10 4L7 11L9 20L6 41L6 48L-5 50L-7 44L-6 39L-10 17L-8 9L-10 5Z':'M-7 1Q0 -6 7 1Q9 7 6 19L4 49L-4 49Q-9 14 -7 1Z',textile(fabric),1.15)
+    path('M-7 -1L6 -1L-5 6L-2 29L-6 19Z',long?shade:'#81353114')
+    path('M6 2L4 23L2 18Z',long?light:'#ffffff12')
     if(long){
      path('M-9 5L8 10L-8 8L-2 13L-10 16Z M-6 35L7 29L-3 36L5 39L-6 39Z',fold)
      path('M-6 40H6V49H-6Z',cloth,1)
@@ -289,7 +350,7 @@ globalThis.P9=(()=>{
    if(skirt && p.drawSkirt){c.save();p.drawSkirt(c,p);c.restore()}
    c.translate(...hip.slice(0,2));c.rotate(Math.atan2(neck[0]-hip[0],hip[1]-neck[1]))
    const height=Math.hypot(neck[0]-hip[0],neck[1]-hip[1])
-   c.scale((p.cut?.width??p.m.profileSpec.torsoWidth*(1-.22*oblique))*(p.zShoulderBoost||1),height/80);c.translate(0,-80)
+   c.scale((p.cut?.width??(p.bodyWidth??1)*p.m.profileSpec.torsoWidth*(1-.22*oblique))*(p.zShoulderBoost||1),height/80);c.translate(0,-80)
    const waist=senior?25:female?18:20
    const hem=is('06')?112:is('29','W20')?97:79
    const coat=is('06','07','09','15','22','29','W03','W04','W08','W10','W17','W20')
@@ -451,7 +512,16 @@ globalThis.P9=(()=>{
    F3Wardrobe.sheetHead(c,id,a.face||'worry')
   }
   if(layer){
-   if(moving)p.paint(c,{arm,leg,torso,portrait,skin})
+   if(moving){
+    const split=p.split&&arms.every(a=>a.layer==null&&!a.grip&&!a.forceBehind)
+    if(split){
+     const body=()=>p.paint(c,{arm:()=>{},leg,torso,portrait,skin})
+     arms.forEach(a=>arm(a,'upper'))
+     if(front)body()
+     arms.forEach(a=>arm(a,'lower'))
+     if(!front)body()
+    }else p.paint(c,{arm,leg,torso,portrait,skin})
+   }
    else if(layer==='legs')legs.forEach(leg)
    else if(layer==='torso')torso()
    else if(layer==='head')portrait()
@@ -462,7 +532,8 @@ globalThis.P9=(()=>{
   const order=(a,b)=>(a.foot||a.elbow)[2]-(b.foot||b.elbow)[2]
   legs.sort(order);arms.sort(order);legs.forEach(leg)
   const behind=b=>b.forceBehind||(p.running?(cos(yaw)<-.85||b.s*side>.35):(!front&&oblique<.38||b.s*side>.35))
-  arms.filter(behind).forEach(arm)
+  if(p.split&&front)arms.forEach(a=>arm(a,'upper'))
+  else arms.filter(behind).forEach(arm)
   part('torso',hip,torso)
   part('neck',neck,()=>{
    c.translate(neck[0],neck[1])
@@ -471,7 +542,8 @@ globalThis.P9=(()=>{
    path('M-6 -18L5 -18L6 0L8 3L0 10L-8 3L-6 0Z',skin,1)
    path('M-6 -13L6 -9L-2 4L0 8L-6 1Z',shade)
   })
-  arms.filter(b=>!behind(b)).forEach(arm)
+  if(p.split&&front)arms.forEach(a=>arm(a,'lower'))
+  else arms.filter(b=>!behind(b)).forEach(arm)
   part('head',face,portrait)
   c.restore()
  }
@@ -482,5 +554,5 @@ globalThis.P9=(()=>{
   const x=a.x+(a.dx||0)*u*(track?1-(a.lock??1):1)
   return {x:540+(x-540)*r,y:860+(a.y+(a.dy||0)*u-860)*r,scale:a.scale*r}
  }
- return {heads,outfits,motions,pose,draw,camera,drawPart}
+ return {fit,heads,outfits,motions,pose,draw,camera,drawPart}
 })()

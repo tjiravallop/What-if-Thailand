@@ -1,9 +1,11 @@
 ---
 name: wit-production
-description: Produce and revise Thai vertical F3 cartoon reels from script to checked MP4 using local rigs, shot plans, Thai captions, dialogue, sound design and reusable renders. ใช้ทำคลิป What If Thailand ตอนใหม่ งานอนิเมชันแนวตั้ง พากย์ไทย แก้ช็อต มิกซ์เสียง และตรวจมาสเตอร์
+description: EP001 V5.1, Production Lab, P9 Rig F, ซอมบี้, สีผิวและสัดส่วนตัวละคร. Produce and revise Thai vertical F3 cartoon reels from script to checked MP4 using local rigs, shot plans, Thai captions, dialogue, sound design and reusable renders. ใช้ทำคลิป What If Thailand ตอนใหม่ งานอนิเมชันแนวตั้ง พากย์ไทย แก้ช็อต มิกซ์เสียง และตรวจมาสเตอร์
 ---
 
 # What If Thailand • Production
+
+EP001 V5.1 / Production Lab / Rig F → [ตารางมอบงาน](../../../NEXT_CHAT.md) เริ่มด้วย `lab.py plan` แล้วใช้ `trial` เฉพาะช็อตที่ต้องตรวจ คำสั่ง review ต้องชี้ --video ไปยังไฟล์ที่ตรวจจริง
 
 ทุกตอนตรวจ [Hook, Signature และจังหวะภาพกับเสียง](references/production.md#opening) ใน G1–G2 และ G5–G6 ดู 10 วินาทีแรกทั้งเปิดและปิดเสียง ตรวจ motion ตั้งแต่เฟรม 0 สีหน้า MCU/CU ข้อความไม่บังตัวละคร และอารมณ์เพลง 3–4 ช่วงสำหรับตอน 120–150 วินาที
 
@@ -33,3 +35,10 @@ description: Produce and revise Thai vertical F3 cartoon reels from script to ch
 ตัวอย่างคำสั่ง
 
 > $wit-production ทำ EP002 แชร์ก่อน วิ่งทีหลัง ต่อจาก EP001 ใช้โทนเดิม ทำถึง G3 ขอแผนช็อต ซับ บทแยกคิว และคลิปทดลอง 540p พร้อมเสียงไกด์
+
+### P9 Rig F
+ใช้ angle.js คู่กับ creative/pose_rig/p9/motion/motion.js รุ่นเดียวกันทุกมุม รวมด้านข้าง
+เลือกสีผิวตาม head ID ของภาพหน้าตรง ใช้สีเดียวกันกับคอ มือ แขน ขา เก็บสีถุงมือและชุด
+ใช้สัดส่วนตามชุดต้นแบบของแต่ละคู่ รวมซอมบี้ เมื่อเพิ่มหัวใหม่ให้เก็บสีจากใบหน้าจริงและเพิ่มใน tones
+ส่ง hasTargets:true เข้า F3Motion.project เมื่อใช้ IK หรือจับของ ตรวจจุดสัมผัสจากกล้องจริง
+ทดสอบด้วย creative/pose_rig/p9/motion/test_fit.js ก่อนเรนเดอร์ และตรวจการบังแขนกับชายกระโปรงขณะเคลื่อนไหว

@@ -5,6 +5,8 @@ description: รับ-ส่งงานข้าม AI (Antigravity / Codex), 
 
 # `wit-handoff` · รับ-ส่งงานข้าม AI และประหยัด Usage
 
+รับงาน EP001 / P9 Rig F → [NEXT_CHAT.md](../../../NEXT_CHAT.md) ตรวจจาก root ด้วย `python .agents/skills/wit-handoff/preflight.py` เพิ่ม `--ep001` เมื่อต้องใช้ไฟล์ภาพใน WORK ระบุสิ่งที่ขาดและทำงานส่วนที่ไม่พึ่งไฟล์นั้นต่อ
+
 ใช้สกิลนี้เมื่อเริ่มแชตใหม่ ตรวจงานค้าง ซิงก์ไฟล์กับ Google Drive หลัก หรือปิดรอบส่งมอบระหว่าง **Antigravity** กับ **Codex**
 
 ## 1. เริ่มแชตแบบประหยัดโทเคน (Start of Session)
