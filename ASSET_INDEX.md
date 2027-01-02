@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[Bank54 • Pack 04 ตอน 07 ใบสั่งศาลพระภูมิ R1](episodes/standalone/bank54/pack04/07/README.md) • 49 ช็อต 159 วิ Charon 40 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 04 ตอน 06 ร่มคันที่สาม R1](episodes/standalone/bank54/pack04/06/README.md) • 49 ช็อต 157 วิ Charon 43 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 04 ตอน 05 หนึ่งชั่วโมงก่อนถึงฆาต R1](episodes/standalone/bank54/pack04/05/README.md) • 55 ช็อต 180 วิ Charon 48 คิว • HOLD รอ 00 ตรวจบทและภาพ ยังไม่สร้างเสียงหรือเรนเดอร์
