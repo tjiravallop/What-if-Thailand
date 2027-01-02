@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP002 V4 · Expressway On-Ramp Bottleneck & Commuter Van 3D Blocking (S14, S20)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #102026; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/sets/f3_taxi_street_kit/f3_taxi_street_kit.js"></script>
+<script src="/creative/sets/f3_expressway_kit/f3_expressway_kit.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W; hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  // Compose directly from 2 Central Reusable 3D Library Kits: F3TaxiStreetKit + F3ExpresswayKit!
+  const Street = F3TaxiStreetKit;
+  const Expy   = F3ExpresswayKit;
+
+  const world = Street.createWorld(glCanvas, { width: W, height: H, fov: 50 });
+  const sm = Street.createMaterials();
+  const em = Expy.createExpresswayMaterials();
+
+  const env = new THREE.Group();
+  world.scene.add(env);
+
+  // 1. Bangkok Elevated Expressway Viaduct + Sloped On-Ramp Bottleneck + Distant Skyline & Shophouses
+  const expy = Expy.buildExpresswayBottleneck(env, em);
+  Street.buildBangkokSkyline(env, sm);
+  // Place right-side Bangkok shophouses neatly behind the right sidewalk (x offset +3.5m -> 100% clear of aerial cameras!)
+  const shopGroup = new THREE.Group();
+  Street.buildShophouseRow(shopGroup, sm, { side: 1, zStart: -22, count: 6 });
+  shopGroup.position.x = 3.6;
+  env.add(shopGroup);
+
+  // 2. Flowing Upper-Deck Expressway Traffic (moving cleanly LEFT -> RIGHT along y = 7.68m, z = -12..-18!)
+  const upperCars = [
+    Street.buildTrafficCar(env, sm, { x: -12.0, z: -12.2, rotY: -Math.PI / 2, color: 'silver', brakeOn: false }),
+    Street.buildTrafficCar(env, sm, { x:  -1.5, z: -12.2, rotY: -Math.PI / 2, color: 'slate',  brakeOn: false }),
+    Street.buildThaiTaxi(env,   sm, { x:   5.5, z: -16.8, rotY:  Math.PI / 2, variant: 'pink' }),
+    Street.buildTrafficCar(env, sm, { x:  -7.8, z: -16.8, rotY:  Math.PI / 2, color: 'dark',   brakeOn: false }),
+  ];
+  upperCars.forEach(c => {
+    const obj = c.group || c;
+    obj.position.y = expy.deckY + 0.08;
+  });
+
+  // 3. Hero White Thai Commuter Van (with White Triangle Sticker at lower-left windshield!)
+  const heroVanS14 = Expy.buildThaiCommuterVan(env, em, {
+    x: 1.55, z: 0.45, rotY: 0.58,
+    whiteTriangleSticker: true, leftTurnOn: true, hazardOn: false, brakeOn: true,
+  });
+  const heroVanS20 = Expy.buildThaiCommuterVan(env, em, {
+    x: -0.35, z: -1.65, rotY: 1.32,
+    whiteTriangleSticker: true, leftTurnOn: false, hazardOn: true, brakeOn: true,
+  });
+
+  // 4. Queued Arterial Traffic Below + Hero Green-Yellow TAXI A (EP002 continuity!) clearly framed at tail of queue!
+  const carFrontL = Street.buildTrafficCar(env, sm, { x: -1.65, z:  2.6, color: 'silver', brakeOn: true });
+  const carFrontR = Street.buildTrafficCar(env, sm, { x:  3.35, z:  4.4, color: 'dark',   brakeOn: true });
+  const carMidL   = Street.buildTrafficCar(env, sm, { x: -1.65, z:  8.0, color: 'slate',  brakeOn: true });
+  const carMidR   = Street.buildTrafficCar(env, sm, { x:  3.15, z:  8.5, color: 'silver', brakeOn: true });
+  // Hero Green-Yellow Taxi A (trapped squarely in view at the tail of the jammed bottleneck queue in S20!)
+  const taxiA     = Street.buildThaiTaxi(env,   sm, { x:  0.85, z: 12.2, variant: 'green_yellow' });
+  const carTail   = Street.buildTrafficCar(env, sm, { x: -2.25, z: 14.2, color: 'dark',   brakeOn: true });
+
+  function resetScene() {
+    world.setMood('rain_dusk_1755');
+    heroVanS14.group.visible = false;
+    heroVanS20.group.visible = false;
+  }
+
+  function drawHud(shotId, title, sub, timeBadge) {
+    hud.clearRect(0, 0, W, H);
+    const s = W / 540;
+    hud.save();
+    hud.strokeStyle = 'rgba(182, 226, 234, 0.20)';
+    hud.lineWidth = 1.15 * s;
+    let seed = shotId.charCodeAt(1) * 97 + shotId.length * 37;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 38; i++) {
+      const rx = rnd() * W, ry = rnd() * H, rl = (26 + rnd() * 40) * s;
+      hud.beginPath(); hud.moveTo(rx, ry); hud.lineTo(rx - rl * 0.14, ry + rl); hud.stroke();
+    }
+    hud.restore();
+
+    hud.save();
+    const bx = 20 * s, by = 88 * s, bw = 352 * s, bh = 56 * s;
+    hud.fillStyle = 'rgba(16, 32, 38, 0.90)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = '#f0c428';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#eefaf8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(`${shotId} • ${title}`, bx + 14 * s, by + 24 * s);
+    hud.fillStyle = '#9fe8e3';
+    hud.font = `600 ${Math.round(11 * s)}px "Noto Sans Thai", monospace`;
+    hud.fillText(sub, bx + 14 * s, by + 44 * s);
+
+    hud.fillStyle = 'rgba(16, 32, 38, 0.90)';
+    hud.fillRect(W - 96 * s, by, 76 * s, 32 * s);
+    hud.fillStyle = '#f4c834';
+    hud.font = `700 ${Math.round(14 * s)}px monospace`;
+    hud.textAlign = 'center';
+    hud.fillText(timeBadge, W - 58 * s, by + 21 * s);
+    hud.restore();
+  }
+
+  // =========================================================================
+  // 4 SHOTS COVERING EP002 V4 S14 & S20 + CONTINUITY HERO VERIFICATION
+  // =========================================================================
+  const SHOTS = {
+    S14() {
+      resetScene();
+      heroVanS14.group.visible = true;
+
+      // S14: Unobstructed high diagonal view in open road corridor — upper expressway traffic moving left->right,
+      // descending down past blue/green signs to the bottleneck mouth where White Commuter Van pulls out of lane!
+      world.camera.fov = 56; world.camera.updateProjectionMatrix();
+      world.camera.position.set(5.6, 12.2, 16.5);
+      world.camera.lookAt(-0.4, 3.8, -6.5);
+      drawHud('S14', 'ทางขึ้น ("ทางด่วนยังเปิดอยู่ครับ")', 'มุมสูงเฉียง • ข้างบนรถวิ่งซ้าย→ขวา • รถตู้สามเหลี่ยมขาวเบนหัวออกแถว', '18:11');
+    },
+
+    S14_VAN() {
+      resetScene();
+      heroVanS14.group.visible = true;
+
+      // Front 3/4 Hero Verification of sleek HiAce Commuter Van + White Triangle Sticker at lower-left windshield!
+      world.camera.fov = 44; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-2.35, 1.95, -4.65);
+      world.camera.lookAt(1.25, 1.35, 0.10);
+      drawHud('S14 CU', 'ตรวจรถตู้สติกเกอร์สามเหลี่ยมขาว', 'สติกเกอร์สามเหลี่ยมขาวมุมกระจกหน้าล่างซ้าย • ไฟเลี้ยวเปิด • ป้ายเหลือง', '18:11');
+    },
+
+    S20() {
+      resetScene();
+      heroVanS20.group.visible = true;
+
+      // S20: EXACT same S14 camera side dropped lower along the corridor to the choked bottleneck!
+      // White Commuter Van wedged sideways across keep-clear box + jammed brake lights + Green-Yellow Taxi A clearly in view!
+      world.camera.fov = 56; world.camera.updateProjectionMatrix();
+      world.camera.position.set(5.2, 8.2, 18.8);
+      world.camera.lookAt(0.2, 1.8, 0.4);
+      drawHud('S20', 'กลับคอขวด ("แต่ข้างล่าง… ไปไหนไม่ได้แล้ว")', 'ลดระดับจากฝั่ง S14 • รถตู้เดิมขวางปากทาง • รถเบรกต่อกัน • เห็นแท็กซี่ A ท้ายแถว', '18:16');
+    },
+
+    S20_GROUND() {
+      resetScene();
+      heroVanS20.group.visible = true;
+
+      // Dramatic low street-level view right beside Green-Yellow Taxi A looking forward past jammed brake lights at sideways van!
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(2.35, 2.35, 16.2);
+      world.camera.lookAt(0.15, 2.05, -3.5);
+      drawHud('S20 LOW', 'มุมระดับถนนจากท้ายแถวแท็กซี่ A', 'แท็กซี่ A เขียว-เหลืองติดท้ายขบวน • รถตู้ขวางปากทางใต้ทางด่วน', '18:16');
+    },
+  };
+
+  function showShot(id) {
+    const fn = SHOTS[id] || SHOTS.S14;
+    fn();
+    world.renderer.render(world.scene, world.camera);
+  }
+
+  window.showShot = showShot;
+  window.SHOT_IDS = Object.keys(SHOTS);
+
+  showShot(params.get('shot') || 'S14');
+  window.BLOCKING_READY = true;
+})();
+</script>
+</body>
+</html>
