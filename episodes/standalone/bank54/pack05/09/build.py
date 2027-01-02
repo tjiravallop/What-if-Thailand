@@ -11,12 +11,12 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P05_09'
-name = code+'_R1'
+name = code+'_R2'
 title = 'อย่ากดอ่านแชตตีสาม EP2'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
 states = {m['id']:m['status'] for m in motion['motions']}
-previous = D.parent/'08'/'BANK54_P05_08_R1.json'
+previous = D.parent/'08'/'BANK54_P05_08_R2.json'
 ep1 = json.loads(previous.read_text())
 entry = ep1['handoff']
 assert entry['nextEpisode']==code and entry['lastStoryShot']=='S53'
@@ -86,6 +86,9 @@ for i,row in enumerate(source.decode().splitlines(),1):
     s['bodyLayer']='กาย 02/02A ฟุบแยกชั้น ไม่ขยับ' if i in (13,14,15,16,20,28,29) else None
     s['chatState']=dict(screen=screen(i),network='online' if 17<=i<=22 or i==26 else None if i in (4,5) or i>=48 else 'offline',beamOpened=35<=i<=47,notification='คนที่อ่านคนสุดท้าย… กำลังถือมือถืออ่านข้อความนี้อยู่ไง' if i==45 else None,groupQueue='pending' if (i<=16 or i==23 or 25<=i<=47) and i not in (4,5,26) else None,receipt='03:00' if i in (37,38,39,51) else None)
     s['manualAction']={15:'แยกมาสก์นิ้วและเสื้อ ไม่ยุบไหล่',19:'ฟุบโดยไม่ชนแก้ว',41:'เงาถอย',45:'ขยายจอจำลอง',51:'ใช้สถานะเดิม'}.get(i)
+    if i==15:s['maskWindow']=[ev[0][0],ev[1][0]]
+    if i==16:s['reflectionLayers']=['ร่างฟุบ','เก้าอี้']
+    if i==51:s['receiptReplayOf']='S37'
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
     f=end
@@ -121,7 +124,7 @@ assert shots[46]['f1']-shots[29]['f0']<60*24
 links=dict(previous=ep1['id'],sha256=hashlib.sha256(previous.read_bytes()).hexdigest(),entry=entry,receipt='03:00',device='01:07',reusableCues={'S03':'S51','S26':'S25'})
 assert all(set(x['motionByActor'])<={a.split()[0] for a in x['cast']} for x in shots)
 assert all(len(x['cast'])==len(set(x['cast'])) for x in shots)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bankSHA256=original['workbookSHA256'],motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -129,7 +132,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

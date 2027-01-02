@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P05_07'
-name = code+'_R1'
+name = code+'_R2'
 title = 'กล้องวงจรปิดล้ำหน้า EP1'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -103,6 +103,9 @@ for i,row in enumerate(source.decode().splitlines(),1):
     if i>=13:
         assert (n*rate)%1==0
         real+=int(n*rate)
+    if 42<=i<=47:
+        s['freezeSource']=dict(shot='S22',frame=shots[21]['f0']+36,displayFrom=f+(20 if i==42 else 0))
+        s['mirrorQC']='ใช้เฟรมเดิม ตรวจมือถือขวา มือซ้ายเกาะวงกบบนจอมือถือก่อนล็อกภาพ'
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
     f=end
@@ -140,7 +143,7 @@ links=dict(hallFreeze=dict(shot='S22',offset=36,time=stamp(still)),lobbyFreeze=d
 print(links)
 assert all(set(x['motionByActor'])<={a.split()[0] for a in x['cast']} for x in shots)
 assert all(len(x['cast'])==len(set(x['cast'])) for x in shots)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bankSHA256=original['workbookSHA256'],motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -148,7 +151,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

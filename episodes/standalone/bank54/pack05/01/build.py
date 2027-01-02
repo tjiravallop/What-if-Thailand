@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P05_01'
-name = code+'_R1'
+name = code+'_R2'
 title = 'อย่าแกล้งทำเป็นไม่เห็น'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -34,6 +34,7 @@ def view(i):
     if 2<=i<=6 or 13<=i<=15 or 19<=i<=25:return 'T27','โต๊ะทำงานและทางเดินสำนักงาน'
     return 'T26','ห้องตัวอย่าง' if 7<=i<=9 else 'ห้อง 505'
 def cast(i):
+    if i==18:return 'ช'
     return ('อ ค - - - ค บ บ - อ อ - ตอ ต - อ ช - อ - อ พ ตอ อ อ อ อ ฮ ฮ อ - อ อ อ อ อ อ อ อ อ อ อ อ - - อ - -'.split()[i-1]).replace('-','')
 def state(i):
     if i==1:return 'เงื่อนงำแชตเท่านั้น'
@@ -122,7 +123,7 @@ for s,t in zip(shots,takes):
     s['style']=t['style']
     assert c['shot_start']==s['f0']
 assert all(cues[c['id']]['cache_key']==c['cache_key'] for c in resolve())
-assert len(shots)==48 and f==148*24
+assert len(shots)==48 and f==146*24
 assert all(a['f1']+1==b['f0'] for a,b in zip(shots,shots[1:]))
 assert takes[0]['cacheKey']==takes[41]['cacheKey']
 def local(i):return [(k-shots[i-1]['f0'],label) for k,label in shots[i-1]['syncEvents']]
@@ -135,7 +136,7 @@ assert all('ฮ' not in cast(i) for i in range(30,49))
 assert 'ต' not in cast(20) and 'ต' in cast(23)
 assert all(set(x['motionByActor'])<={a.split()[0] for a in x['cast']} for x in shots)
 assert all(len(x['cast'])==len(set(x['cast'])) for x in shots)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bankSHA256=original['workbookSHA256'],motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -143,7 +144,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']
