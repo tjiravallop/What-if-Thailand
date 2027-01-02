@@ -125,11 +125,17 @@ globalThis.F3HospitalKit = (() => {
 
     function setMood(mood = 'dusk_1845') {
       if (mood === 'night_2044') {
-        scene.background.set('#14252b');
-        scene.fog.color.set('#223b42');
-        hemi.intensity = 0.72;
-        key.intensity = 0.85;
-        fill.intensity = 0.28;
+        scene.background.set('#0e1b21');
+        scene.fog.color.set('#182c33');
+        hemi.intensity = 0.78;
+        key.intensity = 0.92;
+        fill.intensity = 0.30;
+      } else if (mood === 'night_2025') {
+        scene.background.set('#13232a');
+        scene.fog.color.set('#1d333a');
+        hemi.intensity = 0.86;
+        key.intensity = 0.98;
+        fill.intensity = 0.34;
       } else if (mood === 'daylight') {
         scene.background.set('#385a63');
         scene.fog.color.set('#628890');
@@ -205,8 +211,19 @@ globalThis.F3HospitalKit = (() => {
       bedSheet: f3(PALETTE.bedSheet, { roughness: 0.90, envMapIntensity: 0.18 }),
       bedBlanket: f3(PALETTE.bedBlanket, { roughness: 0.88, envMapIntensity: 0.20 }),
       accent: f3(PALETTE.terracotta, { roughness: 0.82, envMapIntensity: 0.24 }),
+      exteriorAsphalt: f3('#2a3c42', { roughness: 0.65, metalness: 0.05, envMapIntensity: 0.45 }),
+      busBody: f3('#dce7e2', { roughness: 0.52, metalness: 0.10, envMapIntensity: 0.50 }),
+      busStripe: f3('#2f6e78', { roughness: 0.55, metalness: 0.08, envMapIntensity: 0.40 }),
+      busWindow: f3('#1f3b44', { roughness: 0.16, metalness: 0.35, envMapIntensity: 1.25 }),
+      tire: f3('#243035', { roughness: 0.92, envMapIntensity: 0.12 }),
+      headlight: new THREE.MeshBasicMaterial({ color: '#fff3c4' }),
+      cabinGlow: new THREE.MeshBasicMaterial({ color: '#cfece6' }),
+      exitGreen: new THREE.MeshBasicMaterial({ color: '#58d698' }),
       glass: new THREE.MeshStandardMaterial({
-        color: '#9ad0d4', roughness: 0.14, metalness: 0.12, transparent: true, opacity: 0.30, envMapIntensity: 1.35,
+        color: '#9ad0d4', roughness: 0.14, metalness: 0.12, transparent: true, opacity: 0.28, envMapIntensity: 1.35,
+      }),
+      glassClear: new THREE.MeshStandardMaterial({
+        color: '#8cc4c8', roughness: 0.12, metalness: 0.10, transparent: true, opacity: 0.18, envMapIntensity: 1.25,
       }),
       fluor: new THREE.MeshBasicMaterial({ color: PALETTE.fluor }),
       ticket: new THREE.MeshBasicMaterial({ color: '#fff7e6' }),
@@ -263,6 +280,192 @@ globalThis.F3HospitalKit = (() => {
     addF3Box(g, mats, mats.trimDark, 0, height - 0.12, 0.10, length - 0.04, 0.24, 0.07);
     parent.add(g);
     return g;
+  }
+
+  /**
+   * Full-height Thai hospital glass curtain wall + automatic sliding entrance doors.
+   * Allows clear sightlines from interior waiting area to exterior driveway / shuttle bus (e.g. EP002 S23, S42).
+   */
+  function buildGlassEntryWall(parent, mats, { x = 0, z = 0, length = 9.4, height = 3.4, rotY = 0, doorCenter = 1.1, doorWidth = 2.2 } = {}) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    g.rotation.y = rotY;
+
+    // Top beam, transom bar (2.25m), bottom kick rail (0.14m)
+    addF3Box(g, mats, mats.trimDark, 0, height - 0.14, 0, length, 0.28, 0.16, { castShadow: false });
+    addF3Box(g, mats, mats.trimDark, 0, 2.26, 0, length, 0.10, 0.12, { castShadow: false });
+    addF3Box(g, mats, mats.trimDark, 0, 0.07, 0, length, 0.14, 0.14, { castShadow: false });
+
+    // Vertical aluminum mullions (avoiding door opening)
+    const half = length / 2;
+    const dMin = doorCenter - doorWidth / 2;
+    const dMax = doorCenter + doorWidth / 2;
+    const posts = [-half + 0.08, dMin, dMax, half - 0.08];
+    for (let px = -half + 1.4; px < half - 0.8; px += 1.55) {
+      if (px < dMin - 0.45 || px > dMax + 0.45) posts.push(px);
+    }
+    for (const px of posts) {
+      addF3Box(g, mats, mats.trimDark, px, height / 2, 0, 0.09, height, 0.12, { castShadow: false });
+    }
+
+    // Translucent glass panes (upper transom + left/right side panels)
+    addF3Box(g, mats, mats.glassClear, 0, 2.82, 0, length - 0.16, height - 2.48, 0.02, { outline: false, castShadow: false });
+    const leftW = Math.max(0.2, dMin - (-half + 0.12));
+    addF3Box(g, mats, mats.glassClear, -half + 0.12 + leftW / 2, 1.18, 0, leftW, 2.12, 0.02, { outline: false, castShadow: false });
+    const rightW = Math.max(0.2, (half - 0.12) - dMax);
+    addF3Box(g, mats, mats.glassClear, dMax + rightW / 2, 1.18, 0, rightW, 2.12, 0.02, { outline: false, castShadow: false });
+
+    // Automatic sliding glass doors (slightly parted or closed) + safety frosting stripe @ 1.05m
+    const leafW = doorWidth / 2 - 0.06;
+    const leftLeaf = new THREE.Group();
+    leftLeaf.position.set(doorCenter - leafW / 2 - 0.02, 0, 0.03);
+    addF3Box(leftLeaf, mats, mats.glass, 0, 1.16, 0, leafW, 2.10, 0.02, { castShadow: false });
+    addF3Box(leftLeaf, mats, mats.trimDark, 0, 2.18, 0, leafW, 0.06, 0.04, { castShadow: false });
+    addF3Box(leftLeaf, mats, mats.stainless, 0, 1.05, 0.015, leafW - 0.08, 0.06, 0.01, { outline: false, castShadow: false });
+    g.add(leftLeaf);
+
+    const rightLeaf = new THREE.Group();
+    rightLeaf.position.set(doorCenter + leafW / 2 + 0.02, 0, 0.03);
+    addF3Box(rightLeaf, mats, mats.glass, 0, 1.16, 0, leafW, 2.10, 0.02, { castShadow: false });
+    addF3Box(rightLeaf, mats, mats.trimDark, 0, 2.18, 0, leafW, 0.06, 0.04, { castShadow: false });
+    addF3Box(rightLeaf, mats, mats.stainless, 0, 1.05, 0.015, leafW - 0.08, 0.06, 0.01, { outline: false, castShadow: false });
+    g.add(rightLeaf);
+
+    // Overhead motion sensor + glowing green EXIT / ทางออก box
+    addF3Box(g, mats, mats.trimDark, doorCenter, 2.38, 0.10, 0.36, 0.08, 0.08, { castShadow: false });
+    addF3Box(g, mats, mats.trimDark, doorCenter, 2.66, 0.09, 0.62, 0.22, 0.07, { castShadow: false });
+    addF3Box(g, mats, mats.exitGreen, doorCenter, 2.66, 0.13, 0.54, 0.15, 0.015, { outline: false, castShadow: false });
+
+    // Exterior wet driveway apron + sidewalk curb outside the glass (-z in wall local coords)
+    const apron = new THREE.Mesh(new THREE.PlaneGeometry(length + 6, 8.5), mats.exteriorAsphalt);
+    apron.rotation.x = -Math.PI / 2;
+    apron.position.set(0, -0.02, -4.35);
+    g.add(apron);
+    addF3Box(g, mats, mats.wallLower, 0, 0.06, -1.25, length + 4, 0.12, 2.2, { castShadow: false });
+
+    parent.add(g);
+    return { group: g, leftLeaf, rightLeaf };
+  }
+
+  /**
+   * Thai Hospital Circular Analog Wall Clock (0.44m diameter) with dynamic HH:MM hands.
+   */
+  function buildWallClock(parent, mats, { x = 0, y = 2.68, z = 0, rotY = 0, hour = 18, minute = 45 } = {}) {
+    const cv = document.createElement('canvas');
+    cv.width = 256; cv.height = 256;
+    const ctx = cv.getContext('2d');
+    const tex = new THREE.CanvasTexture(cv);
+    if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+
+    function update(h, m) {
+      ctx.clearRect(0, 0, 256, 256);
+      ctx.fillStyle = '#1d3338';
+      ctx.beginPath(); ctx.arc(128, 128, 124, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#eef8f6';
+      ctx.beginPath(); ctx.arc(128, 128, 110, 0, Math.PI * 2); ctx.fill();
+      // Hour ticks
+      ctx.strokeStyle = '#1d3338';
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+        const r1 = i % 3 === 0 ? 84 : 94;
+        ctx.lineWidth = i % 3 === 0 ? 6 : 3;
+        ctx.beginPath();
+        ctx.moveTo(128 + Math.cos(a) * r1, 128 + Math.sin(a) * r1);
+        ctx.lineTo(128 + Math.cos(a) * 104, 128 + Math.sin(a) * 104);
+        ctx.stroke();
+      }
+      // Digital readout at bottom for mobile readability
+      ctx.fillStyle = '#1b3d44';
+      ctx.font = 'bold 38px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`, 128, 198);
+      // Hour hand
+      const ha = (((h % 12) + m / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = '#14262b'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(128, 128); ctx.lineTo(128 + Math.cos(ha) * 58, 128 + Math.sin(ha) * 58); ctx.stroke();
+      // Minute hand
+      const ma = (m / 60) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = '#1d3338'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(128, 128); ctx.lineTo(128 + Math.cos(ma) * 84, 128 + Math.sin(ma) * 84); ctx.stroke();
+      // Red center pin
+      ctx.fillStyle = '#c85a48';
+      ctx.beginPath(); ctx.arc(128, 128, 8, 0, Math.PI * 2); ctx.fill();
+      tex.needsUpdate = true;
+    }
+    update(hour, minute);
+
+    const g = new THREE.Group();
+    g.position.set(x, y, z);
+    g.rotation.y = rotY;
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 24), mats.trimDark);
+    cyl.rotation.x = Math.PI / 2;
+    g.add(cyl);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.23, 24), new THREE.MeshBasicMaterial({ map: tex }));
+    face.position.z = 0.038;
+    g.add(face);
+    parent.add(g);
+    return { group: g, update };
+  }
+
+  /**
+   * Thai Factory Employee Shuttle Bus parked outside the hospital glass entrance (EP002 S42).
+   * Real-world scale: length 7.4m, width 2.35m, height 2.95m.
+   */
+  function buildShuttleBus(parent, mats, { x = 0, z = 0, rotY = 0, visible = true } = {}) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    g.rotation.y = rotY;
+    g.visible = visible;
+
+    // Main body + teal company stripe + roof
+    addF3Box(g, mats, mats.busBody, 0, 1.56, 0, 2.32, 2.36, 7.20);
+    addF3Box(g, mats, mats.busStripe, 0, 1.12, 0, 2.36, 0.42, 7.24, { outline: false });
+    addF3Box(g, mats, mats.trimDark, 0, 2.82, 0.2, 1.60, 0.22, 3.20); // roof AC unit
+    // Side windows (glowing warm cabin interior visible through hospital glass at night!)
+    const winSide = addF3Box(g, mats, mats.cabinGlow, 0, 1.98, 0.20, 2.37, 0.84, 5.60, { outline: false, castShadow: false });
+    // Window pillar dividers
+    for (let wz = -2.2; wz <= 2.6; wz += 1.2) {
+      addF3Box(g, mats, mats.trimDark, -1.19, 1.98, wz, 0.04, 0.88, 0.10, { castShadow: false });
+      addF3Box(g, mats, mats.trimDark,  1.19, 1.98, wz, 0.04, 0.88, 0.10, { castShadow: false });
+    }
+    // Front windshield & headlights (pointing -z or +z; here front is -z)
+    addF3Box(g, mats, mats.busWindow, 0, 1.96, -3.61, 2.08, 0.96, 0.04);
+    const hlL = addF3Box(g, mats, mats.headlight, -0.82, 0.86, -3.62, 0.36, 0.18, 0.04, { outline: false });
+    const hlR = addF3Box(g, mats, mats.headlight,  0.82, 0.86, -3.62, 0.36, 0.18, 0.04, { outline: false });
+    // Wheels
+    for (const wx of [-1.05, 1.05]) {
+      for (const wz of [-2.15, 2.05]) {
+        addF3Box(g, mats, mats.tire, wx, 0.42, wz, 0.34, 0.84, 0.84);
+      }
+    }
+    // Warm headlight cone light spilling onto wet driveway
+    const busLight = new THREE.PointLight(0xffebb0, 2.4, 9.0, 1.6);
+    busLight.position.set(0, 1.5, -4.1);
+    g.add(busLight);
+
+    // Side destination sign ("รถรับส่งพนักงาน 20:30")
+    const signTex = makeCanvasTex(512, 96, (ctx, w, h) => {
+      ctx.fillStyle = '#1b3d44'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#f6d04d';
+      ctx.font = 'bold 42px "Noto Sans Thai", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('รถรับส่งพนักงาน • 20:30', w / 2, 62);
+    });
+    const signL = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.38), new THREE.MeshBasicMaterial({ map: signTex }));
+    signL.position.set(-1.19, 1.12, -0.4);
+    signL.rotation.y = -Math.PI / 2;
+    g.add(signL);
+
+    parent.add(g);
+    return {
+      group: g,
+      setVisible(v) { g.visible = v; busLight.visible = v; },
+      setNightLights(on) {
+        hlL.visible = on; hlR.visible = on;
+        winSide.material = on ? mats.cabinGlow : mats.busWindow;
+        busLight.intensity = on ? 2.6 : 0.4;
+      },
+    };
   }
 
   function buildDoubleOPDDoor(parent, mats, { x = 0, z = 0, rotY = 0 } = {}) {
@@ -362,7 +565,7 @@ globalThis.F3HospitalKit = (() => {
     return g;
   }
 
-  function buildPillarAndTrash(parent, mats, { x = 0, z = 0, height = 3.4, showTicket = false } = {}) {
+  function buildPillarAndTrash(parent, mats, { x = 0, z = 0, height = 3.4, trashOffset = [0, 0.62], showTicket = false } = {}) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     addF3Box(g, mats, mats.wallUpper, 0, 1.16 + (height - 1.16) / 2, 0, 0.60, height - 1.16, 0.60);
@@ -370,9 +573,10 @@ globalThis.F3HospitalKit = (() => {
     addF3Box(g, mats, mats.stainless, 0, 1.16, 0, 0.66, 0.14, 0.66);
     addF3Box(g, mats, mats.trimDark, 0, 0.07, 0, 0.66, 0.14, 0.66);
     // Trash bin adjacent
-    addF3Box(g, mats, mats.trash, 0, 0.32, 0.62, 0.40, 0.64, 0.36);
-    addF3Box(g, mats, mats.trimDark, 0, 0.65, 0.62, 0.44, 0.05, 0.40);
-    const ticket = addF3Box(g, mats, mats.ticket, 0, 0.68, 0.62, 0.10, 0.01, 0.14, { ry: 0.4, outline: false });
+    const [tx, tz] = trashOffset;
+    addF3Box(g, mats, mats.trash, tx, 0.32, tz, 0.40, 0.64, 0.36);
+    addF3Box(g, mats, mats.trimDark, tx, 0.65, tz, 0.44, 0.05, 0.40);
+    const ticket = addF3Box(g, mats, mats.ticket, tx, 0.68, tz, 0.10, 0.01, 0.14, { ry: 0.4, outline: false });
     ticket.visible = showTicket;
     parent.add(g);
     return { group: g, ticket };
@@ -413,9 +617,10 @@ globalThis.F3HospitalKit = (() => {
 
   /**
    * Auto-calibrated Rig F / P9 Smart Standee (per wit-f3-3d-set/SKILL.md).
-   * Guarantees exact real-world height (crown-to-sole) and grounded shoes at y = 0.
+   * Supports all F3Rig.actions (including 'walk', 'idleBreath', 'chair', 'walkSlow', 'hurtStagger')
+   * without touching core motion.js, plus optional yellow-tape lanyard overlay (G03) and background dim tint.
    */
-  function createRigFStandee(scene, pairId, realHeightM = 1.68) {
+  function createRigFStandee(scene, pairId, realHeightM = 1.68, opts = {}) {
     const cv = document.createElement('canvas');
     cv.width = 640; cv.height = 640;
     const ctx = cv.getContext('2d');
@@ -424,12 +629,16 @@ globalThis.F3HospitalKit = (() => {
     tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
 
+    const tintHex = opts.dim ? '#b9ced2' : '#ffffff';
+    const emissiveInt = opts.dim ? 0.42 : 0.58;
+
     const geo = new THREE.PlaneGeometry(1, 1);
     geo.translate(0, 0.5, 0);
     const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(tintHex),
       map: tex, alphaTest: 0.42, transparent: false, roughness: 0.92, metalness: 0.0,
-      side: THREE.DoubleSide, emissive: new THREE.Color('#ffffff'), emissiveMap: tex,
-      emissiveIntensity: 0.58, envMapIntensity: 0.18,
+      side: THREE.DoubleSide, emissive: new THREE.Color(tintHex), emissiveMap: tex,
+      emissiveIntensity: emissiveInt, envMapIntensity: 0.18,
     });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.castShadow = true; mesh.receiveShadow = true; mesh.renderOrder = 3;
@@ -454,17 +663,64 @@ globalThis.F3HospitalKit = (() => {
     scene.add(ao);
 
     let yGroundOffset = 0;
+    let boundRig = null;
+
+    function getRig() {
+      if (!boundRig) boundRig = F3Wardrobe.bind(...pairId.split('/'));
+      return boundRig;
+    }
+
+    function drawLanyard(g, p) {
+      if (!p.front) return;
+      const nx = p.neck[0], ny = p.neck[1];
+      const hx = p.hip[0],  hy = p.hip[1];
+      const cx = nx + (hx - nx) * 0.48;
+      const cy = ny + (hy - ny) * 0.48;
+      // Dark lanyard strap from neck to chest
+      g.save();
+      g.strokeStyle = '#1d3338';
+      g.lineWidth = 3.2;
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(nx - 5, ny + 4);
+      g.lineTo(cx, cy - 3);
+      g.lineTo(nx + 5, ny + 4);
+      g.stroke();
+      // Signature yellow tape wrap on strap (G03 EP001–EP003 continuity prop)
+      g.fillStyle = '#f6d04d';
+      g.strokeStyle = '#1d3338';
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.rect(cx - 5.5, cy - 12, 11, 7.5);
+      g.fill(); g.stroke();
+      // Employee ID badge card hanging below yellow tape
+      g.fillStyle = '#f4f9f7';
+      g.beginPath();
+      g.rect(cx - 7.5, cy - 4, 15, 19);
+      g.fill(); g.stroke();
+      g.fillStyle = '#2d7a82';
+      g.fillRect(cx - 6, cy - 2.5, 12, 4.5);
+      g.restore();
+    }
 
     function draw(angleDeg, u = 0, motion = 'walk') {
       ctx.clearRect(0, 0, 640, 640);
       ctx.save();
-      const a = { pair: pairId, motion, angle: angleDeg };
-      const p = F3Motion.pose(a, u);
+      const a = { pair: pairId, motion, angle: angleDeg, inPlace: true };
+      let p;
+      if (Object.hasOwn(F3Motion.names, motion)) {
+        p = F3Motion.pose(a, u);
+      } else {
+        const rig = getRig();
+        const phase = Math.max(0, Math.min(1, u));
+        p = F3Motion.project(angleDeg, motion, phase, rig, rig.sample(motion, phase), { cycles: 0 });
+      }
       const sc = 1.92;
       const slideX = motion === 'walk' ? p.travel * Math.sin(p.yaw) : 0;
       ctx.translate(320 - slideX * sc, 608);
       ctx.scale(sc, sc);
       F3Motion.draw(ctx, a, u, p);
+      if (opts.lanyard) drawLanyard(ctx, p);
       ctx.restore();
       tex.needsUpdate = true;
     }
@@ -494,10 +750,10 @@ globalThis.F3HospitalKit = (() => {
       ao,
       calibrate,
       draw,
-      place(x, z, visible = true) {
+      place(x, z, visible = true, yExtra = 0) {
         mesh.visible = visible;
         ao.visible = visible;
-        mesh.position.set(x, yGroundOffset, z);
+        mesh.position.set(x, yGroundOffset + yExtra, z);
         ao.position.set(x, 0.012, z);
       },
       faceCamera(cam) {
@@ -513,6 +769,9 @@ globalThis.F3HospitalKit = (() => {
     addF3Box,
     buildRoomShell,
     buildHospitalWall,
+    buildGlassEntryWall,
+    buildWallClock,
+    buildShuttleBus,
     buildDoubleOPDDoor,
     buildQueueScreen,
     buildTriageCounter,
