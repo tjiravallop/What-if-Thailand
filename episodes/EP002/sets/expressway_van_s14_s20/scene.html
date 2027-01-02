@@ -70,14 +70,26 @@
     whiteTriangleSticker: true, leftTurnOn: false, hazardOn: true, brakeOn: true,
   });
 
-  // 4. Queued Arterial Traffic Below + Hero Green-Yellow TAXI A (EP002 continuity!) clearly framed at tail of queue!
-  const carFrontL = Street.buildTrafficCar(env, sm, { x: -1.65, z:  2.6, color: 'silver', brakeOn: true });
-  const carFrontR = Street.buildTrafficCar(env, sm, { x:  3.35, z:  4.4, color: 'dark',   brakeOn: true });
-  const carMidL   = Street.buildTrafficCar(env, sm, { x: -1.65, z:  8.0, color: 'slate',  brakeOn: true });
-  const carMidR   = Street.buildTrafficCar(env, sm, { x:  3.15, z:  8.5, color: 'silver', brakeOn: true });
+  // 4. Queued Arterial Traffic Below + Hero Green-Yellow TAXI A + Wet-Road Brake & Headlight Reflection Pools!
+  const carSpecs = [
+    { x: -1.65, z:  2.6, color: 'silver', brakeOn: true },
+    { x:  3.35, z:  4.4, color: 'dark',   brakeOn: true },
+    { x: -1.65, z:  8.0, color: 'slate',  brakeOn: true },
+    { x:  3.15, z:  8.5, color: 'silver', brakeOn: true },
+    { x: -2.25, z: 14.2, color: 'dark',   brakeOn: true },
+  ];
+  carSpecs.forEach(s => {
+    Street.buildTrafficCar(env, sm, s);
+    Expy.addWetVehicleGlow(env, em, { x: s.x, z: s.z, rotY: 0, hasHead: true, hasBrake: true });
+  });
   // Hero Green-Yellow Taxi A (trapped squarely in view at the tail of the jammed bottleneck queue in S20!)
-  const taxiA     = Street.buildThaiTaxi(env,   sm, { x:  0.85, z: 12.2, variant: 'green_yellow' });
-  const carTail   = Street.buildTrafficCar(env, sm, { x: -2.25, z: 14.2, color: 'dark',   brakeOn: true });
+  const taxiA = Street.buildThaiTaxi(env, sm, { x: 0.85, z: 12.2, variant: 'green_yellow' });
+  Expy.addWetVehicleGlow(env, em, { x: 0.85, z: 12.2, rotY: 0, hasHead: true, hasBrake: true });
+
+  // Soft red brake-light bounce light over the jammed wet asphalt queue!
+  const brakeBounce = new THREE.PointLight('#ff4538', 1.8, 18, 1.5);
+  brakeBounce.position.set(0.6, 1.4, 7.2);
+  env.add(brakeBounce);
 
   function resetScene() {
     world.setMood('rain_dusk_1755');
@@ -89,11 +101,11 @@
     hud.clearRect(0, 0, W, H);
     const s = W / 540;
     hud.save();
-    hud.strokeStyle = 'rgba(182, 226, 234, 0.20)';
+    hud.strokeStyle = 'rgba(182, 226, 234, 0.22)';
     hud.lineWidth = 1.15 * s;
     let seed = shotId.charCodeAt(1) * 97 + shotId.length * 37;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 38; i++) {
+    for (let i = 0; i < 42; i++) {
       const rx = rnd() * W, ry = rnd() * H, rl = (26 + rnd() * 40) * s;
       hud.beginPath(); hud.moveTo(rx, ry); hud.lineTo(rx - rl * 0.14, ry + rl); hud.stroke();
     }
@@ -129,11 +141,10 @@
       resetScene();
       heroVanS14.group.visible = true;
 
-      // S14: Unobstructed high diagonal view in open road corridor — upper expressway traffic moving left->right,
-      // descending down past blue/green signs to the bottleneck mouth where White Commuter Van pulls out of lane!
+      // S14: High diagonal view — upper EXAT blue gantry + flowing cars + wet puddle/brake reflections + van pulling out!
       world.camera.fov = 56; world.camera.updateProjectionMatrix();
-      world.camera.position.set(5.6, 12.2, 16.5);
-      world.camera.lookAt(-0.4, 3.8, -6.5);
+      world.camera.position.set(5.4, 13.0, 17.8);
+      world.camera.lookAt(-0.6, 4.6, -6.5);
       drawHud('S14', 'ทางขึ้น ("ทางด่วนยังเปิดอยู่ครับ")', 'มุมสูงเฉียง • ข้างบนรถวิ่งซ้าย→ขวา • รถตู้สามเหลี่ยมขาวเบนหัวออกแถว', '18:11');
     },
 
@@ -141,30 +152,29 @@
       resetScene();
       heroVanS14.group.visible = true;
 
-      // Front 3/4 Hero Verification of sleek HiAce Commuter Van + White Triangle Sticker at lower-left windshield!
+      // Front 3/4 Hero Verification of wet-sheen HiAce Van + reflective windshield + White Triangle Sticker!
       world.camera.fov = 44; world.camera.updateProjectionMatrix();
       world.camera.position.set(-2.35, 1.95, -4.65);
       world.camera.lookAt(1.25, 1.35, 0.10);
-      drawHud('S14 CU', 'ตรวจรถตู้สติกเกอร์สามเหลี่ยมขาว', 'สติกเกอร์สามเหลี่ยมขาวมุมกระจกหน้าล่างซ้าย • ไฟเลี้ยวเปิด • ป้ายเหลือง', '18:11');
+      drawHud('S14 CU', 'ตรวจรถตู้สติกเกอร์สามเหลี่ยมขาว', 'สติกเกอร์สามเหลี่ยมขาวมุมกระจกหน้าล่างซ้าย • ไฟหน้า-ตัดหมอก • ป้ายเหลือง', '18:11');
     },
 
     S20() {
       resetScene();
       heroVanS20.group.visible = true;
 
-      // S20: EXACT same S14 camera side dropped lower along the corridor to the choked bottleneck!
-      // White Commuter Van wedged sideways across keep-clear box + jammed brake lights + Green-Yellow Taxi A clearly in view!
+      // S20: EXACT same S14 camera side dropped lower — sideways van + red wet brake reflections + Green-Yellow Taxi A!
       world.camera.fov = 56; world.camera.updateProjectionMatrix();
       world.camera.position.set(5.2, 8.2, 18.8);
       world.camera.lookAt(0.2, 1.8, 0.4);
-      drawHud('S20', 'กลับคอขวด ("แต่ข้างล่าง… ไปไหนไม่ได้แล้ว")', 'ลดระดับจากฝั่ง S14 • รถตู้เดิมขวางปากทาง • รถเบรกต่อกัน • เห็นแท็กซี่ A ท้ายแถว', '18:16');
+      drawHud('S20', 'กลับคอขวด ("แต่ข้างล่าง… ไปไหนไม่ได้แล้ว")', 'ลดระดับจากฝั่ง S14 • รถตู้เดิมขวางปากทาง • เงาไฟเบรกถนนเปียก • แท็กซี่ A ท้ายแถว', '18:16');
     },
 
     S20_GROUND() {
       resetScene();
       heroVanS20.group.visible = true;
 
-      // Dramatic low street-level view right beside Green-Yellow Taxi A looking forward past jammed brake lights at sideways van!
+      // Dramatic low street-level view right beside Green-Yellow Taxi A looking forward at sideways van & glowing signs!
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(2.35, 2.35, 16.2);
       world.camera.lookAt(0.15, 2.05, -3.5);
