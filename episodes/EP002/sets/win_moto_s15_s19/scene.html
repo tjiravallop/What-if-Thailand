@@ -215,6 +215,78 @@
       world.camera.lookAt(4.86, 1.05, -1.00);
       drawHud('S19', 'หมวก ("เอ้า ขึ้นก่อน ๆ")', 'รถ Wave ทรงเพรียว + ตะกร้าหน้า + ท่อกันร้อน • พี่วิน 07/07A ยื่นหมวกให้ G03', '18:14');
     },
+
+    // =========================================================================
+    // BONUS AERIAL FLY-DOWN & ALTERNATE ANGLE CAMERA TEST (A1–A5)
+    // =========================================================================
+    A1() {
+      resetScene();
+      world.setMood('rain_dusk_1755');
+      winRider.place(4.92, -1.45, true, 0.16); winRider.draw(315, 0.20, 'idleBreath');
+      g03.place(5.52, -0.25, true, 0.16);      g03.draw(45,  0.15, 'idleBreath');
+      protag.place(6.28, 1.55, true, 0.16);    protag.draw(135, 0.10, 'idleBreath');
+      win2.place(6.62, -0.95, true, 0.16);     win2.draw(270, 0.10, 'idleBreath');
+      q1.place(6.48, 2.75, true, 0.16);        q1.draw(180, 0.10, 'idleBreath');
+
+      world.camera.fov = 54; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.45, 13.8, 16.5);
+      world.camera.lookAt(2.85, 1.6, -4.5);
+      drawHud('A1', 'เปิดเรื่องมุมสูง (Drone 14m)', 'บินเหนือสุขุมวิท + ราง BTS • รถติดยาวลงไปหาซุ้มวินพร้อมพงษ์', '18:14');
+    },
+    A2() {
+      resetScene();
+      world.setMood('rain_dusk_1755');
+      winRider.place(4.92, -1.45, true, 0.16); winRider.draw(315, 0.20, 'idleBreath');
+      g03.place(5.52, -0.25, true, 0.16);      g03.draw(45,  0.15, 'idleBreath');
+      protag.place(6.28, 1.55, true, 0.16);    protag.draw(135, 0.10, 'idleBreath');
+      win2.place(6.62, -0.95, true, 0.16);     win2.draw(270, 0.10, 'idleBreath');
+      q1.place(6.48, 2.75, true, 0.16);        q1.draw(180, 0.10, 'idleBreath');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(1.15, 8.2, 10.6);
+      world.camera.lookAt(4.55, 1.35, -1.6);
+      drawHud('A2', 'บินร่อนผ่านระดับราง BTS (8.2m)', 'โฉบผ่านแท็กซี่รถติดเข้าหากันสาดซุ้มวิน + รถ Wave 3 คัน', '18:14');
+    },
+    A3() {
+      resetScene();
+      world.setMood('rain_dusk_1755');
+      winRider.place(4.92, -1.45, true, 0.16); winRider.draw(315, 0.20, 'idleBreath');
+      g03.place(5.52, -0.25, true, 0.16);      g03.draw(45,  0.15, 'idleBreath');
+      protag.place(6.28, 1.55, true, 0.16);    protag.draw(135, 0.10, 'idleBreath');
+      win2.place(6.62, -0.95, true, 0.16);     win2.draw(270, 0.10, 'idleBreath');
+      q1.place(6.48, 2.75, true, 0.16);        q1.draw(180, 0.10, 'idleBreath');
+
+      world.camera.fov = 50; world.camera.updateProjectionMatrix();
+      world.camera.position.set(2.35, 4.35, 5.45);
+      world.camera.lookAt(5.25, 1.15, -0.95);
+      drawHud('A3', 'โฉบลงปากซุ้มวิน (Crane 4.3m)', 'เห็นรถ Wave จอดเฉียง 3 คัน • ซุ้มป้ายราคา • คิวผู้โดยสารครบ', '18:14');
+    },
+    A4() {
+      resetScene();
+      world.setMood('rain_dusk_1755');
+      winRider.place(4.92, -1.45, true, 0.16); winRider.draw(315, 0.20, 'idleBreath');
+      g03.place(5.52, -0.25, true, 0.16);      g03.draw(45,  0.15, 'idleBreath');
+      protag.place(6.28, 1.55, true, 0.16);    protag.draw(135, 0.10, 'idleBreath');
+      win2.place(6.62, -0.95, true, 0.16);     win2.draw(270, 0.10, 'idleBreath');
+
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(2.95, 2.85, 2.55);
+      world.camera.lookAt(5.65, 0.95, -0.85);
+      drawHud('A4', 'ร่อนจ่อเข้าซุ้มวิน (Low Crane 2.8m)', 'เห็นรายละเอียดใต้กันสาด • เก้าอี้พลาสติกแดง-น้ำเงิน • กระติกน้ำแข็ง', '18:14');
+    },
+    A5() {
+      resetScene();
+      world.setMood('rain_dusk_1755');
+      winRider.place(4.92, -1.45, true, 0.16); winRider.draw(45,  0.20, 'idleBreath');
+      g03.place(5.52, -0.25, true, 0.16);      g03.draw(315, 0.15, 'idleBreath');
+      protag.place(6.28, 1.55, true, 0.16);    protag.draw(315, 0.10, 'idleBreath');
+      win2.place(6.62, -0.95, true, 0.16);     win2.draw(315, 0.10, 'idleBreath');
+
+      world.camera.fov = 48; world.camera.updateProjectionMatrix();
+      world.camera.position.set(2.35, 1.38, -4.05);
+      world.camera.lookAt(5.25, 1.12, -0.55);
+      drawHud('A5', 'มุมสวนจากฝั่งถนนข้ามหน้ารถ Wave', 'เห็นตะกร้าหน้า + ไฟหน้า + ล้อซี่ลวด 17" มองย้อนเข้าซุ้มวินพร้อมพงษ์', '18:14');
+    },
   };
 
   function showShot(id) {
@@ -225,7 +297,8 @@
   }
 
   window.showShot = showShot;
-  window.SHOT_IDS = Object.keys(SHOTS);
+  window.SHOT_IDS = ['S15', 'S16', 'S17', 'S18', 'S19'];
+  window.AERIAL_IDS = ['A1', 'A2', 'A3', 'A4', 'A5'];
 
   F3Wardrobe.ready.then(() => {
     allActors.forEach(a => a.calibrate());

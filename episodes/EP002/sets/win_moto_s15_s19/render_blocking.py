@@ -3,6 +3,7 @@
 Render 5 EP002 V4 Phrom Phong Win-Moto Queue anchor shots (S15–S19) to 540x960 PNGs
 and build a crisp 5-across Contact Sheet for visual QA.
 """
+import argparse
 import http.server
 import socketserver
 import threading
@@ -16,7 +17,10 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 OUT_DIR = Path(__file__).resolve().parent / "output"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-SHOTS = ["S15", "S16", "S17", "S18", "S19"]
+MODES = {
+    "blocking": (["S15", "S16", "S17", "S18", "S19"], "ep002_win_moto_5shots_blocking.png"),
+    "aerial":   (["A1", "A2", "A3", "A4", "A5"],      "ep002_win_moto_5shots_aerial_flydown.png"),
+}
 W, H = 540, 960
 
 
@@ -37,9 +41,14 @@ def start_server():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=list(MODES.keys()), default="blocking")
+    args = parser.parse_args()
+    shots, sheet_name = MODES[args.mode]
+
     t0 = time.time()
     httpd, port = start_server()
-    url = f"http://127.0.0.1:{port}/episodes/EP002/sets/win_moto_s15_s19/scene.html?w={W}&h={H}&shot=S15"
+    url = f"http://127.0.0.1:{port}/episodes/EP002/sets/win_moto_s15_s19/scene.html?w={W}&h={H}&shot={shots[0]}"
 
     shot_paths = []
     with sync_playwright() as p:
@@ -57,7 +66,7 @@ def main():
         page.goto(url, wait_until="networkidle")
         page.wait_for_function("window.BLOCKING_READY === true", timeout=30000)
 
-        for sid in SHOTS:
+        for sid in shots:
             page.evaluate(f"window.showShot('{sid}')")
             page.wait_for_timeout(120)
             out_path = OUT_DIR / f"ep002_winmoto_{sid.lower()}.png"
@@ -69,14 +78,14 @@ def main():
 
     # Compose crisp 5-up horizontal Contact Sheet (2784 x 988)
     gap = 14
-    sheet = Image.new("RGB", (len(SHOTS) * W + (len(SHOTS) + 1) * gap, H + 2 * gap), (16, 32, 38))
+    sheet = Image.new("RGB", (len(shots) * W + (len(shots) + 1) * gap, H + 2 * gap), (16, 32, 38))
     for idx, sp in enumerate(shot_paths):
         im = Image.open(sp)
         sheet.paste(im, (gap + idx * (W + gap), gap))
 
-    sheet_path = OUT_DIR / "ep002_win_moto_5shots_blocking.png"
+    sheet_path = OUT_DIR / sheet_name
     sheet.save(sheet_path)
-    print(f"[OK] Rendered 5-shot Win-Moto blocking sheet in {time.time() - t0:.1f}s -> {sheet_path}")
+    print(f"[OK] Rendered {args.mode} sheet ({len(shots)} shots) in {time.time() - t0:.1f}s -> {sheet_path}")
 
 
 if __name__ == "__main__":
