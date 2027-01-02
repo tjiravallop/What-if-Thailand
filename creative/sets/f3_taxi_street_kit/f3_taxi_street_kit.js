@@ -951,7 +951,7 @@ globalThis.F3TaxiStreetKit = (() => {
     return s;
   }
 
-  function createSedanUpperHoodAndRoofShape() {
+  function createSedanUpperHoodAndRoofShape(hollow = false) {
     const s = new THREE.Shape();
     s.moveTo(-2.20, 0.66);
     s.quadraticCurveTo(-1.68, 0.85, -1.04, 0.90);
@@ -962,6 +962,17 @@ globalThis.F3TaxiStreetKit = (() => {
     s.lineTo(2.20, 0.74);
     s.lineTo(-2.20, 0.62);
     s.closePath();
+    if (hollow) {
+      // Real hollow cabin greenhouse cutout so opening any door lets you see straight through the cabin!
+      const hole = new THREE.Path();
+      hole.moveTo(-0.84, 0.91);
+      hole.quadraticCurveTo(-0.52, 1.20, -0.22, 1.35);
+      hole.quadraticCurveTo(0.26, 1.39, 0.72, 1.34);
+      hole.quadraticCurveTo(1.06, 1.20, 1.30, 0.95);
+      hole.lineTo(-0.84, 0.91);
+      hole.closePath();
+      s.holes.push(hole);
+    }
     return s;
   }
 
@@ -977,24 +988,158 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
+   * Build contoured individual side-window panes (front door, rear door, fixed quarter glass) in taxi local Z-Y coordinates.
+   * Shape X maps to +Z (via rotateY(-PI/2)) when placed on either sideX.
+   */
+  function createDoorWindowShape(kind) {
+    const s = new THREE.Shape();
+    if (kind === 'front') {
+      // z = -0.82 to +0.12 (local x = 0..0.94, local y = 0..0.44 from beltline y=0.91)
+      s.moveTo(0.02, 0.00);
+      s.quadraticCurveTo(0.32, 0.28, 0.60, 0.43);
+      s.lineTo(0.92, 0.44);
+      s.lineTo(0.92, 0.00);
+    } else if (kind === 'rear') {
+      // z = +0.14 to +1.04 (local x = 0..0.90, local y = 0..0.44 from beltline y=0.91)
+      s.moveTo(0.02, 0.00);
+      s.lineTo(0.02, 0.44);
+      s.quadraticCurveTo(0.38, 0.44, 0.58, 0.40);
+      s.quadraticCurveTo(0.76, 0.34, 0.88, 0.24);
+      s.lineTo(0.88, 0.00);
+    } else {
+      // Fixed rear C-pillar quarter triangle (z = +1.04 to +1.30, local x = 0..0.26)
+      s.moveTo(0.00, 0.00);
+      s.lineTo(0.00, 0.24);
+      s.quadraticCurveTo(0.14, 0.16, 0.25, 0.04);
+      s.lineTo(0.25, 0.00);
+    }
+    s.closePath();
+    return s;
+  }
+
+  /**
+   * Build a hollow contoured upper door window frame (ExtrudeGeometry with cutout hole) matching Altis roofline!
+   */
+  function createDoorWindowFrameShape(isFront, len) {
+    const outer = new THREE.Shape();
+    const hole = new THREE.Path();
+    const t = 0.045;
+    if (isFront) {
+      outer.moveTo(0.00, 0.00);
+      outer.quadraticCurveTo(0.30, 0.29, 0.58, 0.44);
+      outer.lineTo(len, 0.45);
+      outer.lineTo(len, 0.00);
+      outer.closePath();
+
+      hole.moveTo(0.08, 0.02);
+      hole.quadraticCurveTo(0.34, 0.26, 0.60, 0.39);
+      hole.lineTo(len - t, 0.40);
+      hole.lineTo(len - t, 0.02);
+      hole.closePath();
+    } else {
+      outer.moveTo(0.00, 0.00);
+      outer.lineTo(0.00, 0.45);
+      outer.quadraticCurveTo(0.38, 0.45, 0.58, 0.41);
+      outer.quadraticCurveTo(0.77, 0.34, len, 0.23);
+      outer.lineTo(len, 0.00);
+      outer.closePath();
+
+      hole.moveTo(t, 0.02);
+      hole.lineTo(t, 0.40);
+      hole.quadraticCurveTo(0.38, 0.40, 0.56, 0.36);
+      hole.quadraticCurveTo(0.73, 0.30, len - t, 0.20);
+      hole.lineTo(len - t, 0.02);
+      hole.closePath();
+    }
+    outer.holes.push(hole);
+    return outer;
+  }
+
+  /**
    * Add crisp TRUE F3 door seams, chrome door handles & rub-strip accents on both sides of any sedan!
+   * Returns per-door chrome handle meshes so openable taxi doors can hide body handles when open.
    */
   function addSedanSideDetails(g, mats) {
+    const handles = {};
     for (const sx of [-0.87, 0.87]) {
-      // Front & rear door seam vertical ink strips + chrome door handles
+      const side = sx < 0 ? 'l' : 'r';
+      // Front & rear door seam vertical ink strips
       addF3Box(g, mats, mats.cabinDark, sx, 0.62, -0.78, 0.012, 0.50, 0.018, { outline: false, castShadow: false });
       addF3Box(g, mats, mats.cabinDark, sx, 0.62,  0.14, 0.012, 0.52, 0.018, { outline: false, castShadow: false });
       addF3Box(g, mats, mats.cabinDark, sx, 0.64,  1.00, 0.012, 0.44, 0.018, { outline: false, castShadow: false });
       // Sleek horizontal side body trim molding
       addF3Box(g, mats, mats.cabinDark, sx, 0.44,  0.08, 0.016, 0.035, 1.84, { outline: false, castShadow: false });
-      // Chrome door handles (front & rear doors)
-      addF3Box(g, mats, mats.chrome, sx + Math.sign(sx) * 0.012, 0.78, -0.05, 0.025, 0.035, 0.14, { outline: true, castShadow: false });
-      addF3Box(g, mats, mats.chrome, sx + Math.sign(sx) * 0.012, 0.79,  0.80, 0.025, 0.035, 0.14, { outline: true, castShadow: false });
+      // Chrome door handles (front & rear doors) — keyed so buildThaiTaxi hides them when that door opens!
+      handles['f' + side] = addF3Box(g, mats, mats.chrome, sx + Math.sign(sx) * 0.012, 0.78, -0.05, 0.025, 0.035, 0.14, { outline: true, castShadow: false });
+      handles['r' + side] = addF3Box(g, mats, mats.chrome, sx + Math.sign(sx) * 0.012, 0.79,  0.80, 0.025, 0.035, 0.14, { outline: true, castShadow: false });
     }
+    return handles;
   }
 
   /**
-   * Compliance-clean TRUE F3 3D Thai Taxi (Sleek curved Altis-style sedan + full surface details).
+   * Procedural TRUE F3 Interior Door Card Texture (แผงประตูด้านในสีเข้ม + ที่วางแขน + ช่องเก็บของ).
+   */
+  function makeDoorInnerMat() {
+    const tex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#1b2e37'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#253d48'; g.fillRect(8, 8, w - 16, 54);
+      g.fillStyle = '#2d4753'; g.fillRect(18, 72, w - 36, 72);
+      g.fillStyle = '#14242b'; g.fillRect(28, 120, w - 64, 28);
+      g.fillStyle = '#5f7f8a'; g.fillRect(w - 72, 82, 40, 18);
+      g.fillStyle = '#132128'; g.fillRect(24, 168, w - 48, 66);
+      g.beginPath(); g.arc(54, 202, 24, 0, Math.PI * 2); g.fillStyle = '#0d181e'; g.fill();
+      g.strokeStyle = '#102026'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+    }, 1, 1, false);
+    return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, metalness: 0.05 });
+  }
+
+  /**
+   * Procedural TRUE F3 Open Doorway Cabin Cavity Texture (ช่องเปิดเข้าห้องโดยสาร — พวงมาลัยด้านหน้า เบาะด้านหลัง ไม่มีประตูซ้อน!).
+   * Note: for right side (rotation.y = +PI/2), canvas left (U=0) maps to +Z (REAR) and canvas right (U=1) maps to -Z (FRONT).
+   */
+  function makeDoorwayCavityMat(isFront, isPink, isRightSide) {
+    const tex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.save();
+      if (isRightSide) {
+        // Flip horizontally so FRONT (-Z) is on right of plane and REAR (+Z) is on left!
+        g.translate(w, 0);
+        g.scale(-1, 1);
+      }
+      // Deep open cabin interior shadow
+      g.fillStyle = '#0b161c'; g.fillRect(0, 0, w, h);
+      const topGr = g.createLinearGradient(0, 0, 0, h * 0.50);
+      topGr.addColorStop(0, 'rgba(34, 62, 72, 0.42)');
+      topGr.addColorStop(1, 'rgba(11, 22, 28, 0)');
+      g.fillStyle = topGr; g.fillRect(0, 0, w, h * 0.50);
+
+      // Seat backrest (REAR = right in unflipped coords) + seat cushion
+      const seatBase = isPink ? '#293e4a' : '#20333d';
+      const seatEdge = '#34525f';
+      g.fillStyle = seatBase;
+      g.fillRect(isFront ? 120 : 102, 26, 114, 134);
+      g.fillStyle = seatEdge;
+      g.fillRect(isFront ? 120 : 102, 26, 10, 134);
+      g.fillStyle = seatBase;
+      g.fillRect(isFront ? 64 : 44, 146, 168, 48);
+      g.strokeStyle = '#102026'; g.lineWidth = 4;
+      g.strokeRect(isFront ? 64 : 44, 146, 168, 48);
+
+      if (isFront) {
+        // Dark lower dashboard knee-panel & floor mat (real 3D steering wheel sits cleanly above beltline!)
+        g.fillStyle = '#14232a'; g.fillRect(8, 12, 52, 84);
+        g.fillStyle = '#0d1920'; g.fillRect(14, 96, 46, 98);
+      }
+      // Dark footwell & sill step
+      g.fillStyle = '#081014'; g.fillRect(10, 198, w - 20, 44);
+      g.fillStyle = '#1d3038'; g.fillRect(6, h - 16, w - 12, 12);
+      g.strokeStyle = '#102026'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+      g.restore();
+    }, 1, 1, false);
+    return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.90, metalness: 0.04 });
+  }
+
+  /**
+   * Compliance-clean TRUE F3 3D Thai Taxi (Sleek curved Altis-style sedan + hollow greenhouse + true openable doorways).
    */
   function buildThaiTaxi(parent, mats, { x = 0, z = 0, rotY = 0, variant = 'green_yellow' } = {}) {
     const g = new THREE.Group();
@@ -1006,18 +1151,34 @@ globalThis.F3TaxiStreetKit = (() => {
     const upperMat = isPink ? mats.taxiPink : mats.taxiYellow;
 
     addExtrudedProfile(g, mats, lowerMat, createSedanLowerShape(), { depth: 1.62, bevel: 0.06, threshold: 34 });
-    addExtrudedProfile(g, mats, upperMat, createSedanUpperHoodAndRoofShape(), { depth: 1.42, bevel: 0.065, threshold: 32 });
-    addSedanSideDetails(g, mats);
+    // Hollow upper greenhouse so open doors genuinely open straight into the taxi cabin!
+    addExtrudedProfile(g, mats, upperMat, createSedanUpperHoodAndRoofShape(true), { depth: 1.42, bevel: 0.065, threshold: 32 });
+    const bodyHandles = addSedanSideDetails(g, mats);
 
     for (const wz of [-1.38, 1.38]) {
       addF3Box(g, mats, mats.cabinDark, 0, 0.36, wz, 1.56, 0.42, 0.74, { outline: false, castShadow: false });
     }
 
-    const glassShape = createSideGlassShape();
-    addExtrudedProfile(g, mats, mats.windowTint, glassShape, { depth: 1.56, bevel: 0.008, outline: true, threshold: 25 });
-    for (const sx of [-0.79, 0.79]) {
-      addF3Box(g, mats, mats.cabinDark, sx, 1.15, 0.14, 0.03, 0.44, 0.10, { outline: false, castShadow: false });
-      addF3Box(g, mats, upperMat, sx + Math.sign(sx) * 0.11, 0.96, -0.78, 0.16, 0.09, 0.12, { ry: Math.sign(sx) * -0.25 });
+    // Individual side window panes (hide per-door when that door swings open!) + slim B-pillars & side mirrors
+    const bodyGlass = {};
+    const sideGlassMat = mats.windowTint.clone();
+    sideGlassMat.side = THREE.DoubleSide;
+    function addSidePane(sideSign, z0, kind) {
+      const geo = new THREE.ShapeGeometry(createDoorWindowShape(kind));
+      geo.rotateY(-Math.PI / 2); // shape X -> +Z
+      const m = new THREE.Mesh(geo, sideGlassMat);
+      m.position.set(sideSign * 0.778, 0.91, z0);
+      g.add(m);
+      return m;
+    }
+    for (const sx of [-1, 1]) {
+      const sfx = sx < 0 ? 'l' : 'r';
+      bodyGlass['f' + sfx] = addSidePane(sx, -0.82, 'front');
+      bodyGlass['r' + sfx] = addSidePane(sx,  0.14, 'rear');
+      addSidePane(sx, 1.04, 'quarter');
+      // B-pillar upright & side wing mirror
+      addF3Box(g, mats, mats.cabinDark, sx * 0.77, 1.14, 0.14, 0.04, 0.46, 0.09, { outline: false, castShadow: false });
+      addF3Box(g, mats, upperMat, sx * 0.90, 0.96, -0.78, 0.16, 0.09, 0.12, { ry: sx * -0.25 });
     }
 
     addF3Box(g, mats, mats.windowTint, 0, 1.24, -0.68, 1.32, 0.78, 0.03, { rx:  0.97, outline: true, castShadow: false });
@@ -1063,31 +1224,80 @@ globalThis.F3TaxiStreetKit = (() => {
     addF3Box(g, mats, mats.chrome, 0, 0.78, 2.26, 0.64, 0.03, 0.02, { outline: false });
     addF3Box(g, mats, mats.plateYellow, 0, 0.56, 2.28, 0.34, 0.13, 0.02);
 
-    // Interior seats & garland
+    // Interior seats, headrests, dashboard & steering wheel visible right through the hollow open doorways!
     const seatMat = isPink ? mats.seatPattern : mats.seatDark;
-    addF3Box(g, mats, seatMat, -0.36, 0.72, -0.05, 0.48, 0.50, 0.44, { outline: false });
-    addF3Box(g, mats, seatMat,  0.36, 0.72, -0.05, 0.48, 0.50, 0.44, { outline: false });
-    addF3Box(g, mats, seatMat,  0,    0.72,  0.76, 1.32, 0.54, 0.48, { outline: false });
+    addF3Box(g, mats, seatMat, -0.36, 0.74, -0.02, 0.46, 0.54, 0.44, { outline: false, castShadow: false });
+    addF3Box(g, mats, seatMat,  0.36, 0.74, -0.02, 0.46, 0.54, 0.44, { outline: false, castShadow: false });
+    addF3Box(g, mats, seatMat, -0.36, 1.10,  0.08, 0.22, 0.18, 0.12, { outline: false, castShadow: false });
+    addF3Box(g, mats, seatMat,  0.36, 1.10,  0.08, 0.22, 0.18, 0.12, { outline: false, castShadow: false });
+    addF3Box(g, mats, seatMat,  0,    0.76,  0.78, 1.32, 0.58, 0.46, { outline: false, castShadow: false });
+    addF3Box(g, mats, mats.cabinDark, 0, 0.86, -0.74, 1.36, 0.26, 0.36, { outline: false, castShadow: false });
+    const stWheel = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.02, 8, 18), mats.cabinMid);
+    stWheel.position.set(0.38, 0.96, -0.50);
+    stWheel.rotation.x = -0.30;
+    g.add(stWheel);
     if (!isPink) buildMarigoldGarland(g, mats, 0, 1.34, -0.60);
 
-    // Openable contoured doors with handle & interior panel trim
-    function makeDoor(sideX, hingeZ, len) {
-      const piv = new THREE.Group();
-      piv.position.set(sideX, 0, hingeZ);
+    // Openable two-sided contoured doors + matching lower doorway cavity + removable upper glass (ZERO double doors!)
+    const doorInnerMat = makeDoorInnerMat();
+    const doorGlassMat = mats.windowTint.clone();
+    doorGlassMat.side = THREE.DoubleSide;
+
+    function makeDoor(key, sideX, hingeZ, len, isFront) {
+      const sign = Math.sign(sideX);
       const cz = len / 2;
-      addF3Box(piv, mats, lowerMat, 0, 0.56, cz, 0.06, 0.48, len);
-      addF3Box(piv, mats, upperMat, 0, 0.85, cz, 0.06, 0.10, len);
-      addF3Box(piv, mats, mats.chrome, Math.sign(sideX) * 0.04, 0.78, cz + 0.24, 0.02, 0.03, 0.14, { outline: true, castShadow: false });
-      const win = addF3Box(piv, mats, mats.windowTint, 0, 1.12, cz, 0.025, 0.40, len - 0.12, { outline: true, castShadow: false });
+
+      // 1. Lower open doorway cavity flush on body side (upper greenhouse is genuinely hollow once bodyGlass hides!)
+      const opening = new THREE.Group();
+      opening.visible = false;
+      const cavMat = makeDoorwayCavityMat(isFront, isPink, sign > 0);
+      const cavLower = new THREE.Mesh(new THREE.PlaneGeometry(len - 0.04, 0.60), cavMat);
+      cavLower.position.set(sign * 0.878, 0.60, hingeZ + cz);
+      cavLower.rotation.y = sign > 0 ? Math.PI / 2 : -Math.PI / 2;
+      opening.add(cavLower);
+      g.add(opening);
+
+      // 2. Two-sided swinging door (exterior paint outside + dark interior door card inside + contoured hollow window sash!)
+      const piv = new THREE.Group();
+      piv.position.set(sign * 0.86, 0, hingeZ);
+      // Outer taxi painted lower + upper beltline
+      addF3Box(piv, mats, lowerMat, sign * 0.014, 0.56, cz, 0.036, 0.48, len);
+      addF3Box(piv, mats, upperMat, sign * 0.014, 0.85, cz, 0.036, 0.10, len);
+      // Outer chrome handle (outside face ONLY)
+      addF3Box(piv, mats, mats.chrome, sign * 0.042, 0.78, cz + 0.24, 0.018, 0.032, 0.14, { outline: true, castShadow: false });
+      // Inner dark vinyl door card + armrest facing into the cabin!
+      const innerPanel = new THREE.Mesh(new THREE.PlaneGeometry(len - 0.06, 0.56), doorInnerMat);
+      innerPanel.position.set(-sign * 0.008, 0.61, cz);
+      innerPanel.rotation.y = sign > 0 ? -Math.PI / 2 : Math.PI / 2;
+      piv.add(innerPanel);
+
+      // Contoured hollow upper window frame matching exact Altis A-pillar / C-pillar curve!
+      const frameGeo = new THREE.ExtrudeGeometry(createDoorWindowFrameShape(isFront, len), {
+        depth: 0.030, bevelEnabled: false, curveSegments: 10,
+      });
+      frameGeo.translate(0, 0, -0.015);
+      frameGeo.rotateY(-Math.PI / 2); // shape X -> +Z
+      const frameMesh = new THREE.Mesh(frameGeo, mats.cabinDark);
+      frameMesh.position.set(0, 0.90, 0);
+      frameMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(frameGeo, 35), mats.inkLine));
+      piv.add(frameMesh);
+
+      // Contoured rollable tinted window glass inside the door frame!
+      const winGeo = new THREE.ShapeGeometry(createDoorWindowShape(isFront ? 'front' : 'rear'));
+      winGeo.rotateY(-Math.PI / 2);
+      const win = new THREE.Mesh(winGeo, doorGlassMat);
+      win.position.set(0, 0.91, 0);
+      piv.add(win);
+
       piv.visible = false;
       g.add(piv);
-      return { pivot: piv, window: win };
+      return { pivot: piv, window: win, opening, bodyHandle: bodyHandles[key], bodyGlass: bodyGlass[key] };
     }
     const doors = {
-      fl: makeDoor(-0.84, -0.82, 0.94),
-      fr: makeDoor( 0.84, -0.82, 0.94),
-      rl: makeDoor(-0.84,  0.14, 0.90),
-      rr: makeDoor( 0.84,  0.14, 0.90),
+      fl: makeDoor('fl', -0.84, -0.82, 0.94, true),
+      fr: makeDoor('fr',  0.84, -0.82, 0.94, true),
+      rl: makeDoor('rl', -0.84,  0.14, 0.90, false),
+      rr: makeDoor('rr',  0.84,  0.14, 0.90, false),
     };
 
     addRoundWheel(g, mats, -0.80, -1.38);
@@ -1102,14 +1312,18 @@ globalThis.F3TaxiStreetKit = (() => {
       setDoorOpen(key, rad) {
         if (!doors[key]) return;
         const sign = key.endsWith('l') ? -1 : 1;
-        doors[key].pivot.visible = Math.abs(rad) > 0.02;
+        const isOpen = Math.abs(rad) > 0.02;
+        doors[key].pivot.visible = isOpen;
+        doors[key].opening.visible = isOpen;
+        if (doors[key].bodyHandle) doors[key].bodyHandle.visible = !isOpen;
+        if (doors[key].bodyGlass)  doors[key].bodyGlass.visible  = !isOpen;
         doors[key].pivot.rotation.y = sign * rad;
       },
       setWindowLevel(key, level = 1) {
         if (!doors[key]) return;
-        const h = Math.max(0.02, 0.40 * level);
-        doors[key].window.scale.y = Math.max(0.04, level);
-        doors[key].window.position.y = 0.92 + h / 2;
+        const lv = Math.max(0.0, Math.min(1.0, level));
+        doors[key].window.visible = lv > 0.08;
+        doors[key].window.scale.y = Math.max(0.05, lv);
       },
       setBrakeLights(on) {
         blL.material = on ? mats.brakeRed : mats.brakeDim;
