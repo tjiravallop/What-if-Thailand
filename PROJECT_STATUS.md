@@ -94,6 +94,12 @@ Owner approved F proportions and portrait-based skin for the full P9 cast. Updat
 - Codified wall-to-wall security barrier and hollow `0..1` openable door rules into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md).
 - Drive Contact Sheet: [`EP002_Factory_Gate_Blocking_3D`](https://drive.google.com/drive/folders/1dqY74RohALuM0hn-LsC9V9f-bEA0vou7) (`1dqY74RohALuM0hn-LsC9V9f-bEA0vou7`, `ep002_factory_gate_6shots_blocking.png`: `1Gr70zdcdZuEXi5Ov0aNDsSQNs2JeaFOP`, `ep002_factory_test_doors_open.png`: `1S1TbqD3A5mjvDnhk6dLOg1Zbp3u0B3Pf`).
 
+## TRUE F3 Phrom Phong Win-Moto Queue 3D Kit & EP002 S15–S19 Blocking • wit/ep002/win-moto-3d
+- Built reusable Bangkok motorcycle-taxi stand & scooter 3D kit [`creative/sets/f3_win_moto_kit/f3_win_moto_kit.js`](creative/sets/f3_win_moto_kit/f3_win_moto_kit.js) (`T30` palette, layered onto `f3_taxi_street_kit.js`): sleek Honda Wave 110i-proportioned underbone scooters (skinny 17" spoked wheels, two-tone curved fairing + dark matte step-through inner shield, ribbed seat, tubular chrome U-grab rail, black muffler with chrome heat shield, kickstand, open wire front basket, blank yellow plate), authentic Bangkok sidewalk stand (striped tarp awning + rain flap + warm bulb, official orange-white Bangkok fare board `วินปากซอยพร้อมพงษ์`, red/blue plastic stools, wooden bench, red ice cooler jug, queue pegboard, spare vests), 3D passenger helmet with dangling chin-strap, and native Rig F `07/07A` & `07/07B` win-moto outfits (zero painted vest overlays).
+- Built EP002 V4 Phrom Phong Win-Moto 3D blocking at [`episodes/EP002/sets/win_moto_s15_s19/`](episodes/EP002/sets/win_moto_s15_s19/README.md) — 5 anchor shots (`S15–S19`) + 5 progressive aerial Drone Fly-Down camera angles (`A1–A5`, `--mode aerial`), visually QA-verified by owner (v2).
+- Codified native Rig F `outfits.json` usage, vehicle curb clearance, and aerial pitch leveling (`< 18°` near 2.5D standees) into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md).
+- Drive Contact Sheets: [`EP002_Win_Moto_Blocking_3D`](https://drive.google.com/drive/folders/1FpaL92MY6E6Rl6QYKJlS_0thdE4yISLD) (`1FpaL92MY6E6Rl6QYKJlS_0thdE4yISLD`, `ep002_win_moto_5shots_blocking.png`: `1btz0rKhRViwqDyqOjFEsJYk2Hfu8yVjk`, `ep002_win_moto_5shots_aerial_flydown.png`: `1X8Z7Y9bdRRcEcw7XbEfBbMIO-jd3M-jX`).
+
 
 
 
