@@ -165,63 +165,55 @@ globalThis.F3TaxiStreetKit = (() => {
       ...opts,
     });
 
-    // 1. Wet Sukhumvit asphalt (1024x1024): tire wear tracks, warm/cyan rain puddle sheen, drain grates, crisp Bangkok lane dashes
+    // 1. Wet Sukhumvit 3-lane carriageway (1024x1024): solid yellow median edge line on left, white dashed lanes, curb drain grates
     const roadTex = makeCanvasTex(1024, 1024, (g, w, h) => {
       const rnd = seeded(101);
       g.fillStyle = PALETTE.asphalt; g.fillRect(0, 0, w, h);
-      // Subtle painterly longitudinal asphalt bands & tire tracks
       const laneCenters = [170, 512, 854];
       for (const cx of laneCenters) {
         g.fillStyle = 'rgba(12, 24, 30, 0.45)';
-        g.fillRect(cx - 88, 0, 42, h);
-        g.fillRect(cx + 46, 0, 42, h);
-        // Subtle wet sheen highlight center of lane
+        g.fillRect(cx - 86, 0, 40, h);
+        g.fillRect(cx + 46, 0, 40, h);
         const gr = g.createLinearGradient(cx - 40, 0, cx + 40, 0);
         gr.addColorStop(0, 'rgba(65,118,128,0)');
-        gr.addColorStop(0.5, 'rgba(84,148,158,0.16)');
+        gr.addColorStop(0.5, 'rgba(84,148,158,0.15)');
         gr.addColorStop(1, 'rgba(65,118,128,0)');
         g.fillStyle = gr; g.fillRect(cx - 40, 0, 80, h);
       }
-      // Subtle rain puddle patches + warm amber streetlight reflection smears (T30 painterly style!)
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 34; i++) {
         const px = rnd() * w, py = rnd() * h;
-        const rw = 26 + rnd() * 74, rh = 50 + rnd() * 140;
-        g.fillStyle = i % 3 === 0 ? 'rgba(242, 168, 75, 0.085)' : 'rgba(102, 168, 178, 0.095)';
+        const rw = 26 + rnd() * 72, rh = 50 + rnd() * 140;
+        g.fillStyle = i % 3 === 0 ? 'rgba(242, 168, 75, 0.08)' : 'rgba(102, 168, 178, 0.09)';
         g.beginPath(); g.ellipse(px, py, rw / 2, rh / 2, 0, 0, Math.PI * 2); g.fill();
       }
-      // Subtle tarmac patch seams (clean F3 ink hairline)
       g.strokeStyle = 'rgba(16, 32, 38, 0.38)'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(0, 310); g.lineTo(w, 318); g.stroke();
       g.beginPath(); g.moveTo(0, 760); g.lineTo(w, 752); g.stroke();
-
-      // Storm drain grates along left & right curb edges
+      // Storm drain grates along right sidewalk curb
       for (const dy of [180, 690]) {
-        for (const dx of [32, w - 72]) {
-          g.fillStyle = '#132229'; g.fillRect(dx, dy, 40, 72);
-          g.strokeStyle = '#385763'; g.lineWidth = 3;
-          g.strokeRect(dx, dy, 40, 72);
-          for (let gy = dy + 10; gy < dy + 68; gy += 12) {
-            g.beginPath(); g.moveTo(dx + 4, gy); g.lineTo(dx + 36, gy); g.stroke();
-          }
+        const dx = w - 68;
+        g.fillStyle = '#132229'; g.fillRect(dx, dy, 40, 72);
+        g.strokeStyle = '#385763'; g.lineWidth = 3; g.strokeRect(dx, dy, 40, 72);
+        for (let gy = dy + 10; gy < dy + 68; gy += 12) {
+          g.beginPath(); g.moveTo(dx + 4, gy); g.lineTo(dx + 36, gy); g.stroke();
         }
       }
-
-      // Dashed cyan-teal Bangkok lane lines with slight paint wear
-      g.fillStyle = PALETTE.laneCyan;
+      // Dashed lane dividers (3 lanes)
+      g.fillStyle = '#a4c8ce';
       for (const lx of [340, 684]) {
         for (const ly of [50, 560]) {
-          g.fillRect(lx - 7, ly, 14, 290);
-          g.strokeStyle = '#102026'; g.lineWidth = 2;
-          g.strokeRect(lx - 7, ly, 14, 290);
+          g.fillRect(lx - 7, ly, 14, 280);
+          g.strokeStyle = '#102026'; g.lineWidth = 2; g.strokeRect(lx - 7, ly, 14, 280);
         }
       }
-      // Edge solid lines
+      // Real Sukhumvit solid YELLOW edge line along center median island (left edge) + white curb line (right edge)
+      g.fillStyle = '#e6bd3c';
+      g.fillRect(14, 0, 16, h);
       g.fillStyle = '#92bac2';
-      g.fillRect(14, 0, 12, h);
-      g.fillRect(w - 26, 0, 12, h);
+      g.fillRect(w - 24, 0, 10, h);
     }, 1, 7);
 
-    // 2. Bangkok Sidewalk tiles + tactile yellow blind-guide strip + clean grout & wet sheen
+    // 2. Bangkok Sidewalk tiles + tactile yellow blind-guide strip + clean grout
     const walkTex = makeCanvasTex(512, 512, (g, w, h) => {
       const rnd = seeded(202);
       g.fillStyle = PALETTE.sidewalk; g.fillRect(0, 0, w, h);
@@ -231,22 +223,16 @@ globalThis.F3TaxiStreetKit = (() => {
         for (let x = 0; x < w; x += sz) {
           g.fillStyle = shades[Math.floor(rnd() * shades.length)];
           g.fillRect(x + 2, y + 2, sz - 4, sz - 4);
-          // Subtle wet top-left highlight bevel on each tile
           g.fillStyle = 'rgba(195, 232, 240, 0.10)';
           g.fillRect(x + 3, y + 3, sz - 6, 4);
         }
       }
-      // Tactile yellow Bangkok blind-guide blocks running down center-inner sidewalk!
       const tx = 192;
-      g.fillStyle = '#d4ad3c';
-      g.fillRect(tx, 0, 56, h);
+      g.fillStyle = '#d4ad3c'; g.fillRect(tx, 0, 56, h);
       g.fillStyle = '#b48d28';
       for (let y = 0; y < h; y += 64) {
-        for (let rx = tx + 8; rx < tx + 52; rx += 12) {
-          g.fillRect(rx, y + 6, 5, 52);
-        }
+        for (let rx = tx + 8; rx < tx + 52; rx += 12) g.fillRect(rx, y + 6, 5, 52);
       }
-      // Crisp F3 grout lines
       g.strokeStyle = PALETTE.sidewalkGrout; g.lineWidth = 3;
       for (let i = 0; i <= 512; i += sz) {
         g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke();
@@ -254,58 +240,100 @@ globalThis.F3TaxiStreetKit = (() => {
       }
     }, 1, 16);
 
-    // 3. Thai Red-White Curb with concrete texture & road-edge rain weathering
+    // 3. Thai Red-White Sidewalk Curb
     const curbTex = makeCanvasTex(256, 512, (g, w, h) => {
       for (let i = 0; i < 8; i++) {
         g.fillStyle = i % 2 === 0 ? PALETTE.curbRed : PALETTE.curbWhite;
         g.fillRect(0, i * 64, w, 64);
-        // Subtle painterly top highlight & bottom rain-splash shadow
-        g.fillStyle = 'rgba(255,255,255,0.14)';
-        g.fillRect(0, i * 64, w, 10);
-        g.fillStyle = 'rgba(16,32,38,0.22)';
-        g.fillRect(0, i * 64 + 54, w, 10);
-        // Ink joint divider between curb blocks
+        g.fillStyle = 'rgba(255,255,255,0.14)'; g.fillRect(0, i * 64, w, 10);
+        g.fillStyle = 'rgba(16,32,38,0.22)'; g.fillRect(0, i * 64 + 54, w, 10);
         g.strokeStyle = '#102026'; g.lineWidth = 3;
         g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke();
       }
     }, 1, 10);
 
-    // 4. BTS Precast Concrete texture (clean panel seams, bolt rivets, subtle rainwater tonal streaks)
+    // 3b. Real Sukhumvit Center Median Island Black-and-White Curb Texture (ขาว-ดำ เกาะกลางถนน)
+    const medianCurbTex = makeCanvasTex(256, 512, (g, w, h) => {
+      for (let i = 0; i < 8; i++) {
+        g.fillStyle = i % 2 === 0 ? '#18282f' : '#dde8e6';
+        g.fillRect(0, i * 64, w, 64);
+        g.fillStyle = 'rgba(16,32,38,0.22)'; g.fillRect(0, i * 64 + 54, w, 10);
+        g.strokeStyle = '#102026'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke();
+      }
+    }, 1, 6);
+
+    // 3c. Jersey Crash Plinth Vertical Black-and-White Stripe Texture (หัวเกาะกลาง/ฐานตอม่อ BTS แยกอโศก!)
+    const jerseyTex = makeCanvasTex(256, 256, (g, w, h) => {
+      g.fillStyle = '#d8e3e1'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#18282f';
+      for (let x = 0; x < w; x += 64) {
+        g.fillRect(x, 0, 32, h);
+      }
+      // Subtle concrete weathering near bottom
+      const gr = g.createLinearGradient(0, h * 0.65, 0, h);
+      gr.addColorStop(0, 'rgba(16,32,38,0)'); gr.addColorStop(1, 'rgba(16,32,38,0.42)');
+      g.fillStyle = gr; g.fillRect(0, h * 0.65, w, h * 0.35);
+      g.strokeStyle = '#102026'; g.lineWidth = 5; g.strokeRect(2, 2, w - 4, h - 4);
+    }, 1, 1, false);
+
+    // 3d. Trimmed Median Planter Shrub Texture (พุ่มไม้เกาะกลางถนนสุขุมวิท — muted TRUE F3 painterly foliage)
+    const foliageTex = makeCanvasTex(256, 256, (g, w, h) => {
+      const rnd = seeded(707);
+      g.fillStyle = '#255248'; g.fillRect(0, 0, w, h);
+      const greens = ['#2e6457', '#1e463d', '#3a7565', '#27574c', '#45836e'];
+      for (let i = 0; i < 110; i++) {
+        g.fillStyle = greens[Math.floor(rnd() * greens.length)];
+        const lx = rnd() * w, ly = rnd() * h, lr = 10 + rnd() * 18;
+        g.beginPath(); g.ellipse(lx, ly, lr, lr * 0.72, rnd() * Math.PI, 0, Math.PI * 2); g.fill();
+      }
+      // Clean F3 dark bottom shadow under trimmed hedge
+      const gr = g.createLinearGradient(0, h * 0.7, 0, h);
+      gr.addColorStop(0, 'rgba(16,32,38,0)'); gr.addColorStop(1, 'rgba(16,32,38,0.45)');
+      g.fillStyle = gr; g.fillRect(0, h * 0.7, w, h * 0.3);
+    }, 3, 1);
+
+    // 4. BTS Precast Concrete + Fluted Pier Groove Texture (raw weathered concrete — authentic BTS Sukhumvit!)
     const btsTex = makeCanvasTex(512, 512, (g, w, h) => {
       const rnd = seeded(303);
-      g.fillStyle = PALETTE.btsBeam; g.fillRect(0, 0, w, h);
-      // Precast concrete segmental blocks
+      g.fillStyle = '#4e6f78'; g.fillRect(0, 0, w, h);
       for (let x = 0; x < w; x += 128) {
         g.fillStyle = x % 256 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(16,32,38,0.06)';
         g.fillRect(x, 0, 128, h);
-        // Subtle clean vertical rainwater tonal bands (Telltale style, clean matte!)
         for (let d = 0; d < 4; d++) {
           const dx = x + 16 + rnd() * 96;
           const gr = g.createLinearGradient(0, 0, 0, 180 + rnd() * 240);
-          gr.addColorStop(0, 'rgba(20, 40, 48, 0.28)');
+          gr.addColorStop(0, 'rgba(20, 40, 48, 0.25)');
           gr.addColorStop(1, 'rgba(20, 40, 48, 0)');
           g.fillStyle = gr; g.fillRect(dx, 0, 6 + rnd() * 8, 420);
         }
-        // Ink concrete segment joint
-        g.strokeStyle = '#1b353e'; g.lineWidth = 4;
+        g.strokeStyle = '#1d3640'; g.lineWidth = 4;
         g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
       }
-      // Horizontal form-tie band & bolt dots
-      g.strokeStyle = 'rgba(16,32,38,0.35)'; g.lineWidth = 3;
+      g.strokeStyle = 'rgba(16,32,38,0.32)'; g.lineWidth = 3;
       g.beginPath(); g.moveTo(0, 256); g.lineTo(w, 256); g.stroke();
-      g.fillStyle = '#213a43';
-      for (let x = 32; x < w; x += 64) {
-        g.beginPath(); g.arc(x, 64, 4, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.arc(x, 448, 4, 0, Math.PI * 2); g.fill();
-      }
     }, 3, 1);
+
+    // 4b. Authentic Fluted BTS Column Shaft Texture (3 vertical recessed architectural flutes on weathered grey concrete!)
+    const btsFlutedTex = makeCanvasTex(256, 512, (g, w, h) => {
+      g.fillStyle = '#587880'; g.fillRect(0, 0, w, h);
+      // 3 crisp vertical recessed flutes (verified from real Sukhumvit 2024 photo!)
+      for (const fx of [54, 128, 202]) {
+        g.fillStyle = '#334e57'; g.fillRect(fx - 12, 24, 24, h - 48);
+        g.fillStyle = '#73959d'; g.fillRect(fx + 10, 24, 5, h - 48);
+        g.strokeStyle = '#182f37'; g.lineWidth = 3; g.strokeRect(fx - 12, 24, 24, h - 48);
+      }
+      // Subtle rain-drip shading at top under capital
+      const gr = g.createLinearGradient(0, 0, 0, 120);
+      gr.addColorStop(0, 'rgba(16,32,38,0.35)'); gr.addColorStop(1, 'rgba(16,32,38,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, 120);
+    }, 1, 1, false);
 
     // 5. Bangkok Shophouse Wall Concrete + Ledges + Subtle Plaster Bands (2 variants)
     function makeShophouseWallTex(baseHex, accentHex, seedNum) {
       return makeCanvasTex(512, 512, (g, w, h) => {
         const rnd = seeded(seedNum);
         g.fillStyle = baseHex; g.fillRect(0, 0, w, h);
-        // Horizontal floor slab bands & subtle rain-drip shading under ledges
         for (const fy of [128, 256, 384]) {
           g.fillStyle = accentHex; g.fillRect(0, fy - 8, w, 16);
           const gr = g.createLinearGradient(0, fy + 8, 0, fy + 48);
@@ -316,14 +344,12 @@ globalThis.F3TaxiStreetKit = (() => {
           g.beginPath(); g.moveTo(0, fy - 8); g.lineTo(w, fy - 8); g.stroke();
           g.beginPath(); g.moveTo(0, fy + 8); g.lineTo(w, fy + 8); g.stroke();
         }
-        // Subtle vertical wall pilaster dividers
         for (const vx of [170, 340]) {
           g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(vx - 8, 0, 16, h);
           g.strokeStyle = 'rgba(16,32,38,0.35)'; g.lineWidth = 3;
           g.beginPath(); g.moveTo(vx - 8, 0); g.lineTo(vx - 8, h); g.stroke();
           g.beginPath(); g.moveTo(vx + 8, 0); g.lineTo(vx + 8, h); g.stroke();
         }
-        // Subtle plaster tonal blocks
         for (let i = 0; i < 18; i++) {
           g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.04)' : 'rgba(16,32,38,0.05)';
           g.fillRect(rnd() * w, rnd() * h, 40 + rnd() * 60, 20 + rnd() * 35);
@@ -331,27 +357,24 @@ globalThis.F3TaxiStreetKit = (() => {
       }, 1, 1);
     }
 
-    // 6. Warm Shophouse Window Texture (glass mullions + warm interior curtain glow + dark frame)
+    // 6. Warm Shophouse Window Texture
     const winWarmTex = makeCanvasTex(256, 256, (g, w, h) => {
       const gr = g.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0.0, '#ffd485');
       gr.addColorStop(0.55, '#f2a84b');
       gr.addColorStop(1.0, '#c87734');
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      // Soft interior curtain / Venetian blind stripes
       g.fillStyle = 'rgba(120, 56, 24, 0.16)';
       for (let y = 16; y < 110; y += 14) g.fillRect(10, y, w - 20, 5);
-      // Window frame & mullions in crisp F3 ink
       g.strokeStyle = '#183038'; g.lineWidth = 14; g.strokeRect(7, 7, w - 14, h - 14);
       g.lineWidth = 8;
       g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke();
       g.beginPath(); g.moveTo(0, h * 0.56); g.lineTo(w, h * 0.56); g.stroke();
-      // Diagonal F3 window highlight
       g.fillStyle = 'rgba(255, 250, 224, 0.25)';
       g.beginPath(); g.moveTo(24, 16); g.lineTo(68, 16); g.lineTo(24, 130); g.closePath(); g.fill();
     }, 1, 1, false);
 
-    // 7. Corrugated Thai Shopfront Roll-up Shutter Texture (ประตูเหล็กม้วน)
+    // 7. Corrugated Thai Shopfront Roll-up Shutter Texture
     const shutterTex = makeCanvasTex(256, 256, (g, w, h) => {
       g.fillStyle = '#3b5c64'; g.fillRect(0, 0, w, h);
       for (let y = 0; y < h; y += 16) {
@@ -361,7 +384,7 @@ globalThis.F3TaxiStreetKit = (() => {
       g.strokeStyle = '#102026'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
     }, 1, 1, false);
 
-    // 8. Painted Sedan Body Texture (subtle F3 cel highlight band + crisp door/body seam accents)
+    // 8. Painted Sedan Body Texture
     function makeCarPaintTex(mainHex, hiHex, lowHex) {
       return makeCanvasTex(512, 256, (g, w, h) => {
         const gr = g.createLinearGradient(0, 0, 0, h);
@@ -370,25 +393,22 @@ globalThis.F3TaxiStreetKit = (() => {
         gr.addColorStop(0.75, mainHex);
         gr.addColorStop(1.0, lowHex);
         g.fillStyle = gr; g.fillRect(0, 0, w, h);
-        // Clean Telltale/F3 horizontal character crease line
         g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(0, h * 0.24, w, 5);
         g.fillStyle = 'rgba(16,32,38,0.16)'; g.fillRect(0, h * 0.27, w, 3);
       }, 1, 1);
     }
 
-    // 9. Tinted Sedan Glass Texture (clean anime/Telltale diagonal reflection bands + faint rain streaks)
+    // 9. Tinted Sedan Glass Texture
     const glassTintTex = makeCanvasTex(256, 256, (g, w, h) => {
       const gr = g.createLinearGradient(0, 0, 0, h);
       gr.addColorStop(0.0, '#2a4d59');
       gr.addColorStop(0.45, '#19323c');
       gr.addColorStop(1.0, '#102129');
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      // Clean crisp reflection streaks (T30/T32 style)
       g.fillStyle = 'rgba(155, 214, 222, 0.22)';
       g.beginPath(); g.moveTo(28, 0); g.lineTo(74, 0); g.lineTo(18, h); g.lineTo(0, h); g.closePath(); g.fill();
       g.fillStyle = 'rgba(242, 185, 110, 0.14)';
       g.beginPath(); g.moveTo(130, 0); g.lineTo(156, 0); g.lineTo(96, h); g.lineTo(74, h); g.closePath(); g.fill();
-      // Subtle vertical raindrop streaks
       g.strokeStyle = 'rgba(195, 234, 240, 0.18)'; g.lineWidth = 2;
       for (const rx of [42, 92, 168, 218]) {
         g.beginPath(); g.moveTo(rx, 24); g.lineTo(rx - 4, 96); g.stroke();
@@ -396,12 +416,11 @@ globalThis.F3TaxiStreetKit = (() => {
       }
     }, 1, 1, false);
 
-    // 10. 5-Spoke Alloy Rim Texture (crisp metallic spokes + dark brake cavity + ink outline)
+    // 10. 5-Spoke Alloy Rim Texture
     const alloyRimTex = makeCanvasTex(256, 256, (g, w, h) => {
       g.fillStyle = '#142026'; g.fillRect(0, 0, w, h);
       g.strokeStyle = '#c5d7dc'; g.lineWidth = 18;
       g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.stroke();
-      // 5 twin-style alloy spokes
       g.strokeStyle = '#b4c9cf'; g.lineWidth = 20; g.lineCap = 'round';
       for (let i = 0; i < 5; i++) {
         const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
@@ -410,7 +429,6 @@ globalThis.F3TaxiStreetKit = (() => {
         g.lineTo(128 + Math.cos(a) * 104, 128 + Math.sin(a) * 104);
         g.stroke();
       }
-      // Center hubcap + 5 lug nuts
       g.fillStyle = '#8fa9b0';
       g.beginPath(); g.arc(128, 128, 30, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#102026'; g.lineWidth = 5; g.stroke();
@@ -424,9 +442,9 @@ globalThis.F3TaxiStreetKit = (() => {
     // 11. Multi-chamber Taillight & Headlight Textures
     const taillightTex = makeCanvasTex(128, 64, (g, w, h) => {
       g.fillStyle = '#e02822'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#ff6b57'; g.fillRect(8, 8, w - 16, 18); // glowing upper brake LED bar
-      g.fillStyle = '#fff0d0'; g.fillRect(10, 36, 44, 18);   // reverse white lens
-      g.fillStyle = '#f5a623'; g.fillRect(62, 36, 56, 18);   // amber turn signal chamber
+      g.fillStyle = '#ff6b57'; g.fillRect(8, 8, w - 16, 18);
+      g.fillStyle = '#fff0d0'; g.fillRect(10, 36, 44, 18);
+      g.fillStyle = '#f5a623'; g.fillRect(62, 36, 56, 18);
       g.strokeStyle = '#102026'; g.lineWidth = 5; g.strokeRect(2, 2, w - 4, h - 4);
     }, 1, 1, false);
 
@@ -434,21 +452,19 @@ globalThis.F3TaxiStreetKit = (() => {
       g.fillStyle = '#fff7d6'; g.fillRect(0, 0, w, h);
       g.fillStyle = '#c8dde2'; g.fillRect(6, 6, 48, 36);
       g.fillStyle = '#ffffff'; g.beginPath(); g.arc(82, 28, 16, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#f5a623'; g.fillRect(w - 22, 6, 16, 36); // amber corner indicator
-      g.fillStyle = '#ffffff'; g.fillRect(6, 48, w - 12, 10); // crisp LED DRL strip
+      g.fillStyle = '#f5a623'; g.fillRect(w - 22, 6, 16, 36);
+      g.fillStyle = '#ffffff'; g.fillRect(6, 48, w - 12, 10);
       g.strokeStyle = '#102026'; g.lineWidth = 5; g.strokeRect(2, 2, w - 4, h - 4);
     }, 1, 1, false);
 
-    // 12. T32 Cabin Dashboard Texture (AC vents, screen bezel, matte teal vinyl grain)
+    // 12. T32 Cabin Dashboard Texture
     const dashTex = makeCanvasTex(512, 256, (g, w, h) => {
       g.fillStyle = PALETTE.cabinMid; g.fillRect(0, 0, w, h);
       g.fillStyle = PALETTE.cabinLight; g.fillRect(0, 80, w, 44);
-      // Center infotainment screen & AC vents (matching T32/far.png!)
       g.fillStyle = '#15252b'; g.fillRect(190, 86, 132, 86);
       g.strokeStyle = '#102026'; g.lineWidth = 5; g.strokeRect(190, 86, 132, 86);
       g.fillStyle = 'rgba(130,196,204,0.16)';
       g.beginPath(); g.moveTo(196, 92); g.lineTo(246, 92); g.lineTo(196, 164); g.closePath(); g.fill();
-      // AC vent louvers left, center, right
       for (const [vx, vy, vw] of [[24, 92, 74], [194, 42, 56], [262, 42, 56], [414, 92, 74]]) {
         g.fillStyle = '#15262c'; g.fillRect(vx, vy, vw, 32);
         g.strokeStyle = '#4f7a84'; g.lineWidth = 2;
@@ -456,7 +472,6 @@ globalThis.F3TaxiStreetKit = (() => {
           g.beginPath(); g.moveTo(vx + 4, ly); g.lineTo(vx + vw - 4, ly); g.stroke();
         }
       }
-      // Subtle horizontal T32 seam lines
       g.strokeStyle = '#102026'; g.lineWidth = 4;
       g.beginPath(); g.moveTo(0, 80); g.lineTo(w, 80); g.stroke();
       g.beginPath(); g.moveTo(0, 124); g.lineTo(w, 124); g.stroke();
@@ -476,7 +491,7 @@ globalThis.F3TaxiStreetKit = (() => {
       }
     }, 2, 2);
 
-    // 14. Distant Bangkok High-Rise Curtain-Wall Glass Tower Texture (TRUE F3 cool slate + warm/cyan office lights)
+    // 14. Distant Bangkok High-Rise Curtain-Wall Glass Tower Texture
     function makeSkyscraperTex(baseHex, ribHex, seedNum) {
       return makeCanvasTex(512, 1024, (g, w, h) => {
         const rnd = seeded(seedNum);
@@ -485,7 +500,6 @@ globalThis.F3TaxiStreetKit = (() => {
         bg.addColorStop(0.65, baseHex);
         bg.addColorStop(1.0, '#162830');
         g.fillStyle = bg; g.fillRect(0, 0, w, h);
-        // Floor spandrel bands & vertical mullions
         const rows = 22, cols = 8;
         const rw = w / cols, rh = h / rows;
         for (let r = 1; r < rows - 1; r++) {
@@ -498,10 +512,8 @@ globalThis.F3TaxiStreetKit = (() => {
             }
             g.fillRect(c * rw + 5, r * rh + 6, rw - 10, rh - 14);
           }
-          // Floor slab divider
           g.fillStyle = ribHex; g.fillRect(0, r * rh, w, 5);
         }
-        // Vertical crisp ink curtain-wall ribs
         g.strokeStyle = '#102026'; g.lineWidth = 3;
         for (let c = 0; c <= cols; c++) {
           g.beginPath(); g.moveTo(c * rw, 0); g.lineTo(c * rw, h); g.stroke();
@@ -509,35 +521,7 @@ globalThis.F3TaxiStreetKit = (() => {
       }, 1, 1, false);
     }
 
-    // 15. Iconic Thai BTS Pillar Lower Base Texture (Yellow-Black Hazard Chevrons + Stencil Code + Rain Splash)
-    const btsBaseTex = makeCanvasTex(256, 256, (g, w, h) => {
-      g.fillStyle = '#2d4b55'; g.fillRect(0, 0, w, h);
-      // Lower rain splash darkening
-      const gr = g.createLinearGradient(0, h * 0.65, 0, h);
-      gr.addColorStop(0, 'rgba(16,32,38,0)'); gr.addColorStop(1, 'rgba(16,32,38,0.55)');
-      g.fillStyle = gr; g.fillRect(0, h * 0.65, w, h * 0.35);
-      // Yellow-black diagonal safety chevron band (middle)
-      g.save();
-      g.beginPath(); g.rect(0, 96, w, 72); g.clip();
-      g.fillStyle = '#e8be3a'; g.fillRect(0, 96, w, 72);
-      g.fillStyle = '#14242b';
-      for (let x = -80; x < w + 80; x += 48) {
-        g.beginPath();
-        g.moveTo(x, 168); g.lineTo(x + 24, 168);
-        g.lineTo(x + 56, 96); g.lineTo(x + 32, 96);
-        g.closePath(); g.fill();
-      }
-      g.restore();
-      g.strokeStyle = '#102026'; g.lineWidth = 5;
-      g.strokeRect(2, 96, w - 4, 72);
-      // Subtle Bangkok BTS pillar stencil number above chevrons
-      g.fillStyle = '#d4e6e8';
-      g.font = 'bold 28px monospace';
-      g.textAlign = 'center';
-      g.fillText('E4-12', w / 2, 62);
-    }, 1, 1, false);
-
-    // 16. Striped Thai Shopfront Fabric Awning Texture (กันสาดผ้าใบ)
+    // 15. Striped Thai Shopfront Fabric Awning Texture
     const awningTex = makeCanvasTex(256, 128, (g, w, h) => {
       for (let x = 0; x < w; x += 32) {
         g.fillStyle = (x / 32) % 2 === 0 ? '#2b6770' : '#dce8e4';
@@ -552,10 +536,14 @@ globalThis.F3TaxiStreetKit = (() => {
       road: f3('#ffffff', { map: roadTex, roughness: 0.22, metalness: 0.16, envMapIntensity: 1.30 }),
       sidewalk: f3('#ffffff', { map: walkTex, roughness: 0.62, metalness: 0.06, envMapIntensity: 0.48 }),
       curb: f3('#ffffff', { map: curbTex, roughness: 0.70, envMapIntensity: 0.30 }),
+      medianCurb: f3('#ffffff', { map: medianCurbTex, roughness: 0.72, envMapIntensity: 0.28 }),
+      jersey: f3('#ffffff', { map: jerseyTex, roughness: 0.76, envMapIntensity: 0.26 }),
+      foliage: f3('#ffffff', { map: foliageTex, roughness: 0.90, envMapIntensity: 0.16 }),
       zebra: f3('#dce8e6', { roughness: 0.52, envMapIntensity: 0.45 }),
       bts: f3('#ffffff', { map: btsTex, roughness: 0.85, envMapIntensity: 0.24 }),
-      btsBase: f3('#ffffff', { map: btsBaseTex, roughness: 0.80, envMapIntensity: 0.26 }),
+      btsFluted: f3('#ffffff', { map: btsFlutedTex, roughness: 0.84, envMapIntensity: 0.24 }),
       btsDark: f3('#233f48', { roughness: 0.88, envMapIntensity: 0.20 }),
+      medianLamp: f3('#1e433c', { roughness: 0.65, metalness: 0.25, envMapIntensity: 0.40 }),
       skyTowerA: f3('#ffffff', { map: makeSkyscraperTex('#223c47', '#355864', 501), roughness: 0.55, metalness: 0.22, envMapIntensity: 0.55 }),
       skyTowerB: f3('#ffffff', { map: makeSkyscraperTex('#2a4550', '#3f6370', 502), roughness: 0.55, metalness: 0.20, envMapIntensity: 0.50 }),
       awning: f3('#ffffff', { map: awningTex, roughness: 0.86, envMapIntensity: 0.18 }),
@@ -613,37 +601,58 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
-   * Sukhumvit / Asok 3-lane wet road + red-white curbs + concrete blind-guide sidewalks + crosswalk + street lamps.
+   * Real Sukhumvit / Asok 6-lane divided boulevard (verified from Google Maps / Wikimedia Asok photos):
+   * - Inbound 3-lane carriageway: x = -2.90 to +4.80 (center x = +0.95, width 7.7m)
+   * - Raised Center Median Island: x = -3.85 (width 1.90m, x in [-4.80, -2.90]), pausing cleanly at crosswalkZ!
+   * - Opposing 3-lane carriageway: x = -12.5 to -4.80 (center x = -8.65, width 7.7m)
+   * - Right sidewalk: x > +4.80 (red-white curb + blind-guide concrete tiles)
+   * - Left sidewalk: x < -12.5 (red-white curb + concrete tiles)
    */
-  function buildSukhumvitRoad(parent, mats, { length = 60, crosswalkZ = -12 } = {}) {
+  function buildSukhumvitRoad(parent, mats, { length = 66, crosswalkZ = -12, medianX = -3.85 } = {}) {
     const g = new THREE.Group();
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(9.6, length), mats.road);
-    road.rotation.x = -Math.PI / 2;
-    road.position.set(0, 0, -4);
-    road.receiveShadow = true;
-    g.add(road);
 
-    for (const side of [-1, 1]) {
-      const sx = side * 6.5;
-      const sw = new THREE.Mesh(new THREE.PlaneGeometry(3.4, length), mats.sidewalk);
-      sw.rotation.x = -Math.PI / 2;
-      sw.position.set(sx, 0.16, -4);
-      sw.receiveShadow = true;
-      g.add(sw);
-      addF3Box(g, mats, mats.curb, side * 4.86, 0.08, -4, 0.24, 0.16, length, { castShadow: false });
-    }
+    // Near 3-lane carriageway (our traffic moving toward -Z)
+    const roadNear = new THREE.Mesh(new THREE.PlaneGeometry(7.8, length), mats.road);
+    roadNear.rotation.x = -Math.PI / 2;
+    roadNear.position.set(0.95, 0, -6);
+    roadNear.receiveShadow = true;
+    g.add(roadNear);
 
-    // Zebra crosswalk stripes + stop line
-    for (let cx = -3.8; cx <= 3.8; cx += 0.95) {
+    // Flat asphalt band underneath median & junction crosswalk so gap at crosswalk is solid asphalt!
+    const roadMid = new THREE.Mesh(new THREE.PlaneGeometry(2.1, length), mats.btsDark);
+    roadMid.rotation.x = -Math.PI / 2;
+    roadMid.position.set(medianX, -0.004, -6);
+    roadMid.receiveShadow = true;
+    g.add(roadMid);
+
+    // Opposing 3-lane carriageway across the median island (rotated PI so yellow edge line stays next to median!)
+    const roadOpp = new THREE.Mesh(new THREE.PlaneGeometry(7.8, length), mats.road);
+    roadOpp.rotation.x = -Math.PI / 2;
+    roadOpp.rotation.z = Math.PI;
+    roadOpp.position.set(-8.65, 0, -6);
+    roadOpp.receiveShadow = true;
+    g.add(roadOpp);
+
+    // Right sidewalk (x > +4.85) & Far-left sidewalk (x < -12.55)
+    const swR = new THREE.Mesh(new THREE.PlaneGeometry(3.5, length), mats.sidewalk);
+    swR.rotation.x = -Math.PI / 2; swR.position.set(6.65, 0.16, -6); swR.receiveShadow = true; g.add(swR);
+    addF3Box(g, mats, mats.curb, 4.92, 0.08, -6, 0.24, 0.16, length, { castShadow: false });
+
+    const swL = new THREE.Mesh(new THREE.PlaneGeometry(3.5, length), mats.sidewalk);
+    swL.rotation.x = -Math.PI / 2; swL.position.set(-14.35, 0.16, -6); swL.receiveShadow = true; g.add(swL);
+    addF3Box(g, mats, mats.curb, -12.62, 0.08, -6, 0.24, 0.16, length, { castShadow: false });
+
+    // Zebra crosswalk stripes spanning our 3 lanes cleanly (crosswalkZ) + stop line!
+    for (let cx = -2.45; cx <= 4.35; cx += 0.96) {
       addF3Box(g, mats, mats.zebra, cx, 0.012, crosswalkZ, 0.48, 0.015, 2.8, { outline: false, castShadow: false });
     }
-    addF3Box(g, mats, mats.zebra, 0, 0.012, crosswalkZ + 2.2, 9.0, 0.015, 0.32, { outline: false, castShadow: false });
+    addF3Box(g, mats, mats.zebra, 0.95, 0.012, crosswalkZ + 2.25, 7.2, 0.015, 0.34, { outline: false, castShadow: false });
 
-    // Bangkok roadside street lamps along the right sidewalk edge (casting warm dusk pools)
+    // Roadside streetlamps on right sidewalk
     for (const lz of [-20, -4, 12]) {
-      addF3Box(g, mats, mats.btsDark, 5.15, 2.75, lz, 0.14, 5.5, 0.14, { castShadow: false });
-      addF3Box(g, mats, mats.btsDark, 4.45, 5.45, lz, 1.50, 0.10, 0.10, { castShadow: false });
-      addF3Box(g, mats, mats.whiteSign, 3.85, 5.38, lz, 0.42, 0.07, 0.18, { outline: true, castShadow: false });
+      addF3Box(g, mats, mats.btsDark, 5.20, 2.75, lz, 0.14, 5.5, 0.14, { castShadow: false });
+      addF3Box(g, mats, mats.btsDark, 4.50, 5.45, lz, 1.50, 0.10, 0.10, { castShadow: false });
+      addF3Box(g, mats, mats.whiteSign, 3.90, 5.38, lz, 0.42, 0.07, 0.18, { outline: true, castShadow: false });
     }
 
     parent.add(g);
@@ -651,43 +660,79 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
-   * Elevated Bangkok BTS Skytrain Viaduct, textured precast pillars with yellow-black hazard bases,
-   * ribbed under-deck cable trays, and distant BTS Station canopy (matching T30/far.png!).
+   * Authentic Bangkok BTS Skytrain Viaduct + Raised Center Median Island (เกาะกลางถนนสุขุมวิท):
+   * - Median island (width 1.90m, height 0.20m) with black-and-white curbs, trimmed green shrubs & dark-green twin-arm lamps
+   * - Terminates cleanly before the intersection crosswalk (crosswalkZ = -12) with a black-white striped Jersey nose!
+   * - Fluted raw-concrete single piers sitting on ramping Jersey crash plinths inside the median + symmetrical flared capitals!
    */
-  function buildBTSViaduct(parent, mats, { x = -1.6, zStart = -38, zEnd = 20, spacing = 13, stationZ = -30 } = {}) {
+  function buildBTSViaduct(parent, mats, { x = -3.85, zStart = -38, zEnd = 24, crosswalkZ = -12, stationZ = -31 } = {}) {
     const g = new THREE.Group();
     const len = zEnd - zStart;
     const zMid = (zStart + zEnd) / 2;
-    // Main concrete guideway beam + under-beam cable tray + acoustic parapet strips
-    addF3Box(g, mats, mats.bts, x, 6.75, zMid, 4.6, 1.32, len, { castShadow: false });
-    addF3Box(g, mats, mats.btsDark, x, 6.00, zMid, 3.6, 0.26, len, { castShadow: false });
-    addF3Box(g, mats, mats.bts, x - 2.24, 7.68, zMid, 0.24, 0.68, len, { castShadow: false });
-    addF3Box(g, mats, mats.bts, x + 2.24, 7.68, zMid, 0.24, 0.68, len, { castShadow: false });
-    // Iconic Bangkok BTS teal-green exterior trim stripe along parapet
-    addF3Box(g, mats, mats.cabinLight, x + 2.38, 7.55, zMid, 0.04, 0.16, len, { outline: false, castShadow: false });
-    addF3Box(g, mats, mats.cabinLight, x - 2.38, 7.55, zMid, 0.04, 0.16, len, { outline: false, castShadow: false });
 
-    // Concrete piers with yellow-black reflective hazard chevron base + flared T-capital + rib braces
-    for (let z = zStart + 4; z <= zEnd - 4; z += spacing) {
-      addF3Box(g, mats, mats.btsBase, x, 0.85, z, 1.34, 1.70, 1.34);            // yellow-black hazard base!
-      addF3Box(g, mats, mats.bts,     x, 3.65, z, 1.24, 3.92, 1.24);            // precast shaft
-      addF3Box(g, mats, mats.bts,     x, 5.72, z, 3.40, 0.72, 1.38);            // flared pier cap
-      addF3Box(g, mats, mats.btsDark, x, 5.32, z, 2.25, 0.28, 1.28);            // structural corbel collar
-      addF3Box(g, mats, mats.btsDark, x, 0.14, z, 1.56, 0.28, 1.56);            // plinth bumper
+    // 1. Sloped-wall concrete box-girder BTS viaduct deck (height 6.7m)
+    addF3Box(g, mats, mats.bts, x, 6.75, zMid, 5.2, 1.32, len, { castShadow: false });
+    addF3Box(g, mats, mats.btsDark, x, 5.98, zMid, 3.8, 0.28, len, { castShadow: false });
+    addF3Box(g, mats, mats.bts, x - 2.52, 7.66, zMid, 0.24, 0.64, len, { castShadow: false });
+    addF3Box(g, mats, mats.bts, x + 2.52, 7.66, zMid, 0.24, 0.64, len, { castShadow: false });
+
+    // 2. Raised Center Median Island segments (PAUSES cleanly across intersection crosswalkZ - 3.6 .. crosswalkZ + 2.6!)
+    const segs = [
+      { z0: crosswalkZ + 2.8, z1: zEnd - 1.0 },   // Near median segment (z = -9.2 to +23)
+      { z0: zStart + 1.0,     z1: crosswalkZ - 3.8 }, // Far median segment beyond intersection (z = -37 to -15.8)
+    ];
+    for (const seg of segs) {
+      const slen = seg.z1 - seg.z0;
+      const sz = (seg.z0 + seg.z1) / 2;
+      // Raised median concrete island base with black-and-white curb sides!
+      addF3Box(g, mats, mats.medianCurb, x, 0.11, sz, 1.90, 0.22, slen, { castShadow: false });
+      // Concrete planter coping slab
+      addF3Box(g, mats, mats.btsDark, x, 0.24, sz, 1.62, 0.06, slen - 0.3, { castShadow: false });
+      // Rounded/beveled black-white striped Jersey crash noses at both ends of median island!
+      addF3Box(g, mats, mats.jersey, x, 0.38, seg.z0 + 0.45, 1.56, 0.56, 0.90);
+      addF3Box(g, mats, mats.jersey, x, 0.38, seg.z1 - 0.45, 1.56, 0.56, 0.90);
     }
 
-    // Distant Bangkok BTS Station arched canopy & warm glowing platform concourse (at stationZ!)
+    // 3. Fluted Concrete BTS Piers (strictly placed ON the raised median island — NEVER in the crosswalk!)
+    const pierZs = [-30, -17.5, -6.5, 6.5, 19.5];
+    for (const pz of pierZs) {
+      // Ramping Jersey-style black-and-white concrete crash plinth around pier base (0.92m tall)
+      addF3Box(g, mats, mats.jersey, x, 0.56, pz, 1.68, 0.72, 2.30);
+      // Authentic fluted grey concrete BTS column shaft (chamfered/grooved look)
+      addF3Box(g, mats, mats.btsFluted, x, 3.12, pz, 1.32, 4.42, 1.52);
+      // Symmetrical flared trapezoidal capital & collar supporting box girder
+      addF3Box(g, mats, mats.bts, x, 5.44, pz, 2.45, 0.42, 1.56);
+      addF3Box(g, mats, mats.bts, x, 5.80, pz, 3.80, 0.56, 1.62);
+    }
+
+    // 4. Trimmed lush green median planter shrubs + dark-green twin-arm streetlamps between piers!
+    const shrubSpans = [
+      { z0: -28.0, z1: -19.5 },
+      { z0:  -4.6, z1:   4.6 },
+      { z0:   8.4, z1:  17.6 },
+    ];
+    for (const sp of shrubSpans) {
+      const slen = sp.z1 - sp.z0;
+      const sz = (sp.z0 + sp.z1) / 2;
+      // Boxy-trimmed Sukhumvit green hedge sitting inside the raised concrete planter
+      addF3Box(g, mats, mats.foliage, x, 0.58, sz, 1.32, 0.68, slen, { castShadow: false });
+      // Dark-green twin-arm streetlamp centered on median island
+      addF3Box(g, mats, mats.medianLamp, x, 2.55, sz, 0.14, 4.70, 0.14, { castShadow: false });
+      addF3Box(g, mats, mats.medianLamp, x, 4.82, sz, 2.40, 0.09, 0.09, { castShadow: false });
+      addF3Box(g, mats, mats.whiteSign, x - 1.15, 4.75, sz, 0.36, 0.07, 0.16, { outline: true, castShadow: false });
+      addF3Box(g, mats, mats.whiteSign, x + 1.15, 4.75, sz, 0.36, 0.07, 0.16, { outline: true, castShadow: false });
+    }
+
+    // 5. Distant Bangkok BTS Station arched canopy & skywalk bridge
     const st = new THREE.Group();
     st.position.set(x, 0, stationZ);
-    // Concourse box & glowing platform band
-    addF3Box(st, mats, mats.bts, 0, 9.10, 0, 8.2, 2.3, 12.0, { castShadow: false });
-    addF3Box(st, mats, mats.windowWarm, 0, 8.85, 6.04, 6.4, 1.35, 0.08, { outline: true, castShadow: false });
-    // Arched metal station roof shell
-    addF3Box(st, mats, mats.btsDark, 0, 10.65, 0, 9.2, 0.72, 13.0, { castShadow: false });
-    addF3Box(st, mats, mats.cabinLight, 0, 11.15, 0, 6.8, 0.42, 12.6, { castShadow: false });
-    // Skywalk entry bridge to sidewalk right
-    addF3Box(st, mats, mats.bts, 5.0, 6.45, 2.2, 4.4, 1.25, 2.4, { castShadow: false });
-    addF3Box(st, mats, mats.windowWarm, 5.0, 6.55, 3.42, 3.6, 0.55, 0.06, { outline: true, castShadow: false });
+    addF3Box(st, mats, mats.bts, 0, 9.10, 0, 8.6, 2.3, 12.0, { castShadow: false });
+    addF3Box(st, mats, mats.windowWarm, 0, 8.85, 6.04, 6.6, 1.35, 0.08, { outline: true, castShadow: false });
+    addF3Box(st, mats, mats.btsDark, 0, 10.65, 0, 9.6, 0.72, 13.0, { castShadow: false });
+    addF3Box(st, mats, mats.cabinLight, 0, 11.15, 0, 7.0, 0.42, 12.6, { castShadow: false });
+    // Skywalk deck spanning to right sidewalk (white lower fascia + dark-green railing posts!)
+    addF3Box(st, mats, mats.whiteSign, 5.4, 6.18, 2.4, 5.8, 0.42, 2.5, { castShadow: false });
+    addF3Box(st, mats, mats.medianLamp, 5.4, 6.82, 3.62, 5.8, 0.88, 0.08, { castShadow: false });
     g.add(st);
 
     parent.add(g);
@@ -695,27 +740,23 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
-   * Distant Bangkok Sukhumvit / Asok High-Rise Skyline (textured glass office towers, warm lit grids,
-   * rooftop beacons & subtle haze depth — matches TRUE F3 clean-ink architectural style).
+   * Distant Bangkok Sukhumvit / Asok High-Rise Skyline.
    */
   function buildBangkokSkyline(parent, mats) {
     const g = new THREE.Group();
     const towers = [
-      // Far horizon backdrop along the avenue vanishing point (visible in S03, S05, S22, S38!)
-      { x: -13.5, z: -48, w: 11.0, h: 36, d: 10.0, mat: mats.skyTowerA, beacon: true },
-      { x:  -1.5, z: -56, w: 13.0, h: 48, d: 11.0, mat: mats.skyTowerB, beacon: true },
+      { x: -16.5, z: -48, w: 11.0, h: 36, d: 10.0, mat: mats.skyTowerA, beacon: true },
+      { x:  -2.5, z: -56, w: 13.5, h: 48, d: 11.0, mat: mats.skyTowerB, beacon: true },
       { x:  11.5, z: -46, w: 10.5, h: 34, d: 10.0, mat: mats.skyTowerA, beacon: true },
       { x:  21.5, z: -38, w: 12.0, h: 42, d: 11.0, mat: mats.skyTowerB, beacon: true },
-      // Mid-distant towers rising behind the left & right shophouse rows
-      { x: -19.0, z: -24, w: 10.0, h: 28, d: 12.0, mat: mats.skyTowerB, beacon: false },
-      { x: -20.0, z:  -6, w: 11.0, h: 32, d: 12.0, mat: mats.skyTowerA, beacon: true },
+      { x: -25.0, z: -24, w: 10.0, h: 28, d: 12.0, mat: mats.skyTowerB, beacon: false },
+      { x: -26.0, z:  -6, w: 11.0, h: 32, d: 12.0, mat: mats.skyTowerA, beacon: true },
       { x:  19.0, z: -22, w: 10.0, h: 30, d: 12.0, mat: mats.skyTowerA, beacon: true },
       { x:  20.5, z:  -4, w: 11.0, h: 26, d: 12.0, mat: mats.skyTowerB, beacon: false },
     ];
     const beaconMat = new THREE.MeshBasicMaterial({ color: '#ff453a' });
     for (const t of towers) {
       addF3Box(g, mats, t.mat, t.x, t.h / 2, t.z, t.w, t.h, t.d, { castShadow: false, receiveShadow: false });
-      // Rooftop mechanical penthouse crown
       addF3Box(g, mats, mats.btsDark, t.x, t.h + 1.4, t.z, t.w * 0.56, 2.8, t.d * 0.56, { castShadow: false });
       if (t.beacon) {
         addF3Box(g, mats, mats.btsDark, t.x, t.h + 4.4, t.z, 0.25, 3.2, 0.25, { outline: false, castShadow: false });
@@ -727,13 +768,12 @@ globalThis.F3TaxiStreetKit = (() => {
   }
 
   /**
-   * Bangkok Shophouses with roll-up shutters, striped awnings, AC condenser boxes, balcony ledges,
-   * mullioned warm windows & compliance-clean generic Thai street signs!
+   * Bangkok Shophouses flanking the right (x = +8.3) or far-left (x = -16.1) sidewalk.
    */
   function buildShophouseRow(parent, mats, { side = 1, zStart = -30, count = 6 } = {}) {
     const g = new THREE.Group();
-    const bx = side * 10.6;
-    const faceX = side * 8.15;
+    const bx = side > 0 ? 10.75 : -18.5;
+    const faceX = side > 0 ? 8.30 : -16.05;
     const shopSigns = [
       { text: 'ร้านยา', bg: '#2d7a72', fg: '#f4faf8' },
       { text: 'ก๋วยเตี๋ยว', bg: '#c85842', fg: '#fff5d8' },
