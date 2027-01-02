@@ -1,0 +1,5037 @@
+{
+  "id": "BANK54_P04_03",
+  "title": "กระจกโค้งกะดึก",
+  "version": "R2",
+  "series": "Bank54",
+  "gate": "HOLD",
+  "scriptStatus": "PROPOSAL",
+  "fps": 24,
+  "frameConvention": "zero-based inclusive, tc end exclusive",
+  "sourceSHA256": "31dd5761e93ddc0ad6f805d51d39b4dbae6a2e43bf40c344fcbbacadd8dc8058",
+  "originalSHA256": "02dab54e023577279c4da2e0d9f87aed06c630db21ae83366f4908b0f1e9029b",
+  "refs": {
+    "system": "dcf9752",
+    "bank": "91394f7",
+    "motion": "8cd2269"
+  },
+  "tts": {
+    "enabled": false,
+    "input": "takes",
+    "model": "gemini-3.8-flash-tts",
+    "profileOverrides": {},
+    "reuseOnly": [],
+    "unresolved": []
+  },
+  "doorEntries": {
+    "S12": "หญิงเสื้อขาว",
+    "S26": "ไรเดอร์",
+    "S44": "เมย์"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "น้อง… หันมาดูเองสิ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชี้ด้วยความงง ไม่ขู่",
+      "syncEvents": [
+        [
+          8,
+          "note"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "น้อง… หันมาดูเองสิ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S01",
+      "scene": "ตรงนั้น",
+      "tc": "00:00+00–00:03+00",
+      "visual": "ไรเดอร์ถือแบงก์ค้าง หันไปชี้พ้นขอบภาพ ป้ายเรื่องสมมติ",
+      "camera": "ชิดหน้าไรเดอร์ ตัดก่อนเห็นปลายทาง",
+      "acting": "มือขวาค้างเหนือกระเป๋า ซ้ายชี้",
+      "motion": "point",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ไรเดอร์": "point"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT"
+      ],
+      "storyTime": "ล่วงหน้า S36",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ไรเดอร์",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": true,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ธนบัตร",
+      "sfx": "กระดาษธนบัตรขยับ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2,
+        67
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S36"
+      ],
+      "soundRefs": [
+        "S36"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชี้ด้วยความงง ไม่ขู่"
+    },
+    {
+      "id": "S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 72,
+      "f1": 167,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… ผีในไทยขึ้นรถไปทำงานกับเรา",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เล่าเหมือนเรื่องประจำวัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… ผีในไทยขึ้นรถไปทำงานกับเรา",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S02",
+      "scene": "กฎบนรถไฟ",
+      "tc": "00:03+00–00:07+00",
+      "visual": "รถไฟฟ้าวิ่งกลางคืน ผู้โดยสารยืนคู่กันข้างหน้าต่าง ชื่อช่อง",
+      "camera": "ตามเสารับมือผ่านไหล่เข้ากระจก",
+      "acting": "คนถือมือถือชำเลืองขึ้น",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "คนถือมือถือ": "glance"
+      },
+      "cast": [
+        "คนถือมือถือ 01/01A ADAPT",
+        "ผู้โดยสาร 24/24A ADAPT"
+      ],
+      "storyTime": "สาธิตกฎ",
+      "view": "รถไฟฟ้ากลางคืน",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "playback": false,
+      "environmentLayers": [
+        "T17"
+      ],
+      "environment": "T17",
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json"
+      ],
+      "assetNeeds": "ADAPT T17 เป็นรถไฟฟ้ากลางคืน • MISSING ป้ายสมมติ หน้าต่างแยกเงา มือถือ",
+      "sfx": "รางกระทบเบา",
+      "bgm": "จังหวะจากล้อรถไฟ ลดใต้เสียงเล่า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        74,
+        163
+      ],
+      "continuity": "คนถือมือถือมีเงา ผู้โดยสารข้างกันไม่มีเงา • หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เล่าเหมือนเรื่องประจำวัน"
+    },
+    {
+      "id": "S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 168,
+      "f1": 251,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ยืนข้างกันสองคน ในกระจกมีคนเดียว",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ทิ้งท้ายคนเดียว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ยืนข้างกันสองคน ในกระจกมีคนเดียว",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S03",
+      "scene": "กฎบนรถไฟ",
+      "tc": "00:07+00–00:10+12",
+      "visual": "เห็นคนจริงสองคน หน้าต่างมืดสะท้อนเฉพาะคนถือมือถือ",
+      "camera": "ตั้งกล้องเฉียงให้เห็นสองตัวกับหนึ่งเงาพร้อมกัน",
+      "acting": "คนข้าง ๆ ยิ้มให้",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "คนถือมือถือ": "freeze"
+      },
+      "cast": [
+        "คนถือมือถือ 01/01A ADAPT",
+        "ผู้โดยสาร 24/24A ADAPT"
+      ],
+      "storyTime": "สาธิตกฎ",
+      "view": "รถไฟฟ้ากลางคืน",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "playback": false,
+      "environmentLayers": [
+        "T17"
+      ],
+      "environment": "T17",
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json"
+      ],
+      "assetNeeds": "ADAPT T17 เป็นรถไฟฟ้ากลางคืน • MISSING ป้ายสมมติ หน้าต่างแยกเงา มือถือ",
+      "sfx": "เสียงรางลดลง",
+      "bgm": "จังหวะจากล้อรถไฟ ลดใต้เสียงเล่า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        170,
+        247
+      ],
+      "continuity": "คนถือมือถือมีเงา ผู้โดยสารข้างกันไม่มีเงา • หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งท้ายคนเดียว"
+    },
+    {
+      "id": "S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 252,
+      "f1": 323,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทำไงครับ… ก็ไถมือถือต่อ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ขำเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทำไงครับ… ก็ไถมือถือต่อ",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_03_R2_S04",
+      "scene": "กฎบนรถไฟ",
+      "tc": "00:10+12–00:13+12",
+      "visual": "คนถือมือถือพยักหน้าตอบแล้วก้มไถหน้าจอ",
+      "camera": "กดตามสายตาหลบกระจก",
+      "acting": "กลืนน้ำลาย ปัดจอ",
+      "motion": "scroll",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "คนถือมือถือ": "scroll"
+      },
+      "cast": [
+        "คนถือมือถือ 01/01A ADAPT"
+      ],
+      "storyTime": "สาธิตกฎ",
+      "view": "รถไฟฟ้ากลางคืน",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "playback": false,
+      "environmentLayers": [
+        "T17"
+      ],
+      "environment": "T17",
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json"
+      ],
+      "assetNeeds": "ADAPT T17 เป็นรถไฟฟ้ากลางคืน • MISSING ป้ายสมมติ หน้าต่างแยกเงา มือถือ",
+      "sfx": "นิ้วถูจอ",
+      "bgm": "จังหวะจากล้อรถไฟ ลดใต้เสียงเล่า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        254,
+        319
+      ],
+      "continuity": "คนถือมือถือมีเงา ผู้โดยสารข้างกันไม่มีเงา • หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ขำเบา"
+    },
+    {
+      "id": "S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 324,
+      "f1": 419,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อย่าให้เขารู้ ว่าเรารู้ว่าเขาตายแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นเรารู้",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อย่าให้เขารู้ ว่าเรารู้ว่าเขาตายแล้ว",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S05",
+      "scene": "กฎบนรถไฟ",
+      "tc": "00:13+12–00:17+12",
+      "visual": "ผีกลับไปจับราว อีกคนทำหน้าเฉย",
+      "camera": "คู่ระดับอก ฉากหลังรถไฟไหลสวน",
+      "acting": "ยืนปกติ ไม่ถอย",
+      "motion": "grab",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ผู้โดยสาร": "grab"
+      },
+      "cast": [
+        "ผู้โดยสาร 24/24A ADAPT",
+        "คนถือมือถือ 01/01A ADAPT"
+      ],
+      "storyTime": "สาธิตกฎ",
+      "view": "รถไฟฟ้ากลางคืน",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "playback": false,
+      "environmentLayers": [
+        "T17"
+      ],
+      "environment": "T17",
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json"
+      ],
+      "assetNeeds": "ADAPT T17 เป็นรถไฟฟ้ากลางคืน • MISSING ป้ายสมมติ หน้าต่างแยกเงา มือถือ",
+      "sfx": "ล้อรถไฟต่อเนื่อง",
+      "bgm": "จังหวะจากล้อรถไฟ ลดใต้เสียงเล่า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        326,
+        415
+      ],
+      "continuity": "คนถือมือถือมีเงา ผู้โดยสารข้างกันไม่มีเงา • หน้าต่างสะท้อนเฉพาะคนถือมือถือ",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเรารู้"
+    },
+    {
+      "id": "S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 420,
+      "f1": 491,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หลุดปากปุ๊บ เขาเอาเราไปด้วย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กดท้ายสั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หลุดปากปุ๊บ เขาเอาเราไปด้วย",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S06",
+      "scene": "กฎบนรถไฟ",
+      "tc": "00:17+12–00:20+12",
+      "visual": "ภาพสมมติในป้ายรถไฟ คนชี้กระจกแล้วไอคอนสองคนดับคู่",
+      "camera": "ซูมเข้าป้ายคำเตือนสมมติ",
+      "acting": "ไอคอนหายพร้อมกัน",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "สาธิตกฎ",
+      "view": "รถไฟฟ้ากลางคืน",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T17"
+      ],
+      "environment": "T17",
+      "candidateFiles": [
+        "creative/environments/handoff/T17/scene.json"
+      ],
+      "assetNeeds": "ADAPT T17 เป็นรถไฟฟ้ากลางคืน • MISSING ป้ายสมมติ หน้าต่างแยกเงา มือถือ",
+      "sfx": "ตัดเสียงราง",
+      "bgm": "จังหวะจากล้อรถไฟ ลดใต้เสียงเล่า",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        422,
+        487
+      ],
+      "continuity": "คนถือมือถือมีเงา ผู้โดยสารข้างกันไม่มีเงา • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กดท้ายสั้น"
+    },
+    {
+      "id": "S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 492,
+      "f1": 575,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตั้มทำกะดึกที่ร้านปากซอยมาเกือบปี",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "กลับเสียงเล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตั้มทำกะดึกที่ร้านปากซอยมาเกือบปี",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S07",
+      "scene": "กะดึก",
+      "tc": "00:20+12–00:24+00",
+      "visual": "ร้านสะดวกซื้อปากซอย ไม่มีตราจริง มอเตอร์ไซค์ตั้มจอดหน้าไฟ",
+      "camera": "ผ่านตะกร้ารถมองเข้าร้าน",
+      "acting": "ตั้มจัดของหลังเคาน์เตอร์",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "pick"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "ก่อนเกิดเหตุ",
+      "view": "หน้าร้านปากซอย",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T34"
+      ],
+      "environment": "T34",
+      "candidateFiles": [
+        "creative/environments/handoff/T34/scene.json"
+      ],
+      "assetNeeds": "ADAPT T34 เป็นหน้าร้านปากซอย • MISSING หน้าร้านไร้ตรา รถตั้ม",
+      "sfx": "เครื่องทำความเย็นไกล",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        494,
+        571
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลับเสียงเล่า"
+    },
+    {
+      "id": "S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 576,
+      "f1": 647,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "กลัวผีไหม กลัวผ่อนรถไม่ทันครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ไม่พักนาน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "กลัวผีไหม กลัวผ่อนรถไม่ทันครับ",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_03_R2_S08",
+      "scene": "กะดึก",
+      "tc": "00:24+00–00:27+00",
+      "visual": "ตั้มพับใบผ่อนรถเก็บใต้ลิ้นชัก",
+      "camera": "มองจากหน้าเครื่องคิดเงินลงมือ",
+      "acting": "ถอนใจแล้วฉีกยิ้ม",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "pick"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "ก่อนเกิดเหตุ",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ใบผ่อนรถ",
+      "sfx": "ลิ้นชักปิด",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        578,
+        643
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ไม่พักนาน"
+    },
+    {
+      "id": "S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 648,
+      "f1": 743,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หลังชั้นขนม ตั้มมองจากเคาน์เตอร์ไม่เห็น",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นหลังชั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หลังชั้นขนม ตั้มมองจากเคาน์เตอร์ไม่เห็น",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S09",
+      "scene": "กะดึก",
+      "tc": "00:27+00–00:31+00",
+      "visual": "กว้างร้านจากหน้าประตู เคาน์เตอร์ซ้าย ชั้นขนมสูงกลาง ตู้แช่หลังขวา กระจกโค้งมุมบน",
+      "camera": "ยกจากตาตั้มผ่านขอบชั้นขึ้นเพดาน",
+      "acting": "ตั้มเงยตาไม่เงยคาง",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ตั้ม": "glance"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "ก่อนเกิดเหตุ",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ฮัมไฟสม่ำเสมอ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        650,
+        739
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นหลังชั้น"
+    },
+    {
+      "id": "S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 744,
+      "f1": 827,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แค่เหลือบมองกระจกโค้ง ก็เห็นหมด",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "มั่นใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แค่เหลือบมองกระจกโค้ง ก็เห็นหมด",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S10",
+      "scene": "กะดึก",
+      "tc": "00:31+00–00:34+12",
+      "visual": "กระจกโค้งสะท้อนตั้มหลังเคาน์เตอร์และลูกค้าถือถุงขนมที่มุมอับ",
+      "camera": "เห็นขอบวงเต็ม มีรอยบิ่นตำแหน่งสองนาฬิกา",
+      "acting": "ลูกค้าเอื้อมหยิบของ",
+      "motion": "pick",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ลูกค้า": "pick"
+      },
+      "cast": [
+        "ลูกค้า 26/26A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "ก่อนเกิดเหตุ",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "ตั้มและลูกค้า",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ถุงกรอบแกรบ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        746,
+        823
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • ตั้มและลูกค้า",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร มั่นใจ"
+    },
+    {
+      "id": "S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 828,
+      "f1": 899,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "รับถุงด้วยไหมครับพี่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงบริการจนชิน",
+      "syncEvents": [
+        [
+          834,
+          "scan"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "รับถุงด้วยไหมครับพี่",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S11",
+      "scene": "กะดึก",
+      "tc": "00:34+12–00:37+12",
+      "visual": "ตั้มยิ้มรับลูกค้าที่เอาขนมมาวาง",
+      "camera": "ระดับตาคนซื้อ เห็นป้ายชื่อตั้ม",
+      "acting": "ขยับถุงพร้อมส่ง",
+      "motion": "giveItem",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "giveItem"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT",
+        "ลูกค้า 26/26A ADAPT"
+      ],
+      "storyTime": "ก่อนเกิดเหตุ",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "เครื่องอ่านบาร์โค้ด",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        830,
+        895
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงบริการจนชิน"
+    },
+    {
+      "id": "S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 900,
+      "f1": 983,
+      "frames": 84,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คืนวันอังคาร ตีสองครึ่ง",
+      "delay": 14,
+      "voiceBudgetFrames": 66,
+      "direction": "พักให้เสียงประตูนำ",
+      "syncEvents": [
+        [
+          900,
+          "doorA"
+        ],
+        [
+          910,
+          "doorB"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คืนวันอังคาร ตีสองครึ่ง",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S12",
+      "scene": "ตีสองครึ่ง",
+      "tc": "00:37+12–00:41+00",
+      "visual": "คืนอังคาร 02:30 ประตูเลื่อนเปิด ผู้หญิงเสื้อเชิ้ตขาวเข้าร้าน",
+      "camera": "มองจากปลายชั้นไปหน้าร้าน บานกระจกใสไม่สะท้อนเธอ",
+      "acting": "หญิงก้าวผ่านธรณี",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "f3.walk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ติ๊งต่องสองระดับพร้อมมอเตอร์",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 14f ท้าย 4f",
+      "lead": 14,
+      "tail": 4,
+      "voiceWindow": [
+        914,
+        979
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พักให้เสียงประตูนำ"
+    },
+    {
+      "id": "S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 984,
+      "f1": 1055,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ผู้หญิงเสื้อขาวเดินผ่านตู้แช่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เริ่มช้า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ผู้หญิงเสื้อขาวเดินผ่านตู้แช่",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S13",
+      "scene": "ตีสองครึ่ง",
+      "tc": "00:41+00–00:44+00",
+      "visual": "หญิงเดินไปตู้แช่ ตั้มจัดซองลูกอมที่ปลายเคาน์เตอร์",
+      "camera": "ตามด้านข้างชั้นขนม ย้ายชัดไปตั้ม",
+      "acting": "หญิงชะลอ ตั้มเหลือบ",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "f3.walk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ฝีเท้าหยุด เสียงซอง",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        986,
+        1051
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เริ่มช้า"
+    },
+    {
+      "id": "S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 1056,
+      "f1": 1139,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้ายข้างหลังยังสะท้อนเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ชี้ให้มองป้าย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้ายข้างหลังยังสะท้อนเลยครับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S14",
+      "scene": "ตีสองครึ่ง",
+      "tc": "00:44+00–00:47+12",
+      "visual": "ไหล่เสื้อขาวอยู่หน้าบานใส เห็นเงาป้ายลดราคาด้านหลัง แต่ไม่มีเงาเธอ",
+      "camera": "จากแนวตาตั้ม ครอปเฉพาะบานกับไหล่",
+      "acting": "หญิงหยุดเต็มจังหวะ",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "freeze"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "บานตู้แช่เห็นป้าย ไม่มีหญิงเสื้อขาว",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ตู้แช่ตัดการทำงาน",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1058,
+        1135
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • บานตู้แช่เห็นป้าย ไม่มีหญิงเสื้อขาว",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชี้ให้มองป้าย"
+    },
+    {
+      "id": "S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 1140,
+      "f1": 1187,
+      "frames": 48,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่เธอไม่มีเงา",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "จบเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่เธอไม่มีเงา",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S15",
+      "scene": "ตีสองครึ่ง",
+      "tc": "00:47+12–00:49+12",
+      "visual": "ค้างบานเดิม ไหล่เลื่อนพ้น ป้ายยังสะท้อน",
+      "camera": "ล็อกเฟรมห้ามเพิ่มเงาคน",
+      "acting": "หญิงหันออก",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "glance"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "บานตู้แช่เห็นป้าย ไม่มีหญิงเสื้อขาว",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "เหลือฮัมไฟ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1142,
+        1183
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • บานตู้แช่เห็นป้าย ไม่มีหญิงเสื้อขาว",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร จบเบา"
+    },
+    {
+      "id": "S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 1188,
+      "f1": 1259,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เธอเดินมาตัวเปล่า แล้วถามว่า…",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "อย่าเล่นเสียงผี",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เธอเดินมาตัวเปล่า แล้วถามว่า…",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S16",
+      "scene": "ตีสองครึ่ง",
+      "tc": "00:49+12–00:52+12",
+      "visual": "หญิงมาหยุดหน้าเครื่องคิดเงิน มือเปล่า",
+      "camera": "ต่ำจากช่องสแกนขึ้นหน้า",
+      "acting": "ก้มมองตั้ม",
+      "motion": "stop",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "stop"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ไม่มีเสียงสแกน",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1190,
+        1255
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อย่าเล่นเสียงผี"
+    },
+    {
+      "id": "S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 1260,
+      "f1": 1331,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "น้องคะ… พี่ดูแปลก ๆ ไหม",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามอย่างคนไม่แน่ใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "น้องคะ… พี่ดูแปลก ๆ ไหม",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S17",
+      "scene": "คำถาม",
+      "tc": "00:52+12–00:55+12",
+      "visual": "หญิงมองตั้มผ่านเคาน์เตอร์",
+      "camera": "ใกล้ตรงตา รักษาระยะไว้เทียบตอนเช้า",
+      "acting": "ยกคิ้วเล็กน้อย",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "talk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "หญิงเสื้อขาว",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "อากาศนิ่ง",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1262,
+        1327
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามอย่างคนไม่แน่ใจ"
+    },
+    {
+      "id": "S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1332,
+      "f1": 1439,
+      "frames": 108,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เมื่อกี้เดินผ่านป้ายรถเมล์ ไม่มีใครสบตาพี่เลย",
+      "delay": 2,
+      "voiceBudgetFrames": 102,
+      "direction": "แผ่วตอนท้าย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เมื่อกี้เดินผ่านป้ายรถเมล์ ไม่มีใครสบตาพี่เลย",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S18",
+      "scene": "คำถาม",
+      "tc": "00:55+12–01:00+00",
+      "visual": "หญิงหันไปทางป้ายรถเมล์นอกประตูแล้วหันกลับ",
+      "camera": "ตามเพียงสายตา ไม่คัตไปอดีต",
+      "acting": "ยิ้มเก้อ",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "glance"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "หญิงเสื้อขาว",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "รถไกลผ่านร้าน",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1334,
+        1435
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร แผ่วตอนท้าย"
+    },
+    {
+      "id": "S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1440,
+      "f1": 1487,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นอาการที่หญิงมองไม่เห็น",
+      "syncEvents": [
+        [
+          1458,
+          "crinkle"
+        ]
+      ],
+      "takeId": "BANK54_P04_03_R2_S19",
+      "scene": "คำถาม",
+      "tc": "01:00+00–01:02+00",
+      "visual": "หลังเคาน์เตอร์ นิ้วตั้มบีบมุมถุงจนยับ",
+      "camera": "ตรงมือที่บังไว้ใต้ขอบโต๊ะ",
+      "acting": "นิ้วหยุดเมื่อถุงเริ่มดัง",
+      "motion": "grab",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "grab"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "พลาสติกเบามาก",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1488,
+      "f1": 1571,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่แปลกเลยครับพี่ พี่แค่ดูเหนื่อย ๆ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "นุ่มแบบปลอบลูกค้า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่แปลกเลยครับพี่ พี่แค่ดูเหนื่อย ๆ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S20",
+      "scene": "คำถาม",
+      "tc": "01:02+00–01:05+12",
+      "visual": "ตั้มยิ้มเหมือนตอนรับลูกค้าคนแรก",
+      "camera": "มุมเดียวกับตอนถามรับถุง",
+      "acting": "ผ่อนคิ้ว สบตาตรง",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "talk"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT",
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ฮัมไฟ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1490,
+        1567
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร นุ่มแบบปลอบลูกค้า"
+    },
+    {
+      "id": "S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1572,
+      "f1": 1643,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เพิ่งเลิกงานใช่ไหมครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามปกติ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เพิ่งเลิกงานใช่ไหมครับ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S21",
+      "scene": "คำถาม",
+      "tc": "01:05+12–01:08+12",
+      "visual": "เขาดันกล่องลูกอมให้ตรง ไม่มองกระจกอีก",
+      "camera": "ข้ามไหล่หญิงเห็นตั้มครึ่งตัว",
+      "acting": "มือว่างจัดกล่อง",
+      "motion": "push",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "push"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT",
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "กระดาษกล่องไถเบา",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1574,
+        1639
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามปกติ"
+    },
+    {
+      "id": "S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1644,
+      "f1": 1751,
+      "frames": 108,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยเงียบเกือบห้าวินาที",
+      "syncEvents": [
+        [
+          1740,
+          "compressor"
+        ]
+      ],
+      "takeId": "BANK54_P04_03_R2_S22",
+      "scene": "คำถาม",
+      "tc": "01:08+12–01:13+00",
+      "visual": "หญิงจ้องตั้ม ทั้งสองนิ่ง รอยยิ้มเพิ่งมาในช่วงท้าย",
+      "camera": "ล็อกคู่เฉียงผ่านป้ายราคา ไม่ตัดหนี",
+      "acting": "หญิงเริ่มคลายคิ้วที่วินาทีสี่",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "freeze"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "ตู้แช่เริ่มทำงานท้ายช็อต",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 108f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1752,
+      "f1": 1835,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ขอบใจนะ พี่นึกว่าพี่เป็นอะไรไป",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "โล่งใจจริง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ขอบใจนะ พี่นึกว่าพี่เป็นอะไรไป",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S23",
+      "scene": "คำถาม",
+      "tc": "01:13+00–01:16+12",
+      "visual": "หญิงยิ้มโล่งใจ หันกลับทางเดิน",
+      "camera": "เลื่อนตามไหล่ช้า ๆ",
+      "acting": "ไหล่ลดลง",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "talk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "หญิงเสื้อขาว",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "เสียงตู้แช่กลับปกติ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1754,
+        1831
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร โล่งใจจริง"
+    },
+    {
+      "id": "S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1836,
+      "f1": 1907,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เธอเดินอ้อมชั้นขนมไปทางประตู",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลงทางประตู",
+      "syncEvents": [
+        [
+          1892,
+          "stepsStop"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เธอเดินอ้อมชั้นขนมไปทางประตู",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S24",
+      "scene": "เสียงประตู",
+      "tc": "01:16+12–01:19+12",
+      "visual": "หญิงเดินเลียบชั้นขนมไปทางประตู หายหลังชั้น",
+      "camera": "มุมตั้ม หยุดตามเมื่อชั้นบังทั้งตัว",
+      "acting": "หญิงก้าวพ้นแนวสายตา",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "f3.walk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ถุงขนม ลูกอม",
+      "sfx": "รองเท้าหยุดก่อนเสียงประตู",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1838,
+        1903
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลงทางประตู"
+    },
+    {
+      "id": "S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1908,
+      "f1": 1979,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตั้มนี่แทบทรุด ก้มลงเช็ดเหงื่อ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หายใจตาม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตั้มนี่แทบทรุด ก้มลงเช็ดเหงื่อ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S25",
+      "scene": "เสียงประตู",
+      "tc": "01:19+12–01:22+12",
+      "visual": "ตั้มย่อหลังเคาน์เตอร์หยิบผ้าซับเหงื่อ",
+      "camera": "กดลงจนขอบเคาน์เตอร์บังประตูและกระจก",
+      "acting": "ตัวงอ มือซ้ายจับขอบ",
+      "motion": "squat",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "squat"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ผ้า ถุงขนม ลูกอม",
+      "sfx": "หายใจทางปาก",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        1910,
+        1975
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หายใจตาม"
+    },
+    {
+      "id": "S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1980,
+      "f1": 2027,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ใส่เสียงบอกทิศเข้าออก",
+      "syncEvents": [
+        [
+          1980,
+          "doorA"
+        ],
+        [
+          1990,
+          "doorB"
+        ]
+      ],
+      "takeId": "BANK54_P04_03_R2_S26",
+      "scene": "เสียงประตู",
+      "tc": "01:22+12–01:24+12",
+      "visual": "ค้างใต้เคาน์เตอร์ เห็นตั้มกับถุงยับเท่านั้น",
+      "camera": "ไม่ให้แนวสายตาผ่านขอบโต๊ะ",
+      "acting": "ตั้มชะงักฟัง",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ตั้ม": "freeze"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ผ้า ถุงขนม ลูกอม",
+      "sfx": "ติ๊งต่องชุดเดิมกับมอเตอร์หนึ่งรอบ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S12"
+      ]
+    },
+    {
+      "id": "S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 2028,
+      "f1": 2087,
+      "frames": 60,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไปซะที…",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "คิดในใจ ไม่ออกเสียงในร้าน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไปซะที…",
+      "emotion": "deadpan",
+      "takeId": "BANK54_P04_03_R2_S27",
+      "scene": "เสียงประตู",
+      "tc": "01:24+12–01:27+00",
+      "visual": "ตั้มพิงลิ้นชัก ผ้าอยู่ในมือ",
+      "camera": "ใกล้แก้มใต้โต๊ะ",
+      "acting": "หลับตาถอนใจ",
+      "motion": "shrug",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "shrug"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ผ้า ถุงขนม ลูกอม",
+      "sfx": "ลมหายใจผ่อน",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2030,
+        2083
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร คิดในใจ ไม่ออกเสียงในร้าน"
+    },
+    {
+      "id": "S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตั้มลุกขึ้นมาดูกระจกอีกที",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เว้นเล็กน้อย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตั้มลุกขึ้นมาดูกระจกอีกที",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S28",
+      "scene": "เสียงประตู",
+      "tc": "01:27+00–01:30+00",
+      "visual": "ตั้มพับผ้า เก็บถุงยับแล้วลุกขึ้นหลังผ่านไปครู่หนึ่ง",
+      "camera": "ตัดข้ามเวลาที่มือเก็บผ้า เงยตามหน้า",
+      "acting": "ตั้มลุกและเหลือบขึ้น",
+      "motion": "riseFront",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "riseFront"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ผ้า ถุงขนม ลูกอม",
+      "sfx": "เสียงขวดพ้นตู้แช่ไกล",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2090,
+        2155
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นเล็กน้อย"
+    },
+    {
+      "id": "S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 2160,
+      "f1": 2243,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เห็นไรเดอร์ถือขวดเดินมา มีเงาชัดเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ผ่อนให้คนดูโล่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เห็นไรเดอร์ถือขวดเดินมา มีเงาชัดเลย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S29",
+      "scene": "คนเป็น",
+      "tc": "01:30+00–01:33+12",
+      "visual": "กระจกโค้งเต็มวง เห็นตั้มกับไรเดอร์ถือขวด มุมอับว่าง",
+      "camera": "ซ้ำ S10 รอยบิ่นเดิม ไม่กลับซ้ำ",
+      "acting": "ไรเดอร์เดินจากตู้มาหน้าเคาน์เตอร์",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ไรเดอร์": "f3.walk"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "ตั้มและไรเดอร์",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ขวดน้ำ",
+      "sfx": "ขวดกระทบซิปเสื้อ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2162,
+        2239
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • ตั้มและไรเดอร์",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S10"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ผ่อนให้คนดูโล่ง"
+    },
+    {
+      "id": "S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 2244,
+      "f1": 2315,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หลังชั้นขนมก็ว่างแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "สรุปตามที่ตั้มเชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หลังชั้นขนมก็ว่างแล้ว",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S30",
+      "scene": "คนเป็น",
+      "tc": "01:33+12–01:36+12",
+      "visual": "ครอปจากกระจกวงเดิมเฉพาะหลังชั้น เห็นพื้นกับป้าย ไม่มีคน",
+      "camera": "ดันเข้าในเนื้อกระจก ให้ขอบโค้งค้างด้านบน",
+      "acting": "ไม่มีการเคลื่อนไหวในช่องนั้น",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "ครอปมุมอับ ไม่มีคน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ขวดน้ำ",
+      "sfx": "เสียงตู้ต่อ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2246,
+        2311
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • ครอปมุมอับ ไม่มีคน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S29"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สรุปตามที่ตั้มเชื่อ"
+    },
+    {
+      "id": "S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 2316,
+      "f1": 2387,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เจอคนเป็น ตั้มเลยเผลอปากไว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เหมือนเพื่อนเล่า",
+      "syncEvents": [
+        [
+          2369,
+          "scan"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เจอคนเป็น ตั้มเลยเผลอปากไว",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S31",
+      "scene": "คนเป็น",
+      "tc": "01:36+12–01:39+12",
+      "visual": "ไรเดอร์วางขวดหน้าเครื่อง ยืนเยื้องปลายเคาน์เตอร์ฝั่งทางเดิน",
+      "camera": "กว้างข้างเคาน์เตอร์ เห็นช่องมองเฉียงของไรเดอร์",
+      "acting": "ตั้มรับขวด ไรเดอร์ล้วงกระเป๋า",
+      "motion": "giveItem",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ไรเดอร์": "giveItem"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ขวดน้ำ",
+      "sfx": "สแกนเหมือนต้นเรื่อง",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2318,
+        2383
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S11"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เหมือนเพื่อนเล่า"
+    },
+    {
+      "id": "S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 2388,
+      "f1": 2471,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พี่มาได้จังหวะมาก ผมเกือบแย่แล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ถอนใจก่อนเล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พี่มาได้จังหวะมาก ผมเกือบแย่แล้ว",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S32",
+      "scene": "คนเป็น",
+      "tc": "01:39+12–01:43+00",
+      "visual": "ตั้มหัวเราะแห้งหันมาทางไรเดอร์",
+      "camera": "ชิดหน้า ไม่เห็นหลังชั้น",
+      "acting": "ยิ้มเก้อ ผ่อนมือ",
+      "motion": "laugh",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "laugh"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ขวดน้ำ",
+      "sfx": "ตู้แช่เงียบลง",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2390,
+        2467
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถอนใจก่อนเล่า"
+    },
+    {
+      "id": "S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 2472,
+      "f1": 2543,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เมื่อกี้ผมยืนคุยกับผีครับพี่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เล่าเป็นเรื่องขำ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เมื่อกี้ผมยืนคุยกับผีครับพี่",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S33",
+      "scene": "คนเป็น",
+      "tc": "01:43+00–01:46+00",
+      "visual": "ตั้มเหลือบทางตู้แช่ พูดดังพอคนหลังชั้นได้ยิน",
+      "camera": "มองข้ามไหล่ไรเดอร์",
+      "acting": "ตั้มยักคิ้ว",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "talk"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ขวดน้ำ",
+      "sfx": "ฮัมไฟเบา",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2474,
+        2539
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เล่าเป็นเรื่องขำ"
+    },
+    {
+      "id": "S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2544,
+      "f1": 2627,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เสื้อขาว ๆ น่ะ ไม่มีเงาในตู้แช่เลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "มั่นใจว่ารอดแล้ว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เสื้อขาว ๆ น่ะ ไม่มีเงาในตู้แช่เลย",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S34",
+      "scene": "คนเป็น",
+      "tc": "01:46+00–01:49+12",
+      "visual": "ขวดยังตั้งที่จุดสแกน ไรเดอร์ชะงัก",
+      "camera": "ตามขวดไปมือที่หยิบธนบัตร",
+      "acting": "ไรเดอร์ค้างมือขวา",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ไรเดอร์": "freeze"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ธนบัตร ขวดน้ำ",
+      "sfx": "ธนบัตรเสียดกระเป๋า",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2546,
+        2623
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร มั่นใจว่ารอดแล้ว"
+    },
+    {
+      "id": "S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2628,
+      "f1": 2699,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คนที่ยืนอยู่หลังชั้นขนมน่ะเหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามยืนยัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คนที่ยืนอยู่หลังชั้นขนมน่ะเหรอ",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S35",
+      "scene": "คนเป็น",
+      "tc": "01:49+12–01:52+12",
+      "visual": "ไรเดอร์หันกลับทางชั้นขนม เห็นเพียงสายตา",
+      "camera": "จากหลังตั้มผ่านไหล่ไรเดอร์ ปลายชั้นบังหญิง",
+      "acting": "มองแล้วหันมาถาม",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ไรเดอร์": "glance"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ไรเดอร์",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ธนบัตร ขวดน้ำ",
+      "sfx": "ถอนเสียงพื้น",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2630,
+        2695
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามยืนยัน"
+    },
+    {
+      "id": "S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2700,
+      "f1": 2771,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "น้อง… หันมาดูเองสิ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชี้ด้วยความงง ไม่ขู่",
+      "syncEvents": [
+        [
+          2708,
+          "note"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "น้อง… หันมาดูเองสิ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S36",
+      "scene": "หลังชั้นขนม",
+      "tc": "01:52+12–01:55+12",
+      "visual": "ไรเดอร์ถือแบงก์ค้าง หันไปชี้พ้นขอบภาพ",
+      "camera": "ชิดหน้าไรเดอร์ ตัดก่อนเห็นปลายทาง",
+      "acting": "มือขวาค้างเหนือกระเป๋า ซ้ายชี้",
+      "motion": "point",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ไรเดอร์": "point"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ไรเดอร์",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน ธนบัตร ขวดน้ำ",
+      "sfx": "กระดาษธนบัตรขยับ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2702,
+        2767
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชี้ด้วยความงง ไม่ขู่"
+    },
+    {
+      "id": "S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2772,
+      "f1": 2819,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นก่อนมองซ้ำ",
+      "syncEvents": [],
+      "takeId": "BANK54_P04_03_R2_S37",
+      "scene": "หลังชั้นขนม",
+      "tc": "01:55+12–01:57+12",
+      "visual": "ตั้มตาค้าง ค่อยเงยขึ้น",
+      "camera": "ใกล้ดวงตา ห้ามใส่ภาพผีในตา",
+      "acting": "คางไม่ขยับ",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ตั้ม": "freeze"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ฮัมไฟเงียบฉับ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2820,
+      "f1": 2891,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ในกระจก ตรงนั้นก็ยังว่างครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ยืนยันสิ่งที่เห็น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ในกระจก ตรงนั้นก็ยังว่างครับ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S38",
+      "scene": "หลังชั้นขนม",
+      "tc": "01:57+12–02:00+12",
+      "visual": "ครอปช่องเดิมในกระจกโค้ง ป้ายกับพื้นยังว่าง",
+      "camera": "องศาเดียวกับ S30 เท่านั้น",
+      "acting": "ไม่มีร่างหรือเงาหญิง",
+      "motion": null,
+      "motionStatus": "MANUAL",
+      "motionByActor": {},
+      "cast": [],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "ครอปมุมอับ ไม่มีคน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "อากาศอื้อเบา",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2822,
+        2887
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • ครอปมุมอับ ไม่มีคน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S30"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ยืนยันสิ่งที่เห็น"
+    },
+    {
+      "id": "S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2892,
+      "f1": 2963,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูพบแขนเสื้อเอง",
+      "syncEvents": [
+        [
+          2932,
+          "packet"
+        ]
+      ],
+      "takeId": "BANK54_P04_03_R2_S39",
+      "scene": "หลังชั้นขนม",
+      "tc": "02:00+12–02:03+12",
+      "visual": "ตัดจากช่องว่างไปแนวมองตรงของไรเดอร์ เห็นชายแขนขาวที่จุดเดียวกัน",
+      "camera": "ผ่านปลายชั้นจากขวา มีขอบซองขนมเป็นหลักเทียบ",
+      "acting": "หญิงยืนนิ่ง",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "freeze"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ซองดังหนึ่งครั้ง",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 72f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 2964,
+      "f1": 3059,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เสียงประตูเมื่อกี้… คือพี่ไรเดอร์เดินเข้า",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "หนักที่เข้า",
+      "syncEvents": [
+        [
+          2964,
+          "doorA"
+        ],
+        [
+          2974,
+          "doorB"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เสียงประตูเมื่อกี้… คือพี่ไรเดอร์เดินเข้า",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S40",
+      "scene": "ใครเปิดประตู",
+      "tc": "02:03+12–02:07+12",
+      "visual": "ย้อนเสียงเดิมแต่เปิดมุมใหม่ ไรเดอร์เดินเข้าประตู หญิงหยุดหลังชั้น ตั้มอยู่ต่ำกว่าขอบโต๊ะ",
+      "camera": "มุมสูงด้านใน เห็นเหตุพร้อมกันสามตำแหน่ง",
+      "acting": "ไรเดอร์ก้าวเข้า หญิงอยู่กับที่",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ไรเดอร์": "f3.walk"
+      },
+      "cast": [
+        "ไรเดอร์ 21/21A ADAPT",
+        "หญิงเสื้อขาว 14/14A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "ย้อน S26",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": true,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ติ๊งต่องซ้ำครั้งที่สองแบบย้อนความจำ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        2966,
+        3055
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S26"
+      ],
+      "soundRefs": [
+        "S26"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หนักที่เข้า"
+    },
+    {
+      "id": "S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 3060,
+      "f1": 3143,
+      "frames": 84,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูต่อภาพเองก่อนเสียงก้าว",
+      "syncEvents": [],
+      "takeId": "BANK54_P04_03_R2_S41",
+      "scene": "ใครเปิดประตู",
+      "tc": "02:07+12–02:11+00",
+      "visual": "กลับปัจจุบัน ตั้มก้มจากกระจกมาหาปลายชั้น",
+      "camera": "ลดกล้องจากกรอบนูนลงชั้นจริง",
+      "acting": "ไรเดอร์ลดมือซ้าย ถอยข้าง",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "ตั้ม": "glance"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT",
+        "ไรเดอร์ 21/21A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ไม่มีเสียงประตูเพิ่ม",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 84f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หญิงยังอยู่ในร้าน ไรเดอร์เห็นจากปลายเคาน์เตอร์ ตั้มมองตรงไม่ถึง • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S42",
+      "shotIds": [
+        "S42"
+      ],
+      "f0": 3144,
+      "f1": 3215,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่มีเสียงกระแทกหลอก",
+      "syncEvents": [
+        [
+          3164,
+          "step"
+        ]
+      ],
+      "takeId": "BANK54_P04_03_R2_S42",
+      "scene": "ใครเปิดประตู",
+      "tc": "02:11+00–02:14+00",
+      "visual": "ผู้หญิงเสื้อขาวก้าวพ้นขอบชั้น เข้าสายตาตั้ม",
+      "camera": "ค้างหลังตั้ม ดึงชัดเข้าหน้าเธอ",
+      "acting": "ไม่ยิ้ม สบตาตั้ม",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "f3.walk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ก้าวเดียวแล้วเงียบ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 72f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S43",
+      "shotIds": [
+        "S43"
+      ],
+      "f0": 3216,
+      "f1": 3311,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไหนเมื่อกี้น้องบอกว่า… พี่ไม่แปลกไงคะ",
+      "delay": 2,
+      "voiceBudgetFrames": 88,
+      "direction": "สุภาพเหมือนเดิม ลดเสียงท้าย",
+      "syncEvents": [
+        [
+          3308,
+          "black"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไหนเมื่อกี้น้องบอกว่า… พี่ไม่แปลกไงคะ",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S43",
+      "scene": "ใครเปิดประตู",
+      "tc": "02:14+00–02:18+00",
+      "visual": "ใบหน้าหญิงมุมเดียวกับคำถามแรก แสงร้านยังปกติ",
+      "camera": "นิ่งตรงตา ดำหลังพยางค์ท้าย",
+      "acting": "เอียงหน้านิดเดียว",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "หญิงเสื้อขาว": "talk"
+      },
+      "cast": [
+        "หญิงเสื้อขาว 14/14A ADAPT"
+      ],
+      "storyTime": "อังคาร 02:30 เป็นต้นไป",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "หญิงเสื้อขาว",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ตัดฮัมท้ายช็อต",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 6f",
+      "lead": 2,
+      "tail": 6,
+      "voiceWindow": [
+        3218,
+        3305
+      ],
+      "continuity": "เคาน์เตอร์ซ้าย ชั้นขนมกลาง ตู้แช่หลังขวา หญิงไม่มีภาพสะท้อน • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S17"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สุภาพเหมือนเดิม ลดเสียงท้าย"
+    },
+    {
+      "id": "S44",
+      "shotIds": [
+        "S44"
+      ],
+      "f0": 3312,
+      "f1": 3383,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หกโมงเช้า เมย์มาเปลี่ยนกะ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลับเสียงเล่า",
+      "syncEvents": [
+        [
+          3312,
+          "doorA"
+        ],
+        [
+          3322,
+          "doorB"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หกโมงเช้า เมย์มาเปลี่ยนกะ",
+      "emotion": "normal",
+      "takeId": "BANK54_P04_03_R2_S44",
+      "scene": "เปลี่ยนกะ",
+      "tc": "02:18+00–02:21+00",
+      "visual": "หกโมงเช้า แสงฟ้าแทนดำ เมย์เปิดประตูอัตโนมัติเข้าร้าน",
+      "camera": "แนวประตูเหมือนตอนตีสองครึ่ง",
+      "acting": "เมย์เดินเข้าพร้อมกระเป๋า",
+      "motion": "f3.walk",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เมย์": "f3.walk"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ติ๊งต่องชุดเดิม รถเช้าไกล",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3314,
+        3379
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [
+        "S12"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลับเสียงเล่า"
+    },
+    {
+      "id": "S45",
+      "shotIds": [
+        "S45"
+      ],
+      "f0": 3384,
+      "f1": 3467,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อ้าว พี่ตั้ม วันนี้ไม่รีบกลับเหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เมย์สนิทใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อ้าว พี่ตั้ม วันนี้ไม่รีบกลับเหรอ",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S45",
+      "scene": "เปลี่ยนกะ",
+      "tc": "02:21+00–02:24+12",
+      "visual": "เคาน์เตอร์เดิมเก็บของแล้ว ตั้มยิ้มรอ เห็นตัวจริงตรงหน้า",
+      "camera": "มุมเมย์ ไม่มีผิวสะท้อนอื่นในกรอบ",
+      "acting": "เมย์หัวเราะทัก ตั้มยืนเฉย",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "เมย์": "talk"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "เมย์",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "เสียงหน้าร้านยามเช้า",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3386,
+        3463
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เมย์สนิทใจ"
+    },
+    {
+      "id": "S46",
+      "shotIds": [
+        "S46"
+      ],
+      "f0": 3468,
+      "f1": 3539,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก็รอส่งกะให้เมย์ไง",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ตอบปกติ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก็รอส่งกะให้เมย์ไง",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S46",
+      "scene": "เปลี่ยนกะ",
+      "tc": "02:24+12–02:27+12",
+      "visual": "ตั้มยิ้ม ยืนตำแหน่งเดิมหลังเครื่อง",
+      "camera": "ตรงระดับตาเมย์",
+      "acting": "เอียงหน้าเหมือนหญิงเมื่อคืน",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "talk"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ฮัมไฟคุ้นหู",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3470,
+        3535
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ตอบปกติ"
+    },
+    {
+      "id": "S47",
+      "shotIds": [
+        "S47"
+      ],
+      "f0": 3540,
+      "f1": 3611,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ว่าแต่… พี่ดูแปลก ๆ ไหม",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ใช้จังหวะเดียวกับคำถามผู้หญิง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ว่าแต่… พี่ดูแปลก ๆ ไหม",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S47",
+      "scene": "เปลี่ยนกะ",
+      "tc": "02:27+12–02:30+12",
+      "visual": "ค้างใบหน้าตั้มระยะเดียวกับหญิงตอนถาม",
+      "camera": "ขยับเข้าเล็กน้อยก่อนหยุด",
+      "acting": "ตั้มยังยิ้ม",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "ตั้ม": "talk"
+      },
+      "cast": [
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ตั้ม",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ตู้แช่ตัด",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3542,
+        3607
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S17"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ใช้จังหวะเดียวกับคำถามผู้หญิง"
+    },
+    {
+      "id": "S48",
+      "shotIds": [
+        "S48"
+      ],
+      "f0": 3612,
+      "f1": 3671,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่แทรกผู้เล่า",
+      "syncEvents": [],
+      "takeId": "BANK54_P04_03_R2_S48",
+      "scene": "เปลี่ยนกะ",
+      "tc": "02:30+12–02:33+00",
+      "visual": "เมย์ยิ้มเกือบตอบ เหลือบขึ้นโดยไม่เงยคาง",
+      "camera": "ชิดตาเมย์",
+      "acting": "ปลายนิ้วกำสายกระเป๋า",
+      "motion": "glance",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เมย์": "glance"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "สายผ้าเสียด",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 60f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S49",
+      "shotIds": [
+        "S49"
+      ],
+      "f0": 3672,
+      "f1": 3767,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ในกระจกมีแค่เมย์… หลังเคาน์เตอร์ว่างเปล่า",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ให้เห็นก่อนพูด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ในกระจกมีแค่เมย์… หลังเคาน์เตอร์ว่างเปล่า",
+      "emotion": "suspense",
+      "takeId": "BANK54_P04_03_R2_S49",
+      "scene": "คนในกระจก",
+      "tc": "02:33+00–02:37+00",
+      "visual": "กระจกโค้งจากจุดเมย์ เห็นเมย์คนเดียว ด้านหลังเครื่องว่างสนิท",
+      "camera": "เห็นทั้งวง ป้ายราคาและขอบเครื่องยืนยันตำแหน่ง",
+      "acting": "เงาเมย์จับสายกระเป๋าตามตัวจริง • ยึดขอบเครื่องและป้ายราคาเทียบตำแหน่งเดิมของตั้ม",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เมย์": "freeze"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "ผู้เล่า",
+      "mirrorNote": "เมย์เท่านั้น",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ฮัมไฟ ไม่มีดนตรี",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3674,
+        3763
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • เมย์เท่านั้น",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S10"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ให้เห็นก่อนพูด"
+    },
+    {
+      "id": "S50",
+      "shotIds": [
+        "S50"
+      ],
+      "f0": 3768,
+      "f1": 3815,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นให้คนดูรอคำตอบ",
+      "syncEvents": [],
+      "takeId": "BANK54_P04_03_R2_S50",
+      "scene": "คนในกระจก",
+      "tc": "02:37+00–02:39+00",
+      "visual": "เมย์ลดตาลง เห็นตั้มตัวจริงยังยืนที่เดิม",
+      "camera": "จากไหล่เมย์ ย้ำที่ว่างในภาพก่อน",
+      "acting": "เมย์คลายมือ ฝืนยิ้ม • ยึดขอบเครื่องและป้ายราคาเทียบตำแหน่งเดิมของตั้ม",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เมย์": "freeze"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "—",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ลมหายใจเบา",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "งดพากย์ 48f",
+      "lead": 0,
+      "tail": 0,
+      "voiceWindow": null,
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "คัต",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [],
+      "soundRefs": []
+    },
+    {
+      "id": "S51",
+      "shotIds": [
+        "S51"
+      ],
+      "f0": 3816,
+      "f1": 3887,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่แปลกเลยค่ะพี่ตั้ม",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พยายามให้เสียงนิ่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่แปลกเลยค่ะพี่ตั้ม",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S51",
+      "scene": "คนในกระจก",
+      "tc": "02:39+00–02:42+00",
+      "visual": "เมย์สบตาตั้ม ปั้นยิ้มบริการแบบเดียวกับตั้มเมื่อคืน",
+      "camera": "ใกล้ตรงตาเมย์",
+      "acting": "ไม่หลบตา ไม่ถอย",
+      "motion": "talk",
+      "motionStatus": "ADAPT",
+      "motionByActor": {
+        "เมย์": "talk"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "เมย์",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "เสียงห้องเบา",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 4f",
+      "lead": 2,
+      "tail": 4,
+      "voiceWindow": [
+        3818,
+        3883
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "ค้างต่อ",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S20"
+      ],
+      "soundRefs": [],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พยายามให้เสียงนิ่ง"
+    },
+    {
+      "id": "S52",
+      "shotIds": [
+        "S52"
+      ],
+      "f0": 3888,
+      "f1": 3995,
+      "frames": 108,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พี่แค่ดูเหนื่อย ๆ … เหมือนคนไม่ได้นอน",
+      "delay": 2,
+      "voiceBudgetFrames": 92,
+      "direction": "เมย์พูดเบา ใช้ทำนองตอบแบบตั้ม",
+      "syncEvents": [
+        [
+          3984,
+          "compressor"
+        ],
+        [
+          3993,
+          "black"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พี่แค่ดูเหนื่อย ๆ … เหมือนคนไม่ได้นอน",
+      "emotion": "conversational",
+      "takeId": "BANK54_P04_03_R2_S52",
+      "scene": "คนในกระจก",
+      "tc": "02:42+00–02:46+12",
+      "visual": "ตั้มยิ้มค้าง เมย์ยังยิ้มตอบ ตัดดำก่อนรู้ผล",
+      "camera": "คู่เฉียงเหมือนตอนหญิงจ้องตั้ม",
+      "acting": "เมย์กำสายกระเป๋านอกกรอบ",
+      "motion": "freeze",
+      "motionStatus": "READY",
+      "motionByActor": {
+        "เมย์": "freeze"
+      },
+      "cast": [
+        "เมย์ 02/02A ADAPT",
+        "ตั้ม 13/13A ADAPT"
+      ],
+      "storyTime": "อังคาร 06:00",
+      "view": "ร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ",
+      "voiceSource": "เมย์",
+      "mirrorNote": "หลบผิวสะท้อน",
+      "playback": false,
+      "environmentLayers": [
+        "T38"
+      ],
+      "environment": "T38",
+      "candidateFiles": [
+        "creative/environments/handoff/T38/scene.json"
+      ],
+      "assetNeeds": "ADAPT T38 เป็นร้านสะดวกซื้อ ใช้เฉพาะแนวเคาน์เตอร์เป็นต้นแบบ • MISSING ฉากร้าน ชั้นขนม ประตู ตู้แช่ กระจกโค้งแยกเงา เครื่องคิดเงิน",
+      "sfx": "ตู้แช่กลับมาทำงานก่อนดำ",
+      "bgm": "ใช้เสียงร้านจริง งดดนตรีและเสียงหลอกตอนเห็นผี",
+      "pause": "หัว 2f ท้าย 14f",
+      "lead": 2,
+      "tail": 14,
+      "voiceWindow": [
+        3890,
+        3981
+      ],
+      "continuity": "เมย์ฝั่งลูกค้า ตั้มหลังเครื่อง ไม่มีเงาตั้ม งดเผยก่อน S49 • หลบผิวสะท้อน",
+      "transition": "ตัดดำท้าย",
+      "renderReady": false,
+      "status": "HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง",
+      "pictureRefs": [
+        "S22"
+      ],
+      "soundRefs": [
+        "S22"
+      ],
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เมย์พูดเบา ใช้ทำนองตอบแบบตั้ม"
+    }
+  ],
+  "takes": [
+    {
+      "id": "BANK54_P04_03_R2_S01",
+      "shotIds": [
+        "S01"
+      ],
+      "f0": 0,
+      "f1": 71,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "น้อง… หันมาดูเองสิ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชี้ด้วยความงง ไม่ขู่",
+      "syncEvents": [
+        [
+          8,
+          "note"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "น้อง… หันมาดูเองสิ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชี้ด้วยความงง ไม่ขู่",
+      "cacheKey": "17581d1c9593cc34de00640b0af18b6b79a7e679b6d4d93da37a3c71dc17dcc7",
+      "normalizedPreview": "น้อง… หันมาดูเองสิ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S02",
+      "shotIds": [
+        "S02"
+      ],
+      "f0": 72,
+      "f1": 167,
+      "frames": 96,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ถ้าเกิดว่า… ผีในไทยขึ้นรถไปทำงานกับเรา",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เล่าเหมือนเรื่องประจำวัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ถ้าเกิดว่า… ผีในไทยขึ้นรถไปทำงานกับเรา",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เล่าเหมือนเรื่องประจำวัน",
+      "cacheKey": "79a6e7e925f6f065ee6defa3fc14b471c8f11452c6d44f7d3ab5919c86b90769",
+      "normalizedPreview": "ถ้าเกิดว่า… ผีในไทยขึ้นรถไปทำงานกับเรา"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S03",
+      "shotIds": [
+        "S03"
+      ],
+      "f0": 168,
+      "f1": 251,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ยืนข้างกันสองคน ในกระจกมีคนเดียว",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ทิ้งท้ายคนเดียว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ยืนข้างกันสองคน ในกระจกมีคนเดียว",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ทิ้งท้ายคนเดียว",
+      "cacheKey": "b70794b5028d7486b6bdf47295caad5c7a72fe0635b80b123935074d293df437",
+      "normalizedPreview": "ยืนข้างกันสองคน ในกระจกมีคนเดียว"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S04",
+      "shotIds": [
+        "S04"
+      ],
+      "f0": 252,
+      "f1": 323,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ทำไงครับ… ก็ไถมือถือต่อ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ขำเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ทำไงครับ… ก็ไถมือถือต่อ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ขำเบา",
+      "cacheKey": "29265af448d9dbffbc58b8128b0a40cf4c05452ffbb0b5fca32c4dcd5fd205e5",
+      "normalizedPreview": "ทำไงครับ… ก็ไถมือถือต่อ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S05",
+      "shotIds": [
+        "S05"
+      ],
+      "f0": 324,
+      "f1": 419,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อย่าให้เขารู้ ว่าเรารู้ว่าเขาตายแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นเรารู้",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อย่าให้เขารู้ ว่าเรารู้ว่าเขาตายแล้ว",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นเรารู้",
+      "cacheKey": "d40bc9634de6b1848a67d65a7a416263fc9640f4d5a45f2596054ed38d893b0f",
+      "normalizedPreview": "อย่าให้เขารู้ ว่าเรารู้ว่าเขาตายแล้ว"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S06",
+      "shotIds": [
+        "S06"
+      ],
+      "f0": 420,
+      "f1": 491,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หลุดปากปุ๊บ เขาเอาเราไปด้วย",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กดท้ายสั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หลุดปากปุ๊บ เขาเอาเราไปด้วย",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กดท้ายสั้น",
+      "cacheKey": "645f61259d6fbf3a70d9c5fe3ee0d85c573f6cace7d741b38bc1b69734150d98",
+      "normalizedPreview": "หลุดปากปุ๊บ เขาเอาเราไปด้วย"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S07",
+      "shotIds": [
+        "S07"
+      ],
+      "f0": 492,
+      "f1": 575,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตั้มทำกะดึกที่ร้านปากซอยมาเกือบปี",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "กลับเสียงเล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตั้มทำกะดึกที่ร้านปากซอยมาเกือบปี",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลับเสียงเล่า",
+      "cacheKey": "cb501cf345e0b68becafccb52b988a1dc5a4cdf92b741ecfb128f493e9b6f524",
+      "normalizedPreview": "ตั้มทำกะดึกที่ร้านปากซอยมาเกือบปี"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S08",
+      "shotIds": [
+        "S08"
+      ],
+      "f0": 576,
+      "f1": 647,
+      "frames": 72,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "กลัวผีไหม กลัวผ่อนรถไม่ทันครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ไม่พักนาน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "กลัวผีไหม กลัวผ่อนรถไม่ทันครับ",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ไม่พักนาน",
+      "cacheKey": "529508570170ce1492e367f73e81fe4394885cd39ea70bbb7d47d22e8308e437",
+      "normalizedPreview": "กลัวผีไหม กลัวผ่อนรถไม่ทันครับ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S09",
+      "shotIds": [
+        "S09"
+      ],
+      "f0": 648,
+      "f1": 743,
+      "frames": 96,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หลังชั้นขนม ตั้มมองจากเคาน์เตอร์ไม่เห็น",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "เน้นหลังชั้น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หลังชั้นขนม ตั้มมองจากเคาน์เตอร์ไม่เห็น",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เน้นหลังชั้น",
+      "cacheKey": "b6c9deae68ee3ce9f7c57c54d122562063946e15e5b8b7f8d79c315be062f696",
+      "normalizedPreview": "หลังชั้นขนม ตั้มมองจากเคาน์เตอร์ไม่เห็น"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S10",
+      "shotIds": [
+        "S10"
+      ],
+      "f0": 744,
+      "f1": 827,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แค่เหลือบมองกระจกโค้ง ก็เห็นหมด",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "มั่นใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แค่เหลือบมองกระจกโค้ง ก็เห็นหมด",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร มั่นใจ",
+      "cacheKey": "98e6120dc7ddd63e8f7dc10c339d4a0bbc9b09166b3ffaa7fe895ca9fa7f8057",
+      "normalizedPreview": "แค่เหลือบมองกระจกโค้ง ก็เห็นหมด"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S11",
+      "shotIds": [
+        "S11"
+      ],
+      "f0": 828,
+      "f1": 899,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "รับถุงด้วยไหมครับพี่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เสียงบริการจนชิน",
+      "syncEvents": [
+        [
+          834,
+          "scan"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "รับถุงด้วยไหมครับพี่",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เสียงบริการจนชิน",
+      "cacheKey": "3de70174434ed3155550779fc90e84aa182b0769849a3d88de8ff7da9a2fefb2",
+      "normalizedPreview": "รับถุงด้วยไหมครับพี่"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S12",
+      "shotIds": [
+        "S12"
+      ],
+      "f0": 900,
+      "f1": 983,
+      "frames": 84,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คืนวันอังคาร ตีสองครึ่ง",
+      "delay": 14,
+      "voiceBudgetFrames": 66,
+      "direction": "พักให้เสียงประตูนำ",
+      "syncEvents": [
+        [
+          900,
+          "doorA"
+        ],
+        [
+          910,
+          "doorB"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คืนวันอังคาร ตีสองครึ่ง",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พักให้เสียงประตูนำ",
+      "cacheKey": "943aac90f0023fb3898a13c717a0e3bd8c0ef93b4baace1def3a0f31a60e84dd",
+      "normalizedPreview": "คืนวันอังคาร ตีสองครึ่ง"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S13",
+      "shotIds": [
+        "S13"
+      ],
+      "f0": 984,
+      "f1": 1055,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ผู้หญิงเสื้อขาวเดินผ่านตู้แช่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เริ่มช้า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ผู้หญิงเสื้อขาวเดินผ่านตู้แช่",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เริ่มช้า",
+      "cacheKey": "6a4c85d8b169ef5489b2ecb9a38e5e3e8d24a1ec31e921cbe1c2a5be79624408",
+      "normalizedPreview": "ผู้หญิงเสื้อขาวเดินผ่านตู้แช่"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S14",
+      "shotIds": [
+        "S14"
+      ],
+      "f0": 1056,
+      "f1": 1139,
+      "frames": 84,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ป้ายข้างหลังยังสะท้อนเลยครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ชี้ให้มองป้าย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ป้ายข้างหลังยังสะท้อนเลยครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชี้ให้มองป้าย",
+      "cacheKey": "741032d990949db5d5b7885b37129adc3e9ea5bcbf422ad934300e871b5ee63c",
+      "normalizedPreview": "ป้ายข้างหลังยังสะท้อนเลยครับ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S15",
+      "shotIds": [
+        "S15"
+      ],
+      "f0": 1140,
+      "f1": 1187,
+      "frames": 48,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "แต่เธอไม่มีเงา",
+      "delay": 2,
+      "voiceBudgetFrames": 42,
+      "direction": "จบเบา",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "แต่เธอไม่มีเงา",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร จบเบา",
+      "cacheKey": "4c7b5fd1b47c9fd2960cfd09c5c10ec9bfdb1e04e2b0729af1785e67519d5496",
+      "normalizedPreview": "แต่เธอไม่มีเงา"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S16",
+      "shotIds": [
+        "S16"
+      ],
+      "f0": 1188,
+      "f1": 1259,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เธอเดินมาตัวเปล่า แล้วถามว่า…",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "อย่าเล่นเสียงผี",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เธอเดินมาตัวเปล่า แล้วถามว่า…",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร อย่าเล่นเสียงผี",
+      "cacheKey": "cbbff8cf00f7a2bd7d764d265588a69c644911aaa3a4e395d94d64e4788df0a6",
+      "normalizedPreview": "เธอเดินมาตัวเปล่า แล้วถามว่า…"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S17",
+      "shotIds": [
+        "S17"
+      ],
+      "f0": 1260,
+      "f1": 1331,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "น้องคะ… พี่ดูแปลก ๆ ไหม",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามอย่างคนไม่แน่ใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "น้องคะ… พี่ดูแปลก ๆ ไหม",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามอย่างคนไม่แน่ใจ",
+      "cacheKey": "9bb9260dd79cc71ef60a279e6c6bc1a9f064bebc9fdcf5737d4ec86828ac934c",
+      "normalizedPreview": "น้องคะ… พี่ดูแปลก ๆ ไหม"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S18",
+      "shotIds": [
+        "S18"
+      ],
+      "f0": 1332,
+      "f1": 1439,
+      "frames": 108,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เมื่อกี้เดินผ่านป้ายรถเมล์ ไม่มีใครสบตาพี่เลย",
+      "delay": 2,
+      "voiceBudgetFrames": 102,
+      "direction": "แผ่วตอนท้าย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เมื่อกี้เดินผ่านป้ายรถเมล์ ไม่มีใครสบตาพี่เลย",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร แผ่วตอนท้าย",
+      "cacheKey": "5f431fe0a65bfd6253f8a48093c15719b9d8afac7ba71a20d305a3a4a30f2ff7",
+      "normalizedPreview": "เมื่อกี้เดินผ่านป้ายรถเมล์ ไม่มีใครสบตาพี่เลย"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S19",
+      "shotIds": [
+        "S19"
+      ],
+      "f0": 1440,
+      "f1": 1487,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้เห็นอาการที่หญิงมองไม่เห็น",
+      "syncEvents": [
+        [
+          1458,
+          "crinkle"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_03_R2_S20",
+      "shotIds": [
+        "S20"
+      ],
+      "f0": 1488,
+      "f1": 1571,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่แปลกเลยครับพี่ พี่แค่ดูเหนื่อย ๆ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "นุ่มแบบปลอบลูกค้า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่แปลกเลยครับพี่ พี่แค่ดูเหนื่อย ๆ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร นุ่มแบบปลอบลูกค้า",
+      "cacheKey": "676f97570c99c75caefb821c464a8c0aa857f8dca0272a6da9b44eb6c8561fa1",
+      "normalizedPreview": "ไม่แปลกเลยครับพี่ พี่แค่ดูเหนื่อย ๆ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S21",
+      "shotIds": [
+        "S21"
+      ],
+      "f0": 1572,
+      "f1": 1643,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เพิ่งเลิกงานใช่ไหมครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามปกติ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เพิ่งเลิกงานใช่ไหมครับ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามปกติ",
+      "cacheKey": "c21da4147464848f0ba9db25e59f222ecd6d7cba32c04242d5023b4da7aabc03",
+      "normalizedPreview": "เพิ่งเลิกงานใช่ไหมครับ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S22",
+      "shotIds": [
+        "S22"
+      ],
+      "f0": 1644,
+      "f1": 1751,
+      "frames": 108,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ปล่อยเงียบเกือบห้าวินาที",
+      "syncEvents": [
+        [
+          1740,
+          "compressor"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_03_R2_S23",
+      "shotIds": [
+        "S23"
+      ],
+      "f0": 1752,
+      "f1": 1835,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ขอบใจนะ พี่นึกว่าพี่เป็นอะไรไป",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "โล่งใจจริง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ขอบใจนะ พี่นึกว่าพี่เป็นอะไรไป",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร โล่งใจจริง",
+      "cacheKey": "1e61509aaecba9bea56555ace0e1b619ee133562d048a22f07dbdeafc5a169b1",
+      "normalizedPreview": "ขอบใจนะ พี่นึกว่าพี่เป็นอะไรไป"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S24",
+      "shotIds": [
+        "S24"
+      ],
+      "f0": 1836,
+      "f1": 1907,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เธอเดินอ้อมชั้นขนมไปทางประตู",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ลงทางประตู",
+      "syncEvents": [
+        [
+          1892,
+          "stepsStop"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เธอเดินอ้อมชั้นขนมไปทางประตู",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ลงทางประตู",
+      "cacheKey": "960bbc71aa508d3548eeb5fe7b15844467ce30ec3f25fc898429996cf17445a6",
+      "normalizedPreview": "เธอเดินอ้อมชั้นขนมไปทางประตู"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S25",
+      "shotIds": [
+        "S25"
+      ],
+      "f0": 1908,
+      "f1": 1979,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตั้มนี่แทบทรุด ก้มลงเช็ดเหงื่อ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "หายใจตาม",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตั้มนี่แทบทรุด ก้มลงเช็ดเหงื่อ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หายใจตาม",
+      "cacheKey": "b53cd99b2d183a68edeca2547c5deba7d2fcc55fd4de9b25a57de61c31912400",
+      "normalizedPreview": "ตั้มนี่แทบทรุด ก้มลงเช็ดเหงื่อ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S26",
+      "shotIds": [
+        "S26"
+      ],
+      "f0": 1980,
+      "f1": 2027,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่ใส่เสียงบอกทิศเข้าออก",
+      "syncEvents": [
+        [
+          1980,
+          "doorA"
+        ],
+        [
+          1990,
+          "doorB"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_03_R2_S27",
+      "shotIds": [
+        "S27"
+      ],
+      "f0": 2028,
+      "f1": 2087,
+      "frames": 60,
+      "role": "D",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไปซะที…",
+      "delay": 2,
+      "voiceBudgetFrames": 54,
+      "direction": "คิดในใจ ไม่ออกเสียงในร้าน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไปซะที…",
+      "emotion": "deadpan",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nDry deadpan delivery, flatly understated with punchlines delivered casually.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร คิดในใจ ไม่ออกเสียงในร้าน",
+      "cacheKey": "2a69ea61944f9d31a31a66f80f417a8ef971ba67fc5a5270f80f5023c6d7d154",
+      "normalizedPreview": "ไปซะที…"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S28",
+      "shotIds": [
+        "S28"
+      ],
+      "f0": 2088,
+      "f1": 2159,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ตั้มลุกขึ้นมาดูกระจกอีกที",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เว้นเล็กน้อย",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ตั้มลุกขึ้นมาดูกระจกอีกที",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เว้นเล็กน้อย",
+      "cacheKey": "4f5d88a1c99b0cff2604498cb1782537c8e902f9f4c7ca083d5bf46ffed40d9e",
+      "normalizedPreview": "ตั้มลุกขึ้นมาดูกระจกอีกที"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S29",
+      "shotIds": [
+        "S29"
+      ],
+      "f0": 2160,
+      "f1": 2243,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เห็นไรเดอร์ถือขวดเดินมา มีเงาชัดเลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ผ่อนให้คนดูโล่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เห็นไรเดอร์ถือขวดเดินมา มีเงาชัดเลย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ผ่อนให้คนดูโล่ง",
+      "cacheKey": "00b9323283859e60fd9db6a5839afb301d275c5becb2c334379fc827af7316ee",
+      "normalizedPreview": "เห็นไรเดอร์ถือขวดเดินมา มีเงาชัดเลย"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S30",
+      "shotIds": [
+        "S30"
+      ],
+      "f0": 2244,
+      "f1": 2315,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หลังชั้นขนมก็ว่างแล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "สรุปตามที่ตั้มเชื่อ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หลังชั้นขนมก็ว่างแล้ว",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สรุปตามที่ตั้มเชื่อ",
+      "cacheKey": "c599475509eb13f7d621de5b2123e6b8756aa95dc0462bf95216f464434b72c1",
+      "normalizedPreview": "หลังชั้นขนมก็ว่างแล้ว"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S31",
+      "shotIds": [
+        "S31"
+      ],
+      "f0": 2316,
+      "f1": 2387,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เจอคนเป็น ตั้มเลยเผลอปากไว",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เหมือนเพื่อนเล่า",
+      "syncEvents": [
+        [
+          2369,
+          "scan"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เจอคนเป็น ตั้มเลยเผลอปากไว",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เหมือนเพื่อนเล่า",
+      "cacheKey": "015237714bee4497b9a11d9433924a0d4686d2c32da0366ed0dbdddb89cefd70",
+      "normalizedPreview": "เจอคนเป็น ตั้มเลยเผลอปากไว"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S32",
+      "shotIds": [
+        "S32"
+      ],
+      "f0": 2388,
+      "f1": 2471,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พี่มาได้จังหวะมาก ผมเกือบแย่แล้ว",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "ถอนใจก่อนเล่า",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พี่มาได้จังหวะมาก ผมเกือบแย่แล้ว",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถอนใจก่อนเล่า",
+      "cacheKey": "ab5dec8b727ef3daeac70a9e024abc65b7e2b17d6172fb07fa0c3916e1d498f3",
+      "normalizedPreview": "พี่มาได้จังหวะมาก ผมเกือบแย่แล้ว"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S33",
+      "shotIds": [
+        "S33"
+      ],
+      "f0": 2472,
+      "f1": 2543,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เมื่อกี้ผมยืนคุยกับผีครับพี่",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "เล่าเป็นเรื่องขำ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เมื่อกี้ผมยืนคุยกับผีครับพี่",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เล่าเป็นเรื่องขำ",
+      "cacheKey": "c4ccd0251b1899f1810466d29336c0599c29ea5604abd6846ee00575ffeb86ab",
+      "normalizedPreview": "เมื่อกี้ผมยืนคุยกับผีครับพี่"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S34",
+      "shotIds": [
+        "S34"
+      ],
+      "f0": 2544,
+      "f1": 2627,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เสื้อขาว ๆ น่ะ ไม่มีเงาในตู้แช่เลย",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "มั่นใจว่ารอดแล้ว",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เสื้อขาว ๆ น่ะ ไม่มีเงาในตู้แช่เลย",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร มั่นใจว่ารอดแล้ว",
+      "cacheKey": "d9475136d15f7a6970add7279679dc242d73c543b65276b7f3001574b85b8814",
+      "normalizedPreview": "เสื้อขาว ๆ น่ะ ไม่มีเงาในตู้แช่เลย"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S35",
+      "shotIds": [
+        "S35"
+      ],
+      "f0": 2628,
+      "f1": 2699,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "คนที่ยืนอยู่หลังชั้นขนมน่ะเหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ถามยืนยัน",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "คนที่ยืนอยู่หลังชั้นขนมน่ะเหรอ",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ถามยืนยัน",
+      "cacheKey": "caf0fdcce1aa0e91dc09c10396285bc42fbf102b0d7f2088405fac8204083038",
+      "normalizedPreview": "คนที่ยืนอยู่หลังชั้นขนมน่ะเหรอ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S36",
+      "shotIds": [
+        "S36"
+      ],
+      "f0": 2700,
+      "f1": 2771,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "น้อง… หันมาดูเองสิ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ชี้ด้วยความงง ไม่ขู่",
+      "syncEvents": [
+        [
+          2708,
+          "note"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "น้อง… หันมาดูเองสิ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ชี้ด้วยความงง ไม่ขู่",
+      "cacheKey": "17581d1c9593cc34de00640b0af18b6b79a7e679b6d4d93da37a3c71dc17dcc7",
+      "normalizedPreview": "น้อง… หันมาดูเองสิ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S37",
+      "shotIds": [
+        "S37"
+      ],
+      "f0": 2772,
+      "f1": 2819,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นก่อนมองซ้ำ",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P04_03_R2_S38",
+      "shotIds": [
+        "S38"
+      ],
+      "f0": 2820,
+      "f1": 2891,
+      "frames": 72,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ในกระจก ตรงนั้นก็ยังว่างครับ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ยืนยันสิ่งที่เห็น",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ในกระจก ตรงนั้นก็ยังว่างครับ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ยืนยันสิ่งที่เห็น",
+      "cacheKey": "3de7143ff4d058c701235da0fba2e164033fd524d4652a2aa0786ac01043967b",
+      "normalizedPreview": "ในกระจก ตรงนั้นก็ยังว่างครับ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S39",
+      "shotIds": [
+        "S39"
+      ],
+      "f0": 2892,
+      "f1": 2963,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูพบแขนเสื้อเอง",
+      "syncEvents": [
+        [
+          2932,
+          "packet"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_03_R2_S40",
+      "shotIds": [
+        "S40"
+      ],
+      "f0": 2964,
+      "f1": 3059,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "เสียงประตูเมื่อกี้… คือพี่ไรเดอร์เดินเข้า",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "หนักที่เข้า",
+      "syncEvents": [
+        [
+          2964,
+          "doorA"
+        ],
+        [
+          2974,
+          "doorB"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "เสียงประตูเมื่อกี้… คือพี่ไรเดอร์เดินเข้า",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร หนักที่เข้า",
+      "cacheKey": "7af13b65f2e8c2e89fb3923c0018b25cb23f19b903f5a3b8ebf13fdb4e5dc4e6",
+      "normalizedPreview": "เสียงประตูเมื่อกี้… คือพี่ไรเดอร์เดินเข้า"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S41",
+      "shotIds": [
+        "S41"
+      ],
+      "f0": 3060,
+      "f1": 3143,
+      "frames": 84,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ให้คนดูต่อภาพเองก่อนเสียงก้าว",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P04_03_R2_S42",
+      "shotIds": [
+        "S42"
+      ],
+      "f0": 3144,
+      "f1": 3215,
+      "frames": 72,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่มีเสียงกระแทกหลอก",
+      "syncEvents": [
+        [
+          3164,
+          "step"
+        ]
+      ]
+    },
+    {
+      "id": "BANK54_P04_03_R2_S43",
+      "shotIds": [
+        "S43"
+      ],
+      "f0": 3216,
+      "f1": 3311,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไหนเมื่อกี้น้องบอกว่า… พี่ไม่แปลกไงคะ",
+      "delay": 2,
+      "voiceBudgetFrames": 88,
+      "direction": "สุภาพเหมือนเดิม ลดเสียงท้าย",
+      "syncEvents": [
+        [
+          3308,
+          "black"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไหนเมื่อกี้น้องบอกว่า… พี่ไม่แปลกไงคะ",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร สุภาพเหมือนเดิม ลดเสียงท้าย",
+      "cacheKey": "e7aa96fde5acf4ae64e87b9a057139449b74d6d854d141f739e487dc0133bca5",
+      "normalizedPreview": "ไหนเมื่อกี้น้องบอกว่า… พี่ไม่แปลกไงคะ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S44",
+      "shotIds": [
+        "S44"
+      ],
+      "f0": 3312,
+      "f1": 3383,
+      "frames": 72,
+      "role": "C",
+      "speaker": "ผู้เล่า",
+      "spokenText": "หกโมงเช้า เมย์มาเปลี่ยนกะ",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "กลับเสียงเล่า",
+      "syncEvents": [
+        [
+          3312,
+          "doorA"
+        ],
+        [
+          3322,
+          "doorB"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "หกโมงเช้า เมย์มาเปลี่ยนกะ",
+      "emotion": "normal",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร กลับเสียงเล่า",
+      "cacheKey": "414e6de3f5890bad9f43235fed6815ab553996ceac1074e8c6269e47c8a91262",
+      "normalizedPreview": "หกโมงเช้า เมย์มาเปลี่ยนกะ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S45",
+      "shotIds": [
+        "S45"
+      ],
+      "f0": 3384,
+      "f1": 3467,
+      "frames": 84,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "อ้าว พี่ตั้ม วันนี้ไม่รีบกลับเหรอ",
+      "delay": 2,
+      "voiceBudgetFrames": 78,
+      "direction": "เมย์สนิทใจ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "อ้าว พี่ตั้ม วันนี้ไม่รีบกลับเหรอ",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เมย์สนิทใจ",
+      "cacheKey": "f1ec211319696dc45f551a2beea46fc38afc1903fb7744f2c553ffab8cf95b22",
+      "normalizedPreview": "อ้าว พี่ตั้ม วันนี้ไม่รีบกลับเหรอ"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S46",
+      "shotIds": [
+        "S46"
+      ],
+      "f0": 3468,
+      "f1": 3539,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ก็รอส่งกะให้เมย์ไง",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ตอบปกติ",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ก็รอส่งกะให้เมย์ไง",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ตอบปกติ",
+      "cacheKey": "2b3c3cdd39ab8bdb24c304440a4b8c6372601ed5a70d9310bf73cc8be0c79b5e",
+      "normalizedPreview": "ก็รอส่งกะให้เมย์ไง"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S47",
+      "shotIds": [
+        "S47"
+      ],
+      "f0": 3540,
+      "f1": 3611,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ว่าแต่… พี่ดูแปลก ๆ ไหม",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "ใช้จังหวะเดียวกับคำถามผู้หญิง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ว่าแต่… พี่ดูแปลก ๆ ไหม",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ใช้จังหวะเดียวกับคำถามผู้หญิง",
+      "cacheKey": "0ed32819b721a9f3a12995b76902120099391c4945da2a977e0e6233ae289e27",
+      "normalizedPreview": "ว่าแต่… พี่ดูแปลก ๆ ไหม"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S48",
+      "shotIds": [
+        "S48"
+      ],
+      "f0": 3612,
+      "f1": 3671,
+      "frames": 60,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "ไม่แทรกผู้เล่า",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P04_03_R2_S49",
+      "shotIds": [
+        "S49"
+      ],
+      "f0": 3672,
+      "f1": 3767,
+      "frames": 96,
+      "role": "S",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ในกระจกมีแค่เมย์… หลังเคาน์เตอร์ว่างเปล่า",
+      "delay": 2,
+      "voiceBudgetFrames": 90,
+      "direction": "ให้เห็นก่อนพูด",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ในกระจกมีแค่เมย์… หลังเคาน์เตอร์ว่างเปล่า",
+      "emotion": "suspense",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nSubtly lower your voice, tighten pacing slightly, and introduce short dramatic pauses before the reveal.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร ให้เห็นก่อนพูด",
+      "cacheKey": "bb6564e19128dbb0ecf0f6bad341f1803e92990c39829cef2da8098024a69356",
+      "normalizedPreview": "ในกระจกมีแค่เมย์… หลังเคาน์เตอร์ว่างเปล่า"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S50",
+      "shotIds": [
+        "S50"
+      ],
+      "f0": 3768,
+      "f1": 3815,
+      "frames": 48,
+      "role": "—",
+      "speaker": "—",
+      "spokenText": "",
+      "delay": 0,
+      "voiceBudgetFrames": 0,
+      "direction": "เว้นให้คนดูรอคำตอบ",
+      "syncEvents": []
+    },
+    {
+      "id": "BANK54_P04_03_R2_S51",
+      "shotIds": [
+        "S51"
+      ],
+      "f0": 3816,
+      "f1": 3887,
+      "frames": 72,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "ไม่แปลกเลยค่ะพี่ตั้ม",
+      "delay": 2,
+      "voiceBudgetFrames": 66,
+      "direction": "พยายามให้เสียงนิ่ง",
+      "syncEvents": [],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "ไม่แปลกเลยค่ะพี่ตั้ม",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร พยายามให้เสียงนิ่ง",
+      "cacheKey": "1abcb89c3df000fd328ee3411e0031ffea6056e9a7b7adf7303abd61be563509",
+      "normalizedPreview": "ไม่แปลกเลยค่ะพี่ตั้ม"
+    },
+    {
+      "id": "BANK54_P04_03_R2_S52",
+      "shotIds": [
+        "S52"
+      ],
+      "f0": 3888,
+      "f1": 3995,
+      "frames": 108,
+      "role": "B",
+      "speaker": "ผู้เล่า",
+      "spokenText": "พี่แค่ดูเหนื่อย ๆ … เหมือนคนไม่ได้นอน",
+      "delay": 2,
+      "voiceBudgetFrames": 92,
+      "direction": "เมย์พูดเบา ใช้ทำนองตอบแบบตั้ม",
+      "syncEvents": [
+        [
+          3984,
+          "compressor"
+        ],
+        [
+          3993,
+          "black"
+        ]
+      ],
+      "character": "NARRATOR",
+      "voice": "Charon",
+      "speech": "พี่แค่ดูเหนื่อย ๆ … เหมือนคนไม่ได้นอน",
+      "emotion": "conversational",
+      "style": "Native Thai male narrator. Conversational, grounded, witty and slightly sarcastic, with dry deadpan humor.\n\nTell the story like a Thai friend sharing an unbelievable situation that actually happened.\n\nNatural Bangkok Thai pronunciation. Moderately brisk pacing, clear articulation.\n\nDuring suspense, subtly lower your voice and introduce short dramatic pauses. Deliver punchlines casually.\n\nAvoid documentary narration, news anchor delivery, commercial advertising tone and theatrical overacting.\n\nRelaxed, natural everyday conversational tone.\nผู้เล่าชายไทยคนเดิมตลอดเรื่อง อ่านเฉพาะบท ไม่เปลี่ยนเสียงตัวละคร เมย์พูดเบา ใช้ทำนองตอบแบบตั้ม",
+      "cacheKey": "063f0dc9fdf3abad82cfd41e3afa19e4e8dac564a9345e19f7703807ee5f3566",
+      "normalizedPreview": "พี่แค่ดูเหนื่อย ๆ … เหมือนคนไม่ได้นอน"
+    }
+  ],
+  "beats": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 71
+    },
+    {
+      "id": "S02",
+      "f0": 72,
+      "f1": 167
+    },
+    {
+      "id": "S03",
+      "f0": 168,
+      "f1": 251
+    },
+    {
+      "id": "S04",
+      "f0": 252,
+      "f1": 323
+    },
+    {
+      "id": "S05",
+      "f0": 324,
+      "f1": 419
+    },
+    {
+      "id": "S06",
+      "f0": 420,
+      "f1": 491
+    },
+    {
+      "id": "S07",
+      "f0": 492,
+      "f1": 575
+    },
+    {
+      "id": "S08",
+      "f0": 576,
+      "f1": 647
+    },
+    {
+      "id": "S09",
+      "f0": 648,
+      "f1": 743
+    },
+    {
+      "id": "S10",
+      "f0": 744,
+      "f1": 827
+    },
+    {
+      "id": "S11",
+      "f0": 828,
+      "f1": 899
+    },
+    {
+      "id": "S12",
+      "f0": 900,
+      "f1": 983
+    },
+    {
+      "id": "S13",
+      "f0": 984,
+      "f1": 1055
+    },
+    {
+      "id": "S14",
+      "f0": 1056,
+      "f1": 1139
+    },
+    {
+      "id": "S15",
+      "f0": 1140,
+      "f1": 1187
+    },
+    {
+      "id": "S16",
+      "f0": 1188,
+      "f1": 1259
+    },
+    {
+      "id": "S17",
+      "f0": 1260,
+      "f1": 1331
+    },
+    {
+      "id": "S18",
+      "f0": 1332,
+      "f1": 1439
+    },
+    {
+      "id": "S19",
+      "f0": 1440,
+      "f1": 1487
+    },
+    {
+      "id": "S20",
+      "f0": 1488,
+      "f1": 1571
+    },
+    {
+      "id": "S21",
+      "f0": 1572,
+      "f1": 1643
+    },
+    {
+      "id": "S22",
+      "f0": 1644,
+      "f1": 1751
+    },
+    {
+      "id": "S23",
+      "f0": 1752,
+      "f1": 1835
+    },
+    {
+      "id": "S24",
+      "f0": 1836,
+      "f1": 1907
+    },
+    {
+      "id": "S25",
+      "f0": 1908,
+      "f1": 1979
+    },
+    {
+      "id": "S26",
+      "f0": 1980,
+      "f1": 2027
+    },
+    {
+      "id": "S27",
+      "f0": 2028,
+      "f1": 2087
+    },
+    {
+      "id": "S28",
+      "f0": 2088,
+      "f1": 2159
+    },
+    {
+      "id": "S29",
+      "f0": 2160,
+      "f1": 2243
+    },
+    {
+      "id": "S30",
+      "f0": 2244,
+      "f1": 2315
+    },
+    {
+      "id": "S31",
+      "f0": 2316,
+      "f1": 2387
+    },
+    {
+      "id": "S32",
+      "f0": 2388,
+      "f1": 2471
+    },
+    {
+      "id": "S33",
+      "f0": 2472,
+      "f1": 2543
+    },
+    {
+      "id": "S34",
+      "f0": 2544,
+      "f1": 2627
+    },
+    {
+      "id": "S35",
+      "f0": 2628,
+      "f1": 2699
+    },
+    {
+      "id": "S36",
+      "f0": 2700,
+      "f1": 2771
+    },
+    {
+      "id": "S37",
+      "f0": 2772,
+      "f1": 2819
+    },
+    {
+      "id": "S38",
+      "f0": 2820,
+      "f1": 2891
+    },
+    {
+      "id": "S39",
+      "f0": 2892,
+      "f1": 2963
+    },
+    {
+      "id": "S40",
+      "f0": 2964,
+      "f1": 3059
+    },
+    {
+      "id": "S41",
+      "f0": 3060,
+      "f1": 3143
+    },
+    {
+      "id": "S42",
+      "f0": 3144,
+      "f1": 3215
+    },
+    {
+      "id": "S43",
+      "f0": 3216,
+      "f1": 3311
+    },
+    {
+      "id": "S44",
+      "f0": 3312,
+      "f1": 3383
+    },
+    {
+      "id": "S45",
+      "f0": 3384,
+      "f1": 3467
+    },
+    {
+      "id": "S46",
+      "f0": 3468,
+      "f1": 3539
+    },
+    {
+      "id": "S47",
+      "f0": 3540,
+      "f1": 3611
+    },
+    {
+      "id": "S48",
+      "f0": 3612,
+      "f1": 3671
+    },
+    {
+      "id": "S49",
+      "f0": 3672,
+      "f1": 3767
+    },
+    {
+      "id": "S50",
+      "f0": 3768,
+      "f1": 3815
+    },
+    {
+      "id": "S51",
+      "f0": 3816,
+      "f1": 3887
+    },
+    {
+      "id": "S52",
+      "f0": 3888,
+      "f1": 3995
+    }
+  ],
+  "mixWindows": [
+    [
+      2,
+      67
+    ],
+    [
+      74,
+      163
+    ],
+    [
+      170,
+      247
+    ],
+    [
+      254,
+      319
+    ],
+    [
+      326,
+      415
+    ],
+    [
+      422,
+      487
+    ],
+    [
+      494,
+      571
+    ],
+    [
+      578,
+      643
+    ],
+    [
+      650,
+      739
+    ],
+    [
+      746,
+      823
+    ],
+    [
+      830,
+      895
+    ],
+    [
+      914,
+      979
+    ],
+    [
+      986,
+      1051
+    ],
+    [
+      1058,
+      1135
+    ],
+    [
+      1142,
+      1183
+    ],
+    [
+      1190,
+      1255
+    ],
+    [
+      1262,
+      1327
+    ],
+    [
+      1334,
+      1435
+    ],
+    [
+      1490,
+      1567
+    ],
+    [
+      1574,
+      1639
+    ],
+    [
+      1754,
+      1831
+    ],
+    [
+      1838,
+      1903
+    ],
+    [
+      1910,
+      1975
+    ],
+    [
+      2030,
+      2083
+    ],
+    [
+      2090,
+      2155
+    ],
+    [
+      2162,
+      2239
+    ],
+    [
+      2246,
+      2311
+    ],
+    [
+      2318,
+      2383
+    ],
+    [
+      2390,
+      2467
+    ],
+    [
+      2474,
+      2539
+    ],
+    [
+      2546,
+      2623
+    ],
+    [
+      2630,
+      2695
+    ],
+    [
+      2702,
+      2767
+    ],
+    [
+      2822,
+      2887
+    ],
+    [
+      2966,
+      3055
+    ],
+    [
+      3218,
+      3305
+    ],
+    [
+      3314,
+      3379
+    ],
+    [
+      3386,
+      3463
+    ],
+    [
+      3470,
+      3535
+    ],
+    [
+      3542,
+      3607
+    ],
+    [
+      3674,
+      3763
+    ],
+    [
+      3818,
+      3883
+    ],
+    [
+      3890,
+      3981
+    ]
+  ],
+  "totalFrames": 3996
+}

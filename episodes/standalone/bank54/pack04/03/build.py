@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P04_03'
-name = code+'_R1'
+name = code+'_R2'
 title = 'กระจกโค้งกะดึก'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -53,7 +53,7 @@ for i,row in enumerate(source.decode().splitlines(),1):
     if i in stages: scene=stages[i]
     n=int(float(sec)*24)
     end=f+n
-    lead=2 if text else 0
+    lead=(14 if i==12 else 2) if text else 0
     tail=(14 if i==52 else 6 if i==43 else 4) if text else 0
     window=[f+lead,end-tail-1] if text else None
     ev=[[f+int(k),label] for k,label in (e.split(':') for e in events.split(',') if e)]
@@ -129,7 +129,7 @@ for i in (12,26,40,44):
     assert [(k-x['f0'],e) for k,e in x['syncEvents']]==[(0,'doorA'),(10,'doorB')]
 assert [cast(i) for i in (10,29,30,38,49)]==['ลต','รต','','','ม']
 assert all(len(x['cast'])==len(set(x['cast'])) for x in shots)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -137,7 +137,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

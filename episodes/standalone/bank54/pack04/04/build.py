@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P04_04'
-name = code+'_R1'
+name = code+'_R2'
 title = 'ชื่อเดียวก่อนตีสี่'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -105,6 +105,10 @@ for i,row in enumerate(source.decode().splitlines(),1):
            renderReady=False,status='HOLD • รอ 00 ตรวจบท ภาพ สิทธิ์และเสียง')
     s['pictureRefs']={1:['S33'],27:['S26'],28:['S26'],31:['S14'],39:['S18'],44:['S14'],45:['S31'],49:['S39'],50:['S45']}.get(i,[])
     s['soundRefs']={1:['S33'],19:['S08'],45:['S31'],49:['S39']}.get(i,[])
+    extraMotion={23: 'ลดมือกานต์ก่อนนิ้วเงาเคาะ', 40: 'ปล่อยมือแยกก่อนรั้งฟ้า'}.get(i)
+    if extraMotion:
+        s['manualAction']=extraMotion
+        s['continuity']+=' • คีย์เพิ่ม '+extraMotion
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
     f=end
@@ -137,7 +141,7 @@ for a,b in [(1,33),(49,39)]:
     assert all(shots[a-1][k]==shots[b-1][k] for k in ('frames','acting','sfx','camera','spokenText'))
 assert all('ม' not in cast(i) for i in range(44,52))
 assert all(len(x['cast'])==len(set(x['cast'])) for x in shots)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -145,7 +149,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']

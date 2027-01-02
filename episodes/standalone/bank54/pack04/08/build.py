@@ -11,7 +11,7 @@ sys.path.insert(0, str(root/'.agents/skills/wit-production/scripts'))
 import tts
 
 code = 'BANK54_P04_08'
-name = code+'_R1'
+name = code+'_R2'
 title = 'สายเดียวจาก 000-000-0000 • ตอนที่ 1'
 source = (D/'shots.psv').read_bytes()
 motion = json.loads(subprocess.check_output(['git','show','8cd2269:creative/library/motion/motions.json'],cwd=root))
@@ -29,12 +29,14 @@ def clock(i):
     if 47<=i<=60:return '01:18:20 + เวลาสายสอง'
     return next(v for k,v in [(46,'01:18:17'),(43,'01:18'),(41,'หลังตัดสายแรก'),(28,'01:10'),(27,'หลังโต้งกลับ'),(22,'21:00'),(20,'คืนเกิดเหตุ 22:00'),(19,'เย็นวันนี้'),(18,'คืนเกิดเหตุ 00:30 หลังข้ามวัน'),(16,'เย็นวันนี้'),(15,'คืนเกิดเหตุ 20:00'),(12,'คืนเกิดเหตุ'),(10,'สี่วันหลังมุกเสีย'),(2,'ภาพสาธิต') ] if i>=k)
 def view(i):
-    if i in (14,16,17,18,19,20,21,37,44,48,57,58):return 'T43','โถงคอนโด ลิฟต์และบันได'
+    if i in (14,16,17,18,19,20,21,44,48,57,58):return 'T43','โถงคอนโด ลิฟต์และบันได'
     if i in (26,32,33,34,35,41,42,55):return 'T26','ห้องนอนและหิ้ง'
     if i==12:return 'T26','ที่พักระยองและระเบียงว่าง'
     if 2<=i<=9:return 'T26','ภาพประกอบกฎ'
     return 'T26','ห้องชั้นสิบห้า โต๊ะข้างบานและครัว'
 def cast(i):
+    if i==18:return "ต"  # Silhouette only, no visible identity
+    if i==37:return "จ"
     return ('จ - - - - - - - - จม ม จ - - จ ลจ ลจ - ลจ ต - ตจ ต ต ตจ ต จ - จ จ จ มจ จ จ จ จ - จ จ จ จ จ จ ต จ จ จ ต จ จ จ จ จ จ ต จ ต ต จ จ'.split()[i-1]).replace('-','')
 def state(i):
     if i==1:return 'ใช้ช่วง S53 ห้ามโชว์เวลาเต็ม'
@@ -116,8 +118,13 @@ for i,row in enumerate(source.decode().splitlines(),1):
     s['soundRefs']={1:['S53'],21:['S16'],46:['S28'],54:['S26'],55:['S42']}.get(i,[])
     if timer is not None:
         s['storyTime']+=f' • ใช้สาย {timer//1440:02}:{timer//24%60:02}+{timer%24:02}'
+    if i==25:s['motionByActor']['เจต']='f3.walk'
     if i==48:s['cast'].append(roster['จ']+' ADAPT')
     if i in (45,48,49,52):s['transition']='ข้ามเวลาต้นช็อต'
+    extraMotion={25: 'เจตถือถุงไปครัว โต้งเดินอีกฝั่ง'}.get(i)
+    if extraMotion:
+        s['manualAction']=extraMotion
+        s['continuity']+=' • คีย์เพิ่ม '+extraMotion
     shots.append(s)
     beats.append(dict(id=sid,f0=f,f1=end-1))
     f=end
@@ -150,7 +157,7 @@ for group in (shots[28:40],shots[46:]):
 remaining=180*24-shots[-1]['callElapsedFrames']-shots[-1]['frames']
 assert remaining==25*24
 assert all(len(x['cast'])==len(set(x['cast'])) for x in shots)
-p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
+p=dict(id=code,title=title,version='R2',series='Bank54',gate='HOLD',scriptStatus='PROPOSAL',fps=24,
        frameConvention='zero-based inclusive, tc end exclusive',sourceSHA256=hashlib.sha256(source).hexdigest(),
        originalSHA256=hashlib.sha256((D/'original.json').read_bytes()).hexdigest(),refs=dict(system='dcf9752',bank='91394f7',motion='8cd2269'),
        tts=dict(enabled=False,input='takes',model=model,profileOverrides={},reuseOnly=[],unresolved=[]),
@@ -158,7 +165,7 @@ p=dict(id=code,title=title,version='R1',series='Bank54',gate='HOLD',scriptStatus
 (D/(name+'.json')).write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
 words=[t['spokenText'] for t in takes if t['spokenText']]
 (D/'voice.txt').write_text('\n'.join(words)+'\n')
-md=['# '+title+' • R1','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
+md=['# '+title+' • R2','', 'ผู้เล่าชาย Charon คนเดียว • รอรีวิว • อ่านเฉพาะย่อหน้าบทพากย์','']
 for i,s in enumerate(shots,1):
     if i in stages: md+=['## '+s['tc'][:8]+' · '+s['scene'],'']
     md+=[s['spokenText'] or '> '+s['visual']+' — '+s['pause'],'']
