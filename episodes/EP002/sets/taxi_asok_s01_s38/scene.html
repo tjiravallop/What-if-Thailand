@@ -103,9 +103,24 @@
     signal.setState('red');
   }
 
-  function drawHud(shotId, title, sub, timeBadge) {
+  function drawHud(shotId, title, sub, timeBadge, rain = true) {
     hud.clearRect(0, 0, W, H);
     const s = W / 540;
+    if (rain) {
+      hud.save();
+      hud.strokeStyle = 'rgba(182, 226, 234, 0.22)';
+      hud.lineWidth = 1.2 * s;
+      let seed = shotId.charCodeAt(1) * 97 + shotId.charCodeAt(2) * 31;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 42; i++) {
+        const rx = rnd() * W, ry = rnd() * H, rl = (26 + rnd() * 44) * s;
+        hud.beginPath();
+        hud.moveTo(rx, ry);
+        hud.lineTo(rx - rl * 0.14, ry + rl);
+        hud.stroke();
+      }
+      hud.restore();
+    }
     hud.save();
     const bx = 20 * s, by = 92 * s, bw = 344 * s, bh = 56 * s;
     hud.fillStyle = 'rgba(16, 32, 38, 0.86)';
@@ -146,7 +161,7 @@
       world.camera.fov = 54; world.camera.updateProjectionMatrix();
       world.camera.position.set(2.94, 1.24, 0.56);
       world.camera.lookAt(3.04, 1.12, -1.05);
-      drawHud('S01', 'เงาที่เบาะหลัง (Hook · T32)', 'กระจกมองหลัง + พวงมาลัยดอกไม้ + ป้ายส่งรถ 18:00', '18:55');
+      drawHud('S01', 'เงาที่เบาะหลัง (Hook · T32)', 'กระจกมองหลัง + พวงมาลัยดอกไม้ + ป้ายส่งรถ 18:00', '18:55', false);
     },
     S03() {
       resetVehicles(); hideAllActors();
@@ -222,7 +237,7 @@
       world.camera.fov = 42; world.camera.updateProjectionMatrix();
       world.camera.position.set(3.26, 1.34, 0.14);
       world.camera.lookAt(3.04, 1.32, -0.82);
-      drawHud('S31', 'ตาในกระจก ("พี่ไม่ได้หลับใช่ไหม")', 'CU กระจกมองหลัง • ตาขาว G02 ในเงา + พวงมาลัยดอกไม้', '18:55');
+      drawHud('S31', 'ตาในกระจก ("พี่ไม่ได้หลับใช่ไหม")', 'CU กระจกมองหลัง • ตาขาว G02 ในเงา + พวงมาลัยดอกไม้', '18:55', false);
     },
     S34() {
       resetVehicles(); hideAllActors();
