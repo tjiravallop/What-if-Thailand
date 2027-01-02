@@ -82,4 +82,11 @@ Owner approved F proportions and portrait-based skin for the full P9 cast. Updat
 - Codified seated Rig F placement rule (`placeSeated()` + 3/4 angles) into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md).
 - Drive Kit Showcase: [`Demo_F3_Hospital_Modular_Kit`](https://drive.google.com/drive/folders/1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK) (`1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK`).
 
+## TRUE F3 Sukhumvit/Asok Taxi Street 3D Kit & EP002 S01–S38 Blocking • wit/ep002/taxi-street-3d
+- Built reusable Thai street & vehicle 3D kit [`creative/sets/f3_taxi_street_kit/f3_taxi_street_kit.js`](creative/sets/f3_taxi_street_kit/f3_taxi_street_kit.js): 6-lane divided Sukhumvit Road with raised black-and-white center median island, fluted grey concrete BTS piers on Jersey crash plinths, trimmed shrubs & twin-arm lamps, crosswalk median gap, shophouses & distant Bangkok skyline, curved Altis-style Thai taxis (`green_yellow` / `pink`) with hollow cabin greenhouse & two-sided contoured openable doors (zero duplicate door overlap), plus T32 cabin interior (`buildTaxiCabinInterior`) with marigold garland, rearview mirror, and `ส่งรถ 18:00` card.
+- Built EP002 V4 Taxi & Sukhumvit Asok 3D blocking at [`episodes/EP002/sets/taxi_asok_s01_s38/`](episodes/EP002/sets/taxi_asok_s01_s38/README.md) — 8 anchor shots (`S01, S03, S05, S10, S22, S31, S34, S38`) visually QA-verified by owner (v6 Contact Sheet).
+- Codified exterior Thai road median/BTS pier, curved sedan, hollow openable door, and procedural TRUE F3 texture rules into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md) (Section 2.2).
+- Drive Contact Sheet: [`EP002_Taxi_Asok_Blocking_3D`](https://drive.google.com/drive/folders/1PxBp315bnrU_CLEp61w-1blcFLMuhMQh) (`1PxBp315bnrU_CLEp61w-1blcFLMuhMQh`, `ep002_taxi_8shots_blocking.png`: `1AJnDIcCNv8ahCrKe603KttaDUJTKeMPt`).
+
+
 
