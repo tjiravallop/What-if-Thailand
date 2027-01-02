@@ -39,8 +39,10 @@ def prepare(src, item):
     return frames,np.degrees(yaw-yaw[0]).tolist()
 
 
-def render(page, item, poses, angles, out):
+def render(page, item, poses, angles, out, comparison=None):
     name = item['id']
+    if comparison is not None:
+        name += '_'+str(comparison[0]['angle'])
     tmp = out/(name+'.tmp.mp4')
     cmd = ['ffmpeg','-v','error','-y','-framerate',str(FPS),'-f','image2pipe','-i','-',
            '-c:v','libx264','-threads','3','-preset','veryfast','-crf','16',
@@ -49,6 +51,8 @@ def render(page, item, poses, angles, out):
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as enc:
         for i,(pose,a) in enumerate(zip(poses,angles)):
             meta = dict(item,yaw=a,running=running)
+            if comparison is not None:
+                meta["compare"] = comparison[i]
             image = page.evaluate('args=>drawPilot(...args)',[pose,i,len(poses),0,meta])
             enc.stdin.write(base64.b64decode(image))
     if enc.returncode:
