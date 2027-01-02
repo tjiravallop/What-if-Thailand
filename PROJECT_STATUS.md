@@ -1,5 +1,7 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D (อัปเดต 28 ธ.ค. 2026)
 
+**Motion C × Terrain P01–P05 รอรีวิว** [วิธีใช้](tools/bvh_lab/README.md#terrain-c) ค้น 4 ท่าผ่าน `python creative/library/motion/motion_c.py motionC.` เมื่อมี WORK ชุด 02/02A ภายใน 768 เฟรม 17 รอยต่อ ผ่านการตรวจ Terrain เฉพาะฉากทดลอง ไม่ใช่การอนุมัติ EP001 หรืออีก 26 ท่า ลอง S26 แบบแยกหลังยืนยันคู่ตัวละคร HERO เพราะ film.json ระบุ f3.walk แต่ pair ยังว่าง ห้ามแทน S01 หรือช็อตล็อก
+
 **เจมส์อนุมัติช่อง C ของ RigF_ABC.mp4** 02_02, 07_04, 09_01, 16_33 ใช้ขา BVH กับแขนและมือ F3 เดิมทั้งสองมุม ขยายเป็น [Batch 01 C](https://drive.google.com/file/d/1t_W6wWcul0KTKmbTBGnh27acpeqsmRKq/view?usp=drivesdk) ครบ 30 คลิป อีก 26 คลิปรอตรวจ เน้นหยุดและเลี้ยว 16_51, 16_54 ดู tools/bvh_lab/README.md ห้ามถือว่าอนุมัติทั้งชุด ยังไม่ใช้ใน EP001
 
 **BVH Batch 01 เจมส์รับขา แต่ให้ปรับมือและการแกว่งแขน** เดิน 8 วิ่ง 8 หยุด 6 เลี้ยว 8 เทียบ Motion Rig F3 ต้นฉบับ 02/02A ผ่าน WitMotion.projectMaster ภาพรวม 1,875 เฟรม 24 fps ผ่านการตรวจจำนวนเฟรมทั้งชุดและทดสอบหน้ารีวิวใน Chromium ผ่าน localhost จำลอง ดู [วิธีสร้าง](tools/bvh_lab/README.md) ก่อนใช้จริงต้องตรวจมือ เท้าและแรงเบรกในฉาก 16_54 เริ่มกลางท่า เห็นมุมเปลี่ยนราว 74° ยังไม่แก้ Rig กลางหรือใส่ EP001

@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+- RigF_C_Terrain.mp4 • ทดสอบภายใน Terrain Phase 2 ba19f6c P01–P05 คู่ 02/02A 432×768 24 fps 32 วินาที ไม่มีเสียง รอตรวจ SHA-256 `7bc33a9013f4e4b2bb6bc5809daa25ab303bb6f8558891b62da75c36833462dd` รายงาน RigF_C_Terrain.json [ทะเบียน](creative/library/motion/motion_c.json)
+
 - [RigF_01_C.mp4](https://drive.google.com/file/d/1t_W6wWcul0KTKmbTBGnh27acpeqsmRKq/view?usp=drivesdk) 30 คลิป 1,875 เฟรม 24 fps อีก 26 คลิปรอรีวิว SHA-256 `b7cca9396cc8dffda7d9e46290a9dc1b567731c90b78a3b7de29e223e53c2d70` สร้างซ้ำตาม tools/bvh_lab/README.md
 
 - [RigF_ABC.mp4](https://drive.google.com/file/d/1xRWGkmngK07epXcNv7c7OC1E57A2VQRJ/view?usp=drivesdk) • เจมส์อนุมัติช่อง C สี่ท่า SHA-256 `c34b29c94d6459c0c0bb73c4a550985c50a73adb3b298df450b3a836c75f0ff1`

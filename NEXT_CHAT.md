@@ -1,5 +1,7 @@
 # 00 ต้น • รับงาน What If Thailand ต่อจากเจมส์
 
+**Motion C × Terrain P01–P05 รอรีวิว** [วิธีใช้](tools/bvh_lab/README.md#terrain-c) ค้น 4 ท่าผ่าน `python creative/library/motion/motion_c.py motionC.` เมื่อมี WORK ชุด 02/02A ภายใน 768 เฟรม 17 รอยต่อ ผ่านการตรวจ Terrain เฉพาะฉากทดลอง ไม่ใช่การอนุมัติ EP001 หรืออีก 26 ท่า ลอง S26 แบบแยกหลังยืนยันคู่ตัวละคร HERO เพราะ film.json ระบุ f3.walk แต่ pair ยังว่าง ห้ามแทน S01 หรือช็อตล็อก
+
 **เจมส์อนุมัติช่อง C ของ RigF_ABC.mp4** 02_02, 07_04, 09_01, 16_33 ใช้ขา BVH กับแขนและมือ F3 เดิมทั้งสองมุม ขยายเป็น [Batch 01 C](https://drive.google.com/file/d/1t_W6wWcul0KTKmbTBGnh27acpeqsmRKq/view?usp=drivesdk) ครบ 30 คลิป อีก 26 คลิปรอตรวจ เน้นหยุดและเลี้ยว 16_51, 16_54 ดู tools/bvh_lab/README.md ห้ามถือว่าอนุมัติทั้งชุด ยังไม่ใช้ใน EP001
 
 **เจมส์อนุมัติท่าเดิน BVH 02_01 ครบทั้งสองมุม** ตัวละคร 02/02A มุมหน้า 0° ใช้ R3 มุมข้าง 65° ใช้ R2 ตามคลิปรวม RigF_Walk_R3.mp4 (70a6caa) 69 เฟรม 24 fps ใช้เป็นภาพอ้างอิงท่าเดินอยู่กับที่ ยังไม่รวมเข้า EP001
@@ -40,7 +42,7 @@ git log -1 --oneline
 python .agents/skills/wit-handoff/preflight.py
 ```
 
-หากใช้ sparse checkout ให้รวม .agents/skills, creative/pose_rig, episodes/EP001/onescene_v1 และ tools ด้วย สกิลของสาขานี้ไม่ได้ตามไปสาขาเก่าเอง ถ้าเครื่องมือไม่แสดงชื่อสกิลให้อ่านไฟล์ SKILL.md ใน repo โดยตรง
+หากใช้ sparse checkout ให้รวม .agents/skills, creative/library/motion, creative/pose_rig, episodes/EP001/onescene_v1 และ tools ด้วย สกิลของสาขานี้ไม่ได้ตามไปสาขาเก่าเอง ถ้าเครื่องมือไม่แสดงชื่อสกิลให้อ่านไฟล์ SKILL.md ใน repo โดยตรง
 
 ## สิ่งที่เจมส์รับแล้ว
 

@@ -64,3 +64,19 @@ The data used in this project was obtained from mocap.cs.cmu.edu. The database w
 strides.py หาเฟรมเข่านำสลับจากผลต่างความลึกหลังหักมุมสะโพก ฝั่งแขนใช้ F3Motion.project และฟังก์ชัน palm เดิมจาก arms.js ตรวจขาก่อนและหลังเชื่อมแขนทุกเฟรม ท่าหยุดค่อย ๆ คืนแขนเข้าท่าพักตามช่วงเฟรมเฉพาะไฟล์ ท่าเลี้ยวสั้น 16_51 และ 16_54 กำหนดเฟรมก้าวย่อยและลดวงแขนระหว่างหมุน ห้ามใช้ค่าพวกนี้กับคลิปอื่นโดยตรง
 
 ยังเป็นการวิ่งและเดินอยู่กับที่ ห้ามนำไปแทน Rig กลางโดยตรง ต้องทดสอบการวางเท้าและแรงเบรกกับฉากจริงก่อนใช้งานใน EP001
+
+## Terrain C
+
+ทดสอบภายในเท่านั้น ใช้ Terrain Phase 2 ของทีมเดิมที่ ba19f6c แยกโฟลเดอร์ออกจาก branch ผลิต เริ่มที่รากรีโพและตั้ง WORK เช่นเดียวกับ Batch 01
+
+    python creative/library/motion/motion_c.py motionC.
+    terrain=$(mktemp -d)
+    git archive ba19f6cd8a1ffb466824b275fde8d96dbcafd986 creative/library/terrain .agents/skills/wit-stage-onescene/engine/camera_rig.js | tar xf - -C "$terrain"
+    python tools/bvh_lab/terrain.py "$terrain" /tmp/wit-ground p01 p02 p03 p04 p05
+    python tools/bvh_lab/terrain_qc.py "$terrain" /tmp/wit-ground
+
+ตัวค้นเพิ่มสี่ท่าที่ผ่านจาก creative/library/motion/motion_c.json ลงสำเนาชั่วคราวของทะเบียน Motion แล้วเรียก find.py เดิม ไม่เปลี่ยนไฟล์ทีมอื่น เก็บสถานะ ADAPT สำหรับการใช้ในฉากจริง ข้อมูล liftM เป็นระยะเสริมตอนยกเท้า 64 ตัวอย่างต่อรอบตามความต่างระดับข้อเท้าขวาและซ้ายของ BVH ปรับขนาดเพื่อทดลองกับ Terrain ใช้ --src /path/to/src สำหรับตรวจซ้ำกับข้อมูล CMU ชุดเดิม
+
+ฉากทดสอบ P01–P05 ใช้ตัวละคร 02/02A สูง 1.76 ม. ในการจำลองที่ 24 fps เส้นทาง เวลา จุดวางเท้า สะโพก การคำนวณเข่า กล้อง และเหตุการณ์สัมผัสมาจาก Terrain Phase 2 ผสานลักษณะการยกเท้าของ BVH ในช่วงเท้าลอยและเปลี่ยนแขนเป็น F3 ตามจังหวะขารับน้ำหนัก ขยายพื้นแสดงผล 42 ซม. ที่ต้นและท้ายทางเท่านั้น พื้นเสริมไม่ใช่ช่วงเดินใหม่ ข้อมูล step และ seam อ้างอิงเส้นทางเดิม
+
+ตรวจด้วย summarize_telemetry และ audit_seams จากทีม Terrain รวมถึงจำนวนมือและเฟรมที่ถอดรหัสได้ ผลรวม RigF_C_Terrain.mp4 แบบไม่มีเสียง และรายงาน .json เก็บเหตุการณ์แยกใน p01.json ถึง p05.json ไม่แก้ EP001 ไม่อนุมัติท่าเลี้ยว BVH อื่นโดยอัตโนมัติ และยังต้องตรวจฉากจริงก่อนนำไปใช้

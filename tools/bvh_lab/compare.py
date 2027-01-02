@@ -11,16 +11,15 @@ from playwright.sync_api import sync_playwright
 from batch import HERE, prepare, render, scripts
 
 # Alternating extrema of right knee minus left knee depth, at 24 fps.
-TAKES = {'02_02':([2,15,26,39,49],.5), '07_04':([13,31,48,66,82],.5),
-         '09_01':([5,14,23],0), '16_33':([2,16,30,39],0)}
-
+CATALOG = HERE.parents[1]/'creative/library/motion/motion_c.json'
+APPROVED = {r['id'].split('.')[1]:r for r in json.loads(CATALOG.read_text())['motions']}
+TAKES = {name:(r['peaks'],r['phaseStart']) for name,r in APPROVED.items()}
 
 def track(name,poses,landmarks=None,key=None,settle=None):
     peaks,start = TAKES[name] if landmarks is None else landmarks
-    if name=='16_33':
-        settle = (28,45)
-    if key is None:
-        key = 'run' if name=='09_01' else 'walk'
+    if name in APPROVED:
+        settle = APPROVED[name]['settle']
+        key = APPROVED[name]['masterArms']
     gap = np.array([p['RightLeg'][2]-p['LeftLeg'][2] for p in poses])
     for i,t in enumerate(peaks):
         direction = (-1)**(i+int(start*2))

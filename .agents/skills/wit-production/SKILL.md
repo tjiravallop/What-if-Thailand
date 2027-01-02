@@ -5,6 +5,11 @@ description: EP001 V5.1, Production Lab, P9 Rig F, ซอมบี้, สีผ
 
 # What If Thailand • Production
 
+## เลือกท่าเดิน วิ่ง หยุด และพื้นต่างระดับ
+- ตั้ง WORK แล้วใช้ `python creative/library/motion/motion_c.py motionC.` เพื่อค้นผ่าน find.py เดิมพร้อมทะเบียน [Motion C](../../../creative/library/motion/motion_c.json) ก่อนวาดคนหรือสร้างท่าใหม่ ค้นกริยาไทยได้ด้วย
+- เจมส์ผ่านเฉพาะ 02_02 เดิน 07_04 เดินช้า 09_01 วิ่ง 16_33 เดินแล้วหยุด บน 02/02A มุม 65° และ 0° แบบอยู่กับที่ ใช้ขา BVH และ F3Motion.project กับ palm ของ F3 ต้นฉบับตาม arms.js ห้ามใช้มือทดลอง Batch B แทน C และห้ามเขียนทับ 02_01 ที่ผ่านต่างหาก
+- รายการเป็น ADAPT สำหรับฉากจริง ไม่ใส่รหัส motionC.* ลง motionTrack โดยตรง อีก 26 ท่ารอตรวจ ใช้ [คู่มือ Terrain](../../../tools/bvh_lab/README.md#terrain-c) เมื่อเปลี่ยนระดับพื้นและตรวจเท้าจากภาพจริงก่อนนำไปใช้ เฉพาะงานทดสอบภายใน
+
 งานแผนที่ แสง 3D ผังห้อง ภาพแทรก และข้อความถูกบัง → เปิด [Explainer Video 4.0.0 ใน Lab](references/explainer.md) ก่อนเขียนใหม่ ตรวจ readcheck และใช้เฉพาะ trial แยกเมื่อเปลี่ยนลุค คง Rig F และเสียงไทยเดิม
 
 ก่อนผลิต EP001 ให้ตั้ง WORK และรัน `python .agents/skills/wit-handoff/preflight.py --ep001` ตรวจชุด Rig F ตาม [คู่มือ](../../../episodes/EP001/onescene_v1/boards/README.md) ห้ามติดตรา rigF ย้อนหลังหรือเปลี่ยนค่าอ้างอิงเพื่อให้ผ่าน ตรวจช็อต lockedOriginal และมือวาดแยกจากผลทดสอบ Rig เสมอ
