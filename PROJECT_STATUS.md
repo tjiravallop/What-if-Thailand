@@ -1,5 +1,7 @@
 # What If Thailand · คิวงาน Active ยุค 2.5D
 
+[Bank54 • Pack 05 ตอน 08 อย่ากดอ่านแชตตีสาม EP1 R1](episodes/standalone/bank54/pack05/08/README.md) • 54 ช็อต 171.5 วิ Charon 45 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 05 ตอน 07 กล้องวงจรปิดล้ำหน้า EP1 R1](episodes/standalone/bank54/pack05/07/README.md) • 48 ช็อต 147.5 วิ Charon 38 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 05 ตอน 06 ตัวเลขที่รอวันเข้าใจ R1](episodes/standalone/bank54/pack05/06/README.md) • 55 ช็อต 187 วิ Charon 48 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
