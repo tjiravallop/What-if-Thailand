@@ -76,6 +76,10 @@ Opt-in boards/lab.py on wit/ep001/production-lab. Pass04 unchanged. Local S41–
 ## Rig F • wit/rig/approved-f
 Owner approved F proportions and portrait-based skin for the full P9 cast. Updated angle.js and motion.js as a pair. EP001 board loader and lab cache read both from this checkout. Existing Pass04 exports are unchanged. Full episode playback and contact review remain separate from pose checks.
 
-## TRUE F3 Modular 3D Hospital Kit • wit/sets/f3-hospital-kit
-Reusable Three.js modular hospital kit ([`creative/sets/f3_hospital_kit/f3_hospital_kit.js`](creative/sets/f3_hospital_kit/f3_hospital_kit.js)) following [`wit-f3-3d-set`](.agents/skills/wit-f3-3d-set/SKILL.md) (T37 palette + `#1D3338` Telltale-style clean ink edges + selective PMREM IBL + 1 unit = 1m + auto-calibrated Rig F `calibrate()`). Verified 3-panel showcase (`Waiting Room H01`, `Exam Room T40`, `Modular Prop Catalog`, demo layout only — not yet locked to shot blocking) uploaded to Drive [`Demo_F3_Hospital_Modular_Kit`](https://drive.google.com/drive/folders/1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK) (`1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK`).
+## TRUE F3 Modular 3D Hospital Kit & EP002 H01 Blocking • wit/ep002/h01-blocking-3d
+- Upgraded reusable kit [`creative/sets/f3_hospital_kit/f3_hospital_kit.js`](creative/sets/f3_hospital_kit/f3_hospital_kit.js) (v1.1: `buildGlassEntryWall`, `buildWallClock`, `buildShuttleBus`, full `F3Rig.actions` support including `chair`/`idleBreath` without editing `motion.js`, G03 yellow-tape lanyard, and seat-locked `placeSeated()` preventing chair Z-clipping).
+- Built EP002 V4 H01 Waiting Room L-Shape 3D blocking at [`episodes/EP002/sets/h01_waiting_room/`](episodes/EP002/sets/h01_waiting_room/README.md) — 8 anchor shots (`S23, S25, S27, S29, S39, S42, S45, S47`) visually QA-verified by owner (zero chair clipping, L-Shape S42 sightline showing Queue Screen + G03 + Shuttle Bus through glass).
+- Codified seated Rig F placement rule (`placeSeated()` + 3/4 angles) into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md).
+- Drive Kit Showcase: [`Demo_F3_Hospital_Modular_Kit`](https://drive.google.com/drive/folders/1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK) (`1XMLqk_u4FUEin5ySsyJmM2pSFwTEOCuK`).
+
 
