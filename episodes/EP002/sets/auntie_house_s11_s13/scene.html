@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EP002 V4 · Auntie Jim's House & Match-Cut Chat 3D Blocking (S11–S13)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #13242c; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<script src="/.agents/skills/wit-production/scripts/vendor/three.min.js"></script>
+<script src="/creative/pose_rig/output/f3-rig.js"></script>
+<script src="/creative/pose_rig/output/f3-wardrobe.js"></script>
+<script src="/.agents/skills/wit-production/scripts/angle.js"></script>
+<script src="/creative/pose_rig/p9/hands/hands.js"></script>
+<script src="/creative/pose_rig/p9/motion/motion.js"></script>
+<script src="/creative/sets/f3_thai_house_kit/f3_thai_house_kit.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const W = Number(params.get('w') || 540);
+  const H = Number(params.get('h') || 960);
+
+  const glCanvas = document.getElementById('gl');
+  const hudCanvas = document.getElementById('hud');
+  hudCanvas.width = W; hudCanvas.height = H;
+  const hud = hudCanvas.getContext('2d');
+
+  const House = F3ThaiHouseKit;
+  const world = House.createHouseWorld(glCanvas, { width: W, height: H, fov: 48 });
+  const hm = House.createHouseMaterials();
+
+  const env = new THREE.Group();
+  world.scene.add(env);
+
+  // 1. TRUE F3 T28/T29 Thai Living Room (Auntie Jim's House at x=0, z=0)
+  const room = House.buildThaiLivingRoom(env, hm);
+  const furn = House.buildThaiLivingFurniture(env, hm);
+
+  // 2. Commuter Van Interior Backdrop for S13 Match-Cut (placed cleanly away at x=20)
+  House.buildVanInteriorBackdrop(env, hm, { x: 20, y: 0, z: 0 });
+
+  // 3. Hero 3D Smartphones (S11 OTS, S12 Family Voice Insert, S13 Van Match-Cut Insert)
+  const phoneS11 = House.buildSmartphoneProp(env, hm, { mode: 's11_chat',     scale: 1.65 });
+  const phoneS12 = House.buildSmartphoneProp(env, hm, { mode: 's12_voice',    scale: 1.45 });
+  const phoneS13 = House.buildSmartphoneProp(env, hm, { mode: 's13_van_chat', scale: 1.45 });
+
+  // 4. Native Rig F Actor — Auntie Jim: 10/10A (classic Thai house blouse + sarong — distinct from EP003 Mom 27/27A!)
+  const auntie = House.createHouseStandee(world.scene, '10/10A', 1.57);
+
+  function resetScene() {
+    auntie.place(0, 0, false);
+    phoneS11.group.visible = false;
+    phoneS12.group.visible = false;
+    phoneS13.group.visible = false;
+    room.setDoorOpen(0);
+    room.setWindowOpen(0.85);
+    world.setMood('evening_1810');
+  }
+
+  function drawHud(shotId, title, sub, timeBadge, showFictionalBadge = true) {
+    hud.clearRect(0, 0, W, H);
+    const s = W / 540;
+
+    hud.save();
+    // Mandatory EP002 Compliance Tag "เหตุการณ์สมมติ" top-left above title (separate from clock & bottom subs!)
+    if (showFictionalBadge) {
+      hud.fillStyle = 'rgba(16, 32, 38, 0.90)';
+      hud.fillRect(20 * s, 50 * s, 128 * s, 28 * s);
+      hud.fillStyle = '#f5d442';
+      hud.fillRect(20 * s, 50 * s, 4 * s, 28 * s);
+      hud.font = `700 ${Math.round(13 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+      hud.fillText('เหตุการณ์สมมติ', 32 * s, 69 * s);
+    }
+
+    const bx = 20 * s, by = 88 * s, bw = 356 * s, bh = 56 * s;
+    hud.fillStyle = 'rgba(24, 20, 18, 0.88)';
+    hud.fillRect(bx, by, bw, bh);
+    hud.fillStyle = '#e38c28';
+    hud.fillRect(bx, by, 5 * s, bh);
+    hud.fillStyle = '#f8f2e8';
+    hud.font = `700 ${Math.round(15 * s)}px "Noto Sans Thai", system-ui, sans-serif`;
+    hud.fillText(`${shotId} • ${title}`, bx + 14 * s, by + 24 * s);
+    hud.fillStyle = '#9fe2d8';
+    hud.font = `600 ${Math.round(11 * s)}px "Noto Sans Thai", monospace`;
+    hud.fillText(sub, bx + 14 * s, by + 44 * s);
+
+    hud.fillStyle = 'rgba(24, 20, 18, 0.88)';
+    hud.fillRect(W - 96 * s, by, 76 * s, 32 * s);
+    hud.fillStyle = '#f4c834';
+    hud.font = `700 ${Math.round(14 * s)}px monospace`;
+    hud.textAlign = 'center';
+    hud.fillText(timeBadge, W - 58 * s, by + 21 * s);
+    hud.restore();
+  }
+
+  // =========================================================================
+  // 5 SHOTS: WIDE ESTABLISHING + EP002 V4 S11, S12, S13 MATCH-CUT + DOOR QA
+  // =========================================================================
+  const SHOTS = {
+    S11_WIDE() {
+      resetScene();
+
+      // Establishing master shot: Auntie Jim (10/10A) seated cleanly on Thai teak sofa (placeSeated() — ZERO clipping!)
+      // framed with open wooden louvered window & rainy dusk outside, amber pendant lamp cone, and teak coffee table!
+      auntie.placeSeated(0.25, 1.05, Math.PI, { seatClearance: 0.42, lateralOffset: -0.04 });
+      auntie.draw(315, 0.94, 'chair');
+
+      phoneS11.group.visible = true;
+      phoneS11.hand.visible = false;
+      phoneS11.group.scale.setScalar(1.0);
+      phoneS11.group.position.set(0.02, 0.466, -0.08);
+      phoneS11.group.rotation.set(-Math.PI / 2, 0.0, 0.32);
+
+      world.camera.fov = 54; world.camera.updateProjectionMatrix();
+      world.camera.position.set(-2.30, 1.58, -1.65);
+      world.camera.lookAt(1.05, 1.15, 0.25);
+      drawHud('WIDE', 'บ้านป้าจิ๋ม (T28/T29 Master Set)', 'โซฟาไม้สัก + ป้าจิ๋ม 10/10A + หน้าต่างบานเกล็ดเปิด + โคมไฟส้ม', '18:10');
+    },
+
+    S11() {
+      resetScene();
+
+      // True OTS past Auntie Jim's shoulder (left foreground) -> 3D rose phone recording voice
+      // -> muted breaking-news TV (อโศก 17:50 / ปิดเสียง ✕), wall clock 18:10 & blue fan across the living room!
+      auntie.placeSeated(0.25, 1.05, Math.PI, { seatClearance: 0.42, lateralOffset: 0.0 });
+      auntie.draw(135, 0.94, 'chair', { armIdx: 1, dx: 36, dy: 14, bend: 0.35 });
+
+      phoneS11.group.visible = true;
+      phoneS11.hand.visible = true;
+      phoneS11.group.scale.setScalar(1.50);
+      phoneS11.group.position.set(0.46, 0.96, 0.25);
+      phoneS11.group.rotation.set(-0.10, 0.16, -0.03);
+
+      world.camera.fov = 46; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.72, 1.30, 1.52);
+      world.camera.lookAt(0.14, 1.04, -0.85);
+      drawHud('S11', 'บ้านป้าจิ๋ม ("ลูก ดูคลิปที่แม่ส่งไปยัง")', 'ข้ามไหล่ป้าจิ๋ม • มือถืออัดเสียงหน้า • ทีวีข่าวอโศกปิดเสียงไกล', '18:10');
+    },
+
+    S12() {
+      resetScene();
+
+      // Anchor S12: Full-frame Hero Phone Insert seated cleanly BELOW the top HUD bar (zero overlap!)
+      // Family Chat voice message locking "ก่อนเขาปิด" in exact focal Y band for S13 Match-Cut!
+      phoneS12.group.visible = true;
+      phoneS12.hand.visible = true;
+      phoneS12.group.scale.setScalar(1.42);
+      phoneS12.group.position.set(0.18, 0.96, 0.15);
+      phoneS12.group.rotation.set(-0.06, 0.03, 0.0);
+
+      // Camera locked at exact offset (dz = +0.58m, dy = +0.04m) so S12 & S13 match-cut 1:1 pixel-for-pixel!
+      world.camera.fov = 38; world.camera.updateProjectionMatrix();
+      world.camera.position.set(0.20, 1.00, 0.73);
+      world.camera.lookAt(0.18, 0.985, 0.15);
+      drawHud('S12', 'กลุ่มครอบครัว ("รีบกลับนะ ก่อนเขาปิดทางด่วน")', 'เต็มจอมือถือป้าจิ๋ม • ตรึงคำ "ก่อนเขาปิด" เตรียม Match-Cut', '18:10');
+    },
+
+    S13() {
+      resetScene();
+      world.setMood('van_night');
+
+      // Anchor S13: EXACT 1:1 MATCH-CUT on the Son's dark phone inside the rainy commuter van!
+      // Exact same relative camera offset (dz = +0.58m, dy = +0.04m) & exact same Y band: "ก่อนเขาปิด" -> "ปิดแล้ว!"
+      phoneS13.group.visible = true;
+      phoneS13.hand.visible = true;
+      phoneS13.group.scale.setScalar(1.42);
+      phoneS13.group.position.set(20.0, 0.96, 0.55);
+      phoneS13.group.rotation.set(-0.06, 0.03, 0.0);
+
+      world.camera.fov = 38; world.camera.updateProjectionMatrix();
+      world.camera.position.set(20.02, 1.00, 1.13);
+      world.camera.lookAt(20.0, 0.985, 0.55);
+      drawHud('S13', 'กลุ่มรถตู้ ("แม่บอกทางด่วนปิดแล้ว!")', 'Match-Cut ตำแหน่งคำ "ปิดแล้ว!" ตรง S12 • ฉากหลังรถตู้ฝนตก', '18:10');
+    },
+
+    TEST_DOORS() {
+      resetScene();
+      room.setDoorOpen(0.82);
+      room.setWindowOpen(0.92);
+
+      // Verify hollow wooden front door + sliding mosquito screen door + louvered window open cleanly (zero solid wall behind!)
+      auntie.place(-1.45, -0.45, true);
+      auntie.draw(315, 0.15, 'idleBreath');
+
+      world.camera.fov = 52; world.camera.updateProjectionMatrix();
+      world.camera.position.set(1.65, 1.56, 1.55);
+      world.camera.lookAt(-2.40, 1.18, -1.05);
+      drawHud('QA', 'ทดสอบประตูไม้+มุ้งลวด & หน้าต่างเปิด (0..1)', 'ประตูหน้าบ้านเจาะโปร่งสวิงเปิด + มุ้งลวดเลื่อน + ทีวี + โคมไฟ', '18:10', false);
+    },
+  };
+
+  function showShot(id) {
+    const fn = SHOTS[id] || SHOTS.S11;
+    fn();
+    auntie.faceCamera(world.camera);
+    world.renderer.render(world.scene, world.camera);
+  }
+
+  window.showShot = showShot;
+  window.SHOT_IDS = Object.keys(SHOTS);
+
+  F3Wardrobe.ready.then(() => {
+    auntie.calibrate();
+    showShot(params.get('shot') || 'S11');
+    window.BLOCKING_READY = true;
+  });
+})();
+</script>
+</body>
+</html>
