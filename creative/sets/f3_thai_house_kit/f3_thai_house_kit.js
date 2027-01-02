@@ -815,44 +815,164 @@
     screenMesh.position.set(0, 0, pd * 0.5 + 0.002);
     g.add(screenMesh);
 
-    // Sculpted TRUE F3 slim hand & thumb gripping the phone naturally (with crisp F3 ink contour!)
-    const skinMat = new THREE.MeshStandardMaterial({ color: '#c88c62', roughness: 0.80, envMapIntensity: 0.18 });
-    const inkRimMat = new THREE.MeshBasicMaterial({ color: PALETTE.ink, side: THREE.BackSide });
-    const nailMat = new THREE.MeshStandardMaterial({ color: '#e6be9e', roughness: 0.62, envMapIntensity: 0.24 });
+    // =========================================================================
+    // AUTHENTIC TRUE F3 INKED HAND GRIP (2-Layer 2.5D Cel-Shaded Canvas Art!)
+    // - Back layer behind phone: palm + wrist + character sleeve cuff
+    // - Front layer over bezel: curved fingertips gripping left edge + natural
+    //   angled thumb pressing/releasing the bottom-right voice/send button!
+    // (Matches Rig F ink line weight & cel shading — ZERO 3D sausage cylinders!)
+    // =========================================================================
+    const isVan = mode === 's13_van_chat';
+    const skinBase  = isVan ? '#c98e64' : '#c6885e';
+    const skinShade = isVan ? '#9e6742' : '#9c623d';
+    const skinHi    = isVan ? '#dfb08a' : '#dda984';
+    const nailCol   = '#f0cfb5';
+    const sleeveCol = isVan ? '#243c4a' : '#9c4274'; // Son's dark shirt vs Auntie Jim's plum blouse!
+    const sleeveSh  = isVan ? '#15252e' : '#6e2850';
+
     const handG = new THREE.Group();
-    function addFinger(fx, fy, fz, r, len, rz = 0, ry = 0) {
-      const fg = new THREE.Group();
-      fg.position.set(fx, fy, fz);
-      fg.rotation.set(0, ry, rz);
-      const bodyGeo = new THREE.CylinderGeometry(r * 0.88, r, len, 12);
-      const body = new THREE.Mesh(bodyGeo, skinMat);
-      body.rotation.z = Math.PI / 2;
-      fg.add(body);
-      const bodyInk = new THREE.Mesh(bodyGeo, inkRimMat);
-      bodyInk.rotation.z = Math.PI / 2; bodyInk.scale.set(1.12, 1.04, 1.12);
-      fg.add(bodyInk);
-      const tipGeo = new THREE.SphereGeometry(r * 0.88, 12, 10);
-      const tip = new THREE.Mesh(tipGeo, skinMat);
-      tip.position.x = -len / 2;
-      fg.add(tip);
-      const tipInk = new THREE.Mesh(tipGeo, inkRimMat);
-      tipInk.position.x = -len / 2; tipInk.scale.setScalar(1.12);
-      fg.add(tipInk);
-      const base = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), skinMat);
-      base.position.x = len / 2;
-      fg.add(base);
-      const nail = new THREE.Mesh(new THREE.SphereGeometry(r * 0.58, 10, 8), nailMat);
-      nail.position.set(-len / 2 + 0.0018, 0.0008, r * 0.52);
-      nail.scale.set(1.2, 0.76, 0.42);
-      fg.add(nail);
-      handG.add(fg);
-    }
-    // 3 slender curved fingertips wrapping left edge of phone case
-    addFinger(-0.041,  0.006, -0.002, 0.0056, 0.013, 0.08);
-    addFinger(-0.041, -0.009, -0.002, 0.0056, 0.013, 0.05);
-    addFinger(-0.040, -0.024, -0.002, 0.0052, 0.012, 0.02);
-    // Natural slender curved thumb hovering near bottom-right voice-mic / send button!
-    addFinger( 0.040, -0.068,  0.011, 0.0068, 0.024, 0.38, -0.18);
+
+    // 1. Back layer: Palm cradle + continuous forearm/sleeve extending cleanly off-frame
+    const backHandTex = makeCanvasTex(512, 512, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.lineJoin = 'round';
+      c.lineCap = 'round';
+
+      // Soft palm silhouette cradling back of phone (hugged close behind phone body!)
+      c.beginPath();
+      c.moveTo(168, 195);
+      c.quadraticCurveTo(154, 285, 205, 338);
+      c.quadraticCurveTo(270, 368, 355, 344);
+      c.quadraticCurveTo(388, 304, 378, 232);
+      c.quadraticCurveTo(352, 192, 168, 195);
+      c.closePath();
+      c.fillStyle = skinShade; c.fill();
+      c.strokeStyle = PALETTE.ink; c.lineWidth = 6; c.stroke();
+
+      // Wrist & forearm entering cleanly from bottom-right corner
+      const wristPath = new Path2D();
+      wristPath.moveTo(275, 325);
+      wristPath.quadraticCurveTo(345, 370, 412, 512);
+      wristPath.lineTo(512, 512);
+      wristPath.lineTo(512, 348);
+      wristPath.quadraticCurveTo(432, 298, 368, 255);
+      wristPath.closePath();
+      c.fillStyle = skinBase; c.fill(wristPath);
+      c.strokeStyle = PALETTE.ink; c.lineWidth = 6.5; c.stroke(wristPath);
+
+      // Sleeve cuff covering lower-right forearm smoothly to edge
+      const cuffPath = new Path2D();
+      cuffPath.moveTo(350, 408);
+      cuffPath.quadraticCurveTo(422, 360, 496, 332);
+      cuffPath.lineTo(512, 348);
+      cuffPath.lineTo(512, 512);
+      cuffPath.lineTo(400, 512);
+      cuffPath.closePath();
+      c.fillStyle = sleeveCol; c.fill(cuffPath);
+      c.save(); c.clip(cuffPath);
+      c.fillStyle = sleeveSh;
+      c.fillRect(380, 425, 160, 120);
+      c.restore();
+      c.strokeStyle = PALETTE.ink; c.lineWidth = 6.5; c.stroke(cuffPath);
+    }, 1, 1, false);
+
+    const backHandPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.195, 0.215),
+      new THREE.MeshBasicMaterial({ map: backHandTex, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide })
+    );
+    backHandPlane.position.set(0.016, -0.056, -pd * 0.5 - 0.004);
+    handG.add(backHandPlane);
+
+    // 2. Front layer: Crisp TRUE F3 cel-shaded curved fingertips (hugging bezel!) + thumb (proper outer ink stroke!)
+    const frontHandTex = makeCanvasTex(512, 512, (c, w, h) => {
+      c.clearRect(0, 0, w, h);
+      c.lineJoin = 'round';
+      c.lineCap = 'round';
+
+      // Helper: crisp F3 inked curved fingertip gripping ONLY the left bezel edge (never covering chat text!)
+      function drawLeftTip(x, y, rw, rh, tilt) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(tilt);
+        const fp = new Path2D();
+        fp.moveTo(-rw * 0.85, -rh * 0.72);
+        fp.quadraticCurveTo(rw * 0.90, -rh * 0.82, rw * 0.95, 0);
+        fp.quadraticCurveTo(rw * 0.90,  rh * 0.84, -rw * 0.85, rh * 0.74);
+        fp.quadraticCurveTo(-rw * 1.15, 0, -rw * 0.85, -rh * 0.72);
+        fp.closePath();
+        c.fillStyle = skinBase; c.fill(fp);
+        c.save();
+        c.clip(fp);
+        c.fillStyle = skinShade;
+        c.fillRect(-rw * 1.2, rh * 0.24, rw * 2.5, rh);
+        c.fillStyle = skinHi;
+        c.fillRect(-rw * 0.45, -rh * 0.74, rw * 1.15, rh * 0.34);
+        c.restore();
+        c.strokeStyle = PALETTE.ink; c.lineWidth = 5.5; c.stroke(fp);
+        // Subtle knuckle crease
+        c.strokeStyle = PALETTE.ink; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(-rw * 0.12, -rh * 0.38); c.quadraticCurveTo(-rw * 0.02, 0, -rw * 0.12, rh * 0.38); c.stroke();
+        c.restore();
+      }
+
+      // 3 compact curved fingertips hugging the left edge of the phone bezel (x ≈ 106px -> clear of chat bubbles!)
+      drawLeftTip(104, 198, 22, 14,  0.07);
+      drawLeftTip(102, 232, 23, 15,  0.02);
+      drawLeftTip(106, 266, 20, 13, -0.04);
+
+      // Natural anatomical right-hand THUMB sweeping cleanly from right edge toward bottom-right button!
+      const thumbPath = new Path2D();
+      thumbPath.moveTo(436, 338);
+      thumbPath.quadraticCurveTo(374, 334, 326, 352); // upper thumb ridge
+      thumbPath.quadraticCurveTo(298, 362, 300, 384); // rounded thumb tip near send/mic button
+      thumbPath.quadraticCurveTo(304, 408, 342, 410); // soft thumb pad
+      thumbPath.quadraticCurveTo(392, 412, 442, 434); // lower palm curve
+      thumbPath.lineTo(476, 406);
+      thumbPath.closePath();
+
+      c.fillStyle = skinBase; c.fill(thumbPath);
+      c.save();
+      c.clip(thumbPath);
+      c.fillStyle = skinShade;
+      c.beginPath();
+      c.moveTo(296, 390);
+      c.quadraticCurveTo(362, 390, 456, 412);
+      c.lineTo(465, 450); c.lineTo(292, 440);
+      c.closePath();
+      c.fill();
+      c.fillStyle = skinHi;
+      c.beginPath();
+      c.ellipse(356, 362, 28, 6.5, -0.18, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+
+      // Proper outer F3 ink contour along thumbPath (NOT the highlight ellipse!)
+      c.strokeStyle = PALETTE.ink; c.lineWidth = 6.0; c.stroke(thumbPath);
+
+      // Clean stylized F3 thumbnail near thumb tip
+      c.beginPath();
+      c.ellipse(319, 372, 12, 8.5, -0.22, 0, Math.PI * 2);
+      c.fillStyle = nailCol; c.fill();
+      c.strokeStyle = PALETTE.ink; c.lineWidth = 2.8; c.stroke();
+
+      // Subtle thumb knuckle crease lines
+      c.strokeStyle = PALETTE.ink; c.lineWidth = 2.8;
+      c.beginPath();
+      c.moveTo(364, 354); c.quadraticCurveTo(360, 372, 368, 386);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(374, 357); c.quadraticCurveTo(371, 370, 377, 380);
+      c.stroke();
+    }, 1, 1, false);
+
+    const frontHandPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.185, 0.185),
+      new THREE.MeshBasicMaterial({ map: frontHandTex, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide })
+    );
+    frontHandPlane.position.set(0.014, -0.025, pd * 0.5 + 0.005);
+    frontHandPlane.renderOrder = 5;
+    handG.add(frontHandPlane);
+
     handG.visible = false;
     g.add(handG);
 
