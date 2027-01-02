@@ -1,5 +1,7 @@
 # What If Thailand · Asset & Reusable Bank Index (Git ↔ Google Drive)
 
+[Bank54 • Pack 05 ตอน 06 ตัวเลขที่รอวันเข้าใจ R1](episodes/standalone/bank54/pack05/06/README.md) • 55 ช็อต 187 วิ Charon 48 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
+
 [Bank54 • Pack 05 ตอน 05 เลขหนึ่งที่หลังมือ R1](episodes/standalone/bank54/pack05/05/README.md) • 53 ช็อต 177 วิ Charon 44 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
 
 [Bank54 • Pack 05 ตอน 04 เสียงเหรียญของแม่ R1](episodes/standalone/bank54/pack05/04/README.md) • 54 ช็อต 180 วิ Charon 47 คิว • HOLD รอ 00 ตรวจ ยังไม่สร้างเสียงหรือเรนเดอร์
