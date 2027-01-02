@@ -43,11 +43,12 @@
   const factory = new THREE.Group();
   world.scene.add(factory);
 
-  Kit.buildFactoryHall(factory, mats, { width: 14.0, length: 30.0, wallH: 6.2, backZ: -18.0 });
+  const hall = Kit.buildFactoryHall(factory, mats, { width: 14.0, length: 30.0, wallH: 6.2, backZ: -18.0 });
   Kit.buildProductionLine(factory, mats, { side:  1, zStart: -14.2, count: 3 });
   Kit.buildProductionLine(factory, mats, { side: -1, zStart: -14.2, count: 3 });
   const turnstile = Kit.buildTurnstileGate(factory, mats, { z: 2.0 });
   const breakTable = Kit.buildFactoryBreakTable(factory, mats, { x: 0.0, z: -10.4 });
+  window.factoryControls = { hall, turnstile };
 
   // =========================================================================
   // AUTO-CALIBRATED RIG F ACTORS (Exact EP002 H01 continuity: G03 = W16/T16 1.60m!)
@@ -73,9 +74,15 @@
 
   function resetScene() {
     allActors.forEach(a => a.place(0, 0, false));
+    hall.setRollupDoorOpen(0);
+    hall.setChainLocked(false);
     turnstile.setScanState(0, 'idle');
     turnstile.setScanState(1, 'idle');
     turnstile.setScanState(2, 'idle');
+    turnstile.setLaneOpen(0, 0);
+    turnstile.setLaneOpen(1, 0);
+    turnstile.setBypassGateOpen(0);
+    turnstile.setSideDoorOpen(0);
     turnstile.heroBadge.visible = false;
     breakTable.group.visible = false;
   }
@@ -123,19 +130,19 @@
       resetScene();
       world.setMood('night_shift_2230');
 
-      // G03 walking into right turnstile lane (back view showing yellow-tape lanyard at collar), friend on left, workers behind!
+      // G03 walking into right turnstile lane (back view showing yellow-tape lanyard at collar), friend on left, guard inside booth!
       g03.place(0.58, 3.65, true);        g03.draw(180, 0.25, 'walkSlow');
       friend.place(-0.28, 3.95, true);    friend.draw(135, 0.45, 'walk');
-      guard.place(-2.05, 1.25, true);     guard.draw(315, 0.15, 'idleBreath');
+      guard.place(-3.15, 1.95, true);     guard.draw(315, 0.15, 'idleBreath');
       workers[0].place(-0.62, 0.10, true); workers[0].draw(180, 0.60, 'walk');
       workers[1].place( 0.55, -2.50, true); workers[1].draw(180, 0.15, 'walk');
       workers[2].place( 0.95, 5.55, true); workers[2].draw(180, 0.35, 'walk');
 
-      // Pull back so full Thai gantry sign + clock 22:30 sit cleanly BELOW HUD with side breathing room!
+      // Pull back so full Thai gantry sign + clock 22:30 + wall-to-wall security railings & guard booth read cleanly!
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(0.05, 1.62, 8.55);
       world.camera.lookAt(0.05, 1.65, 0.50);
-      drawHud('S48', 'เข้าช่องสแกนบัตร (สมุทรปราการ)', 'MS ตามหลัง G03 เทปเหลือง • เพื่อนด้านซ้าย • แถวคนงานกะดึก', '22:30');
+      drawHud('S48', 'เข้าช่องสแกนบัตร (สมุทรปราการ)', 'MS ตามหลัง G03 เทปเหลือง • ช่องกั้นปิดเต็มแนวกั้น รปภ.', '22:30');
     },
     S49() {
       resetScene();
@@ -180,10 +187,10 @@
       world.setMood('night_shift_2230');
       turnstile.setScanState(2, 'ok');
 
-      // Wide pullback from inside factory hall: G03 + friend in front, long line of night-shift workers streaming in!
+      // Wide pullback from inside factory hall: wall-to-wall security barrier seals BOTH flanks — zero bypass gap!
       g03.place(0.45, -1.20, true);       g03.draw(315, 0.30, 'walkSlow');
       friend.place(-0.28, -1.05, true);   friend.draw(45,  0.50, 'walk');
-      guard.place(-2.05, 1.25, true);     guard.draw(45,  0.10, 'idleBreath');
+      guard.place(-3.15, 1.95, true);     guard.draw(45,  0.10, 'idleBreath');
       workers[0].place( 0.62,  1.20, true); workers[0].draw(0, 0.25, 'walk');
       workers[1].place(-0.62,  1.85, true); workers[1].draw(0, 0.65, 'walk');
       workers[2].place( 0.58,  3.80, true); workers[2].draw(0, 0.15, 'walk');
@@ -192,7 +199,7 @@
       world.camera.fov = 52; world.camera.updateProjectionMatrix();
       world.camera.position.set(-0.35, 2.15, -6.25);
       world.camera.lookAt(0.05, 1.55, 2.20);
-      drawHud('S51', 'ทั้งกะ ("วันนี้พี่เขาไม่ขาดงานครับ…")', 'ถอยกว้างโถงโรงงาน T47/T48 • แนวคนงานกะดึกเดินเรียงยาวเข้ากะ', '22:30');
+      drawHud('S51', 'ทั้งกะ ("วันนี้พี่เขาไม่ขาดงานครับ…")', 'ปิดแนวกั้นเต็มโถง (ป้อม รปภ. + ประตูสวิง + ประตูเลื่อนคู่)', '22:30');
     },
     S52() {
       resetScene();
@@ -212,17 +219,34 @@
     S53() {
       resetScene();
       world.setMood('alarm_2245');
+      hall.setRollupDoorOpen(0);
+      hall.setChainLocked(true);
       breakTable.group.visible = true;
 
-      // Sprinting dark silhouettes crossing right in front of the locked factory steel gate behind the stainless break table!
+      // Sprinting dark silhouettes crossing right in front of the chain-locked factory steel gate behind the stainless break table!
       silhouettes[0].place(-0.75, -15.6, true); silhouettes[0].draw(90,  0.35, 'runPanic');
       silhouettes[1].place( 0.95, -16.2, true); silhouettes[1].draw(270, 0.70, 'runPanic');
 
-      // Table-level oblique framing: smartphone + iced coffee left + lunch bag right in lower half, locked steel gate + runners in upper half!
+      // Table-level oblique framing: smartphone + iced coffee left + lunch bag right in lower half, chain-locked steel gate + runners in upper half!
       world.camera.fov = 48; world.camera.updateProjectionMatrix();
       world.camera.position.set(0.0, 1.12, -9.45);
       world.camera.lookAt(0.0, 0.84, -10.82);
-      drawHud('S53', 'กลุ่มกะดึก ("อย่าเปิด! ผมยังอยู่ข้างใน!")', 'โต๊ะเหล็ก + มือถือ "ใครล็อกประตูโรงงาน?" + ถุงข้าว/กาแฟ + เงาวิ่ง', '22:45', { accent: '#ff3b30', fictionalBadge: true });
+      drawHud('S53', 'กลุ่มกะดึก ("อย่าเปิด! ผมยังอยู่ข้างใน!")', 'โต๊ะเหล็ก + มือถือ "ใครล็อกประตูโรงงาน?" + ประตูล็อกโซ่ + เงาวิ่ง', '22:45', { accent: '#ff3b30', fictionalBadge: true });
+    },
+    // Diagnostic QA mode to visually prove all doors (sliding double door, emergency swing gate, and roll-up gate) open cleanly!
+    TEST_DOORS_OPEN() {
+      resetScene();
+      world.setMood('night_shift_2230');
+      hall.setRollupDoorOpen(0.75);
+      turnstile.setSideDoorOpen(0.90);
+      turnstile.setBypassGateOpen(0.85);
+      turnstile.setLaneOpen(0, 0.80);
+      turnstile.setLaneOpen(1, 0.80);
+      guard.place(-3.15, 1.95, true); guard.draw(315, 0.15, 'idleBreath');
+      world.camera.fov = 56; world.camera.updateProjectionMatrix();
+      world.camera.position.set(1.2, 2.0, 8.8);
+      world.camera.lookAt(0.6, 1.6, 0.0);
+      drawHud('QA', 'ทดสอบเปิดประตูทุกบาน (0→1)', 'ประตูเลื่อนคู่ขวา + ประตูสวิงซ้าย + ประตูม้วนหลังเปิดโปร่งจริง', 'TEST', { accent: '#2ee67a' });
     },
   };
 

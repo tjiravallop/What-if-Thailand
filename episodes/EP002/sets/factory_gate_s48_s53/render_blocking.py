@@ -65,6 +65,11 @@ def main():
             page.screenshot(path=str(out_path))
             shot_paths.append(out_path)
 
+        # Also capture open-door verification diagnostic still!
+        page.evaluate("window.showShot('TEST_DOORS_OPEN')")
+        page.wait_for_timeout(120)
+        page.screenshot(path=str(OUT_DIR / "ep002_factory_test_doors_open.png"))
+
         browser.close()
     httpd.shutdown()
 

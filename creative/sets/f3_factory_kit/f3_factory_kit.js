@@ -354,7 +354,7 @@
   /**
    * 1. Samut Prakan Factory Hall Shell (T47/T48 exact look: ribbed walls, gable roof trusses,
    *    warm-amber high-bay dome pendant cones, green+yellow epoxy walkway, overhead cable trays,
-   *    and massive corrugated roll-up steel entrance gate with chain lock).
+   *    and HOLLOW back doorway with real animatable Roll-Up Steel Gate + night loading bay + chain lock!).
    */
   function buildFactoryHall(parent, mats, { width = 14.0, length = 30.0, wallH = 6.2, backZ = -18.0 } = {}) {
     const g = new THREE.Group();
@@ -381,22 +381,70 @@
       }
     }
 
-    // Back industrial wall + massive Roll-Up Steel Factory Gate (ประตูโรงงานขนาดใหญ่ for S53 & EP003!)
-    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(width, wallH + 1.8), mats.wall);
-    backWall.position.set(0, (wallH + 1.8) / 2, backZ);
-    g.add(backWall);
     // Front wall behind entrance (at backZ + length) so panning 180°+ never sees empty void!
     const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(width, wallH + 1.8), mats.wall);
     frontWall.position.set(0, (wallH + 1.8) / 2, backZ + length);
     frontWall.rotation.y = Math.PI;
     g.add(frontWall);
 
-    // Roll-up steel gate on back wall (centered on walkway x = 0, width = 4.6m, height = 4.2m)
-    addF3Box(g, mats, mats.rollupDoor, 0, 2.10, backZ + 0.10, 4.6, 4.2, 0.14, { castShadow: false });
-    addF3Box(g, mats, mats.hazard, -2.42, 2.10, backZ + 0.14, 0.22, 4.2, 0.18, { castShadow: false });
-    addF3Box(g, mats, mats.hazard,  2.42, 2.10, backZ + 0.14, 0.22, 4.2, 0.18, { castShadow: false });
-    addF3Box(g, mats, mats.truss,   0,    4.36, backZ + 0.18, 5.2, 0.34, 0.32, { castShadow: false });
-    // Industrial green EXIT / Gate sign above roll-up door
+    // HOLLOW Back industrial wall split cleanly around the 4.6m x 4.2m Roll-Up Steel Factory Gate!
+    const gateW = 4.6, gateH = 4.2;
+    const wingW = (width - gateW) / 2; // 4.7m each side
+    const backL = new THREE.Mesh(new THREE.PlaneGeometry(wingW, wallH + 1.8), mats.wall);
+    backL.position.set(-(gateW / 2 + wingW / 2), (wallH + 1.8) / 2, backZ);
+    g.add(backL);
+    const backR = new THREE.Mesh(new THREE.PlaneGeometry(wingW, wallH + 1.8), mats.wall);
+    backR.position.set( (gateW / 2 + wingW / 2), (wallH + 1.8) / 2, backZ);
+    g.add(backR);
+    const transomH = (wallH + 1.8) - gateH;
+    const backTop = new THREE.Mesh(new THREE.PlaneGeometry(gateW, transomH), mats.wall);
+    backTop.position.set(0, gateH + transomH / 2, backZ);
+    g.add(backTop);
+
+    // Exterior Samut Prakan Night Loading Bay behind the hollow doorway (visible when roll-up gate opens!)
+    const extFloor = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), new THREE.MeshStandardMaterial({ color: '#1b2d34', roughness: 0.72 }));
+    extFloor.rotation.x = -Math.PI / 2;
+    extFloor.position.set(0, -0.02, backZ - 5.0);
+    g.add(extFloor);
+    const extBack = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), new THREE.MeshBasicMaterial({ color: '#0d1b24' }));
+    extBack.position.set(0, 4.5, backZ - 9.8);
+    g.add(extBack);
+    addF3Box(g, mats, mats.truss, -3.2, 2.6, backZ - 4.2, 0.24, 5.2, 0.24, { castShadow: false });
+    addF3Box(g, mats, mats.truss,  3.2, 2.6, backZ - 4.2, 0.24, 5.2, 0.24, { castShadow: false });
+    addF3Box(g, mats, mats.wallDark, 0, 5.2, backZ - 2.6, 8.6, 0.22, 5.2, { castShadow: false });
+    const extLamp = new THREE.PointLight(0xffb85c, 1.4, 12, 1.6);
+    extLamp.position.set(0, 4.6, backZ - 2.2);
+    g.add(extLamp);
+
+    // Animatable Roll-Up Steel Factory Gate (rolls cleanly UP into overhead drum housing via setRollupDoorOpen(0..1)!)
+    const shutterPivot = new THREE.Group();
+    shutterPivot.position.set(0, gateH, backZ + 0.10);
+    const shutterGeo = new THREE.BoxGeometry(gateW, gateH, 0.12);
+    shutterGeo.translate(0, -gateH / 2, 0); // anchor top edge at y = gateH so scale.y rolls smoothly upward!
+    const shutterMesh = new THREE.Mesh(shutterGeo, mats.rollupDoor);
+    shutterMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(shutterGeo, 28), mats.inkLine));
+    shutterPivot.add(shutterMesh);
+    g.add(shutterPivot);
+
+    // Heavy overhead shutter roller drum housing + yellow-black safety jambs
+    addF3Box(g, mats, mats.hazard, -2.42, gateH / 2, backZ + 0.14, 0.22, gateH, 0.18, { castShadow: false });
+    addF3Box(g, mats, mats.hazard,  2.42, gateH / 2, backZ + 0.14, 0.22, gateH, 0.18, { castShadow: false });
+    addF3Box(g, mats, mats.truss,   0,    gateH + 0.24, backZ + 0.18, 5.2, 0.48, 0.42, { castShadow: false });
+
+    // Heavy Steel Chain & Brass Padlock Prop across closed gate center (toggleable via setChainLocked for S53 & EP003!)
+    const chainGroup = new THREE.Group();
+    chainGroup.position.set(0, 0.95, backZ + 0.24);
+    for (let cx = -0.34; cx <= 0.34; cx += 0.085) {
+      const link = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.011, 6, 12), mats.stainlessDk);
+      link.position.set(cx, Math.sin(cx * 5) * 0.025, 0);
+      link.rotation.y = (Math.round(cx * 12) % 2) * (Math.PI / 2);
+      chainGroup.add(link);
+    }
+    addF3Box(chainGroup, mats, mats.safetyYellow, 0, -0.07, 0.03, 0.09, 0.11, 0.04, { castShadow: false });
+    chainGroup.visible = false;
+    g.add(chainGroup);
+
+    // Industrial green EXIT / Gate sign + red lock alarm beacon above roll-up door
     const exitTex = makeCanvasTex(256, 72, (ctx, w, h) => {
       ctx.fillStyle = '#1b7a4e'; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = '#eef8f5'; ctx.lineWidth = 6; ctx.strokeRect(4, 4, w - 8, h - 8);
@@ -404,8 +452,9 @@
       ctx.textAlign = 'center'; ctx.fillText('ประตูโรงงาน 2', w / 2, 46);
     }, 1, 1, false);
     const exitPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.44), new THREE.MeshBasicMaterial({ map: exitTex }));
-    exitPlane.position.set(0, 4.86, backZ + 0.20);
+    exitPlane.position.set(0, 4.92, backZ + 0.20);
     g.add(exitPlane);
+    const alarmBeacon = addF3Box(g, mats, mats.ledOff, 1.15, 4.92, backZ + 0.22, 0.14, 0.18, 0.14, { outline: true, castShadow: false });
 
     // Ceiling & Pitched Steel Roof Trusses (โครงหลังคาเหล็กถัก T47/T48!)
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(width, length), mats.wallDark);
@@ -414,7 +463,6 @@
     g.add(ceil);
 
     for (let z = backZ + 2.5; z <= backZ + length - 2.5; z += 4.5) {
-      // Bottom horizontal chord + pitched rafters + vertical web struts
       addF3Box(g, mats, mats.truss, 0, wallH - 0.15, z, width - 0.4, 0.16, 0.16, { castShadow: false });
       addF3Box(g, mats, mats.truss, -width * 0.25, wallH + 0.45, z, width * 0.52, 0.14, 0.14, { rz:  0.16, castShadow: false });
       addF3Box(g, mats, mats.truss,  width * 0.25, wallH + 0.45, z, width * 0.52, 0.14, 0.14, { rz: -0.16, castShadow: false });
@@ -422,7 +470,6 @@
         const vh = 1.05 - Math.abs(vx) * 0.12;
         addF3Box(g, mats, mats.truss, vx, wallH - 0.08 + vh / 2, z, 0.10, vh, 0.10, { outline: false, castShadow: false });
       }
-      // Signature T47/T48 High-Bay Dome Pendant Lamps with translucent golden-amber volumetric cones!
       for (const lx of [-3.2, 0.0, 3.2]) {
         addF3Box(g, mats, mats.truss, lx, wallH - 0.52, z, 0.04, 0.72, 0.04, { outline: false, castShadow: false });
         const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.38, 0.26, 14), mats.lampShade);
@@ -442,8 +489,17 @@
     addF3Box(g, mats, mats.truss,       3.35, 4.24, cz, 0.05, 0.18, length - 2, { outline: false, castShadow: false });
     addF3Box(g, mats, mats.truss,       3.95, 4.24, cz, 0.05, 0.18, length - 2, { outline: false, castShadow: false });
 
+    function setRollupDoorOpen(u = 0) {
+      const lv = Math.max(0, Math.min(1, u));
+      shutterPivot.scale.y = Math.max(0.05, 1 - lv * 0.92);
+    }
+    function setChainLocked(locked = false) {
+      chainGroup.visible = !!locked;
+      alarmBeacon.material = locked ? mats.ledRed : mats.ledOff;
+    }
+
     parent.add(g);
-    return g;
+    return { group: g, setRollupDoorOpen, setChainLocked };
   }
 
   /**
@@ -455,7 +511,6 @@
     const xBase = side * 4.35;
     for (let i = 0; i < count; i++) {
       const z = zStart + i * 5.2;
-      // Floor hazard boundary pad
       const hPad = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 4.5), mats.hazard);
       hPad.rotation.x = -Math.PI / 2;
       hPad.position.set(xBase, 0.008, z);
@@ -465,7 +520,6 @@
       innerPad.position.set(xBase, 0.011, z);
       g.add(innerPad);
 
-      // CNC Machine cabinet with control panel texture facing walkway
       addF3Box(g, mats, mats.machineBase, xBase, 0.55, z, 1.95, 1.10, 2.05);
       addF3Box(g, mats, mats.machineTop,  xBase, 1.55, z, 1.85, 0.96, 1.95);
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 1.92), mats.machineFace);
@@ -473,13 +527,11 @@
       face.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
       g.add(face);
 
-      // 3-tier stack indicator tower on top of machine (Red / Amber / Green)
       const tx = xBase - side * 0.65;
       addF3Box(g, mats, mats.stainlessDk, tx, 2.22, z - 0.5, 0.06, 0.42, 0.06, { outline: false, castShadow: false });
       addF3Box(g, mats, i === 0 ? mats.ledAmber : mats.ledGreen, tx, 2.48, z - 0.5, 0.11, 0.12, 0.11, { outline: false, castShadow: false });
       addF3Box(g, mats, mats.ledAmber, tx, 2.61, z - 0.5, 0.11, 0.10, 0.11, { outline: false, castShadow: false });
 
-      // Wire-mesh safety fence & conveyor segment between machines
       const cz = z + 2.55;
       addF3Box(g, mats, mats.machineTop, xBase + side * 0.1, 0.95, cz, 1.10, 0.16, 2.85, { castShadow: false });
       const fenceX = xBase - side * 1.18;
@@ -496,8 +548,11 @@
   }
 
   /**
-   * 3. Thai Factory Stainless-Steel Tripod Turnstile & RFID Badge Scanner Gate (S48–S51).
-   *    Supports live LED & display toggle: setScanState(laneIndex, 'idle' | 'fail' | 'ok')
+   * 3. Wall-to-Wall Thai Factory Security Checkpoint & Tripod Turnstile Gate (S48–S51).
+   *    ZERO bypass gap across the entire 14.0m factory hall width:
+   *    - Left (-7.0..-1.40): Wire-mesh security wall + Glass-and-Steel Guard Booth (ป้อม รปภ.) + Hinged Emergency Swing Gate (0..1)
+   *    - Center (-1.40..+1.40): 3 stainless RFID tripod turnstiles (2 gated lanes, setScanState + setLaneOpen(0..1))
+   *    - Right (+1.40..+7.0): Stainless barrier railing + Wire-mesh fence + EP001-style Double Sliding Staff Doors (setSideDoorOpen(0..1))!
    */
   function buildTurnstileGate(parent, mats, { z = 2.0 } = {}) {
     const g = new THREE.Group();
@@ -507,7 +562,6 @@
     addF3Box(g, mats, mats.truss, -2.55, 1.80, 0, 0.16, 3.60, 0.16);
     addF3Box(g, mats, mats.truss,  2.55, 1.80, 0, 0.16, 3.60, 0.16);
     addF3Box(g, mats, mats.truss,  0.00, 3.55, 0, 5.30, 0.18, 0.18);
-    // Yellow-black hazard bumpers on gantry columns
     addF3Box(g, mats, mats.hazard, -2.55, 0.55, 0, 0.22, 1.10, 0.22);
     addF3Box(g, mats, mats.hazard,  2.55, 0.55, 0, 0.22, 1.10, 0.22);
 
@@ -529,7 +583,7 @@
     const sb = new THREE.Mesh(new THREE.PlaneGeometry(3.52, 0.74), new THREE.MeshBasicMaterial({ map: signTex }));
     sb.position.set(0, 3.28, -0.078); sb.rotation.y = Math.PI; g.add(sb);
 
-    // Digital red LED factory wall clock (22:30) mounted right under gantry on left
+    // Digital red LED factory wall clock (22:30)
     const clkTex = makeCanvasTex(192, 72, (ctx, w, h) => {
       ctx.fillStyle = '#0e181d'; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = '#3b5c66'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
@@ -540,16 +594,130 @@
     const clkF = new THREE.Mesh(new THREE.PlaneGeometry(0.70, 0.24), new THREE.MeshBasicMaterial({ map: clkTex }));
     clkF.position.set(-1.15, 2.66, 0.115); g.add(clkF);
 
-    // 3 Stainless-steel tripod turnstile cabinets forming 2 wide entry lanes (Lane 0: x = -0.60, Lane 1: x = +0.60)
-    // Cabinets sit at x = -1.25, 0.0, +1.25 — Hero Lane 1 has its RFID scanner right on cabinet x = +1.25!
+    // =========================================================================
+    // WALL-TO-WALL SECURITY BARRIER LINE (x = -7.0 to +7.0 — ZERO BYPASS GAPS!)
+    // =========================================================================
+    function addSecurityFenceSpan(x0, x1, zPos = 0, h = 2.40) {
+      const w = x1 - x0, cx = (x0 + x1) / 2;
+      // Lower solid industrial steel dado kick-wall (h = 1.05m)
+      addF3Box(g, mats, mats.machineBase, cx, 0.525, zPos, w, 1.05, 0.12, { castShadow: false });
+      addF3Box(g, mats, mats.safetyYellow, cx, 1.06, zPos, w, 0.05, 0.14, { outline: false, castShadow: false });
+      // Upper full-height wire-mesh security panel (y = 1.08..h)
+      const meshH = h - 1.08;
+      const mPlane = new THREE.Mesh(new THREE.PlaneGeometry(w, meshH), mats.wireMesh);
+      mPlane.position.set(cx, 1.08 + meshH / 2, zPos);
+      g.add(mPlane);
+      addF3Box(g, mats, mats.truss, cx, h, zPos, w + 0.06, 0.07, 0.08, { castShadow: false });
+      addF3Box(g, mats, mats.truss, x0, h / 2, zPos, 0.08, h, 0.08, { castShadow: false });
+      addF3Box(g, mats, mats.truss, x1, h / 2, zPos, 0.08, h, 0.08, { castShadow: false });
+    }
+
+    // A. LEFT WING (-7.0..-1.40): Fence (-7.0..-4.3) + Guard Booth (-4.3..-2.25) + Hinged Emergency Gate (-2.25..-1.40)
+    addSecurityFenceSpan(-7.0, -4.30, 0, 2.55);
+
+    // Enclosed Glass-and-Steel Security Guard Booth (ป้อม รปภ. x = -4.30..-2.25, z = -0.90..+0.90)
+    const booth = new THREE.Group();
+    booth.position.set(-3.275, 0, 0);
+    // Lower enclosed steel walls + roof canopy
+    addF3Box(booth, mats, mats.machineBase, 0, 0.52,  0.86, 2.05, 1.04, 0.10, { castShadow: false });
+    addF3Box(booth, mats, mats.machineBase, 0, 0.52, -0.86, 2.05, 1.04, 0.10, { castShadow: false });
+    addF3Box(booth, mats, mats.machineBase,  0.98, 0.52, 0, 0.10, 1.04, 1.72, { castShadow: false });
+    addF3Box(booth, mats, mats.machineBase, -0.98, 0.52, 0, 0.10, 1.04, 1.72, { castShadow: false });
+    addF3Box(booth, mats, mats.truss, 0, 2.58, 0, 2.22, 0.16, 2.02, { castShadow: false });
+    // Corner mullions + glass glazing panes
+    for (const bx of [-0.98, 0.98]) {
+      for (const bz of [-0.86, 0.86]) {
+        addF3Box(booth, mats, mats.truss, bx, 1.80, bz, 0.09, 1.56, 0.09, { castShadow: false });
+      }
+    }
+    const gFront = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 1.38), mats.glass);
+    gFront.position.set(0, 1.76, 0.86); booth.add(gFront);
+    const gBack = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 1.38), mats.glass);
+    gBack.position.set(0, 1.76, -0.86); gBack.rotation.y = Math.PI; booth.add(gBack);
+    const gRight = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 1.38), mats.glass);
+    gRight.position.set(0.98, 1.76, 0); gRight.rotation.y = Math.PI / 2; booth.add(gRight);
+    // Stainless pass-through security counter + interior desk lamp
+    addF3Box(booth, mats, mats.stainless, 0, 1.06, 0.65, 1.84, 0.06, 0.52, { castShadow: false });
+    const boothGlow = new THREE.PointLight(0xffd796, 1.2, 4.0, 1.6);
+    boothGlow.position.set(0, 2.25, 0);
+    booth.add(boothGlow);
+    // "จุดตรวจ รปภ." header sign on booth fascia
+    const gbTex = makeCanvasTex(256, 56, (ctx, w, h) => {
+      ctx.fillStyle = '#183742'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = PALETTE.safetyYellow; ctx.fillRect(0, 0, w, 6);
+      ctx.fillStyle = '#eefaf8'; ctx.font = 'bold 26px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText('จุดตรวจ รปภ.', w / 2, 39);
+    }, 1, 1, false);
+    const gbSignF = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.34), new THREE.MeshBasicMaterial({ map: gbTex }));
+    gbSignF.position.set(0, 2.58, 1.02); booth.add(gbSignF);
+    const gbSignB = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.34), new THREE.MeshBasicMaterial({ map: gbTex }));
+    gbSignB.position.set(0, 2.58, -1.02); gbSignB.rotation.y = Math.PI; booth.add(gbSignB);
+    g.add(booth);
+
+    // Hinged Stainless Emergency Bypass Swing Gate (-2.25..-1.40, closes completely flush into left turnstile!)
+    const bypassGatePivot = new THREE.Group();
+    bypassGatePivot.position.set(-2.22, 0, 0);
+    addF3Box(bypassGatePivot, mats, mats.stainless, 0.41, 0.98, 0, 0.82, 0.05, 0.05, { castShadow: false });
+    addF3Box(bypassGatePivot, mats, mats.stainless, 0.41, 0.42, 0, 0.82, 0.05, 0.05, { castShadow: false });
+    addF3Box(bypassGatePivot, mats, mats.stainless, 0.02, 0.56, 0, 0.05, 1.02, 0.05, { castShadow: false });
+    addF3Box(bypassGatePivot, mats, mats.stainless, 0.80, 0.56, 0, 0.05, 1.02, 0.05, { castShadow: false });
+    const noPassTex = makeCanvasTex(256, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#c83228'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; ctx.strokeRect(6, 6, w - 12, h - 12);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px "Noto Sans Thai", sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText('ห้ามผ่าน', w / 2, 56);
+      ctx.font = 'bold 22px "Noto Sans Thai", sans-serif';
+      ctx.fillText('เฉพาะเจ้าหน้าที่', w / 2, 98);
+    }, 1, 1, false);
+    const npF = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.30), new THREE.MeshBasicMaterial({ map: noPassTex }));
+    npF.position.set(0.41, 0.70, 0.032); bypassGatePivot.add(npF);
+    const npB = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.30), new THREE.MeshBasicMaterial({ map: noPassTex }));
+    npB.position.set(0.41, 0.70, -0.032); npB.rotation.y = Math.PI; bypassGatePivot.add(npB);
+    g.add(bypassGatePivot);
+
+    // B. RIGHT WING (+1.40..+7.0): Flush Stainless Barrier + EP001-Style Double Sliding Industrial Doors + Security Fence!
+    // Flush short barrier connecting right turnstile (+1.40) to portal frame (+2.20)
+    addSecurityFenceSpan(1.40, 2.25, 0, 2.55);
+
+    // Hollow Portal Frame for EP001-Style Double Sliding Staff/Equipment Doors (x = +2.25..+4.15, h = 2.20m)
+    const sdCenterX = 3.20, sdHalfW = 0.90, sdH = 2.20;
+    addF3Box(g, mats, mats.truss, sdCenterX - sdHalfW - 0.05, 1.28, 0, 0.10, 2.56, 0.14, { castShadow: false });
+    addF3Box(g, mats, mats.truss, sdCenterX + sdHalfW + 0.05, 1.28, 0, 0.10, 2.56, 0.14, { castShadow: false });
+    addF3Box(g, mats, mats.truss, sdCenterX, 2.38, 0, sdHalfW * 2 + 0.20, 0.36, 0.14, { castShadow: false });
+
+    function makeSlidingLeaf() {
+      const leaf = new THREE.Group();
+      // Lower painted industrial door kick-panel + upper glass vision window + stainless push bar
+      addF3Box(leaf, mats, mats.machineTop, 0, 0.50, 0, sdHalfW - 0.02, 1.00, 0.06, { castShadow: false });
+      addF3Box(leaf, mats, mats.truss, -(sdHalfW / 2 - 0.04), 1.60, 0, 0.06, 1.20, 0.06, { castShadow: false });
+      addF3Box(leaf, mats, mats.truss,  (sdHalfW / 2 - 0.04), 1.60, 0, 0.06, 1.20, 0.06, { castShadow: false });
+      addF3Box(leaf, mats, mats.truss, 0, 2.17, 0, sdHalfW - 0.02, 0.06, 0.06, { castShadow: false });
+      const pane = new THREE.Mesh(new THREE.PlaneGeometry(sdHalfW - 0.14, 1.12), mats.glass);
+      pane.position.set(0, 1.58, 0);
+      leaf.add(pane);
+      addF3Box(leaf, mats, mats.safetyYellow, 0, 1.12, 0.036, sdHalfW - 0.10, 0.08, 0.01, { outline: false, castShadow: false });
+      addF3Box(leaf, mats, mats.safetyYellow, 0, 1.12, -0.036, sdHalfW - 0.10, 0.08, 0.01, { outline: false, castShadow: false });
+      return leaf;
+    }
+    const sideDoorL = makeSlidingLeaf();
+    const sideDoorR = makeSlidingLeaf();
+    sideDoorL.position.set(sdCenterX - sdHalfW / 2, 0, 0);
+    sideDoorR.position.set(sdCenterX + sdHalfW / 2, 0, 0);
+    g.add(sideDoorL);
+    g.add(sideDoorR);
+
+    // Remaining right-wing security fence sealing flush into right factory wall (+4.15..+7.0)
+    addSecurityFenceSpan(4.15, 7.0, 0, 2.55);
+
+    // =========================================================================
+    // C. CENTER TURNSTILE BANK (3 Stainless RFID Tripod Cabinets: -1.25, 0.0, +1.25)
+    // =========================================================================
     const cabXs = [-1.25, 0.0, 1.25];
     const readers = [];
     for (let i = 0; i < cabXs.length; i++) {
       const cx = cabXs[i];
-      // Main brushed stainless steel turnstile housing (h = 1.02m — real waist/hip height!)
       addF3Box(g, mats, mats.stainless, cx, 0.50, 0, 0.30, 1.00, 1.18);
       addF3Box(g, mats, mats.stainlessDk, cx, 0.06, 0, 0.36, 0.12, 1.24);
-      // Angled top RFID card reader pad + glowing LED ring + mini Thai status LCD
       const padGroup = new THREE.Group();
       padGroup.position.set(cx, 1.02, 0.38);
       addF3Box(padGroup, mats, mats.wallDark, 0, 0.03, 0, 0.24, 0.05, 0.32, { rx: 0.24, castShadow: false });
@@ -564,7 +732,6 @@
       scrMesh.rotation.x = -Math.PI / 2 + 0.24;
       padGroup.add(scrMesh);
 
-      // Front-facing status LED bar (visible from behind & side in S48/S49/S50!)
       const ledBar = addF3Box(padGroup, mats, mats.ledAmber, 0, -0.06, 0.22, 0.20, 0.06, 0.04, { outline: false, castShadow: false });
       const ledGlow = new THREE.PointLight(0xf5b82e, 0.9, 2.2, 1.6);
       ledGlow.position.set(0, 0.16, 0.15);
@@ -598,23 +765,20 @@
       if (i < 2) {
         armPivot = new THREE.Group();
         armPivot.position.set(cx + 0.16, 0.78, 0.02);
-        const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.56, 10), mats.stainless);
+        const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.92, 10), mats.stainless);
         arm1.rotation.z = Math.PI / 2;
-        arm1.position.set(0.28, 0, 0);
+        arm1.position.set(0.46, 0, 0);
         armPivot.add(arm1);
-        const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.50, 10), mats.stainless);
-        arm2.rotation.z = Math.PI / 2 - 0.85;
-        arm2.position.set(0.18, -0.22, 0.14);
+        const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.62, 10), mats.stainless);
+        arm2.rotation.z = Math.PI / 2 - 0.95;
+        arm2.position.set(0.24, -0.26, 0.16);
         armPivot.add(arm2);
         g.add(armPivot);
       }
       readers.push({ drawScreen, armPivot, x: cx });
     }
 
-    // Security guard check-in podium on left flank (x = -2.05)
-    addF3Box(g, mats, mats.machineBase, -2.05, 0.54, -0.35, 0.68, 1.08, 0.56);
-    addF3Box(g, mats, mats.stainless,   -2.05, 1.10, -0.35, 0.74, 0.06, 0.62);
-    const waitLine = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.22), mats.hazard);
+    const waitLine = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.22), mats.hazard);
     waitLine.rotation.x = -Math.PI / 2;
     waitLine.position.set(0, 0.009, 1.15);
     g.add(waitLine);
@@ -632,11 +796,27 @@
       ctx.strokeStyle = PALETTE.ink; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
     }, 1, 1, false);
     addF3Box(heroBadge, mats, new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.45 }), 0, 0, 0, 0.095, 0.135, 0.008);
-    // Signature G03 Yellow Tape wrapped around top clip of lanyard + lanyard strap angling left toward G03's neck!
     addF3Box(heroBadge, mats, mats.safetyYellow, 0, 0.082, 0, 0.036, 0.038, 0.016);
     addF3Box(heroBadge, mats, mats.safetyYellow, -0.09, 0.16, 0.03, 0.014, 0.22, 0.006, { rz: 0.65, outline: false });
     heroBadge.visible = false;
     g.add(heroBadge);
+
+    function setLaneOpen(laneIdx, u = 0) {
+      const lv = Math.max(0, Math.min(1, u));
+      if (readers[laneIdx] && readers[laneIdx].armPivot) {
+        readers[laneIdx].armPivot.rotation.z = -lv * 1.15;
+      }
+    }
+    function setBypassGateOpen(u = 0) {
+      const lv = Math.max(0, Math.min(1, u));
+      bypassGatePivot.rotation.y = lv * 1.48; // swings inward (-Z) up to 85 deg!
+    }
+    function setSideDoorOpen(u = 0) {
+      const lv = Math.max(0, Math.min(1, u));
+      const slide = lv * (sdHalfW - 0.12);
+      sideDoorL.position.x = sdCenterX - sdHalfW / 2 - slide;
+      sideDoorR.position.x = sdCenterX + sdHalfW / 2 + slide;
+    }
 
     parent.add(g);
     return {
@@ -644,10 +824,11 @@
       heroBadge,
       setScanState(cabIdx, state = 'idle') {
         if (readers[cabIdx]) readers[cabIdx].drawScreen(state);
-        if (cabIdx === 2 && readers[1] && readers[1].armPivot) {
-          readers[1].armPivot.rotation.x = state === 'ok' ? -0.45 : 0;
-        }
+        if (cabIdx === 2) setLaneOpen(1, state === 'ok' ? 0.55 : 0);
       },
+      setLaneOpen,
+      setBypassGateOpen,
+      setSideDoorOpen,
     };
   }
 
