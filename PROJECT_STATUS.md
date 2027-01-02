@@ -88,5 +88,12 @@ Owner approved F proportions and portrait-based skin for the full P9 cast. Updat
 - Codified exterior Thai road median/BTS pier, curved sedan, hollow openable door, and procedural TRUE F3 texture rules into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md) (Section 2.2).
 - Drive Contact Sheet: [`EP002_Taxi_Asok_Blocking_3D`](https://drive.google.com/drive/folders/1PxBp315bnrU_CLEp61w-1blcFLMuhMQh) (`1PxBp315bnrU_CLEp61w-1blcFLMuhMQh`, `ep002_taxi_8shots_blocking.png`: `1AJnDIcCNv8ahCrKe603KttaDUJTKeMPt`).
 
+## TRUE F3 Samut Prakan Factory Gate 3D Kit & EP002 S48–S53 Blocking • wit/ep002/factory-gate-3d
+- Built reusable Thai industrial factory 3D kit [`creative/sets/f3_factory_kit/f3_factory_kit.js`](creative/sets/f3_factory_kit/f3_factory_kit.js) matching exact `T47/T48` palette: corrugated walls, steel roof trusses, warm-amber high-bay dome cones, green/yellow epoxy walkway, CNC/wire-mesh production lines, wall-to-wall security checkpoint (zero bypass gap: enclosed guard booth, locked emergency swing gate, 3 RFID tripod turnstiles, EP001-style double sliding staff doors), hollow animatable roll-up factory gate (`0..1`) with exterior night loading bay & chain lock, and S53 stainless break table (`กลุ่มกะดึก: ใครล็อกประตูโรงงาน?`, Thai lunch bag, iced coffee).
+- Built EP002 V4 Factory Gate 3D blocking at [`episodes/EP002/sets/factory_gate_s48_s53/`](episodes/EP002/sets/factory_gate_s48_s53/README.md) — 6 anchor shots (`S48–S53`) + open-door QA verification (`TEST_DOORS_OPEN`), visually QA-verified by owner (v2).
+- Codified wall-to-wall security barrier and hollow `0..1` openable door rules into [`.agents/skills/wit-f3-3d-set/SKILL.md`](.agents/skills/wit-f3-3d-set/SKILL.md).
+- Drive Contact Sheet: [`EP002_Factory_Gate_Blocking_3D`](https://drive.google.com/drive/folders/1dqY74RohALuM0hn-LsC9V9f-bEA0vou7) (`1dqY74RohALuM0hn-LsC9V9f-bEA0vou7`, `ep002_factory_gate_6shots_blocking.png`: `1Gr70zdcdZuEXi5Ov0aNDsSQNs2JeaFOP`, `ep002_factory_test_doors_open.png`: `1S1TbqD3A5mjvDnhk6dLOg1Zbp3u0B3Pf`).
+
+
 
 
